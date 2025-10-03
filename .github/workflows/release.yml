@@ -1,0 +1,98 @@
+name: 🔄 Automated Release
+
+on:
+  push:
+    branches:
+      - master
+  workflow_dispatch:
+    inputs:
+      release_type:
+        description: 'Type of release'
+        required: true
+        default: 'auto'
+        type: choice
+        options:
+        - auto
+        - patch
+        - minor
+        - major
+
+env:
+  NODE_VERSION: '20'
+
+jobs:
+  release:
+    name: 🚀 Create Release
+    runs-on: ubuntu-latest
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+    
+    steps:
+      - name: 🏗️ Checkout repository
+        uses: actions/checkout@v4
+        with:
+          # Need full history for changeset to work
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: 📦 Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: 📦 Setup pnpm
+        uses: pnpm/action-setup@v2
+        with:
+          version: 8
+
+      - name: 📥 Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: 🏗️ Build packages
+        run: |
+          pnpm --filter @c4/design-tokens run build:enhanced
+          pnpm --filter @c4/reactui run build
+
+      - name: 🔍 Check for changes
+        id: check-changes
+        run: |
+          if [[ $(pnpm changeset status --output=/dev/null; echo $?) -eq 0 ]]; then
+            echo "has_changes=true" >> $GITHUB_OUTPUT
+          else
+            echo "has_changes=false" >> $GITHUB_OUTPUT
+          fi
+
+      - name: 📋 Create Release Pull Request or Publish
+        if: steps.check-changes.outputs.has_changes == 'true'
+        uses: changesets/action@v1
+        with:
+          version: pnpm changeset:version
+          publish: pnpm run release:publish
+          commit: "chore: release packages"
+          title: "chore: release packages"
+          createGithubReleases: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: 📤 Publish to Private Registry
+        if: steps.check-changes.outputs.has_changes == 'true'
+        run: |
+          # Setup authentication for private registry
+          echo "//artifacts-local.i2cinc.com/repository/dd-npm-private/:_authToken=${{ secrets.NPM_TOKEN }}" >> ~/.npmrc
+          echo "@c4:registry=https://artifacts-local.i2cinc.com/repository/dd-npm-private/" >> ~/.npmrc
+          
+          # Publish packages
+          echo "🚀 Publishing to private registry..."
+          pnpm --filter @c4/design-tokens publish --no-git-checks
+          pnpm --filter @c4/reactui publish --no-git-checks
+          
+          echo "✅ Packages published successfully!"
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: 📝 Update Deployment
+        if: steps.check-changes.outputs.has_changes == 'true'
+        run: |
+          echo "🎉 New version released! Triggering deployment..."
+          # You can add deployment triggers here if needed

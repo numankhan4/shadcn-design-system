@@ -1,0 +1,473 @@
+import { Canvas, Meta, Source, Story } from '@storybook/blocks';
+import { Button } from '../../components/ui/button';
+
+<Meta title="Foundation/Design Tokens" />
+
+# 🎨 Design Tokens
+
+Design tokens are the **single source of truth** for all design decisions in Component4. They define colors, spacing, typography, and other visual properties that ensure consistency across your entire product.
+
+## 🎯 What are Design Tokens?
+
+Design tokens are platform-agnostic variables that store design decisions. They bridge the gap between design and development by providing a shared vocabulary for design properties.
+
+<div style={{ 
+  background: 'hsl(var(--muted))', 
+  padding: '1.5rem', 
+  borderRadius: '0.5rem', 
+  margin: '1.5rem 0' 
+}}>
+
+**Benefits:**
+- **Consistency**: Same values across all platforms
+- **Maintainability**: Update once, change everywhere  
+- **Scalability**: Easy to add new themes and variants
+- **Developer Experience**: TypeScript support and auto-completion
+
+</div>
+
+## 🌈 Color Tokens
+
+### Primary Colors
+
+Our color system uses **HSL format** with space-separated values for maximum flexibility.
+
+<div style={{ 
+  display: 'grid', 
+  gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', 
+  gap: '1rem', 
+  margin: '1.5rem 0' 
+}}>
+  <div style={{
+    background: 'hsl(var(--primary))',
+    color: 'hsl(var(--primary-foreground))',
+    padding: '1rem',
+    borderRadius: '0.5rem',
+    textAlign: 'center'
+  }}>
+    <strong>Primary</strong><br/>
+    <code>224 100% 58%</code><br/>
+    <small>--primary</small>
+  </div>
+  <div style={{
+    background: 'hsl(var(--secondary))',
+    color: 'hsl(var(--secondary-foreground))',
+    padding: '1rem',
+    borderRadius: '0.5rem',
+    textAlign: 'center'
+  }}>
+    <strong>Secondary</strong><br/>
+    <code>215 100% 95%</code><br/>
+    <small>--secondary</small>
+  </div>
+  <div style={{
+    background: 'hsl(var(--accent))',
+    color: 'hsl(var(--accent-foreground))',
+    padding: '1rem',
+    borderRadius: '0.5rem',
+    textAlign: 'center'
+  }}>
+    <strong>Accent</strong><br/>
+    <code>224 100% 62%</code><br/>
+    <small>--accent</small>
+  </div>
+  <div style={{
+    background: 'hsl(var(--muted))',
+    color: 'hsl(var(--muted-foreground))',
+    padding: '1rem',
+    borderRadius: '0.5rem',
+    textAlign: 'center'
+  }}>
+    <strong>Muted</strong><br/>
+    <code>215 100% 97%</code><br/>
+    <small>--muted</small>
+  </div>
+</div>
+
+### Semantic Colors
+
+<div style={{ 
+  display: 'grid', 
+  gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', 
+  gap: '1rem', 
+  margin: '1.5rem 0' 
+}}>
+  <div style={{
+    background: 'hsl(var(--destructive))',
+    color: 'hsl(var(--destructive-foreground))',
+    padding: '1rem',
+    borderRadius: '0.5rem',
+    textAlign: 'center'
+  }}>
+    <strong>Destructive</strong><br/>
+    <small>--destructive</small>
+  </div>
+  <div style={{
+    background: 'hsl(var(--success))',
+    color: 'hsl(var(--success-foreground))',
+    padding: '1rem',
+    borderRadius: '0.5rem',
+    textAlign: 'center'
+  }}>
+    <strong>Success</strong><br/>
+    <small>--success</small>
+  </div>
+  <div style={{
+    background: 'hsl(var(--warning))',
+    color: 'hsl(var(--warning-foreground))',
+    padding: '1rem',
+    borderRadius: '0.5rem',
+    textAlign: 'center'
+  }}>
+    <strong>Warning</strong><br/>
+    <small>--warning</small>
+  </div>
+  <div style={{
+    background: 'hsl(var(--info))',
+    color: 'hsl(var(--info-foreground))',
+    padding: '1rem',
+    borderRadius: '0.5rem',
+    textAlign: 'center'
+  }}>
+    <strong>Info</strong><br/>
+    <small>--info</small>
+  </div>
+</div>
+
+### Automatic Shade Variants
+
+Every color token automatically generates **11 shade variants** (50-950) for complete flexibility:
+
+<div style={{ margin: '1.5rem 0' }}>
+  <h4 style={{ marginBottom: '0.5rem' }}>Primary Shades</h4>
+  <div style={{ display: 'flex', gap: '2px', borderRadius: '0.5rem', overflow: 'hidden' }}>
+    {[50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950].map(shade => (
+      <div key={shade} style={{
+        background: `hsl(224 100% ${95 - (shade / 20)}%)`,
+        color: shade > 500 ? 'white' : 'black',
+        padding: '0.5rem 0.25rem',
+        fontSize: '0.75rem',
+        textAlign: 'center',
+        minWidth: '40px',
+        flex: 1
+      }}>
+        {shade}
+      </div>
+    ))}
+  </div>
+  
+  <h4 style={{ marginBottom: '0.5rem', marginTop: '1rem' }}>BrandNewColor Shades</h4>
+  <div style={{ display: 'flex', gap: '2px', borderRadius: '0.5rem', overflow: 'hidden' }}>
+    {[50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950].map(shade => (
+      <div key={shade} style={{
+        background: `hsl(280 100% ${95 - (shade / 20)}%)`,
+        color: shade > 500 ? 'white' : 'black',
+        padding: '0.5rem 0.25rem',
+        fontSize: '0.75rem',
+        textAlign: 'center',
+        minWidth: '40px',
+        flex: 1
+      }}>
+        {shade}
+      </div>
+    ))}
+  </div>
+</div>
+
+## 📏 Spacing & Layout Tokens
+
+### Border Radius
+
+<div style={{ 
+  display: 'flex', 
+  gap: '1rem', 
+  alignItems: 'center', 
+  margin: '1.5rem 0',
+  flexWrap: 'wrap'
+}}>
+  <div style={{
+    background: 'hsl(var(--primary))',
+    color: 'hsl(var(--primary-foreground))',
+    padding: '1rem',
+    borderRadius: 'var(--radius)',
+    textAlign: 'center'
+  }}>
+    <strong>Default Radius</strong><br/>
+    <code>0.5rem</code>
+  </div>
+  <div style={{
+    background: 'hsl(var(--secondary))',
+    color: 'hsl(var(--secondary-foreground))',
+    padding: '1rem',
+    borderRadius: '0',
+    textAlign: 'center'
+  }}>
+    <strong>No Radius</strong><br/>
+    <code>0</code>
+  </div>
+  <div style={{
+    background: 'hsl(var(--accent))',
+    color: 'hsl(var(--accent-foreground))',
+    padding: '1rem',
+    borderRadius: '1rem',
+    textAlign: 'center'
+  }}>
+    <strong>Large Radius</strong><br/>
+    <code>1rem</code>
+  </div>
+  <div style={{
+    background: 'hsl(var(--muted))',
+    color: 'hsl(var(--muted-foreground))',
+    padding: '1rem',
+    borderRadius: '50%',
+    textAlign: 'center',
+    width: '80px',
+    height: '80px',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center'
+  }}>
+    <strong>Circle</strong>
+  </div>
+</div>
+
+## 📝 Typography Tokens
+
+<div style={{ margin: '1.5rem 0' }}>
+  <div style={{ marginBottom: '1rem' }}>
+    <h1 style={{ fontSize: '2.25rem', fontWeight: '700', marginBottom: '0.5rem' }}>Heading 1</h1>
+    <code>2.25rem / 700 weight</code>
+  </div>
+  <div style={{ marginBottom: '1rem' }}>
+    <h2 style={{ fontSize: '1.875rem', fontWeight: '600', marginBottom: '0.5rem' }}>Heading 2</h2>
+    <code>1.875rem / 600 weight</code>
+  </div>
+  <div style={{ marginBottom: '1rem' }}>
+    <h3 style={{ fontSize: '1.5rem', fontWeight: '600', marginBottom: '0.5rem' }}>Heading 3</h3>
+    <code>1.5rem / 600 weight</code>
+  </div>
+  <div style={{ marginBottom: '1rem' }}>
+    <p style={{ fontSize: '1rem', marginBottom: '0.5rem' }}>Body text - regular paragraph content that flows naturally.</p>
+    <code>1rem / 400 weight</code>
+  </div>
+  <div style={{ marginBottom: '1rem' }}>
+    <p style={{ fontSize: '0.875rem', color: 'hsl(var(--muted-foreground))', marginBottom: '0.5rem' }}>Small text - captions, labels, and secondary information.</p>
+    <code>0.875rem / muted-foreground</code>
+  </div>
+</div>
+
+## 🔧 Usage Examples
+
+### In CSS
+
+<Source
+  language="css"
+  code={`
+/* Use tokens directly */
+.my-component {
+  background-color: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+  border-radius: var(--radius);
+  padding: 1rem;
+}
+
+/* Use shade variants */
+.hover-effect:hover {
+  background-color: hsl(var(--primary) / 0.9);
+}
+
+/* Custom properties with tokens */
+.branded-button {
+  --custom-bg: var(--BrandNewColor-500);
+  background: hsl(var(--custom-bg));
+}
+`}
+/>
+
+### In Tailwind CSS
+
+<Source
+  language="tsx"
+  code={`
+// Semantic classes (automatically mapped)
+<Button className="bg-primary text-primary-foreground">
+  Primary Button
+</Button>
+
+// Shade variants
+<div className="bg-BrandNewColor-100 text-BrandNewColor-900">
+  Light branded background
+</div>
+
+// Arbitrary values
+<div className="bg-[hsl(var(--primary))] rounded-[var(--radius)]">
+  Direct token usage
+</div>
+`}
+/>
+
+### In JavaScript/TypeScript
+
+<Source
+  language="typescript"
+  code={`
+import { colorTokens, applyTheme } from '@c4/design-tokens';
+
+// Access token values
+const primaryColor = colorTokens.primary; // "224 100% 58%"
+
+// Apply themes programmatically
+applyTheme('dark', document.documentElement);
+
+// Use in styled components or CSS-in-JS
+const StyledButton = styled.button\`
+  background: hsl(\${colorTokens.primary});
+  color: hsl(\${colorTokens['primary-foreground']});
+\`;
+`}
+/>
+
+## 🎨 Creating Custom Tokens
+
+### Adding New Colors
+
+<Source
+  language="typescript"
+  code={`
+// In packages/design-tokens/src/core/tokens.ts
+export const colorTokens = {
+  // ... existing tokens
+  
+  // Add your brand colors
+  "brand-purple": "280 100% 60%",
+  "brand-orange": "25 100% 55%", 
+  "brand-teal": "180 100% 45%",
+  
+  // Automatic shade variants will be generated:
+  // brand-purple-50, brand-purple-100, ..., brand-purple-950
+};
+`}
+/>
+
+### Using Custom Tokens
+
+Once added, your tokens are immediately available:
+
+<div style={{ display: 'flex', gap: '0.5rem', margin: '1rem 0' }}>
+  <div style={{
+    background: 'hsl(280 100% 60%)',
+    color: 'white',
+    padding: '0.5rem 1rem',
+    borderRadius: '0.25rem',
+    fontSize: '0.875rem'
+  }}>
+    brand-purple
+  </div>
+  <div style={{
+    background: 'hsl(280 100% 85%)',
+    color: 'hsl(280 100% 20%)',
+    padding: '0.5rem 1rem',
+    borderRadius: '0.25rem',
+    fontSize: '0.875rem'
+  }}>
+    brand-purple-100
+  </div>
+  <div style={{
+    background: 'hsl(280 100% 40%)',
+    color: 'white',
+    padding: '0.5rem 1rem',
+    borderRadius: '0.25rem',
+    fontSize: '0.875rem'
+  }}>
+    brand-purple-700
+  </div>
+</div>
+
+<Source
+  language="tsx"
+  code={`
+// Tailwind classes
+<div className="bg-brand-purple-100 text-brand-purple-900">
+  Light purple background
+</div>
+
+// CSS variables
+<div style={{ background: 'hsl(var(--brand-purple))' }}>
+  Direct token usage
+</div>
+`}
+/>
+
+## 🏗️ Token Architecture
+
+<div style={{ 
+  background: 'hsl(var(--muted))', 
+  padding: '1rem', 
+  borderRadius: '0.5rem',
+  margin: '1.5rem 0' 
+}}>
+
+### File Structure
+```
+packages/design-tokens/src/
+├── core/
+│   ├── tokens.ts          # Core token definitions
+│   └── themes.ts          # Theme variations
+├── platforms/
+│   ├── css.ts            # CSS custom properties
+│   ├── tailwind.ts       # Tailwind theme config
+│   └── javascript.ts     # JS/TS exports
+└── index.ts              # Main exports
+```
+
+### Build Process
+1. **Token Definition**: Define in TypeScript
+2. **Validation**: HSL format and completeness checking  
+3. **Generation**: Create platform-specific outputs
+4. **Distribution**: Auto-copy to consuming packages
+
+</div>
+
+## 📚 Best Practices
+
+<div style={{ 
+  display: 'grid',
+  gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+  gap: '1rem',
+  margin: '1.5rem 0'
+}}>
+  <div style={{ 
+    background: 'hsl(var(--success) / 0.1)', 
+    border: '1px solid hsl(var(--success))',
+    padding: '1rem', 
+    borderRadius: '0.5rem' 
+  }}>
+    <h4 style={{ color: 'hsl(var(--success))', marginBottom: '0.5rem' }}>✅ Do</h4>
+    <ul style={{ margin: 0, paddingLeft: '1rem' }}>
+      <li>Use semantic names (primary, not blue)</li>
+      <li>Follow HSL format for colors</li>
+      <li>Test tokens in light/dark modes</li>
+      <li>Use shade variants for nuanced colors</li>
+    </ul>
+  </div>
+  <div style={{ 
+    background: 'hsl(var(--destructive) / 0.1)', 
+    border: '1px solid hsl(var(--destructive))',
+    padding: '1rem', 
+    borderRadius: '0.5rem' 
+  }}>
+    <h4 style={{ color: 'hsl(var(--destructive))', marginBottom: '0.5rem' }}>❌ Don't</h4>
+    <ul style={{ margin: 0, paddingLeft: '1rem' }}>
+      <li>Hardcode colors in components</li>
+      <li>Skip validation when adding tokens</li>
+      <li>Use inconsistent naming patterns</li>
+      <li>Modify generated files directly</li>
+    </ul>
+  </div>
+</div>
+
+## 🚀 Next Steps
+
+- **[Theming Guide](/?path=/docs/foundation-theming-customization--docs)**: Learn how to create custom themes
+- **[Usage Examples](/?path=/docs/introduction-usage--docs)**: See tokens in action
+- **[Component Stories](/?path=/docs/ui-button--default)**: Explore token usage in components

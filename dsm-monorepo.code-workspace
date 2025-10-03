@@ -1,0 +1,140 @@
+{
+  "folders": [
+    {
+      "name": "🏠 Root",
+      "path": "."
+    },
+    {
+      "name": "📦 React Components",
+      "path": "./packages/react-components"
+    },
+    {
+      "name": "🎨 Demo App",
+      "path": "./apps/demo"
+    }
+  ],
+  "settings": {
+    // 🚀 Performance & File Watching
+    "files.watcherExclude": {
+      "**/node_modules/**": true,
+      "**/.git/**": true,
+      "**/dist/**": true,
+      "**/.next/**": true,
+      "**/coverage/**": true
+    },
+    "search.exclude": {
+      "**/node_modules": true,
+      "**/dist": true,
+      "**/.next": true,
+      "**/coverage": true
+    },
+    
+    // 🎯 TypeScript & IntelliSense
+    "typescript.preferences.preferTypeOnlyAutoImports": true,
+    "typescript.suggest.autoImports": true,
+    "typescript.preferences.includePackageJsonAutoImports": "auto",
+    "typescript.workspaceSymbols.scope": "allOpenProjects",
+    "typescript.suggest.completeFunctionCalls": true,
+    
+    // 📁 File Explorer
+    "explorer.compactFolders": false,
+    "explorer.fileNesting.enabled": true,
+    "explorer.fileNesting.patterns": {
+      "package.json": "package-lock.json,pnpm-lock.yaml,yarn.lock,bun.lockb",
+      "tsconfig.json": "tsconfig.*.json",
+      "tailwind.config.js": "tailwind.config.ts,postcss.config.js,postcss.config.ts",
+      "next.config.js": "next.config.ts,next-env.d.ts",
+      "README.md": "README.*,CHANGELOG.*,LICENSE.*"
+    },
+    
+    // 🎨 Editor
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+      "source.fixAll.eslint": "explicit",
+      "source.organizeImports": "explicit"
+    },
+    "editor.rulers": [80, 120],
+    "editor.minimap.enabled": false,
+    "editor.bracketPairColorization.enabled": true,
+    "editor.guides.bracketPairs": true,
+    
+    // 🔧 Monorepo Specific
+    "npm.packageManager": "pnpm",
+    "npm.exclude": "**/apps/**",
+    "eslint.workingDirectories": [
+      "./packages/react-components",
+      "./apps/demo"
+    ],
+    
+    // 🎯 Auto-save & Git
+    "files.autoSave": "onFocusChange",
+    "git.autofetch": true,
+    "git.enableSmartCommit": true,
+    "git.confirmSync": false,
+    
+    // 📦 Extension Settings
+    "versionlens.suggestions.showVersionLensesAtStartup": true,
+    "versionlens.suggestions.showPrerelease": false,
+    
+    // 🎨 UI Customization
+    "workbench.colorCustomizations": {
+      "titleBar.activeBackground": "#2563eb",
+      "titleBar.activeForeground": "#ffffff",
+      "statusBar.background": "#1e40af",
+      "statusBar.foreground": "#ffffff"
+    },
+    
+    // 🚨 Problem Matcher
+    "problems.decorations.enabled": true,
+    "problems.showCurrentInStatus": true,
+    
+    // 📝 Terminal
+    "terminal.integrated.defaultProfile.windows": "PowerShell",
+    "terminal.integrated.enableMultiLinePasteWarning": "never"
+  },
+  "extensions": {
+    "recommendations": [
+      "folke.vscode-monorepo-workspace",
+      "vercel.turbo-vsc", 
+      "idered.npm",
+      "jacano.vscode-pnpm",
+      "pflannery.vscode-versionlens",
+      "pmneo.tsimporter",
+      "bradlc.vscode-tailwindcss",
+      "esbenp.prettier-vscode",
+      "dbaeumer.vscode-eslint",
+      "ms-vscode.vscode-typescript-next"
+    ]
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "🚀 Start Everything",
+        "dependsOrder": "parallel",
+        "dependsOn": ["📦 Build Components", "🎨 Start Demo"]
+      },
+      {
+        "label": "📦 Build Components",
+        "type": "shell",
+        "command": "pnpm",
+        "args": ["--filter", "@component4/react-components", "build"],
+        "group": "build",
+        "options": {
+          "cwd": "${workspaceFolder}"
+        }
+      },
+      {
+        "label": "🎨 Start Demo",
+        "type": "shell", 
+        "command": "pnpm",
+        "args": ["--filter", "demo", "dev"],
+        "group": "build",
+        "isBackground": true,
+        "options": {
+          "cwd": "${workspaceFolder}"
+        }
+      }
+    ]
+  }
+}

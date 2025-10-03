@@ -1,0 +1,44 @@
+/* shadcn/ui animation utilities */
+@layer utilities {
+  .fade-in-0 { animation: fadeIn 0.2s ease-in; }
+  .fade-out-0 { animation: fadeOut 0.2s ease-out; }
+  .zoom-in-95 { animation: zoomIn95 0.2s ease-in; }
+  .zoom-out-95 { animation: zoomOut95 0.2s ease-out; }
+  .slide-in-from-top-2 { animation: slideInFromTop2 0.2s ease-in; }
+  .slide-in-from-bottom-2 { animation: slideInFromBottom2 0.2s ease-in; }
+  .slide-in-from-left-2 { animation: slideInFromLeft2 0.2s ease-in; }
+  .slide-in-from-right-2 { animation: slideInFromRight2 0.2s ease-in; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes zoomIn95 {
+  from { transform: scale(.95); }
+  to { transform: scale(1); }
+}
+@keyframes zoomOut95 {
+  from { transform: scale(1); }
+  to { transform: scale(.95); }
+}
+@keyframes slideInFromTop2 {
+  from { transform: translateY(-0.5rem); }
+  to { transform: translateY(0); }
+}
+@keyframes slideInFromBottom2 {
+  from { transform: translateY(0.5rem); }
+  to { transform: translateY(0); }
+}
+@keyframes slideInFromLeft2 {
+  from { transform: translateX(-0.5rem); }
+  to { transform: translateX(0); }
+}
+@keyframes slideInFromRight2 {
+  from { transform: translateX(0.5rem); }
+  to { transform: translateX(0); }
+}

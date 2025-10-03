@@ -1,0 +1,32 @@
+[
+  {
+    "key": "ctrl+shift+d",
+    "command": "workbench.action.tasks.runTask",
+    "args": "dev"
+  },
+  {
+    "key": "ctrl+shift+b",
+    "command": "workbench.action.tasks.runTask", 
+    "args": "build"
+  },
+  {
+    "key": "ctrl+alt+d",
+    "command": "npm-script.run",
+    "args": "demo"
+  },
+  {
+    "key": "ctrl+alt+c", 
+    "command": "npm-script.run",
+    "args": "components"
+  },
+  {
+    "key": "ctrl+alt+w",
+    "command": "npm-script.run", 
+    "args": "watch"
+  },
+  {
+    "key": "ctrl+alt+s",
+    "command": "workbench.action.tasks.runTask",
+    "args": "📚 Storybook"
+  }
+]

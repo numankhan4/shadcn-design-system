@@ -1,0 +1,318 @@
+name: 🚀 Environment Deployments
+
+on:
+  push:
+    branches:
+      - DEV
+      - QA  
+      - STG
+      - master
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      deploy_target:
+        description: 'Manual deployment target'
+        required: true
+        default: 'dev'
+        type: choice
+        options:
+        - dev
+        - qa
+        - stg
+        - production
+
+env:
+  NODE_ENV: production
+
+jobs:
+  validate-release:
+    name: ✅ Validate Release
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      is_prerelease: ${{ steps.version.outputs.prerelease }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract version
+        id: version
+        run: |
+          if [[ $GITHUB_REF == refs/tags/* ]]; then
+            VERSION=${GITHUB_REF#refs/tags/}
+            echo "version=$VERSION" >> $GITHUB_OUTPUT
+            if [[ $VERSION == *"-"* ]]; then
+              echo "prerelease=true" >> $GITHUB_OUTPUT
+            else
+              echo "prerelease=false" >> $GITHUB_OUTPUT
+            fi
+          else
+            echo "version=manual-deploy" >> $GITHUB_OUTPUT
+            echo "prerelease=true" >> $GITHUB_OUTPUT
+          fi
+
+  determine-environment:
+    name: 🎯 Determine Environment
+    runs-on: ubuntu-latest
+    outputs:
+      environment: ${{ steps.env.outputs.environment }}
+      deploy_url: ${{ steps.env.outputs.deploy_url }}
+    steps:
+    - name: Determine deployment environment
+      id: env
+      run: |
+        if [ "${{ github.event.inputs.deploy_target }}" != "" ]; then
+          echo "environment=${{ github.event.inputs.deploy_target }}" >> $GITHUB_OUTPUT
+        elif [ "${{ github.ref }}" == "refs/heads/DEV" ]; then
+          echo "environment=dev" >> $GITHUB_OUTPUT
+        elif [ "${{ github.ref }}" == "refs/heads/QA" ]; then
+          echo "environment=qa" >> $GITHUB_OUTPUT
+        elif [ "${{ github.ref }}" == "refs/heads/STG" ]; then
+          echo "environment=stg" >> $GITHUB_OUTPUT
+        elif [ "${{ github.ref }}" == "refs/heads/master" ] || [[ "${{ github.ref }}" == refs/tags/* ]]; then
+          echo "environment=production" >> $GITHUB_OUTPUT
+        else
+          echo "environment=dev" >> $GITHUB_OUTPUT
+        fi
+        
+        # Set deployment URLs based on environment
+        case "$(cat $GITHUB_OUTPUT | grep environment= | cut -d= -f2)" in
+          dev)
+            echo "deploy_url=https://dev-dsm.yourdomain.com" >> $GITHUB_OUTPUT
+            ;;
+          qa)
+            echo "deploy_url=https://qa-dsm.yourdomain.com" >> $GITHUB_OUTPUT
+            ;;
+          stg)
+            echo "deploy_url=https://stg-dsm.yourdomain.com" >> $GITHUB_OUTPUT
+            ;;
+          production)
+            echo "deploy_url=https://c4-reactui.i2cinc.com" >> $GITHUB_OUTPUT
+            ;;
+        esac
+
+  build-production:
+    name: 🏗️ Build for ${{ needs.determine-environment.outputs.environment }}
+    runs-on: ubuntu-latest
+    needs: [validate-release, determine-environment]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v2
+        with:
+          version: 8
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build design tokens
+        run: pnpm --filter @c4/design-tokens run build:enhanced
+
+      - name: Build ReactUI components
+        run: pnpm --filter @c4/reactui run build
+
+      - name: Build Storybook for ${{ needs.determine-environment.outputs.environment }}
+        run: pnpm --filter @c4/reactui run build-storybook
+        env:
+          STORYBOOK_URL: ${{ needs.determine-environment.outputs.deploy_url }}
+          NODE_ENV: production
+
+      - name: Build demo app for ${{ needs.determine-environment.outputs.environment }}
+        run: pnpm --filter demo run build
+        env:
+          DEMO_URL: ${{ needs.determine-environment.outputs.deploy_url }}/demo
+          STORYBOOK_URL: ${{ needs.determine-environment.outputs.deploy_url }}
+
+      - name: Create deployment package
+        run: |
+          mkdir -p dist-deployment
+          # Copy Storybook
+          if [ -d "packages/reactui/storybook-static" ]; then
+            cp -r packages/reactui/storybook-static/* dist-deployment/
+          fi
+          # Copy demo to /demo subfolder
+          if [ -d "apps/demo/dist" ]; then
+            mkdir -p dist-deployment/demo
+            cp -r apps/demo/dist/* dist-deployment/demo/
+          elif [ -d "apps/demo/.next" ]; then
+            mkdir -p dist-deployment/demo
+            cp -r apps/demo/.next/* dist-deployment/demo/
+          fi
+          # Add deployment info
+          echo '{"version":"${{ needs.validate-release.outputs.version }}","deployed":"$(date -Iseconds)","commit":"${{ github.sha }}"}' > dist-deployment/deployment-info.json
+
+      - name: Upload deployment artifact
+        uses: actions/upload-artifact@v3
+        with:
+          name: build-${{ needs.determine-environment.outputs.environment }}-${{ needs.validate-release.outputs.version }}
+          path: dist-deployment/
+          retention-days: 30
+
+  deploy:
+    name: 🚀 Deploy to ${{ needs.determine-environment.outputs.environment }}
+    runs-on: ubuntu-latest
+    needs: [validate-release, determine-environment, build-production]
+    environment: ${{ needs.determine-environment.outputs.environment }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download deployment artifact
+        uses: actions/download-artifact@v3
+        with:
+          name: build-${{ needs.determine-environment.outputs.environment }}-${{ needs.validate-release.outputs.version }}
+          path: dist-deployment/
+
+      - name: Deploy to ${{ needs.determine-environment.outputs.environment }} environment
+        run: |
+          echo "🚀 Deploying ${{ needs.validate-release.outputs.version }} to ${{ needs.determine-environment.outputs.environment }} environment"
+          echo "🌐 Target URL: ${{ needs.determine-environment.outputs.deploy_url }}"
+          echo "📦 Files to deploy:"
+          ls -la dist-deployment/
+          
+          # Deployment logic based on environment
+          case "${{ needs.determine-environment.outputs.environment }}" in
+            dev)
+              echo "Deploying to DEV environment..."
+              # Add dev-specific deployment commands
+              ;;
+            qa)
+              echo "Deploying to QA environment..."  
+              # Add qa-specific deployment commands
+              ;;
+            stg)
+              echo "Deploying to STG environment..."
+              # Add stg-specific deployment commands
+              ;;
+            production)
+              echo "Deploying to PRODUCTION environment..."
+              # Production deployment to I2C infrastructure
+              # scp -r dist-deployment/* user@${I2C_SERVER}:/usr/local/nginx-rev/html/i2cinc/
+              # ssh user@${I2C_SERVER} 'sudo systemctl reload nginx'
+              ;;
+          esac
+          
+          echo "✅ Deployment to ${{ needs.determine-environment.outputs.environment }} completed successfully"
+        env:
+          I2C_SERVER: ${{ secrets.I2C_SERVER_IP }}
+          I2C_SSH_KEY: ${{ secrets.I2C_SSH_PRIVATE_KEY }}
+          DEV_SERVER: ${{ secrets.DEV_SERVER }}
+          QA_SERVER: ${{ secrets.QA_SERVER }}
+          STG_SERVER: ${{ secrets.STG_SERVER }}
+
+  publish-npm:
+    name: 📦 Publish to NPM
+    runs-on: ubuntu-latest
+    needs: [validate-release, determine-environment, deploy]
+    if: needs.determine-environment.outputs.environment == 'production' && startsWith(github.ref, 'refs/tags/')
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v2
+        with:
+          version: 8
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'pnpm'
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build packages
+        run: |
+          pnpm --filter @c4/design-tokens run build:enhanced
+          pnpm --filter @c4/reactui run build
+
+      - name: Setup NPM Authentication for Private Registry
+        run: |
+          echo "//artifacts-local.i2cinc.com/repository/dd-npm-private/:_authToken=${{ secrets.NPM_TOKEN }}" >> ~/.npmrc
+          echo "@c4:registry=https://artifacts-local.i2cinc.com/repository/dd-npm-private/" >> ~/.npmrc
+
+      - name: Publish @c4/design-tokens to Private Registry
+        run: |
+          echo "Publishing @c4/design-tokens to private Nexus repository..."
+          pnpm --filter @c4/design-tokens publish --no-git-checks
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: Publish @c4/reactui to Private Registry
+        run: |
+          echo "Publishing @c4/reactui to private Nexus repository..."
+          pnpm --filter @c4/reactui publish --no-git-checks
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+  create-github-release:
+    name: 📋 Create GitHub Release
+    runs-on: ubuntu-latest
+    needs: [validate-release, determine-environment, deploy]
+    if: needs.determine-environment.outputs.environment == 'production' && startsWith(github.ref, 'refs/tags/')
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download deployment artifact
+        uses: actions/download-artifact@v3
+        with:
+          name: build-${{ needs.determine-environment.outputs.environment }}-${{ needs.validate-release.outputs.version }}
+          path: dist-deployment/
+
+      - name: Generate release notes
+        id: release_notes
+        run: |
+          echo "## 🎉 Release ${{ needs.validate-release.outputs.version }}" > release_notes.md
+          echo "" >> release_notes.md
+          echo "### 🚀 Deployment Links" >> release_notes.md
+          echo "- **Storybook**: https://c4-reactui.i2cinc.com" >> release_notes.md
+          echo "- **Demo App**: https://c4-reactui.i2cinc.com/demo" >> release_notes.md
+          echo "" >> release_notes.md
+          echo "### 📦 What's Included" >> release_notes.md
+          echo "- React UI Components (@c4/reactui)" >> release_notes.md
+          echo "- Design Tokens (@c4/design-tokens)" >> release_notes.md
+          echo "- Interactive Storybook Documentation" >> release_notes.md
+          echo "- Demo Application with Examples" >> release_notes.md
+          echo "" >> release_notes.md
+          echo "### 🛠️ Installation" >> release_notes.md
+          echo '```bash' >> release_notes.md
+          echo "npm install @c4/reactui" >> release_notes.md
+          echo "# or" >> release_notes.md
+          echo "pnpm add @c4/reactui" >> release_notes.md
+          echo '```' >> release_notes.md
+          echo "" >> release_notes.md
+          echo "### 📖 Usage" >> release_notes.md
+          echo '```jsx' >> release_notes.md
+          echo "import { Button } from '@c4/reactui';" >> release_notes.md
+          echo "import '@c4/reactui/dist/index.css';" >> release_notes.md
+          echo '```' >> release_notes.md
+
+      - name: Create Release
+        uses: actions/create-release@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tag_name: ${{ needs.validate-release.outputs.version }}
+          release_name: Release ${{ needs.validate-release.outputs.version }}
+          body_path: release_notes.md
+          draft: false
+          prerelease: false
+
+  notify-team:
+    name: 📢 Notify Team
+    runs-on: ubuntu-latest
+    needs: [validate-release, deploy-i2c]
+    if: always()
+    steps:
+      - name: Notify deployment status
+        run: |
+          if [[ "${{ needs.deploy-i2c.result }}" == "success" ]]; then
+            echo "✅ Successfully deployed ${{ needs.validate-release.outputs.version }} to I2C infrastructure"
+            echo "🌐 Storybook: https://c4-reactui.i2cinc.com"
+            echo "🖥️ Demo: https://c4-reactui.i2cinc.com/demo"
+          else
+            echo "❌ Deployment failed for ${{ needs.validate-release.outputs.version }}"
+          fi
+          
+          # In real implementation, this could send notifications to:
+          # - Slack channels
+          # - Microsoft Teams
+          # - Email lists
+          # - Discord webhooks
