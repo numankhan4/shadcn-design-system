@@ -1,0 +1,40 @@
+# NPM Registry Configuration for @c4 Design System
+# This file configures npm/pnpm to use different registries for different scopes
+
+# =============================================================================
+# DEFAULT REGISTRY (Public NPM)
+# =============================================================================
+# All public packages (React, TypeScript, etc.) will be downloaded from npm
+registry=https://registry.npmjs.org/
+
+# =============================================================================
+# PRIVATE REGISTRY (@c4 scope)
+# =============================================================================
+# All @c4 scoped packages will use your private Nexus repository
+@c4:registry=https://artifacts-local.i2cinc.com/repository/dd-npm-private/
+
+# Authentication token for private registry
+# NOTE: In production, use environment variable or .npmrc in user directory
+//artifacts-local.i2cinc.com/repository/dd-npm-private/:_authToken=NpmToken.945d27da-49a1-34da-99f2-ab9274372824
+
+# =============================================================================
+# SECURITY & PUBLISHING CONFIGURATION
+# =============================================================================
+# Always authenticate when publishing
+//artifacts-local.i2cinc.com/repository/dd-npm-private/:always-auth=true
+
+# Use HTTPS for security
+//artifacts-local.i2cinc.com/repository/dd-npm-private/:_auth=
+strict-ssl=true
+
+# =============================================================================
+# PNPM SPECIFIC CONFIGURATION
+# =============================================================================
+# Workspace configuration (existing)
+shamefully-hoist=true
+enable-pre-post-scripts=true
+
+# Registry configuration
+# Ensure pnpm respects scoped registries
+prefer-frozen-lockfile=true
+auto-install-peers=true

@@ -1,0 +1,39 @@
+# Default reviewers for different areas of the codebase
+# Syntax: path @username @team
+
+# Global fallback reviewers (design system leads)
+* @design-system-leads @component-architects
+
+# Component Library
+packages/reactui/src/components/ @component-developers @ui-designers @accessibility-experts
+packages/reactui/src/hooks/ @component-developers @react-specialists
+
+# Design Tokens
+packages/design-tokens/ @token-maintainers @ui-designers @brand-team
+
+# Storybook Documentation
+packages/reactui/src/stories/ @documentation-team @component-developers
+packages/reactui/.storybook/ @storybook-maintainers
+
+# Demo Application
+apps/demo/ @demo-maintainers @product-managers
+
+# Infrastructure & Build
+scripts/ @build-engineers @devops-team
+.github/ @devops-team @ci-maintainers
+package.json @dependency-managers
+pnpm-lock.yaml @dependency-managers
+
+# Documentation
+*.md @documentation-team @technical-writers
+THEMING.md @ui-designers @token-maintainers
+GIT_WORKFLOW.md @team-leads @process-owners
+
+# Configuration Files
+tailwind.config.js @ui-designers @component-developers
+tsconfig*.json @typescript-experts
+.eslintrc* @code-quality-team
+
+# Deployment & Release
+scripts/deploy-* @devops-team @release-managers
+ENVIRONMENT_CONFIG.md @devops-team @infrastructure-team

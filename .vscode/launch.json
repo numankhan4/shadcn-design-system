@@ -1,0 +1,44 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "🎨 Debug Demo App",
+      "type": "node",
+      "request": "launch",
+      "cwd": "${workspaceFolder}/apps/demo",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["dev"],
+      "skipFiles": ["<node_internals>/**"],
+      "env": {
+        "NODE_ENV": "development"
+      },
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "📦 Debug Components Build",
+      "type": "node", 
+      "request": "launch",
+      "cwd": "${workspaceFolder}/packages/react-components",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["build"],
+      "skipFiles": ["<node_internals>/**"],
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "🚀 Debug Full Build",
+      "type": "node",
+      "request": "launch", 
+      "cwd": "${workspaceFolder}",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["build"],
+      "skipFiles": ["<node_internals>/**"],
+      "console": "integratedTerminal"
+    }
+  ],
+  "compounds": [
+    {
+      "name": "🔥 Debug Everything",
+      "configurations": ["📦 Debug Components Build", "🎨 Debug Demo App"]
+    }
+  ]
+}

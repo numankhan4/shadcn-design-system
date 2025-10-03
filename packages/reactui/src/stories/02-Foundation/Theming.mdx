@@ -1,0 +1,254 @@
+import { Canvas, Meta, Source, Story } from '@storybook/blocks';
+import { Button } from '../../components/ui/button';
+
+<Meta title="Foundation/Theming & Customization" />
+
+# 🎨 Theming & Customization
+
+Component4 Design System is fully **design-token driven**. All colors, spacing, typography, and other design properties are defined centrally and can be easily customized for your brand.
+
+## 🏗️ How it works
+
+<div style={{ 
+  background: 'hsl(var(--muted))', 
+  padding: '1.5rem', 
+  borderRadius: '0.5rem', 
+  margin: '1rem 0' 
+}}>
+
+1. **Design tokens** are defined in `@c4/design-tokens` package with TypeScript support
+2. The package **automatically generates** CSS variables and Tailwind theme configuration
+3. Components use CSS variables for all styles (e.g., `background: hsl(var(--primary))`)
+4. You can **override variables** at any level for complete customization
+
+</div>
+
+## 🎯 Quick Customization
+
+### Method 1: CSS Variable Override
+
+The simplest way to customize colors is by overriding CSS variables:
+
+<Source
+  language="css"
+  code={`
+/* Override the primary color globally */
+:root {
+  --primary: 142.1 76.2% 36.3%; /* Green theme */
+}
+
+/* Create a brand-specific theme */
+[data-theme="brand"] {
+  --primary: 45 93% 58%; /* Yellow theme */
+  --secondary: 280 100% 60%; /* Purple theme */
+}
+`}
+/>
+
+### Method 2: Tailwind Arbitrary Values
+
+Use Tailwind's arbitrary value syntax to reference tokens directly:
+
+<Source
+  language="tsx"
+  code={`
+// Reference tokens directly
+<Button className="bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))]">
+  Custom Button
+</Button>
+
+// Or use semantic classes (automatically mapped)
+<Button className="bg-primary text-primary-foreground">
+  Semantic Button
+</Button>
+`}
+/>
+
+## 🎨 Live Theme Examples
+
+### Default Theme
+<div style={{ padding: '1rem', border: '1px solid hsl(var(--border))', borderRadius: '0.5rem', marginBottom: '1rem' }}>
+  <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '1rem' }}>
+    <Button>Primary Button</Button>
+    <Button variant="secondary">Secondary</Button>
+    <Button variant="outline">Outline</Button>
+  </div>
+  <div style={{ display: 'flex', gap: '0.5rem', fontSize: '0.875rem' }}>
+    <div style={{ 
+      background: 'hsl(var(--primary))', 
+      color: 'hsl(var(--primary-foreground))',
+      padding: '0.5rem',
+      borderRadius: '0.25rem',
+      minWidth: '60px',
+      textAlign: 'center'
+    }}>Primary</div>
+    <div style={{ 
+      background: 'hsl(var(--secondary))', 
+      color: 'hsl(var(--secondary-foreground))',
+      padding: '0.5rem',
+      borderRadius: '0.25rem',
+      minWidth: '60px',
+      textAlign: 'center'
+    }}>Secondary</div>
+    <div style={{ 
+      background: 'hsl(var(--accent))', 
+      color: 'hsl(var(--accent-foreground))',
+      padding: '0.5rem',
+      borderRadius: '0.25rem',
+      minWidth: '60px',
+      textAlign: 'center'
+    }}>Accent</div>
+  </div>
+</div>
+
+### Brand Theme Example
+<div 
+  data-theme="brand" 
+  style={{ 
+    padding: '1rem', 
+    border: '1px solid hsl(var(--border))', 
+    borderRadius: '0.5rem',
+    '--primary': '45 93% 58%',
+    '--secondary': '280 100% 70%',
+    '--accent': '142.1 76.2% 36.3%'
+  }}
+>
+  <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '1rem' }}>
+    <Button>Primary Button</Button>
+    <Button variant="secondary">Secondary</Button>
+    <Button variant="outline">Outline</Button>
+  </div>
+  <div style={{ display: 'flex', gap: '0.5rem', fontSize: '0.875rem' }}>
+    <div style={{ 
+      background: 'hsl(var(--primary))', 
+      color: 'hsl(var(--primary-foreground))',
+      padding: '0.5rem',
+      borderRadius: '0.25rem',
+      minWidth: '60px',
+      textAlign: 'center'
+    }}>Primary</div>
+    <div style={{ 
+      background: 'hsl(var(--secondary))', 
+      color: 'hsl(var(--secondary-foreground))',
+      padding: '0.5rem',
+      borderRadius: '0.25rem',
+      minWidth: '60px',
+      textAlign: 'center'
+    }}>Secondary</div>
+    <div style={{ 
+      background: 'hsl(var(--accent))', 
+      color: 'hsl(var(--accent-foreground))',
+      padding: '0.5rem',
+      borderRadius: '0.25rem',
+      minWidth: '60px',
+      textAlign: 'center'
+    }}>Accent</div>
+  </div>
+</div>
+
+## 🔧 Advanced Customization
+
+### Updating Design Tokens
+
+To make permanent changes to the design system:
+
+1. **Edit tokens**: Update `packages/design-tokens/src/tokens.ts`
+2. **Build tokens**: Run `npm run build:enhanced` in the design-tokens package
+3. **Rebuild components**: The components will automatically use the new tokens
+
+<Source
+  language="typescript"
+  code={`
+// packages/design-tokens/src/tokens.ts
+export const tokens = {
+  // Update existing tokens
+  primary: "142.1 76.2% 36.3%", // Green instead of blue
+  
+  // Add new brand tokens
+  "brand-primary": "45 93% 58%",
+  "brand-secondary": "280 100% 70%",
+  
+  // All tokens automatically generate shade variants
+  // brand-primary-50, brand-primary-100, etc.
+}
+`}
+/>
+
+### Component-Level Theming
+
+Apply themes to specific component instances:
+
+<Source
+  language="tsx"
+  code={`
+// Inline style override
+<Button 
+  style={{ 
+    '--primary': '220 70% 50%',
+    backgroundColor: 'hsl(var(--primary))'
+  }}
+>
+  Custom Themed Button
+</Button>
+
+// CSS class override
+<div className="dark-theme">
+  <Button>Dark Theme Button</Button>
+</div>
+`}
+/>
+
+## 🌈 Color System
+
+The design system uses **HSL color format** with space-separated values for maximum flexibility:
+
+- **Format**: `H S% L%` (e.g., `221.2 83.2% 53.3%`)
+- **Usage**: `hsl(var(--primary))` in CSS
+- **Benefits**: Easy to manipulate lightness/saturation programmatically
+
+### Automatic Shade Generation
+
+Every color token automatically generates shade variants:
+
+<div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(60px, 1fr))', gap: '0.5rem', margin: '1rem 0' }}>
+  {[50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950].map(shade => (
+    <div key={shade} style={{
+      background: `hsl(var(--primary) / ${1 - (shade - 50) / 1000})`,
+      padding: '0.5rem',
+      borderRadius: '0.25rem',
+      textAlign: 'center',
+      fontSize: '0.75rem',
+      color: shade > 500 ? 'white' : 'black'
+    }}>
+      {shade}
+    </div>
+  ))}
+</div>
+
+## 🚀 Best Practices
+
+<div style={{ 
+  background: 'hsl(var(--muted))', 
+  padding: '1rem', 
+  borderRadius: '0.5rem',
+  margin: '1rem 0' 
+}}>
+
+### ✅ Do's
+- Use semantic color names (`primary`, `secondary`) instead of literal colors (`blue`, `red`)
+- Override CSS variables for runtime theming
+- Use the design-tokens package for permanent changes
+- Test themes with all component variants
+
+### ❌ Don'ts
+- Don't hardcode colors in component styles
+- Avoid modifying component CSS directly
+- Don't skip testing dark/light mode compatibility
+
+</div>
+
+## 📚 Next Steps
+
+- **[Usage Guide](/?path=/docs/introduction-usage--docs)**: Learn how to use components
+- **[Design Tokens](/?path=/docs/foundation-design-tokens--docs)**: Explore all available tokens
+- **[Examples](/?path=/docs/examples-theme-examples--docs)**: See more theming examples

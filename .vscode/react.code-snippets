@@ -1,0 +1,47 @@
+{
+  "React Component with Props": {
+    "prefix": "rcp",
+    "body": [
+      "import React from 'react';",
+      "",
+      "export interface ${1:ComponentName}Props {",
+      "  ${2:prop}: ${3:string};",
+      "}",
+      "",
+      "export const ${1:ComponentName}: React.FC<${1:ComponentName}Props> = ({ ${2:prop} }) => {",
+      "  return (",
+      "    <div>",
+      "      $0",
+      "    </div>",
+      "  );",
+      "};",
+      "",
+      "export default ${1:ComponentName};"
+    ],
+    "description": "Create a React component with TypeScript props"
+  },
+  "Monorepo Package Import": {
+    "prefix": "mpi",
+    "body": [
+      "import { $2 } from '@component4/react-components';"
+    ],
+    "description": "Import from the react-components package"
+  },
+  "PNPM Script": {
+    "prefix": "pnpm",
+    "body": [
+      "\"${1:script-name}\": \"${2:command}\""
+    ],
+    "description": "Add a new pnpm script"
+  },
+  "Turbo Task": {
+    "prefix": "turbo",
+    "body": [
+      "\"${1:task-name}\": {",
+      "  \"dependsOn\": [\"^${2:dependency}\"],",
+      "  \"outputs\": [\"${3:dist/**}\"]",
+      "}"
+    ],
+    "description": "Add a new turbo task configuration"
+  }
+}

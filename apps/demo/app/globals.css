@@ -1,0 +1,147 @@
+@import '@c4/reactui/dist/index.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 
+ * Demo App Theme Customizations
+ * DSM provides defaults, this app overrides specific colors for branding
+ */
+:root {
+  /* Override DSM defaults with demo app brand colors */
+  /* --primary: 200 100% 70%;            
+  --brand-primary: 280 100% 70%;       
+  --brand-accent: 45 100% 60%;         
+  --success: 120 60% 50%;                */
+  
+  /* Keep DSM defaults for other colors by not defining them here */
+}
+
+/* App-level custom overrides */
+:root {
+  /* Custom brand colors that override DSM */
+  --app-brand-primary: #ff6b35;
+  --app-brand-primary-hover: #ff5722;
+  --app-brand-secondary: #4ecdc4;
+  --app-brand-accent: #45b7d1;
+  
+  /* Custom app-specific design tokens */
+  --app-border-radius: 12px;
+  --app-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  --app-gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --app-gradient-secondary: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  --app-gradient-accent: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+
+/* Dark mode overrides */
+.dark {
+  --app-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+/* Custom keyframes for app-specific animations */
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 5px currentColor; }
+  50% { box-shadow: 0 0 20px currentColor, 0 0 30px currentColor; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-bg {
+  0%, 100% { background-color: rgba(255, 255, 255, 0.1); }
+  50% { background-color: rgba(255, 255, 255, 0.2); }
+}
+
+/* App-specific utility classes */
+@layer components {
+  .app-glow {
+    animation: glow 2s infinite;
+  }
+  
+  .app-float {
+    animation: float 3s ease-in-out infinite;
+  }
+  
+  .app-card {
+    @apply bg-white/80 backdrop-blur-sm rounded-[var(--app-border-radius)] shadow-[var(--app-shadow)];
+  }
+  
+  .app-glass {
+    @apply bg-white/10 backdrop-blur-md border border-white/20;
+  }
+  
+  .app-gradient-primary {
+    background: var(--app-gradient-primary);
+  }
+  
+  .app-gradient-secondary {
+    background: var(--app-gradient-secondary);
+  }
+  
+  .app-gradient-accent {
+    background: var(--app-gradient-accent);
+  }
+  
+  /* Custom button variations */
+  .btn-neon {
+    @apply bg-black border-2 border-green-400 text-green-400 hover:bg-green-400 hover:text-black transition-all duration-300;
+    box-shadow: 0 0 10px #4ade80;
+  }
+  
+  .btn-neon:hover {
+    box-shadow: 0 0 20px #4ade80, 0 0 30px #4ade80;
+  }
+  
+  .btn-glass {
+    @apply bg-white/10 backdrop-blur-sm border border-white/20 hover:bg-white/20 transition-all duration-300;
+  }
+  
+  .btn-gradient {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    @apply text-white border-0 hover:shadow-lg transform hover:scale-105 transition-all duration-300;
+  }
+  
+  /* Custom card variations */
+  .card-hover {
+    @apply transition-all duration-300 hover:shadow-xl hover:-translate-y-1;
+  }
+  
+  .card-glow {
+    @apply transition-all duration-300;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  }
+  
+  .card-glow:hover {
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1), 0 0 0 1px rgba(255, 255, 255, 0.1);
+  }
+}
+
+/* Custom scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary));
+}
+
+/* Selection styling */
+::selection {
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+}
+
+
