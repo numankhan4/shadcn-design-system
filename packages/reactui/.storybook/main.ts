@@ -6,7 +6,7 @@ import { dirname, join } from "node:path";
 const storyOrder = [
   'Introduction',
   'Design Tokens',
-  ['Design Tokens/Getting Started', 'Design Tokens/Color', 'Design Tokens/Typography', 'Design Tokens/Spacing'],
+  ['Design Tokens/Getting Started', 'Design Tokens/Brand Themes', 'Design Tokens/Color', 'Design Tokens/Typography', 'Design Tokens/Spacing'],
   'Components',
   ['Components/Basic', 'Components/Form', 'Components/Layout', 'Components/Navigation', 'Components/Feedback'],
   'Patterns',
@@ -38,7 +38,7 @@ const config: StorybookConfig = {
         order: [
           'Introduction',
           'Design Tokens',
-          ['Design Tokens/Getting Started', 'Design Tokens/Color', 'Design Tokens/Typography', 'Design Tokens/Spacing'],
+          ['Design Tokens/Getting Started', 'Design Tokens/Brand Themes', 'Design Tokens/Color', 'Design Tokens/Typography', 'Design Tokens/Spacing'],
           'Components',
           ['Components/Basic', 'Components/Form', 'Components/Layout', 'Components/Navigation', 'Components/Feedback'],
           'Patterns',

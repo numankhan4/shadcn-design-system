@@ -120,7 +120,132 @@ function App() {
 `}
 />
 
-## 🎛️ Theme Application
+## � Common Usage Patterns
+
+### Pattern 1: Zero Configuration (Simplest)
+
+<Source
+  language="tsx"
+  code={`
+// Just import and use - defaults work out of the box!
+import { Button } from '@c4/reactui';
+
+function App() {
+  return <Button>Click me</Button>; // Uses default light theme
+}
+`}
+/>
+
+### Pattern 2: Simple CSS Override
+
+<Source
+  language="css"
+  code={`
+/* your-app/globals.css */
+@import '@c4/reactui/dist/index.css';
+
+/* Override just your brand colors */
+:root {
+  --primary: 280 100% 70%;        /* Purple instead of blue */
+  --brand-primary: 280 100% 70%;  /* Match your brand */
+  --accent: 320 80% 60%;          /* Pink accent */
+}
+`}
+/>
+
+### Pattern 3: Full Theme Provider (Recommended)
+
+<Source
+  language="tsx"
+  code={`
+// app.tsx
+import { ThemeProvider, ThemeSwitcher } from '@c4/reactui';
+
+function App() {
+  return (
+    <ThemeProvider defaultTheme="light">
+      <header>
+        <ThemeSwitcher /> {/* Automatic theme switcher */}
+      </header>
+      <main>
+        <YourContent />
+      </main>
+    </ThemeProvider>
+  );
+}
+
+// any-component.tsx
+import { useTheme, Button } from '@c4/reactui';
+
+function MyComponent() {
+  const { currentTheme, setTheme } = useTheme();
+  
+  return (
+    <div>
+      <p>Current theme: {currentTheme}</p>
+      <Button onClick={() => setTheme('dark')}>
+        Switch to Dark
+      </Button>
+    </div>
+  );
+}
+`}
+/>
+
+### Pattern 4: Industry-Specific Themes
+
+<div style={{
+  background: 'hsl(var(--muted))',
+  padding: '1.5rem',
+  borderRadius: '0.5rem',
+  margin: '1.5rem 0'
+}}>
+
+#### Corporate Blue Theme
+
+<Source
+  language="css"
+  code={`
+:root {
+  --primary: 220 90% 56%;
+  --brand-primary: 220 90% 56%;
+  --brand-accent: 220 70% 70%;
+  --secondary: 210 40% 96%;
+}
+`}
+/>
+
+#### Healthcare Green Theme
+
+<Source
+  language="css"
+  code={`
+:root {
+  --primary: 142 76% 36%;
+  --brand-primary: 142 76% 36%;
+  --success: 142 76% 36%;
+  --accent: 160 60% 50%;
+}
+`}
+/>
+
+#### E-commerce Orange Theme
+
+<Source
+  language="css"
+  code={`
+:root {
+  --primary: 25 95% 53%;
+  --brand-primary: 25 95% 53%;
+  --brand-accent: 45 100% 60%;
+  --destructive: 0 85% 60%;
+}
+`}
+/>
+
+</div>
+
+## �🎛️ Theme Application
 
 ### Programmatic Theme Switching
 
@@ -344,7 +469,78 @@ module.exports = {
 `}
 />
 
-## 🔍 Troubleshooting
+## � CSS Variable Reference
+
+The design system provides these CSS variables for complete customization:
+
+<div style={{
+  background: 'hsl(var(--card))',
+  border: '1px solid hsl(var(--border))',
+  padding: '1.5rem',
+  borderRadius: '0.5rem',
+  margin: '1.5rem 0'
+}}>
+
+### Core Theme Colors
+
+<Source
+  language="css"
+  code={`
+/* Primary brand colors */
+--primary              /* Main brand color */
+--primary-foreground   /* Text on primary backgrounds */
+
+/* Secondary colors */
+--secondary            /* Secondary brand color */
+--secondary-foreground /* Text on secondary backgrounds */
+
+/* Background colors */
+--background          /* Page background */
+--foreground         /* Main text color */
+--muted             /* Muted backgrounds */
+--muted-foreground  /* Muted text */
+
+/* Accent colors */
+--accent            /* Accent color */
+--accent-foreground /* Text on accent backgrounds */
+`}
+/>
+
+### Semantic Colors
+
+<Source
+  language="css"
+  code={`
+/* State colors */
+--success           /* Success states */
+--warning          /* Warning states */
+--destructive      /* Error/danger states */
+--info            /* Information states */
+
+/* Interactive elements */
+--border          /* Border color */
+--input           /* Input background */
+--ring            /* Focus ring color */
+--card            /* Card background */
+--popover         /* Popover background */
+`}
+/>
+
+### Brand-Specific Variables
+
+<Source
+  language="css"
+  code={`
+/* Your brand colors (customizable) */
+--brand-primary     /* Primary brand color */
+--brand-secondary   /* Secondary brand color */
+--brand-accent      /* Brand accent color */
+`}
+/>
+
+</div>
+
+## �🔍 Troubleshooting
 
 ### Common Issues
 
