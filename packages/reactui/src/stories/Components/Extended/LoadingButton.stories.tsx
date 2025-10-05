@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react'
+import type { Meta, StoryObj } from '@storybook/react-vite'
 import { LoadingButton } from '../../../components/extended/LoadingButton';
 
 const meta: Meta<typeof LoadingButton> = {
