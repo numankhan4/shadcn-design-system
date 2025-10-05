@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react'
-import { AsyncButton, ExtendedButton, LoadingButton } from '../../components/extended'
-import { Button } from '../../components/ui/Button'
+import { AsyncButton, ExtendedButton, LoadingButton } from '../../../components/extended'
+import { Button } from '../../../components/ui/Button'
 
 const meta: Meta = {
-  title: 'Examples/Button Comparison',
+  title: 'Components/Examples/Button Examples',
   parameters: {
     layout: 'centered',
     docs: {

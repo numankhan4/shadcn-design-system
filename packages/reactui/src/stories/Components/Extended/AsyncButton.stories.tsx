@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react'
-import { AsyncButton } from '../../components/extended/AsyncButton'
+import { AsyncButton } from '../../../components/extended/AsyncButton'
 
 const meta: Meta<typeof AsyncButton> = {
-  title: 'Extended Components/AsyncButton',
+  title: 'Components/Extended/AsyncButton',
   component: AsyncButton,
   parameters: {
     layout: 'centered',
