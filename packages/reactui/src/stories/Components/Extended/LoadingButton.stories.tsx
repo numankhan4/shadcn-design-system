@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react'
-import { LoadingButton } from '../../components/extended/LoadingButton'
+import { LoadingButton } from '../../../components/extended/LoadingButton';
 
 const meta: Meta<typeof LoadingButton> = {
-  title: 'Extended Components/LoadingButton',
+  title: 'Components/Extended/LoadingButton',
   component: LoadingButton,
   parameters: {
     layout: 'centered',

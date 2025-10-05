@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react'
-import { ExtendedButton } from '../../components/extended/ExtendedButton'
+import { ExtendedButton } from '../../../components/extended/ExtendedButton';
 
 const meta: Meta<typeof ExtendedButton> = {
-  title: 'Extended Components/ExtendedButton',
+  title: 'Components/Extended/ExtendedButton',
   component: ExtendedButton,
   parameters: {
     layout: 'centered',

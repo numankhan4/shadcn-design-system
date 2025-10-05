@@ -1,0 +1,273 @@
+import { Meta, Source } from '@storybook/blocks';
+
+<Meta title="Introduction/Usage Guide" />
+
+# 🚀 Usage Guide
+
+Learn how to install, import, and use Component4 Design System in your project.
+
+## 📦 Installation
+
+<Source
+  language="bash"
+  code={`
+# Install the core packages
+npm install @c4/design-tokens @c4/reactui
+
+# Install peer dependencies
+npm install tailwindcss class-variance-authority clsx tailwind-merge
+
+# For Next.js projects, also install:
+npm install next-themes  # for SSR theme support
+`}
+/>
+
+## ⚡ Quick Start
+
+### 1. Configure Tailwind CSS
+
+Update your \`tailwind.config.js\` to include the design tokens:
+
+<Source
+  language="javascript"
+  code={`
+const { getTailwindTheme } = require('@c4/design-tokens');
+
+module.exports = {
+  content: [
+    './src/**/*.{js,ts,jsx,tsx}',
+    './app/**/*.{js,ts,jsx,tsx}',
+    // Include component library in content scanning
+    './node_modules/@c4/reactui/dist/**/*.js'
+  ],
+  theme: {
+    extend: {
+      ...getTailwindTheme(), // Load all design tokens
+    },
+  },
+  plugins: [],
+};
+`}
+/>
+
+### 2. Import Global Styles
+
+Import the CSS file containing all design tokens and component styles:
+
+<Source
+  language="typescript"
+  code={`
+// In your root component (App.tsx, _app.tsx, or layout.tsx)
+import '@c4/reactui/dist/index.css';
+`}
+/>
+
+### 3. Start Using Components
+
+<Source
+  language="typescript"
+  code={`
+import { Button } from '@c4/reactui';
+import { Card, CardHeader, CardTitle, CardContent } from '@c4/reactui';
+
+export default function MyApp() {
+  return (
+    <div className="p-6">
+      <Card>
+        <CardHeader>
+          <CardTitle>Welcome to Component4</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <Button>Get Started</Button>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
+`}
+/>
+
+## 🎨 Theming
+
+Component4 uses CSS variables for theming. You can customize colors by overriding CSS variables:
+
+<Source
+  language="css"
+  code={`
+/* In your global CSS file */
+:root {
+  --primary: 220 90% 56%;
+  --primary-foreground: 210 40% 98%;
+  --secondary: 210 40% 96%;
+  --secondary-foreground: 222.2 84% 4.9%;
+  /* ... more variables */
+}
+
+.dark {
+  --primary: 217.2 91.2% 59.8%;
+  --primary-foreground: 222.2 84% 4.9%;
+  /* ... dark theme variables */
+}
+`}
+/>
+
+## 📖 Component Examples
+
+### Basic Button Usage
+
+<Source
+  language="tsx"
+  code={`
+<Button>Default Button</Button>
+<Button variant="secondary">Secondary</Button>
+<Button variant="destructive">Destructive</Button>
+<Button variant="outline">Outline</Button>
+<Button variant="ghost">Ghost</Button>
+<Button variant="link">Link</Button>
+`}
+/>
+
+### Card Component
+
+<Source
+  language="tsx"
+  code={`
+<Card className="w-96">
+  <CardHeader>
+    <CardTitle>Card Title</CardTitle>
+    <CardDescription>Card description goes here</CardDescription>
+  </CardHeader>
+  <CardContent>
+    <p>This is the card content area.</p>
+  </CardContent>
+</Card>
+`}
+/>
+
+## 🛠️ Advanced Usage
+
+### Custom Theme Creation
+
+You can create custom themes by extending the base tokens:
+
+<Source
+  language="javascript"
+  code={`
+// custom-theme.js
+const { getTokens } = require('@c4/design-tokens');
+
+const customTokens = {
+  ...getTokens(),
+  colors: {
+    ...getTokens().colors,
+    brand: {
+      50: '#f0f9ff',
+      500: '#0ea5e9',
+      900: '#0c4a6e',
+    }
+  }
+};
+
+module.exports = { customTokens };
+`}
+/>
+
+### TypeScript Support
+
+All components come with full TypeScript support:
+
+<Source
+  language="typescript"
+  code={`
+import { Button, ButtonProps } from '@c4/reactui';
+
+interface MyButtonProps extends ButtonProps {
+  customProp?: string;
+}
+
+const MyButton: React.FC<MyButtonProps> = ({ customProp, ...props }) => {
+  return <Button {...props} />;
+};
+`}
+/>
+
+### Server-Side Rendering
+
+For Next.js applications, wrap your app with the theme provider:
+
+<Source
+  language="typescript"
+  code={`
+// _app.tsx or layout.tsx
+import { ThemeProvider } from 'next-themes';
+import '@c4/reactui/dist/index.css';
+
+export default function App({ Component, pageProps }) {
+  return (
+    <ThemeProvider
+      attribute="class"
+      defaultTheme="system"
+      enableSystem
+      disableTransitionOnChange
+    >
+      <Component {...pageProps} />
+    </ThemeProvider>
+  );
+}
+`}
+/>
+
+## 🚨 Common Issues
+
+### Build Errors
+
+If you encounter build errors, ensure all peer dependencies are installed:
+
+<Source
+  language="bash"
+  code={`
+npm install --save-dev @types/react @types/react-dom
+npm install tailwindcss postcss autoprefixer
+`}
+/>
+
+### Styles Not Loading
+
+Make sure you've imported the CSS file and configured Tailwind correctly:
+
+1. Import `@c4/reactui/dist/index.css`
+2. Include the component paths in Tailwind's `content` array
+3. Extend Tailwind theme with design tokens
+
+### TypeScript Errors
+
+If using TypeScript, you may need to add type definitions:
+
+<Source
+  language="typescript"
+  code={`
+// types/globals.d.ts
+declare module '@c4/reactui' {
+  export * from '@c4/reactui/dist/types';
+}
+`}
+/>
+
+## 📚 Next Steps
+
+- **[🎨 Design Tokens](/?path=/docs/design-tokens-getting-started--docs)** - Learn about the token system
+- **[🧩 Components](/?path=/docs/components-basic-button--default)** - Explore all available components  
+- **[🛠️ Theming](/?path=/docs/developer-theming--docs)** - Deep dive into customization
+- **[🏗️ Architecture](/?path=/docs/developer-architecture--docs)** - Understand the system design
+
+---
+
+<div style={{ 
+  background: 'hsl(var(--muted))', 
+  padding: '1rem', 
+  borderRadius: '0.5rem', 
+  margin: '2rem 0',
+  textAlign: 'center'
+}}>
+  **Need help?** Check out our comprehensive developer guides or reach out to the team.
+</div>
