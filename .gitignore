@@ -42,3 +42,5 @@ coverage/
 # Temporary
 tmp/
 temp/
+packages/reactui/src/tokens-generated/
+**/tokens-generated/
