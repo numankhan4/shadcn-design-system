@@ -1,55 +1,87 @@
-# I2C DSM Monorepo
+# Component4 Design System
 
-This monorepo contains the I2C Design System (DSM) and related applications, built for scalable, themeable UI development using ShadCN UI, Radix UI, Tailwind CSS, and Next.js.
+A modern, accessible, and themeable React component library built with **Tailwind CSS**, **Radix UI**, and **TypeScript**.
+
+## 📚 Documentation
+
+**Primary Documentation**: [Interactive Storybook Documentation](http://localhost:6006)
+- 🚀 [Getting Started](http://localhost:6006/?path=/docs/introduction-welcome--docs)
+- 📖 [Usage Guide](http://localhost:6006/?path=/docs/introduction-usage--docs)
+- 🎨 [Design Tokens](http://localhost:6006/?path=/docs/design-tokens-getting-started--docs)
+- 🛠️ [Developer Guides](http://localhost:6006/?path=/docs/developer-getting-started--docs)
 
 ## Packages & Apps
 
-- **`packages/dsm`**: The DSM package. Customizable, themeable UI components, design tokens, and utilities. Includes Storybook for component documentation.
-- **`apps/demo`**: Example Next.js app that consumes the DSM package and demonstrates integration, theming, and SSR.
+- **`@c4/design-tokens`**: Core design tokens and theming system
+- **`@c4/reactui`**: React component library with Storybook documentation
+- **`apps/demo`**: Example Next.js app demonstrating integration and usage
 
-## Quick Start
+## ⚡ Quick Start
 
-1. **Install dependencies** (from the monorepo root):
-   ```sh
-   pnpm install
-   ```
-2. **Build the DSM package**:
-   ```sh
-   pnpm --filter @i2c/dsm run build
-   ```
-3. **Run Storybook for DSM**:
-   ```sh
-   cd packages/dsm
-   pnpm run storybook
-   ```
-   Storybook: http://localhost:6006/
-4. **Run the demo app**:
-   ```sh
-   pnpm --filter apps/demo run dev
-   ```
-   Demo app: http://localhost:3000/
+```bash
+# 1. Install dependencies
+pnpm install
 
-## Workspace Structure
+# 2. Build packages
+pnpm run build
 
-```
-monorepo-root/
-  packages/
-    dsm/         # Design system package (components, tokens, Storybook)
-  apps/
-    demo/        # Next.js demo app
+# 3. Run Storybook (Documentation)
+pnpm run dev:storybook
+# → http://localhost:6006
+
+# 4. Run demo app
+pnpm run dev:demo
+# → http://localhost:3000
 ```
 
-## Documentation
+## 📦 Installation
 
-- [DSM README](./packages/dsm/README.md): DSM usage, theming, tokens, and component docs
-- [Storybook](http://localhost:6006) (after running): Interactive DSM component docs
-- [Demo App](./apps/demo): Example integration and SSR
+```bash
+# Install the design system
+npm install @c4/design-tokens @c4/reactui
 
-## Troubleshooting
-- If you see PostCSS or Tailwind errors, ensure all dependencies are aligned (see DSM README).
-- Do not override PostCSS config in `vite.config.js`—use `postcss.config.js` only.
-- For more help, see the DSM package docs.
+# Basic usage
+import '@c4/reactui/dist/index.css';
+import { Button, ThemeProvider } from '@c4/reactui';
+```
+
+## 🏗️ Architecture
+
+```text
+i2c-dsm-monorepo/
+├── packages/
+│   ├── design-tokens/    # 🎨 Core design tokens and theming
+│   └── reactui/          # 🧩 React components + Storybook
+└── apps/
+    └── demo/             # 🖥️ Next.js demo application
+```
+
+## 🔧 Development
+
+```bash
+# Development modes
+pnpm run dev:all          # All services (Storybook + Demo)
+pnpm run dev:storybook    # Documentation only
+pnpm run dev:demo         # Demo app only
+
+# Building
+pnpm run build            # Build all packages
+pnpm run test             # Run all tests
+pnpm run lint             # Lint all packages
+```
+
+## 🚀 Deployment
+
+- **Storybook**: Deployed automatically to documentation site
+- **Packages**: Published to private registry via Changesets
+- **Demo**: Deployed to staging/production environments
+
+## 📞 Support
+
+- 📖 **Documentation**: Complete guide in [Storybook](http://localhost:6006)
+- 🛠️ **Developer Guide**: [Getting Started](http://localhost:6006/?path=/docs/developer-getting-started--docs)  
+- 🎨 **Theming**: [Customization Guide](http://localhost:6006/?path=/docs/developer-theming--docs)
 
 ---
 
-For details on adding/updating components, theming, and design tokens, see the DSM package documentation.
+Built with ❤️ by the Component4 team
