@@ -1,0 +1,487 @@
+import { Meta, Source } from '@storybook/blocks';
+
+<Meta title="Developer/Theming" />
+
+# 🎨 Theming Guide
+
+Complete guide to customizing and extending the Component4 Design System theming capabilities.
+
+<div style={{
+  background: 'linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--accent)) 100%)',
+  color: 'white',
+  padding: '2rem',
+  borderRadius: '1rem',
+  margin: '2rem 0',
+  textAlign: 'center'
+}}>
+  <h2 style={{ margin: 0, fontSize: '1.5rem', fontWeight: '600' }}>
+    🚀 Enterprise-Grade Theming
+  </h2>
+  <p style={{ margin: '0.5rem 0 0', opacity: 0.9 }}>
+    Built on design tokens with automatic CSS generation and seamless integration
+  </p>
+</div>
+
+## 🏗️ Architecture Overview
+
+The Component4 Design System provides a powerful theming solution built on design tokens:
+
+<Source
+  language="text"
+  code={`
+@c4/design-tokens     # Source of truth for all design decisions
+├── Core Tokens              # Semantic color definitions
+├── Theme Variants           # Light, dark, contrast themes  
+├── Platform Exports         # CSS, JS, SASS, Tailwind outputs
+└── Enhanced Build System    # Hot-reload & validation
+
+@c4/reactui  # Design token consumers
+├── Auto-generated Tokens    # Synced from design-tokens
+├── Tailwind Integration     # Shade variants & CSS custom properties
+└── Theme-aware Components   # Button, ThemeProvider, etc.
+`}
+/>
+
+## 🎯 Available Themes
+
+| Theme | Description | Usage |
+|-------|-------------|-------|
+| `light` | Default light theme with brand colors | Professional, clean look |
+| `dark` | Dark mode variant | Optimized for low-light environments |
+| `contrast` | High contrast theme | Accessibility compliance (WCAG AA) |
+
+## ⚡ Quick Setup
+
+### 1. Installation
+
+<Source
+  language="bash"
+  code={`
+# Install the design system packages
+npm install @c4/design-tokens @c4/reactui
+
+# For Tailwind CSS integration
+npm install tailwindcss class-variance-authority clsx tailwind-merge
+`}
+/>
+
+### 2. CSS Integration
+
+<Source
+  language="css"
+  code={`
+/* In your main CSS file */
+@import '@c4/design-tokens/css';
+
+/* Or import from reactui */
+@import '@c4/reactui/dist/index.css';
+`}
+/>
+
+### 3. Tailwind Configuration
+
+<Source
+  language="javascript"
+  code={`
+// tailwind.config.js
+const { getTailwindTheme } = require('@c4/design-tokens');
+
+module.exports = {
+  content: ['./src/**/*.{js,ts,jsx,tsx}'],
+  darkMode: ['class'],
+  theme: {
+    extend: {
+      ...getTailwindTheme(),
+    }
+  }
+};
+`}
+/>
+
+### 4. React Setup
+
+<Source
+  language="tsx"
+  code={`
+// App.tsx
+import '@c4/reactui/dist/index.css';
+import { ThemeProvider, initializeTheme } from '@c4/reactui';
+
+// Initialize default theme
+initializeTheme('light');
+
+function App() {
+  return (
+    <ThemeProvider defaultTheme="light">
+      {/* Your app content */}
+    </ThemeProvider>
+  );
+}
+`}
+/>
+
+## 🎛️ Theme Application
+
+### Programmatic Theme Switching
+
+<Source
+  language="tsx"
+  code={`
+import { applyTheme, getAvailableThemes, initializeTheme } from '@c4/design-tokens';
+
+// Apply a theme
+applyTheme('dark');
+
+// Get all available themes
+const themes = getAvailableThemes(); // ['light', 'dark', 'contrast']
+
+// Initialize with specific theme
+initializeTheme('dark');
+`}
+/>
+
+### Theme Switcher Components
+
+<Source
+  language="tsx"
+  code={`
+import { ThemeSwitcher, QuickThemeSwitcher } from '@c4/reactui';
+
+// Full theme switcher with dropdown
+<ThemeSwitcher />
+
+// Quick toggle button
+<QuickThemeSwitcher />
+`}
+/>
+
+### Manual Theme Classes
+
+<Source
+  language="html"
+  code={`
+<!-- Default (light) theme -->
+<div class="bg-background text-foreground">Content</div>
+
+<!-- Dark theme -->
+<div class="dark">
+  <div class="bg-background text-foreground">Dark content</div>
+</div>
+
+<!-- High contrast theme -->
+<div class="theme-contrast">
+  <div class="bg-background text-foreground">High contrast content</div>
+</div>
+`}
+/>
+
+## 🎨 Creating Custom Themes
+
+### Define Your Theme
+
+<Source
+  language="typescript"
+  code={`
+// custom-theme.ts
+import type { Theme } from '@c4/design-tokens';
+
+export const myBrandTheme: Theme = {
+  name: "My Brand Theme",
+  cssVars: {
+    // Primary colors
+    "--primary": "220 100% 50%",          // HSL format
+    "--primary-foreground": "0 0% 100%",
+    
+    // Secondary colors  
+    "--secondary": "210 40% 98%",
+    "--secondary-foreground": "222 84% 5%",
+    
+    // Background colors
+    "--background": "0 0% 100%",
+    "--foreground": "222 84% 5%",
+    
+    // Muted colors
+    "--muted": "210 40% 96%",
+    "--muted-foreground": "215 16% 47%",
+    
+    // Accent colors
+    "--accent": "210 40% 96%",
+    "--accent-foreground": "222 84% 5%",
+    
+    // Destructive colors
+    "--destructive": "0 84% 60%",
+    "--destructive-foreground": "0 0% 98%",
+    
+    // Border and input
+    "--border": "214 32% 91%",
+    "--input": "214 32% 91%",
+    "--ring": "220 100% 50%",
+    
+    // Card styling
+    "--card": "0 0% 100%",
+    "--card-foreground": "222 84% 5%",
+    
+    // Popover styling
+    "--popover": "0 0% 100%",
+    "--popover-foreground": "222 84% 5%",
+  }
+};
+`}
+/>
+
+### Register Your Theme
+
+<Source
+  language="typescript"
+  code={`
+// theme-registry.ts
+import { myBrandTheme } from './custom-theme';
+
+// Extend the themes object
+export const customThemes = {
+  light: lightTheme,
+  dark: darkTheme,
+  contrast: contrastTheme,
+  brand: myBrandTheme,  // Add your custom theme
+} as const;
+
+export type CustomThemeName = keyof typeof customThemes;
+
+// Custom apply function with your themes
+export function applyCustomTheme(themeName: CustomThemeName) {
+  const theme = customThemes[themeName];
+  applyTheme(theme);
+}
+`}
+/>
+
+### Use Custom Theme
+
+<Source
+  language="tsx"
+  code={`
+import { applyCustomTheme, customThemes } from './theme-registry';
+
+function CustomThemeSwitcher() {
+  return (
+    <select onChange={(e) => applyCustomTheme(e.target.value)}>
+      {Object.keys(customThemes).map(theme => (
+        <option key={theme} value={theme}>
+          {theme.charAt(0).toUpperCase() + theme.slice(1)}
+        </option>
+      ))}
+    </select>
+  );
+}
+`}
+/>
+
+## 🔧 Advanced Configuration
+
+### Color Shade Generation
+
+The system automatically generates shade variants (50-950) for all color tokens:
+
+<Source
+  language="typescript"
+  code={`
+// Your primary color automatically generates:
+'--primary-50': '...',   // Lightest shade
+'--primary-100': '...',
+'--primary-200': '...',
+// ... through to
+'--primary-900': '...',
+'--primary-950': '...',  // Darkest shade
+
+// Use in Tailwind:
+<div class="bg-primary-100 text-primary-900">
+  Light background with dark text
+</div>
+`}
+/>
+
+### Tailwind Integration with Shades
+
+<Source
+  language="javascript"
+  code={`
+// Enhanced tailwind.config.js with shades
+const { getTailwindTheme } = require('@c4/design-tokens');
+
+module.exports = {
+  theme: {
+    extend: {
+      ...getTailwindTheme(), // Includes all shades automatically
+    }
+  }
+};
+
+// Usage examples:
+// bg-primary-50, bg-primary-100, ... bg-primary-950
+// text-secondary-100, border-accent-300, etc.
+`}
+/>
+
+### CSS Custom Properties
+
+<Source
+  language="css"
+  code={`
+/* Access theme variables in CSS */
+.my-component {
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+  border: 1px solid hsl(var(--border));
+  
+  /* Use shade variants */
+  box-shadow: 0 4px 6px hsl(var(--primary-200));
+}
+
+/* Dark mode overrides */
+.dark .my-component {
+  background: hsl(var(--primary));  /* Automatically switches */
+}
+`}
+/>
+
+## 🔍 Troubleshooting
+
+### Common Issues
+
+<div style={{
+  background: 'hsl(var(--muted))',
+  padding: '1.5rem',
+  borderRadius: '0.5rem',
+  margin: '1.5rem 0'
+}}>
+
+#### "Cannot resolve @c4/design-tokens"
+
+<Source
+  language="bash"
+  code={`
+# Ensure packages are built
+cd packages/design-tokens && npm run build
+cd packages/reactui && npm run build
+
+# Check workspace dependencies
+npm install
+`}
+/>
+
+#### Tailwind Classes Not Working
+
+<Source
+  language="javascript"
+  code={`
+// Ensure Tailwind config includes the theme
+const { getTailwindTheme } = require('@c4/design-tokens');
+
+module.exports = {
+  theme: {
+    extend: {
+      ...getTailwindTheme(), // This is required
+    }
+  }
+};
+`}
+/>
+
+#### Themes Not Switching
+
+<Source
+  language="tsx"
+  code={`
+// Ensure ThemeProvider wraps your app
+import { ThemeProvider } from '@c4/reactui';
+
+function App() {
+  return (
+    <ThemeProvider defaultTheme="light">
+      {/* Your app */}
+    </ThemeProvider>
+  );
+}
+`}
+/>
+
+</div>
+
+### Debug Mode
+
+<Source
+  language="bash"
+  code={`
+# Run enhanced build to see validation output
+npm run build:enhanced
+
+# Check generated files
+ls packages/reactui/src/tokens-generated/
+`}
+/>
+
+## 📚 API Reference
+
+### Design Tokens Package Functions
+
+- **`applyTheme(themeName: ThemeName)`** - Apply a theme globally
+- **`getAvailableThemes()`** - Get array of available theme names
+- **`getCurrentTheme()`** - Get current theme from DOM
+- **`initializeTheme(themeName?)`** - Initialize with default theme
+- **`getTailwindTheme()`** - Get Tailwind configuration object
+
+### React Components
+
+- **`<ThemeProvider>`** - Context provider for theme management
+- **`<ThemeSwitcher>`** - Dropdown theme selector
+- **`<QuickThemeSwitcher>`** - Button-based theme toggle
+
+### Hooks
+
+- **`useTheme()`** - Access current theme and setter
+
+## 🎯 Best Practices
+
+<div style={{
+  background: 'hsl(var(--card))',
+  border: '1px solid hsl(var(--border))',
+  padding: '1.5rem',
+  borderRadius: '0.5rem',
+  margin: '1.5rem 0'
+}}>
+
+### ✅ Do's
+
+- Use semantic color tokens (`primary`, `secondary`, `destructive`)
+- Leverage automatic shade generation for consistent palettes
+- Test themes in both light and dark modes
+- Use CSS custom properties for maximum flexibility
+- Implement proper contrast ratios for accessibility
+
+### ❌ Don'ts
+
+- Hardcode color values in components
+- Override theme variables with `!important`
+- Create themes without testing accessibility
+- Mix different color systems (HSL vs RGB vs HEX)
+- Skip the shade variants for complex UIs
+
+</div>
+
+## 🚀 Next Steps
+
+- **[🧩 Component Development](/?path=/docs/developer-component-development--docs)** - Build theme-aware components
+- **[🏗️ Architecture](/?path=/docs/developer-architecture--docs)** - Understand the system design
+- **[🔧 Maintenance](/?path=/docs/developer-maintenance--docs)** - Deployment and release management
+
+---
+
+<div style={{
+  background: 'hsl(var(--muted))',
+  padding: '1rem',
+  borderRadius: '0.5rem',
+  margin: '2rem 0',
+  textAlign: 'center'
+}}>
+  **Need more examples?** Check out the interactive theme demos in the Components section.
+</div>

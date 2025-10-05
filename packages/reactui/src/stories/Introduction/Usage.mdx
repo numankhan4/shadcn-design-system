@@ -22,9 +22,18 @@ npm install next-themes  # for SSR theme support
 `}
 />
 
-## ⚡ Quick Start
+## ⚡ Quick Start (2 minutes)
 
-### 1. Configure Tailwind CSS
+<div style={{
+  background: 'hsl(var(--accent))',
+  padding: '1.5rem',
+  borderRadius: '0.5rem',
+  margin: '1.5rem 0'
+}}>
+  **🎯 Goal:** Get your app running with Component4 Design System in under 2 minutes!
+</div>
+
+### 1. Configure Tailwind CSS (30 seconds)
 
 Update your \`tailwind.config.js\` to include the design tokens:
 
@@ -37,48 +46,79 @@ module.exports = {
   content: [
     './src/**/*.{js,ts,jsx,tsx}',
     './app/**/*.{js,ts,jsx,tsx}',
+    './pages/**/*.{js,ts,jsx,tsx}',
     // Include component library in content scanning
     './node_modules/@c4/reactui/dist/**/*.js'
   ],
+  darkMode: ['class'],
   theme: {
     extend: {
       ...getTailwindTheme(), // Load all design tokens
     },
   },
-  plugins: [],
+  plugins: [require('tailwindcss-animate')],
 };
 `}
 />
 
-### 2. Import Global Styles
+### 2. Setup App Wrapper (30 seconds)
 
-Import the CSS file containing all design tokens and component styles:
+Import styles and wrap your app with the theme provider:
 
 <Source
   language="typescript"
   code={`
-// In your root component (App.tsx, _app.tsx, or layout.tsx)
+// App.tsx
+import { ThemeProvider } from '@c4/reactui';
 import '@c4/reactui/dist/index.css';
+
+function App() {
+  return (
+    <ThemeProvider defaultTheme="light">
+      <div className="min-h-screen bg-background text-foreground">
+        <YourAppContent />
+      </div>
+    </ThemeProvider>
+  );
+}
 `}
 />
 
-### 3. Start Using Components
+### 3. Start Using Components (1 minute)
 
 <Source
   language="typescript"
   code={`
-import { Button } from '@c4/reactui';
-import { Card, CardHeader, CardTitle, CardContent } from '@c4/reactui';
+import { 
+  Button, 
+  Card, 
+  CardHeader, 
+  CardContent,
+  CardTitle,
+  ThemeSwitcher 
+} from '@c4/reactui';
 
-export default function MyApp() {
+function WelcomePage() {
   return (
-    <div className="p-6">
-      <Card>
+    <div className="container mx-auto p-8">
+      {/* Theme switcher in navigation */}
+      <nav className="flex justify-end mb-8">
+        <ThemeSwitcher />
+      </nav>
+      
+      {/* Main content with themed components */}
+      <Card className="max-w-md mx-auto">
         <CardHeader>
-          <CardTitle>Welcome to Component4</CardTitle>
+          <CardTitle className="text-2xl font-bold">Welcome!</CardTitle>
+          <p className="text-muted-foreground">
+            Component4 Design System is ready to use.
+          </p>
         </CardHeader>
-        <CardContent>
-          <Button>Get Started</Button>
+        <CardContent className="space-y-4">
+          <Button className="w-full">Get Started</Button>
+          <Button variant="outline" className="w-full">
+            Learn More
+          </Button>
         </CardContent>
       </Card>
     </div>
@@ -87,68 +127,166 @@ export default function MyApp() {
 `}
 />
 
-## 🎨 Theming
+## 🎉 You're Ready!
 
-Component4 uses CSS variables for theming. You can customize colors by overriding CSS variables:
+Your app now has:
+- ✅ **Automatic theming** (light/dark/contrast modes)
+- ✅ **Design token integration** with Tailwind CSS
+- ✅ **Pre-built accessible components**
+- ✅ **TypeScript support** out of the box
+- ✅ **Hot reload** for development
 
-<Source
-  language="css"
-  code={`
-/* In your global CSS file */
-:root {
-  --primary: 220 90% 56%;
-  --primary-foreground: 210 40% 98%;
-  --secondary: 210 40% 96%;
-  --secondary-foreground: 222.2 84% 4.9%;
-  /* ... more variables */
-}
+## 🧩 Explore Components
 
-.dark {
-  --primary: 217.2 91.2% 59.8%;
-  --primary-foreground: 222.2 84% 4.9%;
-  /* ... dark theme variables */
-}
-`}
-/>
-
-## 📖 Component Examples
-
-### Basic Button Usage
+### Available Components
 
 <Source
   language="tsx"
   code={`
-<Button>Default Button</Button>
-<Button variant="secondary">Secondary</Button>
-<Button variant="destructive">Destructive</Button>
-<Button variant="outline">Outline</Button>
-<Button variant="ghost">Ghost</Button>
-<Button variant="link">Link</Button>
+import { 
+  // Layout & Structure
+  Card, CardHeader, CardContent, CardTitle, CardDescription,
+  
+  // Form Components
+  Button, Input, Label, Textarea, Select,
+  
+  // Feedback & Status
+  Alert, Badge, Progress, Skeleton,
+  
+  // Navigation & Interaction
+  Dialog, AlertDialog, Popover, Tooltip,
+  
+  // Theme Management
+  ThemeProvider, ThemeSwitcher, QuickThemeSwitcher,
+  
+  // Utilities
+  Separator, Avatar, ScrollArea,
+  // ... and many more
+} from '@c4/reactui';
 `}
 />
 
-### Card Component
+### Design Token Usage
+
+Use design tokens in your custom components for consistent theming:
 
 <Source
   language="tsx"
   code={`
-<Card className="w-96">
-  <CardHeader>
-    <CardTitle>Card Title</CardTitle>
-    <CardDescription>Card description goes here</CardDescription>
-  </CardHeader>
-  <CardContent>
-    <p>This is the card content area.</p>
-  </CardContent>
-</Card>
+// Custom component using design tokens
+function MyCustomCard() {
+  return (
+    <div className="bg-primary text-primary-foreground p-4 rounded-md">
+      <h3 className="text-lg font-semibold mb-2">Custom Component</h3>
+      <p className="text-primary-foreground/80">
+        This component uses design tokens that automatically 
+        adapt to the current theme!
+      </p>
+      
+      {/* Use semantic color variants */}
+      <div className="mt-4 space-x-2">
+        <span className="bg-primary-200 text-primary-800 px-2 py-1 rounded text-sm">
+          Light variant
+        </span>
+        <span className="bg-primary-700 text-primary-100 px-2 py-1 rounded text-sm">
+          Dark variant
+        </span>
+      </div>
+    </div>
+  );
+}
+`}
+/>
+
+## 🎨 Theming & Customization
+
+### Quick Theme Switching
+
+<Source
+  language="tsx"
+  code={`
+import { ThemeSwitcher, QuickThemeSwitcher } from '@c4/reactui';
+
+// Dropdown theme selector
+<ThemeSwitcher />
+
+// Simple toggle button
+<QuickThemeSwitcher />
+
+// Programmatic theme switching
+import { applyTheme } from '@c4/design-tokens';
+applyTheme('dark');
+`}
+/>
+
+### Next.js Integration
+
+For server-side rendering with Next.js:
+
+<Source
+  language="tsx"
+  code={`
+// _app.tsx or layout.tsx
+import { ThemeProvider } from 'next-themes';
+import '@c4/reactui/dist/index.css';
+
+function MyApp({ Component, pageProps }) {
+  return (
+    <ThemeProvider
+      attribute="class"
+      defaultTheme="system"
+      enableSystem
+      disableTransitionOnChange
+    >
+      <Component {...pageProps} />
+    </ThemeProvider>
+  );
+}
 `}
 />
 
 ## 🛠️ Advanced Usage
 
-### Custom Theme Creation
+### Development Workflow
 
-You can create custom themes by extending the base tokens:
+<div style={{
+  background: 'hsl(var(--muted))',
+  padding: '1.5rem',
+  borderRadius: '0.5rem',
+  margin: '1.5rem 0'
+}}>
+
+**🚀 Recommended development workflow:**
+
+<Source
+  language="bash"
+  code={`
+# Simple demo app (clean and fast)
+npm run dev:demo                    # Just Next.js dev server
+
+# With component watching (if you're modifying components)
+npm run dev:demo:with-components   # Demo + React component watching
+
+# Individual services
+npm run dev:components             # React components watch only
+npm run dev:storybook             # Storybook with component watching
+`}
+/>
+
+**⚠️ Important:** Color token changes require manual rebuild:
+
+<Source
+  language="bash"
+  code={`
+# After editing design tokens:
+cd packages/design-tokens
+npm run build
+
+# Then refresh your browser to see changes
+`}
+/>
+
+</div>
 
 <Source
   language="javascript"
