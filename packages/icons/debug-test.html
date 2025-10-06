@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Icon Explorer Debug Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .test-section {
+            background: white;
+            margin: 10px 0;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+        .success { color: #10b981; }
+        .error { color: #ef4444; }
+        .loading { color: #3b82f6; }
+    </style>
+</head>
+<body>
+    <h1>Icon Explorer Debug Test</h1>
+    
+    <div class="test-section">
+        <h3>Test 1: Metadata.json Access</h3>
+        <div id="metadata-test" class="loading">Testing metadata.json access...</div>
+    </div>
+    
+    <div class="test-section">
+        <h3>Test 2: Individual Icon Access</h3>
+        <div id="icon-test" class="loading">Testing individual icon access...</div>
+    </div>
+    
+    <div class="test-section">
+        <h3>Test 3: CORS and Network</h3>
+        <div id="network-test" class="loading">Testing network configuration...</div>
+    </div>
+    
+    <div class="test-section">
+        <h3>Results</h3>
+        <div id="results"></div>
+    </div>
+
+    <script>
+        let results = [];
+        
+        async function testMetadata() {
+            try {
+                console.log('Fetching metadata...');
+                const response = await fetch('./src/icons/metadata.json');
+                console.log('Metadata response:', response);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+                
+                const data = await response.json();
+                console.log('Metadata loaded:', data.length, 'icons');
+                
+                document.getElementById('metadata-test').innerHTML = 
+                    `<span class="success">✅ Metadata loaded successfully (${data.length} icons)</span>`;
+                
+                results.push({test: 'Metadata', status: 'success', details: `${data.length} icons found`});
+                return data;
+                
+            } catch (error) {
+                console.error('Metadata error:', error);
+                document.getElementById('metadata-test').innerHTML = 
+                    `<span class="error">❌ Failed: ${error.message}</span>`;
+                
+                results.push({test: 'Metadata', status: 'error', details: error.message});
+                return null;
+            }
+        }
+        
+        async function testIcon() {
+            try {
+                console.log('Fetching test icon...');
+                const response = await fetch('./src/icons/home.json');
+                console.log('Icon response:', response);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+                
+                const data = await response.json();
+                console.log('Icon loaded:', data);
+                
+                document.getElementById('icon-test').innerHTML = 
+                    `<span class="success">✅ Icon loaded successfully</span>`;
+                
+                results.push({test: 'Icon Loading', status: 'success', details: 'home.json loaded'});
+                return data;
+                
+            } catch (error) {
+                console.error('Icon error:', error);
+                document.getElementById('icon-test').innerHTML = 
+                    `<span class="error">❌ Failed: ${error.message}</span>`;
+                
+                results.push({test: 'Icon Loading', status: 'error', details: error.message});
+                return null;
+            }
+        }
+        
+        async function testNetwork() {
+            try {
+                // Test basic fetch capability
+                const testUrl = './optimized-icon-explorer.html';
+                const response = await fetch(testUrl, { method: 'HEAD' });
+                
+                if (!response.ok) {
+                    throw new Error(`Network test failed: ${response.status}`);
+                }
+                
+                document.getElementById('network-test').innerHTML = 
+                    `<span class="success">✅ Network and CORS working</span>`;
+                
+                results.push({test: 'Network', status: 'success', details: 'HTTP requests working'});
+                
+            } catch (error) {
+                console.error('Network error:', error);
+                document.getElementById('network-test').innerHTML = 
+                    `<span class="error">❌ Network issue: ${error.message}</span>`;
+                
+                results.push({test: 'Network', status: 'error', details: error.message});
+            }
+        }
+        
+        async function runAllTests() {
+            console.log('Starting diagnostic tests...');
+            
+            await testNetwork();
+            const metadata = await testMetadata();
+            await testIcon();
+            
+            // Summary
+            const resultsDiv = document.getElementById('results');
+            let summary = '<h4>Test Summary:</h4><ul>';
+            
+            results.forEach(result => {
+                const icon = result.status === 'success' ? '✅' : '❌';
+                summary += `<li>${icon} ${result.test}: ${result.details}</li>`;
+            });
+            
+            summary += '</ul>';
+            
+            if (metadata && metadata.length > 0) {
+                summary += `<br><strong>Metadata Preview:</strong><br>`;
+                summary += `<pre>${JSON.stringify(metadata.slice(0, 3), null, 2)}</pre>`;
+            }
+            
+            resultsDiv.innerHTML = summary;
+            console.log('All tests completed:', results);
+        }
+        
+        // Start tests when page loads
+        document.addEventListener('DOMContentLoaded', runAllTests);
+    </script>
+</body>
+</html>
