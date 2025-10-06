@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I2C Icon Explorer - Modular</title>
+    
+    <!-- Modular CSS Imports -->
+    <link rel="stylesheet" href="./src/styles/theme.css">
+    <link rel="stylesheet" href="./src/styles/base.css">
+    <link rel="stylesheet" href="./src/styles/layout.css">
+    <link rel="stylesheet" href="./src/styles/components.css">
+    <link rel="stylesheet" href="./src/styles/drawer.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <h1>I2C Icon Explorer</h1>
+        <p>Modular architecture with infinite scroll and smart filtering</p>
+    </header>
+    
+    <!-- Controls Section -->
+    <div class="controls">
+        <div class="controls-container">
+            <!-- Search Bar -->
+            <div class="search-container">
+                <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/>
+                    <path d="m21 21-4.35-4.35" stroke="currentColor" stroke-width="2"/>
+                </svg>
+                <input 
+                    type="text" 
+                    class="search-input" 
+                    placeholder="Search icons... (flexible matching)"
+                    id="searchInput"
+                />
+            </div>
+            
+            <!-- Filters -->
+            <div class="filter-group">
+                <select class="filter-select" id="categoryFilter">
+                    <option value="">All Categories</option>
+                </select>
+                <select class="filter-select" id="variantFilter">
+                    <option value="">All Variants</option>
+                    <option value="linear">Linear</option>
+                    <option value="bulk">Bulk</option>
+                    <option value="bold">Bold</option>
+                </select>
+            </div>
+            
+            <!-- View Toggle -->
+            <div class="view-toggle">
+                <button class="active" data-view="normal">Normal</button>
+                <button data-view="compact">Compact</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Stats Bar -->
+    <div id="stats" class="stats">Loading initial icons...</div>
+    
+    <!-- Main Content -->
+    <main>
+        <!-- Icon Grid Container -->
+        <div id="iconContainer" class="icon-grid"></div>
+        
+        <!-- Loading State -->
+        <div id="loadingContainer" class="loading-container hidden">
+            <div class="loading-spinner"></div>
+            Loading more icons...
+        </div>
+        
+        <!-- Load More Button -->
+        <div id="loadMoreContainer" class="load-more-container hidden">
+            <button id="loadMoreBtn" class="load-more-btn">Load More Icons</button>
+        </div>
+        
+        <!-- No Results -->
+        <div id="noResults" class="no-results hidden">
+            <h3>No icons found</h3>
+            <p>Try adjusting your search terms or filters</p>
+        </div>
+    </main>
+    
+    <!-- Icon Detail Drawer -->
+    <div class="drawer-overlay" id="drawerOverlay">
+        <div class="drawer" id="drawer">
+            <!-- Drawer Header -->
+            <div class="drawer-header">
+                <button class="drawer-close" id="drawerClose">&times;</button>
+                <div class="drawer-icon">
+                    <div class="drawer-icon-svg" id="drawerIconSvg"></div>
+                    <div>
+                        <h2 id="drawerIconName"></h2>
+                        <p id="drawerIconCategory" style="color: #64748b; margin: 0;"></p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Drawer Content -->
+            <div class="drawer-content">
+                <!-- Variant Selector -->
+                <div class="variant-selector">
+                    <h3>Variants</h3>
+                    <div class="variant-tabs" id="variantTabs"></div>
+                    <div class="variant-preview">
+                        <div class="variant-preview-svg" id="variantPreview"></div>
+                    </div>
+                </div>
+                
+                <!-- Action Buttons -->
+                <div class="actions">
+                    <button class="action-btn" id="downloadSvg">
+                        <svg class="action-btn-icon" viewBox="0 0 24 24" fill="none">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" stroke="currentColor" stroke-width="2"/>
+                            <polyline points="7,10 12,15 17,10" stroke="currentColor" stroke-width="2"/>
+                            <line x1="12" y1="15" x2="12" y2="3" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                        <div>
+                            <strong>Download SVG</strong>
+                            <div style="color: #64748b; font-size: 0.75rem;">Save as SVG file</div>
+                        </div>
+                    </button>
+                    
+                    <button class="action-btn" id="copyName">
+                        <svg class="action-btn-icon" viewBox="0 0 24 24" fill="none">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2" stroke="currentColor" stroke-width="2"/>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                        <div>
+                            <strong>Copy Name</strong>
+                            <div style="color: #64748b; font-size: 0.75rem;">Copy icon name to clipboard</div>
+                        </div>
+                    </button>
+                    
+                    <button class="action-btn" id="copySvg">
+                        <svg class="action-btn-icon" viewBox="0 0 24 24" fill="none">
+                            <polyline points="16,18 22,12 16,6" stroke="currentColor" stroke-width="2"/>
+                            <polyline points="8,6 2,12 8,18" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                        <div>
+                            <strong>Copy SVG Code</strong>
+                            <div style="color: #64748b; font-size: 0.75rem;">Copy SVG markup to clipboard</div>
+                        </div>
+                    </button>
+                    
+                    <button class="action-btn" id="copyImport">
+                        <svg class="action-btn-icon" viewBox="0 0 24 24" fill="none">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2" stroke="currentColor" stroke-width="2"/>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                        <div>
+                            <strong>Copy Import Code</strong>
+                            <div style="color: #64748b; font-size: 0.75rem;">Copy React import statement</div>
+                        </div>
+                    </button>
+                </div>
+                
+                <!-- Code Examples -->
+                <div class="code-section">
+                    <h3>React Component</h3>
+                    <pre class="code-block" id="reactCode">// Code will be generated here</pre>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modular JavaScript - ES6 Modules -->
+    <script type="module" src="./src/main.js"></script>
+    
+    <!-- Development Tools (remove in production) -->
+    <script type="module">
+        // Expose explorer instance for debugging
+        window.addEventListener('load', () => {
+            if (window.iconExplorer) {
+                console.log('🎯 Modular Icon Explorer initialized!');
+                console.log('📊 App Stats:', window.iconExplorer.getAppStats());
+                console.log('🔧 Access via: window.iconExplorer');
+            }
+        });
+    </script>
+</body>
+</html>
