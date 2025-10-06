@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Icon Test</title>
+</head>
+<body>
+    <h1>Icon Loading Test</h1>
+    <div id="result"></div>
+    
+    <script>
+        async function testIconLoading() {
+            const result = document.getElementById('result');
+            
+            try {
+                // Test metadata loading
+                console.log('Testing metadata loading...');
+                const metadataResponse = await fetch('src/icons/metadata.json');
+                if (!metadataResponse.ok) {
+                    throw new Error(`Metadata failed: ${metadataResponse.status}`);
+                }
+                const metadata = await metadataResponse.json();
+                console.log(`Metadata loaded: ${metadata.length} icons`);
+                result.innerHTML += `<p>✅ Metadata loaded: ${metadata.length} icons</p>`;
+                
+                // Test loading first icon
+                const firstIcon = metadata[0];
+                console.log('Testing first icon loading:', firstIcon.name);
+                const iconResponse = await fetch(`src/icons/${firstIcon.name}.json`);
+                if (!iconResponse.ok) {
+                    throw new Error(`Icon failed: ${iconResponse.status}`);
+                }
+                const iconData = await iconResponse.json();
+                console.log('Icon data loaded:', iconData.name);
+                result.innerHTML += `<p>✅ First icon loaded: ${iconData.name}</p>`;
+                
+                // Test rendering SVG
+                if (iconData.svgContent && iconData.svgContent.linear) {
+                    const svgContainer = document.createElement('div');
+                    svgContainer.innerHTML = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">${iconData.svgContent.linear}</svg>`;
+                    result.appendChild(svgContainer);
+                    result.innerHTML += `<p>✅ SVG rendered for ${iconData.name}</p>`;
+                } else {
+                    result.innerHTML += `<p>❌ No SVG content found for ${iconData.name}</p>`;
+                }
+                
+            } catch (error) {
+                console.error('Test failed:', error);
+                result.innerHTML += `<p>❌ Error: ${error.message}</p>`;
+            }
+        }
+        
+        // Run test when page loads
+        document.addEventListener('DOMContentLoaded', testIconLoading);
+    </script>
+</body>
+</html>

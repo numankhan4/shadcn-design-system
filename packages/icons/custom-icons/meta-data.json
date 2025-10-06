@@ -1,0 +1,9 @@
+{
+  "variants": ["Bold", "Bulk", "Linear", "Outline"],
+  "categories": [
+    {
+      "name": "Brand",
+      "icons": ["C4Logo"]
+    }
+  ]
+}

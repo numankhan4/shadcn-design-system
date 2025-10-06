@@ -1,0 +1,21 @@
+{
+  "name": "grid7",
+  "originalName": "Grid7",
+  "category": "grid",
+  "tags": [
+    "grid7",
+    "grid"
+  ],
+  "variants": [
+    "linear",
+    "bulk",
+    "bold"
+  ],
+  "svgContent": {
+    "linear": "<path d=\"M9 22h6c5 0 7-2 7-7V9c0-5-2-7-7-7H9C4 2 2 4 2 9v6c0 5 2 7 7 7ZM22 10H2M12 10v12\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+    "bulk": "<path opacity=\".4\" d=\"M12 10v12H7.81C4.17 22 2 19.83 2 16.19V10h10Z\" fill=\"currentColor\"/>\n<path d=\"M22 7.81V10H2V7.81C2 4.17 4.17 2 7.81 2h8.38C19.83 2 22 4.17 22 7.81Z\" fill=\"currentColor\"/>\n<path opacity=\".6\" d=\"M22 10v6.19c0 3.64-2.17 5.81-5.81 5.81H12V10h10Z\" fill=\"currentColor\"/>",
+    "bold": "<path d=\"M11.25 10.5V22H7.81C4.17 22 2 19.83 2 16.19V10.5h9.25ZM22 10.5v5.69c0 3.64-2.17 5.81-5.81 5.81h-3.44V10.5H22ZM22 7.81V9H2V7.81C2 4.17 4.17 2 7.81 2h8.38C19.83 2 22 4.17 22 7.81Z\" fill=\"currentColor\"/>"
+  },
+  "customIcon": false,
+  "source": "iconsax"
+}

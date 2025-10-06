@@ -1,0 +1,21 @@
+{
+  "name": "money2",
+  "originalName": "Money2",
+  "category": "money",
+  "tags": [
+    "money2",
+    "money"
+  ],
+  "variants": [
+    "linear",
+    "bulk",
+    "bold"
+  ],
+  "svgContent": {
+    "linear": "<path d=\"M17 20.5H7c-3 0-5-1.5-5-5v-7c0-3.5 2-5 5-5h10c3 0 5 1.5 5 5v7c0 3.5-2 5-5 5Z\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-miterlimit=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n<path d=\"M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM2 9h1c3 0 4-1 4-4V4M22 9h-1c-3 0-4-1-4-4V4M2 15h1c3 0 4 1 4 4v1M22 15h-1c-3 0-4 1-4 4v1\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-miterlimit=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+    "bulk": "<path opacity=\".4\" d=\"M22 9v6h-1c-3 0-4 1-4 4v1.5H7V19c0-3-1-4-4-4H2V9h1c3 0 4-1 4-4V3.5h10V5c0 3 1 4 4 4h1Z\" fill=\"currentColor\"/>\n<path d=\"M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM7 3.5V5c0 3-1 4-4 4H2v-.5c0-3.5 2-5 5-5ZM22 8.5V9h-1c-3 0-4-1-4-4V3.5c3 0 5 1.5 5 5ZM7 19v1.5c-3 0-5-1.5-5-5V15h1c3 0 4 1 4 4ZM22 15v.5c0 3.5-2 5-5 5V19c0-3 1-4 4-4h1Z\" fill=\"currentColor\"/>",
+    "bold": "<path d=\"M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z\" fill=\"currentColor\"/>\n<path d=\"M17 3.5H7c-3 0-5 1.5-5 5v7c0 3.5 2 5 5 5h10c3 0 5-1.5 5-5v-7c0-3.5-2-5-5-5ZM7 19c0-2.82-.91-3.86-3.5-3.98V8.98C6.09 8.86 7 7.82 7 5h10c0 2.82.91 3.86 3.5 3.98V15.02c-2.59.12-3.5 1.16-3.5 3.98H7Z\" fill=\"currentColor\"/>"
+  },
+  "customIcon": false,
+  "source": "iconsax"
+}

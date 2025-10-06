@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C4 Design System - Icon Library Explorer</title>
+  <meta name="description" content="Professional icon library explorer for C4 Design System. Browse, search, and copy 990+ icons across multiple variants.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'i2c-blue': '#1e40af',
+            'i2c-dark': '#1e293b',
+            'i2c-gray': '#64748b'
+          },
+          fontFamily: {
+            'sans': ['Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gray-50 font-sans">
+  <!-- Copy Feedback -->
+  <div id="copyFeedback" class="copy-feedback">
+    <div class="bg-green-500 text-white px-4 py-2 rounded-lg shadow-lg">
+      <div class="flex items-center space-x-2">
+        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+          <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+        </svg>
+        <span id="copyMessage">Copied to clipboard!</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="gradient-bg text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <!-- Navigation Bar -->
+      <nav class="flex items-center justify-between mb-8">
+        <div class="flex items-center space-x-4">
+          <img src="https://i2ccdn.b-cdn.net/wp-content/themes/i2cinc-2024/assets/images/logo.svg" alt="I2C Inc" class="h-8 w-auto">
+          <div class="h-6 w-px bg-white/30"></div>
+          <span class="text-lg font-medium">Design System</span>
+        </div>
+        <div class="flex items-center space-x-6">
+          <button id="docsBtn" class="text-white/90 hover:text-white transition-colors">Documentation</button>
+          <button id="installBtn" class="text-white/90 hover:text-white transition-colors">Installation</button>
+          <button id="githubBtn" class="text-white/90 hover:text-white transition-colors">GitHub</button>
+        </div>
+      </nav>
+
+      <!-- Hero Section -->
+      <div class="text-center mb-8">
+        <h1 class="text-4xl font-bold mb-4">C4 Icon Library</h1>
+        <p class="text-xl text-blue-100 mb-6 max-w-3xl mx-auto">
+          Professional icon library with 990+ carefully crafted icons. Multiple variants, 
+          tree-shakeable components, and enterprise-ready distribution.
+        </p>
+        
+        <!-- Stats -->
+        <div class="flex justify-center space-x-8 mb-6">
+          <div class="stats-card rounded-lg px-4 py-3">
+            <div class="text-2xl font-bold" id="totalIcons">990</div>
+            <div class="text-sm text-blue-100">Total Icons</div>
+          </div>
+          <div class="stats-card rounded-lg px-4 py-3">
+            <div class="text-2xl font-bold">4</div>
+            <div class="text-sm text-blue-100">Variants</div>
+          </div>
+          <div class="stats-card rounded-lg px-4 py-3">
+            <div class="text-2xl font-bold">16</div>
+            <div class="text-sm text-blue-100">Categories</div>
+          </div>
+          <div class="stats-card rounded-lg px-4 py-3">
+            <div class="text-2xl font-bold" id="filteredCount">990</div>
+            <div class="text-sm text-blue-100">Showing</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Controls -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <!-- Quick Start Guide -->
+    <div id="quickStart" class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-8">
+      <div class="flex items-start justify-between mb-4">
+        <div>
+          <h3 class="text-lg font-semibold text-gray-900 mb-2">Quick Start Guide</h3>
+          <p class="text-gray-600">Get started with C4 icons in your project</p>
+        </div>
+        <button id="toggleGuide" class="text-blue-600 hover:text-blue-800 transition-colors">
+          <svg id="guideChevron" class="w-6 h-6 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+          </svg>
+        </button>
+      </div>
+      
+      <div id="guideContent" class="space-y-6">
+        <!-- Installation -->
+        <div class="bg-gray-50 rounded-lg p-4">
+          <h4 class="font-medium text-gray-900 mb-2 flex items-center">
+            <span class="inline-flex items-center justify-center w-6 h-6 bg-blue-100 text-blue-600 rounded-full text-sm font-medium mr-2">1</span>
+            Installation
+          </h4>
+          <div class="bg-gray-900 rounded-md p-3 mb-2">
+            <code class="text-green-400 text-sm">npm install @c4/icons</code>
+            <button onclick="copyToClipboard('npm install @c4/icons')" class="ml-2 text-gray-400 hover:text-white transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+              </svg>
+            </button>
+          </div>
+          <p class="text-xs text-gray-500">Or use pnpm: <code class="bg-gray-200 px-1 rounded">pnpm add @c4/icons</code></p>
+        </div>
+
+        <!-- Usage Examples -->
+        <div class="grid md:grid-cols-2 gap-4">
+          <div class="bg-blue-50 rounded-lg p-4">
+            <h4 class="font-medium text-gray-900 mb-2 flex items-center">
+              <span class="inline-flex items-center justify-center w-6 h-6 bg-blue-100 text-blue-600 rounded-full text-sm font-medium mr-2">2</span>
+              Individual Components (Recommended)
+            </h4>
+            <div class="bg-gray-900 rounded-md p-3 text-xs">
+              <code class="text-blue-300">import</code> <code class="text-yellow-300">{ Home }</code> <code class="text-blue-300">from</code> <code class="text-green-300">'@c4/icons/react/components'</code>
+              <br><br>
+              <code class="text-purple-300">&lt;Home</code> <code class="text-blue-300">size</code>=<code class="text-green-300">{24}</code> <code class="text-blue-300">variant</code>=<code class="text-green-300">"linear"</code> <code class="text-purple-300">/&gt;</code>
+            </div>
+            <div class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800 mt-2">
+              Tree-shakeable • Best bundle size
+            </div>
+          </div>
+
+          <div class="bg-green-50 rounded-lg p-4">
+            <h4 class="font-medium text-gray-900 mb-2 flex items-center">
+              <span class="inline-flex items-center justify-center w-6 h-6 bg-blue-100 text-blue-600 rounded-full text-sm font-medium mr-2">3</span>
+              Dynamic Usage
+            </h4>
+            <div class="bg-gray-900 rounded-md p-3 text-xs">
+              <code class="text-blue-300">import</code> <code class="text-yellow-300">{ Icon }</code> <code class="text-blue-300">from</code> <code class="text-green-300">'@c4/icons/react'</code>
+              <br><br>
+              <code class="text-purple-300">&lt;Icon</code> <code class="text-blue-300">name</code>=<code class="text-green-300">"home"</code> <code class="text-blue-300">variant</code>=<code class="text-green-300">"bulk"</code> <code class="text-purple-300">/&gt;</code>
+            </div>
+            <div class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-800 mt-2">
+              Flexible • Runtime icon selection
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Advanced Filters -->
+    <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-6">
+      <h3 class="text-lg font-semibold text-gray-900 mb-4">Icon Browser</h3>
+      
+      <!-- Main Search -->
+      <div class="grid grid-cols-1 lg:grid-cols-4 gap-4 mb-4">
+        <div class="lg:col-span-2">
+          <label for="searchInput" class="block text-sm font-medium text-gray-700 mb-2">Search Icons</label>
+          <div class="relative">
+            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+              <svg class="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+              </svg>
+            </div>
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="Search: home, user-add, VideoHorizontal, arrow_up..."
+              class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
+            >
+          </div>
+        </div>
+        <div>
+          <label for="categoryFilter" class="block text-sm font-medium text-gray-700 mb-2">Category</label>
+          <select id="categoryFilter" class="w-full px-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors">
+            <option value="">All Categories</option>
+          </select>
+        </div>
+        <div>
+          <label for="variantFilter" class="block text-sm font-medium text-gray-700 mb-2">Variant</label>
+          <select id="variantFilter" class="w-full px-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors">
+            <option value="linear">Linear</option>
+            <option value="outline">Outline</option>
+            <option value="bulk">Bulk</option>
+            <option value="bold">Bold</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Advanced Filters -->
+      <div class="flex flex-wrap items-center justify-between">
+        <div class="flex items-center space-x-4 mb-2">
+          <span class="text-sm font-medium text-gray-700">View:</span>
+          <div class="flex rounded-lg border border-gray-200">
+            <button id="gridView" class="px-3 py-1 text-sm bg-blue-100 text-blue-700 rounded-l-md">Grid</button>
+            <button id="listView" class="px-3 py-1 text-sm text-gray-500 hover:text-gray-700 rounded-r-md">List</button>
+          </div>
+          <div class="flex items-center space-x-2">
+            <span class="text-sm text-gray-500">Size:</span>
+            <input type="range" id="iconSize" min="16" max="48" value="24" class="w-20">
+            <span id="sizeDisplay" class="text-sm text-gray-500 w-8">24px</span>
+          </div>
+        </div>
+        
+        <div class="flex items-center space-x-2 text-sm text-gray-500">
+          <span>Flexible search supports:</span>
+          <div class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-700">spaces</div>
+          <div class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-700">kebab-case</div>
+          <div class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-700">PascalCase</div>
+          <div class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-700">snake_case</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Results Header -->
+    <div class="flex items-center justify-between mb-6">
+      <div class="flex items-center space-x-4">
+        <h3 class="text-lg font-semibold text-gray-900">Icons</h3>
+        <div class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-blue-100 text-blue-800">
+          <span id="resultsCount">Loading...</span> icons
+        </div>
+      </div>
+      <div class="flex items-center space-x-2">
+        <button id="selectAllBtn" class="text-sm text-blue-600 hover:text-blue-800 transition-colors">Select All</button>
+        <button id="downloadSelectedBtn" class="px-3 py-2 bg-gray-100 text-gray-600 rounded-md text-sm hover:bg-gray-200 transition-colors" disabled>
+          Download Selected
+        </button>
+      </div>
+    </div>
+
+    <!-- Icons Grid -->
+    <div id="iconsGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-8 gap-4 mb-8">
+      <!-- Icons will be rendered here -->
+    </div>
+
+    <!-- Load More Button -->
+    <div class="text-center">
+      <button id="loadMoreBtn" class="px-8 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors shadow-md hover:shadow-lg" style="display: none;">
+        <span class="flex items-center">
+          <svg class="animate-spin -ml-1 mr-2 h-4 w-4 text-white hidden" id="loadingIcon" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+          </svg>
+          Load More Icons
+        </span>
+      </button>
+    </div>
+  </div>
+  
+  <!-- Modals -->
+  <!-- Documentation Modal -->
+  <div id="docsModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
+    <div class="flex items-center justify-center min-h-screen p-4">
+      <div class="bg-white rounded-xl max-w-4xl w-full max-h-screen overflow-y-auto">
+        <div class="p-6">
+          <div class="flex items-center justify-between mb-6">
+            <h2 class="text-2xl font-bold text-gray-900">Documentation</h2>
+            <button class="close-modal text-gray-400 hover:text-gray-600">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+              </svg>
+            </button>
+          </div>
+          
+          <div class="space-y-6">
+            <section>
+              <h3 class="text-lg font-semibold text-gray-900 mb-3">Overview</h3>
+              <p class="text-gray-600">C4 Icons is a comprehensive icon library built for modern web applications. It features 990+ carefully designed icons across multiple variants, optimized for performance and accessibility.</p>
+            </section>
+            
+            <section>
+              <h3 class="text-lg font-semibold text-gray-900 mb-3">Key Features</h3>
+              <ul class="space-y-2 text-gray-600">
+                <li class="flex items-center"><svg class="w-4 h-4 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>Tree-shakeable components for optimal bundle size</li>
+                <li class="flex items-center"><svg class="w-4 h-4 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>Multiple variants: Linear, Outline, Bulk, Bold</li>
+                <li class="flex items-center"><svg class="w-4 h-4 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>TypeScript support with full type definitions</li>
+                <li class="flex items-center"><svg class="w-4 h-4 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>Multiple consumption methods (React components, static assets, CSS sprites)</li>
+                <li class="flex items-center"><svg class="w-4 h-4 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>Enterprise-ready with comprehensive testing</li>
+              </ul>
+            </section>
+
+            <section>
+              <h3 class="text-lg font-semibold text-gray-900 mb-3">Usage Examples</h3>
+              
+              <div class="space-y-4">
+                <div>
+                  <h4 class="font-medium text-gray-900 mb-2">Individual Components (Recommended)</h4>
+                  <div class="bg-gray-900 rounded-lg p-4">
+                    <code class="text-sm text-green-400">
+                      import { Home, User, Settings } from '@c4/icons/react/components';<br><br>
+                      function App() {<br>
+                      &nbsp;&nbsp;return (<br>
+                      &nbsp;&nbsp;&nbsp;&nbsp;&lt;div&gt;<br>
+                      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;Home size={24} variant="linear" /&gt;<br>
+                      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;User size={20} variant="bulk" /&gt;<br>
+                      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;Settings size={16} variant="bold" /&gt;<br>
+                      &nbsp;&nbsp;&nbsp;&nbsp;&lt;/div&gt;<br>
+                      &nbsp;&nbsp;);<br>
+                      }
+                    </code>
+                  </div>
+                </div>
+
+                <div>
+                  <h4 class="font-medium text-gray-900 mb-2">Generic Icon Component</h4>
+                  <div class="bg-gray-900 rounded-lg p-4">
+                    <code class="text-sm text-green-400">
+                      import { Icon } from '@c4/icons/react';<br><br>
+                      &lt;Icon name="home" variant="linear" size={24} /&gt;<br>
+                      &lt;Icon name="user" variant="bulk" className="text-blue-500" /&gt;
+                    </code>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Copy Notification -->
+  <div id="copyNotification" class="fixed bottom-4 right-4 bg-green-600 text-white px-4 py-2 rounded-lg shadow-lg transform translate-y-full transition-transform duration-300">
+    Icon code copied to clipboard!
+  </div>
+
+  <!-- External Dependencies -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  
+  <!-- Application Modules -->
+  <script src="icon-loader.js?v=3"></script>
+  <script src="search-functions.js?v=3"></script>
+  <script src="svg-downloader.js?v=3"></script>
+  <script src="drawer-controller.js?v=3"></script>
+  <script src="main.js?v=3"></script>
+</body>
+</html>

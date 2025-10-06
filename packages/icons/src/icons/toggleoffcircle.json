@@ -1,0 +1,21 @@
+{
+  "name": "toggleoffcircle",
+  "originalName": "ToggleOffCircle",
+  "category": "settings",
+  "tags": [
+    "toggleoffcircle",
+    "settings"
+  ],
+  "variants": [
+    "linear",
+    "bulk",
+    "bold"
+  ],
+  "svgContent": {
+    "linear": "<path d=\"M10 4h4c4.42 0 8 3.58 8 8s-3.58 8-8 8h-4c-4.42 0-8-3.58-8-8s3.58-8 8-8Z\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n<path d=\"M10 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+    "bulk": "<path opacity=\".4\" d=\"M13.86 3.86h-3.72C5.65 3.86 2 7.51 2 12s3.65 8.14 8.14 8.14h3.72c4.49 0 8.14-3.65 8.14-8.14s-3.65-8.14-8.14-8.14Z\" fill=\"currentColor\"/>\n<path d=\"M10.14 16.418a4.42 4.42 0 1 0 0-8.84 4.42 4.42 0 0 0 0 8.84Z\" fill=\"currentColor\"/>",
+    "bold": "<path d=\"M13.86 3.86h-3.72C5.65 3.86 2 7.51 2 12s3.65 8.14 8.14 8.14h3.72c4.49 0 8.14-3.65 8.14-8.14s-3.65-8.14-8.14-8.14Zm-3.72 12.56c-2.44 0-4.42-1.98-4.42-4.42s1.98-4.42 4.42-4.42 4.42 1.98 4.42 4.42-1.98 4.42-4.42 4.42Z\" fill=\"currentColor\"/>"
+  },
+  "customIcon": false,
+  "source": "iconsax"
+}

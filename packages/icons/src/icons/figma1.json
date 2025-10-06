@@ -1,0 +1,21 @@
+{
+  "name": "figma1",
+  "originalName": "Figma1",
+  "category": "crypto--company",
+  "tags": [
+    "figma1",
+    "cryptocompany"
+  ],
+  "variants": [
+    "linear",
+    "bulk",
+    "bold"
+  ],
+  "svgContent": {
+    "linear": "<path d=\"M12 6h-2c-1.1 0-2 .9-2 2s.9 2 2 2h2V6ZM12 10h-2c-1.1 0-2 .9-2 2s.9 2 2 2h2v-4ZM12 14h-2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2v-2ZM12 6h2c1.1 0 2 .9 2 2s-.9 2-2 2h-2V6ZM14 10c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2Z\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-miterlimit=\"10\"/>\n<path d=\"M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10Z\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-miterlimit=\"10\"/>",
+    "bulk": "<path d=\"M12 2H8.67C6.83 2 5.34 3.49 5.34 5.33s1.49 3.33 3.33 3.33H12V2Z\" fill=\"currentColor\"/>\n<path opacity=\".4\" d=\"M12 8.672H8.67c-1.84 0-3.33 1.49-3.33 3.33s1.49 3.33 3.33 3.33H12v-6.66Z\" fill=\"currentColor\"/>\n<path d=\"M12 15.328H8.67c-1.84 0-3.33 1.49-3.33 3.33s1.49 3.33 3.33 3.33 3.33-1.49 3.33-3.33v-3.33Z\" fill=\"currentColor\"/>\n<path opacity=\".4\" d=\"M12 2h3.33c1.84 0 3.33 1.49 3.33 3.33s-1.49 3.33-3.33 3.33H12V2Z\" fill=\"currentColor\"/>\n<path d=\"M15.33 8.672c1.84 0 3.33 1.49 3.33 3.33s-1.49 3.33-3.33 3.33-3.33-1.49-3.33-3.33 1.49-3.33 3.33-3.33Z\" fill=\"currentColor\"/>",
+    "bold": "<path fill=\"currentColor\" d=\"M12 12c0-1.1.9-2 2-2h-2v2z\"/>\n<path fill=\"currentColor\" d=\"M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4 10c0 1.1-.9 2-2 2s-2-.9-2-2v4c0 1.1-.9 2-2 2s-2-.9-2-2 .9-2 2-2c-1.1 0-2-.9-2-2s.9-2 2-2c-1.1 0-2-.9-2-2s.9-2 2-2h4c1.1 0 2 .9 2 2s-.9 2-2 2c1.1 0 2 .9 2 2z\"/>"
+  },
+  "customIcon": false,
+  "source": "iconsax"
+}

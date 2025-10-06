@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Optimized I2C Icon Explorer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+            overflow-x: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(59, 130, 246, 0.2);
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .controls {
+            background: white;
+            padding: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .controls-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr auto auto;
+            gap: 1rem;
+            align-items: center;
+        }
+        
+        .search-container {
+            position: relative;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 0.75rem 1rem 0.75rem 2.5rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+            outline: none;
+            background: #f8fafc;
+        }
+        
+        .search-input:focus {
+            border-color: #3b82f6;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+        
+        .search-icon {
+            position: absolute;
+            left: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #64748b;
+            pointer-events: none;
+        }
+        
+        .filter-group {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+        
+        .filter-select {
+            padding: 0.5rem 0.75rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 6px;
+            background: white;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            outline: none;
+        }
+        
+        .filter-select:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+        
+        .view-toggle {
+            display: flex;
+            border-radius: 6px;
+            overflow: hidden;
+            border: 2px solid #e2e8f0;
+        }
+        
+        .view-toggle button {
+            padding: 0.5rem 0.75rem;
+            border: none;
+            background: white;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 0.875rem;
+        }
+        
+        .view-toggle button.active {
+            background: #3b82f6;
+            color: white;
+        }
+        
+        .stats {
+            text-align: center;
+            padding: 1rem;
+            background: white;
+            margin: 0;
+            font-size: 1rem;
+            color: #64748b;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .loading-container {
+            text-align: center;
+            padding: 2rem;
+            font-size: 1rem;
+            color: #64748b;
+        }
+        
+        .loading-spinner {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            border: 2px solid #e2e8f0;
+            border-radius: 50%;
+            border-top-color: #3b82f6;
+            animation: spin 1s linear infinite;
+            margin-right: 0.5rem;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .icon-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.5rem;
+            padding: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            min-height: 400px;
+        }
+        
+        .icon-grid.compact {
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+        }
+        
+        .icon-item {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            position: relative;
+        }
+        
+        .icon-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            border-color: #3b82f6;
+        }
+        
+        .icon-svg {
+            width: 48px;
+            height: 48px;
+            margin: 0 auto 1rem;
+            color: #3b82f6;
+            transition: color 0.2s ease;
+        }
+        
+        .icon-item:hover .icon-svg {
+            color: #1d4ed8;
+        }
+        
+        .icon-name {
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+            word-break: break-word;
+        }
+        
+        .icon-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.75rem;
+            color: #64748b;
+        }
+        
+        .icon-category {
+            text-transform: capitalize;
+            background: #f1f5f9;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+        }
+        
+        .icon-variants {
+            font-weight: 500;
+        }
+        
+        .variant-indicator {
+            background: #3b82f6;
+            color: white;
+            padding: 0.125rem 0.375rem;
+            border-radius: 3px;
+            font-size: 0.625rem;
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-left: 0.25rem;
+        }
+        
+        .load-more-container {
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        .load-more-btn {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 0.75rem 2rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .load-more-btn:hover {
+            background: #2563eb;
+            transform: translateY(-1px);
+        }
+        
+        .load-more-btn:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        /* Drawer Styles */
+        .drawer-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .drawer-overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .drawer {
+            position: fixed;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            width: 400px;
+            background: white;
+            box-shadow: -4px 0 20px rgba(0,0,0,0.15);
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+            overflow-y: auto;
+        }
+        
+        .drawer.open {
+            transform: translateX(0);
+        }
+        
+        .drawer-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #e2e8f0;
+            background: #f8fafc;
+        }
+        
+        .drawer-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            color: #64748b;
+            border-radius: 4px;
+            transition: all 0.2s ease;
+        }
+        
+        .drawer-close:hover {
+            background: #e2e8f0;
+            color: #1e293b;
+        }
+        
+        .drawer-icon {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .drawer-icon-svg {
+            width: 64px;
+            height: 64px;
+            color: #3b82f6;
+        }
+        
+        .drawer-content {
+            padding: 1.5rem;
+        }
+        
+        .variant-selector {
+            margin-bottom: 2rem;
+        }
+        
+        .variant-selector h3 {
+            margin-bottom: 0.75rem;
+            color: #1e293b;
+            font-size: 1rem;
+        }
+        
+        .variant-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .variant-tab {
+            padding: 0.5rem 1rem;
+            border: 2px solid #e2e8f0;
+            background: white;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 0.875rem;
+            text-transform: capitalize;
+        }
+        
+        .variant-tab.active {
+            border-color: #3b82f6;
+            background: #3b82f6;
+            color: white;
+        }
+        
+        .variant-preview {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+        
+        .variant-preview-svg {
+            width: 80px;
+            height: 80px;
+            color: #3b82f6;
+        }
+        
+        .actions {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        
+        .action-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.875rem 1rem;
+            border: 2px solid #e2e8f0;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: left;
+            font-size: 0.875rem;
+        }
+        
+        .action-btn:hover {
+            border-color: #3b82f6;
+            background: #f8fafc;
+        }
+        
+        .action-btn-icon {
+            width: 20px;
+            height: 20px;
+            color: #64748b;
+        }
+        
+        .action-btn:hover .action-btn-icon {
+            color: #3b82f6;
+        }
+        
+        .code-section {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #e2e8f0;
+        }
+        
+        .code-section h3 {
+            margin-bottom: 0.75rem;
+            color: #1e293b;
+            font-size: 1rem;
+        }
+        
+        .code-block {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 1rem;
+            border-radius: 6px;
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            font-size: 0.875rem;
+            line-height: 1.5;
+            overflow-x: auto;
+            white-space: pre;
+        }
+        
+        .no-results {
+            text-align: center;
+            padding: 3rem;
+            color: #64748b;
+        }
+        
+        .hidden { display: none; }
+        
+        @media (max-width: 768px) {
+            .drawer {
+                width: 100%;
+            }
+            
+            .controls-container {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            
+            .icon-grid {
+                grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+                gap: 1rem;
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1>I2C Icon Explorer</h1>
+        <p>Infinite scroll icon collection with smart filtering</p>
+    </header>
+    
+    <div class="controls">
+        <div class="controls-container">
+            <div class="search-container">
+                <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/>
+                    <path d="m21 21-4.35-4.35" stroke="currentColor" stroke-width="2"/>
+                </svg>
+                <input 
+                    type="text" 
+                    class="search-input" 
+                    placeholder="Search icons... (flexible matching)"
+                    id="searchInput"
+                />
+            </div>
+            
+            <div class="filter-group">
+                <select class="filter-select" id="categoryFilter">
+                    <option value="">All Categories</option>
+                </select>
+                <select class="filter-select" id="variantFilter">
+                    <option value="">All Variants</option>
+                    <option value="linear">Linear</option>
+                    <option value="bulk">Bulk</option>
+                    <option value="bold">Bold</option>
+                </select>
+            </div>
+            
+            <div class="view-toggle">
+                <button class="active" data-view="normal">Normal</button>
+                <button data-view="compact">Compact</button>
+            </div>
+        </div>
+    </div>
+    
+    <div id="stats" class="stats">Loading initial icons...</div>
+    
+    <div id="iconContainer" class="icon-grid"></div>
+    
+    <div id="loadingContainer" class="loading-container hidden">
+        <div class="loading-spinner"></div>
+        Loading more icons...
+    </div>
+    
+    <div id="loadMoreContainer" class="load-more-container hidden">
+        <button id="loadMoreBtn" class="load-more-btn">Load More Icons</button>
+    </div>
+    
+    <div id="noResults" class="no-results hidden">
+        <h3>No icons found</h3>
+        <p>Try adjusting your search terms or filters</p>
+    </div>
+    
+    <!-- Icon Action Drawer -->
+    <div class="drawer-overlay" id="drawerOverlay">
+        <div class="drawer" id="drawer">
+            <div class="drawer-header">
+                <button class="drawer-close" id="drawerClose">&times;</button>
+                <div class="drawer-icon">
+                    <div class="drawer-icon-svg" id="drawerIconSvg"></div>
+                    <div>
+                        <h2 id="drawerIconName"></h2>
+                        <p id="drawerIconCategory" style="color: #64748b; margin: 0;"></p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="drawer-content">
+                <div class="variant-selector">
+                    <h3>Variants</h3>
+                    <div class="variant-tabs" id="variantTabs"></div>
+                    <div class="variant-preview">
+                        <div class="variant-preview-svg" id="variantPreview"></div>
+                    </div>
+                </div>
+                
+                <div class="actions">
+                    <button class="action-btn" id="downloadSvg">
+                        <svg class="action-btn-icon" viewBox="0 0 24 24" fill="none">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" stroke="currentColor" stroke-width="2"/>
+                            <polyline points="7,10 12,15 17,10" stroke="currentColor" stroke-width="2"/>
+                            <line x1="12" y1="15" x2="12" y2="3" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                        <div>
+                            <strong>Download SVG</strong>
+                            <div style="color: #64748b; font-size: 0.75rem;">Save as SVG file</div>
+                        </div>
+                    </button>
+                    
+                    <button class="action-btn" id="copyName">
+                        <svg class="action-btn-icon" viewBox="0 0 24 24" fill="none">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2" stroke="currentColor" stroke-width="2"/>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                        <div>
+                            <strong>Copy Name</strong>
+                            <div style="color: #64748b; font-size: 0.75rem;">Copy icon name to clipboard</div>
+                        </div>
+                    </button>
+                    
+                    <button class="action-btn" id="copySvg">
+                        <svg class="action-btn-icon" viewBox="0 0 24 24" fill="none">
+                            <polyline points="16,18 22,12 16,6" stroke="currentColor" stroke-width="2"/>
+                            <polyline points="8,6 2,12 8,18" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                        <div>
+                            <strong>Copy SVG Code</strong>
+                            <div style="color: #64748b; font-size: 0.75rem;">Copy SVG markup to clipboard</div>
+                        </div>
+                    </button>
+                    
+                    <button class="action-btn" id="copyImport">
+                        <svg class="action-btn-icon" viewBox="0 0 24 24" fill="none">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="currentColor" stroke-width="2"/>
+                            <polyline points="14,2 14,8 20,8" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                        <div>
+                            <strong>Copy Import Code</strong>
+                            <div style="color: #64748b; font-size: 0.75rem;">Copy import statement</div>
+                        </div>
+                    </button>
+                </div>
+                
+                <div class="code-section">
+                    <h3>React Component</h3>
+                    <div class="code-block" id="reactCode"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        class OptimizedIconExplorer {
+            constructor() {
+                this.metadata = [];
+                this.loadedIcons = [];
+                this.filteredIcons = [];
+                this.categories = new Set();
+                this.currentIcon = null;
+                this.currentVariant = 'linear';
+                
+                // Pagination and loading
+                this.currentPage = 0;
+                this.itemsPerPage = 50;
+                this.isLoading = false;
+                this.hasMoreItems = true;
+                this.isSearching = false;
+                
+                this.initializeElements();
+                this.initializeEventListeners();
+                this.loadMetadata();
+            }
+            
+            initializeElements() {
+                this.iconContainer = document.getElementById('iconContainer');
+                this.searchInput = document.getElementById('searchInput');
+                this.categoryFilter = document.getElementById('categoryFilter');
+                this.variantFilter = document.getElementById('variantFilter');
+                this.loadingContainer = document.getElementById('loadingContainer');
+                this.loadMoreContainer = document.getElementById('loadMoreContainer');
+                this.loadMoreBtn = document.getElementById('loadMoreBtn');
+                this.statsElement = document.getElementById('stats');
+                this.noResults = document.getElementById('noResults');
+                
+                // Drawer elements
+                this.drawerOverlay = document.getElementById('drawerOverlay');
+                this.drawer = document.getElementById('drawer');
+                this.drawerClose = document.getElementById('drawerClose');
+                this.drawerIconName = document.getElementById('drawerIconName');
+                this.drawerIconCategory = document.getElementById('drawerIconCategory');
+                this.drawerIconSvg = document.getElementById('drawerIconSvg');
+                this.variantTabs = document.getElementById('variantTabs');
+                this.variantPreview = document.getElementById('variantPreview');
+                this.reactCode = document.getElementById('reactCode');
+            }
+            
+            initializeEventListeners() {
+                // Search with debouncing
+                let searchTimeout;
+                this.searchInput.addEventListener('input', (e) => {
+                    clearTimeout(searchTimeout);
+                    searchTimeout = setTimeout(() => {
+                        this.handleSearch();
+                    }, 300);
+                });
+                
+                // Filters
+                this.categoryFilter.addEventListener('change', () => {
+                    console.log('Category filter changed to:', this.categoryFilter.value);
+                    this.handleSearch();
+                });
+                
+                this.variantFilter.addEventListener('change', () => {
+                    console.log('Variant filter changed to:', this.variantFilter.value);
+                    
+                    // If we're in search mode or have other filters, do full search
+                    const hasActiveFilters = this.searchInput.value.trim() !== '' || this.categoryFilter.value !== '';
+                    if (hasActiveFilters) {
+                        this.handleSearch();
+                    } else {
+                        // Just re-render existing icons with new variant
+                        this.applyNormalFiltersAndRender();
+                        this.updateStats();
+                    }
+                });
+                
+                // View toggle
+                document.querySelectorAll('.view-toggle button').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        document.querySelector('.view-toggle button.active').classList.remove('active');
+                        e.target.classList.add('active');
+                        this.iconContainer.className = `icon-grid ${e.target.dataset.view === 'compact' ? 'compact' : ''}`;
+                    });
+                });
+                
+                // Load more button
+                this.loadMoreBtn.addEventListener('click', () => {
+                    this.loadMoreIcons();
+                });
+                
+                // Infinite scroll
+                window.addEventListener('scroll', () => {
+                    if (this.isNearBottom() && !this.isLoading && this.hasMoreItems && !this.isSearching) {
+                        this.loadMoreIcons();
+                    }
+                });
+                
+                // Drawer
+                this.drawerClose.addEventListener('click', () => this.closeDrawer());
+                this.drawerOverlay.addEventListener('click', (e) => {
+                    if (e.target === this.drawerOverlay) this.closeDrawer();
+                });
+                
+                // Action buttons
+                document.getElementById('downloadSvg').addEventListener('click', () => this.downloadSvg());
+                document.getElementById('copyName').addEventListener('click', () => this.copyName());
+                document.getElementById('copySvg').addEventListener('click', () => this.copySvgCode());
+                document.getElementById('copyImport').addEventListener('click', () => this.copyImportCode());
+                
+                // Keyboard shortcuts
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape' && this.drawer.classList.contains('open')) {
+                        this.closeDrawer();
+                    }
+                });
+            }
+            
+            async loadMetadata() {
+                try {
+                    console.log('Loading metadata...');
+                    const response = await fetch('./src/icons/metadata.json');
+                    
+                    if (!response.ok) {
+                        throw new Error(`Failed to load metadata: ${response.status}`);
+                    }
+                    
+                    this.metadata = await response.json();
+                    console.log(`Loaded metadata for ${this.metadata.length} icons`);
+                    
+                    // Extract categories from metadata
+                    this.metadata.forEach(icon => {
+                        if (icon.category) {
+                            this.categories.add(icon.category);
+                        }
+                    });
+                    
+                    this.populateCategoryFilter();
+                    this.loadInitialIcons();
+                    
+                } catch (error) {
+                    console.error('Failed to load metadata:', error);
+                    this.showError();
+                }
+            }
+            
+            populateCategoryFilter() {
+                const sortedCategories = Array.from(this.categories).sort();
+                sortedCategories.forEach(category => {
+                    const option = document.createElement('option');
+                    option.value = category;
+                    option.textContent = category.charAt(0).toUpperCase() + category.slice(1);
+                    this.categoryFilter.appendChild(option);
+                });
+            }
+            
+            async loadInitialIcons() {
+                this.currentPage = 0;
+                this.loadedIcons = [];
+                this.iconContainer.innerHTML = '';
+                await this.loadMoreIcons();
+            }
+            
+            async loadMoreIcons() {
+                if (this.isLoading || !this.hasMoreItems) return;
+                
+                this.isLoading = true;
+                this.loadingContainer.classList.remove('hidden');
+                this.loadMoreBtn.disabled = true;
+                
+                try {
+                    const startIndex = this.currentPage * this.itemsPerPage;
+                    const endIndex = Math.min(startIndex + this.itemsPerPage, this.metadata.length);
+                    const batch = this.metadata.slice(startIndex, endIndex);
+                    
+                    console.log(`Loading icons ${startIndex} to ${endIndex-1}`);
+                    
+                    const newIcons = await this.loadIconBatch(batch);
+                    this.loadedIcons.push(...newIcons);
+                    
+                    this.currentPage++;
+                    this.hasMoreItems = endIndex < this.metadata.length;
+                    
+                    this.applyNormalFiltersAndRender();
+                    this.updateStats();
+                    
+                } catch (error) {
+                    console.error('Failed to load more icons:', error);
+                } finally {
+                    this.isLoading = false;
+                    this.loadingContainer.classList.add('hidden');
+                    this.loadMoreBtn.disabled = false;
+                    
+                    if (this.hasMoreItems && !this.isSearching) {
+                        this.loadMoreContainer.classList.remove('hidden');
+                    } else {
+                        this.loadMoreContainer.classList.add('hidden');
+                    }
+                }
+            }
+            
+            applyNormalFiltersAndRender() {
+                // This is for normal pagination mode (no search active, but may have variant filter)
+                const variantFilter = this.variantFilter.value;
+                
+                if (variantFilter) {
+                    // Filter loaded icons by variant
+                    this.filteredIcons = this.loadedIcons.filter(icon => {
+                        return (icon.variants && icon.variants.includes(variantFilter)) ||
+                               (icon.svgContent && icon.svgContent[variantFilter]);
+                    });
+                } else {
+                    // Show all loaded icons
+                    this.filteredIcons = [...this.loadedIcons];
+                }
+                
+                this.renderFilteredIcons();
+                
+                // Show/hide no results
+                if (this.filteredIcons.length === 0 && this.loadedIcons.length > 0) {
+                    this.noResults.classList.remove('hidden');
+                } else {
+                    this.noResults.classList.add('hidden');
+                }
+            }
+            
+            async loadIconBatch(iconMetadata) {
+                const promises = iconMetadata.map(async (meta) => {
+                    try {
+                        const iconData = await this.loadIconData(meta.name);
+                        return iconData;
+                    } catch (error) {
+                        console.warn(`Failed to load icon ${meta.name}:`, error);
+                        return null;
+                    }
+                });
+                
+                const results = await Promise.all(promises);
+                return results.filter(icon => icon !== null);
+            }
+            
+            async loadIconData(iconName) {
+                const response = await fetch(`./src/icons/${iconName}.json`);
+                
+                if (!response.ok) {
+                    throw new Error(`Failed to load icon data: ${response.status}`);
+                }
+                
+                return await response.json();
+            }
+            
+            async handleSearch() {
+                this.isSearching = this.searchInput.value.trim() !== '' || 
+                                  this.categoryFilter.value !== '' || 
+                                  this.variantFilter.value !== '';
+                
+                if (this.isSearching) {
+                    await this.searchAndLoadIcons();
+                } else {
+                    // Reset to normal pagination mode
+                    this.loadedIcons = [];
+                    this.currentPage = 0;
+                    this.hasMoreItems = true;
+                    this.iconContainer.innerHTML = '';
+                    await this.loadMoreIcons();
+                }
+                
+                this.updateStats();
+                
+                // Hide/show load more based on search state
+                if (this.isSearching || !this.hasMoreItems) {
+                    this.loadMoreContainer.classList.add('hidden');
+                } else {
+                    this.loadMoreContainer.classList.remove('hidden');
+                }
+            }
+            
+            async searchAndLoadIcons() {
+                const searchTerm = this.searchInput.value.toLowerCase().trim();
+                const categoryFilter = this.categoryFilter.value;
+                const variantFilter = this.variantFilter.value;
+                
+                console.log('Searching across all metadata...', { searchTerm, categoryFilter, variantFilter });
+                
+                // First, filter metadata to find matching icons
+                const matchingMetadata = this.metadata.filter(iconMeta => {
+                    // Flexible search matching on metadata
+                    const matchesSearch = !searchTerm || this.flexibleMatchMetadata(iconMeta, searchTerm);
+                    
+                    // Category filter on metadata
+                    const matchesCategory = !categoryFilter || iconMeta.category === categoryFilter;
+                    
+                    // Variant filter on metadata - check if icon has the required variant
+                    const matchesVariant = !variantFilter || 
+                        (iconMeta.variants && iconMeta.variants.includes(variantFilter));
+                    
+                    return matchesSearch && matchesCategory && matchesVariant;
+                });
+                
+                console.log(`Found ${matchingMetadata.length} matching icons in metadata`);
+                
+                // Clear current icons and load all matching ones
+                this.loadedIcons = [];
+                this.iconContainer.innerHTML = '';
+                
+                if (matchingMetadata.length === 0) {
+                    this.noResults.classList.remove('hidden');
+                    this.filteredIcons = [];
+                    return;
+                } else {
+                    this.noResults.classList.add('hidden');
+                }
+                
+                // Show loading
+                this.loadingContainer.classList.remove('hidden');
+                
+                // Load matching icons in batches
+                const batchSize = 50;
+                for (let i = 0; i < matchingMetadata.length; i += batchSize) {
+                    const batch = matchingMetadata.slice(i, i + batchSize);
+                    const newIcons = await this.loadIconBatch(batch);
+                    this.loadedIcons.push(...newIcons);
+                    
+                    // Apply final filters (in case icon data doesn't match metadata)
+                    this.applyFinalFiltersAndRender();
+                    
+                    // Small delay to prevent blocking UI
+                    if (i + batchSize < matchingMetadata.length) {
+                        await new Promise(resolve => setTimeout(resolve, 10));
+                    }
+                }
+                
+                this.loadingContainer.classList.add('hidden');
+            }
+            
+            flexibleMatchMetadata(iconMeta, searchTerm) {
+                // Split search term into words for flexible matching
+                const searchWords = searchTerm.split(/\s+/).filter(word => word.length > 0);
+                
+                const searchableText = [
+                    iconMeta.name.toLowerCase(),
+                    (iconMeta.category || '').toLowerCase(),
+                    ...(iconMeta.tags || []).map(tag => tag.toLowerCase())
+                ].join(' ');
+                
+                // Check if all search words are found (flexible partial matching)
+                return searchWords.every(word => {
+                    // Direct substring match
+                    if (searchableText.includes(word)) return true;
+                    
+                    // Fuzzy matching - allow for small typos
+                    const words = searchableText.split(/\s+/);
+                    return words.some(textWord => {
+                        if (textWord.includes(word) || word.includes(textWord)) return true;
+                        
+                        // Simple edit distance for very short words
+                        if (word.length <= 3 && textWord.length <= 3) {
+                            return this.editDistance(word, textWord) <= 1;
+                        }
+                        
+                        return false;
+                    });
+                });
+            }
+            
+            applyFinalFiltersAndRender() {
+                // This is for final filtering on actual loaded icon data
+                // (in case there are discrepancies between metadata and actual icon data)
+                this.filteredIcons = this.loadedIcons.filter(icon => {
+                    const variantFilter = this.variantFilter.value;
+                    
+                    // Final variant check on actual icon data
+                    const matchesVariant = !variantFilter || 
+                        (icon.variants && icon.variants.includes(variantFilter)) ||
+                        (icon.svgContent && icon.svgContent[variantFilter]);
+                    
+                    return matchesVariant;
+                });
+                
+                this.renderFilteredIcons();
+            }
+            
+            // Add method to re-render existing icons when variant filter changes
+            reRenderWithVariant() {
+                // Just re-render the current filtered icons with the new variant
+                this.renderFilteredIcons();
+            }
+            
+            flexibleMatch(icon, searchTerm) {
+                // Split search term into words for flexible matching
+                const searchWords = searchTerm.split(/\s+/).filter(word => word.length > 0);
+                
+                const searchableText = [
+                    icon.name.toLowerCase(),
+                    (icon.category || '').toLowerCase(),
+                    ...(icon.tags || []).map(tag => tag.toLowerCase())
+                ].join(' ');
+                
+                // Check if all search words are found (flexible partial matching)
+                return searchWords.every(word => {
+                    // Direct substring match
+                    if (searchableText.includes(word)) return true;
+                    
+                    // Fuzzy matching - allow for small typos
+                    const words = searchableText.split(/\s+/);
+                    return words.some(textWord => {
+                        if (textWord.includes(word) || word.includes(textWord)) return true;
+                        
+                        // Simple edit distance for very short words
+                        if (word.length <= 3 && textWord.length <= 3) {
+                            return this.editDistance(word, textWord) <= 1;
+                        }
+                        
+                        return false;
+                    });
+                });
+            }
+            
+            editDistance(a, b) {
+                const matrix = Array(b.length + 1).fill(null).map(() => Array(a.length + 1).fill(null));
+                
+                for (let i = 0; i <= a.length; i += 1) {
+                    matrix[0][i] = i;
+                }
+                
+                for (let j = 0; j <= b.length; j += 1) {
+                    matrix[j][0] = j;
+                }
+                
+                for (let j = 1; j <= b.length; j += 1) {
+                    for (let i = 1; i <= a.length; i += 1) {
+                        const indicator = a[i - 1] === b[j - 1] ? 0 : 1;
+                        matrix[j][i] = Math.min(
+                            matrix[j][i - 1] + 1,
+                            matrix[j - 1][i] + 1,
+                            matrix[j - 1][i - 1] + indicator,
+                        );
+                    }
+                }
+                
+                return matrix[b.length][a.length];
+            }
+            
+            renderFilteredIcons() {
+                this.iconContainer.innerHTML = '';
+                this.filteredIcons.forEach(icon => this.renderIcon(icon));
+            }
+            
+            renderIcon(iconData) {
+                const iconItem = document.createElement('div');
+                iconItem.className = 'icon-item';
+                
+                // Get the variant to display based on current filter
+                const variants = iconData.svgContent || {};
+                const availableVariants = Object.keys(variants);
+                const selectedVariantFilter = this.variantFilter.value;
+                
+                let variantToUse;
+                if (selectedVariantFilter && variants[selectedVariantFilter]) {
+                    // Use the selected variant filter if available
+                    variantToUse = selectedVariantFilter;
+                } else {
+                    // Fall back to default priority: linear > bulk > bold > first available
+                    variantToUse = availableVariants.find(v => ['linear', 'bulk', 'bold'].includes(v)) || availableVariants[0];
+                }
+                
+                if (!variantToUse || !variants[variantToUse]) {
+                    return;
+                }
+                
+                const svgContent = variants[variantToUse];
+                
+                // Add visual indicator for which variant is being displayed
+                const variantIndicator = selectedVariantFilter ? 
+                    `<span class="variant-indicator">${variantToUse}</span>` : '';
+                
+                iconItem.innerHTML = `
+                    <div class="icon-svg">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none">
+                            ${svgContent}
+                        </svg>
+                    </div>
+                    <div class="icon-name">${iconData.name}</div>
+                    <div class="icon-meta">
+                        <span class="icon-category">${iconData.category || 'General'}</span>
+                        <span class="icon-variants">${availableVariants.length} variant${availableVariants.length > 1 ? 's' : ''} ${variantIndicator}</span>
+                    </div>
+                `;
+                
+                iconItem.addEventListener('click', () => {
+                    this.openDrawer(iconData);
+                });
+                
+                this.iconContainer.appendChild(iconItem);
+            }
+            
+            isNearBottom() {
+                return window.innerHeight + window.scrollY >= document.body.offsetHeight - 1000;
+            }
+            
+            updateStats() {
+                const displayCount = this.filteredIcons.length;
+                const totalLoaded = this.loadedIcons.length;
+                const totalAvailable = this.metadata.length;
+                
+                if (this.isSearching) {
+                    const searchTerm = this.searchInput.value.trim();
+                    const categoryFilter = this.categoryFilter.value;
+                    const variantFilter = this.variantFilter.value;
+                    
+                    let filterText = '';
+                    if (searchTerm) filterText += `"${searchTerm}"`;
+                    if (categoryFilter) filterText += ` in ${categoryFilter}`;
+                    if (variantFilter) filterText += ` (${variantFilter} variant)`;
+                    
+                    this.statsElement.textContent = `Found ${displayCount} icons matching ${filterText} (searched all ${totalAvailable} icons)`;
+                } else {
+                    this.statsElement.textContent = `Showing ${displayCount} icons (${totalLoaded} loaded of ${totalAvailable} total)`;
+                }
+            }
+            
+            openDrawer(iconData) {
+                this.currentIcon = iconData;
+                const variants = Object.keys(iconData.svgContent || {});
+                this.currentVariant = variants.find(v => ['linear', 'bulk', 'bold'].includes(v)) || variants[0];
+                
+                this.drawerIconName.textContent = iconData.name;
+                this.drawerIconCategory.textContent = iconData.category || 'General';
+                
+                this.updateDrawerIcon();
+                this.createVariantTabs(variants);
+                this.updateReactCode();
+                
+                this.drawerOverlay.classList.add('open');
+                this.drawer.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+            
+            closeDrawer() {
+                this.drawerOverlay.classList.remove('open');
+                this.drawer.classList.remove('open');
+                document.body.style.overflow = '';
+            }
+            
+            createVariantTabs(variants) {
+                this.variantTabs.innerHTML = '';
+                variants.forEach(variant => {
+                    const tab = document.createElement('button');
+                    tab.className = `variant-tab ${variant === this.currentVariant ? 'active' : ''}`;
+                    tab.textContent = variant;
+                    tab.addEventListener('click', () => {
+                        document.querySelector('.variant-tab.active').classList.remove('active');
+                        tab.classList.add('active');
+                        this.currentVariant = variant;
+                        this.updateDrawerIcon();
+                        this.updateReactCode();
+                    });
+                    this.variantTabs.appendChild(tab);
+                });
+            }
+            
+            updateDrawerIcon() {
+                const svgContent = this.currentIcon.svgContent[this.currentVariant];
+                const svgHtml = `
+                    <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none">
+                        ${svgContent}
+                    </svg>
+                `;
+                
+                const previewSvgHtml = `
+                    <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none">
+                        ${svgContent}
+                    </svg>
+                `;
+                
+                this.drawerIconSvg.innerHTML = svgHtml;
+                this.variantPreview.innerHTML = previewSvgHtml;
+            }
+            
+            updateReactCode() {
+                const componentName = this.currentIcon.name.charAt(0).toUpperCase() + 
+                    this.currentIcon.name.slice(1).replace(/[-_]/g, '');
+                
+                const reactCode = `import { ${componentName}Icon } from '@i2c/icons';
+
+const MyComponent = () => (
+  <${componentName}Icon 
+    variant="${this.currentVariant}"
+    size={24}
+    className="my-icon"
+  />
+);`;
+                
+                this.reactCode.textContent = reactCode;
+            }
+            
+            downloadSvg() {
+                const svgContent = this.currentIcon.svgContent[this.currentVariant];
+                const fullSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">${svgContent}</svg>`;
+                
+                const blob = new Blob([fullSvg], { type: 'image/svg+xml' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `${this.currentIcon.name}-${this.currentVariant}.svg`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                
+                this.showToast('SVG downloaded successfully!');
+            }
+            
+            copyName() {
+                navigator.clipboard.writeText(this.currentIcon.name).then(() => {
+                    this.showToast('Icon name copied to clipboard!');
+                });
+            }
+            
+            copySvgCode() {
+                const svgContent = this.currentIcon.svgContent[this.currentVariant];
+                const fullSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">${svgContent}</svg>`;
+                
+                navigator.clipboard.writeText(fullSvg).then(() => {
+                    this.showToast('SVG code copied to clipboard!');
+                });
+            }
+            
+            copyImportCode() {
+                const componentName = this.currentIcon.name.charAt(0).toUpperCase() + 
+                    this.currentIcon.name.slice(1).replace(/[-_]/g, '');
+                const importCode = `import { ${componentName}Icon } from '@i2c/icons';`;
+                
+                navigator.clipboard.writeText(importCode).then(() => {
+                    this.showToast('Import code copied to clipboard!');
+                });
+            }
+            
+            showToast(message) {
+                const toast = document.createElement('div');
+                toast.textContent = message;
+                toast.style.cssText = `
+                    position: fixed;
+                    bottom: 20px;
+                    right: 20px;
+                    background: #1e293b;
+                    color: white;
+                    padding: 12px 20px;
+                    border-radius: 8px;
+                    z-index: 2000;
+                    font-size: 14px;
+                    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+                `;
+                
+                document.body.appendChild(toast);
+                setTimeout(() => {
+                    document.body.removeChild(toast);
+                }, 3000);
+            }
+            
+            showError() {
+                this.statsElement.innerHTML = `
+                    <div style="color: #ef4444;">
+                        Failed to load icons. Please check your connection and try refreshing.
+                    </div>
+                `;
+            }
+        }
+        
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', () => {
+            new OptimizedIconExplorer();
+        });
+    </script>
+</body>
+</html>

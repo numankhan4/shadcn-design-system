@@ -1,0 +1,21 @@
+{
+  "name": "okb",
+  "originalName": "Okb",
+  "category": "crypto--company",
+  "tags": [
+    "okb",
+    "cryptocompany"
+  ],
+  "variants": [
+    "linear",
+    "bulk",
+    "bold"
+  ],
+  "svgContent": {
+    "linear": "<path d=\"M17 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10Z\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-miterlimit=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n<path d=\"M12 22a5 5 0 1 0 0-10 5 5 0 0 0 0 10ZM12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10Z\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-miterlimit=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n<path d=\"M7 17A5 5 0 1 0 7 7a5 5 0 0 0 0 10Z\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-miterlimit=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+    "bulk": "<path opacity=\".4\" d=\"M22 12c0 2.76-2.24 5-5 5 0-2.76-2.24-5-5-5 2.76 0 5-2.24 5-5 2.76 0 5 2.24 5 5Z\" fill=\"currentColor\"/>\n<path d=\"M17 17c-2.76 0-5-2.24-5-5 2.76 0 5 2.24 5 5Z\" fill=\"currentColor\"/>\n<path opacity=\".4\" d=\"M17 17c0 2.76-2.24 5-5 5s-5-2.24-5-5c2.76 0 5-2.24 5-5 0 2.76 2.24 5 5 5Z\" fill=\"currentColor\"/>\n<path d=\"M17 7c0 2.76-2.24 5-5 5 0-2.76 2.24-5 5-5Z\" fill=\"currentColor\"/>\n<path opacity=\".4\" d=\"M17 7c-2.76 0-5 2.24-5 5 0-2.76-2.24-5-5-5 0-2.76 2.24-5 5-5s5 2.24 5 5Z\" fill=\"currentColor\"/>\n<path d=\"M12 12c0 2.76-2.24 5-5 5 0-2.76 2.24-5 5-5ZM12 12c-2.76 0-5-2.24-5-5 2.76 0 5 2.24 5 5Z\" fill=\"currentColor\"/>\n<path opacity=\".4\" d=\"M12 12c-2.76 0-5 2.24-5 5-2.76 0-5-2.24-5-5s2.24-5 5-5c0 2.76 2.24 5 5 5Z\" fill=\"currentColor\"/>",
+    "bold": "<path fill=\"currentColor\" d=\"M17 7c0 2.76-2.24 5-5 5 2.76 0 5 2.24 5 5 2.76 0 5-2.24 5-5s-2.24-5-5-5z\"/>\n<path fill=\"currentColor\" d=\"M12 12c0 2.76-2.24 5-5 5 0 2.76 2.24 5 5 5s5-2.24 5-5c-2.76 0-5-2.24-5-5zM12 12c0-2.76 2.24-5 5-5 0-2.76-2.24-5-5-5S7 4.24 7 7c2.76 0 5 2.24 5 5z\"/>\n<path fill=\"currentColor\" d=\"M12 12c-2.76 0-5-2.24-5-5-2.76 0-5 2.24-5 5s2.24 5 5 5c0-2.76 2.24-5 5-5z\"/>"
+  },
+  "customIcon": false,
+  "source": "iconsax"
+}

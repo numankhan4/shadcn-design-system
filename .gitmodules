@@ -1,0 +1,3 @@
+[submodule "packages/icons/iconsax-upstream"]
+	path = packages/icons/iconsax-upstream
+	url = https://github.com/rendinjast/iconsax-react.git

@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fixed Icon Explorer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f7fa;
+            color: #2c3e50;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 300;
+            margin-bottom: 0.5rem;
+        }
+        
+        .search-container {
+            background: white;
+            padding: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .search-box {
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            border: 2px solid #e1e8ed;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+        
+        .search-input:focus {
+            border-color: #667eea;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(102, 126, 234, 0.2);
+        }
+        
+        .stats {
+            text-align: center;
+            padding: 1rem;
+            background: white;
+            margin: 0 0 2rem 0;
+            font-size: 1.1rem;
+            color: #7f8c8d;
+        }
+        
+        .icon-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 1.5rem;
+            padding: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .icon-item {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .icon-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            border-color: #667eea;
+        }
+        
+        .icon-svg {
+            width: 48px;
+            height: 48px;
+            margin: 0 auto 1rem;
+            color: #667eea;
+        }
+        
+        .icon-name {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+        
+        .icon-category {
+            font-size: 0.85rem;
+            color: #7f8c8d;
+            text-transform: capitalize;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 3rem;
+            font-size: 1.2rem;
+            color: #7f8c8d;
+        }
+        
+        .error {
+            text-align: center;
+            padding: 3rem;
+            color: #e74c3c;
+            font-size: 1.2rem;
+        }
+        
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1>I2C Icon Explorer</h1>
+        <p>Discover and explore our icon collection</p>
+    </header>
+    
+    <div class="search-container">
+        <div class="search-box">
+            <input 
+                type="text" 
+                class="search-input" 
+                placeholder="Search icons... (e.g. archive, setting, search)"
+                id="searchInput"
+            />
+        </div>
+    </div>
+    
+    <div id="stats" class="stats">Loading icons...</div>
+    
+    <div id="iconContainer" class="icon-grid"></div>
+    
+    <div id="loading" class="loading">Loading icon collection...</div>
+    <div id="error" class="error hidden">Failed to load icons. Please try refreshing the page.</div>
+
+    <script>
+        class FixedIconExplorer {
+            constructor() {
+                this.icons = [];
+                this.filteredIcons = [];
+                this.loadedCount = 0;
+                this.totalCount = 0;
+                
+                this.iconContainer = document.getElementById('iconContainer');
+                this.searchInput = document.getElementById('searchInput');
+                this.loadingElement = document.getElementById('loading');
+                this.errorElement = document.getElementById('error');
+                this.statsElement = document.getElementById('stats');
+                
+                this.initializeEventListeners();
+                this.loadIcons();
+            }
+            
+            initializeEventListeners() {
+                this.searchInput.addEventListener('input', (e) => {
+                    this.filterIcons(e.target.value);
+                });
+            }
+            
+            async loadIcons() {
+                try {
+                    console.log('Loading metadata...');
+                    const response = await fetch('./src/icons/metadata.json');
+                    
+                    if (!response.ok) {
+                        throw new Error(`Failed to load metadata: ${response.status}`);
+                    }
+                    
+                    const metadata = await response.json();
+                    console.log(`Loaded metadata for ${metadata.length} icons`);
+                    
+                    this.totalCount = Math.min(20, metadata.length); // Load first 20 icons for demo
+                    
+                    this.updateStats();
+                    
+                    // Load first few icons to demonstrate functionality
+                    for (let i = 0; i < this.totalCount; i++) {
+                        try {
+                            const iconData = await this.loadIconData(metadata[i].name);
+                            this.icons.push(iconData);
+                            this.loadedCount++;
+                            this.updateStats();
+                            this.renderIcon(iconData);
+                        } catch (error) {
+                            console.error(`Failed to load icon ${metadata[i].name}:`, error);
+                        }
+                    }
+                    
+                    this.filteredIcons = [...this.icons];
+                    this.loadingElement.classList.add('hidden');
+                    
+                } catch (error) {
+                    console.error('Failed to load icons:', error);
+                    this.showError();
+                }
+            }
+            
+            async loadIconData(iconName) {
+                const response = await fetch(`./src/icons/${iconName}.json`);
+                
+                if (!response.ok) {
+                    throw new Error(`Failed to load icon data: ${response.status}`);
+                }
+                
+                return await response.json();
+            }
+            
+            renderIcon(iconData) {
+                const iconItem = document.createElement('div');
+                iconItem.className = 'icon-item';
+                
+                // Get the first available variant (linear, bulk, or bold)
+                const variants = iconData.svgContent || {};
+                const availableVariants = Object.keys(variants);
+                const variantToUse = availableVariants.find(v => ['linear', 'bulk', 'bold'].includes(v)) || availableVariants[0];
+                
+                if (!variantToUse || !variants[variantToUse]) {
+                    console.warn(`No suitable variant found for icon: ${iconData.name}`);
+                    return;
+                }
+                
+                const svgContent = variants[variantToUse];
+                
+                iconItem.innerHTML = `
+                    <div class="icon-svg">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none">
+                            ${svgContent}
+                        </svg>
+                    </div>
+                    <div class="icon-name">${iconData.name}</div>
+                    <div class="icon-category">${iconData.category || 'General'}</div>
+                `;
+                
+                iconItem.addEventListener('click', () => {
+                    this.selectIcon(iconData);
+                });
+                
+                this.iconContainer.appendChild(iconItem);
+            }
+            
+            selectIcon(iconData) {
+                console.log('Selected icon:', iconData.name);
+                // Add selection logic here
+                navigator.clipboard.writeText(iconData.name).then(() => {
+                    alert(`Icon name "${iconData.name}" copied to clipboard!`);
+                });
+            }
+            
+            filterIcons(searchTerm) {
+                const term = searchTerm.toLowerCase().trim();
+                
+                if (!term) {
+                    this.filteredIcons = [...this.icons];
+                } else {
+                    this.filteredIcons = this.icons.filter(icon => 
+                        icon.name.toLowerCase().includes(term) ||
+                        (icon.category && icon.category.toLowerCase().includes(term)) ||
+                        (icon.tags && icon.tags.some(tag => tag.toLowerCase().includes(term)))
+                    );
+                }
+                
+                this.renderFilteredIcons();
+                this.updateStats();
+            }
+            
+            renderFilteredIcons() {
+                this.iconContainer.innerHTML = '';
+                this.filteredIcons.forEach(icon => this.renderIcon(icon));
+            }
+            
+            updateStats() {
+                if (this.loadedCount < this.totalCount) {
+                    this.statsElement.textContent = `Loading ${this.loadedCount}/${this.totalCount} icons...`;
+                } else {
+                    const displayCount = this.filteredIcons.length;
+                    const totalLoaded = this.icons.length;
+                    this.statsElement.textContent = `Showing ${displayCount} of ${totalLoaded} icons`;
+                }
+            }
+            
+            showError() {
+                this.loadingElement.classList.add('hidden');
+                this.errorElement.classList.remove('hidden');
+            }
+        }
+        
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', () => {
+            new FixedIconExplorer();
+        });
+    </script>
+</body>
+</html>
