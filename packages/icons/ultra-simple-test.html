@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ultra Simple Test</title>
+</head>
+<body>
+    <h1>Ultra Simple Icon Test</h1>
+    <div id="status">Starting...</div>
+    <div id="result"></div>
+    
+    <script>
+        console.log('Script is running...');
+        document.getElementById('status').textContent = 'Script loaded!';
+        
+        // Test basic functionality
+        setTimeout(() => {
+            document.getElementById('status').textContent = 'Testing fetch...';
+            
+            fetch('./src/icons/metadata.json')
+                .then(response => {
+                    console.log('Got response:', response.status);
+                    document.getElementById('status').textContent = `Response: ${response.status}`;
+                    return response.text();
+                })
+                .then(text => {
+                    console.log('Got text, length:', text.length);
+                    document.getElementById('status').textContent = `Got ${text.length} bytes`;
+                    
+                    try {
+                        const data = JSON.parse(text);
+                        const keys = Object.keys(data);
+                        document.getElementById('status').textContent = `Parsed! Found ${keys.length} icons`;
+                        document.getElementById('result').innerHTML = `First 5 icons: ${keys.slice(0,5).join(', ')}`;
+                    } catch (e) {
+                        document.getElementById('status').textContent = 'JSON parse failed: ' + e.message;
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    document.getElementById('status').textContent = 'Error: ' + error.message;
+                });
+        }, 1000);
+    </script>
+</body>
+</html>

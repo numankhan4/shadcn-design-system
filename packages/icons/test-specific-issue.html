@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test Specific Search Issue</title>
+</head>
+<body>
+  <h1>Testing Search Icon Issue</h1>
+  <div id="results"></div>
+  
+  <script>
+    async function testIcons() {
+      const results = document.getElementById('results');
+      
+      // Test individual icon loading
+      console.log('Testing individual icon loading...');
+      
+      try {
+        // Test the old search.json (should fail)
+        const searchResponse = await fetch('src/icons/search.json');
+        results.innerHTML += `<p>❌ search.json: ${searchResponse.status} ${searchResponse.statusText}</p>`;
+      } catch (error) {
+        results.innerHTML += `<p>❌ search.json: Error - ${error.message}</p>`;
+      }
+      
+      try {
+        // Test the new searchnormal.json (should work)
+        const searchNormalResponse = await fetch('src/icons/searchnormal.json');
+        if (searchNormalResponse.ok) {
+          const data = await searchNormalResponse.json();
+          results.innerHTML += `<p>✅ searchnormal.json: 200 OK - ${data.name || 'No name'}</p>`;
+        } else {
+          results.innerHTML += `<p>❌ searchnormal.json: ${searchNormalResponse.status} ${searchNormalResponse.statusText}</p>`;
+        }
+      } catch (error) {
+        results.innerHTML += `<p>❌ searchnormal.json: Error - ${error.message}</p>`;
+      }
+      
+      try {
+        // Test setting.json (should work)
+        const settingResponse = await fetch('src/icons/setting.json');
+        if (settingResponse.ok) {
+          const data = await settingResponse.json();
+          results.innerHTML += `<p>✅ setting.json: 200 OK - ${data.name || 'No name'}</p>`;
+        } else {
+          results.innerHTML += `<p>❌ setting.json: ${settingResponse.status} ${settingResponse.statusText}</p>`;
+        }
+      } catch (error) {
+        results.innerHTML += `<p>❌ setting.json: Error - ${error.message}</p>`;
+      }
+    }
+    
+    // Run the test
+    testIcons();
+  </script>
+</body>
+</html>

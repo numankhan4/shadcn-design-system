@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>I2C Icon Explorer - Working Version</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 font-sans">
+  <!-- Header -->
+  <div class="bg-white shadow-sm border-b">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <div class="flex items-center space-x-3">
+          <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
+            <span class="text-white font-bold text-sm">I2C</span>
+          </div>
+          <h1 class="text-xl font-semibold text-gray-900">Icon Explorer</h1>
+          <span id="iconCount" class="text-sm text-gray-500">Loading...</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <!-- Search -->
+    <div class="mb-6">
+      <input 
+        type="text" 
+        id="searchInput" 
+        placeholder="Search icons..." 
+        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+      />
+    </div>
+
+    <!-- Loading -->
+    <div id="loading" class="text-center py-12">
+      <div class="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
+      <p class="mt-4 text-gray-600">Loading icons...</p>
+    </div>
+
+    <!-- Error -->
+    <div id="error" class="hidden text-center py-12">
+      <p class="text-red-600">Failed to load icons. Please refresh the page.</p>
+    </div>
+
+    <!-- Icons Grid -->
+    <div id="iconsGrid" class="hidden grid grid-cols-4 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-10 gap-4">
+      <!-- Icons will be inserted here -->
+    </div>
+  </div>
+
+  <!-- Copy Notification -->
+  <div id="notification" class="fixed bottom-4 right-4 bg-green-600 text-white px-4 py-2 rounded-lg shadow-lg transform translate-y-full transition-transform duration-300">
+    Icon code copied to clipboard!
+  </div>
+
+  <script>
+    class SimpleIconExplorer {
+      constructor() {
+        this.icons = [];
+        this.filteredIcons = [];
+        this.init();
+      }
+
+      async init() {
+        try {
+          console.log('Initializing Simple Icon Explorer...');
+          await this.loadIcons();
+          this.setupEventListeners();
+          this.renderIcons();
+          this.hideLoading();
+          console.log('Icon Explorer initialized successfully');
+        } catch (error) {
+          console.error('Failed to initialize:', error);
+          this.showError();
+        }
+      }
+
+      async loadIcons() {
+        try {
+          console.log('Loading metadata...');
+          const response = await fetch('src/icons/metadata.json');
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+          }
+
+          const data = await response.json();
+          this.icons = data.icons || [];
+          this.filteredIcons = [...this.icons];
+          
+          console.log(`Loaded ${this.icons.length} icons`);
+          document.getElementById('iconCount').textContent = `${this.icons.length} icons`;
+          
+        } catch (error) {
+          console.error('Failed to load metadata:', error);
+          throw error;
+        }
+      }
+
+      setupEventListeners() {
+        const searchInput = document.getElementById('searchInput');
+        searchInput.addEventListener('input', () => this.handleSearch());
+      }
+
+      handleSearch() {
+        const searchTerm = document.getElementById('searchInput').value.toLowerCase().trim();
+        
+        if (!searchTerm) {
+          this.filteredIcons = [...this.icons];
+        } else {
+          this.filteredIcons = this.icons.filter(icon => 
+            icon.name.toLowerCase().includes(searchTerm) ||
+            (icon.tags && icon.tags.some(tag => tag.toLowerCase().includes(searchTerm)))
+          );
+        }
+        
+        this.renderIcons();
+      }
+
+      renderIcons() {
+        const grid = document.getElementById('iconsGrid');
+        grid.innerHTML = '';
+
+        const iconsToShow = this.filteredIcons.slice(0, 200); // Limit for performance
+        
+        iconsToShow.forEach(icon => {
+          const iconElement = this.createIconElement(icon);
+          grid.appendChild(iconElement);
+        });
+
+        // Update count
+        document.getElementById('iconCount').textContent = 
+          `${this.filteredIcons.length} icons ${this.filteredIcons.length !== this.icons.length ? `(filtered from ${this.icons.length})` : ''}`;
+      }
+
+      createIconElement(icon) {
+        const div = document.createElement('div');
+        div.className = 'group bg-white border border-gray-200 rounded-lg p-3 hover:shadow-md transition-shadow cursor-pointer';
+        
+        div.innerHTML = `
+          <div class="aspect-square flex items-center justify-center mb-2 bg-gray-50 rounded-md">
+            <div class="w-6 h-6 bg-gray-300 rounded" title="Icon: ${icon.name}">
+              <!-- Placeholder for SVG -->
+            </div>
+          </div>
+          <p class="text-xs text-gray-700 text-center truncate font-medium">${icon.name}</p>
+          <p class="text-xs text-gray-500 text-center">${icon.category || 'uncategorized'}</p>
+        `;
+
+        div.addEventListener('click', () => this.copyIconName(icon));
+        
+        // Try to load the actual icon
+        this.loadIconSVG(icon, div);
+
+        return div;
+      }
+
+      async loadIconSVG(icon, element) {
+        try {
+          const response = await fetch(`src/icons/${icon.name}.json`);
+          if (response.ok) {
+            const iconData = await response.json();
+            if (iconData.svgContent && iconData.svgContent.linear) {
+              const placeholder = element.querySelector('.w-6');
+              placeholder.innerHTML = iconData.svgContent.linear;
+              placeholder.className = 'w-6 h-6 text-gray-700 group-hover:text-blue-600';
+            }
+          }
+        } catch (error) {
+          // Silently fail - keep placeholder
+          console.warn(`Failed to load icon ${icon.name}:`, error);
+        }
+      }
+
+      copyIconName(icon) {
+        const text = `<i2c-icon name="${icon.name}"></i2c-icon>`;
+        
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(() => {
+            this.showNotification();
+          }).catch(() => {
+            this.fallbackCopy(text);
+          });
+        } else {
+          this.fallbackCopy(text);
+        }
+      }
+
+      fallbackCopy(text) {
+        const textArea = document.createElement('textarea');
+        textArea.value = text;
+        document.body.appendChild(textArea);
+        textArea.select();
+        try {
+          document.execCommand('copy');
+          this.showNotification();
+        } catch (err) {
+          console.error('Failed to copy:', err);
+        }
+        document.body.removeChild(textArea);
+      }
+
+      showNotification() {
+        const notification = document.getElementById('notification');
+        notification.style.transform = 'translateY(0)';
+        setTimeout(() => {
+          notification.style.transform = 'translateY(100%)';
+        }, 2000);
+      }
+
+      hideLoading() {
+        document.getElementById('loading').classList.add('hidden');
+        document.getElementById('iconsGrid').classList.remove('hidden');
+      }
+
+      showError() {
+        document.getElementById('loading').classList.add('hidden');
+        document.getElementById('error').classList.remove('hidden');
+      }
+    }
+
+    // Initialize the app
+    new SimpleIconExplorer();
+  </script>
+</body>
+</html>

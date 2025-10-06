@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug Icon App</title>
+</head>
+<body>
+    <h1>Debug Icon App</h1>
+    <div id="debug-output"></div>
+    
+    <script src="icon-loader.js"></script>
+    <script>
+        const debugOutput = document.getElementById('debug-output');
+        
+        async function debugApp() {
+            try {
+                debugOutput.innerHTML += '<p>🔍 Starting debug...</p>';
+                
+                // Test IconLoader
+                const iconLoader = new IconLoader();
+                debugOutput.innerHTML += '<p>✅ IconLoader created</p>';
+                
+                // Test metadata loading
+                debugOutput.innerHTML += '<p>📊 Loading metadata...</p>';
+                const icons = await iconLoader.loadIconsMetadata();
+                debugOutput.innerHTML += `<p>✅ Metadata loaded: ${icons.length} icons</p>`;
+                
+                // Show first few icons
+                const firstFew = icons.slice(0, 5);
+                debugOutput.innerHTML += '<p>🎯 First 5 icons:</p>';
+                firstFew.forEach(icon => {
+                    debugOutput.innerHTML += `<p>- ${icon.name} (${icon.category})</p>`;
+                });
+                
+                // Test loading an actual icon
+                debugOutput.innerHTML += '<p>🎨 Loading first icon...</p>';
+                const firstIcon = icons[0];
+                const svgContent = await iconLoader.getIconSVG(firstIcon.name, 'linear');
+                debugOutput.innerHTML += `<p>✅ SVG loaded for ${firstIcon.name}</p>`;
+                
+                // Render the icon
+                const iconDiv = document.createElement('div');
+                iconDiv.innerHTML = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">${svgContent}</svg>`;
+                debugOutput.appendChild(iconDiv);
+                
+            } catch (error) {
+                debugOutput.innerHTML += `<p>❌ Error: ${error.message}</p>`;
+                console.error('Debug error:', error);
+            }
+        }
+        
+        // Start debug on page load
+        document.addEventListener('DOMContentLoaded', debugApp);
+    </script>
+</body>
+</html>

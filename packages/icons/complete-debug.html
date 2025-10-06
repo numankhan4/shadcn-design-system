@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Debug - Icon Explorer</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .debug-section {
+            background: white;
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .debug-section h3 {
+            margin-top: 0;
+            color: #333;
+        }
+        .log {
+            background: #f8f8f8;
+            padding: 10px;
+            border-radius: 4px;
+            font-family: monospace;
+            white-space: pre-wrap;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        .icon-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .icon-item {
+            background: white;
+            padding: 10px;
+            border-radius: 4px;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+        .icon-svg {
+            width: 48px;
+            height: 48px;
+            margin: 0 auto 8px;
+        }
+        .icon-name {
+            font-size: 12px;
+            color: #666;
+        }
+        .status {
+            padding: 5px 10px;
+            border-radius: 4px;
+            margin: 5px 0;
+        }
+        .status.success { background: #d4edda; color: #155724; }
+        .status.error { background: #f8d7da; color: #721c24; }
+        .status.warning { background: #fff3cd; color: #856404; }
+        .test-result {
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 4px;
+        }
+        .test-result.pass { background: #d4edda; }
+        .test-result.fail { background: #f8d7da; }
+    </style>
+</head>
+<body>
+    <h1>Complete Debug - Icon Explorer</h1>
+    
+    <div class="debug-section">
+        <h3>System Tests</h3>
+        <div id="system-tests"></div>
+    </div>
+    
+    <div class="debug-section">
+        <h3>Metadata Loading</h3>
+        <div id="metadata-status"></div>
+        <div id="metadata-log" class="log"></div>
+    </div>
+    
+    <div class="debug-section">
+        <h3>Icon Loading</h3>
+        <div id="icon-status"></div>
+        <div id="icon-log" class="log"></div>
+    </div>
+    
+    <div class="debug-section">
+        <h3>Loaded Icons</h3>
+        <div id="icon-count"></div>
+        <div id="icon-grid" class="icon-grid"></div>
+    </div>
+
+    <script>
+        class CompleteDebugger {
+            constructor() {
+                this.logElement = document.getElementById('metadata-log');
+                this.iconLogElement = document.getElementById('icon-log');
+                this.iconGridElement = document.getElementById('icon-grid');
+                this.iconCountElement = document.getElementById('icon-count');
+                this.metadata = null;
+                this.loadedIcons = 0;
+                this.totalIcons = 0;
+                
+                this.runSystemTests();
+                this.startDebugging();
+            }
+            
+            log(message, type = 'info') {
+                const timestamp = new Date().toLocaleTimeString();
+                const logMessage = `[${timestamp}] ${type.toUpperCase()}: ${message}`;
+                console.log(logMessage);
+                this.logElement.textContent += logMessage + '\n';
+                this.logElement.scrollTop = this.logElement.scrollHeight;
+            }
+            
+            iconLog(message, type = 'info') {
+                const timestamp = new Date().toLocaleTimeString();
+                const logMessage = `[${timestamp}] ${type.toUpperCase()}: ${message}`;
+                console.log(logMessage);
+                this.iconLogElement.textContent += logMessage + '\n';
+                this.iconLogElement.scrollTop = this.iconLogElement.scrollHeight;
+            }
+            
+            updateStatus(elementId, message, type = 'info') {
+                const element = document.getElementById(elementId);
+                element.className = `status ${type}`;
+                element.textContent = message;
+            }
+            
+            runSystemTests() {
+                const testsContainer = document.getElementById('system-tests');
+                const tests = [
+                    {
+                        name: 'Fetch API available',
+                        test: () => typeof fetch !== 'undefined'
+                    },
+                    {
+                        name: 'JSON parsing available',
+                        test: () => typeof JSON !== 'undefined'
+                    },
+                    {
+                        name: 'DOMParser available',
+                        test: () => typeof DOMParser !== 'undefined'
+                    },
+                    {
+                        name: 'Base URL accessible',
+                        test: () => window.location.origin
+                    }
+                ];
+                
+                tests.forEach(test => {
+                    const result = document.createElement('div');
+                    result.className = 'test-result';
+                    try {
+                        const passed = test.test();
+                        result.className += passed ? ' pass' : ' fail';
+                        result.textContent = `✓ ${test.name}: ${passed ? 'PASS' : 'FAIL'}`;
+                    } catch (error) {
+                        result.className += ' fail';
+                        result.textContent = `✗ ${test.name}: ERROR - ${error.message}`;
+                    }
+                    testsContainer.appendChild(result);
+                });
+            }
+            
+            async startDebugging() {
+                this.log('Starting complete debug process...');
+                this.updateStatus('metadata-status', 'Loading metadata...', 'warning');
+                
+                try {
+                    await this.loadMetadata();
+                    await this.loadIcons();
+                } catch (error) {
+                    this.log(`Debug process failed: ${error.message}`, 'error');
+                    this.updateStatus('metadata-status', 'Debug failed', 'error');
+                }
+            }
+            
+            async loadMetadata() {
+                this.log('Fetching metadata.json...');
+                
+                try {
+                    const response = await fetch('./src/icons/metadata.json');
+                    this.log(`Metadata response status: ${response.status} ${response.statusText}`);
+                    
+                    if (!response.ok) {
+                        throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                    }
+                    
+                    const text = await response.text();
+                    this.log(`Metadata response size: ${text.length} bytes`);
+                    
+                    this.metadata = JSON.parse(text);
+                    this.log(`Metadata parsed successfully. Found ${Object.keys(this.metadata).length} icons`);
+                    
+                    this.updateStatus('metadata-status', `Loaded ${Object.keys(this.metadata).length} icon definitions`, 'success');
+                    
+                    // Show sample of metadata
+                    const sampleIcons = Object.keys(this.metadata).slice(0, 3);
+                    this.log(`Sample icons: ${sampleIcons.join(', ')}`);
+                    
+                } catch (error) {
+                    this.log(`Metadata loading failed: ${error.message}`, 'error');
+                    this.updateStatus('metadata-status', 'Failed to load metadata', 'error');
+                    throw error;
+                }
+            }
+            
+            async loadIcons() {
+                if (!this.metadata) {
+                    this.iconLog('No metadata available for icon loading', 'error');
+                    return;
+                }
+                
+                const iconNames = Object.keys(this.metadata);
+                this.totalIcons = Math.min(10, iconNames.length); // Load only first 10 for debugging
+                this.iconLog(`Starting to load ${this.totalIcons} icons (out of ${iconNames.length} available)...`);
+                this.updateStatus('icon-status', `Loading ${this.totalIcons} icons...`, 'warning');
+                
+                for (let i = 0; i < this.totalIcons; i++) {
+                    try {
+                        const iconName = iconNames[i];
+                        await this.loadSingleIcon(iconName);
+                        this.loadedIcons++;
+                        this.updateIconCount();
+                    } catch (error) {
+                        this.iconLog(`Failed to load icon ${iconNames[i]}: ${error.message}`, 'error');
+                    }
+                }
+                
+                this.updateStatus('icon-status', `Loaded ${this.loadedIcons}/${this.totalIcons} icons`, 
+                    this.loadedIcons === this.totalIcons ? 'success' : 'warning');
+            }
+            
+            async loadSingleIcon(iconName) {
+                this.iconLog(`Loading icon: ${iconName}`);
+                
+                if (!this.metadata[iconName] || !this.metadata[iconName].variants) {
+                    throw new Error('No variants available');
+                }
+                
+                const variants = this.metadata[iconName].variants;
+                let svgContent = null;
+                
+                // Try to find an SVG variant
+                for (const variant of ['normal', 'filled', 'outline', 'sharp']) {
+                    if (variants[variant] && variants[variant].svg) {
+                        svgContent = variants[variant].svg;
+                        this.iconLog(`Found SVG content for ${iconName} (${variant} variant)`);
+                        break;
+                    }
+                }
+                
+                if (!svgContent) {
+                    throw new Error('No SVG content found in any variant');
+                }
+                
+                // Create icon element
+                const iconItem = document.createElement('div');
+                iconItem.className = 'icon-item';
+                
+                // Parse and clean SVG
+                const parser = new DOMParser();
+                const svgDoc = parser.parseFromString(svgContent, 'image/svg+xml');
+                const svgElement = svgDoc.querySelector('svg');
+                
+                if (!svgElement) {
+                    throw new Error('Invalid SVG content');
+                }
+                
+                svgElement.setAttribute('class', 'icon-svg');
+                svgElement.setAttribute('width', '48');
+                svgElement.setAttribute('height', '48');
+                
+                const nameElement = document.createElement('div');
+                nameElement.className = 'icon-name';
+                nameElement.textContent = iconName;
+                
+                iconItem.appendChild(svgElement);
+                iconItem.appendChild(nameElement);
+                this.iconGridElement.appendChild(iconItem);
+                
+                this.iconLog(`Successfully rendered icon: ${iconName}`);
+            }
+            
+            updateIconCount() {
+                this.iconCountElement.textContent = `Icons loaded: ${this.loadedIcons}/${this.totalIcons}`;
+            }
+        }
+        
+        // Start debugging when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            new CompleteDebugger();
+        });
+    </script>
+</body>
+</html>
