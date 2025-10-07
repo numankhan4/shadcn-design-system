@@ -31,7 +31,7 @@ const getSizeValue = (size: IconSize | number | string): number => {
 // Base Icon Component Factory
 export function createIconComponent(
   iconName: string,
-  svgContent: string,
+  svgContent: string | Record<string, string>,
   displayName?: string
 ) {
   const IconComponent = forwardRef<SVGSVGElement, ReactIconProps>((props, ref) => {
@@ -110,27 +110,74 @@ export function createIconComponent(
 }
 
 // Parse SVG content and apply variant modifications
-function parseSVGContent(svgContent: string, variant: IconVariant): React.ReactNode[] {
-  // This is a simplified version - in production, you'd use a proper SVG parser
-  // For now, we'll create path elements from the SVG content
+function parseSVGContent(svgContent: string | Record<string, string>, variant: IconVariant): React.ReactNode[] {
+  // Handle both single SVG string and variant object formats
+  let actualSvgContent: string;
   
-  // Extract path data from SVG content
-  const pathRegex = /<path[^>]*d="([^"]*)"[^>]*>/g;
-  const paths: React.ReactNode[] = [];
-  let match;
+  if (typeof svgContent === 'object' && svgContent !== null) {
+    // Icon data is an object with variants (e.g., {linear: "...", bulk: "...", bold: "..."})
+    actualSvgContent = svgContent[variant] || svgContent.linear || Object.values(svgContent)[0] || '';
+  } else {
+    // Icon data is a single SVG string
+    actualSvgContent = svgContent || '';
+  }
+  
+  // Extract and create all SVG elements from the content
+  const elements: React.ReactNode[] = [];
   let index = 0;
 
-  while ((match = pathRegex.exec(svgContent)) !== null) {
-    paths.push(
+  // Match path elements with all their attributes
+  const pathRegex = /<path[^>]*>/g;
+  let pathMatch;
+  while ((pathMatch = pathRegex.exec(actualSvgContent)) !== null) {
+    const pathElement = pathMatch[0];
+    
+    // Extract attributes using regex
+    const attrs: Record<string, string> = {};
+    const attrRegex = /(\w+(?:-\w+)*)="([^"]*)"/g;
+    let attrMatch;
+    
+    while ((attrMatch = attrRegex.exec(pathElement)) !== null) {
+      const [, attrName, attrValue] = attrMatch;
+      // Convert kebab-case to camelCase for React props
+      const reactPropName = attrName.replace(/-([a-z])/g, (_, letter) => letter.toUpperCase());
+      attrs[reactPropName] = attrValue;
+    }
+    
+    elements.push(
       createElement('path', {
-        key: index++,
-        d: match[1],
-        // Variant-specific path attributes will be applied by parent SVG
+        key: `path-${index++}`,
+        ...attrs,
       })
     );
   }
 
-  return paths;
+  // Match other SVG elements (circle, rect, line, etc.)
+  const otherElementRegex = /<(circle|rect|line|polygon|polyline|ellipse|g)[^>]*>/g;
+  let elementMatch;
+  while ((elementMatch = otherElementRegex.exec(actualSvgContent)) !== null) {
+    const [fullElement, tagName] = elementMatch;
+    
+    // Extract attributes
+    const attrs: Record<string, string> = {};
+    const attrRegex = /(\w+(?:-\w+)*)="([^"]*)"/g;
+    let attrMatch;
+    
+    while ((attrMatch = attrRegex.exec(fullElement)) !== null) {
+      const [, attrName, attrValue] = attrMatch;
+      const reactPropName = attrName.replace(/-([a-z])/g, (_, letter) => letter.toUpperCase());
+      attrs[reactPropName] = attrValue;
+    }
+    
+    elements.push(
+      createElement(tagName, {
+        key: `${tagName}-${index++}`,
+        ...attrs,
+      })
+    );
+  }
+
+  return elements;
 }
 
 // Main Icon Component (Unified API)

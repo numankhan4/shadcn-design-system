@@ -86,25 +86,16 @@ export default ${componentName};
   }
 
   generateIndex(componentNames) {
-    // Generate barrel export
+    // Generate barrel export - only individual named exports to avoid duplicates
     const indexCode = `// Auto-generated React icon components
 ${componentNames.map(name => `export { ${name} } from './${name}';`).join('\n')}
-
-// Re-export all components as default
-export {
-${componentNames.map(name => `  ${name},`).join('\n')}
-};
 `;
 
     fs.writeFileSync(path.join(this.distReactDir, 'index.js'), indexCode);
 
-    // Generate TypeScript declarations
+    // Generate TypeScript declarations - only individual named exports to avoid duplicates
     const declarationCode = `// Auto-generated React icon component declarations
 ${componentNames.map(name => `export { ${name} } from './${name}';`).join('\n')}
-
-export {
-${componentNames.map(name => `  ${name},`).join('\n')}
-};
 `;
 
     fs.writeFileSync(path.join(this.distReactDir, 'index.d.ts'), declarationCode);
