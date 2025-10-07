@@ -44,3 +44,8 @@ tmp/
 temp/
 packages/reactui/src/tokens-generated/
 **/tokens-generated/
+
+# Generated icon files (built from source SVGs)
+packages/icons/src/icons/
+packages/icons/src/metadata.json
+packages/icons/src/categories.json
