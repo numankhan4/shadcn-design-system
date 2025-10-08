@@ -1,0 +1,254 @@
+'use client';
+
+import { useState } from 'react';
+import { Button, Input, Label, Switch, Select, SelectContent, SelectItem, SelectTrigger, SelectValue, Separator } from '@c4/reactui';
+import { CodeBlock } from '../../shared/components';
+import { generateComponentCode } from '../../shared/utils/helpers';
+
+interface PropControl {
+  name: string;
+  type: 'string' | 'boolean' | 'select' | 'number';
+  defaultValue?: any;
+  options?: string[];
+  description?: string;
+}
+
+interface PlaygroundConfig {
+  name: string;
+  component: React.ComponentType<any>;
+  props: PropControl[];
+  children?: boolean;
+  defaultChildren?: React.ReactNode;
+}
+
+const playgroundConfigs: PlaygroundConfig[] = [
+  {
+    name: 'Button',
+    component: Button,
+    children: true,
+    defaultChildren: 'Click me',
+    props: [
+      {
+        name: 'variant',
+        type: 'select',
+        options: ['default', 'destructive', 'outline', 'secondary', 'ghost', 'link'],
+        defaultValue: 'default',
+        description: 'Visual style of the button'
+      },
+      {
+        name: 'size',
+        type: 'select',
+        options: ['default', 'sm', 'lg', 'icon'],
+        defaultValue: 'default',
+        description: 'Size of the button'
+      },
+      {
+        name: 'disabled',
+        type: 'boolean',
+        defaultValue: false,
+        description: 'Whether the button is disabled'
+      }
+    ]
+  },
+  {
+    name: 'Input',
+    component: Input,
+    props: [
+      {
+        name: 'placeholder',
+        type: 'string',
+        defaultValue: 'Enter text...',
+        description: 'Placeholder text'
+      },
+      {
+        name: 'type',
+        type: 'select',
+        options: ['text', 'email', 'password', 'number', 'search', 'url'],
+        defaultValue: 'text',
+        description: 'Input type'
+      },
+      {
+        name: 'disabled',
+        type: 'boolean',
+        defaultValue: false,
+        description: 'Whether the input is disabled'
+      }
+    ]
+  }
+];
+
+export function ComponentPlayground() {
+  const [selectedConfig, setSelectedConfig] = useState<PlaygroundConfig>(playgroundConfigs[0]);
+  const [propValues, setPropValues] = useState<Record<string, any>>(() => {
+    const initialValues: Record<string, any> = {};
+    playgroundConfigs[0].props.forEach(prop => {
+      initialValues[prop.name] = prop.defaultValue;
+    });
+    return initialValues;
+  });
+  const [childrenText, setChildrenText] = useState<string>(
+    playgroundConfigs[0].defaultChildren?.toString() || ''
+  );
+
+  const handleConfigChange = (configName: string) => {
+    const config = playgroundConfigs.find(c => c.name === configName);
+    if (config) {
+      setSelectedConfig(config);
+      const newPropValues: Record<string, any> = {};
+      config.props.forEach(prop => {
+        newPropValues[prop.name] = prop.defaultValue;
+      });
+      setPropValues(newPropValues);
+      setChildrenText(config.defaultChildren?.toString() || '');
+    }
+  };
+
+  const handlePropChange = (propName: string, value: any) => {
+    setPropValues(prev => ({
+      ...prev,
+      [propName]: value
+    }));
+  };
+
+  const Component = selectedConfig.component;
+  const componentCode = generateComponentCode(selectedConfig.name, propValues);
+
+  return (
+    <div className="space-y-6">
+      {/* Component Selector */}
+      <div>
+        <Label htmlFor="component-select" className="text-sm font-medium">
+          Select Component
+        </Label>
+        <Select value={selectedConfig.name} onValueChange={handleConfigChange}>
+          <SelectTrigger className="w-48 mt-1">
+            <SelectValue placeholder="Select a component" />
+          </SelectTrigger>
+          <SelectContent>
+            {playgroundConfigs.map((config) => (
+              <SelectItem key={config.name} value={config.name}>
+                {config.name}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </div>
+
+      <div className="grid lg:grid-cols-2 gap-6">
+        {/* Controls */}
+        <div className="space-y-6">
+          <div>
+            <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4">
+              Props Controls
+            </h3>
+            <div className="space-y-4">
+              {selectedConfig.props.map((prop) => (
+                <div key={prop.name}>
+                  <Label htmlFor={`prop-${prop.name}`} className="text-sm font-medium">
+                    {prop.name}
+                  </Label>
+                  {prop.description && (
+                    <p className="text-xs text-gray-600 dark:text-gray-400 mt-1">
+                      {prop.description}
+                    </p>
+                  )}
+                  <div className="mt-2">
+                    {prop.type === 'string' && (
+                      <Input
+                        id={`prop-${prop.name}`}
+                        value={propValues[prop.name] || ''}
+                        onChange={(e) => handlePropChange(prop.name, e.target.value)}
+                        placeholder={`Enter ${prop.name}...`}
+                      />
+                    )}
+                    {prop.type === 'boolean' && (
+                      <div className="flex items-center space-x-2">
+                        <Switch
+                          id={`prop-${prop.name}`}
+                          checked={propValues[prop.name] || false}
+                          onCheckedChange={(checked) => handlePropChange(prop.name, checked)}
+                        />
+                        <Label htmlFor={`prop-${prop.name}`} className="text-sm">
+                          {propValues[prop.name] ? 'Enabled' : 'Disabled'}
+                        </Label>
+                      </div>
+                    )}
+                    {prop.type === 'select' && prop.options && (
+                      <Select 
+                        value={propValues[prop.name]} 
+                        onValueChange={(value) => handlePropChange(prop.name, value)}
+                      >
+                        <SelectTrigger id={`prop-${prop.name}`}>
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {prop.options.map((option) => (
+                            <SelectItem key={option} value={option}>
+                              {option}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    )}
+                  </div>
+                </div>
+              ))}
+
+              {selectedConfig.children && (
+                <div>
+                  <Label htmlFor="children-input" className="text-sm font-medium">
+                    Children Content
+                  </Label>
+                  <Input
+                    id="children-input"
+                    value={childrenText}
+                    onChange={(e) => setChildrenText(e.target.value)}
+                    placeholder="Enter children content..."
+                    className="mt-2"
+                  />
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+
+        {/* Preview and Code */}
+        <div className="space-y-6">
+          {/* Live Preview */}
+          <div>
+            <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4">
+              Live Preview
+            </h3>
+            <div className="border border-gray-200 dark:border-gray-700 rounded-lg p-8 bg-white dark:bg-gray-800">
+              <div className="flex items-center justify-center">
+                <Component {...propValues}>
+                  {selectedConfig.children && childrenText}
+                </Component>
+              </div>
+            </div>
+          </div>
+
+          {/* Generated Code */}
+          <div>
+            <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4">
+              Generated Code
+            </h3>
+            <CodeBlock
+              code={selectedConfig.children && childrenText ? 
+                `<${selectedConfig.name}${Object.entries(propValues).filter(([_, value]) => value !== undefined && value !== '').map(([key, value]) => 
+                  typeof value === 'string' ? ` ${key}="${value}"` : 
+                  typeof value === 'boolean' && value ? ` ${key}` : 
+                  typeof value === 'boolean' && !value ? ` ${key}={false}` :
+                  ` ${key}={${JSON.stringify(value)}}`
+                ).join('')}>\n  ${childrenText}\n</${selectedConfig.name}>` :
+                componentCode
+              }
+              title={`${selectedConfig.name} Component`}
+              showCopy={true}
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
