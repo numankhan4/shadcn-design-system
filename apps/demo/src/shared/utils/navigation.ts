@@ -25,7 +25,7 @@ export const mainNavigation: NavItem[] = [
     name: 'Icons',
     href: '/icons',
     description: 'Icon system showcase and usage examples',
-    badge: '990+ Icons',
+    badge: '990+',
   },
   {
     name: 'Themes',

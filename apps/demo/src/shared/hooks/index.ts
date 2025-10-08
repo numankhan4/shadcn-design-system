@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useCallback, useEffect } from 'react';
+import { usePathname } from 'next/navigation';
 import { debounce } from '../utils/helpers';
 
 /**
@@ -136,5 +137,32 @@ export function useTheme() {
     theme, 
     setTheme: applyThemeHandler, 
     toggleTheme 
+  };
+}
+
+/**
+ * Hook for managing navigation loading state
+ */
+export function useNavigation() {
+  const [isNavigating, setIsNavigating] = useState(false);
+  const pathname = usePathname();
+  
+  useEffect(() => {
+    // Reset navigation state when pathname changes
+    setIsNavigating(false);
+  }, [pathname]);
+
+  const startNavigation = useCallback(() => {
+    setIsNavigating(true);
+  }, []);
+
+  const endNavigation = useCallback(() => {
+    setIsNavigating(false);
+  }, []);
+
+  return {
+    isNavigating,
+    startNavigation,
+    endNavigation
   };
 }

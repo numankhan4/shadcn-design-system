@@ -4,18 +4,21 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Badge } from '@c4/reactui';
-import { NavLink } from './Layout';
+import { NavigationLink } from './Layout';
 import { mainNavigation, type NavItem } from '../utils/navigation';
-import { useTheme } from '../hooks';
+import { useTheme, useNavigation } from '../hooks';
+import { NavigationLoader } from './Loading';
 import { Sun, Moon, Monitor } from '@c4/icons/react/components';
 
 export function MainNavigation() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { theme, toggleTheme } = useTheme();
+  const { isNavigating, startNavigation } = useNavigation();
   const pathname = usePathname();
 
   return (
     <nav className="bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 shadow-sm border-b">
+      {isNavigating && <NavigationLoader isLoading={isNavigating} />}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-16">
           <div className="flex items-center">
@@ -32,7 +35,11 @@ export function MainNavigation() {
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-1">
             {mainNavigation.map((item: NavItem) => (
-              <NavLink key={item.href} href={item.href}>
+              <NavigationLink 
+                key={item.href} 
+                href={item.href}
+                onNavigationStart={startNavigation}
+              >
                 <div className="flex items-center gap-2">
                   <span>{item.name}</span>
                   {item.badge && (
@@ -41,7 +48,7 @@ export function MainNavigation() {
                     </Badge>
                   )}
                 </div>
-              </NavLink>
+              </NavigationLink>
             ))}
           </div>
 
@@ -79,11 +86,14 @@ export function MainNavigation() {
           <div className="md:hidden border-t py-4">
             <div className="space-y-1">
               {mainNavigation.map((item: NavItem) => (
-                <NavLink 
+                <NavigationLink 
                   key={item.href} 
                   href={item.href}
                   className="block"
-                  onClick={() => setMobileMenuOpen(false)}
+                  onNavigationStart={() => {
+                    startNavigation();
+                    setMobileMenuOpen(false);
+                  }}
                 >
                   <div className="flex items-center justify-between">
                     <span>{item.name}</span>
@@ -98,7 +108,7 @@ export function MainNavigation() {
                       {item.description}
                     </p>
                   )}
-                </NavLink>
+                </NavigationLink>
               ))}
             </div>
           </div>
