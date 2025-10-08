@@ -5,16 +5,10 @@ import { useSearch, useClipboard } from '../../shared/hooks';
 import { SearchBar, FilterBar, CodeBlock } from '../../shared/components';
 import { generateComponentCode } from '../../shared/utils/helpers';
 import { iconCategories } from '../../shared/utils/navigation';
-// Import only specific icons to improve performance
-import { 
-  Add, 
-  Searchnormal, 
-  Home, 
-  Heart, 
-  Star,
-  Tickcircle,
-  Copy
-} from '@c4/icons/react/components';
+// Import comprehensive set of icons from the @c4/icons package
+import * as Icons from '@c4/icons/react/components';
+// Import specific icons that are used directly in the component
+import { Searchnormal, Tickcircle, Copy } from '@c4/icons/react/components';
 
 interface IconInfo {
   name: string;
@@ -23,21 +17,129 @@ interface IconInfo {
   variants: string[];
 }
 
-// Sample icon data - In a real app, this would come from the icon package metadata
+// Create comprehensive icon data from actual @c4/icons package
 const createIconData = (): IconInfo[] => {
   try {
-    return [
-      { name: 'Add', component: Add, category: 'Actions', variants: ['linear', 'bulk', 'bold'] },
-      { name: 'Searchnormal', component: Searchnormal, category: 'Interface', variants: ['linear', 'bulk', 'bold'] },
-      { name: 'Home', component: Home, category: 'Navigation', variants: ['linear', 'bulk', 'bold'] },
-      { name: 'Heart', component: Heart, category: 'Interface', variants: ['linear', 'bulk', 'bold'] },
-      { name: 'Star', component: Star, category: 'Interface', variants: ['linear', 'bulk', 'bold'] },
-      // Add more icons as needed
-    ].filter(icon => icon.component); // Filter out undefined components
+    console.log('Icons object keys:', Object.keys(Icons).slice(0, 10), '...'); // Debug log
+    
+    const iconEntries = Object.entries(Icons).filter(([name, component]) => {
+      // Filter out non-component exports (like default, index, etc.)
+      return typeof component === 'function' && 
+             name !== 'default' && 
+             name !== 'index' &&
+             !name.startsWith('_') &&
+             // Ensure it's actually a React component
+             (component.displayName || component.name || name);
+    });
+
+    console.log(`Found ${iconEntries.length} valid icon components`); // Debug log
+
+    if (iconEntries.length === 0) {
+      // Fallback to a curated list of known working icons
+      console.log('Falling back to curated icon list');
+      return [
+        { name: 'Add', component: Icons.Add, category: 'Interface', variants: ['linear', 'bulk', 'bold'] },
+        { name: 'Home', component: Icons.Home, category: 'Navigation', variants: ['linear', 'bulk', 'bold'] },
+        { name: 'Heart', component: Icons.Heart, category: 'Interface', variants: ['linear', 'bulk', 'bold'] },
+        { name: 'Star', component: Icons.Star, category: 'Interface', variants: ['linear', 'bulk', 'bold'] },
+        { name: 'User', component: Icons.User, category: 'Interface', variants: ['linear', 'bulk', 'bold'] },
+        { name: 'Setting', component: Icons.Setting, category: 'Interface', variants: ['linear', 'bulk', 'bold'] },
+        { name: 'Message', component: Icons.Message, category: 'Communication', variants: ['linear', 'bulk', 'bold'] },
+        { name: 'Call', component: Icons.Call, category: 'Communication', variants: ['linear', 'bulk', 'bold'] },
+        { name: 'Camera', component: Icons.Camera, category: 'Media', variants: ['linear', 'bulk', 'bold'] },
+        { name: 'Video', component: Icons.Video, category: 'Media', variants: ['linear', 'bulk', 'bold'] },
+        { name: 'Music', component: Icons.Music, category: 'Media', variants: ['linear', 'bulk', 'bold'] },
+        { name: 'Lock', component: Icons.Lock, category: 'Security', variants: ['linear', 'bulk', 'bold'] },
+        { name: 'Wallet', component: Icons.Wallet, category: 'Business', variants: ['linear', 'bulk', 'bold'] },
+        { name: 'Shop', component: Icons.Shop, category: 'Business', variants: ['linear', 'bulk', 'bold'] },
+        { name: 'Facebook', component: Icons.Facebook, category: 'Social', variants: ['linear', 'bulk', 'bold'] },
+        { name: 'Google', component: Icons.Google, category: 'Social', variants: ['linear', 'bulk', 'bold'] },
+        { name: 'Document', component: Icons.Document, category: 'Files', variants: ['linear', 'bulk', 'bold'] },
+        { name: 'Folder', component: Icons.Folder, category: 'Files', variants: ['linear', 'bulk', 'bold'] },
+        { name: 'Mobile', component: Icons.Mobile, category: 'System', variants: ['linear', 'bulk', 'bold'] },
+        { name: 'Monitor', component: Icons.Monitor, category: 'System', variants: ['linear', 'bulk', 'bold'] },
+        // Add more commonly used icons
+        { name: 'Arrow', component: Icons.Arrow, category: 'Navigation', variants: ['linear', 'bulk', 'bold'] },
+        { name: 'Searchnormal', component: Icons.Searchnormal, category: 'Interface', variants: ['linear', 'bulk', 'bold'] },
+        { name: 'Edit', component: Icons.Edit, category: 'Interface', variants: ['linear', 'bulk', 'bold'] },
+        { name: 'Trash', component: Icons.Trash, category: 'Interface', variants: ['linear', 'bulk', 'bold'] },
+        { name: 'Copy', component: Icons.Copy, category: 'Interface', variants: ['linear', 'bulk', 'bold'] },
+        { name: 'Eye', component: Icons.Eye, category: 'Interface', variants: ['linear', 'bulk', 'bold'] },
+        { name: 'Calendar', component: Icons.Calendar, category: 'Interface', variants: ['linear', 'bulk', 'bold'] },
+        { name: 'Clock', component: Icons.Clock, category: 'Interface', variants: ['linear', 'bulk', 'bold'] },
+        { name: 'Location', component: Icons.Location, category: 'Navigation', variants: ['linear', 'bulk', 'bold'] },
+        { name: 'Global', component: Icons.Global, category: 'Navigation', variants: ['linear', 'bulk', 'bold'] },
+      ].filter(icon => icon.component); // Filter out any undefined components
+    }
+
+    return iconEntries.map(([name, component]) => ({
+      name,
+      component: component as React.ComponentType<any>,
+      category: categorizeIcon(name),
+      variants: ['linear', 'bulk', 'bold'] // All icons support these variants
+    }));
   } catch (error) {
-    console.error('Error creating icon data:', error);
-    return [];
+    console.error('Error creating icon data from @c4/icons package:', error);
+    // Return a minimal fallback set
+    return [
+      { name: 'Searchnormal', component: Searchnormal, category: 'Interface', variants: ['linear', 'bulk', 'bold'] },
+      { name: 'Copy', component: Copy, category: 'Interface', variants: ['linear', 'bulk', 'bold'] },
+      { name: 'Tickcircle', component: Tickcircle, category: 'Interface', variants: ['linear', 'bulk', 'bold'] },
+    ];
   }
+};
+
+// Categorize icons based on their names
+const categorizeIcon = (iconName: string): string => {
+  const name = iconName.toLowerCase();
+  
+  // Navigation icons
+  if (['home', 'arrow', 'back', 'next', 'previous', 'forward', 'direction', 'navigate', 'location', 'map', 'route', 'gps'].some(keyword => name.includes(keyword))) {
+    return 'Navigation';
+  }
+  
+  // Communication icons
+  if (['message', 'chat', 'call', 'phone', 'mail', 'sms', 'notification', 'bell'].some(keyword => name.includes(keyword))) {
+    return 'Communication';
+  }
+  
+  // Media icons
+  if (['video', 'music', 'audio', 'play', 'pause', 'stop', 'record', 'camera', 'image', 'gallery', 'photo'].some(keyword => name.includes(keyword))) {
+    return 'Media';
+  }
+  
+  // Interface icons
+  if (['add', 'remove', 'edit', 'delete', 'search', 'filter', 'setting', 'menu', 'more', 'close', 'check', 'tick', 'cross'].some(keyword => name.includes(keyword))) {
+    return 'Interface';
+  }
+  
+  // Security icons
+  if (['lock', 'unlock', 'security', 'shield', 'key', 'password', 'safe'].some(keyword => name.includes(keyword))) {
+    return 'Security';
+  }
+  
+  // Business icons
+  if (['money', 'dollar', 'wallet', 'card', 'bank', 'shop', 'bag', 'cart', 'receipt', 'coin'].some(keyword => name.includes(keyword))) {
+    return 'Business';
+  }
+  
+  // Social icons
+  if (['facebook', 'twitter', 'instagram', 'youtube', 'linkedin', 'github', 'google', 'apple', 'whatsapp', 'telegram'].some(keyword => name.includes(keyword))) {
+    return 'Social';
+  }
+  
+  // Files & Documents
+  if (['document', 'file', 'folder', 'archive', 'clipboard', 'note', 'book', 'paper'].some(keyword => name.includes(keyword))) {
+    return 'Files';
+  }
+  
+  // System & Tools
+  if (['cpu', 'monitor', 'device', 'mobile', 'computer', 'battery', 'wifi', 'bluetooth', 'usb'].some(keyword => name.includes(keyword))) {
+    return 'System';
+  }
+  
+  // Default category
+  return 'Other';
 };
 
 const iconData: IconInfo[] = createIconData();
