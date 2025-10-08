@@ -100,7 +100,7 @@ export function useTheme() {
  *   <ThemeSwitcher />
  * </ThemeProvider>
  * 
- * For standalone use without provider, use QuickThemeSwitcher from ThemeDemo instead
+ * For standalone use without provider, use StandaloneThemeSwitcher instead
  */
 export function ThemeSwitcher({ className = "" }: { className?: string }) {
   const { currentTheme, setTheme, availableThemes } = useTheme();

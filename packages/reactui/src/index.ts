@@ -17,7 +17,6 @@ export * from './types';
 export {
     applyTheme, getAvailableThemes, getCurrentTheme, getTailwindTheme, initializeTheme, themes, type ThemeName
 } from "@c4/design-tokens";
-export { QuickThemeSwitcher, ThemeDemo } from "./components/ThemeDemo";
 export {
     ThemeProvider as DSMThemeProvider, StandaloneThemeSwitcher, ThemeSwitcher, useTheme
 } from "./lib/theme-provider";
