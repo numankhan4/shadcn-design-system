@@ -69,22 +69,14 @@ export const componentCategories = [
 ];
 
 export const iconCategories = [
-  'Actions',
-  'Arrows',
-  'Business',
-  'Communication',
-  'Design',
-  'Devices',
-  'Files',
-  'Finance',
-  'Health',
-  'Interface',
-  'Media',
   'Navigation',
-  'Nature',
+  'Communication', 
+  'Media',
+  'Interface',
   'Security',
-  'Shopping',
+  'Business',
   'Social',
-  'Transportation',
-  'Weather',
+  'Files',
+  'System',
+  'Other'
 ];

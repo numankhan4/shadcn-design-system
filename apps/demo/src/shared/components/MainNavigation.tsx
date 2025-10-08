@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { Badge } from '@c4/reactui';
 import { NavLink } from './Layout';
 import { mainNavigation, type NavItem } from '../utils/navigation';
 import { useTheme } from '../hooks';
@@ -14,15 +15,15 @@ export function MainNavigation() {
   const pathname = usePathname();
 
   return (
-    <nav className="bg-white dark:bg-gray-900 shadow-sm border-b border-gray-200 dark:border-gray-700">
+    <nav className="bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 shadow-sm border-b">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-16">
           <div className="flex items-center">
             <Link href="/" className="flex-shrink-0 flex items-center">
-              <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
-                <span className="text-white font-bold text-lg">C4</span>
+              <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
+                <span className="text-primary-foreground font-bold text-lg">C4</span>
               </div>
-              <span className="ml-3 text-xl font-semibold text-gray-900 dark:text-gray-100">
+              <span className="ml-3 text-xl font-semibold text-foreground">
                 Design System
               </span>
             </Link>
@@ -35,9 +36,9 @@ export function MainNavigation() {
                 <div className="flex items-center gap-2">
                   <span>{item.name}</span>
                   {item.badge && (
-                    <span className="inline-flex items-center px-1.5 py-0.5 rounded text-xs font-medium bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300">
+                    <Badge variant="secondary" className="text-xs">
                       {item.badge}
-                    </span>
+                    </Badge>
                   )}
                 </div>
               </NavLink>
@@ -48,7 +49,7 @@ export function MainNavigation() {
           <div className="flex items-center gap-2">
             <button
               onClick={toggleTheme}
-              className="p-2 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-md transition-colors"
+              className="p-2 text-muted-foreground hover:text-foreground hover:bg-accent rounded-md transition-colors"
               aria-label={`Switch to ${theme === 'light' ? 'dark' : theme === 'dark' ? 'contrast' : 'light'} theme`}
               title={`Current: ${theme} theme (click to cycle)`}
             >
@@ -63,7 +64,7 @@ export function MainNavigation() {
 
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden p-2 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-md transition-colors"
+              className="md:hidden p-2 text-muted-foreground hover:text-foreground hover:bg-accent rounded-md transition-colors"
               aria-label="Toggle mobile menu"
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -75,7 +76,7 @@ export function MainNavigation() {
 
         {/* Mobile Navigation */}
         {mobileMenuOpen && (
-          <div className="md:hidden border-t border-gray-200 dark:border-gray-700 py-4">
+          <div className="md:hidden border-t py-4">
             <div className="space-y-1">
               {mainNavigation.map((item: NavItem) => (
                 <NavLink 
@@ -87,13 +88,13 @@ export function MainNavigation() {
                   <div className="flex items-center justify-between">
                     <span>{item.name}</span>
                     {item.badge && (
-                      <span className="inline-flex items-center px-1.5 py-0.5 rounded text-xs font-medium bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300">
+                      <Badge variant="secondary" className="text-xs">
                         {item.badge}
-                      </span>
+                      </Badge>
                     )}
                   </div>
                   {item.description && (
-                    <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                    <p className="text-xs text-muted-foreground mt-1">
                       {item.description}
                     </p>
                   )}

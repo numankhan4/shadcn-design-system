@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { Badge } from '@c4/reactui';
 
 interface NavLinkProps {
   href: string;
@@ -15,7 +16,7 @@ export function NavLink({
   href, 
   children, 
   className = '', 
-  activeClassName = 'text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/20',
+  activeClassName = 'text-primary bg-primary/10',
   onClick
 }: NavLinkProps) {
   const pathname = usePathname();
@@ -29,7 +30,7 @@ export function NavLink({
         block px-3 py-2 rounded-md text-sm font-medium transition-colors
         ${isActive 
           ? activeClassName 
-          : 'text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-800'
+          : 'text-foreground/70 hover:text-foreground hover:bg-accent'
         }
         ${className}
       `}
@@ -48,21 +49,21 @@ interface PageHeaderProps {
 
 export function PageHeader({ title, description, badge, children }: PageHeaderProps) {
   return (
-    <div className="border-b border-gray-200 dark:border-gray-700 pb-6 mb-8">
+    <div className="border-b pb-6 mb-8">
       <div className="flex items-center justify-between">
         <div>
           <div className="flex items-center gap-3">
-            <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100">
+            <h1 className="text-3xl font-bold text-foreground">
               {title}
             </h1>
             {badge && (
-              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200">
+              <Badge variant="secondary">
                 {badge}
-              </span>
+              </Badge>
             )}
           </div>
           {description && (
-            <p className="mt-2 text-lg text-gray-600 dark:text-gray-400">
+            <p className="mt-2 text-lg text-muted-foreground">
               {description}
             </p>
           )}
@@ -88,11 +89,11 @@ export function Section({ title, description, children, className = '' }: Sectio
   return (
     <section className={`mb-12 ${className}`}>
       <div className="mb-6">
-        <h2 className="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-2">
+        <h2 className="text-2xl font-semibold text-foreground mb-2">
           {title}
         </h2>
         {description && (
-          <p className="text-gray-600 dark:text-gray-400">
+          <p className="text-muted-foreground">
             {description}
           </p>
         )}
