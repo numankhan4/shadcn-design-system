@@ -48,42 +48,6 @@ export function NavigationLink({
   );
 }
 
-interface NavLinkProps {
-  href: string;
-  children: React.ReactNode;
-  className?: string;
-  activeClassName?: string;
-  onClick?: () => void;
-}
-
-export function NavLink({ 
-  href, 
-  children, 
-  className = '', 
-  activeClassName = 'text-primary bg-primary/10',
-  onClick
-}: NavLinkProps) {
-  const pathname = usePathname();
-  const isActive = pathname === href || (href !== '/' && pathname.startsWith(href));
-
-  return (
-    <Link
-      href={href}
-      onClick={onClick}
-      prefetch={true}
-      className={`
-        block px-3 py-2 rounded-md text-sm font-medium transition-colors
-        ${isActive 
-          ? activeClassName 
-          : 'text-foreground/70 hover:text-foreground hover:bg-accent'
-        }
-        ${className}
-      `}
-    >
-      {children}
-    </Link>
-  );
-}
 
 interface PageHeaderProps {
   title: string;
