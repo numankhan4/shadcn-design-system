@@ -1,15 +1,21 @@
 import '@c4/reactui/dist/index.css';
 import './globals.css';
+import { MainNavigation } from '../src/shared/components';
 
 export const metadata = {
-  title: 'DSM Demo',
-  description: 'Demo app for @component4/react-components',
+  title: 'C4 Design System Demo',
+  description: 'Demo app showcasing @c4/reactui components, icons, and themes',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body>{children}</body>
+    <html lang="en" suppressHydrationWarning>
+      <body className="bg-gray-50 dark:bg-gray-950 min-h-screen">
+        <MainNavigation />
+        <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+          {children}
+        </main>
+      </body>
     </html>
   );
 }
