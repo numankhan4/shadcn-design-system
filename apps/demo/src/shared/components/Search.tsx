@@ -17,9 +17,7 @@ export function SearchBar({
 }: SearchBarProps) {
   return (
     <div className={`relative ${className}`}>
-      <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-        <Searchnormal className="w-4 h-4 text-muted-foreground" />
-      </div>
+      <Searchnormal className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
       <Input
         type="text"
         placeholder={placeholder}

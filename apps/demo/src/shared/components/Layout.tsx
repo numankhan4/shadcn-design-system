@@ -1,8 +1,52 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { Badge } from '@c4/reactui';
+
+interface NavigationLinkProps {
+  href: string;
+  children: React.ReactNode;
+  className?: string;
+  activeClassName?: string;
+  onNavigationStart?: () => void;
+}
+
+export function NavigationLink({ 
+  href, 
+  children, 
+  className = '', 
+  activeClassName = 'text-primary bg-primary/10',
+  onNavigationStart
+}: NavigationLinkProps) {
+  const pathname = usePathname();
+  const router = useRouter();
+  const isActive = pathname === href || (href !== '/' && pathname.startsWith(href));
+
+  const handleClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    if (pathname !== href) {
+      onNavigationStart?.();
+      router.push(href);
+    }
+  };
+
+  return (
+    <button
+      onClick={handleClick}
+      className={`
+        block w-full text-left px-3 py-2 rounded-md text-sm font-medium transition-colors
+        ${isActive 
+          ? activeClassName 
+          : 'text-foreground/70 hover:text-foreground hover:bg-accent'
+        }
+        ${className}
+      `}
+    >
+      {children}
+    </button>
+  );
+}
 
 interface NavLinkProps {
   href: string;
@@ -26,6 +70,7 @@ export function NavLink({
     <Link
       href={href}
       onClick={onClick}
+      prefetch={true}
       className={`
         block px-3 py-2 rounded-md text-sm font-medium transition-colors
         ${isActive 
