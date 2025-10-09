@@ -130,6 +130,9 @@ importers:
       '@c4/design-tokens':
         specifier: workspace:*
         version: link:../design-tokens
+      '@c4/icons':
+        specifier: workspace:*
+        version: link:../icons
       '@hookform/resolvers':
         specifier: ^5.2.1
         version: 5.2.1(react-hook-form@7.62.0(react@18.2.0))

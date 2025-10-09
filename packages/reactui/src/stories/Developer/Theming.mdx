@@ -98,7 +98,6 @@ module.exports = {
 `}
 />
 
-### 4. React Setup
 
 <Source
   language="tsx"
@@ -131,13 +130,13 @@ function App() {
 import { Button } from '@c4/reactui';
 
 function App() {
-  return <Button>Click me</Button>; // Uses default light theme
+import { ThemeProvider, ThemeSelect } from '@c4/reactui';
 }
 `}
 />
 
 ### Pattern 2: Simple CSS Override
-
+        <ThemeSelect /> {/* Automatic theme switcher */}
 <Source
   language="css"
   code={`
@@ -165,31 +164,58 @@ function App() {
   return (
     <ThemeProvider defaultTheme="light">
       <header>
-        <ThemeSwitcher /> {/* Automatic theme switcher */}
+        <ThemeSwitcher /> {/* Configurable switcher, default is select */}
       </header>
-      <main>
-        <YourContent />
-      </main>
     </ThemeProvider>
   );
 }
+`}  
+/>
 
-// any-component.tsx
-import { useTheme, Button } from '@c4/reactui';
+### Theme Switcher Components
 
-function MyComponent() {
-  const { currentTheme, setTheme } = useTheme();
-  
+<Source
+  language="tsx"
+  code={`
+import { ThemeProvider, ThemeSwitcher } from '@c4/reactui';
+
+// Default dropdown select
+<ThemeSwitcher />
+
+// Button variant
+<ThemeProvider switcherVariant="button">
+  <ThemeSwitcher />
+</ThemeProvider>
+`}  
+/>
+
+### Custom Theme Switcher
+
+Use the `useTheme` hook to build your own UI:
+
+<Source
+  language="tsx"
+  code={`
+import { useTheme } from '@c4/reactui';
+
+function CustomThemeSwitcher() {
+  const { currentTheme, setTheme, availableThemes } = useTheme();
   return (
-    <div>
-      <p>Current theme: {currentTheme}</p>
-      <Button onClick={() => setTheme('dark')}>
-        Switch to Dark
-      </Button>
+    <div className="flex space-x-2">
+      {availableThemes.map((t) => (
+        <button
+          key={t}
+          onClick={() => setTheme(t)}
+          aria-pressed={currentTheme === t}
+          className="px-2 py-1 border rounded"
+        >
+          {t}
+        </button>
+      ))}
     </div>
   );
 }
-`}
+`}  
 />
 
 ### Pattern 4: Industry-Specific Themes
@@ -206,8 +232,8 @@ function MyComponent() {
 <Source
   language="css"
   code={`
-:root {
-  --primary: 220 90% 56%;
+**\`<ThemeSelect>\`** - Dropdown theme selector
+**\`<ThemeToggleButton>\`** - Button-based theme toggle
   --brand-primary: 220 90% 56%;
   --brand-accent: 220 70% 70%;
   --secondary: 210 40% 96%;

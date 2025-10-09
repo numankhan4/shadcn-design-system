@@ -89,13 +89,13 @@ function App() {
 <Source
   language="typescript"
   code={`
-import { 
-  Button, 
-  Card, 
-  CardHeader, 
+import {
+  Button,
+  Card,
+  CardHeader,
   CardContent,
   CardTitle,
-  ThemeSwitcher 
+  ThemeSwitcher,
 } from '@c4/reactui';
 
 function WelcomePage() {
@@ -105,7 +105,7 @@ function WelcomePage() {
       <nav className="flex justify-end mb-8">
         <ThemeSwitcher />
       </nav>
-      
+
       {/* Main content with themed components */}
       <Card className="max-w-md mx-auto">
         <CardHeader>
@@ -124,7 +124,7 @@ function WelcomePage() {
     </div>
   );
 }
-`}
+`}  
 />
 
 ## 🎉 You're Ready!
@@ -205,18 +205,16 @@ function MyCustomCard() {
 <Source
   language="tsx"
   code={`
-import { ThemeSwitcher, QuickThemeSwitcher } from '@c4/reactui';
+import { ThemeSwitcher, ThemeProvider } from '@c4/reactui';
 
-// Dropdown theme selector
+// Default dropdown select
 <ThemeSwitcher />
 
-// Simple toggle button
-<QuickThemeSwitcher />
-
-// Programmatic theme switching
-import { applyTheme } from '@c4/design-tokens';
-applyTheme('dark');
-`}
+// Button variant
+<ThemeProvider switcherVariant="button">
+  <ThemeSwitcher />
+</ThemeProvider>
+`}  
 />
 
 ### Next.js Integration
