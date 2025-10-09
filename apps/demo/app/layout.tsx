@@ -1,6 +1,6 @@
-import '@c4/reactui/dist/index.css';
 import './globals.css';
 import { MainNavigation } from '../src/shared/components';
+import { ThemeProviderClient } from '../src/shared/components/ThemeProviderClient';
 
 export const metadata = {
   title: 'C4 Design System Demo',
@@ -11,6 +11,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        {/* Ensure proper viewport for responsive breakpoints */}
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
         {/* Preload critical routes for better navigation performance */}
         <link rel="preload" href="/icons" as="document" />
         <link rel="preload" href="/themes" as="document" />
@@ -18,10 +20,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
       </head>
       <body className="bg-gray-50 dark:bg-gray-950 min-h-screen">
-        <MainNavigation />
-        <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          {children}
-        </main>
+        <ThemeProviderClient>
+          <MainNavigation />
+          <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            {children}
+          </main>
+        </ThemeProviderClient>
       </body>
     </html>
   );

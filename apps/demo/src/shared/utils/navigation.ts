@@ -19,19 +19,19 @@ export const mainNavigation: NavItem[] = [
     name: 'Components',
     href: '/components',
     description: 'ReactUI component playground and documentation',
-    badge: 'Interactive',
+  
   },
   {
     name: 'Icons',
     href: '/icons',
     description: 'Icon system showcase and usage examples',
-    badge: '990+',
+
   },
   {
     name: 'Themes',
     href: '/themes',
     description: 'Theme customization and preview tools',
-    badge: 'Customizable',
+ 
   },
   {
     name: 'Documentation',

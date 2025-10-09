@@ -17,7 +17,10 @@ export * from './types';
 export {
     applyTheme, getAvailableThemes, getCurrentTheme, getTailwindTheme, initializeTheme, themes, type ThemeName
 } from "@c4/design-tokens";
-export {
-    ThemeProvider as DSMThemeProvider, StandaloneThemeSwitcher, ThemeSwitcher, useTheme
-} from "./lib/theme-provider";
 
+export {
+    ThemeProvider as DsThemeProvider,
+    ThemeSelect,
+    ThemeToggleButton,
+    useTheme
+} from "./lib/theme-provider";

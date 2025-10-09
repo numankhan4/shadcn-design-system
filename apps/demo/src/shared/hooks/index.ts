@@ -3,6 +3,7 @@
 import { useState, useCallback, useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import { debounce } from '../utils/helpers';
+import { useTheme as useReactTheme } from '@c4/reactui';
 
 /**
  * Hook for managing search functionality
@@ -112,32 +113,13 @@ export function useLocalStorage<T>(key: string, initialValue: T) {
  * Hook for managing theme preferences using @c4/design-tokens package
  */
 export function useTheme() {
-  const [theme, setTheme] = useLocalStorage('demo-theme', 'light');
-
+  const { currentTheme, setTheme, availableThemes } = useReactTheme();
   const toggleTheme = useCallback(() => {
-    // Cycle through all available themes: light -> dark -> contrast -> light
-    const nextTheme = theme === 'light' ? 'dark' : theme === 'dark' ? 'contrast' : 'light';
-    setTheme(nextTheme);
-  }, [setTheme, theme]);
-
-  const applyThemeHandler = useCallback((themeName: string) => {
-    setTheme(themeName);
-  }, [setTheme]);
-
-  useEffect(() => {
-    // Apply theme using design-tokens package
-    const { applyTheme } = require('@c4/design-tokens');
-    applyTheme(theme);
-    
-    // Also maintain dark class for backward compatibility with existing styles
-    document.documentElement.classList.toggle('dark', theme === 'dark');
-  }, [theme]);
-
-  return { 
-    theme, 
-    setTheme: applyThemeHandler, 
-    toggleTheme 
-  };
+    const idx = availableThemes.indexOf(currentTheme);
+    const next = availableThemes[(idx + 1) % availableThemes.length];
+    setTheme(next);
+  }, [availableThemes, currentTheme, setTheme]);
+  return { theme: currentTheme, setTheme, toggleTheme, availableThemes };
 }
 
 /**

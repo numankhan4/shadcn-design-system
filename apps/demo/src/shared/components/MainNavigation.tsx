@@ -3,16 +3,14 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Badge } from '@c4/reactui';
+import { Badge, ThemeSwitcher } from '@c4/reactui';
 import { NavigationLink } from './Layout';
 import { mainNavigation, type NavItem } from '../utils/navigation';
-import { useTheme, useNavigation } from '../hooks';
+import { useNavigation } from '../hooks';
 import { NavigationLoader } from './Loading';
-import { Sun, Moon, Monitor } from '@c4/icons/react/components';
 
 export function MainNavigation() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { theme, toggleTheme } = useTheme();
   const { isNavigating, startNavigation } = useNavigation();
   const pathname = usePathname();
 
@@ -33,17 +31,19 @@ export function MainNavigation() {
           </div>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-1">
+          <div className="hidden md:flex items-center space-x-6">
             {mainNavigation.map((item: NavItem) => (
-              <NavigationLink 
-                key={item.href} 
+              <NavigationLink
+                key={item.href}
                 href={item.href}
+                className="md:inline-block md:w-auto md:px-4 "
+                activeClassName="text-primary bg-primary/20"
                 onNavigationStart={startNavigation}
               >
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 ">
                   <span>{item.name}</span>
                   {item.badge && (
-                    <Badge variant="secondary" className="text-xs">
+                    <Badge variant="secondary" className="text-xs min-w-2xs">
                       {item.badge}
                     </Badge>
                   )}
@@ -52,22 +52,9 @@ export function MainNavigation() {
             ))}
           </div>
 
-          {/* Theme Toggle & Mobile Menu Button */}
+          {/* Theme Switcher & Mobile Menu Button */}
           <div className="flex items-center gap-2">
-            <button
-              onClick={toggleTheme}
-              className="p-2 text-muted-foreground hover:text-foreground hover:bg-accent rounded-md transition-colors"
-              aria-label={`Switch to ${theme === 'light' ? 'dark' : theme === 'dark' ? 'contrast' : 'light'} theme`}
-              title={`Current: ${theme} theme (click to cycle)`}
-            >
-              {theme === 'light' ? (
-                <Sun className="w-5 h-5" />
-              ) : theme === 'dark' ? (
-                <Moon className="w-5 h-5" />
-              ) : (
-                <Monitor className="w-5 h-5" />
-              )}
-            </button>
+            <ThemeSwitcher />
 
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}

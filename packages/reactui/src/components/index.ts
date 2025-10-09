@@ -46,4 +46,4 @@ export * from './ui/popover';
 export * from './extended';
 
 // Theme Components
-export { ThemeSwitcher } from './theme/ThemeSwitcher';
+// (legacy ThemeSwitcher removed - now provided by lib/theme-provider)

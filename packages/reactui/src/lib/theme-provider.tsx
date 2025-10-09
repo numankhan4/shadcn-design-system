@@ -2,11 +2,21 @@
 
 import { applyTheme, ThemeName, themes } from '@c4/design-tokens';
 import React, { createContext, useContext, useEffect, useState } from 'react';
+import { Button } from '../components/ui/Button';
+import {
+  Select,
+  SelectTrigger,
+  SelectContent,
+  SelectValue,
+  SelectItem
+} from '../components/ui/select';
+import { Sun, Moon, Monitor } from '@c4/icons/react/components';
 
 interface ThemeContextType {
   currentTheme: ThemeName;
   setTheme: (theme: ThemeName) => void;
   availableThemes: ThemeName[];
+  switcherVariant: 'select' | 'button';
 }
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
@@ -15,6 +25,8 @@ interface ThemeProviderProps {
   children: React.ReactNode;
   defaultTheme?: ThemeName;
   storageKey?: string;
+  /** Choose switcher type for ThemeSwitcher component */
+  switcherVariant?: 'select' | 'button';
 }
 
 /**
@@ -29,7 +41,8 @@ interface ThemeProviderProps {
 export function ThemeProvider({ 
   children, 
   defaultTheme = 'light',
-  storageKey = 'i2c-dsm-theme'
+  storageKey = 'i2c-dsm-theme',
+  switcherVariant = 'select'
 }: ThemeProviderProps) {
   const [currentTheme, setCurrentTheme] = useState<ThemeName>(defaultTheme);
 
@@ -49,6 +62,17 @@ export function ThemeProvider({
   // Apply theme when it changes
   useEffect(() => {
     applyTheme(currentTheme);
+    // Update data-theme attribute and Tailwind mode class
+    if (typeof document !== 'undefined') {
+      const root = document.documentElement;
+      // Set data-theme for design-tokens
+      root.setAttribute('data-theme', currentTheme);
+      // Toggles Tailwind dark/contrast classes
+      Object.keys(themes).forEach((theme) => {
+        root.classList.remove(theme);
+      });
+      root.classList.add(currentTheme);
+    }
     
     // Save to localStorage
     try {
@@ -66,6 +90,7 @@ export function ThemeProvider({
     currentTheme,
     setTheme,
     availableThemes: Object.keys(themes) as ThemeName[],
+    switcherVariant,
   };
 
   return (
@@ -102,21 +127,29 @@ export function useTheme() {
  * 
  * For standalone use without provider, use StandaloneThemeSwitcher instead
  */
-export function ThemeSwitcher({ className = "" }: { className?: string }) {
+/**
+ * Theme Select Component (Provider-based)
+ * Shows a dropdown of available themes. Requires ThemeProvider.
+ */
+export function ThemeSelect({ className = "" }: { className?: string }) {
   const { currentTheme, setTheme, availableThemes } = useTheme();
 
   return (
-    <select 
+    <Select
       value={currentTheme}
-      onChange={(e) => setTheme(e.target.value as ThemeName)}
-      className={`px-3 py-2 border rounded-md bg-background text-foreground ${className}`}
+      onValueChange={(value) => setTheme(value as ThemeName)}
     >
-      {availableThemes.map((theme) => (
-        <option key={theme} value={theme}>
-          {themes[theme].name}
-        </option>
-      ))}
-    </select>
+  <SelectTrigger className={`px-3 py-2 border rounded-md bg-background text-foreground ${className}`}>
+        <SelectValue />
+      </SelectTrigger>
+      <SelectContent>
+        {availableThemes.map((theme) => (
+          <SelectItem key={theme} value={theme}>
+            {themes[theme].name}
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
   );
 }
 
@@ -127,31 +160,60 @@ export function ThemeSwitcher({ className = "" }: { className?: string }) {
  * Usage:
  * <StandaloneThemeSwitcher />
  */
-export function StandaloneThemeSwitcher({ className = "" }: { className?: string }) {
+/**
+ * Theme Toggle Button (Standalone)
+ * Cycles through themes with one button. No provider needed.
+ */
+ /**
+ * Theme Toggle Button (Standalone)
+ * Cycles through themes with an icon-only button.
+ */
+export function ThemeToggleButton({ className = "" }: { className?: string }) {
   const [currentTheme, setCurrentTheme] = useState<ThemeName>('light');
   const availableThemes = Object.keys(themes) as ThemeName[];
 
   // Apply default theme on mount
   React.useEffect(() => {
     applyTheme(currentTheme);
-  }, []); // Only run once on mount
+  }, []);
 
-  const handleThemeChange = (themeName: ThemeName) => {
-    applyTheme(themeName);
-    setCurrentTheme(themeName);
+  // Cycle theme and apply
+  const cycleTheme = () => {
+    const idx = availableThemes.indexOf(currentTheme);
+    const next = availableThemes[(idx + 1) % availableThemes.length];
+    applyTheme(next);
+    setCurrentTheme(next);
   };
 
+  // Choose icon based on current theme
+  const Icon =
+    currentTheme === 'light' ? Moon :
+    currentTheme === 'dark' ? Monitor : Sun;
+
   return (
-    <select 
-      value={currentTheme}
-      onChange={(e) => handleThemeChange(e.target.value as ThemeName)}
-      className={`px-3 py-2 border rounded-md bg-background text-foreground ${className}`}
+    <Button
+      variant="ghost"
+      onClick={cycleTheme}
+      className={className}
+      aria-label="Toggle theme"
     >
-      {availableThemes.map((theme) => (
-        <option key={theme} value={theme}>
-          {themes[theme].name}
-        </option>
-      ))}
-    </select>
+      <Icon className="w-5 h-5" />
+    </Button>
+  );
+}
+/**
+ * Unified Theme Switcher
+ * Renders either a dropdown select or toggle button based on provider config
+ * Usage:
+ * <ThemeProvider switcherVariant="button">
+ *   <ThemeSwitcher />
+ * </ThemeProvider>
+ */
+export function ThemeSwitcher({ className = "" }: { className?: string }) {
+  const { switcherVariant } = useTheme();
+  return switcherVariant === 'button' ? (
+    <ThemeToggleButton className={className} />
+  ) : (
+    <ThemeSelect className={className} />
   );
 }

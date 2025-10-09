@@ -100,17 +100,21 @@ function App() {
 <Source
   language="tsx"
   code={`
-import { applyTheme, QuickThemeSwitcher } from '@c4/reactui';
+import { applyTheme, ThemeProvider, ThemeSwitcher } from '@c4/reactui';
 
 function App() {
   return (
-    <div>
-      <QuickThemeSwitcher />  {/* ☀️ Light 🌙 Dark ⚡ Contrast */}
-      <Button>Theme switches instantly!</Button>
-    </div>
+    <ThemeProvider>
+      {/* Default dropdown */}
+      <ThemeSwitcher />
+      {/* Or button */}
+      <ThemeProvider switcherVariant="button">
+        <ThemeSwitcher />
+      </ThemeProvider>
+    </ThemeProvider>
   );
 }
-`}
+`}  
 />
 
 ### Manual Theme Control
