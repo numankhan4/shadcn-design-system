@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
+import type { Meta, StoryObj } from '@storybook/react'
 import { AsyncButton } from '../../../components/extended/AsyncButton'
 
 const meta: Meta<typeof AsyncButton> = {

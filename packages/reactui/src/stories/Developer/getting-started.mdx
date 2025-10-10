@@ -10,12 +10,7 @@ Complete guide for developers working with the Component4 Design System.
 
 The Component4 Design System is a **monorepo** built with modern tools and best practices. This guide will help you understand the architecture, development workflow, and contribution guidelines.
 
-<div style={{ 
-  background: 'hsl(var(--muted))', 
-  padding: '1.5rem', 
-  borderRadius: '0.5rem', 
-  margin: '1.5rem 0' 
-}}>
+<div class="sb-card">
 
 **Prerequisites:**
 - Node.js 18+ and npm 9+
@@ -27,7 +22,7 @@ The Component4 Design System is a **monorepo** built with modern tools and best 
 
 ## 🏗️ Repository Structure
 
-```
+```text
 i2c-dsm-monorepo/
 ├── packages/
 │   ├── design-tokens/          # 🎨 Design token definitions
@@ -190,7 +185,7 @@ colors:
 npm run build
 
 # 3. Use in components
-className="bg-brand-primary text-brand-primary-foreground"
+class="bg-brand-primary text-brand-primary-foreground"
 ```
 
 ## 🧩 Component Development
@@ -252,7 +247,7 @@ export { MyComponent, myComponentVariants };
 
 ```tsx
 // src/stories/Components/Basic/MyComponent.stories.tsx
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { Meta, StoryObj } from '@storybook/react';
 import { MyComponent } from '../../../components/ui/MyComponent';
 
 const meta: Meta<typeof MyComponent> = {
@@ -327,12 +322,6 @@ npm run test-storybook
 
 ---
 
-<div style={{ 
-  background: 'hsl(var(--muted))', 
-  padding: '1rem', 
-  borderRadius: '0.5rem', 
-  margin: '2rem 0',
-  textAlign: 'center'
-}}>
+<div class="sb-bg-muted">
   **Ready to contribute?** Follow our development workflow and create your first component or token update.
 </div>

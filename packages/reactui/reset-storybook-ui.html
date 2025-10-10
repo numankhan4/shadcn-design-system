@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Reset Storybook UI State</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        button {
+            background: #FF4785;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 10px 0;
+            width: 100%;
+        }
+        button:hover {
+            background: #e03571;
+        }
+        .success {
+            color: #00B300;
+            margin-top: 15px;
+            display: none;
+        }
+        code {
+            background: #f0f0f0;
+            padding: 2px 6px;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>🔧 Reset Storybook UI State</h1>
+        <p>The bottom panel (Controls, Actions, Accessibility) is not showing. This is likely due to browser localStorage settings.</p>
+        
+        <h3>Step 1: Clear Storybook State</h3>
+        <button onclick="clearStorybookState()">Clear Storybook LocalStorage</button>
+        <div id="success1" class="success">✅ Storybook state cleared!</div>
+        
+        <h3>Step 2: After clearing</h3>
+        <ol>
+            <li>Click the button above</li>
+            <li>Go to <code>http://localhost:6006/</code></li>
+            <li>Navigate to: <strong>Components → Basic → Button → Default</strong></li>
+            <li>The bottom panel should now appear with tabs</li>
+        </ol>
+        
+        <h3>Alternative: Manual Reset</h3>
+        <p>If the button doesn't work:</p>
+        <ol>
+            <li>Open <code>http://localhost:6006/</code></li>
+            <li>Press <code>F12</code> to open DevTools</li>
+            <li>Go to <strong>Application</strong> tab (or <strong>Storage</strong> in Firefox)</li>
+            <li>Click <strong>Local Storage</strong> → <code>http://localhost:6006</code></li>
+            <li>Right-click and select <strong>Clear</strong></li>
+            <li>Refresh the page (<code>Ctrl+Shift+R</code>)</li>
+        </ol>
+    </div>
+
+    <script>
+        function clearStorybookState() {
+            // Clear all localStorage
+            localStorage.clear();
+            
+            // Also try to clear specific Storybook keys
+            const keysToRemove = [
+                '@storybook/manager/store',
+                'storybook-layout',
+                'storybook-ui-store',
+                'storybook-addons',
+            ];
+            
+            keysToRemove.forEach(key => {
+                localStorage.removeItem(key);
+            });
+            
+            document.getElementById('success1').style.display = 'block';
+            
+            setTimeout(() => {
+                alert('Storybook state cleared!\n\nNow:\n1. Go to http://localhost:6006/\n2. Navigate to Components > Button > Default\n3. The bottom panel should appear!');
+            }, 500);
+        }
+    </script>
+</body>
+</html>

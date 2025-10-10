@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { Meta, StoryObj } from '@storybook/react';
 import { Button } from '../../../components/ui/Button';
 
 const meta: Meta<typeof Button> = {
@@ -37,6 +37,10 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   args: {
     children: 'Button'
+  },
+  parameters: {
+    // Force the panel to be visible for testing
+    layout: 'centered',
   }
 };
 
