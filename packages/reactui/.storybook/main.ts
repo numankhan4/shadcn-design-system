@@ -25,6 +25,7 @@ const config: StorybookConfig = {
   addons: [
     '@storybook/addon-links',
     '@storybook/addon-a11y',
+    '@storybook/addon-coverage',
     {
       name: '@storybook/addon-essentials',
       options: {
