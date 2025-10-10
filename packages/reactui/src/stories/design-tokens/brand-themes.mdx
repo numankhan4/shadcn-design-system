@@ -1,4 +1,4 @@
-import { Meta, Source } from '@storybook/blocks';
+import { Meta } from '@storybook/blocks';
 
 <Meta title="Design Tokens/Brand Themes" />
 
@@ -6,39 +6,18 @@ import { Meta, Source } from '@storybook/blocks';
 
 Professional themes crafted using your brand colors - from light and dark modes to high-contrast accessibility.
 
-<div style={{
-  background: 'linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--accent)) 100%)',
-  color: 'white',
-  padding: '2rem',
-  borderRadius: '1rem',
-  margin: '2rem 0',
-  textAlign: 'center'
-}}>
-  <h2 style={{ margin: 0, fontSize: '1.5rem', fontWeight: '600' }}>
-    🌟 Three Professional Themes
-  </h2>
-  <p style={{ margin: '0.5rem 0 0', opacity: 0.9 }}>
-    Light, Dark, and High Contrast - all using your brand identity
-  </p>
+<div class="sb-hero-banner">
+  <h2>🌟 Three Professional Themes</h2>
+  <p>Light, Dark, and High Contrast - all using your brand identity</p>
 </div>
 
 ## 🌈 Available Themes
 
-<div style={{
-  display: 'grid',
-  gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-  gap: '1.5rem',
-  margin: '2rem 0'
-}}>
+<div class="sb-card-grid">
 
-<div style={{
-  background: 'hsl(var(--card))',
-  border: '1px solid hsl(var(--border))',
-  padding: '1.5rem',
-  borderRadius: '0.75rem'
-}}>
-  <h3 style={{ margin: '0 0 1rem', color: 'hsl(var(--primary))' }}>☀️ Light Theme</h3>
-  <p style={{ margin: '0 0 1rem', color: 'hsl(var(--muted-foreground))', fontSize: '0.9rem' }}>
+<div class="sb-card-item">
+  <h3>☀️ Light Theme</h3>
+  <p>
     <strong>Background:</strong> Pure white with subtle brand blue tints<br/>
     <strong>Primary:</strong> Your brand-500 (#1336EF)<br/>
     <strong>Accent:</strong> Your brand-300 (#3F71FF)<br/>
@@ -46,14 +25,9 @@ Professional themes crafted using your brand colors - from light and dark modes 
   </p>
 </div>
 
-<div style={{
-  background: 'hsl(var(--card))',
-  border: '1px solid hsl(var(--border))',
-  padding: '1.5rem',
-  borderRadius: '0.75rem'
-}}>
-  <h3 style={{ margin: '0 0 1rem', color: 'hsl(var(--primary))' }}>🌙 Dark Theme</h3>
-  <p style={{ margin: '0 0 1rem', color: 'hsl(var(--muted-foreground))', fontSize: '0.9rem' }}>
+<div class="sb-card-item">
+  <h3>🌙 Dark Theme</h3>
+  <p>
     <strong>Background:</strong> Deep brand navy (#041145)<br/>
     <strong>Primary:</strong> Lighter brand blue for visibility<br/>
     <strong>Accent:</strong> Enhanced brand colors<br/>
@@ -61,14 +35,9 @@ Professional themes crafted using your brand colors - from light and dark modes 
   </p>
 </div>
 
-<div style={{
-  background: 'hsl(var(--card))',
-  border: '1px solid hsl(var(--border))',
-  padding: '1.5rem',
-  borderRadius: '0.75rem'
-}}>
-  <h3 style={{ margin: '0 0 1rem', color: 'hsl(var(--primary))' }}>⚡ High Contrast Theme</h3>
-  <p style={{ margin: '0 0 1rem', color: 'hsl(var(--muted-foreground))', fontSize: '0.9rem' }}>
+<div class="sb-card-item">
+  <h3>⚡ High Contrast Theme</h3>
+  <p>
     <strong>Background:</strong> Pure white<br/>
     <strong>Text:</strong> Pure black<br/>
     <strong>Primary:</strong> Very dark brand (#020923)<br/>
@@ -82,9 +51,8 @@ Professional themes crafted using your brand colors - from light and dark modes 
 
 ### Zero Configuration (Automatic)
 
-<Source
-  language="tsx"
-  code={`
+```tsx
+
 // Just import DSM - automatically gets beautiful light theme
 import '@c4/reactui/dist/index.css';
 import { Button } from '@c4/reactui';
@@ -92,14 +60,12 @@ import { Button } from '@c4/reactui';
 function App() {
   return <Button>Beautiful by default!</Button>;
 }
-`}
-/>
+```
 
 ### Theme Switching
 
-<Source
-  language="tsx"
-  code={`
+```tsx
+
 import { applyTheme, ThemeProvider, ThemeSwitcher } from '@c4/reactui';
 
 function App() {
@@ -114,22 +80,19 @@ function App() {
     </ThemeProvider>
   );
 }
-`}  
-/>
+```
 
 ### Manual Theme Control
 
-<Source
-  language="tsx"
-  code={`
+```tsx
+
 import { applyTheme } from '@c4/design-tokens';
 
 // Switch to any theme programmatically
 applyTheme('light');     // Beautiful light theme
 applyTheme('dark');      // Professional dark theme  
 applyTheme('contrast');  // High accessibility contrast
-`}
-/>
+```
 
 ## 🎯 Brand Colors in Action
 
@@ -137,34 +100,32 @@ applyTheme('contrast');  // High accessibility contrast
 
 Your brand colors are automatically available as Tailwind classes:
 
-<Source
-  language="tsx"
-  code={`
+```tsx
+
 // Primary brand colors (your #1336EF palette)
-<div className="bg-primary text-primary-foreground">
+<div class="bg-primary text-primary-foreground">
   Primary brand surface
 </div>
 
 // With automatic shade variants
-<div className="bg-primary-50">     {/* Very light brand */}
-<div className="bg-primary-500">    {/* Your brand-500 */}
-<div className="bg-primary-900">    {/* Full intensity */}
+<div class="bg-primary-50">     {/* Very light brand */}
+<div class="bg-primary-500">    {/* Your brand-500 */}
+<div class="bg-primary-900">    {/* Full intensity */}
 
 // Secondary brand colors (your light blues)
-<div className="bg-secondary text-secondary-foreground">
+<div class="bg-secondary text-secondary-foreground">
   Secondary surface
 </div>
 
 // Accent colors (your #3F71FF palette)  
-<div className="bg-accent text-accent-foreground">
+<div class="bg-accent text-accent-foreground">
   Accent elements
 </div>
 
 // Full shade scale for any brand color
-<div className="bg-accent-50">   {/* 5% opacity */}
-<div className="bg-accent-900">  {/* Full color */}
-`}
-/>
+<div class="bg-accent-50">   {/* 5% opacity */}
+<div class="bg-accent-900">  {/* Full color */}
+```
 
 ### Complete Brand Scale
 
@@ -188,9 +149,8 @@ Every color in your design tokens automatically gets:
 
 ### Creating Custom Themes
 
-<Source
-  language="typescript"
-  code={`
+```typescript
+
 // custom-themes.ts
 import { Theme } from '@c4/design-tokens';
 
@@ -216,14 +176,12 @@ export const customThemes = {
   contrast: contrastTheme,
   custom: myCustomTheme,  // Add your custom theme
 } as const;
-`}
-/>
+```
 
 ### System Theme Detection
 
-<Source
-  language="tsx"
-  code={`
+```tsx
+
 // Auto-detect user's system preference
 function initializeSystemTheme() {
   const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -241,25 +199,15 @@ function initializeSystemTheme() {
 // Listen for system changes
 window.matchMedia('(prefers-color-scheme: dark)')
   .addEventListener('change', initializeSystemTheme);
-`}
-/>
+```
 
 ## ✨ Before & After
 
-<div style={{
-  display: 'grid',
-  gridTemplateColumns: '1fr 1fr',
-  gap: '1.5rem',
-  margin: '2rem 0'
-}}>
+<div class="sb-card-grid">
 
-<div style={{
-  background: 'hsl(var(--muted))',
-  padding: '1.5rem',
-  borderRadius: '0.5rem'
-}}>
-  <h3 style={{ margin: '0 0 1rem' }}>❌ Before</h3>
-  <ul style={{ margin: 0, paddingLeft: '1rem' }}>
+<div class="sb-bg-muted">
+  <h3>❌ Before</h3>
+  <ul>
     <li>Single generic theme</li>
     <li>Manual color definitions</li>
     <li>Limited customization</li>
@@ -268,14 +216,9 @@ window.matchMedia('(prefers-color-scheme: dark)')
   </ul>
 </div>
 
-<div style={{
-  background: 'hsl(var(--primary))',
-  color: 'hsl(var(--primary-foreground))',
-  padding: '1.5rem',
-  borderRadius: '0.5rem'
-}}>
-  <h3 style={{ margin: '0 0 1rem' }}>✅ After</h3>
-  <ul style={{ margin: 0, paddingLeft: '1rem' }}>
+<div>
+  <h3>✅ After</h3>
+  <ul>
     <li>🎨 Three professional themes</li>
     <li>🔄 Instant theme switching</li>
     <li>🎯 Full Tailwind integration</li>
@@ -294,12 +237,6 @@ window.matchMedia('(prefers-color-scheme: dark)')
 
 ---
 
-<div style={{
-  background: 'hsl(var(--muted))',
-  padding: '1rem',
-  borderRadius: '0.5rem',
-  margin: '2rem 0',
-  textAlign: 'center'
-}}>
+<div class="sb-bg-muted">
   **Your design system now reflects your brand perfectly across all themes!** 🎉
 </div>
