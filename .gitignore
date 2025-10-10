@@ -39,6 +39,10 @@ pnpm-debug.log*
 # Coverage
 coverage/
 
+# Visual testing diffs (don't commit diff images)
+__snapshots__/__diff_output__/
+**/test-results/
+
 # Temporary
 tmp/
 temp/
