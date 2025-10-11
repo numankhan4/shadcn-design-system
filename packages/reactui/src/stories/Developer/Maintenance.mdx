@@ -1,4 +1,4 @@
-import { Meta, Source } from '@storybook/blocks';
+import { Meta } from '@storybook/blocks';
 
 <Meta title="Developer/Maintenance" />
 
@@ -6,21 +6,9 @@ import { Meta, Source } from '@storybook/blocks';
 
 Complete guide for maintaining, deploying, and managing the Component4 Design System in production environments.
 
-<div style={{
-  background: 'linear-gradient(135deg, hsl(var(--destructive)) 0%, hsl(var(--primary)) 100%)',
-  color: 'white',
-  padding: '2rem',
-  borderRadius: '1rem',
-  margin: '2rem 0',
-  textAlign: 'center'
-}}>
-  <h2 style={{ margin: 0, fontSize: '1.5rem', fontWeight: '600' }}>
-    🚀 Production-Ready Workflows
-  </h2>
-  <p style={{ margin: '0.5rem 0 0', opacity: 0.9 }}>
-    Professional version management, deployment, and team collaboration
-  </p>
-</div>
+> **🚀 Production-Ready Workflows**
+> 
+> Professional version management, deployment, and team collaboration
 
 ## 📋 Version Management with Changesets
 
@@ -28,9 +16,8 @@ The design system uses **Changesets** for professional version management, provi
 
 ### 🔄 Workflow Overview
 
-<Source
-  language="text"
-  code={`
+```text
+
 Developer makes changes → Create changeset → Commit & Push to DEV
      ↓                                                    ↓
 Create PR to master ← ← ← ← ← ← ← ← ← ← ← ← ← ← ← ← ← ← ← ↓
@@ -40,23 +27,16 @@ PR merged to master → GitHub Actions triggered → Version bumped
 Packages published to private registry ← ← ← ← ← ← ← ← ← ← ↓
      ↓                                                    
 GitHub Release created → Changelog updated → Complete!
-`}
-/>
+```
 
 ### 🚀 Daily Developer Workflow
 
-<div style={{
-  background: 'hsl(var(--muted))',
-  padding: '1.5rem',
-  borderRadius: '0.5rem',
-  margin: '1.5rem 0'
-}}>
+<div class="sb-card">
 
 #### 1. Making Changes with Version Impact
 
-<Source
-  language="bash"
-  code={`
+```bash
+
 # Make your code changes
 git checkout -b feature/add-new-button
 
@@ -72,8 +52,7 @@ pnpm changeset
 git add .
 git commit -m "feat: add new button component"
 git push origin feature/add-new-button
-`}
-/>
+```
 
 #### 2. Changeset Types
 
@@ -87,9 +66,7 @@ git push origin feature/add-new-button
 
 ### 📦 Package Management
 
-<Source
-  language="bash"
-  code={`
+```bash
 # Check current versions
 pnpm changeset status
 
@@ -103,16 +80,14 @@ pnpm changeset publish
 # Check published versions
 npm view @c4/design-tokens versions --json
 npm view @c4/reactui versions --json
-`}
-/>
+```
 
 ## 🌳 Git Workflow Strategy
 
 ### Branch Structure
 
-<Source
-  language="text"
-  code={`
+```text
+
 master (production)
 ├── STG (staging)
 ├── QA (quality assurance) 
@@ -122,14 +97,12 @@ master (production)
 ├── feature/tokens-dark-mode
 ├── hotfix/critical-button-styles
 └── docs/component-guidelines
-`}
-/>
+```
 
 ### 📋 Branch Naming Conventions
 
-<Source
-  language="bash"
-  code={`
+```bash
+
 # Component Development
 feature/component-{name}-{description}
 # Examples:
@@ -169,14 +142,12 @@ docs/contribution-setup
 release/v{major}.{minor}.{patch}    # Release preparation
 hotfix/critical-{description}       # Critical production fixes
 chore/{description}                 # Build, CI/CD, dependencies
-`}
-/>
+```
 
 ### 🔄 Daily Development Flow
 
-<Source
-  language="bash"
-  code={`
+```bash
+
 # 1. Start new feature from DEV
 git checkout DEV
 git pull origin DEV
@@ -198,14 +169,12 @@ git rebase origin/DEV
 
 # 5. Push and create PR to DEV
 git push origin feature/component-card-redesign
-`}
-/>
+```
 
 ### 📝 Commit Message Convention
 
-<Source
-  language="bash"
-  code={`
+```bash
+
 # Format: type(scope): description
 
 # Component Changes
@@ -230,16 +199,13 @@ fix(demo): resolve responsive layout issues
 chore(build): update storybook to v8.6
 ci(deploy): add automated deployment
 test(card): add unit tests for all variants
-`}
-/>
+```
 
 ## 🔄 PR & Review Process
 
 ### Pull Request Template
 
-<Source
-  language="markdown"
-  code={`
+```markdown
 ## 🎯 What does this PR do?
 Brief description of changes
 
@@ -260,7 +226,7 @@ Brief description of changes
 - [ ] New tests added (if applicable)
 
 ## 📋 Changeset Created
-- [ ] Changeset created with \`pnpm changeset\`
+- [ ] Changeset created with `pnpm changeset`
 - [ ] Appropriate version bump selected
 - [ ] Clear change description provided
 
@@ -269,16 +235,14 @@ Closes #[issue-number]
 
 ## 📸 Screenshots/Demo
 [Add screenshots or GIFs if applicable]
-`}
-/>
+```
 
 ## 🏗️ Private Registry Deployment
 
 ### Registry Configuration
 
-<Source
-  language="bash"
-  code={`
+```bash
+
 # Configure npm for private registry
 npm config set registry http://your-private-registry.com
 npm config set //your-private-registry.com/:_authToken your-auth-token
@@ -286,14 +250,12 @@ npm config set //your-private-registry.com/:_authToken your-auth-token
 # Or use .npmrc file
 echo "registry=http://your-private-registry.com" > .npmrc
 echo "//your-private-registry.com/:_authToken=your-auth-token" >> .npmrc
-`}
-/>
+```
 
 ### Publishing Process
 
-<Source
-  language="bash"
-  code={`
+```bash
+
 # Automated publishing (preferred)
 # Triggered automatically on master merge via GitHub Actions
 
@@ -306,30 +268,26 @@ pnpm changeset publish --registry http://your-private-registry.com
 # Verify publication
 npm view @c4/design-tokens@latest --registry http://your-private-registry.com
 npm view @c4/reactui@latest --registry http://your-private-registry.com
-`}
-/>
+```
 
 ### Consumer Installation
 
-<Source
-  language="bash"
-  code={`
+```bash
+
 # Installing from private registry
 npm config set registry http://your-private-registry.com
 npm install @c4/design-tokens @c4/reactui
 
 # Or with specific registry
 npm install @c4/design-tokens @c4/reactui --registry http://your-private-registry.com
-`}
-/>
+```
 
 ## 👥 Multi-Developer Scenarios
 
 ### Scenario 1: Component Library Team
 
-<Source
-  language="bash"
-  code={`
+```bash
+
 # Developer A: Working on Button component
 feature/component-button-size-variants
 ├── packages/reactui/src/components/Button/
@@ -346,14 +304,12 @@ feature/component-card-accessibility
 feature/tokens-typography-scale
 ├── packages/design-tokens/tokens/
 └── packages/design-tokens/scripts/
-`}
-/>
+```
 
 ### Scenario 2: Demo & Documentation Team
 
-<Source
-  language="bash"
-  code={`
+```bash
+
 # Developer D: Demo app features
 feature/demo-component-playground
 └── apps/demo/components/playground/
@@ -365,20 +321,13 @@ feature/stories-usage-guidelines
 # Developer F: API documentation
 docs/component-api-reference
 └── packages/reactui/README.md
-`}
-/>
+```
 
 ## 🛠️ Maintenance Tasks
 
 ### Regular Maintenance
 
-<div style={{
-  background: 'hsl(var(--card))',
-  border: '1px solid hsl(var(--border))',
-  padding: '1.5rem',
-  borderRadius: '0.5rem',
-  margin: '1.5rem 0'
-}}>
+<div class="sb-card-item">
 
 #### Weekly Tasks
 - Review and merge approved PRs
@@ -402,9 +351,8 @@ docs/component-api-reference
 
 ### Troubleshooting Common Issues
 
-<Source
-  language="bash"
-  code={`
+```bash
+
 # Build failures
 npm run clean
 npm install
@@ -421,16 +369,14 @@ npm login --registry http://your-private-registry.com
 # Token sync issues
 cd packages/design-tokens && npm run build
 cd packages/reactui && npm run build:tokens
-`}
-/>
+```
 
 ## 📊 Monitoring & Analytics
 
 ### Build Health
 
-<Source
-  language="bash"
-  code={`
+```bash
+
 # Check build status
 npm run build:all
 npm run test:all
@@ -443,8 +389,7 @@ npm run size-limit
 # Performance monitoring
 npm run lighthouse
 npm run performance-test
-`}
-/>
+```
 
 ### Usage Analytics
 
@@ -457,9 +402,8 @@ npm run performance-test
 
 ### Security Practices
 
-<Source
-  language="bash"
-  code={`
+```bash
+
 # Regular security audits
 npm audit
 npm audit fix
@@ -471,8 +415,7 @@ npm run security-scan
 # Never commit auth tokens or secrets
 # Use environment variables for sensitive data
 # Rotate registry tokens regularly
-`}
-/>
+```
 
 ### Compliance Requirements
 
@@ -485,9 +428,8 @@ npm run security-scan
 
 ### GitHub Actions Workflow
 
-<Source
-  language="yaml"
-  code={`
+```yaml
+
 name: Release Pipeline
 on:
   push:
@@ -520,8 +462,7 @@ jobs:
         env:
           GITHUB_TOKEN: \${{ secrets.GITHUB_TOKEN }}
           NPM_TOKEN: \${{ secrets.NPM_TOKEN }}
-`}
-/>
+```
 
 ## 📚 Additional Resources
 
@@ -531,12 +472,6 @@ jobs:
 
 ---
 
-<div style={{
-  background: 'hsl(var(--muted))',
-  padding: '1rem',
-  borderRadius: '0.5rem',
-  margin: '2rem 0',
-  textAlign: 'center'
-}}>
+<div class="sb-bg-muted">
   **Questions about deployment or maintenance?** Contact the DevOps team or check the team wiki.
 </div>

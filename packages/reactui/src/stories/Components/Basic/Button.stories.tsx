@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { Meta, StoryObj } from '@storybook/react';
 import { Button } from '../../../components/ui/Button';
 
 const meta: Meta<typeof Button> = {
@@ -10,7 +10,16 @@ const meta: Meta<typeof Button> = {
       description: {
         component: 'Base Button component from shadcn/ui. This is the foundation component that should remain unchanged for easy CLI updates.'
       }
-    }
+    },
+    // Visual testing configuration
+    visualTest: {
+      disable: false,
+      viewport: {
+        width: 1280,
+        height: 720,
+      },
+      threshold: 0.01, // Allow 1% visual difference
+    },
   },
   tags: ['autodocs'],
   argTypes: {
@@ -37,6 +46,10 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   args: {
     children: 'Button'
+  },
+  parameters: {
+    // Force the panel to be visible for testing
+    layout: 'centered',
   }
 };
 

@@ -21,6 +21,7 @@ export {
 export {
     ThemeProvider as DsThemeProvider,
     ThemeSelect,
+    ThemeSwitcher,
     ThemeToggleButton,
     useTheme
 } from "./lib/theme-provider";
