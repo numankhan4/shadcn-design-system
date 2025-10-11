@@ -1,4 +1,4 @@
-import { Meta, Source } from '@storybook/blocks';
+import { Meta } from '@storybook/blocks';
 
 <Meta title="Introduction/Usage Guide" />
 
@@ -8,9 +8,8 @@ Learn how to install, import, and use Component4 Design System in your project.
 
 ## 📦 Installation
 
-<Source
-  language="bash"
-  code={`
+```bash
+
 # Install the core packages
 npm install @c4/design-tokens @c4/reactui
 
@@ -19,17 +18,11 @@ npm install tailwindcss class-variance-authority clsx tailwind-merge
 
 # For Next.js projects, also install:
 npm install next-themes  # for SSR theme support
-`}
-/>
+```
 
 ## ⚡ Quick Start (2 minutes)
 
-<div style={{
-  background: 'hsl(var(--accent))',
-  padding: '1.5rem',
-  borderRadius: '0.5rem',
-  margin: '1.5rem 0'
-}}>
+<div>
   **🎯 Goal:** Get your app running with Component4 Design System in under 2 minutes!
 </div>
 
@@ -37,9 +30,8 @@ npm install next-themes  # for SSR theme support
 
 Update your \`tailwind.config.js\` to include the design tokens:
 
-<Source
-  language="javascript"
-  code={`
+```javascript
+
 const { getTailwindTheme } = require('@c4/design-tokens');
 
 module.exports = {
@@ -58,16 +50,14 @@ module.exports = {
   },
   plugins: [require('tailwindcss-animate')],
 };
-`}
-/>
+```
 
 ### 2. Setup App Wrapper (30 seconds)
 
 Import styles and wrap your app with the theme provider:
 
-<Source
-  language="typescript"
-  code={`
+```typescript
+
 // App.tsx
 import { ThemeProvider } from '@c4/reactui';
 import '@c4/reactui/dist/index.css';
@@ -75,20 +65,18 @@ import '@c4/reactui/dist/index.css';
 function App() {
   return (
     <ThemeProvider defaultTheme="light">
-      <div className="min-h-screen bg-background text-foreground">
+      <div class="min-h-screen bg-background text-foreground">
         <YourAppContent />
       </div>
     </ThemeProvider>
   );
 }
-`}
-/>
+```
 
 ### 3. Start Using Components (1 minute)
 
-<Source
-  language="typescript"
-  code={`
+```typescript
+
 import {
   Button,
   Card,
@@ -100,23 +88,23 @@ import {
 
 function WelcomePage() {
   return (
-    <div className="container mx-auto p-8">
+    <div class="container mx-auto p-8">
       {/* Theme switcher in navigation */}
-      <nav className="flex justify-end mb-8">
+      <nav class="flex justify-end mb-8">
         <ThemeSwitcher />
       </nav>
 
       {/* Main content with themed components */}
-      <Card className="max-w-md mx-auto">
+      <Card class="max-w-md mx-auto">
         <CardHeader>
-          <CardTitle className="text-2xl font-bold">Welcome!</CardTitle>
-          <p className="text-muted-foreground">
+          <CardTitle class="text-2xl font-bold">Welcome!</CardTitle>
+          <p class="text-muted-foreground">
             Component4 Design System is ready to use.
           </p>
         </CardHeader>
-        <CardContent className="space-y-4">
-          <Button className="w-full">Get Started</Button>
-          <Button variant="outline" className="w-full">
+        <CardContent class="space-y-4">
+          <Button class="w-full">Get Started</Button>
+          <Button variant="outline" class="w-full">
             Learn More
           </Button>
         </CardContent>
@@ -124,8 +112,7 @@ function WelcomePage() {
     </div>
   );
 }
-`}  
-/>
+```
 
 ## 🎉 You're Ready!
 
@@ -140,9 +127,8 @@ Your app now has:
 
 ### Available Components
 
-<Source
-  language="tsx"
-  code={`
+```tsx
+
 import { 
   // Layout & Structure
   Card, CardHeader, CardContent, CardTitle, CardDescription,
@@ -163,48 +149,44 @@ import {
   Separator, Avatar, ScrollArea,
   // ... and many more
 } from '@c4/reactui';
-`}
-/>
+```
 
 ### Design Token Usage
 
 Use design tokens in your custom components for consistent theming:
 
-<Source
-  language="tsx"
-  code={`
+```tsx
+
 // Custom component using design tokens
 function MyCustomCard() {
   return (
-    <div className="bg-primary text-primary-foreground p-4 rounded-md">
-      <h3 className="text-lg font-semibold mb-2">Custom Component</h3>
-      <p className="text-primary-foreground/80">
+    <div class="bg-primary text-primary-foreground p-4 rounded-md">
+      <h3 class="text-lg font-semibold mb-2">Custom Component</h3>
+      <p class="text-primary-foreground/80">
         This component uses design tokens that automatically 
         adapt to the current theme!
       </p>
       
       {/* Use semantic color variants */}
-      <div className="mt-4 space-x-2">
-        <span className="bg-primary-200 text-primary-800 px-2 py-1 rounded text-sm">
+      <div class="mt-4 space-x-2">
+        <span class="bg-primary-200 text-primary-800 px-2 py-1 rounded text-sm">
           Light variant
         </span>
-        <span className="bg-primary-700 text-primary-100 px-2 py-1 rounded text-sm">
+        <span class="bg-primary-700 text-primary-100 px-2 py-1 rounded text-sm">
           Dark variant
         </span>
       </div>
     </div>
   );
 }
-`}
-/>
+```
 
 ## 🎨 Theming & Customization
 
 ### Quick Theme Switching
 
-<Source
-  language="tsx"
-  code={`
+```tsx
+
 import { ThemeSwitcher, ThemeProvider } from '@c4/reactui';
 
 // Default dropdown select
@@ -214,16 +196,14 @@ import { ThemeSwitcher, ThemeProvider } from '@c4/reactui';
 <ThemeProvider switcherVariant="button">
   <ThemeSwitcher />
 </ThemeProvider>
-`}  
-/>
+```
 
 ### Next.js Integration
 
 For server-side rendering with Next.js:
 
-<Source
-  language="tsx"
-  code={`
+```tsx
+
 // _app.tsx or layout.tsx
 import { ThemeProvider } from 'next-themes';
 import '@c4/reactui/dist/index.css';
@@ -240,25 +220,18 @@ function MyApp({ Component, pageProps }) {
     </ThemeProvider>
   );
 }
-`}
-/>
+```
 
 ## 🛠️ Advanced Usage
 
 ### Development Workflow
 
-<div style={{
-  background: 'hsl(var(--muted))',
-  padding: '1.5rem',
-  borderRadius: '0.5rem',
-  margin: '1.5rem 0'
-}}>
+<div class="sb-card">
 
 **🚀 Recommended development workflow:**
 
-<Source
-  language="bash"
-  code={`
+```bash
+
 # Simple demo app (clean and fast)
 npm run dev:demo                    # Just Next.js dev server
 
@@ -268,27 +241,23 @@ npm run dev:demo:with-components   # Demo + React component watching
 # Individual services
 npm run dev:components             # React components watch only
 npm run dev:storybook             # Storybook with component watching
-`}
-/>
+```
 
 **⚠️ Important:** Color token changes require manual rebuild:
 
-<Source
-  language="bash"
-  code={`
+```bash
+
 # After editing design tokens:
 cd packages/design-tokens
 npm run build
 
 # Then refresh your browser to see changes
-`}
-/>
+```
 
 </div>
 
-<Source
-  language="javascript"
-  code={`
+```javascript
+
 // custom-theme.js
 const { getTokens } = require('@c4/design-tokens');
 
@@ -305,16 +274,14 @@ const customTokens = {
 };
 
 module.exports = { customTokens };
-`}
-/>
+```
 
 ### TypeScript Support
 
 All components come with full TypeScript support:
 
-<Source
-  language="typescript"
-  code={`
+```typescript
+
 import { Button, ButtonProps } from '@c4/reactui';
 
 interface MyButtonProps extends ButtonProps {
@@ -324,16 +291,14 @@ interface MyButtonProps extends ButtonProps {
 const MyButton: React.FC<MyButtonProps> = ({ customProp, ...props }) => {
   return <Button {...props} />;
 };
-`}
-/>
+```
 
 ### Server-Side Rendering
 
 For Next.js applications, wrap your app with the theme provider:
 
-<Source
-  language="typescript"
-  code={`
+```typescript
+
 // _app.tsx or layout.tsx
 import { ThemeProvider } from 'next-themes';
 import '@c4/reactui/dist/index.css';
@@ -350,8 +315,7 @@ export default function App({ Component, pageProps }) {
     </ThemeProvider>
   );
 }
-`}
-/>
+```
 
 ## 🚨 Common Issues
 
@@ -359,13 +323,11 @@ export default function App({ Component, pageProps }) {
 
 If you encounter build errors, ensure all peer dependencies are installed:
 
-<Source
-  language="bash"
-  code={`
+```bash
+
 npm install --save-dev @types/react @types/react-dom
 npm install tailwindcss postcss autoprefixer
-`}
-/>
+```
 
 ### Styles Not Loading
 
@@ -379,15 +341,13 @@ Make sure you've imported the CSS file and configured Tailwind correctly:
 
 If using TypeScript, you may need to add type definitions:
 
-<Source
-  language="typescript"
-  code={`
+```typescript
+
 // types/globals.d.ts
 declare module '@c4/reactui' {
   export * from '@c4/reactui/dist/types';
 }
-`}
-/>
+```
 
 ## 📚 Next Steps
 
@@ -398,12 +358,6 @@ declare module '@c4/reactui' {
 
 ---
 
-<div style={{ 
-  background: 'hsl(var(--muted))', 
-  padding: '1rem', 
-  borderRadius: '0.5rem', 
-  margin: '2rem 0',
-  textAlign: 'center'
-}}>
+<div class="sb-bg-muted">
   **Need help?** Check out our comprehensive developer guides or reach out to the team.
 </div>

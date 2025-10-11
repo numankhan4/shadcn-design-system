@@ -6,98 +6,52 @@ import { Meta } from '@storybook/blocks';
 
 A modern, accessible, and themeable React component library built with **Tailwind CSS**, **Radix UI**, and **TypeScript**.
 
-<div style={{ 
-  background: 'linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--accent)) 100%)', 
-  color: 'white',
-  padding: '2rem', 
-  borderRadius: '1rem', 
-  margin: '2rem 0',
-  textAlign: 'center'
-}}>
-  <h2 style={{ margin: 0, fontSize: '1.5rem', fontWeight: '600' }}>
-    🚀 Production-Ready Components
-  </h2>
-  <p style={{ margin: '0.5rem 0 0', opacity: 0.9 }}>
-    Built for scalability, accessibility, and developer experience
-  </p>
+<div class="sb-hero-banner">
+  <h2>🚀 Production-Ready Components</h2>
+  <p>Built for scalability, accessibility, and developer experience</p>
 </div>
 
 ## ✨ Key Features
 
-<div style={{ 
-  display: 'grid', 
-  gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', 
-  gap: '1.5rem', 
-  margin: '2rem 0' 
-}}>
-  <div style={{ 
-    background: 'hsl(var(--card))', 
-    border: '1px solid hsl(var(--border))',
-    padding: '1.5rem', 
-    borderRadius: '0.75rem' 
-  }}>
-    <h3 style={{ margin: '0 0 0.75rem', color: 'hsl(var(--primary))' }}>🎨 Design Token Driven</h3>
-    <p style={{ margin: 0, color: 'hsl(var(--muted-foreground))', fontSize: '0.9rem' }}>
+<div class="sb-card-grid">
+  <div class="sb-card-item">
+    <h3>🎨 Design Token Driven</h3>
+    <p>
       Complete theming system with CSS variables and automatic shade generation for consistent design.
     </p>
   </div>
   
-  <div style={{ 
-    background: 'hsl(var(--card))', 
-    border: '1px solid hsl(var(--border))',
-    padding: '1.5rem', 
-    borderRadius: '0.75rem' 
-  }}>
-    <h3 style={{ margin: '0 0 0.75rem', color: 'hsl(var(--primary))' }}>♿ Accessibility First</h3>
-    <p style={{ margin: 0, color: 'hsl(var(--muted-foreground))', fontSize: '0.9rem' }}>
+  <div class="sb-card-item">
+    <h3>♿ Accessibility First</h3>
+    <p>
       Built on Radix UI primitives with full keyboard navigation, focus management, and ARIA support.
     </p>
   </div>
   
-  <div style={{ 
-    background: 'hsl(var(--card))', 
-    border: '1px solid hsl(var(--border))',
-    padding: '1.5rem', 
-    borderRadius: '0.75rem' 
-  }}>
-    <h3 style={{ margin: '0 0 0.75rem', color: 'hsl(var(--primary))' }}>🛠️ Developer Experience</h3>
-    <p style={{ margin: 0, color: 'hsl(var(--muted-foreground))', fontSize: '0.9rem' }}>
+  <div class="sb-card-item">
+    <h3>🛠️ Developer Experience</h3>
+    <p>
       TypeScript support, excellent documentation, and Storybook integration for seamless development.
     </p>
   </div>
   
-  <div style={{ 
-    background: 'hsl(var(--card))', 
-    border: '1px solid hsl(var(--border))',
-    padding: '1.5rem', 
-    borderRadius: '0.75rem' 
-  }}>
-    <h3 style={{ margin: '0 0 0.75rem', color: 'hsl(var(--primary))' }}>🎯 Production Ready</h3>
-    <p style={{ margin: 0, color: 'hsl(var(--muted-foreground))', fontSize: '0.9rem' }}>
+  <div class="sb-card-item">
+    <h3>🎯 Production Ready</h3>
+    <p>
       SSR compatible, optimized bundle size, and comprehensive testing for enterprise applications.
     </p>
   </div>
   
-  <div style={{ 
-    background: 'hsl(var(--card))', 
-    border: '1px solid hsl(var(--border))',
-    padding: '1.5rem', 
-    borderRadius: '0.75rem' 
-  }}>
-    <h3 style={{ margin: '0 0 0.75rem', color: 'hsl(var(--primary))' }}>🔄 Hot Reload</h3>
-    <p style={{ margin: 0, color: 'hsl(var(--muted-foreground))', fontSize: '0.9rem' }}>
+  <div class="sb-card-item">
+    <h3>🔄 Hot Reload</h3>
+    <p>
       Enhanced build system with file watching and automatic token regeneration during development.
     </p>
   </div>
   
-  <div style={{ 
-    background: 'hsl(var(--card))', 
-    border: '1px solid hsl(var(--border))',
-    padding: '1.5rem', 
-    borderRadius: '0.75rem' 
-  }}>
-    <h3 style={{ margin: '0 0 0.75rem', color: 'hsl(var(--primary))' }}>🎨 Multi-Theme</h3>
-    <p style={{ margin: 0, color: 'hsl(var(--muted-foreground))', fontSize: '0.9rem' }}>
+  <div class="sb-card-item">
+    <h3>🎨 Multi-Theme</h3>
+    <p>
       Light, dark, and custom brand themes with runtime switching and CSS variable overrides.
     </p>
   </div>
@@ -105,73 +59,27 @@ A modern, accessible, and themeable React component library built with **Tailwin
 
 ## 📚 Quick Navigation
 
-<div style={{ 
-  display: 'grid', 
-  gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', 
-  gap: '1rem', 
-  margin: '2rem 0' 
-}}>
-  <a href="/?path=/docs/introduction-usage--docs" style={{ 
-    background: 'hsl(var(--primary))', 
-    color: 'hsl(var(--primary-foreground))',
-    padding: '1rem', 
-    borderRadius: '0.5rem', 
-    textDecoration: 'none',
-    textAlign: 'center',
-    fontWeight: '500',
-    transition: 'all 0.2s'
-  }}>
+<div class="sb-card-grid">
+  <a href="/?path=/docs/introduction-usage--docs">
     📖 Usage Guide
   </a>
   
-  <a href="/?path=/docs/design-tokens-getting-started--docs" style={{ 
-    background: 'hsl(var(--secondary))', 
-    color: 'hsl(var(--secondary-foreground))',
-    padding: '1rem', 
-    borderRadius: '0.5rem', 
-    textDecoration: 'none',
-    textAlign: 'center',
-    fontWeight: '500',
-    transition: 'all 0.2s'
-  }}>
+  <a href="/?path=/docs/design-tokens-getting-started--docs">
     🎨 Design Tokens
   </a>
   
-  <a href="/?path=/docs/developer-theming--docs" style={{ 
-    background: 'hsl(var(--accent))', 
-    color: 'hsl(var(--accent-foreground))',
-    padding: '1rem', 
-    borderRadius: '0.5rem', 
-    textDecoration: 'none',
-    textAlign: 'center',
-    fontWeight: '500',
-    transition: 'all 0.2s'
-  }}>
+  <a href="/?path=/docs/developer-theming--docs">
     🛠️ Theming
   </a>
   
-  <a href="/?path=/docs/components-basic-button--default" style={{ 
-    background: 'hsl(var(--muted))', 
-    color: 'hsl(var(--muted-foreground))',
-    padding: '1rem', 
-    borderRadius: '0.5rem', 
-    textDecoration: 'none',
-    textAlign: 'center',
-    fontWeight: '500',
-    transition: 'all 0.2s'
-  }}>
+  <a href="/?path=/docs/components-basic-button--default">
     🧩 Components
   </a>
 </div>
 
 ## 🚀 Getting Started
 
-<div style={{ 
-  background: 'hsl(var(--muted))', 
-  padding: '1.5rem', 
-  borderRadius: '0.75rem', 
-  margin: '2rem 0' 
-}}>
+<div class="sb-bg-muted">
 
 ### 1. Installation
 ```bash
@@ -213,21 +121,12 @@ packages/
 
 ## 💡 What's New
 
-<div style={{ 
-  border: '1px solid hsl(var(--border))', 
-  borderRadius: '0.5rem', 
-  overflow: 'hidden',
-  margin: '2rem 0' 
-}}>
-  <div style={{ 
-    background: 'hsl(var(--muted))', 
-    padding: '1rem', 
-    borderBottom: '1px solid hsl(var(--border))' 
-  }}>
+<div>
+  <div class="sb-bg-muted">
     <strong>Recent Updates</strong>
   </div>
-  <div style={{ padding: '1rem' }}>
-    <ul style={{ margin: 0, paddingLeft: '1rem' }}>
+  <div class="sb-p-1">
+    <ul>
       <li><strong>Enhanced Build System</strong> - Automatic token regeneration and validation</li>
       <li><strong>Shade Variants</strong> - Auto-generated color shades (50-950) for all tokens</li>
       <li><strong>Interactive Documentation</strong> - Live examples in Storybook</li>
@@ -238,6 +137,6 @@ packages/
 
 ---
 
-<div style={{ textAlign: 'center', color: 'hsl(var(--muted-foreground))', fontSize: '0.875rem' }}>
+<div class="sb-text-center">
   Built with ❤️ by the Component4 team
 </div>

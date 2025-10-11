@@ -1,4 +1,4 @@
-import { Meta, Source } from '@storybook/blocks';
+import { Meta } from '@storybook/blocks';
 
 <Meta title="Developer/Theming" />
 
@@ -6,18 +6,11 @@ import { Meta, Source } from '@storybook/blocks';
 
 Complete guide to customizing and extending the Component4 Design System theming capabilities.
 
-<div style={{
-  background: 'linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--accent)) 100%)',
-  color: 'white',
-  padding: '2rem',
-  borderRadius: '1rem',
-  margin: '2rem 0',
-  textAlign: 'center'
-}}>
-  <h2 style={{ margin: 0, fontSize: '1.5rem', fontWeight: '600' }}>
+<div class="sb-hero-banner">
+  <h2>
     🚀 Enterprise-Grade Theming
   </h2>
-  <p style={{ margin: '0.5rem 0 0', opacity: 0.9 }}>
+  <p>
     Built on design tokens with automatic CSS generation and seamless integration
   </p>
 </div>
@@ -26,9 +19,8 @@ Complete guide to customizing and extending the Component4 Design System theming
 
 The Component4 Design System provides a powerful theming solution built on design tokens:
 
-<Source
-  language="text"
-  code={`
+```text
+
 @c4/design-tokens     # Source of truth for all design decisions
 ├── Core Tokens              # Semantic color definitions
 ├── Theme Variants           # Light, dark, contrast themes  
@@ -39,8 +31,7 @@ The Component4 Design System provides a powerful theming solution built on desig
 ├── Auto-generated Tokens    # Synced from design-tokens
 ├── Tailwind Integration     # Shade variants & CSS custom properties
 └── Theme-aware Components   # Button, ThemeProvider, etc.
-`}
-/>
+```
 
 ## 🎯 Available Themes
 
@@ -54,35 +45,30 @@ The Component4 Design System provides a powerful theming solution built on desig
 
 ### 1. Installation
 
-<Source
-  language="bash"
-  code={`
+```bash
+
 # Install the design system packages
 npm install @c4/design-tokens @c4/reactui
 
 # For Tailwind CSS integration
 npm install tailwindcss class-variance-authority clsx tailwind-merge
-`}
-/>
+```
 
 ### 2. CSS Integration
 
-<Source
-  language="css"
-  code={`
+```css
+
 /* In your main CSS file */
 @import '@c4/design-tokens/css';
 
 /* Or import from reactui */
 @import '@c4/reactui/dist/index.css';
-`}
-/>
+```
 
 ### 3. Tailwind Configuration
 
-<Source
-  language="javascript"
-  code={`
+```javascript
+
 // tailwind.config.js
 const { getTailwindTheme } = require('@c4/design-tokens');
 
@@ -95,13 +81,11 @@ module.exports = {
     }
   }
 };
-`}
-/>
+```
 
 
-<Source
-  language="tsx"
-  code={`
+```tsx
+
 // App.tsx
 import '@c4/reactui/dist/index.css';
 import { ThemeProvider, initializeTheme } from '@c4/reactui';
@@ -116,30 +100,24 @@ function App() {
     </ThemeProvider>
   );
 }
-`}
-/>
+```
 
 ## � Common Usage Patterns
 
 ### Pattern 1: Zero Configuration (Simplest)
 
-<Source
-  language="tsx"
-  code={`
+```tsx
 // Just import and use - defaults work out of the box!
 import { Button } from '@c4/reactui';
 
 function App() {
-import { ThemeProvider, ThemeSelect } from '@c4/reactui';
+  return <Button>Click Me</Button>;
 }
-`}
-/>
+```
 
 ### Pattern 2: Simple CSS Override
-        <ThemeSelect /> {/* Automatic theme switcher */}
-<Source
-  language="css"
-  code={`
+
+```css
 /* your-app/globals.css */
 @import '@c4/reactui/dist/index.css';
 
@@ -149,34 +127,30 @@ import { ThemeProvider, ThemeSelect } from '@c4/reactui';
   --brand-primary: 280 100% 70%;  /* Match your brand */
   --accent: 320 80% 60%;          /* Pink accent */
 }
-`}
-/>
+```
 
 ### Pattern 3: Full Theme Provider (Recommended)
 
-<Source
-  language="tsx"
-  code={`
+```tsx
 // app.tsx
-import { ThemeProvider, ThemeSwitcher } from '@c4/reactui';
+import { ThemeProvider, ThemeSelect } from '@c4/reactui';
 
 function App() {
   return (
     <ThemeProvider defaultTheme="light">
       <header>
-        <ThemeSwitcher /> {/* Configurable switcher, default is select */}
+        <ThemeSelect /> {/* Theme dropdown selector */}
       </header>
+      {/* Your app content */}
     </ThemeProvider>
   );
 }
-`}  
-/>
+```
 
 ### Theme Switcher Components
 
-<Source
-  language="tsx"
-  code={`
+```tsx
+
 import { ThemeProvider, ThemeSwitcher } from '@c4/reactui';
 
 // Default dropdown select
@@ -186,28 +160,26 @@ import { ThemeProvider, ThemeSwitcher } from '@c4/reactui';
 <ThemeProvider switcherVariant="button">
   <ThemeSwitcher />
 </ThemeProvider>
-`}  
-/>
+```
 
 ### Custom Theme Switcher
 
 Use the `useTheme` hook to build your own UI:
 
-<Source
-  language="tsx"
-  code={`
+```tsx
+
 import { useTheme } from '@c4/reactui';
 
 function CustomThemeSwitcher() {
   const { currentTheme, setTheme, availableThemes } = useTheme();
   return (
-    <div className="flex space-x-2">
+    <div class="flex space-x-2">
       {availableThemes.map((t) => (
         <button
           key={t}
           onClick={() => setTheme(t)}
           aria-pressed={currentTheme === t}
-          className="px-2 py-1 border rounded"
+          class="px-2 py-1 border rounded"
         >
           {t}
         </button>
@@ -215,59 +187,45 @@ function CustomThemeSwitcher() {
     </div>
   );
 }
-`}  
-/>
+```
 
 ### Pattern 4: Industry-Specific Themes
 
-<div style={{
-  background: 'hsl(var(--muted))',
-  padding: '1.5rem',
-  borderRadius: '0.5rem',
-  margin: '1.5rem 0'
-}}>
+<div class="sb-card">
 
 #### Corporate Blue Theme
 
-<Source
-  language="css"
-  code={`
-**\`<ThemeSelect>\`** - Dropdown theme selector
-**\`<ThemeToggleButton>\`** - Button-based theme toggle
+```css
+:root {
   --brand-primary: 220 90% 56%;
   --brand-accent: 220 70% 70%;
   --secondary: 210 40% 96%;
 }
-`}
-/>
+```
 
 #### Healthcare Green Theme
 
-<Source
-  language="css"
-  code={`
+```css
+
 :root {
   --primary: 142 76% 36%;
   --brand-primary: 142 76% 36%;
   --success: 142 76% 36%;
   --accent: 160 60% 50%;
 }
-`}
-/>
+```
 
 #### E-commerce Orange Theme
 
-<Source
-  language="css"
-  code={`
+```css
+
 :root {
   --primary: 25 95% 53%;
   --brand-primary: 25 95% 53%;
   --brand-accent: 45 100% 60%;
   --destructive: 0 85% 60%;
 }
-`}
-/>
+```
 
 </div>
 
@@ -275,9 +233,8 @@ function CustomThemeSwitcher() {
 
 ### Programmatic Theme Switching
 
-<Source
-  language="tsx"
-  code={`
+```tsx
+
 import { applyTheme, getAvailableThemes, initializeTheme } from '@c4/design-tokens';
 
 // Apply a theme
@@ -288,29 +245,24 @@ const themes = getAvailableThemes(); // ['light', 'dark', 'contrast']
 
 // Initialize with specific theme
 initializeTheme('dark');
-`}
-/>
+```
 
 ### Theme Switcher Components
 
-<Source
-  language="tsx"
-  code={`
-import { ThemeSwitcher, QuickThemeSwitcher } from '@c4/reactui';
+```tsx
+import { ThemeSwitcher, ThemeToggleButton } from '@c4/reactui';
 
 // Full theme switcher with dropdown
 <ThemeSwitcher />
 
 // Quick toggle button
-<QuickThemeSwitcher />
-`}
-/>
+<ThemeToggleButton />
+```
 
 ### Manual Theme Classes
 
-<Source
-  language="html"
-  code={`
+```html
+
 <!-- Default (light) theme -->
 <div class="bg-background text-foreground">Content</div>
 
@@ -323,16 +275,14 @@ import { ThemeSwitcher, QuickThemeSwitcher } from '@c4/reactui';
 <div class="theme-contrast">
   <div class="bg-background text-foreground">High contrast content</div>
 </div>
-`}
-/>
+```
 
 ## 🎨 Creating Custom Themes
 
 ### Define Your Theme
 
-<Source
-  language="typescript"
-  code={`
+```typescript
+
 // custom-theme.ts
 import type { Theme } from '@c4/design-tokens';
 
@@ -377,14 +327,12 @@ export const myBrandTheme: Theme = {
     "--popover-foreground": "222 84% 5%",
   }
 };
-`}
-/>
+```
 
 ### Register Your Theme
 
-<Source
-  language="typescript"
-  code={`
+```typescript
+
 // theme-registry.ts
 import { myBrandTheme } from './custom-theme';
 
@@ -403,14 +351,12 @@ export function applyCustomTheme(themeName: CustomThemeName) {
   const theme = customThemes[themeName];
   applyTheme(theme);
 }
-`}
-/>
+```
 
 ### Use Custom Theme
 
-<Source
-  language="tsx"
-  code={`
+```tsx
+
 import { applyCustomTheme, customThemes } from './theme-registry';
 
 function CustomThemeSwitcher() {
@@ -424,8 +370,7 @@ function CustomThemeSwitcher() {
     </select>
   );
 }
-`}
-/>
+```
 
 ## 🔧 Advanced Configuration
 
@@ -433,9 +378,8 @@ function CustomThemeSwitcher() {
 
 The system automatically generates shade variants (50-950) for all color tokens:
 
-<Source
-  language="typescript"
-  code={`
+```typescript
+
 // Your primary color automatically generates:
 '--primary-50': '...',   // Lightest shade
 '--primary-100': '...',
@@ -448,14 +392,12 @@ The system automatically generates shade variants (50-950) for all color tokens:
 <div class="bg-primary-100 text-primary-900">
   Light background with dark text
 </div>
-`}
-/>
+```
 
 ### Tailwind Integration with Shades
 
-<Source
-  language="javascript"
-  code={`
+```javascript
+
 // Enhanced tailwind.config.js with shades
 const { getTailwindTheme } = require('@c4/design-tokens');
 
@@ -470,14 +412,12 @@ module.exports = {
 // Usage examples:
 // bg-primary-50, bg-primary-100, ... bg-primary-950
 // text-secondary-100, border-accent-300, etc.
-`}
-/>
+```
 
 ### CSS Custom Properties
 
-<Source
-  language="css"
-  code={`
+```css
+
 /* Access theme variables in CSS */
 .my-component {
   background: hsl(var(--primary));
@@ -492,26 +432,18 @@ module.exports = {
 .dark .my-component {
   background: hsl(var(--primary));  /* Automatically switches */
 }
-`}
-/>
+```
 
 ## � CSS Variable Reference
 
 The design system provides these CSS variables for complete customization:
 
-<div style={{
-  background: 'hsl(var(--card))',
-  border: '1px solid hsl(var(--border))',
-  padding: '1.5rem',
-  borderRadius: '0.5rem',
-  margin: '1.5rem 0'
-}}>
+<div class="sb-card-item">
 
 ### Core Theme Colors
 
-<Source
-  language="css"
-  code={`
+```css
+
 /* Primary brand colors */
 --primary              /* Main brand color */
 --primary-foreground   /* Text on primary backgrounds */
@@ -529,14 +461,12 @@ The design system provides these CSS variables for complete customization:
 /* Accent colors */
 --accent            /* Accent color */
 --accent-foreground /* Text on accent backgrounds */
-`}
-/>
+```
 
 ### Semantic Colors
 
-<Source
-  language="css"
-  code={`
+```css
+
 /* State colors */
 --success           /* Success states */
 --warning          /* Warning states */
@@ -549,20 +479,17 @@ The design system provides these CSS variables for complete customization:
 --ring            /* Focus ring color */
 --card            /* Card background */
 --popover         /* Popover background */
-`}
-/>
+```
 
 ### Brand-Specific Variables
 
-<Source
-  language="css"
-  code={`
+```css
+
 /* Your brand colors (customizable) */
 --brand-primary     /* Primary brand color */
 --brand-secondary   /* Secondary brand color */
 --brand-accent      /* Brand accent color */
-`}
-/>
+```
 
 </div>
 
@@ -570,32 +497,24 @@ The design system provides these CSS variables for complete customization:
 
 ### Common Issues
 
-<div style={{
-  background: 'hsl(var(--muted))',
-  padding: '1.5rem',
-  borderRadius: '0.5rem',
-  margin: '1.5rem 0'
-}}>
+<div class="sb-card">
 
 #### "Cannot resolve @c4/design-tokens"
 
-<Source
-  language="bash"
-  code={`
+```bash
+
 # Ensure packages are built
 cd packages/design-tokens && npm run build
 cd packages/reactui && npm run build
 
 # Check workspace dependencies
 npm install
-`}
-/>
+```
 
 #### Tailwind Classes Not Working
 
-<Source
-  language="javascript"
-  code={`
+```javascript
+
 // Ensure Tailwind config includes the theme
 const { getTailwindTheme } = require('@c4/design-tokens');
 
@@ -606,14 +525,12 @@ module.exports = {
     }
   }
 };
-`}
-/>
+```
 
 #### Themes Not Switching
 
-<Source
-  language="tsx"
-  code={`
+```tsx
+
 // Ensure ThemeProvider wraps your app
 import { ThemeProvider } from '@c4/reactui';
 
@@ -624,23 +541,20 @@ function App() {
     </ThemeProvider>
   );
 }
-`}
-/>
+```
 
 </div>
 
 ### Debug Mode
 
-<Source
-  language="bash"
-  code={`
+```bash
+
 # Run enhanced build to see validation output
 npm run build:enhanced
 
 # Check generated files
 ls packages/reactui/src/tokens-generated/
-`}
-/>
+```
 
 ## 📚 API Reference
 
@@ -655,8 +569,9 @@ ls packages/reactui/src/tokens-generated/
 ### React Components
 
 - **`<ThemeProvider>`** - Context provider for theme management
-- **`<ThemeSwitcher>`** - Dropdown theme selector
-- **`<QuickThemeSwitcher>`** - Button-based theme toggle
+- **`<ThemeSwitcher>`** - Configurable theme selector (dropdown or button)
+- **`<ThemeSelect>`** - Dropdown theme selector
+- **`<ThemeToggleButton>`** - Button-based theme toggle
 
 ### Hooks
 
@@ -664,13 +579,7 @@ ls packages/reactui/src/tokens-generated/
 
 ## 🎯 Best Practices
 
-<div style={{
-  background: 'hsl(var(--card))',
-  border: '1px solid hsl(var(--border))',
-  padding: '1.5rem',
-  borderRadius: '0.5rem',
-  margin: '1.5rem 0'
-}}>
+<div class="sb-card-item">
 
 ### ✅ Do's
 
@@ -698,12 +607,6 @@ ls packages/reactui/src/tokens-generated/
 
 ---
 
-<div style={{
-  background: 'hsl(var(--muted))',
-  padding: '1rem',
-  borderRadius: '0.5rem',
-  margin: '2rem 0',
-  textAlign: 'center'
-}}>
+<div class="sb-bg-muted">
   **Need more examples?** Check out the interactive theme demos in the Components section.
 </div>
