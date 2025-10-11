@@ -54,6 +54,12 @@ const config: TestRunnerConfig = {
       failureThresholdType: 'percent',
       // Store diff images when tests fail
       customDiffDir: `${process.cwd()}/__snapshots__/__diff_output__`,
+      // Diff configuration for better visibility
+      diffDirection: 'horizontal', // Show side-by-side comparison
+      // Blur unchanged areas less for better visibility
+      blur: 0.5, // Lower blur (0-1, default is 1)
+      // Show more detail in the diff
+      comparisonMethod: 'pixelmatch', // More precise pixel comparison
     });
   },
   
