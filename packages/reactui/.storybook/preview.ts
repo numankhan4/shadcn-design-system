@@ -13,12 +13,12 @@ const preview: Preview = {
         date: /Date$/,
       },
     },
-    // Enable a11y addon - WCAG 2.1 Level AA Compliance
+    // Enable a11y addon - WCAG 2.1 Level AAA Compliance
     a11y: {
       // Element to run accessibility checks on
       element: '#storybook-root',
       
-      // Axe-core configuration for WCAG 2.1 AA
+      // Axe-core configuration for WCAG 2.1 AAA
       config: {
         rules: [
           // WCAG 2.1 Level A rules
@@ -46,6 +46,11 @@ const preview: Preview = {
           { id: 'link-in-text-block', enabled: true },    // 1.4.1 Use of Color
           { id: 'autocomplete-valid', enabled: true },    // 1.3.5 Identify Input Purpose (2.1)
           { id: 'avoid-inline-spacing', enabled: true },  // 1.4.12 Text Spacing (2.1)
+          
+          // WCAG 2.1 Level AAA rules
+          { id: 'color-contrast-enhanced', enabled: true }, // 1.4.6 Contrast (Enhanced) - 7:1 ratio
+          { id: 'link-in-text-block', enabled: true },    // 1.4.1 Use of Color (stricter)
+          { id: 'target-size', enabled: true },           // 2.5.5 Target Size (Minimum) (2.1)
           
           // ARIA rules (WCAG 4.1.2)
           { id: 'aria-allowed-attr', enabled: true },
@@ -80,11 +85,11 @@ const preview: Preview = {
         ],
       },
       
-      // Run WCAG 2.1 Level A and AA checks
+      // Run WCAG 2.1 Level A, AA, and AAA checks
       options: {
         runOnly: {
           type: 'tag',
-          values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'],
+          values: ['wcag2a', 'wcag2aa', 'wcag2aaa', 'wcag21a', 'wcag21aa', 'wcag21aaa'],
         },
       },
       
