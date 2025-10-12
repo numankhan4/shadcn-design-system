@@ -1,9 +1,9 @@
 {
   "name": "@c4/icons",
   "version": "0.1.0",
-  "description": "Component4 Design System Icons - Forked and customized Iconsax with multi-framework support",
+  "description": "Component4 Design System Icons - Forked and customized Iconsax with multi-framework support (beta release)",
   "main": "dist/index.js",
-  "module": "dist/index.esm.js", 
+  "module": "dist/index.esm.js",
   "types": "dist/index.d.ts",
   "sideEffects": false,
   "exports": {
@@ -13,7 +13,7 @@
       "require": "./dist/index.js"
     },
     "./react": {
-      "types": "./dist/react/index.d.ts", 
+      "types": "./dist/react/index.d.ts",
       "import": "./dist/react/index.esm.js",
       "require": "./dist/react/index.js"
     },
@@ -29,7 +29,7 @@
     },
     "./vue": {
       "types": "./dist/vue/index.d.ts",
-      "import": "./dist/vue/index.esm.js", 
+      "import": "./dist/vue/index.esm.js",
       "require": "./dist/vue/index.js"
     },
     "./web-components": {
@@ -93,7 +93,7 @@
     "design-system",
     "iconsax",
     "react",
-    "vue", 
+    "vue",
     "web-components",
     "typescript",
     "component4"
