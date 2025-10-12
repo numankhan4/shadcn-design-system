@@ -1,0 +1,261 @@
+import { Meta } from '@storybook/blocks';
+
+<Meta title="Introduction/Changelog" />
+
+# 📝 Changelog
+
+All notable changes to the C4 Design System are automatically documented here from our package CHANGELOGs.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+---
+
+## Quick Links
+
+- 📦 [NPM Package - @c4/reactui](https://npmjs.com/@c4/reactui)
+- 📦 [NPM Package - @c4/design-tokens](https://npmjs.com/@c4/design-tokens)
+- 📦 [NPM Package - @c4/icons](https://npmjs.com/@c4/icons)
+- 🐛 [Report Issues](https://github.com/your-org/c4-monorepo/issues)
+- 💬 [Discussions](https://github.com/your-org/c4-monorepo/discussions)
+
+---
+
+<div className="changelog-info-box">
+
+### 📝 About This Changelog
+
+This changelog is **automatically generated** from our changesets. When we release a new version:
+
+1. Run `pnpm changeset` to create a new changeset
+2. Run `pnpm changeset:version` to generate CHANGELOG.md files
+3. The changelog below reflects the actual package CHANGELOG.md
+
+**Note**: After running `changeset:version`, the package-specific CHANGELOG.md files are created in:
+- `packages/reactui/CHANGELOG.md`
+- `packages/design-tokens/CHANGELOG.md`  
+- `packages/icons/CHANGELOG.md`
+
+</div>
+
+---
+
+## [Unreleased]
+
+### Coming Soon
+- Additional component variants
+- Enhanced animation system
+- Mobile-first responsive components
+- Additional icon sets
+
+---
+
+## [0.1.0] - 2025-10-11 (Beta)
+
+### 🎉 First Beta Release
+
+Initial beta release of the C4 Design System - a comprehensive, accessible, and themeable component library built with React, TypeScript, and Tailwind CSS.
+
+### Added
+
+#### 📦 Core Packages
+
+- **@c4/reactui** - Complete React component library with 30+ production-ready components
+- **@c4/design-tokens** - Design tokens system with multi-platform support (CSS, SCSS, JS, TypeScript)
+- **@c4/icons** - Icon library forked from Iconsax with 1000+ icons in multiple variants
+
+#### 🎨 Component Library (30+ Components)
+
+**Layout Components**
+- Card, Separator, Scroll Area, Aspect Ratio
+
+**Form Components**
+- Input, Textarea, Select, Checkbox, Radio Group, Switch, Slider, Form
+
+**Button Components**
+- Button (8 variants: default, secondary, destructive, outline, ghost, link, icon, loading)
+- Toggle, Toggle Group
+
+**Feedback Components**
+- Alert, Alert Dialog, Dialog, Tooltip, Popover, Hover Card
+
+**Navigation Components**
+- Breadcrumb, Tabs, Menubar, Dropdown Menu, Context Menu
+
+**Data Display Components**
+- Table, Badge, Avatar, Skeleton, Progress
+
+**Interactive Components**
+- Accordion, Collapsible
+
+**Extended Components**
+- AsyncButton - Async operations with loading states
+- LoadingButton - Button with loading indicator
+- ExtendedButton - Enhanced button with success/error states
+
+#### 🎯 Design System Features
+
+**Design Tokens System**
+- Multi-platform output (CSS, SCSS, JS, TypeScript)
+- Semantic token structure (colors, spacing, typography, shadows, borders)
+- Multiple brand theme support
+- Type-safe with full TypeScript definitions
+
+**Theming System**
+- Multi-theme support with light and dark variants
+- CSS Custom Properties for runtime theme switching
+- Theme components: ThemeProvider, ThemeSwitcher, ThemeSelect, ThemeToggleButton
+- React hook: useTheme() for programmatic control
+- Automatic localStorage persistence
+
+#### ♿ Accessibility Features
+
+**WCAG 2.1 Level AAA Compliance**
+- 50+ automated accessibility rules via axe-core
+- Level A (18 rules) - Basic accessibility
+- Level AA (22 rules) - Industry standard compliance
+- Level AAA (25 rules) - Enhanced accessibility
+- Automatic checking in Storybook with real-time feedback
+- Enhanced contrast: 7:1 ratio for text
+- Target size compliance: 24x24px minimum for interactive elements
+
+#### 🧪 Testing Infrastructure
+
+**Visual Regression Testing**
+- Playwright integration for automated visual testing
+- 46 baseline snapshots covering all component variants
+- Automatic diff generation with side-by-side comparison
+- Customizable thresholds (0.01% default)
+- CI/CD ready with automated workflow
+
+**Accessibility Testing**
+- Automated WCAG checking in Storybook
+- Real-time violation reporting
+- Fix suggestions with code examples
+
+#### 📚 Documentation
+
+**Storybook 8.6.14**
+- Complete component documentation with interactive examples
+- Live code editing with Controls addon
+- Props documentation with TypeScript types
+- Usage guidelines and best practices
+- Accessibility tab with real-time checking
+- Responsive viewport testing
+
+**Developer Guides**
+- Testing Guide - Comprehensive testing workflow documentation
+- Theming Guide - Theme customization and creation
+- Maintenance Guide - Component maintenance best practices
+- Getting Started Guide - Quick setup and usage
+
+**Testing Documentation**
+- Accessibility testing guide with common violation fixes
+- Visual regression testing workflow
+- Code review checklist for authors and reviewers
+- Troubleshooting guides and FAQs
+
+#### 🏗️ Infrastructure
+
+**Monorepo Architecture**
+- Turborepo for build orchestration
+- PNPM workspaces for dependency management
+- TypeScript across all packages
+- Changesets for version management
+- Linked packages with automatic version coordination
+
+**Developer Experience**
+- Full TypeScript support
+- Tree-shakeable ESM exports
+- CSS-in-JS free (Tailwind CSS utility-first)
+- SSR compatible (Next.js and other SSR frameworks)
+- Hot reload with watch mode
+- ESLint and Prettier for code quality
+
+---
+
+## Installation
+
+```bash
+# Install all packages
+npm install @c4/reactui @c4/design-tokens @c4/icons
+
+# Or with pnpm
+pnpm add @c4/reactui @c4/design-tokens @c4/icons
+
+# Or with yarn
+yarn add @c4/reactui @c4/design-tokens @c4/icons
+```
+
+## Quick Start
+
+```tsx
+import { Button, Card, Input } from '@c4/reactui';
+import { ThemeProvider } from '@c4/reactui';
+import '@c4/reactui/dist/index.css';
+
+function App() {
+  return (
+    <ThemeProvider>
+      <Card>
+        <h1>Hello C4 Design System!</h1>
+        <Input placeholder="Type something..." />
+        <Button variant="default">Click me</Button>
+      </Card>
+    </ThemeProvider>
+  );
+}
+```
+
+---
+
+## Beta Release Notes
+
+This is a **beta release (v0.1.0)**. While all components are production-ready and thoroughly tested, the API may still evolve based on feedback.
+
+### What's Stable
+- ✅ Core component APIs
+- ✅ Design token structure
+- ✅ Theme system
+- ✅ Accessibility compliance
+- ✅ Visual regression testing
+
+### What May Change
+- ⚠️ Additional component variants may be added
+- ⚠️ Token naming conventions may be refined
+- ⚠️ Extended component APIs may evolve
+
+We follow semantic versioning. Breaking changes will result in major version bumps.
+
+---
+
+## Acknowledgments
+
+- Built on [shadcn/ui](https://ui.shadcn.com/) components
+- Icons forked from [Iconsax](https://iconsax.io/)
+- Accessibility powered by [axe-core](https://github.com/dequelabs/axe-core)
+- Visual testing with [Playwright](https://playwright.dev/)
+
+---
+
+## Version History
+
+| Version | Date | Description |
+|---------|------|-------------|
+| 0.1.0 | 2025-10-11 | 🎉 First Beta Release |
+
+---
+
+<div className="changelog-note-box">
+
+### 📝 Note on Versioning
+
+The C4 Design System follows [Semantic Versioning](https://semver.org/):
+
+- **Major (1.0.0)** - Breaking changes
+- **Minor (0.1.0)** - New features, backwards compatible
+- **Patch (0.1.1)** - Bug fixes, backwards compatible
+
+During beta (0.x.x), minor breaking changes may occur but will be clearly documented.
+
+</div>
