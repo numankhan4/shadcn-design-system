@@ -11,12 +11,12 @@ if [ "$VERCEL" = "1" ] || [ "$NETLIFY" = "true" ] || [ "$NODE_ENV" = "production
     
     # Set production URLs if not already set
     if [ -z "$STORYBOOK_URL" ]; then
-        export STORYBOOK_URL="https://component4-storybook.netlify.app"
+        export STORYBOOK_URL="https://c4-reactui.i2cinc.com"
         echo "🌐 Using default production Storybook URL: $STORYBOOK_URL"
     fi
     
     if [ -z "$DEMO_URL" ]; then
-        export DEMO_URL="https://component4-demo.vercel.app"
+        export DEMO_URL="https://c4-reactui.i2cinc.com/demo"
         echo "🌐 Using default production Demo URL: $DEMO_URL"
     fi
 else
