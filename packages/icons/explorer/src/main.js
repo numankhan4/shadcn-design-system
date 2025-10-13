@@ -1,6 +1,6 @@
 /**
  * Main Application - Modular Icon Explorer
- * Extracted and refactored from optimized-icon-explorer.html
+ * Extracted and refactored from icon-explorer.html
  */
 import { IconService } from './services/IconService.js';
 import { SearchService } from './services/SearchService.js';

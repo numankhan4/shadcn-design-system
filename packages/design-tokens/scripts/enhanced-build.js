@@ -150,8 +150,7 @@ export * from './tokens.js';
     this.isWatching = true;
 
     const watcher = chokidar.watch([
-      path.join(__dirname, '../src/**/*.ts'),
-      path.join(__dirname, '../dist/**/*')
+      path.join(__dirname, '../src/**/*.ts')
     ], {
       ignored: /node_modules/,
       persistent: true
@@ -160,12 +159,13 @@ export * from './tokens.js';
     watcher.on('change', async (filePath) => {
       const relativePath = path.relative(__dirname, filePath);
       console.log(`\n🔄 Token change detected: ${relativePath}`);
-      
       try {
-        // Re-run full build pipeline
+        // Step 0: Run full build pipeline to regenerate dist and platform files
+        const { execSync } = require('child_process');
+        execSync('npm run build', { cwd: path.join(__dirname, '..'), stdio: 'inherit' });
+        // Re-run enhanced build pipeline (copy, validate, etc.)
         await this.build(false); // false = don't start watch again
         console.log('✅ Tokens updated successfully');
-        
         // Notify other processes that tokens have changed
         this.notifyTokenUpdate();
       } catch (error) {

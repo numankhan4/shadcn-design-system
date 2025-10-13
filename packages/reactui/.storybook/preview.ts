@@ -1,6 +1,5 @@
 import type { Preview } from '@storybook/react';
 import '../src/index.css';
-import '../src/tokens.css';
 import './mdx-styles.css';
 
 const preview: Preview = {

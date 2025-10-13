@@ -2,7 +2,7 @@
 
 ## 🎯 Overview
 
-This is the **modular refactored version** of the original `optimized-icon-explorer.html`. It provides the same functionality with improved architecture, maintainability, and development experience.
+This is the **modular refactored version** of the original `icon-explorer.html`. It provides the same functionality with improved architecture, maintainability, and development experience.
 
 ## ✅ Features (100% Parity with Original)
 
@@ -18,7 +18,7 @@ This is the **modular refactored version** of the original `optimized-icon-explo
 
 ### Before (Monolithic)
 ```
-optimized-icon-explorer.html (1,292 lines)
+icon-explorer.html (1,292 lines)
 ├── HTML structure
 ├── CSS styles (embedded)
 └── JavaScript logic (embedded)
@@ -109,7 +109,7 @@ npx http-server . -p 3000 --cors
 http://localhost:3000/packages/icons/explorer/index.html
 
 # Original backup still available
-http://localhost:3000/packages/icons/optimized-icon-explorer.html
+http://localhost:3000/packages/icons/icon-explorer.html
 ```
 
 ### Integration

@@ -32,7 +32,8 @@
     "test:visual": "test-storybook",
     "test:visual:update": "test-storybook --updateSnapshot",
     "test:visual:ci": "concurrently -k -s first -n \"SB,TEST\" -c \"magenta,blue\" \"pnpm storybook --no-open --quiet --ci\" \"wait-on tcp:127.0.0.1:6006 && pnpm test:visual\"",
-    "chromatic": "chromatic --exit-zero-on-changes"
+    "chromatic": "chromatic --exit-zero-on-changes",
+    "watch:tokens-css": "chokidar ./src/tokens-generated/tokens.css -c 'npm run dev:css'"
   },
   "peerDependencies": {
     "@tailwindcss/typography": ">=0.5.0",
