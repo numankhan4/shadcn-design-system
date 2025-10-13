@@ -1,6 +1,6 @@
 /**
  * IconService - Handles icon data loading and caching
- * Extracted from optimized-icon-explorer.html
+ * Extracted from icon-explorer.html
  */
 export class IconService {
     constructor() {

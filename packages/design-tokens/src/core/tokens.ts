@@ -14,7 +14,7 @@ export const colorTokens = {
   foreground: "220 13% 18%",            // Dark gray text
   
   // Primary brand colors (your brand-500 hsla(0, 91%, 50%, 1.00))
-  primary: "224 100% 58%",              // #1336EF converted to HSL
+  primary: "230 87% 51%",              // hsla(230, 87%, 51%, 1.00) converted to HSL
   "primary-foreground": "0 0% 100%",    // White text on primary
   
   // Secondary colors (lighter brand colors)

@@ -1,6 +1,6 @@
 /**
  * CodeGeneratorService - Handles code generation for different frameworks
- * Extracted from optimized-icon-explorer.html
+ * Extracted from icon-explorer.html
  */
 export class CodeGeneratorService {
     constructor() {

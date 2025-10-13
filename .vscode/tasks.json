@@ -1,11 +1,11 @@
-{
+    {
   "version": "2.0.0",
   "tasks": [
     {
       "label": "🚀 Start Demo",
-      "type": "shell", 
-      "command": "pnpm demo",
-      "group": "build",
+      "type": "shell",
+      "command": "pnpm --filter demo run dev; start http://localhost:3000",
+      "group": "none",
       "presentation": {
         "echo": true,
         "reveal": "always",
@@ -15,39 +15,36 @@
       "problemMatcher": []
     },
     {
-      "label": "⚡ Watch All", 
+      "label": "🎨 Design Tokens Watch",
       "type": "shell",
-      "command": "pnpm watch",
-      "group": "build",
+      "command": "pnpm --filter @c4/design-tokens run watch:enhanced",
+      "group": "none",
       "presentation": {
         "echo": true,
-        "reveal": "always", 
+        "reveal": "always",
         "focus": false,
         "panel": "new"
       },
       "problemMatcher": []
     },
     {
-      "label": "🔧 Build All",
+      "label": "👀 Watch Tokens CSS",
       "type": "shell",
-      "command": "pnpm build", 
-      "group": {
-        "kind": "build",
-        "isDefault": true
-      },
+      "command": "pnpm --filter @c4/reactui run watch:tokens-css",
+      "group": "none",
       "presentation": {
         "echo": true,
         "reveal": "always",
         "focus": false,
-        "panel": "new" 
+        "panel": "new"
       },
       "problemMatcher": []
     },
     {
-      "label": "📦 Components Dev",
+      "label": "📦 ReactUI Dev",
       "type": "shell",
-      "command": "pnpm components",
-      "group": "build",
+      "command": "pnpm --filter @c4/reactui run dev",
+      "group": "dev",
       "presentation": {
         "echo": true,
         "reveal": "always",
@@ -59,7 +56,129 @@
     {
       "label": "📚 Storybook",
       "type": "shell",
-      "command": "pnpm --filter @component4/react-components run storybook",
+      "command": "pnpm --filter @c4/reactui run storybook",
+      "group": "dev",
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": false,
+        "panel": "new"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "🎨 Icon Explorer",
+      "type": "shell",
+      "command": "pnpm --filter @c4/icons run explorer",
+      "group": "dev",
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": false,
+        "panel": "new"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "⚡ Watch All",
+      "type": "shell",
+      "command": "pnpm watch",
+      "group": "dev",
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": false,
+        "panel": "new"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "🚀 Run All Dev Servers",
+      "dependsOn": [
+        "🎨 Design Tokens Watch",
+        "👀 Watch Tokens CSS",
+        "📦 ReactUI Storybook Dev",
+        "🚀 Start Demo",
+        "🎨 Icon Explorer"
+      ],
+      "dependsOrder": "parallel",
+      "group": "none",
+      "problemMatcher": [
+        "$eslint-stylish"
+      ]
+    },
+    {
+      "label": "📦 ReactUI Storybook Dev",
+      "type": "shell",
+      "command": "pnpm --filter @c4/reactui run dev:storybook",
+      "group": "none",
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": false,
+        "panel": "new"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "🔧 Build All",
+      "type": "shell",
+      "command": "pnpm build",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": false,
+        "panel": "new"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "🔨 Build Demo",
+      "type": "shell",
+      "command": "pnpm --filter demo run build",
+      "group": "build",
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": false,
+        "panel": "new"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "🔨 Build ReactUI",
+      "type": "shell",
+      "command": "pnpm --filter @c4/reactui run build",
+      "group": "build",
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": false,
+        "panel": "new"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "🔨 Build Design Tokens",
+      "type": "shell",
+      "command": "pnpm --filter @c4/design-tokens run build",
+      "group": "build",
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": false,
+        "panel": "new"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "🔨 Build Icons",
+      "type": "shell",
+      "command": "pnpm --filter @c4/icons run build",
       "group": "build",
       "presentation": {
         "echo": true,

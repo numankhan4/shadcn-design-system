@@ -1,6 +1,6 @@
 /**
  * SearchService - Handles search functionality and filtering
- * Extracted from optimized-icon-explorer.html
+ * Extracted from icon-explorer.html
  */
 export class SearchService {
     constructor() {
