@@ -65,15 +65,20 @@
     "@c4/design-tokens": "workspace:*"
   },
   "devDependencies": {
+    "@eslint/js": "^9.37.0",
     "@types/node": "^20.0.0",
     "@types/react": "^18.3.24",
     "@typescript-eslint/eslint-plugin": "^7.0.0",
     "@typescript-eslint/parser": "^7.0.0",
     "cheerio": "^1.0.0",
     "eslint": "^8.57.1",
+    "eslint-plugin-react": "^7.37.5",
     "fs-extra": "^11.0.0",
+    "globals": "^16.4.0",
+    "jiti": "^2.6.1",
     "rimraf": "^5.0.0",
     "typescript": "^5.0.0",
+    "typescript-eslint": "^8.46.0",
     "vitest": "^1.0.0"
   },
   "peerDependencies": {

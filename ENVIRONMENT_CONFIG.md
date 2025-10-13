@@ -15,8 +15,8 @@ NODE_ENV=development
 ### `.env.production` (Production Override)
 ```bash
 # Production URLs 
-STORYBOOK_URL=https://component4-storybook.netlify.app
-DEMO_URL=https://component4-demo.vercel.app
+STORYBOOK_URL=https://c4-reactui.i2cinc.com
+DEMO_URL=https://c4-reactui.i2cinc.com/demo
 NODE_ENV=production
 ```
 
@@ -66,8 +66,8 @@ ssh user@*.*.13.36 '
   publish = "packages/reactui/storybook-static"
 
 [build.environment]
-  STORYBOOK_URL = "https://component4-storybook.netlify.app"
-  DEMO_URL = "https://component4-demo.vercel.app"
+  STORYBOOK_URL = "https://c4-reactui.i2cinc.com"
+  DEMO_URL = "https://c4-reactui.i2cinc.com/demo"
   NODE_ENV = "production"
 
 [[build.processing]]
@@ -85,8 +85,8 @@ ssh user@*.*.13.36 '
     }
   ],
   "env": {
-    "STORYBOOK_URL": "https://component4-storybook.netlify.app",
-    "DEMO_URL": "https://component4-demo.vercel.app",
+    "STORYBOOK_URL": "https://c4-reactui.i2cinc.com",
+    "DEMO_URL": "https://c4-reactui.i2cinc.com/demo",
     "NODE_ENV": "production"
   }
 }
@@ -108,8 +108,8 @@ jobs:
       
       - name: Setup Environment
         run: |
-          echo "STORYBOOK_URL=https://component4-storybook.netlify.app" >> $GITHUB_ENV
-          echo "DEMO_URL=https://component4-demo.vercel.app" >> $GITHUB_ENV
+          echo "STORYBOOK_URL=https://c4-reactui.i2cinc.com" >> $GITHUB_ENV
+          echo "DEMO_URL=https://c4-reactui.i2cinc.com/demo" >> $GITHUB_ENV
           echo "NODE_ENV=production" >> $GITHUB_ENV
       
       - name: Configure URLs

@@ -32,12 +32,12 @@ elseif ($env:VERCEL -eq "1" -or $env:NETLIFY -eq "true" -or $env:NODE_ENV -eq "p
     
     # Set production URLs if not already set
     if (-not $env:STORYBOOK_URL) {
-        $env:STORYBOOK_URL = "https://component4-storybook.netlify.app"
+        $env:STORYBOOK_URL = "https://c4-reactui.i2cinc.com"
         Write-Host "🌐 Using default production Storybook URL: $env:STORYBOOK_URL" -ForegroundColor Cyan
     }
     
     if (-not $env:DEMO_URL) {
-        $env:DEMO_URL = "https://component4-demo.vercel.app"
+        $env:DEMO_URL = "https://c4-reactui.i2cinc.com/demo"
         Write-Host "🌐 Using default production Demo URL: $env:DEMO_URL" -ForegroundColor Cyan
     }
 }
