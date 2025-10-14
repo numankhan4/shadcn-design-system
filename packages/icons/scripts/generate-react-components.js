@@ -20,6 +20,13 @@ class ReactComponentGenerator {
       fs.mkdirSync(this.distReactDir, { recursive: true });
     }
 
+    // Ensure dist/react/index.js exists for correct imports
+    const distReactIndex = path.join(this.rootDir, 'dist', 'react', 'index.js');
+    if (!fs.existsSync(distReactIndex)) {
+      console.error('❌ dist/react/index.js not found. You must build the package before generating components.');
+      return;
+    }
+
     // Read metadata to get all icons
     const metadataPath = path.join(this.srcIconsDir, 'metadata.json');
     if (!fs.existsSync(metadataPath)) {
