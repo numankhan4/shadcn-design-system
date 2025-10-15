@@ -81,9 +81,9 @@ export function useAsyncButton(options: UseAsyncButtonOptions = {}): UseAsyncBut
   const [state, setState] = useState<AsyncButtonState>('idle')
   const [error, setErrorMessage] = useState<string | null>(null)
   
-  const timeoutRef = useRef<ReturnType<typeof setTimeout>>()
-  const successTimeoutRef = useRef<ReturnType<typeof setTimeout>>()
-  const errorTimeoutRef = useRef<ReturnType<typeof setTimeout>>()
+  const timeoutRef = useRef<ReturnType<typeof setTimeout>>(undefined)
+  const successTimeoutRef = useRef<ReturnType<typeof setTimeout>>(undefined)
+  const errorTimeoutRef = useRef<ReturnType<typeof setTimeout>>(undefined)
 
   // Cleanup timeouts
   useEffect(() => {

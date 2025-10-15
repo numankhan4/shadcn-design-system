@@ -14,7 +14,8 @@
     "noEmit": false,
     "declaration": true,
     "declarationMap": true,
-    "outDir": "./dist",
+  "outDir": "./dist",
+  "rootDirs": ["src", "src/frameworks"],
     "jsx": "react-jsx",
     "baseUrl": ".",
     "paths": {

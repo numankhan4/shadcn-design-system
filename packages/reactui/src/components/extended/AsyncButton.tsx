@@ -58,9 +58,9 @@ export const AsyncButton = React.forwardRef<HTMLButtonElement, AsyncButtonProps>
   }, ref) => {
     const [state, setState] = React.useState<ButtonState>('idle')
     const [errorMessage, setErrorMessage] = React.useState<string>('')
-    const timeoutRef = React.useRef<ReturnType<typeof setTimeout>>()
-    const successTimeoutRef = React.useRef<ReturnType<typeof setTimeout>>()
-    const errorTimeoutRef = React.useRef<ReturnType<typeof setTimeout>>()
+  const timeoutRef = React.useRef<ReturnType<typeof setTimeout>>(undefined)
+  const successTimeoutRef = React.useRef<ReturnType<typeof setTimeout>>(undefined)
+  const errorTimeoutRef = React.useRef<ReturnType<typeof setTimeout>>(undefined)
 
     // Cleanup timeouts on unmount
     React.useEffect(() => {
