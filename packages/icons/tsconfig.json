@@ -25,6 +25,7 @@
   },
   "include": [
     "src/**/*",
+    "src/react-entry.ts",
     "scripts/**/*"
   ],
   "exclude": [

@@ -72,6 +72,19 @@ class SimpleIconBuilder {
     await this.generateMetadata(allIcons);
     await this.generateIconFiles(allIcons);
     
+
+    // Ensure dist/react/index.js exists before generating React components
+    const distReactDir = path.join(this.rootDir, 'dist', 'react');
+    const distReactIndex = path.join(distReactDir, 'index.js');
+    if (!fs.existsSync(distReactDir)) {
+      fs.mkdirSync(distReactDir, { recursive: true });
+    }
+    if (!fs.existsSync(distReactIndex)) {
+  // Minimal placeholder export to unblock codegen
+  fs.writeFileSync(distReactIndex, 'module.exports = {};\n');
+      console.log('⚠️  Created minimal dist/react/index.js placeholder. Please ensure real build logic populates this file.');
+    }
+
     // Generate distribution assets
     await this.generateDistributionAssets();
     
