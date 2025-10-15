@@ -1,0 +1,15 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "./dist/react",
+    "rootDir": "./src",
+    "declaration": true,
+    "declarationMap": true
+  },
+  "include": [
+    "src/frameworks/react.tsx",
+    "src/react-entry.ts",
+    "src/core/config.ts",
+    "src/utils/cn.ts"
+  ]
+}
