@@ -49,10 +49,10 @@
     "CHANGELOG.md"
   ],
   "scripts": {
-  "build": "node scripts/build-icons.js && tsc --project tsconfig.json && tsc --project tsconfig.react.json && pnpm run postbuild:react-index && pnpm run postbuild:react-deps",
-  "postbuild:react-index": "node -e \"require('fs').copyFileSync('dist/src/react-entry.js', 'dist/react/index.js')\"",
-  "postbuild:react-framework": "echo 'No copy needed, TypeScript emits directly to dist/react/frameworks.'",
-  "postbuild:react-deps": "node -e \"require('fs').mkdirSync('dist/react/core', {recursive:true});require('fs').mkdirSync('dist/react/utils', {recursive:true});require('fs').copyFileSync('dist/src/core/config.js', 'dist/react/core/config.js');require('fs').copyFileSync('dist/src/utils/cn.js', 'dist/react/utils/cn.js')\"",
+    "build": "node scripts/build-icons.js && tsc --project tsconfig.json && tsc --project tsconfig.react.json && pnpm run postbuild:react-index && pnpm run postbuild:react-deps",
+    "postbuild:react-index": "node -e \"require('fs').copyFileSync('dist/src/react-entry.js', 'dist/react/index.js')\"",
+    "postbuild:react-framework": "echo 'No copy needed, TypeScript emits directly to dist/react/frameworks.'",
+    "postbuild:react-deps": "node -e \"require('fs').mkdirSync('dist/react/core', {recursive:true});require('fs').mkdirSync('dist/react/utils', {recursive:true});require('fs').copyFileSync('dist/src/core/config.js', 'dist/react/core/config.js');require('fs').copyFileSync('dist/src/utils/cn.js', 'dist/react/utils/cn.js')\"",
     "build:icons": "node scripts/build-icons.js",
     "build:components": "node scripts/generate-react-components.js",
     "build:assets": "node scripts/generate-assets.js",
@@ -66,7 +66,9 @@
     "type-check": "tsc --noEmit"
   },
   "dependencies": {
-    "@c4/design-tokens": "workspace:*"
+    "@c4/design-tokens": "workspace:*",
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^3.3.1"
   },
   "devDependencies": {
     "@eslint/js": "^9.37.0",
