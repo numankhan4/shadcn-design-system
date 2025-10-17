@@ -1,9 +1,13 @@
 'use client';
 
 import { useState } from 'react';
-import { Button, Input, Label, Switch, Select, SelectContent, SelectItem, SelectTrigger, SelectValue, Separator } from '@c4/reactui';
+import {
+  Button, Input, Label, Switch, Select, SelectContent, SelectItem, SelectTrigger, SelectValue, Separator, InputOTP,
+} from '@c4/reactui';
 import { CodeBlock } from '../../shared/components';
 import { generateComponentCode } from '../../shared/utils/helpers';
+import { InteractiveInputOTP } from './InteractiveInputOTP/InteractiveInputOTP';
+import { interactiveInputOTPCodeString } from './InteractiveInputOTP/InteractiveInputOTPCodeString';
 
 interface PropControl {
   name: string;
@@ -74,7 +78,33 @@ const playgroundConfigs: PlaygroundConfig[] = [
         description: 'Whether the input is disabled'
       }
     ]
+  },
+  {
+    name: 'InputOTP',
+    component: InputOTP,
+    props: [
+      {
+        name: 'maxLength',
+        type: 'number',
+        defaultValue: 6,
+        description: 'Number of OTP input fields'
+      },
+      {
+        name: 'pattern',
+        type: 'select',
+        options: ['digit', 'chars', 'alphanumeric'],
+        defaultValue: 'digit',
+        description: 'Pattern for OTP input'
+      },
+      {
+        name: 'disabled',
+        type: 'boolean',
+        defaultValue: false,
+        description: 'Whether the InputOTP is disabled'
+      },
+    ]
   }
+
 ];
 
 export function ComponentPlayground() {
@@ -89,7 +119,7 @@ export function ComponentPlayground() {
   const [childrenText, setChildrenText] = useState<string>(
     playgroundConfigs[0].defaultChildren?.toString() || ''
   );
-
+  const [value, setValue] = useState<string>("")
   const handleConfigChange = (configName: string) => {
     const config = playgroundConfigs.find(c => c.name === configName);
     if (config) {
@@ -104,6 +134,7 @@ export function ComponentPlayground() {
   };
 
   const handlePropChange = (propName: string, value: any) => {
+    setValue("")
     setPropValues(prev => ({
       ...prev,
       [propName]: value
@@ -173,9 +204,17 @@ export function ComponentPlayground() {
                         </Label>
                       </div>
                     )}
+                    {prop.type === 'number' && (
+                      <Input
+                        id={`prop-${prop.name}`}
+                        type="number"
+                        value={propValues[prop.name] ?? 0}
+                        onChange={(e) => handlePropChange(prop.name, +e.target.value)}
+                      />
+                    )}
                     {prop.type === 'select' && prop.options && (
-                      <Select 
-                        value={propValues[prop.name]} 
+                      <Select
+                        value={propValues[prop.name]}
                         onValueChange={(value) => handlePropChange(prop.name, value)}
                       >
                         <SelectTrigger id={`prop-${prop.name}`}>
@@ -221,9 +260,19 @@ export function ComponentPlayground() {
             </h3>
             <div className="border border-gray-200 dark:border-gray-700 rounded-lg p-8 bg-white dark:bg-gray-800">
               <div className="flex items-center justify-center">
-                <Component {...propValues}>
-                  {selectedConfig.children && childrenText}
-                </Component>
+                {
+                  selectedConfig?.name !== "InputOTP" &&
+                  <Component {...propValues}>
+                    {selectedConfig.children && childrenText}
+                  </Component>
+                }
+                {selectedConfig?.name === "InputOTP" &&
+                  <InteractiveInputOTP
+                    value={value}
+                    setValue={setValue}
+                    propValues={propValues}
+                  />
+                }
               </div>
             </div>
           </div>
@@ -233,19 +282,30 @@ export function ComponentPlayground() {
             <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4">
               Generated Code
             </h3>
-            <CodeBlock
-              code={selectedConfig.children && childrenText ? 
-                `<${selectedConfig.name}${Object.entries(propValues).filter(([_, value]) => value !== undefined && value !== '').map(([key, value]) => 
-                  typeof value === 'string' ? ` ${key}="${value}"` : 
-                  typeof value === 'boolean' && value ? ` ${key}` : 
-                  typeof value === 'boolean' && !value ? ` ${key}={false}` :
-                  ` ${key}={${JSON.stringify(value)}}`
-                ).join('')}>\n  ${childrenText}\n</${selectedConfig.name}>` :
-                componentCode
-              }
-              title={`${selectedConfig.name} Component`}
-              showCopy={true}
-            />
+            {
+              selectedConfig.name === "InputOTP" && <CodeBlock
+                code={interactiveInputOTPCodeString({ value, propValues })}
+                title={`${selectedConfig.name} Component`}
+                showCopy={true}
+              />
+            }
+            {
+              selectedConfig.name !== "InputOTP" &&
+              <CodeBlock
+                code={selectedConfig.children && childrenText ?
+                  `<${selectedConfig.name}${Object.entries(propValues).filter(([_, value]) => value !== undefined && value !== '').map(([key, value]) =>
+                    typeof value === 'string' ? ` ${key}="${value}"` :
+                      typeof value === 'boolean' && value ? ` ${key}` :
+                        typeof value === 'boolean' && !value ? ` ${key}={false}` :
+                          ` ${key}={${JSON.stringify(value)}}`
+                  ).join('')}>\n  ${childrenText}\n</${selectedConfig.name}>` :
+                  componentCode
+                }
+
+                title={`${selectedConfig.name} Component`}
+                showCopy={true}
+              />
+            }
           </div>
         </div>
       </div>
