@@ -33,22 +33,15 @@ function generateCSS() {
   // Generate main CSS file with all themes
   const css = generateAllThemesCSS();
   
-  // Wrap all color values in hsl() for Tailwind v4
-  function wrapHSL(value) {
-    if (typeof value === 'string' && /^\d+(.\d+)?\s+\d+(.\d+)?%\s+\d+(.\d+)?%$/.test(value.trim())) {
-      return `hsl(${value})`;
-    }
-    return value;
-  }
 
-  // Generate :root and theme classes with hsl() wrapped values
+  // All color values are now oklch format, so output as-is
   const rootTheme = themes.light;
   const darkTheme = themes.dark;
   const contrastTheme = themes.contrast;
 
   function cssVarsBlock(vars) {
     return Object.entries(vars)
-      .map(([k, v]) => `  ${k}: ${wrapHSL(v)};`)
+      .map(([k, v]) => `  ${k}: ${v};`)
       .join('\n');
   }
 
