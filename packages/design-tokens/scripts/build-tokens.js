@@ -33,9 +33,31 @@ function generateCSS() {
   // Generate main CSS file with all themes
   const css = generateAllThemesCSS();
   
-  fs.writeFileSync(
-    path.join(platformsDir, 'css', 'tokens.css'),
-    `/**
+  // Wrap all color values in hsl() for Tailwind v4
+  function wrapHSL(value) {
+    if (typeof value === 'string' && /^\d+(.\d+)?\s+\d+(.\d+)?%\s+\d+(.\d+)?%$/.test(value.trim())) {
+      return `hsl(${value})`;
+    }
+    return value;
+  }
+
+  // Generate :root and theme classes with hsl() wrapped values
+  const rootTheme = themes.light;
+  const darkTheme = themes.dark;
+  const contrastTheme = themes.contrast;
+
+  function cssVarsBlock(vars) {
+    return Object.entries(vars)
+      .map(([k, v]) => `  ${k}: ${wrapHSL(v)};`)
+      .join('\n');
+  }
+
+  // @theme inline block for Tailwind v4
+  const themeInlineBlock = `@theme inline {\n${Object.keys(rootTheme.cssVars)
+    .map(k => `  --color-${k.replace('--', '')}: var(${k});`)
+    .join('\n')}\n}`;
+
+  const cssOutput = `/**
  * C4 Design Tokens - CSS Custom Properties
  * Generated automatically from @c4/design-tokens
  * 
@@ -44,13 +66,16 @@ function generateCSS() {
  * 
  * Then use CSS custom properties:
  * .my-element {
- *   background-color: hsl(var(--primary));
- *   color: hsl(var(--primary-foreground));
+ *   background-color: var(--primary);
+ *   color: var(--primary-foreground);
  * }
  */
 
-${css}
-`
+:root {\n${cssVarsBlock(rootTheme.cssVars)}\n}\n\n.dark {\n${cssVarsBlock(darkTheme.cssVars)}\n}\n\n.theme-contrast {\n${cssVarsBlock(contrastTheme.cssVars)}\n}\n\n${themeInlineBlock}\n`;
+
+  fs.writeFileSync(
+    path.join(platformsDir, 'css', 'tokens.css'),
+    cssOutput
   );
   
   console.log('✅ CSS tokens generated at platforms/css/tokens.css');

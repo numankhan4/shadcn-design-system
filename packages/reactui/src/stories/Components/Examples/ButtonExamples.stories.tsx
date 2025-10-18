@@ -20,7 +20,7 @@ type Story = StoryObj<typeof meta>
 
 export const ComponentComparison: Story = {
   render: () => (
-    <div className="space-y-8 max-w-4xl">
+  <div className="space-y-8 max-size-4xl">
       <h2 className="text-2xl font-bold">Button Component Architecture</h2>
       
       {/* Base Button */}
@@ -167,7 +167,7 @@ export const ComponentComparison: Story = {
 
 export const UsagePatterns: Story = {
   render: () => (
-    <div className="space-y-8 max-w-4xl">
+  <div className="space-y-8 max-size-4xl">
       <h2 className="text-2xl font-bold">Common Usage Patterns</h2>
       
       <div className="space-y-6">

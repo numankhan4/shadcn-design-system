@@ -17,7 +17,7 @@ export function ThemeSwitcher() {
     <div className="flex items-center gap-4">
       <span className="text-sm font-medium">Theme:</span>
       <Select value={currentTheme} onValueChange={handleThemeChange}>
-        <SelectTrigger className="w-32">
+  <SelectTrigger className="size-32">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
