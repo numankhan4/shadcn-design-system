@@ -1,4 +1,5 @@
 @import '@c4/reactui/dist/index.css';
+@import "tw-animate-css";
 
 @tailwind base;
 @tailwind components;
