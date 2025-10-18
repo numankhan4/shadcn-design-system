@@ -24,9 +24,9 @@ import {
   FormMessage,
 } from "../../../components/ui/form"
 
-const meta: Meta<typeof InputOTP> = {
-  title: 'Components/Basic/Input OTP',
-  component: InputOTP,
+const meta: Meta = {
+  title: 'Components/Basic/InputOTP',
+  // component: InputOTP,
   parameters: {
     layout: 'centered',
     docs: {
@@ -45,15 +45,7 @@ const meta: Meta<typeof InputOTP> = {
     },
   },
   tags: ['autodocs'],
-  argTypes: {
-    maxLength: { control: 'number' },
-    pattern: { control: 'text' },
-    disabled: { control: 'boolean' },
-  },
-  args: {
-    maxLength: 6,
-    disabled: false,
-  },
+
 };
 
 export default meta;
@@ -63,7 +55,7 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   render: (args) => (
     <>
-      <InputOTP {...args}>
+      <InputOTP maxLength={args.maxLength} disabled={args.disabled}>
         <InputOTPGroup>
           {Array.from({ length: Math.ceil(args.maxLength / 2) }).map((_, i) => (
             <InputOTPSlot key={i} index={i} />
@@ -80,15 +72,27 @@ export const Default: Story = {
       </InputOTP>
     </>
   ),
+  argTypes: {
+    maxLength: { control: 'number' },
+    pattern: { control: 'text' },
+    disabled: { control: 'boolean' },
+  },
+  args: {
+    maxLength: 6,
+    disabled: false,
+  },
 };
 
 export const Controlled: Story = {
+   args: {
+    maxLength: 6,
+  },
   render: (args) => {
     const [value, setValue] = React.useState('');
     return (
       <>
         <InputOTP
-          {...args}
+          maxLength={args.maxLength}
           value={value}
           onChange={(val) => {
             setValue(val);
@@ -130,7 +134,7 @@ export const AlphanumericPattern: Story = {
     maxLength: 6,
   },
   render: (args) => (
-    <InputOTP {...args}>
+    <InputOTP maxLength={args.maxLength} pattern={args.pattern}>
       <InputOTPGroup>
         {Array.from({ length: Math.ceil(args.maxLength / 2) }).map((_, i) => (
           <InputOTPSlot key={i} index={i} />
@@ -154,7 +158,7 @@ export const Disabled: Story = {
     maxLength: 6,
   },
   render: (args) => (
-    <InputOTP {...args}>
+    <InputOTP maxLength={args.maxLength} disabled={args.disabled}>
       <InputOTPGroup>
         {Array.from({ length: Math.ceil(args.maxLength / 2) }).map((_, i) => (
           <InputOTPSlot key={i} index={i} />
@@ -172,8 +176,11 @@ export const Disabled: Story = {
   ),
 };
 export const WithoutSeparator: Story = {
+  args: {
+    maxLength: 6,
+  },
   render: (args) => (
-    <InputOTP {...args}>
+    <InputOTP maxLength={args.maxLength}>
       <InputOTPGroup>
         {Array.from({ length: args.maxLength }).map((_, i) => (
           <InputOTPSlot key={i} index={i} />
@@ -227,7 +234,7 @@ export const OTPForm: Story = {
       },
     })
     function onSubmit(data: z.infer<typeof FormSchema>) {
-      alert("You submitted the following values"+ JSON.stringify(data, null, 2))
+      alert("You submitted the following values" + JSON.stringify(data, null, 2))
       // toast("You submitted the following values", {
       //   description: (
       //     <pre className="mt-2 w-[320px] rounded-md bg-neutral-950 p-4">
