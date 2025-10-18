@@ -1,8 +1,9 @@
+
 'use client';
+import type { JSX } from 'react';
 
 import { useState } from 'react';
 import { Button, Input, Badge, Card, CardHeader, CardContent, CardTitle } from '@c4/reactui';
-import { applyTheme, themes, type ThemeName, getAvailableThemes } from '@c4/design-tokens';
 import { CodeBlock } from '../../shared/components';
 import { 
   Heart, 
