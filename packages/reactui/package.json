@@ -76,6 +76,7 @@
     "@radix-ui/react-toggle": "^1.1.10",
     "@radix-ui/react-toggle-group": "^1.1.11",
     "@radix-ui/react-tooltip": "^1.2.8",
+    "input-otp": "^1.4.2",
     "chrono-node": "^2.9.0",
     "date-fns": "^4.1.0",
     "react-day-picker": "^9.11.1",

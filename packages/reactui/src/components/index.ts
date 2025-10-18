@@ -6,6 +6,7 @@ export * from './ui/label';
 export * from './ui/select';
 export { Switch } from './ui/switch';
 export * from './ui/textarea';
+export {InputOTP, InputOTPGroup, InputOTPSlot, InputOTPSeparator} from './ui/input-otp';
 
 // Layout & Display
 export * from './ui/accordion';
