@@ -9,8 +9,12 @@
     "baseColor": "zinc",
     "cssVariables": true
   },
+  "iconLibrary": "lucide",
   "aliases": {
     "components": "src/components",
     "utils": "utils"
+  },
+  "registries": {
+    "@rigidui": "https://rigidui.com/r/{name}.json"
   }
 }
