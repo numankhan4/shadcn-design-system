@@ -28,7 +28,7 @@ const meta: Meta<typeof Alert> = {
         variant: { control: 'select', options: ['default', 'destructive'], defaultValue: 'default' },
     },
     args: {
-
+        variant: 'default',
     }
 };
 
