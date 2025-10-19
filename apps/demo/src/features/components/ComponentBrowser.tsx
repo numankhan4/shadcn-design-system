@@ -54,6 +54,27 @@ interface ComponentInfo {
 // Component definitions with examples
 const componentData: ComponentInfo[] = [
   {
+    name: 'Calendar',
+    category: 'Input',
+    description: 'Date picker with range and day selection',
+    // Import from ReactUI package
+    component: ReactUI.Calendar,
+    examples: [
+      {
+        name: 'Default',
+        props: {},
+      },
+      {
+        name: 'With Range Selection',
+        props: { mode: 'range' },
+      },
+      {
+        name: 'With Multiple Selection',
+        props: { mode: 'multiple' },
+      },
+    ],
+  },
+  {
     name: 'Button',
     category: 'Input',
     description: 'Displays a button with various styles and states',
