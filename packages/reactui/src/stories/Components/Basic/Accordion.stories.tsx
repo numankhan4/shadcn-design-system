@@ -39,16 +39,16 @@ const meta: Meta<AccordianStoryProps> = {
     argTypes: {
         type: {
             control: 'select',
-            description: 'Type of the accordion, single or multiple.',
-            options: ['single', 'multiple'],
+            description: 'Type of the accordion, single or nested.',
+            options: ['single', 'nested'],
         },
         collapsible: {
             control: 'boolean',
-            description: '',
+            description: 'Allow closing all items (single mode only).',
         },
         disabled: {
             control: 'boolean',
-            description: '',
+            description: 'Disable the accordion and its items.',
         }
     },
     args: {
@@ -85,7 +85,7 @@ function AccordionNested({ args }) {
                             </div>
                         </AccordionTrigger>
                         <AccordionContent className="pl-7">
-                            {args?.type === "multiple" ?
+                            {args?.type === "nested" ?
                                 <div className="space-y-2">
                                     <Collapsible
                                         open={openSections.profile}
@@ -133,7 +133,7 @@ function AccordionNested({ args }) {
                             </div>
                         </AccordionTrigger>
                         <AccordionContent className="pl-7">
-                            {args?.type === "multiple" ?
+                            {args?.type === "nested" ?
                                 <div className="space-y-2">
                                     <Collapsible
                                         open={openSections.members}
@@ -193,7 +193,7 @@ export const SingleAccordian: Story = {
  
 export const NestedAccordian: Story = {
     render: (args) => (
-        <AccordionNested args={{ ...args, type: "multiple" }} />
+        <AccordionNested args={{ ...args, type: "nested" }} />
     )
 };
  
