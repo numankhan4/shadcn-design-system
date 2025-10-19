@@ -53,5 +53,8 @@
     "changeset:status": "changeset status",
     "version:check": "changeset status --verbose",
     "version:release": "pnpm changeset:version && pnpm build && pnpm changeset:publish"
+  },
+  "dependencies": {
+    "culori": "^4.0.2"
   }
 }

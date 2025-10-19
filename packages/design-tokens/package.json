@@ -22,7 +22,8 @@
       "import": "./dist/platforms/tailwind.js",
       "require": "./dist/platforms/tailwind.js",
       "types": "./dist/platforms/tailwind.d.ts"
-    }
+    },
+    "./dist/tokens.theme.css": "./dist/tokens.theme.css"
   },
   "files": [
     "dist",

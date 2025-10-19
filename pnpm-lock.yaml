@@ -7,6 +7,10 @@ settings:
 importers:
 
   .:
+    dependencies:
+      culori:
+        specifier: ^4.0.2
+        version: 4.0.2
     devDependencies:
       '@changesets/changelog-github':
         specifier: ^0.5.1
@@ -262,9 +266,21 @@ importers:
       clsx:
         specifier: '>=2.0.0'
         version: 2.1.1
+<<<<<<< HEAD
       date-fns:
         specifier: ^4.1.0
         version: 4.1.0
+=======
+      cmdk:
+        specifier: ^1.1.1
+        version: 1.1.1(@types/react-dom@19.2.2(@types/react@19.2.2))(@types/react@19.2.2)(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
+      date-fns:
+        specifier: ^4.1.0
+        version: 4.1.0
+      embla-carousel-react:
+        specifier: ^8.6.0
+        version: 8.6.0(react@19.0.0)
+>>>>>>> a52c443 (Refactor code structure for theme token generation, automate the token with variables json file exported from figma. Created a theme aligned with tailwind theme.)
       input-otp:
         specifier: ^1.4.2
         version: 1.4.2(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
@@ -272,11 +288,19 @@ importers:
         specifier: '>=0.400.0'
         version: 0.546.0(react@18.2.0)
       react:
+<<<<<<< HEAD
         specifier: '>=18.0.0'
         version: 18.2.0
       react-day-picker:
         specifier: ^9.11.1
         version: 9.11.1(react@18.2.0)
+=======
+        specifier: '>=19.0.0'
+        version: 19.0.0
+      react-day-picker:
+        specifier: ^9.11.1
+        version: 9.11.1(react@19.0.0)
+>>>>>>> a52c443 (Refactor code structure for theme token generation, automate the token with variables json file exported from figma. Created a theme aligned with tailwind theme.)
       react-dom:
         specifier: '>=19.0.0'
         version: 19.0.0(react@19.0.0)
@@ -3096,6 +3120,10 @@ packages:
   csstype@3.1.3:
     resolution: {integrity: sha512-M1uQkMl8rQK/szD0LNhtqxIPLpimGm8sOBwU7lLnCpSbTyY3yeU1Vc7l4KT5zT4s/yOxHH5O7tIuuLOCnLADRw==}
 
+  culori@4.0.2:
+    resolution: {integrity: sha512-1+BhOB8ahCn4O0cep0Sh2l9KCOfOdY+BXJnKMHFFzDEouSr/el18QwXEMRlOj9UY5nCeA8UN3a/82rUWRBeyBw==}
+    engines: {node: ^12.20.0 || ^14.13.1 || >=16.0.0}
+
   cwd@0.10.0:
     resolution: {integrity: sha512-YGZxdTTL9lmLkCUTpg4j0zQ7IhRB5ZmqNBbGCl3Tg6MP/d5/6sY7L5mmTjzbc6JKgVZYiqTQTNhPFsbXNGlRaA==}
     engines: {node: '>=0.8'}
@@ -4997,12 +5025,6 @@ packages:
 
   queue-microtask@1.2.3:
     resolution: {integrity: sha512-NuaNSa6flKT5JaSYQzJok04JzTL1CA6aGhv5rfLW3PgqA+M2ChpZQnAC8h8i4ZFkBS8X5RqkDBHA7r4hej3K9A==}
-
-  react-day-picker@9.11.1:
-    resolution: {integrity: sha512-l3ub6o8NlchqIjPKrRFUCkTUEq6KwemQlfv3XZzzwpUeGwmDJ+0u0Upmt38hJyd7D/vn2dQoOoLV/qAp0o3uUw==}
-    engines: {node: '>=18'}
-    peerDependencies:
-      react: '>=16.8.0'
 
   react-day-picker@9.11.1:
     resolution: {integrity: sha512-l3ub6o8NlchqIjPKrRFUCkTUEq6KwemQlfv3XZzzwpUeGwmDJ+0u0Upmt38hJyd7D/vn2dQoOoLV/qAp0o3uUw==}
@@ -9063,6 +9085,8 @@ snapshots:
 
   csstype@3.1.3: {}
 
+  culori@4.0.2: {}
+
   cwd@0.10.0:
     dependencies:
       find-pkg: 0.1.2
@@ -11323,13 +11347,6 @@ snapshots:
       date-fns: 4.1.0
       date-fns-jalali: 4.1.0-0
       react: 19.0.0
-
-  react-day-picker@9.11.1(react@18.2.0):
-    dependencies:
-      '@date-fns/tz': 1.4.1
-      date-fns: 4.1.0
-      date-fns-jalali: 4.1.0-0
-      react: 18.2.0
 
   react-docgen-typescript@2.4.0(typescript@5.9.2):
     dependencies:
