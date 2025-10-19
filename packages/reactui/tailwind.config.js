@@ -1,4 +1,5 @@
-const { getTailwindTheme } = require('@c4/design-tokens/tailwind');
+// const { getTailwindTheme } = require('@c4/design-tokens/tailwind');
+const tokens = require('@c4/design-tokens/dist/tailwind.tokens.js');
 
 module.exports = {
   content: [
@@ -7,16 +8,5 @@ module.exports = {
   ],
   darkMode: 'class',
   theme: {
-    container: {
-      center: true,
-      padding: '2rem',
-      screens: {
-        '2xl': '1400px'
-      }
-    },
-    extend: {
-      ...getTailwindTheme(),
-    }
   },
-  plugins: [require("tailwindcss-animate")],
 };

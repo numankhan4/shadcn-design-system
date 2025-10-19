@@ -1,13 +1,1 @@
-/* 
- * Component4 React Components Styles
- * 
- /**
- * Design tokens are automatically imported from @c4/design-tokens
- * and copied to this location by the enhanced build process.
- * This file is kept minimal and automatically updated.
- */
-
-/* Auto-generated Design Tokens - DO NOT EDIT MANUALLY */
-@import "tailwindcss";
-@import './tokens-generated/tokens.css';
-
+@import "@c4/design-tokens/dist/tokens.theme.css";
