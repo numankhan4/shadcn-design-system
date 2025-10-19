@@ -271,7 +271,7 @@ export const Shapes: Story = {
     }
   }
 };
-
+ 
 // Avatar group/stack
 export const AvatarGroup: Story = {
   render: () => (
