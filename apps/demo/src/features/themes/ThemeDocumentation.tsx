@@ -3,7 +3,7 @@
 import { CodeBlock } from '../../shared/components';
 import { Star, User } from '@c4/icons/react/components';
 import { Card, CardHeader, CardContent, CardTitle } from '@c4/reactui';
-import { applyTheme, themes, type ThemeName, getAvailableThemes } from '@c4/design-tokens';
+// import { applyTheme, themes, type ThemeName, getAvailableThemes } from '@c4/design-tokens';
 
 export function ThemeDocumentation() {
   return (

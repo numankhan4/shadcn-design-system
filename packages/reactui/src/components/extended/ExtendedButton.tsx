@@ -1,6 +1,10 @@
 import * as React from "react"
 import { cn } from "../../utils/cn"
-import { Button, ButtonProps } from "../ui/Button"
+import { Button } from "../ui/Button"
+import { VariantProps } from "class-variance-authority"
+
+// Compatible ButtonProps type for shadcn Button
+export type ButtonProps = React.ComponentProps<"button"> & VariantProps<any> & { asChild?: boolean };
 
 /**
  * Extended Button component with loading state and enhanced functionality
