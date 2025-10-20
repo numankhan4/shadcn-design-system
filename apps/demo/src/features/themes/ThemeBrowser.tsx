@@ -1,21 +1,21 @@
 'use client';
 
-import { useState } from 'react';
-import { applyTheme, themes, type ThemeName, getAvailableThemes } from '@c4/design-tokens';
+import React, { useState } from 'react';
+// import { applyTheme, themes, type ThemeName, getAvailableThemes } from '@c4/design-tokens';
 import { Button, Badge, Card, CardContent, CardDescription, CardHeader, CardTitle } from '@c4/reactui';
 import { CodeBlock } from '../../shared/components';
 import { Sun, Moon, Monitor } from '@c4/icons/react/components';
 
 interface ThemeConfig {
-  id: ThemeName;
+  id: string;
   name: string;
   description: string;
   icon: any; // Icon component
   preview: React.ReactNode;
 }
 
-// Get available themes from the design-tokens package
-const availableThemes = getAvailableThemes();
+// Available themes are defined locally in themeConfigs
+const availableThemes = ['light', 'dark', 'contrast'];
 
 const themeConfigs: ThemeConfig[] = [
   {
@@ -69,12 +69,14 @@ export function ThemeBrowser() {
   const [selectedTheme, setSelectedTheme] = useState<ThemeConfig | null>(themeConfigs[0]);
 
   const handleThemeSelect = (themeConfig: ThemeConfig) => {
-    // Apply theme using design-tokens package
-    applyTheme(themeConfig.id);
+    // Set data-theme attribute on html for theme switching
+    if (typeof document !== 'undefined') {
+      document.documentElement.setAttribute('data-theme', themeConfig.id);
+    }
     setSelectedTheme(themeConfig);
   };
 
-  const getThemeIcon = (themeId: ThemeName) => {
+  const getThemeIcon = (themeId: string) => {
     const config = themeConfigs.find(t => t.id === themeId);
     if (config) {
       const IconComponent = config.icon;
@@ -124,22 +126,10 @@ export function ThemeBrowser() {
               Usage Example
             </h3>
             <CodeBlock
-              code={`// Apply theme using design-tokens
-import { applyTheme } from '@c4/design-tokens';
-
-function MyComponent() {
-  const handleThemeChange = (theme: 'light' | 'dark' | 'contrast') => {
-    applyTheme(theme);
-  };
-  
-  return (
-    <div>
-      <Button onClick={() => handleThemeChange('dark')}>
-        Switch to Dark Theme
-      </Button>
-    </div>
-  );
-}`}
+              code={`// Switch theme by setting data-theme
+document.documentElement.setAttribute('data-theme', 'dark');
+// or 'light', 'contrast', etc.
+`}
               language="typescript"
               title="Theme Usage with Design Tokens"
               showCopy
@@ -153,7 +143,7 @@ function MyComponent() {
         <CardHeader>
           <CardTitle>Available Themes</CardTitle>
           <CardDescription>
-            Choose from {availableThemes.length} professionally designed themes from our design-tokens package.
+            Choose from {availableThemes.length} professionally designed themes.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -164,7 +154,7 @@ function MyComponent() {
                 <div>
                   <Badge variant="secondary" className="mb-1">{themeName}</Badge>
                   <p className="text-sm text-muted-foreground">
-                    {themeConfigs.find(t => t.id === themeName)?.description || 'Theme from design-tokens package'}
+                    {themeConfigs.find(t => t.id === themeName)?.description || 'Theme'}
                   </p>
                 </div>
               </div>

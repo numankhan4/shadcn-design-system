@@ -14,9 +14,6 @@ export * from './hooks';
 export * from './types';
 
 // Theme Components
-export {
-    applyTheme, getAvailableThemes, getCurrentTheme, getTailwindTheme, initializeTheme, themes, type ThemeName
-} from "@c4/design-tokens";
 
 export {
     ThemeProvider as DsThemeProvider,
