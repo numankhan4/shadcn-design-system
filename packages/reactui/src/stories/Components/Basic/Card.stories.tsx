@@ -1,0 +1,204 @@
+import { Meta, StoryObj } from "@storybook/react";
+import {
+    Card,
+    CardHeader,
+    CardTitle,
+    CardDescription,
+    CardContent,
+    CardFooter,
+} from "../../../components/ui/card";
+import { StarIcon, TrendingUpIcon, UsersIcon, DollarSignIcon, ActivityIcon } from "lucide-react"
+import { Button } from "../../../components/ui/Button";
+import { Input } from "../../../components/ui/Input"
+import { Label } from "../../../components/ui/label"
+
+const meta: Meta<typeof Card> = {
+    title: "Components/Basic/Card",
+    component: Card,
+    tags: ["autodocs"],
+    parameters: {
+        layout: 'centered',
+        docs: {
+            description: {
+                component: 'Displays a card with header, content, and footer.'
+            }
+        },
+        // Visual testing configuration
+        visualTest: {
+            disable: false,
+            viewport: {
+                width: 1280,
+                height: 720,
+            },
+        },
+    },
+};
+export default meta;
+type Story = StoryObj<typeof Card>;
+
+export const Basic: Story = {
+    render: () => (
+        <Card className="w-96">
+            <CardHeader>
+                <CardTitle>Card Title</CardTitle>
+                <CardDescription>This is a card description.</CardDescription>
+            </CardHeader>
+            <CardContent>
+                <p>Card content goes here. You can put text, images, forms, or any custom elements.</p>
+            </CardContent>
+            <CardFooter>
+                <button className="ml-auto px-4 py-2 bg-primary text-primary-foreground rounded">Action</button>
+            </CardFooter>
+        </Card>
+    ),
+    name: "Basic Card",
+};
+export const CardWithForm: Story = {
+    render: () => (
+        <Card className="w-full max-w-sm">
+            <CardHeader>
+                <CardTitle>Login to your account</CardTitle>
+                <CardDescription>
+                    Enter your email below to login to your account
+                    <Button variant="link">Sign Up</Button>
+                </CardDescription>
+                {/* <CardAction> */}
+                {/* </CardAction> */}
+            </CardHeader>
+            <CardContent>
+                <form>
+                    <div className="flex flex-col gap-6">
+                        <div className="grid gap-2">
+                            <Label htmlFor="email">Email</Label>
+                            <Input
+                                id="email"
+                                type="email"
+                                placeholder="m@example.com"
+                                required
+                            />
+                        </div>
+                        <div className="grid gap-2">
+                            <div className="flex items-center">
+                                <Label htmlFor="password">Password</Label>
+                                <a
+                                    href="#"
+                                    className="ml-auto inline-block text-sm underline-offset-4 hover:underline"
+                                >
+                                    Forgot your password?
+                                </a>
+                            </div>
+                            <Input id="password" type="password" required />
+                        </div>
+                    </div>
+                </form>
+            </CardContent>
+            <CardFooter className="flex-col gap-2">
+                <Button type="submit" className="w-full">
+                    Login
+                </Button>
+                <Button variant="outline" className="w-full">
+                    Login with Google
+                </Button>
+            </CardFooter>
+        </Card>
+    ),
+    name: "Card with Form",
+};
+
+
+export const Stats: Story = {
+    render: () => (
+        <div className="w-full p-6 flex justify-center">
+            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4 w-full max-w-6xl">
+                <Card>
+                    <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                        <CardTitle className="text-sm font-medium">Total Revenue</CardTitle>
+                        <DollarSignIcon className="h-4 w-4 text-muted-foreground" />
+                    </CardHeader>
+                    <CardContent>
+                        <div className="text-2xl font-bold">$45,231.89</div>
+                        <p className="text-xs text-muted-foreground">
+                            +20.1% from last month
+                        </p>
+                    </CardContent>
+                </Card>
+                <Card>
+                    <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                        <CardTitle className="text-sm font-medium">Subscriptions</CardTitle>
+                        <UsersIcon className="h-4 w-4 text-muted-foreground" />
+                    </CardHeader>
+                    <CardContent>
+                        <div className="text-2xl font-bold">+2350</div>
+                        <p className="text-xs text-muted-foreground">
+                            +180.1% from last month
+                        </p>
+                    </CardContent>
+                </Card>
+                <Card>
+                    <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                        <CardTitle className="text-sm font-medium">Sales</CardTitle>
+                        <TrendingUpIcon className="h-4 w-4 text-muted-foreground" />
+                    </CardHeader>
+                    <CardContent>
+                        <div className="text-2xl font-bold">+12,234</div>
+                        <p className="text-xs text-muted-foreground">
+                            +19% from last month
+                        </p>
+                    </CardContent>
+                </Card>
+                <Card>
+                    <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                        <CardTitle className="text-sm font-medium">Active Now</CardTitle>
+                        <ActivityIcon className="h-4 w-4 text-muted-foreground" />
+                    </CardHeader>
+                    <CardContent>
+                        <div className="text-2xl font-bold">+573</div>
+                        <p className="text-xs text-muted-foreground">
+                            +201 since last hour
+                        </p>
+                    </CardContent>
+                </Card>
+            </div>
+        </div>
+    ),
+    name: "Stats Card",
+};
+
+export const Product: Story = {
+    render: () => (
+        <div className="w-full p-6 flex justify-center">
+            <Card className="w-48">
+                <CardContent className="p-3">
+                    <div className="aspect-square rounded-md bg-gray-200 mb-2">
+                        <div className="flex items-center justify-center h-full text-muted-foreground text-xs">
+                            Product Image
+                        </div>
+                    </div>
+                    <CardTitle className="text-sm mb-1">Wireless Headphones</CardTitle>
+                    <CardDescription className="text-xs mb-2 line-clamp-2">
+                        High-quality wireless headphones
+                    </CardDescription>
+                    <div className="flex items-center space-x-1 mb-2">
+                        <div className="flex">
+                            {[1, 2, 3, 4].map((star) => (
+                                <StarIcon
+                                    key={star}
+                                    className="h-3 w-3 fill-yellow-400 text-yellow-400"
+                                />
+                            ))}
+                            <StarIcon className="h-3 w-3 text-gray-300" />
+                        </div>
+                        <span className="text-xs text-muted-foreground">(4.0)</span>
+                    </div>
+                    <div className="flex items-center justify-between">
+                        <span className="text-sm font-bold">$199</span>
+                        <Button size="sm" className="text-xs px-2 py-1 h-7">Add</Button>
+                    </div>
+                </CardContent>
+            </Card>
+        </div>
+    ),
+    name: "Product Card",
+};
+
+
