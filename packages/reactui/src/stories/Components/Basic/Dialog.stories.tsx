@@ -3,7 +3,7 @@ import { Button } from "../../../components/ui/Button";
 import { Input } from "../../../components/ui/Input";
 import { Label } from "../../../components/ui/label";
 import { Avatar, AvatarFallback, AvatarImage } from "../../../components/ui/avatar";
-import { AlertTriangle, Copy } from "lucide-react";
+import { AlertTriangle, Copy, Gem, Mail, UserRound } from "lucide-react";
 
 import {
   Dialog,
@@ -15,6 +15,13 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "../../../components/ui/Dialog";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "../../../components/ui/select"
 
 import {Switch } from "../../../components/ui/switch";
 
@@ -93,6 +100,21 @@ export const WithForm: Story = {
               Send me occasional email updates
             </Label>
           </div>
+          <div className="flex flex-col gap-3">
+            <Label htmlFor="plan" className="">
+              Select Plan
+            </Label>
+            <Select  defaultValue="basic">
+              <SelectTrigger className="col-span-3">
+                <SelectValue placeholder="Select a plan" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="basic">Basic</SelectItem>
+                <SelectItem value="pro">Pro</SelectItem>
+                <SelectItem value="enterprise">Enterprise</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
         </form>
         <DialogFooter>
           <DialogClose asChild>
@@ -143,7 +165,7 @@ export const Scrollable: Story = {
 };
 
 /**
- * Dialog with formatted custom content — avatar list, icons, and text.
+ * Dialog with formatted custom content — avatar, icons, form, switch and text.
  */
 export const WithFormattedContent: Story = {
   render: () => (
@@ -165,17 +187,39 @@ export const WithFormattedContent: Story = {
         </DialogHeader>
         <form className="grid gap-4 py-4">
           <div className="flex flex-col  gap-3">
-            <Label htmlFor="username" className="">
-              Username
+            <Label htmlFor="username" className="flex items-center gap-2">
+             <UserRound className="h-4 w-4 font-medium"/> Username
             </Label>
             <Input id="username" placeholder="John Doe" className="col-span-3" />
           </div>
           <div className="flex flex-col  gap-3">
-            <Label htmlFor="bio" className="">
-              Bio
+            <Label htmlFor="email" className="flex items-center gap-2">
+             <Mail className="h-4 w-4 font-medium"/> Email
             </Label>
-            <Input id="bio" placeholder="Full-Stack Developer" className="col-span-3" />
+            <Input id="email" placeholder="john@example.com" className="col-span-3" />
           </div>
+          <div className="flex flex-col gap-3">
+            <Label htmlFor="plan" className="flex items-center gap-2">
+              <Gem className="h-4 w-4 font-medium" /> Select Plan
+            </Label>
+            <Select  defaultValue="basic">
+              <SelectTrigger className="col-span-3">
+                <SelectValue placeholder="Select a plan" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="basic">Basic</SelectItem>
+                <SelectItem value="pro">Pro</SelectItem>
+                <SelectItem value="enterprise">Enterprise</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+          <div className="flex items-center space-x-2">
+            <Switch id="updates" />
+            <Label htmlFor="updates" className="cursor-pointer">
+              Save changes automatically
+            </Label>
+          </div>
+
         </form>
         
         <DialogFooter>
