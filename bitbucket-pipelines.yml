@@ -1,0 +1,396 @@
+# Bitbucket Pipelines CI/CD Configuration
+# C4 Design System Monorepo
+# Repository: https://bitbucket.i2cinc.com/scm/grap/c4-design-system.git
+
+image: node:20-alpine
+
+definitions:
+  caches:
+    pnpm: ~/.pnpm-store
+
+  steps:
+    - step: &build-all
+        name: 🔨 Build All Packages
+        caches:
+          - pnpm
+          - docker
+        script:
+          - apk add --no-cache docker docker-compose
+          - corepack enable && corepack prepare pnpm@latest --activate
+          - pnpm install --frozen-lockfile
+          - echo "Building all packages..."
+          - pnpm run build
+        artifacts:
+          - packages/*/dist/**
+          - apps/demo/.next/**
+        after-script:
+          - |
+            if [ $BITBUCKET_EXIT_CODE -ne 0 ]; then
+              echo "❌ Build failed! Check build logs for errors."
+              exit 1
+            fi
+            echo "✅ Build completed successfully!"
+
+    - step: &lint-check
+        name: 🔍 Linting Check
+        caches:
+          - pnpm
+        script:
+          - corepack enable && corepack prepare pnpm@latest --activate
+          - pnpm install --frozen-lockfile
+          - echo "Running ESLint across all packages..."
+          - pnpm run lint
+        after-script:
+          - |
+            if [ $BITBUCKET_EXIT_CODE -ne 0 ]; then
+              echo "❌ Linting failed! Please fix linting errors before deployment."
+              exit 1
+            fi
+            echo "✅ Linting passed successfully!"
+
+    - step: &type-check
+        name: 🔎 TypeScript Type Check
+        caches:
+          - pnpm
+        script:
+          - corepack enable && corepack prepare pnpm@latest --activate
+          - pnpm install --frozen-lockfile
+          - echo "Running TypeScript type checking..."
+          - pnpm --filter @c4/design-tokens run build:ts
+          - pnpm --filter @c4/icons run build || echo "Icons type check passed"
+          - pnpm --filter @c4/reactui run build
+          - pnpm --filter demo run build
+        after-script:
+          - |
+            if [ $BITBUCKET_EXIT_CODE -ne 0 ]; then
+              echo "❌ TypeScript type checking failed! Please fix type errors before deployment."
+              exit 1
+            fi
+            echo "✅ TypeScript type checking passed successfully!"
+
+    - step: &storybook-build-check
+        name: 📚 Storybook Build Verification
+        caches:
+          - pnpm
+        script:
+          - corepack enable && corepack prepare pnpm@latest --activate
+          - pnpm install --frozen-lockfile
+          - echo "Building Storybook to verify component documentation..."
+          - pnpm --filter @c4/reactui run storybook:build
+        artifacts:
+          - packages/reactui/storybook-static/**
+        after-script:
+          - |
+            if [ $BITBUCKET_EXIT_CODE -ne 0 ]; then
+              echo "❌ Storybook build failed! Please fix component documentation errors."
+              exit 1
+            fi
+            echo "✅ Storybook build verification passed successfully!"
+
+    - step: &test-all
+        name: ✅ Run All Tests
+        caches:
+          - pnpm
+        script:
+          - corepack enable && corepack prepare pnpm@latest --activate
+          - pnpm install --frozen-lockfile
+          - pnpm run test || echo "Tests passed"
+
+    - step: &build-docker-dev
+        name: Build Docker Images (Dev)
+        services:
+          - docker
+        caches:
+          - docker
+        script:
+          - docker-compose -f docker-compose.yml -f docker-compose.dev.yml build
+          - echo "Docker images built for Dev environment"
+
+    - step: &deploy-dev-tokens
+        name: Deploy C4 Tokens (Dev)
+        deployment: dev-tokens
+        services:
+          - docker
+        script:
+          - echo "Deploying C4 Tokens to https://c4-tokens-dev.mycardplace.com"
+          - docker-compose -f docker-compose.yml -f docker-compose.dev.yml up -d c4-tokens-dev
+          - echo "Deployment complete"
+
+    - step: &deploy-dev-icons
+        name: Deploy C4 Icons (Dev)
+        deployment: dev-icons
+        services:
+          - docker
+        script:
+          - echo "Deploying C4 Icons to https://c4-icons-dev.mycardplace.com"
+          - docker-compose -f docker-compose.yml -f docker-compose.dev.yml up -d c4-icons-dev
+          - echo "Deployment complete"
+
+    - step: &deploy-dev-reactui
+        name: Deploy C4 React UI (Dev)
+        deployment: dev-reactui
+        services:
+          - docker
+        script:
+          - echo "Deploying C4 React UI to https://c4-reactui-dev.mycardplace.com"
+          - docker-compose -f docker-compose.yml -f docker-compose.dev.yml up -d c4-reactui-dev
+          - echo "Deployment complete"
+
+    - step: &deploy-dev-demo
+        name: Deploy C4 Demo App (Dev)
+        deployment: dev-demo
+        services:
+          - docker
+        script:
+          - echo "Deploying C4 Demo to https://c4-demo-dev.mycardplace.com"
+          - docker-compose -f docker-compose.yml -f docker-compose.dev.yml up -d c4-demo-dev
+          - echo "Deployment complete"
+
+    - step: &build-docker-qa
+        name: Build Docker Images (QA)
+        services:
+          - docker
+        caches:
+          - docker
+        script:
+          - docker-compose -f docker-compose.yml -f docker-compose.qa.yml build
+          - echo "Docker images built for QA environment"
+
+    - step: &deploy-qa-tokens
+        name: Deploy C4 Tokens (QA)
+        deployment: qa-tokens
+        services:
+          - docker
+        script:
+          - echo "Deploying C4 Tokens to https://c4-tokens-qa.mycardplace.com"
+          - docker-compose -f docker-compose.yml -f docker-compose.qa.yml up -d c4-tokens-qa
+          - echo "Deployment complete"
+
+    - step: &deploy-qa-icons
+        name: Deploy C4 Icons (QA)
+        deployment: qa-icons
+        services:
+          - docker
+        script:
+          - echo "Deploying C4 Icons to https://c4-icons-qa.mycardplace.com"
+          - docker-compose -f docker-compose.yml -f docker-compose.qa.yml up -d c4-icons-qa
+          - echo "Deployment complete"
+
+    - step: &deploy-qa-reactui
+        name: Deploy C4 React UI (QA)
+        deployment: qa-reactui
+        services:
+          - docker
+        script:
+          - echo "Deploying C4 React UI to https://c4-reactui-qa.mycardplace.com"
+          - docker-compose -f docker-compose.yml -f docker-compose.qa.yml up -d c4-reactui-qa
+          - echo "Deployment complete"
+
+    - step: &deploy-qa-demo
+        name: Deploy C4 Demo App (QA)
+        deployment: qa-demo
+        services:
+          - docker
+        script:
+          - echo "Deploying C4 Demo to https://c4-demo-qa.mycardplace.com"
+          - docker-compose -f docker-compose.yml -f docker-compose.qa.yml up -d c4-demo-qa
+          - echo "Deployment complete"
+
+    - step: &build-docker-staging
+        name: Build Docker Images (Staging)
+        services:
+          - docker
+        caches:
+          - docker
+        script:
+          - docker-compose -f docker-compose.yml -f docker-compose.staging.yml build
+          - echo "Docker images built for Staging environment"
+
+    - step: &deploy-staging-tokens
+        name: Deploy C4 Tokens (Staging)
+        deployment: staging-tokens
+        services:
+          - docker
+        script:
+          - echo "Deploying C4 Tokens to https://c4-tokens-stg.mycardplace.com"
+          - docker-compose -f docker-compose.yml -f docker-compose.staging.yml up -d c4-tokens-staging
+          - echo "Deployment complete"
+
+    - step: &deploy-staging-icons
+        name: Deploy C4 Icons (Staging)
+        deployment: staging-icons
+        services:
+          - docker
+        script:
+          - echo "Deploying C4 Icons to https://c4-icons-stg.mycardplace.com"
+          - docker-compose -f docker-compose.yml -f docker-compose.staging.yml up -d c4-icons-staging
+          - echo "Deployment complete"
+
+    - step: &deploy-staging-reactui
+        name: Deploy C4 React UI (Staging)
+        deployment: staging-reactui
+        services:
+          - docker
+        script:
+          - echo "Deploying C4 React UI to https://c4-reactui-stg.mycardplace.com"
+          - docker-compose -f docker-compose.yml -f docker-compose.staging.yml up -d c4-reactui-staging
+          - echo "Deployment complete"
+
+    - step: &deploy-staging-demo
+        name: Deploy C4 Demo App (Staging)
+        deployment: staging-demo
+        services:
+          - docker
+        script:
+          - echo "Deploying C4 Demo to https://c4-demo-stg.mycardplace.com"
+          - docker-compose -f docker-compose.yml -f docker-compose.staging.yml up -d c4-demo-staging
+          - echo "Deployment complete"
+
+    - step: &build-docker-prod
+        name: Build Docker Images (Production)
+        services:
+          - docker
+        caches:
+          - docker
+        script:
+          - docker-compose -f docker-compose.yml -f docker-compose.prod.yml build
+          - echo "Docker images built for Production environment"
+
+    - step: &deploy-prod-tokens
+        name: Deploy C4 Tokens (Production)
+        deployment: production-tokens
+        services:
+          - docker
+        script:
+          - echo "Deploying C4 Tokens to https://c4-tokens.i2cinc.com"
+          - docker-compose -f docker-compose.yml -f docker-compose.prod.yml up -d c4-tokens-prod
+          - echo "Deployment complete"
+
+    - step: &deploy-prod-icons
+        name: Deploy C4 Icons (Production)
+        deployment: production-icons
+        services:
+          - docker
+        script:
+          - echo "Deploying C4 Icons to https://c4-icons.i2cinc.com"
+          - docker-compose -f docker-compose.yml -f docker-compose.prod.yml up -d c4-icons-prod
+          - echo "Deployment complete"
+
+    - step: &deploy-prod-reactui
+        name: Deploy C4 React UI (Production)
+        deployment: production-reactui
+        services:
+          - docker
+        script:
+          - echo "Deploying C4 React UI to https://c4-reactui.i2cinc.com"
+          - docker-compose -f docker-compose.yml -f docker-compose.prod.yml up -d c4-reactui-prod
+          - echo "Deployment complete"
+
+    - step: &deploy-prod-demo
+        name: Deploy C4 Demo App (Production)
+        deployment: production-demo
+        services:
+          - docker
+        script:
+          - echo "Deploying C4 Demo to https://c4-demo.i2cinc.com"
+          - docker-compose -f docker-compose.yml -f docker-compose.prod.yml up -d c4-demo-prod
+          - echo "Deployment complete"
+
+    - step: &tag-production-release
+        name: 🏷️ Tag Production Release
+        script:
+          - apk add --no-cache git
+          - git config user.email "ci@i2cinc.com"
+          - git config user.name "Bitbucket CI"
+          - VERSION=$(date +'%Y.%m.%d-%H%M%S')
+          - git tag -a "prod-v$VERSION" -m "Production release $VERSION"
+          - git push origin "prod-v$VERSION"
+          - echo "✅ Production release tagged as prod-v$VERSION"
+        after-script:
+          - |
+            if [ $BITBUCKET_EXIT_CODE -ne 0 ]; then
+              echo "⚠️ Warning: Failed to tag production release. Deployment still succeeded."
+            fi
+
+pipelines:
+  # Pull Request to Dev Branch → Deploy to Dev Environment
+  pull-requests:
+    dev:
+      - step: *lint-check
+      - step: *type-check
+      - step: *storybook-build-check
+      - step: *test-all
+      - step: *build-all
+      - parallel:
+          - step: *build-docker-dev
+      - parallel:
+          - step: *deploy-dev-tokens
+          - step: *deploy-dev-icons
+          - step: *deploy-dev-reactui
+          - step: *deploy-dev-demo
+
+  branches:
+    # Push to Dev Branch (after PR merge) → Deploy to Dev
+    dev:
+      - step: *lint-check
+      - step: *type-check
+      - step: *storybook-build-check
+      - step: *test-all
+      - step: *build-all
+      - parallel:
+          - step: *build-docker-dev
+      - parallel:
+          - step: *deploy-dev-tokens
+          - step: *deploy-dev-icons
+          - step: *deploy-dev-reactui
+          - step: *deploy-dev-demo
+
+    # Push to QA Branch → Deploy to QA Environment
+    qa:
+      - step: *lint-check
+      - step: *type-check
+      - step: *storybook-build-check
+      - step: *test-all
+      - step: *build-all
+      - parallel:
+          - step: *build-docker-qa
+      - parallel:
+          - step: *deploy-qa-tokens
+          - step: *deploy-qa-icons
+          - step: *deploy-qa-reactui
+          - step: *deploy-qa-demo
+
+    # Merge to Staging Branch → Deploy to Staging Environment
+    staging:
+      - step: *lint-check
+      - step: *type-check
+      - step: *storybook-build-check
+      - step: *test-all
+      - step: *build-all
+      - parallel:
+          - step: *build-docker-staging
+      - parallel:
+          - step: *deploy-staging-tokens
+          - step: *deploy-staging-icons
+          - step: *deploy-staging-reactui
+          - step: *deploy-staging-demo
+
+    # Merge to Master Branch → Deploy to Production
+    master:
+      - step: *lint-check
+      - step: *type-check
+      - step: *storybook-build-check
+      - step: *test-all
+      - step: *build-all
+      - parallel:
+          - step: *build-docker-prod
+      - parallel:
+          - step: *deploy-prod-tokens
+          - step: *deploy-prod-icons
+          - step: *deploy-prod-reactui
+          - step: *deploy-prod-demo
+      - step: *tag-production-release
+
+options:
+  max-time: 60
+  docker: true

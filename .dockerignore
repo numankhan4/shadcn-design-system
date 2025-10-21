@@ -1,0 +1,134 @@
+# Dependencies
+node_modules
+**/node_modules
+npm-debug.log
+yarn-error.log
+pnpm-debug.log
+.pnpm-store
+
+# Build outputs
+dist
+build
+.next
+.turbo
+out
+storybook-static
+**/dist
+**/.next
+**/.turbo
+**/out
+**/storybook-static
+
+# Cache directories
+.cache
+.parcel-cache
+.vite
+**/.cache
+**/.parcel-cache
+**/.vite
+
+# Testing
+coverage
+.nyc_output
+**/__tests__
+**/__mocks__
+**/__snapshots__
+
+# IDE and editors
+.vscode/*
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.idea
+*.swp
+*.swo
+*~
+.DS_Store
+.project
+.classpath
+.settings
+*.sublime-*
+
+# Version control
+.git
+.gitignore
+.gitattributes
+.github
+
+# Environment files
+.env
+.env.local
+.env.*.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# OS files
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Documentation (build time only)
+*.md
+!README.md
+docs
+**/.storybook/docs
+
+# Deployment configs (not needed in container)
+deployment
+.github/workflows
+
+# Scripts not needed at runtime
+scripts/*.ps1
+scripts/*.sh
+!scripts/build-*.js
+!scripts/generate-*.js
+
+# Changeset files
+.changeset
+
+# Temporary files
+tmp
+temp
+*.tmp
+*.temp
+
+# Lock files (we copy pnpm-lock.yaml explicitly)
+package-lock.json
+yarn.lock
+
+# Miscellaneous
+.husky
+.commitlintrc*
+.prettierrc*
+.prettierignore
+.eslintrc*
+.eslintignore
+jest.config.*
+*.test.*
+*.spec.*
+
+# Patch files
+patchs
+
+# Workspace files
+*.code-workspace
+
+# Config files not needed in production
+.editorconfig
+.nvmrc
+.node-version
+
+# Visual testing artifacts
+chromatic-build-*
+playwright-report
+test-results
