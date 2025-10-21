@@ -18,6 +18,9 @@
   "build": "npm run build:ts && node scripts/generate-tokens.js",
   "build:ts": "tsc",
   "build:tokens": "node scripts/generate-tokens.js",
+  "watch": "chokidar \"src/**/*\" -c \"npm run build\"",
+  "watch:enhanced": "chokidar \"src/**/*\" -c \"npm run build\"",
+  "dev": "npm run watch:enhanced",
   "clean": "rm -rf dist"
   },
   "devDependencies": {
