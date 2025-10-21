@@ -83,10 +83,25 @@ function validateTokens(tokens) {
 function generateOutputs({ lightTokens, darkTokens }) {
   // Tailwind v4 CSS-first @theme block output
   function themeBlock(light, dark) {
+    // Read custom top and bottom CSS if present
+    let customTop = '';
+    let customBottom = '';
+  const topPath = path.join(__dirname, '../src/core/tokens.theme.top.css');
+  const bottomPath = path.join(__dirname, '../src/core/tokens.theme.bottom.css');
+    if (fs.existsSync(topPath)) {
+      customTop = fs.readFileSync(topPath, 'utf-8') + '\n';
+    }
+    if (fs.existsSync(bottomPath)) {
+      customBottom = '\n' + fs.readFileSync(bottomPath, 'utf-8');
+    }
+
     const themeVars = Object.entries(light)
       .map(([key, value]) => `  ${key}: ${value};`)
       .join('\n');
-    let out = '@import "tailwindcss";\n\n:root {\n' + themeVars + '\n}\n';
+
+    let out = customTop;
+    out += ':root {\n' + themeVars + '\n}\n';
+
     if (dark && Object.keys(dark).length > 0) {
       const darkVars = Object.entries(dark)
         .map(([key, value]) => `  ${key}: ${value};`)
@@ -136,6 +151,8 @@ function generateOutputs({ lightTokens, darkTokens }) {
       })
       .join('\n');
     out += '\n@theme inline {\n' + inlineVars + '\n}\n';
+
+    out += customBottom;
     return out;
   }
 
@@ -231,7 +248,7 @@ function run() {
 
   // 1. Extract base color primitives from 💨 Tailwind
   let tailwindColors = {};
-  let wcagVars = {};
+  let ThemeVars = {};
   let modeVars = { light: [], dark: [] };
   for (const collection of figmaRaw.collections || []) {
     if (collection.name === '💨 Tailwind') {
@@ -241,10 +258,10 @@ function run() {
         }
       }
     }
-    if (collection.name === '🚀 WCAG') {
+    if (collection.name === '🚀 Theme') {
       for (const mode of collection.modes || []) {
         for (const v of mode.variables || []) {
-          wcagVars[v.name] = v;
+          ThemeVars[v.name] = v;
         }
       }
     }
@@ -268,14 +285,14 @@ function run() {
     // Alias: value is { name, collection? }
     let ref = variable.value;
     let refVar;
-    if (ref.collection === '🚀 WCAG' && wcagVars[ref.name]) {
-      refVar = wcagVars[ref.name];
+    if (ref.collection === '🚀 Theme' && ThemeVars[ref.name]) {
+      refVar = ThemeVars[ref.name];
     } else if (ref.collection === '💨 Tailwind' && tailwindColors[ref.name]) {
       refVar = tailwindColors[ref.name];
     } else if (tailwindColors[ref.name]) {
       refVar = tailwindColors[ref.name];
-    } else if (wcagVars[ref.name]) {
-      refVar = wcagVars[ref.name];
+    } else if (ThemeVars[ref.name]) {
+      refVar = ThemeVars[ref.name];
     }
     if (refVar) return resolveValue(refVar, seen);
     return undefined;
