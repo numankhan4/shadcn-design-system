@@ -1,0 +1,117 @@
+import type { Meta, StoryObj } from '@storybook/react';
+import { useState } from "react";
+import { Button } from "../../../components/ui/Button";
+import { Label } from "../../../components/ui/label";
+import { Textarea } from "../../../components/ui/textarea";
+
+/**
+ * Displays a form textarea or a component that looks like a textarea.
+ */
+const meta = {
+  title: "Components/Basic/Textarea",
+  component: Textarea,
+  tags: ["autodocs"],
+  argTypes: {
+    disabled: {
+      control: "boolean",
+    },
+    placeholder: {
+      control: "text",
+    },
+  },
+  args: {
+    placeholder: "Type your message here.",
+    disabled: false,
+  },
+} satisfies Meta<typeof Textarea>;
+
+export default meta;
+
+type Story = StoryObj<typeof meta>;
+
+/** The default form of the textarea. */
+export const Default: Story = {};
+
+/** Demonstrates placeholder text functionality. */
+export const WithPlaceholder: Story = {
+  args: {
+    placeholder: "Share your thoughts...",
+  },
+};
+
+/** Disabled state styling and behavior. */
+export const Disabled: Story = {
+  args: {
+    disabled: true,
+  },
+};
+
+/** Error state with validation feedback. */
+export const WithError: Story = {
+  render: (args) => (
+    <div className="grid w-full gap-1.5">
+      <Label htmlFor="feedback">Feedback</Label>
+      <Textarea {...args} id="feedback" className="border-red-500 focus-visible:ring-red-500" />
+      <p className="text-sm text-red-500">This field is required.</p>
+    </div>
+  ),
+};
+
+
+/** Live character counting with limit validation. */
+export const WithCharacterCount: Story = {
+  render: () => {
+    const [value, setValue] = useState("");
+    const maxChars = 100;
+
+    return (
+      <div className="grid w-full gap-1.5">
+        <Label htmlFor="charCount">Your message</Label>
+        <Textarea
+          id="charCount"
+          value={value}
+          onChange={(e) => setValue(e.target.value)}
+          maxLength={maxChars}
+          placeholder="Type something..."
+        />
+        <p className={`text-sm ${value.length === maxChars ? "text-red-500" : "text-slate-500"}`}>
+          {value.length}/{maxChars} characters
+        </p>
+      </div>
+    );
+  },
+};
+
+/** Dynamic height adjustment based on content. */
+export const AutoResize: Story = {
+  render: () => {
+    const [value, setValue] = useState("");
+    const handleChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
+      e.target.style.height = "auto";
+      e.target.style.height = `${e.target.scrollHeight}px`;
+      setValue(e.target.value);
+    };
+
+    return (
+      <Textarea
+        placeholder="This textarea grows as you type..."
+        value={value}
+        onChange={handleChange}
+        style={{ overflow: "hidden" }}
+      />
+    );
+  },
+};
+
+/** Proper form labeling for accessibility. */
+export const WithLabel: Story = {
+  render: (args) => (
+    <div className="grid w-full gap-1.5">
+      <Label htmlFor="message">Your message</Label>
+      <Textarea {...args} id="message" aria-describedby="message-desc" />
+      <p id="message-desc" className="text-sm text-slate-500">
+        Please keep your message concise and relevant.
+      </p>
+    </div>
+  ),
+};
