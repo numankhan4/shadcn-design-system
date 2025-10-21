@@ -191,12 +191,12 @@ export const Playground: Story = {
                 {item.isEllipsis ? (
                   <BreadcrumbEllipsis />
                 ) : item.isCurrent ? (
-                  <BreadcrumbPage>
+                  <BreadcrumbPage className="flex items-center gap-1.5">
                     {args.showIcons && <FolderIcon />}
                     {item.label}
                   </BreadcrumbPage>
                 ) : (
-                  <BreadcrumbLink href={item.href} className={getLinkColorClasses()}>
+                  <BreadcrumbLink href={item.href} className={`flex items-center gap-1.5 ${getLinkColorClasses()}`}>
                     {args.showHome && index === 0 && <HomeIcon />}
                     {args.showIcons && index > 0 && <FolderIcon />}
                     {item.label}
