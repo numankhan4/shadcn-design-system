@@ -1,0 +1,312 @@
+import type { Meta, StoryObj } from "@storybook/react";
+import { Button } from "../../../components/ui/Button";
+import { Input } from "../../../components/ui/Input";
+import { Label } from "../../../components/ui/label";
+import { Avatar, AvatarFallback, AvatarImage } from "../../../components/ui/avatar";
+import { AlertTriangle, Copy, Gem, Mail, UserRound } from "lucide-react";
+
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "../../../components/ui/Dialog";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "../../../components/ui/select"
+
+import {Switch } from "../../../components/ui/switch";
+
+const meta: Meta<typeof Dialog> = {
+  title: "Components/Basic/Dialog",
+  component: Dialog,
+  tags: ["autodocs"],
+  parameters: {
+    layout: "centered",
+  },
+};
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+/**
+ * Default confirmation dialog example.
+ */
+export const Default: Story = {
+  render: () => (
+    <Dialog>
+      <DialogTrigger asChild>
+        <Button>Open Default Dialog</Button>
+      </DialogTrigger>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Are you absolutely sure?</DialogTitle>
+          <DialogDescription>
+            This action cannot be undone. It will permanently delete your data from our servers.
+          </DialogDescription>
+        </DialogHeader>
+        <DialogFooter>
+          <DialogClose asChild>
+            <Button variant="outline">Cancel</Button>
+          </DialogClose>
+          <DialogClose asChild>
+            <Button>Continue</Button>
+          </DialogClose>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  ),
+};
+
+/**
+ * Dialog with a form — demonstrates form input fields and actions.
+ */
+export const WithForm: Story = {
+  render: () => (
+    <Dialog>
+      <DialogTrigger asChild>
+        <Button>Open Form Dialog</Button>
+      </DialogTrigger>
+      <DialogContent className="sm:max-w-md">
+        <DialogHeader>
+          <DialogTitle>Subscribe to Newsletter</DialogTitle>
+          <DialogDescription>
+            Enter your details below to get the latest updates.
+          </DialogDescription>
+        </DialogHeader>
+        <form className="grid gap-4 py-4">
+          <div className="flex flex-col  gap-3">
+            <Label htmlFor="name" className="">
+              Name
+            </Label>
+            <Input id="name" placeholder="John Doe" className="col-span-3" />
+          </div>
+          <div className="flex flex-col  gap-3">
+            <Label htmlFor="email" className="">
+              Email
+            </Label>
+            <Input id="email" placeholder="john@example.com" className="col-span-3" />
+          </div>
+          <div className="flex items-center space-x-2">
+            <Switch id="updates" />
+            <Label htmlFor="updates" className="cursor-pointer">
+              Send me occasional email updates
+            </Label>
+          </div>
+          <div className="flex flex-col gap-3">
+            <Label htmlFor="plan" className="">
+              Select Plan
+            </Label>
+            <Select  defaultValue="basic">
+              <SelectTrigger className="col-span-3">
+                <SelectValue placeholder="Select a plan" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="basic">Basic</SelectItem>
+                <SelectItem value="pro">Pro</SelectItem>
+                <SelectItem value="enterprise">Enterprise</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+        </form>
+        <DialogFooter>
+          <DialogClose asChild>
+            <Button type="submit">Submit</Button>
+          </DialogClose>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  ),
+};
+
+/**
+ * Scrollable dialog — used for long content.
+ */
+export const Scrollable: Story = {
+  render: () => (
+    <Dialog>
+      <DialogTrigger asChild>
+        <Button>Open Scrollable Dialog</Button>
+      </DialogTrigger>
+      <DialogContent className="max-h-[70vh] flex flex-col sm:max-w-lg">
+        <DialogHeader>
+          <DialogTitle>Terms and Conditions</DialogTitle>
+          <DialogDescription>
+            Please read carefully before proceeding.
+          </DialogDescription>
+        </DialogHeader>
+        <div className="flex-1 overflow-y-auto p-6 -mx-6">
+          <div className="space-y-3 text-sm text-muted-foreground">
+            {Array.from({ length: 20 }).map((_, i) => (
+              <p key={i}>
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed vel lacus eget ipsum
+                suscipit efficitur. Nulla facilisi. Integer suscipit, nisl sit amet vehicula
+                ullamcorper, nunc nisl convallis arcu, non posuere justo urna nec dolor.
+              </p>
+            ))}
+          </div>
+        </div>
+        <DialogFooter>
+          <DialogClose asChild>
+            <Button>I Agree</Button>
+          </DialogClose>
+        </DialogFooter>
+        
+      </DialogContent>
+    </Dialog>
+  ),
+};
+
+/**
+ * Dialog with formatted custom content — avatar, icons, form, switch and text.
+ */
+export const WithFormattedContent: Story = {
+  render: () => (
+    <Dialog>
+      <DialogTrigger asChild>
+        <Button>Edit Profile</Button>
+      </DialogTrigger>
+      <DialogContent className="sm:max-w-md">
+        <DialogHeader className="flex flex-col items-center justify-center pt-2 pb-4">
+          <Avatar className="h-16 w-16 mb-2">
+            {/* Using a placeholder image for demonstration */}
+            <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" />
+            <AvatarFallback>SC</AvatarFallback>
+          </Avatar>
+          <DialogTitle>Edit Your Profile</DialogTitle>
+          <DialogDescription className="text-center">
+            Update your account details and profile picture.
+          </DialogDescription>
+        </DialogHeader>
+        <form className="grid gap-4 py-4">
+          <div className="flex flex-col  gap-3">
+            <Label htmlFor="username" className="flex items-center gap-2">
+             <UserRound className="h-4 w-4 font-medium"/> Username
+            </Label>
+            <Input id="username" placeholder="John Doe" className="col-span-3" />
+          </div>
+          <div className="flex flex-col  gap-3">
+            <Label htmlFor="email" className="flex items-center gap-2">
+             <Mail className="h-4 w-4 font-medium"/> Email
+            </Label>
+            <Input id="email" placeholder="john@example.com" className="col-span-3" />
+          </div>
+          <div className="flex flex-col gap-3">
+            <Label htmlFor="plan" className="flex items-center gap-2">
+              <Gem className="h-4 w-4 font-medium" /> Select Plan
+            </Label>
+            <Select  defaultValue="basic">
+              <SelectTrigger className="col-span-3">
+                <SelectValue placeholder="Select a plan" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="basic">Basic</SelectItem>
+                <SelectItem value="pro">Pro</SelectItem>
+                <SelectItem value="enterprise">Enterprise</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+          <div className="flex items-center space-x-2">
+            <Switch id="updates" />
+            <Label htmlFor="updates" className="cursor-pointer">
+              Save changes automatically
+            </Label>
+          </div>
+
+        </form>
+        
+        <DialogFooter>
+          <DialogClose asChild>
+            <Button variant="outline">Cancel</Button>
+          </DialogClose>
+          <Button type="submit">Save Changes</Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  ),
+};
+
+/**
+ * Confirmation dialog with warning icon and centered actions.
+ */
+export const ConfirmationDialog: Story = {
+  render: () => (
+    <Dialog>
+      <DialogTrigger asChild>
+        <Button variant="destructive">Delete Account</Button>
+      </DialogTrigger>
+      <DialogContent className="sm:max-w-sm text-center">
+        <DialogHeader>
+          <div className="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-full bg-red-100">
+            <AlertTriangle className="h-5 w-5 text-red-600" />
+          </div>
+          <DialogTitle>Delete Account?</DialogTitle>
+          <DialogDescription>
+            This action cannot be undone. Your data will be permanently removed.
+          </DialogDescription>
+        </DialogHeader>
+        <DialogFooter className="flex justify-center gap-3 mt-3">
+          <DialogClose asChild>
+            <Button variant="outline">Cancel</Button>
+          </DialogClose>
+          <DialogClose asChild>
+            <Button variant="destructive">Delete</Button>
+          </DialogClose>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  ),
+};
+
+/**
+ * Utility dialog for sharing content, featuring a read-only input and a copy action.
+ */
+export const ShareLinkDialog: Story = {
+  render: () => (
+    <Dialog>
+      <DialogTrigger asChild>
+        <Button variant="outline">Share</Button>
+      </DialogTrigger>
+      <DialogContent className="sm:max-w-md">
+        <DialogHeader>
+          <DialogTitle>Share Link</DialogTitle>
+          <DialogDescription>
+            Anyone with this link will be able to view this file.
+          </DialogDescription>
+        </DialogHeader>
+        <div className="flex items-center space-x-2">
+          <div className="grid flex-1 gap-2">
+            <Label htmlFor="link" className="sr-only">
+              Link
+            </Label>
+            <Input
+              id="link"
+              defaultValue="https://designsystem.com/share/unique-id-12345"
+              readOnly
+            />
+          </div>
+          <Button type="submit" size="sm" className="px-3">
+            <span className="sr-only">Copy</span>
+            <Copy className="h-4 w-4" />
+          </Button>
+        </div>
+        
+        <DialogFooter className="sm:justify-start">
+          <DialogClose asChild>
+            <Button type="button" variant="secondary">
+              Close
+            </Button>
+          </DialogClose>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  ),
+};
+
