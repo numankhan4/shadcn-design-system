@@ -34,6 +34,23 @@ pnpm run dev:demo
 # → http://localhost:3000
 ```
 
+### 🐳 Docker Quick Start (Recommended for Testing)
+
+```powershell
+# Quick test with Docker (all services)
+docker-compose up all-dev
+
+# Access:
+# - Demo: http://localhost:3000
+# - Storybook: http://localhost:6006  
+# - Icons: http://localhost:5500
+
+# Stop
+docker-compose down
+```
+
+📖 **Complete Docker Guide**: See [DOCKER_GUIDE.md](DOCKER_GUIDE.md) for detailed Docker documentation.
+
 ## 📦 Installation
 
 ```bash
