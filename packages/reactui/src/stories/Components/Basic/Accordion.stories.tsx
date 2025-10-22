@@ -69,7 +69,7 @@ function AccordionNested({ args }) {
     }
     return (
         <div className="w-full p-6 flex justify-center">
-            <div className="w-full max-w-lg">
+            <div className="w-[512px]">
                 <Accordion
                     disabled={args?.disabled}
                     type="single"
@@ -84,7 +84,7 @@ function AccordionNested({ args }) {
                                 <span>Account Settings</span>
                             </div>
                         </AccordionTrigger>
-                        <AccordionContent className="pl-7">
+                        <AccordionContent className="pl-7 break-words">
                             {args?.type === "nested" ?
                                 <div className="space-y-2">
                                     <Collapsible
@@ -95,7 +95,7 @@ function AccordionNested({ args }) {
                                             <ChevronRight className={`h-3 w-3 transition-transform ${openSections.profile ? 'rotate-90' : ''}`} />
                                             Profile Information
                                         </CollapsibleTrigger>
-                                        <CollapsibleContent className="pl-5 text-sm text-muted-foreground">
+                                        <CollapsibleContent className="pl-5 text-sm text-muted-foreground break-words">
                                             Update your name, email, and profile picture. Changes are saved automatically.
                                         </CollapsibleContent>
                                     </Collapsible>
@@ -107,20 +107,22 @@ function AccordionNested({ args }) {
                                             <ChevronRight className={`h-3 w-3 transition-transform ${openSections.password ? 'rotate-90' : ''}`} />
                                             Password & Security
                                         </CollapsibleTrigger>
-                                        <CollapsibleContent className="pl-5 text-sm text-muted-foreground">
+                                        <CollapsibleContent className="pl-5 text-sm text-muted-foreground break-words">
                                             Change your password, enable two-factor authentication, and manage login sessions.
                                         </CollapsibleContent>
                                     </Collapsible>
                                 </div> :
-                                <><p>
-                                    Our flagship product combines cutting-edge technology with sleek
-                                    design. Built with premium materials, it offers unparalleled
-                                    performance and reliability.
-                                </p>
+                                <div className="break-words">
+                                    <p>
+                                        Our flagship product combines cutting-edge technology with sleek
+                                        design. Built with premium materials, it offers unparalleled
+                                        performance and reliability.
+                                    </p>
                                     <p>
                                         Key features include advanced processing capabilities, and an
                                         intuitive user interface designed for both beginners and experts.
-                                    </p></>
+                                    </p>
+                                </div>
                             }
                         </AccordionContent>
                     </AccordionItem>
@@ -132,7 +134,7 @@ function AccordionNested({ args }) {
                                 <span>Team Management</span>
                             </div>
                         </AccordionTrigger>
-                        <AccordionContent className="pl-7">
+                        <AccordionContent className="pl-7 break-words">
                             {args?.type === "nested" ?
                                 <div className="space-y-2">
                                     <Collapsible
@@ -143,7 +145,7 @@ function AccordionNested({ args }) {
                                             <ChevronRight className={`h-3 w-3 transition-transform ${openSections.members ? 'rotate-90' : ''}`} />
                                             Team Members
                                         </CollapsibleTrigger>
-                                        <CollapsibleContent className="pl-5 text-sm text-muted-foreground">
+                                        <CollapsibleContent className="pl-5 text-sm text-muted-foreground break-words">
                                             Invite new members, manage roles and permissions, and remove inactive users.
                                         </CollapsibleContent>
                                     </Collapsible>
@@ -155,19 +157,23 @@ function AccordionNested({ args }) {
                                             <ChevronRight className={`h-3 w-3 transition-transform ${openSections.roles ? 'rotate-90' : ''}`} />
                                             Roles & Permissions
                                         </CollapsibleTrigger>
-                                        <CollapsibleContent className="pl-5 text-sm text-muted-foreground">
+                                        <CollapsibleContent className="pl-5 text-sm text-muted-foreground break-words">
                                             Create custom roles, assign permissions, and control access to different features.
                                         </CollapsibleContent>
                                     </Collapsible>
-                                </div> : <> <p>
-                                    We offer worldwide shipping through trusted courier partners.
-                                    Standard delivery takes 3-5 business days, while express shipping
-                                    ensures delivery within 1-2 business days.
-                                </p>
+                                </div> : 
+                                <div className="break-words">
+                                    <p>
+                                        We offer worldwide shipping through trusted courier partners.
+                                        Standard delivery takes 3-5 business days, while express shipping
+                                        ensures delivery within 1-2 business days.
+                                    </p>
                                     <p>
                                         All orders are carefully packaged and fully insured. Track your
                                         shipment in real-time through our dedicated tracking portal.
-                                    </p></>}
+                                    </p>
+                                </div>
+                            }
                         </AccordionContent>
                     </AccordionItem>
                 </Accordion>
