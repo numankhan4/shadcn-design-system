@@ -1,0 +1,119 @@
+# Environment-specific configuration for QA
+# Usage: docker-compose -f docker-compose.yml -f docker-compose.qa.yml up
+
+version: '3.8'
+
+services:
+  # C4 Tokens - QA
+  c4-tokens-qa:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: tokens-production
+      args:
+        - NODE_ENV=production
+        - BUILD_ENV=qa
+    container_name: c4-tokens-qa
+    environment:
+      - NODE_ENV=production
+      - NEXT_PUBLIC_ENV=qa
+      - NEXT_PUBLIC_API_URL=https://c4-tokens-qa.mycardplace.com
+    ports:
+      - "3100:3000"
+    restart: always
+    networks:
+      - c4-network
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.c4-tokens-qa.rule=Host(`c4-tokens-qa.mycardplace.com`)"
+      - "traefik.http.services.c4-tokens-qa.loadbalancer.server.port=3000"
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:3000"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # C4 Icons - QA
+  c4-icons-qa:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: icons-production
+      args:
+        - NODE_ENV=production
+        - BUILD_ENV=qa
+    container_name: c4-icons-qa
+    environment:
+      - NODE_ENV=production
+      - NEXT_PUBLIC_ENV=qa
+      - NEXT_PUBLIC_API_URL=https://c4-icons-qa.mycardplace.com
+    ports:
+      - "3200:5500"
+    restart: always
+    networks:
+      - c4-network
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.c4-icons-qa.rule=Host(`c4-icons-qa.mycardplace.com`)"
+      - "traefik.http.services.c4-icons-qa.loadbalancer.server.port=5500"
+
+  # C4 React UI (Storybook) - QA
+  c4-reactui-qa:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: storybook-production
+      args:
+        - NODE_ENV=production
+        - BUILD_ENV=qa
+    container_name: c4-reactui-qa
+    environment:
+      - NODE_ENV=production
+      - NEXT_PUBLIC_ENV=qa
+    ports:
+      - "3300:80"
+    restart: always
+    networks:
+      - c4-network
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.c4-reactui-qa.rule=Host(`c4-reactui-qa.mycardplace.com`)"
+      - "traefik.http.services.c4-reactui-qa.loadbalancer.server.port=80"
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:80"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # C4 Demo App - QA
+  c4-demo-qa:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: demo-production
+      args:
+        - NODE_ENV=production
+        - BUILD_ENV=qa
+    container_name: c4-demo-qa
+    environment:
+      - NODE_ENV=production
+      - NEXT_PUBLIC_ENV=qa
+      - NEXT_PUBLIC_API_URL=https://c4-demo-qa.mycardplace.com
+    ports:
+      - "3000:3000"
+    restart: always
+    networks:
+      - c4-network
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.c4-demo-qa.rule=Host(`c4-demo-qa.mycardplace.com`)"
+      - "traefik.http.services.c4-demo-qa.loadbalancer.server.port=3000"
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:3000"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+networks:
+  c4-network:
+    driver: bridge

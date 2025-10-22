@@ -1,17 +1,1 @@
-/* 
- * Component4 React Components Styles
- * 
- /**
- * Design tokens are automatically imported from @c4/design-tokens
- * and copied to this location by the enhanced build process.
- * This file is kept minimal and automatically updated.
- */
-
-/* Auto-generated Design Tokens - DO NOT EDIT MANUALLY */
-@import './tokens-generated/tokens.css';
-
-@import "./shadcn-animations.css";
-
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "@c4/design-tokens/tokens.theme.css";

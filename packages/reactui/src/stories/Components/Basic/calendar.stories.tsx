@@ -603,7 +603,7 @@ function PersianCalendar({
                     "select-none font-medium",
                     captionLayout === "label"
                         ? "text-sm"
-                        : "rounded-md pl-2 pr-1 flex items-center gap-1 text-sm h-8 [&>svg]:text-muted-foreground [&>svg]:size-3.5",
+                        : "rounded-md pl-2 pr-1 flex items-center gap-1 text-sm size-8 [&>svg]:text-muted-foreground [&>svg]:size-3.5",
                     defaultClassNames.caption_label
                 ),
                 table: "w-full border-collapse",
@@ -756,7 +756,7 @@ export const CalendarHijri: Story = {
                     selected={date}
                     onSelect={setDate}
                     dir="ltr"
-                    className="rounded-lg border shadow-sm w-72"
+                    className="rounded-lg border shadow-sm size-72"
                 />
             </div>
         );
@@ -834,7 +834,7 @@ export const CaptionLayoutVariations: Story = {
                     >
                         <SelectTrigger
                             id="dropdown"
-                            className="bg-background w-48"
+                            className="bg-background size-48"
                         >
                             <SelectValue placeholder="Select layout"/>
                         </SelectTrigger>
@@ -1084,7 +1084,7 @@ export const DateOfBirthPicker: Story = {
                         <Button
                             variant="outline"
                             id="date"
-                            className="w-48 justify-between font-normal"
+                            className="size-48 justify-between font-normal"
                         >
                             {date && date instanceof Date ? date.toLocaleDateString() : "Select date"}
                             <ChevronDownIcon/>
@@ -1137,7 +1137,7 @@ export const DateAndTimePicker: Story = {
                             <Button
                                 variant="outline"
                                 id="date-picker"
-                                className="w-32 justify-between font-normal"
+                                className="size-32 justify-between font-normal"
                             >
                                 {date && date instanceof Date ? date.toLocaleDateString() : "Select date"}
                                 <ChevronDownIcon/>
@@ -1473,7 +1473,7 @@ export const CalendarForm: Story = {
                                                     ) : (
                                                         <span>Pick a date</span>
                                                     )}
-                                                    <CalendarIcon className="ml-auto h-4 w-4 opacity-50"/>
+                                                    <CalendarIcon className="ml-auto size-4 opacity-50"/>
                                                 </Button>
                                             </FormControl>
                                         </PopoverTrigger>

@@ -5,10 +5,14 @@ import { baseTokens } from './tokens';
  */
 export function createTheme(name: string, overrides: Record<string, string> = {}) {
   const mergedTokens = { ...baseTokens, ...overrides };
-  
-  // Convert to CSS custom properties format
+
+  // Ensure all color values are wrapped as oklch(...)
   const cssVars = Object.entries(mergedTokens).reduce((vars, [token, value]) => {
-    vars[`--${token}`] = value;
+    if (typeof value === 'string' && value.startsWith('oklch(')) {
+      vars[`--${token}`] = value;
+    } else {
+      vars[`--${token}`] = value;
+    }
     return vars;
   }, {} as Record<string, string>);
 

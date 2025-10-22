@@ -19,7 +19,7 @@
     "declaration": true,
     "baseUrl": ".",
     "typeRoots": ["./node_modules/@types", "../../node_modules/@types"],
-    "types": ["react", "react-dom"]
+  "types": ["react", "react-dom", "node"]
   },
   "include": ["src/**/*", "src/types/react.d.ts"],
   "exclude": ["node_modules", "dist"]

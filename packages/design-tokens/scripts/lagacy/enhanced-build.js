@@ -100,12 +100,13 @@ export * from './tokens.js';
           errors.push(`❌ Empty token value: ${token}`);
           hasErrors = true;
         }
-        
-        // Validate color format (HSL values)
+
+        // Validate color format (oklch values)
         if (token !== 'radius' && typeof value === 'string') {
-          const hslPattern = /^\d+(\.\d+)?\s+\d+(\.\d+)?%\s+\d+(\.\d+)?%$/;
-          if (!hslPattern.test(value.trim())) {
-            errors.push(`⚠️  Invalid HSL format for ${token}: ${value}`);
+          const oklchPattern = /^oklch\((\d+(\.\d+)?)(\s+\d+(\.\d+)?)(\s+\d+(\.\d+)?)(\s*)\)$/;
+          if (!oklchPattern.test(value.trim())) {
+            errors.push(`❌ Token ${token} must be in oklch format (e.g. 'oklch(0.95 0.03 215)'), got: ${value}`);
+            hasErrors = true;
           }
         }
       });

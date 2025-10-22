@@ -5,39 +5,23 @@
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "exports": {
-    ".": {
-      "import": "./dist/index.js",
-      "require": "./dist/index.js",
-      "types": "./dist/index.d.ts"
-    },
-    "./core/tokens": {
-      "import": "./dist/core/tokens.js",
-      "require": "./dist/core/tokens.js",
-      "types": "./dist/core/tokens.d.ts"
-    },
-    "./css": "./dist/platforms/css/tokens.css",
-    "./js": "./dist/platforms/js/tokens.js",
-    "./sass": "./dist/platforms/sass/tokens.scss",
-    "./tailwind": {
-      "import": "./dist/platforms/tailwind.js",
-      "require": "./dist/platforms/tailwind.js",
-      "types": "./dist/platforms/tailwind.d.ts"
-    }
+    ".": "./dist/tokens.js",
+    "./tokens.js": "./dist/tokens.js",
+    "./tokens.css": "./dist/tokens.css",
+    "./tokens.theme.css": "./dist/tokens.theme.css"
   },
   "files": [
     "dist",
     "README.md"
   ],
   "scripts": {
-    "build": "npm run build:ts && npm run build:tokens && npm run build:enhanced",
-    "build:tokens": "node scripts/build-tokens.js",
-    "build:ts": "tsc",
-    "build:enhanced": "node scripts/enhanced-build.js",
-    "dev": "npm run build && node scripts/enhanced-build.js --watch",
-    "watch": "node scripts/enhanced-build.js --watch",
-    "watch:enhanced": "npm run build && npm run watch",
-    "validate": "npm run build:ts && node scripts/enhanced-build.js --validate-only",
-    "clean": "rm -rf dist"
+  "build": "npm run build:ts && node scripts/generate-tokens.js",
+  "build:ts": "tsc",
+  "build:tokens": "node scripts/generate-tokens.js",
+  "watch": "chokidar \"src/**/*\" -c \"npm run build\"",
+  "watch:enhanced": "chokidar \"src/**/*\" -c \"npm run build\"",
+  "dev": "npm run watch:enhanced",
+  "clean": "rm -rf dist"
   },
   "devDependencies": {
     "typescript": "^5.9.2",
