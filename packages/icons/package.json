@@ -58,11 +58,11 @@
     "build:assets": "node scripts/generate-assets.js",
     "dev": "pnpm run build:icons --watch",
     "clean": "rimraf dist src/icons",
-    "serve": "npx http-server -p 3001 -o /icon-explorer.html",
+    "serve": "npx http-server -p 5500 -o /icon-explorer.html",
     "serve:assets": "npx http-server dist -p 3002 -o /assets/",
     "explorer": "pnpm run serve",
     "test": "vitest",
-    "lint": "eslint src --ext .ts,.tsx",
+    "lint": "eslint src",
     "type-check": "tsc --noEmit"
   },
   "dependencies": {

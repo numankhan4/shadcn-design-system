@@ -1,0 +1,79 @@
+# Docker Compose Override for CI/CD
+# This file is optimized for CI environments
+# Usage: docker-compose -f docker-compose.yml -f docker-compose.ci.yml up
+
+version: '3.8'
+
+services:
+  # CI Builder - Build and test all packages
+  ci-builder:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: builder
+      cache_from:
+        - c4-dsm:builder-cache
+    environment:
+      - CI=true
+      - NODE_ENV=production
+    volumes:
+      # Mount test results and coverage
+      - ./coverage:/app/coverage
+      - ./test-results:/app/test-results
+    command: >
+      sh -c "
+        echo '🏗️ Building all packages...' &&
+        pnpm build &&
+        echo '✅ Build complete!' &&
+        echo '🧪 Running tests...' &&
+        pnpm test &&
+        echo '✅ Tests complete!' &&
+        echo '📊 Running lint...' &&
+        pnpm lint &&
+        echo '✅ Lint complete!'
+      "
+
+  # CI Demo Build - Build demo for deployment
+  ci-demo:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: demo-production
+      cache_from:
+        - c4-dsm:demo-cache
+    environment:
+      - CI=true
+      - NODE_ENV=production
+
+  # CI Storybook Build - Build storybook for deployment  
+  ci-storybook:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: storybook-production
+      cache_from:
+        - c4-dsm:storybook-cache
+    environment:
+      - CI=true
+      - NODE_ENV=production
+
+  # CI Test Runner - Run all tests
+  ci-test:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: development
+    environment:
+      - CI=true
+      - NODE_ENV=test
+    volumes:
+      - ./coverage:/app/coverage
+      - ./test-results:/app/test-results
+    command: >
+      sh -c "
+        echo '🧪 Running unit tests...' &&
+        pnpm test --coverage &&
+        echo '📸 Running visual tests...' &&
+        pnpm --filter @c4/reactui run test:visual:ci &&
+        echo '✅ All tests complete!'
+      "

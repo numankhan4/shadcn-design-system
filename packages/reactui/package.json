@@ -26,7 +26,7 @@
     "lint": "eslint src --ext .ts,.tsx",
     "check:ssr": "node scripts/check-ssr.js",
     "fix:shadcn-imports": "node scripts/fix-shadcn-imports.js",
-    "storybook": "storybook dev -p 6006",
+    "storybook": "storybook dev -p 6006 --no-open --ci",
     "storybook:build": "storybook build",
     "test:stories": "jest --config jest.config.js",
     "test:visual": "test-storybook",

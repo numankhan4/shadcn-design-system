@@ -1,0 +1,128 @@
+# Environment-specific configuration for Development
+# Usage: docker-compose -f docker-compose.yml -f docker-compose.dev.yml up
+
+version: '3.8'
+
+services:
+  # C4 Tokens - Development
+  c4-tokens-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: tokens-production
+      args:
+        - NODE_ENV=development
+        - BUILD_ENV=dev
+    container_name: c4-tokens-dev
+    environment:
+      - NODE_ENV=development
+      - NEXT_PUBLIC_ENV=dev
+      - NEXT_PUBLIC_API_URL=https://c4-tokens-dev.mycardplace.com
+    ports:
+      - "3100:3000"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:3000"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    networks:
+      - c4-network
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.c4-tokens-dev.rule=Host(`c4-tokens-dev.mycardplace.com`)"
+      - "traefik.http.services.c4-tokens-dev.loadbalancer.server.port=3000"
+
+  # C4 Icons - Development
+  c4-icons-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: icons-production
+      args:
+        - NODE_ENV=development
+        - BUILD_ENV=dev
+    container_name: c4-icons-dev
+    environment:
+      - NODE_ENV=development
+      - NEXT_PUBLIC_ENV=dev
+      - NEXT_PUBLIC_API_URL=https://c4-icons-dev.mycardplace.com
+    ports:
+      - "3200:5500"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:5500"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    networks:
+      - c4-network
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.c4-icons-dev.rule=Host(`c4-icons-dev.mycardplace.com`)"
+      - "traefik.http.services.c4-icons-dev.loadbalancer.server.port=5500"
+
+  # C4 React UI (Storybook) - Development
+  c4-reactui-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: storybook-production
+      args:
+        - NODE_ENV=development
+        - BUILD_ENV=dev
+    container_name: c4-reactui-dev
+    environment:
+      - NODE_ENV=development
+      - NEXT_PUBLIC_ENV=dev
+    ports:
+      - "3300:80"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:80"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    networks:
+      - c4-network
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.c4-reactui-dev.rule=Host(`c4-reactui-dev.mycardplace.com`)"
+      - "traefik.http.services.c4-reactui-dev.loadbalancer.server.port=80"
+
+  # C4 Demo App - Development
+  c4-demo-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: demo-production
+      args:
+        - NODE_ENV=development
+        - BUILD_ENV=dev
+    container_name: c4-demo-dev
+    environment:
+      - NODE_ENV=development
+      - NEXT_PUBLIC_ENV=dev
+      - NEXT_PUBLIC_API_URL=https://c4-demo-dev.mycardplace.com
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:3000"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - c4-network
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.c4-demo-dev.rule=Host(`c4-demo-dev.mycardplace.com`)"
+      - "traefik.http.services.c4-demo-dev.loadbalancer.server.port=3000"
+
+networks:
+  c4-network:
+    driver: bridge
