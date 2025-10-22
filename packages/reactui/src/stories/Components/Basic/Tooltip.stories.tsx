@@ -96,8 +96,8 @@ export const Right: Story = {
  */
 export const LongDelay: Story = {
   render: (args) => (
-    <TooltipProvider delayDuration={1500}>
-      <Tooltip>
+    <TooltipProvider>
+      <Tooltip delayDuration={1500}>
         <TooltipTrigger>
           <Plus className="h-4 w-4" />
           <span className="sr-only">Add</span>
@@ -111,6 +111,7 @@ export const LongDelay: Story = {
     children: "This tooltip appears after a short delay",
   },
 };
+
 
 
 /**
@@ -157,7 +158,7 @@ export const WithCustomContent: Story = {
           </TooltipTrigger>
           <TooltipContent
             {...args}
-            className="flex items-center gap-3 p-3 max-w-sm rounded-md bg-white shadow-md border border-gray-100"
+            className="flex items-center gap-3 p-3 max-w-sm rounded-md bg-white shadow-md border border-gray-100 [&>span]:hidden"
           >
             <div className="flex items-center gap-3">
               <div className="h-8 w-8 rounded-full bg-blue-100 flex items-center justify-center">
