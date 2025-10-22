@@ -1,6 +1,7 @@
 import * as React from "react";
-import {cn} from "@/lib/utils";
+
 import {ClassProp} from "class-variance-authority/types";
+import {cn} from "./cn";
 
 /**
  * Generic higher-order component wrapper

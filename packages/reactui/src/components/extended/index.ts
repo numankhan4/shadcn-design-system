@@ -10,10 +10,5 @@
  * - Composite components (composite/) combine multiple components for complex use cases
  */
 
-// Button Extensions
-export { AsyncButton, type AsyncButtonProps } from "./AsyncButton"
-export { ExtendedButton, type ExtendedButtonProps } from "./ExtendedButton"
-export { LoadingButton, type LoadingButtonProps } from "./LoadingButton"
-
-// Re-export base components for convenience
-export { Button, buttonVariants, type ButtonProps } from "../ui/Button"
+// Button
+export { ButtonAsync } from "./button-async"
