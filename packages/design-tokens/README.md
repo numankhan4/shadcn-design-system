@@ -84,6 +84,7 @@ const lightTheme = themes.light;
 │   └── index.ts               # Main API
 ├── scripts/
 │   └── build-tokens.js        # Platform generation
+│   
 └── dist/
     ├── platforms/
     │   ├── css/tokens.css     # CSS custom properties

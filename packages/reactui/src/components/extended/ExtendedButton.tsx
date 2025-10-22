@@ -1,6 +1,10 @@
 import * as React from "react"
 import { cn } from "../../utils/cn"
-import { Button, ButtonProps } from "../ui/Button"
+import { Button } from "../ui/Button"
+import { VariantProps } from "class-variance-authority"
+
+// Compatible ButtonProps type for shadcn Button
+export type ButtonProps = React.ComponentProps<"button"> & VariantProps<any> & { asChild?: boolean };
 
 /**
  * Extended Button component with loading state and enhanced functionality
@@ -45,7 +49,7 @@ export interface ExtendedButtonProps extends ButtonProps {
 // Default loading spinner component
 const DefaultSpinner = ({ className }: { className?: string }) => (
   <svg
-    className={cn("animate-spin h-4 w-4", className)}
+  className={cn("animate-spin size-4", className)}
     xmlns="http://www.w3.org/2000/svg"
     fill="none"
     viewBox="0 0 24 24"

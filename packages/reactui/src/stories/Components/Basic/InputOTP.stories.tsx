@@ -63,7 +63,7 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   render: (args) => (
     <>
-      <InputOTP {...args}>
+  <InputOTP {...args} maxLength={args.maxLength ?? 6}>
         <InputOTPGroup>
           {Array.from({ length: Math.ceil(args.maxLength / 2) }).map((_, i) => (
             <InputOTPSlot key={i} index={i} />
@@ -89,6 +89,7 @@ export const Controlled: Story = {
       <>
         <InputOTP
           {...args}
+          maxLength={args.maxLength ?? 6}
           value={value}
           onChange={(val) => {
             setValue(val);
@@ -130,7 +131,7 @@ export const AlphanumericPattern: Story = {
     maxLength: 6,
   },
   render: (args) => (
-    <InputOTP {...args}>
+  <InputOTP {...args} maxLength={args.maxLength ?? 6}>
       <InputOTPGroup>
         {Array.from({ length: Math.ceil(args.maxLength / 2) }).map((_, i) => (
           <InputOTPSlot key={i} index={i} />
@@ -154,7 +155,7 @@ export const Disabled: Story = {
     maxLength: 6,
   },
   render: (args) => (
-    <InputOTP {...args}>
+  <InputOTP {...args} maxLength={args.maxLength ?? 6}>
       <InputOTPGroup>
         {Array.from({ length: Math.ceil(args.maxLength / 2) }).map((_, i) => (
           <InputOTPSlot key={i} index={i} />
@@ -173,7 +174,7 @@ export const Disabled: Story = {
 };
 export const WithoutSeparator: Story = {
   render: (args) => (
-    <InputOTP {...args}>
+  <InputOTP {...args} maxLength={args.maxLength ?? 6}>
       <InputOTPGroup>
         {Array.from({ length: args.maxLength }).map((_, i) => (
           <InputOTPSlot key={i} index={i} />

@@ -1,6 +1,7 @@
 "use client";
 
-import { applyTheme, ThemeName, themes } from '@c4/design-tokens';
+// Import tokens using require (CommonJS)
+const tokens = require("@c4/design-tokens/tokens.js");
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { Button } from '../components/ui/Button';
 import {
@@ -12,10 +13,11 @@ import {
 } from '../components/ui/select';
 import { Sun, Moon, Monitor } from '@c4/icons/react/components';
 
+
 interface ThemeContextType {
-  currentTheme: ThemeName;
-  setTheme: (theme: ThemeName) => void;
-  availableThemes: ThemeName[];
+  currentTheme: "light" | "dark";
+  setTheme: (theme: "light" | "dark") => void;
+  availableThemes: ("light" | "dark")[];
   switcherVariant: 'select' | 'button';
 }
 
@@ -23,7 +25,7 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 interface ThemeProviderProps {
   children: React.ReactNode;
-  defaultTheme?: ThemeName;
+  defaultTheme?: "light" | "dark";
   storageKey?: string;
   /** Choose switcher type for ThemeSwitcher component */
   switcherVariant?: 'select' | 'button';
@@ -38,19 +40,20 @@ interface ThemeProviderProps {
  *   <App />
  * </ThemeProvider>
  */
-export function ThemeProvider({ 
-  children, 
+
+export function ThemeProvider({
+  children,
   defaultTheme = 'light',
   storageKey = 'i2c-dsm-theme',
   switcherVariant = 'select'
 }: ThemeProviderProps) {
-  const [currentTheme, setCurrentTheme] = useState<ThemeName>(defaultTheme);
+  const [currentTheme, setCurrentTheme] = useState<"light" | "dark">(defaultTheme);
 
   // Load theme from localStorage on mount
   useEffect(() => {
     try {
-      const savedTheme = localStorage.getItem(storageKey) as ThemeName;
-      if (savedTheme && themes[savedTheme]) {
+      const savedTheme = localStorage.getItem(storageKey) as "light" | "dark";
+      if (savedTheme && tokens[savedTheme]) {
         setCurrentTheme(savedTheme);
       }
     } catch (error) {
@@ -61,19 +64,21 @@ export function ThemeProvider({
 
   // Apply theme when it changes
   useEffect(() => {
-    applyTheme(currentTheme);
+    // Set CSS variables for the selected theme
+    const themeVars = tokens[currentTheme];
+    Object.entries(themeVars).forEach(([key, value]) => {
+      document.documentElement.style.setProperty(key, value as string);
+    });
     // Update data-theme attribute and Tailwind mode class
     if (typeof document !== 'undefined') {
       const root = document.documentElement;
-      // Set data-theme for design-tokens
       root.setAttribute('data-theme', currentTheme);
-      // Toggles Tailwind dark/contrast classes
-      Object.keys(themes).forEach((theme) => {
+      // Remove all theme classes, add current
+      Object.keys(tokens).forEach((theme) => {
         root.classList.remove(theme);
       });
       root.classList.add(currentTheme);
     }
-    
     // Save to localStorage
     try {
       localStorage.setItem(storageKey, currentTheme);
@@ -82,14 +87,14 @@ export function ThemeProvider({
     }
   }, [currentTheme, storageKey]);
 
-  const setTheme = (theme: ThemeName) => {
+  const setTheme = (theme: "light" | "dark") => {
     setCurrentTheme(theme);
   };
 
   const value: ThemeContextType = {
     currentTheme,
     setTheme,
-    availableThemes: Object.keys(themes) as ThemeName[],
+    availableThemes: Object.keys(tokens) as ("light" | "dark")[],
     switcherVariant,
   };
 
@@ -137,7 +142,7 @@ export function ThemeSelect({ className = "" }: { className?: string }) {
   return (
     <Select
       value={currentTheme}
-      onValueChange={(value) => setTheme(value as ThemeName)}
+  onValueChange={(value) => setTheme(value as "light" | "dark")}
     >
   <SelectTrigger className={`px-3 py-2 border rounded-md bg-background text-foreground ${className}`}>
         <SelectValue />
@@ -145,7 +150,7 @@ export function ThemeSelect({ className = "" }: { className?: string }) {
       <SelectContent>
         {availableThemes.map((theme) => (
           <SelectItem key={theme} value={theme}>
-            {themes[theme].name}
+            {theme.charAt(0).toUpperCase() + theme.slice(1)}
           </SelectItem>
         ))}
       </SelectContent>
@@ -169,19 +174,27 @@ export function ThemeSelect({ className = "" }: { className?: string }) {
  * Cycles through themes with an icon-only button.
  */
 export function ThemeToggleButton({ className = "" }: { className?: string }) {
-  const [currentTheme, setCurrentTheme] = useState<ThemeName>('light');
-  const availableThemes = Object.keys(themes) as ThemeName[];
+  const [currentTheme, setCurrentTheme] = useState<"light" | "dark">('light');
+  const availableThemes = Object.keys(tokens) as ("light" | "dark")[];
 
   // Apply default theme on mount
   React.useEffect(() => {
-    applyTheme(currentTheme);
+    // Set CSS variables for the selected theme
+    const themeVars = tokens[currentTheme];
+    Object.entries(themeVars).forEach(([key, value]) => {
+      document.documentElement.style.setProperty(key, value as string);
+    });
   }, []);
 
   // Cycle theme and apply
   const cycleTheme = () => {
     const idx = availableThemes.indexOf(currentTheme);
     const next = availableThemes[(idx + 1) % availableThemes.length];
-    applyTheme(next);
+    // Set CSS variables for the selected theme
+    const themeVars = tokens[next];
+    Object.entries(themeVars).forEach(([key, value]) => {
+      document.documentElement.style.setProperty(key, value as string);
+    });
     setCurrentTheme(next);
   };
 

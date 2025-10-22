@@ -17,9 +17,9 @@ const storyOrder = [
 
 const config: StorybookConfig = {
   stories: [
-    '../src/stories/**/*.stories.@(js|jsx|ts|tsx)',
-    '../src/stories/**/*.mdx',
-    '../src/components/**/*.stories.@(js|jsx|ts|tsx)'
+    '../src/**/*.stories.@(js|jsx|ts|tsx)',
+    '../src/**/*.stories.*',
+    '../src/**/*.mdx',
   ],
 
   addons: [

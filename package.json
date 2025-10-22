@@ -9,13 +9,15 @@
   "devDependencies": {
     "@changesets/changelog-github": "^0.5.1",
     "@changesets/cli": "^2.29.7",
+    "@tailwindcss/postcss": "^4.1.14",
     "autoprefixer": "^10.4.21",
     "chokidar-cli": "^3.0.0",
     "concurrently": "^9.2.1",
     "dotenv": "^16.6.1",
     "postcss": "^8.5.6",
-    "tailwindcss": "^3.4.17",
+    "tailwindcss": "^4.1.14",
     "turbo": "^1.13.0",
+    "tw-animate-css": "^1.4.0",
     "typescript": "^5.9.2"
   },
   "scripts": {
@@ -24,7 +26,9 @@
     "dev:demo:with-components": "pnpm --filter demo run dev:with-components",
     "dev:components": "pnpm --filter @c4/reactui run dev",
     "dev:storybook": "pnpm --filter @c4/reactui run dev:storybook",
+    "dev:watch": "concurrently \"pnpm --filter @c4/design-tokens run watch:enhanced\" \"pnpm --filter @c4/reactui run watch:tokens-css\" \"pnpm --filter @c4/reactui run dev:storybook\" \"pnpm --filter demo run dev\" \"pnpm --filter @c4/icons run explorer\" --names \"🎨,👀,📚,🚀,🎨\" --prefix-colors \"magenta,blue,cyan,green,yellow\"",
     "build": "turbo run build",
+    "build:tokens": "pnpm --filter @c4/design-tokens run generate-tokens",
     "build:components": "pnpm --filter @c4/reactui run build",
     "build:demo": "pnpm --filter demo run build",
     "start": "pnpm dev:demo",
@@ -51,5 +55,8 @@
     "changeset:status": "changeset status",
     "version:check": "changeset status --verbose",
     "version:release": "pnpm changeset:version && pnpm build && pnpm changeset:publish"
+  },
+  "dependencies": {
+    "culori": "^4.0.2"
   }
 }
