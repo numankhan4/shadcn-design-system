@@ -84,7 +84,7 @@ function AccordionNested({ args }) {
                                 <span>Account Settings</span>
                             </div>
                         </AccordionTrigger>
-                        <AccordionContent className="pl-7 break-words">
+                        <AccordionContent className="pl-7">
                             {args?.type === "nested" ?
                                 <div className="space-y-2">
                                     <Collapsible
@@ -95,7 +95,7 @@ function AccordionNested({ args }) {
                                             <ChevronRight className={`h-3 w-3 transition-transform ${openSections.profile ? 'rotate-90' : ''}`} />
                                             Profile Information
                                         </CollapsibleTrigger>
-                                        <CollapsibleContent className="pl-5 text-sm text-muted-foreground break-words">
+                                        <CollapsibleContent className="pl-5 text-sm text-muted-foreground">
                                             Update your name, email, and profile picture. Changes are saved automatically.
                                         </CollapsibleContent>
                                     </Collapsible>
