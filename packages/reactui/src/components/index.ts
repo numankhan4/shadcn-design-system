@@ -1,6 +1,6 @@
 // Core UI Components
 export { Calendar, CalendarDayButton } from './ui/calendar';
-export { Button, type ButtonProps } from './ui/Button';
+export { Button} from './ui/Button';
 export * from './ui/Dialog';
 export { Input } from './ui/Input';
 export * from './ui/label';
