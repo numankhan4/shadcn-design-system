@@ -62,7 +62,7 @@
     "serve:assets": "npx http-server dist -p 3002 -o /assets/",
     "explorer": "pnpm run serve",
     "test": "vitest",
-    "lint": "eslint src",
+    "lint": "eslint \"src/**/*.{js,ts,tsx}\"",
     "type-check": "tsc --noEmit"
   },
   "dependencies": {
