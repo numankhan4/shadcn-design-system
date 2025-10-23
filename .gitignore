@@ -51,5 +51,6 @@ packages/reactui/src/tokens-generated/
 
 # Generated icon files (built from source SVGs)
 packages/icons/src/icons/
+packages/icons/src/customLucidIcons/
 packages/icons/src/metadata.json
 packages/icons/src/categories.json
