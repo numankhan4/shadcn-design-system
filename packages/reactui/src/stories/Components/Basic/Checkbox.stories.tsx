@@ -373,7 +373,7 @@ export const Indeterminate: Story = {
             <Checkbox 
               id="feature1" 
               checked={child1Checked}
-              onCheckedChange={setChild1Checked}
+              onCheckedChange={(checked) => setChild1Checked(checked === true)}
             />
             <Label htmlFor="feature1">Analytics Dashboard</Label>
           </div>
@@ -382,7 +382,7 @@ export const Indeterminate: Story = {
             <Checkbox 
               id="feature2" 
               checked={child2Checked}
-              onCheckedChange={setChild2Checked}
+              onCheckedChange={(checked) => setChild2Checked(checked === true)}
             />
             <Label htmlFor="feature2">Real-time Notifications</Label>
           </div>
@@ -391,7 +391,7 @@ export const Indeterminate: Story = {
             <Checkbox 
               id="feature3" 
               checked={child3Checked}
-              onCheckedChange={setChild3Checked}
+              onCheckedChange={(checked) => setChild3Checked(checked === true)}
             />
             <Label htmlFor="feature3">Advanced Reporting</Label>
           </div>
@@ -512,7 +512,7 @@ export const Controlled: Story = {
               <Checkbox 
                 id="controlled1"
                 checked={checked}
-                onCheckedChange={setChecked}
+                onCheckedChange={(checked) => setChecked(checked === true)}
               />
               <Label htmlFor="controlled1">Controlled checkbox 1</Label>
             </div>
@@ -526,7 +526,7 @@ export const Controlled: Story = {
               <Checkbox 
                 id="controlled2"
                 checked={secondChecked}
-                onCheckedChange={setSecondChecked}
+                onCheckedChange={(checked) => setSecondChecked(checked === true)}
               />
               <Label htmlFor="controlled2">Controlled checkbox 2</Label>
             </div>
