@@ -23,18 +23,14 @@ function toPascalCase(name) {
 }
 
 /**
- * Convert SVG path data to Lucide IconNode format with stroke attributes
+ * Convert SVG path data to JSX path elements
  * @param {string[]} paths - Array of SVG path 'd' attribute strings
- * @returns {Array} IconNode array for createLucideIcon
+ * @returns {string} JSX path elements
  */
-function pathsToIconNode(paths) {
-  return paths.map((pathData, index) => [
-    "path",
-    {
-      "d": pathData,
-      "key": `path-${index}`,
-    }
-  ]);
+function pathsToJSXPaths(paths) {
+  return paths.map((pathData, index) => 
+    `      <path d="${pathData}"  stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" vector-effect={absoluteStrokeWidth && "non-scaling-stroke"} />`
+  ).join('\n');
 }
 
 /**
@@ -44,16 +40,35 @@ function pathsToIconNode(paths) {
  * @returns {string} TypeScript file content
  */
 function generateIconFileContent(iconName, paths) {
-  const componentName = toPascalCase(iconName)+"Icon";
-  const iconNodes = pathsToIconNode(paths);
+  const componentName = toPascalCase(iconName) + "Icon";
+  const pathElements = pathsToJSXPaths(paths);
   
-  const iconNodesString = JSON.stringify(iconNodes, null, 2)
-    .replace(/"([^"]+)":/g, '"$1":') // Keep quotes around property names
-    .replace(/"/g, '"'); // Ensure consistent quotes
+  return `import React from 'react';
+import { LucideProps } from 'lucide-react';
 
-  return `import { createLucideIcon } from "lucide-react";
-
-export const ${componentName} = createLucideIcon("${componentName}", ${iconNodesString});
+export const ${componentName} = ({
+  size = 24,
+  color = 'currentColor',
+  strokeWidth = 1.5,
+  absoluteStrokeWidth = false,
+  ...rest
+}: LucideProps) => {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke={color}
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      {...rest}
+    >
+${pathElements}
+    </svg>
+  );
+};
 `;
 }
 
@@ -189,6 +204,6 @@ if (require.main === module) {
 module.exports = {
   generateIconFiles,
   toPascalCase,
-  pathsToIconNode,
+  pathsToJSXPaths,
   generateIconFileContent
 };
