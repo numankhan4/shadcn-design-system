@@ -6,7 +6,7 @@
 
 import type { Meta, StoryObj } from "@storybook/react";
 import * as React from "react";
-import {InputPassword} from "../../../components";
+import {InputPassword} from "../../../components/extended/input-password";
 
 const meta: Meta<typeof InputPassword> = {
     title: "Components/Extended/InputPassword",
