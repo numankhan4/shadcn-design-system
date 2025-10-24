@@ -54,3 +54,4 @@ packages/icons/src/icons/
 packages/icons/src/customLucidIcons/
 packages/icons/src/metadata.json
 packages/icons/src/categories.json
+packages/reactui/vite.config.mjs.timestamp-*.mjs
