@@ -8,7 +8,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../..
 import { formatPhoneNumber, formatPhoneNumberIntl, getCountryCallingCode, parsePhoneNumber } from "react-phone-number-input";
 
 const meta: Meta<typeof PhoneInput> = {
-  title: "Extended/PhoneInput",
+  title: "Components/Extended/PhoneInput",
   component: PhoneInput,
   parameters: {
     layout: "centered",
