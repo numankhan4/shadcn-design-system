@@ -18,7 +18,6 @@ import { Badge } from "../../../components/ui/badge";
 interface SelectPlaygroundProps {
   placeholder: string;
   disabled: boolean;
-  size: 'sm' | 'default' | 'lg';
   withLabel: boolean;
   labelText: string;
   required: boolean;
@@ -50,13 +49,6 @@ const meta: Meta<SelectPlaygroundProps> = {
       description: 'Disable the select component',
       name: 'Disabled',
       defaultValue: false,
-    },
-    size: {
-      control: { type: 'select' },
-      options: ['sm', 'default', 'lg'],
-      description: 'Select trigger size variant',
-      name: 'Size',
-      defaultValue: 'default',
     },
     withLabel: {
       control: 'boolean',
@@ -107,7 +99,6 @@ const meta: Meta<SelectPlaygroundProps> = {
   args: {
     placeholder: 'Select an option...',
     disabled: false,
-    size: 'default',
     withLabel: false,
     labelText: 'Select Label',
     required: false,
@@ -131,7 +122,7 @@ export const Playground: Story = {
     return (
       <div className="w-80 space-y-4">
         <div className="text-sm text-muted-foreground space-y-1">
-          <p>Size: {args.size} | Position: {args.position} | Align: {args.align}</p>
+          <p>Position: {args.position} | Align: {args.align}</p>
           <p>States: {[
             args.disabled && 'disabled',
             args.required && 'required',
@@ -153,7 +144,7 @@ export const Playground: Story = {
             disabled={args.disabled}
             defaultValue={args.defaultValue}
           >
-            <SelectTrigger id="playground-select" size={args.size} className="w-full">
+            <SelectTrigger id="playground-select" className="w-full">
               <SelectValue placeholder={args.placeholder} />
             </SelectTrigger>
             <SelectContent position={args.position} align={args.align}>
@@ -195,61 +186,6 @@ export const Default: Story = {
     docs: {
       description: {
         story: 'The default select component with basic fruit options.'
-      }
-    }
-  }
-};
-
-export const Sizes: Story = {
-  render: () => (
-    <div className="space-y-4">
-      <div className="space-y-2">
-        <Label className="text-sm">Small</Label>
-        <Select>
-          <SelectTrigger size="sm" className="w-[180px]">
-            <SelectValue placeholder="Small size" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="sm1">Small Option 1</SelectItem>
-            <SelectItem value="sm2">Small Option 2</SelectItem>
-            <SelectItem value="sm3">Small Option 3</SelectItem>
-          </SelectContent>
-        </Select>
-      </div>
-
-      <div className="space-y-2">
-        <Label className="text-sm">Default</Label>
-        <Select>
-          <SelectTrigger size="default" className="w-[180px]">
-            <SelectValue placeholder="Default size" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="def1">Default Option 1</SelectItem>
-            <SelectItem value="def2">Default Option 2</SelectItem>
-            <SelectItem value="def3">Default Option 3</SelectItem>
-          </SelectContent>
-        </Select>
-      </div>
-
-      <div className="space-y-2">
-        <Label className="text-sm">Large</Label>
-        <Select>
-          <SelectTrigger size="lg" className="w-[180px]">
-            <SelectValue placeholder="Large size" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="lg1">Large Option 1</SelectItem>
-            <SelectItem value="lg2">Large Option 2</SelectItem>
-            <SelectItem value="lg3">Large Option 3</SelectItem>
-          </SelectContent>
-        </Select>
-      </div>
-    </div>
-  ),
-  parameters: {
-    docs: {
-      description: {
-        story: 'Select components in different sizes: small, default, and large.'
       }
     }
   }
