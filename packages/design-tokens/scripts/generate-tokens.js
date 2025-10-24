@@ -80,7 +80,7 @@ function validateTokens(tokens) {
 }
 
 // Utility: Generate output files
-function generateOutputs({ lightTokens, darkTokens }) {
+function generateOutputs({ defaultLight, defaultDark, hcLight, hcDark }) {
   // Tailwind v4 CSS-first @theme block output
   function themeBlock(light, dark) {
     // Read custom top and bottom CSS if present
@@ -95,6 +95,7 @@ function generateOutputs({ lightTokens, darkTokens }) {
       customBottom = '\n' + fs.readFileSync(bottomPath, 'utf-8');
     }
 
+    // For dark, use same variable names as light (no -dark suffix)
     const themeVars = Object.entries(light)
       .map(([key, value]) => `  ${key}: ${value};`)
       .join('\n');
@@ -104,7 +105,11 @@ function generateOutputs({ lightTokens, darkTokens }) {
 
     if (dark && Object.keys(dark).length > 0) {
       const darkVars = Object.entries(dark)
-        .map(([key, value]) => `  ${key}: ${value};`)
+        .map(([key, value]) => {
+          // Remove -dark suffix if present
+          const keyName = key.replace(/-dark$/, '');
+          return `  ${keyName}: ${value};`;
+        })
         .join('\n');
       out += '\n@theme dark {\n' + darkVars + '\n}\n';
     }
@@ -158,6 +163,7 @@ function generateOutputs({ lightTokens, darkTokens }) {
 
   // Helper to filter and normalize
   function filterAndNormalize(tokens) {
+    if (!tokens || typeof tokens !== 'object') return {};
     const filtered = Object.fromEntries(
       Object.entries(tokens).filter(([key]) => !key.replace(/^--/, '').startsWith('opacity-'))
     );
@@ -171,31 +177,109 @@ function generateOutputs({ lightTokens, darkTokens }) {
     return normalized;
   }
 
-  const normalizedLight = filterAndNormalize(lightTokens);
-  const normalizedDark = filterAndNormalize(darkTokens);
+  // Destructure arguments for clarity and avoid ReferenceError
+  const args = arguments[0] || {};
+  const _defaultLight = args.defaultLight || {};
+  const _defaultDark = args.defaultDark || {};
+  const _hcLight = args.hcLight || {};
+  const _hcDark = args.hcDark || {};
+  let themeCss = '';
+  themeCss += themeBlock(filterAndNormalize(_defaultLight), filterAndNormalize(_defaultDark));
+  // Insert high contrast blocks before @theme inline
+  let hcCss = '';
+  hcCss += '\n.high-contrast {\n';
+  hcCss += Object.entries(filterAndNormalize(_hcLight)).map(([key, value]) => `  ${key}: ${value};`).join('\n');
+  hcCss += '\n}\n';
+  if (_hcDark && Object.keys(_hcDark).length > 0) {
+    hcCss += '.high-contrast.dark {\n';
+    hcCss += Object.entries(filterAndNormalize(_hcDark)).map(([key, value]) => {
+      const keyName = key.replace(/-dark$/, '');
+      return `  ${keyName}: ${value};`;
+    }).join('\n');
+    hcCss += '\n}\n';
+  }
 
-  // Write theme block after normalizedLight and normalizedDark are initialized
+  // --- NEW: Write theme-variables.json ---
+  const themeVariables = {
+    light: filterAndNormalize(defaultLight),
+    dark: filterAndNormalize(defaultDark),
+    highContrast: filterAndNormalize(hcLight),
+    highContrastDark: filterAndNormalize(hcDark)
+  };
+  fs.writeFileSync(
+    path.join(__dirname, '../dist/theme-variables.json'),
+    JSON.stringify(themeVariables, null, 2)
+  );
+
+  // --- NEW: Write primitives.json ---
+  // Primitives: all variables from 💨 Tailwind collection (colors, radii, font sizes, etc.)
+  // This requires access to tailwindColors from the main pipeline, so we pass it in as a global
+  if (globalThis._tailwindPrimitives) {
+    const primitives = {};
+    for (const [name, v] of Object.entries(globalThis._tailwindPrimitives)) {
+      let value = v.value;
+      if (v.isAlias && typeof value === 'object') {
+        // Try to resolve alias if possible
+        value = value.name || value;
+      }
+      if (v.type === 'color' && typeof value === 'string' && /^#([A-Fa-f0-9]{6,8})$/.test(value)) {
+        value = hexToOklch(value);
+      }
+      if (typeof value === 'object') continue;
+      primitives[`--${normalizeCssVarName(name)}`] = value;
+    }
+    fs.writeFileSync(
+      path.join(__dirname, '../dist/primitives.json'),
+      JSON.stringify(primitives, null, 2)
+    );
+  }
+  // Find @theme inline and insert hcCss before it
+  const inlineIdx = themeCss.indexOf('@theme inline');
+  let finalCss;
+  if (inlineIdx !== -1) {
+    finalCss = themeCss.slice(0, inlineIdx) + hcCss + themeCss.slice(inlineIdx);
+  } else {
+    finalCss = themeCss + hcCss;
+  }
   fs.writeFileSync(
     path.join(__dirname, '../dist/tokens.theme.css'),
-    themeBlock(normalizedLight, normalizedDark)
+    finalCss
   );
 
   // CSS Custom Properties for both modes
-  const cssLight = Object.entries(normalizedLight)
+  // This function now expects: { defaultLight, defaultDark, hcLight, hcDark }
+  // Defensive: filter and normalize all theme objects
+  const safeDefaultLight = filterAndNormalize(defaultLight || {});
+  const safeDefaultDark = filterAndNormalize(defaultDark || {});
+  const safeHCLight = filterAndNormalize(hcLight || {});
+  const safeHCDark = filterAndNormalize(hcDark || {});
+  const cssDefaultLight = Object.entries(safeDefaultLight)
     .map(([key, value]) => `  ${key}: ${value};`)
     .join('\n');
-  const cssDark = Object.entries(normalizedDark)
+  const cssDefaultDark = Object.entries(safeDefaultDark)
+    .map(([key, value]) => `  ${key}: ${value};`)
+    .join('\n');
+  const cssHCLight = Object.entries(safeHCLight)
+    .map(([key, value]) => `  ${key}: ${value};`)
+    .join('\n');
+  const cssHCDark = Object.entries(safeHCDark)
     .map(([key, value]) => `  ${key}: ${value};`)
     .join('\n');
   fs.writeFileSync(
     path.join(__dirname, '../dist/tokens.css'),
-    `:root {\n${cssLight}\n}\n[data-theme="dark"] {\n${cssDark}\n}`
+    `:root {\n${cssDefaultLight}\n}\n.dark {\n${cssDefaultDark}\n}\n.high-contrast {\n${cssHCLight}\n}\n.high-contrast.dark {\n${cssHCDark}\n}`
   );
 
   // JS/TS Object (both modes)
+  // JS/TS Object (Default theme only)
   fs.writeFileSync(
     path.join(__dirname, '../dist/tokens.js'),
-    `module.exports = { light: ${JSON.stringify(normalizedLight, null, 2)}, dark: ${JSON.stringify(normalizedDark, null, 2)} };`
+    `module.exports = {
+      light: ${JSON.stringify(safeDefaultLight, null, 2)},
+      dark: ${JSON.stringify(safeDefaultDark, null, 2)},
+      highContrast: ${JSON.stringify(safeHCLight, null, 2)},
+      highContrastDark: ${JSON.stringify(safeHCDark, null, 2)}
+    };`
   );
 
   // Tailwind Config Extension (light mode only for now)
@@ -232,11 +316,6 @@ function generateOutputs({ lightTokens, darkTokens }) {
     Object.keys(config).forEach(k => { if (Object.keys(config[k]).length === 0) delete config[k]; });
     return config;
   }
-  const tailwindConfig = groupForTailwind(normalizedLight);
-  fs.writeFileSync(
-    path.join(__dirname, '../dist/tailwind.tokens.js'),
-    `module.exports = ${JSON.stringify(tailwindConfig, null, 2)};`
-  );
 }
 
 
@@ -298,22 +377,43 @@ function run() {
     return undefined;
   }
 
-  // 2. Build semantic variable map for each mode (light/dark)
-  function buildTokens(modeVars) {
+  // Helper: Find theme modes by name
+  function findThemeModes(themeName) {
+    for (const collection of figmaRaw.collections || []) {
+      if (collection.name === '🚀 Theme') {
+        for (const mode of collection.modes || []) {
+          if (mode.name === themeName) {
+            // Split variables by dark/non-dark
+            const lightVars = [];
+            const darkVars = [];
+            for (const v of mode.variables || []) {
+              if (v.name.endsWith('-dark')) {
+                darkVars.push(v);
+              } else {
+                lightVars.push(v);
+              }
+            }
+            return { lightVars, darkVars };
+          }
+        }
+      }
+    }
+    return { lightVars: [], darkVars: [] };
+  }
+
+  // Build tokens for Default and High Contrast
+  function buildTokens(vars) {
     const tokens = {};
-    for (const v of modeVars) {
+    for (const v of vars) {
       let value = v.value;
       if (v.isAlias) {
         value = resolveValue(v);
       }
-      // Only include color, string, number
       if (!['color', 'string', 'number'].includes(v.type)) continue;
-      // Convert hex to oklch if needed
       if (v.type === 'color' && typeof value === 'string' && /^#([A-Fa-f0-9]{6,8})$/.test(value)) {
         value = hexToOklch(value);
       }
       if (typeof value === 'object') continue;
-      // Normalize name: theme/primary -> --primary, etc.
       let name = v.name.replace(/^theme\//, '');
       name = normalizeCssVarName(name);
       tokens[`--${name}`] = value;
@@ -321,11 +421,16 @@ function run() {
     return tokens;
   }
 
-  // 3. Build tokens for light/dark
-  let lightTokens = buildTokens(modeVars.light);
-  let darkTokens = buildTokens(modeVars.dark);
+  // Extract Default theme
+  const defaultTheme = findThemeModes('Default');
+  const defaultLight = buildTokens(defaultTheme.lightVars);
+  const defaultDark = buildTokens(defaultTheme.darkVars);
+  // Extract High Contrast theme
+  const hcTheme = findThemeModes('High Contrast');
+  const hcLight = buildTokens(hcTheme.lightVars);
+  const hcDark = buildTokens(hcTheme.darkVars);
 
-  // 4. Add custom tokens if any
+  // Add custom tokens if any
   let customVars = [];
   if (fs.existsSync(customPath)) {
     const customRaw = JSON.parse(fs.readFileSync(customPath, 'utf-8'));
@@ -336,15 +441,24 @@ function run() {
     }
   }
   if (customVars.length > 0) {
-    lightTokens = { ...lightTokens, ...normalizeTokens(customVars) };
-    darkTokens = { ...darkTokens, ...normalizeTokens(customVars) };
+    Object.assign(defaultLight, normalizeTokens(customVars));
+    Object.assign(defaultDark, normalizeTokens(customVars));
+    Object.assign(hcLight, normalizeTokens(customVars));
+    Object.assign(hcDark, normalizeTokens(customVars));
   }
 
-  // 5. Validate and output
-  validateTokens(lightTokens);
-  validateTokens(darkTokens);
-  generateOutputs({ lightTokens, darkTokens });
-  console.log('✅ Design tokens generated and outputs written for both modes.');
+  // Validate
+  validateTokens(defaultLight);
+  validateTokens(defaultDark);
+  validateTokens(hcLight);
+  validateTokens(hcDark);
+
+  // Output
+  // Pass tailwindColors to global for primitives output
+  globalThis._tailwindPrimitives = tailwindColors;
+  generateOutputs({ defaultLight, defaultDark, hcLight, hcDark });
+  delete globalThis._tailwindPrimitives;
+  console.log('✅ Design tokens generated and outputs written for Default and High Contrast themes, plus primitives.json and theme-variables.json.');
 }
 
 run();

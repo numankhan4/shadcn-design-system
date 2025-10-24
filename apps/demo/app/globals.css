@@ -1,5 +1,4 @@
-
-@import "@c4/design-tokens/tokens.theme.css";
+@import "../../../packages/design-tokens/dist/tokens.theme.css";
 
 body {
     background-color: var(--background);
