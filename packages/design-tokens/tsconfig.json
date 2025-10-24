@@ -11,10 +11,12 @@
     "esModuleInterop": true,
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
-    "resolveJsonModule": true
+  "resolveJsonModule": true,
+  "jsx": "react-jsx"
   },
   "include": [
-    "src/**/*"
+    "src/**/*",
+    "src/explorer/**/*"
   ],
   "exclude": [
     "node_modules",
