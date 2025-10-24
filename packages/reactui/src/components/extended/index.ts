@@ -12,3 +12,6 @@
 
 // Button
 export { ButtonAsync } from "./button-async"
+
+// Phone Input
+export { PhoneInput } from "./PhoneInput"
