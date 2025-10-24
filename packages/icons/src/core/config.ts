@@ -3,7 +3,7 @@
  * Central configuration for the C4 Icon System
  */
 
-import type { IconConfig, IconVariant, IconSize, IconCategory } from './types';
+import type { IconConfig, IconVariant,  IconCategory } from './types';
 
 export const DEFAULT_CONFIG: IconConfig = {
   // Design System Configuration
