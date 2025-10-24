@@ -1,7 +1,6 @@
 import * as React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { Input } from "../../../components/ui/Input";
-import { Input as ExtendedInput } from "../../../components/extended/Input";
 import { Button } from "../../../components/ui/Button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../../../components/ui/card";
 import { Label } from "../../../components/ui/label";
@@ -9,15 +8,12 @@ import { Badge } from "../../../components/ui/badge";
 
 interface InputPlaygroundProps {
   type: 'text' | 'email' | 'password' | 'number' | 'tel' | 'url' | 'search' | 'date' | 'time' | 'file' | 'color';
-  size: 'sm' | 'md' | 'lg';
   placeholder: string;
   disabled: boolean;
   required: boolean;
   readOnly: boolean;
   filled: boolean;
   pill: boolean;
-  error: boolean;
-  errorMessage: string;
   withLabel: boolean;
   labelText: string;
   value: string;
@@ -44,12 +40,6 @@ const meta: Meta<InputPlaygroundProps> = {
       options: ['text', 'email', 'password', 'number', 'tel', 'url', 'search', 'date', 'time', 'file', 'color'],
       description: 'Input type - determines input behavior and validation',
       name: 'Type',
-    },
-    size: {
-      control: { type: 'select' },
-      options: ['sm', 'md', 'lg'],
-      description: 'Input size variant',
-      name: 'Size',
     },
     placeholder: {
       control: 'text',
@@ -80,16 +70,6 @@ const meta: Meta<InputPlaygroundProps> = {
       control: 'boolean',
       description: 'Use rounded pill shape',
       name: 'Pill Shape',
-    },
-    error: {
-      control: 'boolean',
-      description: 'Show error state styling',
-      name: 'Error State',
-    },
-    errorMessage: {
-      control: 'text',
-      description: 'Error message to display',
-      name: 'Error Message',
     },
     withLabel: {
       control: 'boolean',
@@ -130,15 +110,12 @@ const meta: Meta<InputPlaygroundProps> = {
   },
   args: {
     type: 'text',
-    size: 'md',
     placeholder: 'Enter text...',
     disabled: false,
     required: false,
     readOnly: false,
     filled: false,
     pill: false,
-    error: false,
-    errorMessage: 'This field is required',
     withLabel: false,
     labelText: 'Label',
     value: '',
@@ -172,21 +149,18 @@ export const Playground: Story = {
       minLength: args.minLength || undefined,
       autoComplete: args.autoComplete,
       autoFocus: args.autoFocus,
-      size: args.size,
       filled: args.filled,
       pill: args.pill,
-      error: args.error ? args.errorMessage : undefined,
     };
 
     return (
       <div className="w-80 space-y-4">
         <div className="text-sm text-muted-foreground space-y-1">
-          <p>Type: {args.type} | Size: {args.size}</p>
+          <p>Type: {args.type}</p>
           <p>States: {[
             args.disabled && 'disabled',
             args.required && 'required', 
             args.readOnly && 'readonly',
-            args.error && 'error',
             args.autoFocus && 'autofocus'
           ].filter(Boolean).join(', ') || 'normal'}</p>
         </div>
@@ -199,7 +173,7 @@ export const Playground: Story = {
             </Label>
           )}
           
-          <ExtendedInput
+          <Input
             key={args.autoFocus ? 'autofocus' : 'no-autofocus'}
             id="playground-input"
             {...inputProps}
@@ -226,34 +200,6 @@ export const Default: Story = {
     docs: {
       description: {
         story: 'The default input field with basic styling and placeholder text.'
-      }
-    }
-  }
-};
-
-export const Sizes: Story = {
-  render: () => (
-    <div className="w-80 space-y-4">
-      <div className="space-y-2">
-        <Label className="text-sm">Small</Label>
-        <ExtendedInput size="sm" placeholder="Small input..." />
-      </div>
-      
-      <div className="space-y-2">
-        <Label className="text-sm">Medium (Default)</Label>
-        <ExtendedInput size="md" placeholder="Medium input..." />
-      </div>
-      
-      <div className="space-y-2">
-        <Label className="text-sm">Large</Label>
-        <ExtendedInput size="lg" placeholder="Large input..." />
-      </div>
-    </div>
-  ),
-  parameters: {
-    docs: {
-      description: {
-        story: 'Input fields in different sizes: small, medium (default), and large.'
       }
     }
   }
@@ -334,20 +280,12 @@ export const States: Story = {
         <Label className="text-sm">Required</Label>
         <Input placeholder="Required field..." required />
       </div>
-      
-      <div className="space-y-2">
-        <Label className="text-sm">Error State</Label>
-        <ExtendedInput 
-          placeholder="Error state..." 
-          error="This field is required"
-        />
-      </div>
     </div>
   ),
   parameters: {
     docs: {
       description: {
-        story: 'Input fields in different states: normal, disabled, read-only, required, and error.'
+        story: 'Input fields in different states: normal, disabled, read-only, and required.'
       }
     }
   }
@@ -358,22 +296,12 @@ export const Variants: Story = {
     <div className="w-80 space-y-4">
       <div className="space-y-2">
         <Label className="text-sm">Default</Label>
-        <ExtendedInput placeholder="Default style..." />
+        <Input placeholder="Default style..." />
       </div>
-      
-      <div className="space-y-2">
-        <Label className="text-sm">Filled</Label>
-        <ExtendedInput placeholder="Filled background..." filled />
-      </div>
-      
+
       <div className="space-y-2">
         <Label className="text-sm">Pill Shape</Label>
-        <ExtendedInput placeholder="Pill shape..." pill />
-      </div>
-      
-      <div className="space-y-2">
-        <Label className="text-sm">Filled + Pill</Label>
-        <ExtendedInput placeholder="Filled pill..." filled pill />
+        <Input placeholder="Pill shape..."  className='rounded-lg'/>
       </div>
     </div>
   ),
@@ -526,51 +454,51 @@ export const FormValidation: Story = {
       <div className="w-80 space-y-4">
         <div className="space-y-2">
           <Label htmlFor="username">Username <span className="text-destructive">*</span></Label>
-          <ExtendedInput
+          <Input
             id="username"
             value={values.username}
             onChange={(e) => handleChange('username', e.target.value)}
             placeholder="Enter username..."
-            error={errors.username}
             minLength={3}
           />
+          {errors.username && <p className="text-xs text-destructive">{errors.username}</p>}
         </div>
         
         <div className="space-y-2">
           <Label htmlFor="email">Email <span className="text-destructive">*</span></Label>
-          <ExtendedInput
+          <Input
             id="email"
             type="email"
             value={values.email}
             onChange={(e) => handleChange('email', e.target.value)}
             placeholder="Enter email..."
-            error={errors.email}
           />
+          {errors.email && <p className="text-xs text-destructive">{errors.email}</p>}
         </div>
         
         <div className="space-y-2">
           <Label htmlFor="password">Password <span className="text-destructive">*</span></Label>
-          <ExtendedInput
+          <Input
             id="password"
             type="password"
             value={values.password}
             onChange={(e) => handleChange('password', e.target.value)}
             placeholder="Enter password..."
-            error={errors.password}
             minLength={8}
           />
+          {errors.password && <p className="text-xs text-destructive">{errors.password}</p>}
         </div>
         
         <div className="space-y-2">
           <Label htmlFor="confirmPassword">Confirm Password <span className="text-destructive">*</span></Label>
-          <ExtendedInput
+          <Input
             id="confirmPassword"
             type="password"
             value={values.confirmPassword}
             onChange={(e) => handleChange('confirmPassword', e.target.value)}
             placeholder="Confirm password..."
-            error={errors.confirmPassword}
           />
+          {errors.confirmPassword && <p className="text-xs text-destructive">{errors.confirmPassword}</p>}
         </div>
         
         <div className="flex justify-between items-center pt-2">
