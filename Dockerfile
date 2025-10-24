@@ -75,7 +75,7 @@ RUN corepack enable && corepack prepare pnpm@latest --activate && \
 # Copy built application
 COPY --from=builder /app/apps/demo/.next ./apps/demo/.next
 COPY --from=builder /app/apps/demo/public ./apps/demo/public
-COPY --from=builder /app/apps/demo/next.config.js ./apps/demo/
+COPY --from=builder /app/apps/demo/next.config.ts ./apps/demo/
 
 # Copy built packages that demo depends on
 COPY --from=builder /app/packages/design-tokens/dist ./packages/design-tokens/dist
