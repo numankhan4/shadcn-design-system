@@ -24,10 +24,12 @@
     "clean": "rm -rf dist"
   },
   "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.0",
     "autoprefixer": "^10.4.21",
-    "chokidar": "^3.6.0",
+    "chokidar": "^4.0.3",
     "postcss": "^8.5.6",
-    "typescript": "^5.9.2"
+    "typescript": "^5.9.3",
+    "vite": "^7.1.12"
   },
   "keywords": [
     "design-tokens",
@@ -44,5 +46,11 @@
   "publishConfig": {
     "registry": "https://artifacts-local.i2cinc.com/repository/dd-npm-private/",
     "access": "restricted"
+  },
+  "dependencies": {
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.2",
+    "react": "19.2.0",
+    "react-dom": "19.2.0"
   }
 }

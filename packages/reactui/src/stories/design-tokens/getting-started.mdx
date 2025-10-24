@@ -1,5 +1,4 @@
 import { Meta } from '@storybook/blocks';
-import { Button } from '../../components/ui/button';
 
 <Meta title="Design Tokens/Getting Started" />
 
@@ -11,7 +10,7 @@ Design tokens are the **single source of truth** for all design decisions in Com
 
 Design tokens are platform-agnostic variables that store design decisions. They bridge the gap between design and development by providing a shared vocabulary for design properties.
 
-<div class="sb-card">
+<div className="sb-card">
 
 **Benefits:**
 - **Consistency**: Same values across all platforms
@@ -27,7 +26,7 @@ Our color system uses **HSL format** with space-separated values for maximum fle
 
 ### Core Colors
 
-<div class="sb-card-grid">
+<div className="sb-card-grid">
   <div>
     <strong>Primary</strong><br/>
     <code>--primary</code><br/>
@@ -55,7 +54,7 @@ Our color system uses **HSL format** with space-separated values for maximum fle
 
 ### Semantic Colors
 
-<div class="sb-card-grid">
+<div className="sb-card-grid">
   <div>
     <strong>Background</strong><br/>
     <code>--background</code>
@@ -66,7 +65,7 @@ Our color system uses **HSL format** with space-separated values for maximum fle
     <code>--card</code>
   </div>
   
-  <div class="sb-bg-muted">
+  <div className="sb-bg-muted">
     <strong>Muted</strong><br/>
     <code>--muted</code>
   </div>
@@ -77,27 +76,27 @@ Our color system uses **HSL format** with space-separated values for maximum fle
 Consistent spacing using a **modular scale** based on `0.25rem` (4px) increments:
 
 <div>
-  <div class="sb-token-display">
+  <div className="sb-token-display">
     <div></div>
     <code>space-1</code> <span>4px</span>
   </div>
-  <div class="sb-token-display">
+  <div className="sb-token-display">
     <div></div>
     <code>space-2</code> <span>8px</span>
   </div>
-  <div class="sb-token-display">
+  <div className="sb-token-display">
     <div></div>
     <code>space-3</code> <span>12px</span>
   </div>
-  <div class="sb-token-display">
+  <div className="sb-token-display">
     <div></div>
     <code>space-4</code> <span>16px</span>
   </div>
-  <div class="sb-token-display">
+  <div className="sb-token-display">
     <div></div>
     <code>space-6</code> <span>24px</span>
   </div>
-  <div class="sb-token-display">
+  <div className="sb-token-display">
     <div></div>
     <code>space-8</code> <span>32px</span>
   </div>
@@ -149,7 +148,7 @@ Consistent typography using system font stacks for optimal performance:
 ```jsx
 
 // Use via Tailwind utility classes
-<div class="bg-primary text-primary-foreground p-4 rounded-md">
+<div className="bg-primary text-primary-foreground p-4 rounded-md">
   Styled with design tokens
 </div>
 ```
@@ -208,7 +207,7 @@ Design tokens are automatically processed during build:
 3. **Validation** → Ensures consistency and catches errors
 4. **Output** → Ready-to-use tokens in multiple formats
 
-<div class="sb-bg-muted">
+<div className="sb-bg-muted">
   <strong>Hot Reload:</strong> Changes to design tokens automatically regenerate CSS and trigger component updates during development.
 </div>
 
