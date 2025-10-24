@@ -1,24 +1,24 @@
-import { lucideIcons } from "./lucide-icons";
-import { allLucideIcons } from "./generated-lucide-icons";
+// import { lucideIcons } from "./lucide-icons";
+// import { allLucideIcons } from "./generated-lucide-icons";
 // Import Icon component from LucideIcon.tsx
-import { C4Icon } from "./LucideIcon";
-export type { IconProps } from "./LucideIcon";
+// import { C4Icon } from "./LucideIcon";
+// export type { IconProps } from "./LucideIcon";
 
 
-export const icons = {
-  ...lucideIcons,
-  ...allLucideIcons,
-} as const;
+// export const icons = {
+//   ...lucideIcons,
+//   ...allLucideIcons,
+// } as const;
 
-type IconMap = typeof icons;
+// type IconMap = typeof icons;
 
-export type IconName = keyof IconMap;
+// export type IconName = keyof IconMap;
 
-export const getIcon = (name: IconName) => icons[name];
+// export const getIcon = (name: IconName) => icons[name];
 
 // C4Icon
 
-export { C4Icon }
+// export { C4Icon }
 
 // All lucide and custom icons
 export * from "lucide-react";
