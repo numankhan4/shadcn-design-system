@@ -32,10 +32,7 @@ function pathsToIconNode(paths) {
     "path",
     {
       "d": pathData,
-      "stroke": "#000823",
-      "stroke-width": "1.5",
-      "stroke-linecap": "round",
-      "stroke-linejoin": "round"
+      "key": `path-${index}`,
     }
   ]);
 }
@@ -47,7 +44,7 @@ function pathsToIconNode(paths) {
  * @returns {string} TypeScript file content
  */
 function generateIconFileContent(iconName, paths) {
-  const componentName = toPascalCase(iconName);
+  const componentName = toPascalCase(iconName)+"Icon";
   const iconNodes = pathsToIconNode(paths);
   
   const iconNodesString = JSON.stringify(iconNodes, null, 2)
@@ -92,7 +89,7 @@ async function generateIconFiles() {
     for (const iconData of lucideData.icons) {
       if (iconData.paths && iconData.paths.length > 0) {
         const componentName = toPascalCase(iconData.name);
-        const fileName = `${componentName}.tsx`;
+        const fileName = `${componentName}Icon.tsx`;
         const filePath = path.join(OUTPUT_DIR, fileName);
         
         const fileContent = generateIconFileContent(iconData.name, iconData.paths);
@@ -112,8 +109,9 @@ async function generateIconFiles() {
     const indexExports = lucideData.icons
       .filter(iconData => iconData.paths && iconData.paths.length > 0)
       .map(iconData => {
-        const componentName = toPascalCase(iconData.name);
-        return `export { ${componentName} } from './${componentName}';`;
+        const componentName = toPascalCase(iconData.name) + "Icon";
+        const fileName = toPascalCase(iconData.name) + "Icon";
+        return `export { ${componentName} } from './${fileName}';`;
       })
       .join('\n');
     
@@ -126,8 +124,9 @@ ${indexExports}
 ${lucideData.icons
   .filter(iconData => iconData.paths && iconData.paths.length > 0)
   .map(iconData => {
-    const componentName = toPascalCase(iconData.name);
-    return `import { ${componentName} } from './${componentName}';`;
+    const componentName = toPascalCase(iconData.name) + "Icon";
+    const fileName = toPascalCase(iconData.name) + "Icon";
+    return `import { ${componentName} } from './${fileName}';`;
   })
   .join('\n')}
 
@@ -135,7 +134,7 @@ export const allCustomLucideIcons = {
 ${lucideData.icons
   .filter(iconData => iconData.paths && iconData.paths.length > 0)
   .map(iconData => {
-    const componentName = toPascalCase(iconData.name);
+    const componentName = toPascalCase(iconData.name) + "Icon";
     return `  ${componentName},`;
   })
   .join('\n')}
