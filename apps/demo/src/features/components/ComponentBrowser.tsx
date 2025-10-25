@@ -151,13 +151,114 @@ const componentData: ComponentInfo[] = [
   {
     name: 'Badge',
     category: 'Display',
-    description: 'Small status indicator or label',
+    description: 'Small status indicator or label with multiple variants and interactive options',
     component: Badge,
     examples: [
-      { name: 'Default', props: { variant: 'default' }, children: 'Default' },
-      { name: 'Secondary', props: { variant: 'secondary' }, children: 'Secondary' },
-      { name: 'Destructive', props: { variant: 'destructive' }, children: 'Destructive' },
-      { name: 'Outline', props: { variant: 'outline' }, children: 'Outline' },
+      { 
+        name: 'Default', 
+        props: {}, 
+        children: 'Default' 
+      },
+      { 
+        name: 'Secondary', 
+        props: { variant: 'secondary' }, 
+        children: 'Secondary' 
+      },
+      { 
+        name: 'Destructive', 
+        props: { variant: 'destructive' }, 
+        children: 'Destructive' 
+      },
+      { 
+        name: 'Outline', 
+        props: { variant: 'outline' }, 
+        children: 'Outline' 
+      },
+      {
+        name: 'All Variants',
+        props: {},
+        children: (
+          <div className="flex flex-wrap gap-2">
+            <Badge>Default</Badge>
+            <Badge variant="secondary">Secondary</Badge>
+            <Badge variant="destructive">Destructive</Badge>
+            <Badge variant="outline">Outline</Badge>
+          </div>
+        )
+      },
+      {
+        name: 'With Icons',
+        props: {},
+        children: (
+          <div className="flex flex-wrap gap-2">
+            <Badge>
+              <svg className="w-3 h-3 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+              </svg>
+              Verified
+            </Badge>
+            <Badge variant="secondary">
+              New
+              <svg className="w-3 h-3 ml-1" fill="currentColor" viewBox="0 0 20 20">
+                <path fillRule="evenodd" d="M12.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-2.293-2.293a1 1 0 010-1.414z" clipRule="evenodd" />
+              </svg>
+            </Badge>
+          </div>
+        )
+      },
+      {
+        name: 'Interactive',
+        props: {},
+        children: (
+          <div className="flex flex-wrap gap-2">
+            <Badge
+              className="cursor-pointer hover:opacity-80 transition-opacity"
+              onClick={() => alert('Clickable badge clicked!')}
+              role="button"
+            >
+              Clickable
+            </Badge>
+            <Badge
+              variant="secondary"
+              className="cursor-pointer hover:opacity-80 transition-opacity"
+              onClick={() => alert('Filter clicked!')}
+              role="button"
+            >
+              Filter
+            </Badge>
+          </div>
+        )
+      },
+      {
+        name: 'Status Badges',
+        props: {},
+        children: (
+          <div className="flex flex-wrap gap-2">
+            <Badge className="border-transparent bg-green-500 text-white hover:bg-green-600">Active</Badge>
+            <Badge className="border-transparent bg-yellow-500 text-white hover:bg-yellow-600">Pending</Badge>
+            <Badge variant="destructive">Inactive</Badge>
+            <Badge variant="secondary">Draft</Badge>
+          </div>
+        )
+      },
+      {
+        name: 'Shapes and Sizes',
+        props: {},
+        children: (
+          <div className="space-y-2">
+            <div className="flex items-center gap-2">
+              <Badge className="text-xs px-2 py-0.5">Small</Badge>
+              <Badge className="text-xs px-2.5 py-0.5">Default</Badge>
+              <Badge className="text-sm px-3 py-1">Large</Badge>
+            </div>
+            <div className="flex items-center gap-2">
+              <Badge className="rounded-sm">Square</Badge>
+              <Badge className="rounded-md">Rounded</Badge>
+              <Badge className="rounded-full">Pill</Badge>
+            </div>
+          </div>
+        )
+      }
     ]
   },
   {
