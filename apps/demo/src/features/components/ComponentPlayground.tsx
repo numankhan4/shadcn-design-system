@@ -9,6 +9,7 @@ import {
   Accordion, AccordionContent, AccordionItem, AccordionTrigger,
   DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuPortal, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuShortcut, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger, DropdownMenuTrigger, DropdownMenuCheckboxItem,
   Checkbox,
+  ContextMenu, ContextMenuCheckboxItem, ContextMenuContent, ContextMenuItem, ContextMenuLabel, ContextMenuRadioGroup, ContextMenuRadioItem, ContextMenuSeparator, ContextMenuShortcut, ContextMenuSub, ContextMenuSubContent, ContextMenuSubTrigger, ContextMenuTrigger,
 } from '@c4/reactui';
 import { CodeBlock } from '../../shared/components';
 import { generateComponentCode } from '../../shared/utils/helpers';
@@ -26,6 +27,8 @@ import { InteractiveDropdownMenu } from './InteractiveDropdownMenu/InteractiveDr
 import { generateDropdownMenuCode } from './InteractiveDropdownMenu/generateDropdownMenuCode';
 import { InteractiveCheckbox } from './InteractiveCheckbox/InteractiveCheckbox';
 import { generateCheckboxCode } from './InteractiveCheckbox/generateCheckboxCode';
+import { InteractiveContextMenu } from './InteractiveContextMenu/InteractiveContextMenu';
+import { generateContextMenuCode } from './InteractiveContextMenu/generateContextMenuCode';
 
 interface PropControl {
   name: string;
@@ -338,6 +341,47 @@ const playgroundConfigs: PlaygroundConfig[] = [
         description: 'Show or hide the description'
       }
     ]
+  },
+  {
+    name: 'ContextMenu',
+    component: ContextMenu,
+    children: false,
+    props: [
+      {
+        name: 'variant',
+        type: 'select',
+        options: ['default', 'withShortcuts', 'withSubmenu', 'withCheckboxes', 'withRadioGroup'],
+        defaultValue: 'default',
+        description: 'The variant of the context menu'
+      },
+      {
+        name: 'disabled',
+        type: 'boolean',
+        defaultValue: false,
+        description: 'Whether the context menu is disabled'
+      },
+      // {
+      //   name: 'triggerWidth',
+      //   type: 'select',
+      //   options: ['w-[200px]', 'w-[300px]', 'w-[400px]'],
+      //   defaultValue: 'w-[300px]',
+      //   description: 'Width of the trigger area'
+      // },
+      // {
+      //   name: 'triggerHeight',
+      //   type: 'select',
+      //   options: ['h-[100px]', 'h-[150px]', 'h-[200px]'],
+      //   defaultValue: 'h-[150px]',
+      //   description: 'Height of the trigger area'
+      // },
+      // {
+      //   name: 'contentWidth',
+      //   type: 'select',
+      //   options: ['w-32', 'w-48', 'w-64'],
+      //   defaultValue: 'w-32',
+      //   description: 'Width of the context menu content'
+      // }
+    ]
   }
 
 ];
@@ -496,7 +540,7 @@ export function ComponentPlayground() {
             <div className="border border-gray-200 dark:border-gray-700 rounded-lg p-8 bg-white dark:bg-gray-800">
               <div className="flex items-center justify-center">
                 {
-                  selectedConfig?.name !== "InputOTP" && selectedConfig?.name !== "AlertDialog" && selectedConfig?.name !== "Avatar" && selectedConfig?.name !== "AvatarGroup" && selectedConfig?.name !== "Accordion" && selectedConfig?.name !== "DropdownMenu" &&
+                  selectedConfig?.name !== "InputOTP" && selectedConfig?.name !== "AlertDialog" && selectedConfig?.name !== "Avatar" && selectedConfig?.name !== "AvatarGroup" && selectedConfig?.name !== "Accordion" && selectedConfig?.name !== "DropdownMenu" && selectedConfig?.name !== "Checkbox" && selectedConfig?.name !== "ContextMenu" &&
                   <Component {...propValues}>
                     {selectedConfig.children && childrenText}
                   </Component>
@@ -540,6 +584,12 @@ export function ComponentPlayground() {
                 }
                 {selectedConfig?.name === "Checkbox" &&
                   <InteractiveCheckbox
+                    propValues={propValues}
+                    childrenText={childrenText}
+                  />
+                }
+                {selectedConfig?.name === "ContextMenu" &&
+                  <InteractiveContextMenu
                     propValues={propValues}
                     childrenText={childrenText}
                   />
@@ -603,7 +653,14 @@ export function ComponentPlayground() {
               />
             }
             {
-              selectedConfig.name !== "InputOTP" && selectedConfig.name !== "AlertDialog" && selectedConfig.name !== "Avatar" && selectedConfig.name !== "AvatarGroup" && selectedConfig.name !== "Accordion" && selectedConfig.name !== "DropdownMenu" && selectedConfig.name !== "Checkbox" &&
+              selectedConfig.name === "ContextMenu" && <CodeBlock
+                code={generateContextMenuCode(propValues)}
+                title={`${selectedConfig.name} Component`}
+                showCopy={true}
+              />
+            }
+            {
+              selectedConfig.name !== "InputOTP" && selectedConfig.name !== "AlertDialog" && selectedConfig.name !== "Avatar" && selectedConfig.name !== "AvatarGroup" && selectedConfig.name !== "Accordion" && selectedConfig.name !== "DropdownMenu" && selectedConfig.name !== "Checkbox" && selectedConfig.name !== "ContextMenu" &&
               <CodeBlock
                 code={selectedConfig.children && childrenText ?
                   `<${selectedConfig.name}${Object.entries(propValues).filter(([_, value]) => value !== undefined && value !== '').map(([key, value]) =>
