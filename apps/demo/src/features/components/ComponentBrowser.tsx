@@ -21,6 +21,15 @@ import {
   Alert,
   AlertDescription,
   AlertTitle,
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
   Avatar,
   AvatarFallback,
   AvatarImage,
@@ -141,6 +150,62 @@ const componentData: ComponentInfo[] = [
             <AlertDescription>
               Your session has expired. Please log in again.
             </AlertDescription>
+          </>
+        )
+      }
+    ]
+  },
+  {
+    name: 'AlertDialog',
+    category: 'Feedback',
+    description: 'Modal dialog for critical confirmations and destructive actions',
+    component: AlertDialog,
+    examples: [
+      {
+        name: 'Confirmation',
+        props: {},
+        children: (
+          <>
+            <AlertDialogTrigger asChild>
+              <Button variant="destructive">Delete Account</Button>
+            </AlertDialogTrigger>
+            <AlertDialogContent>
+              <AlertDialogHeader>
+                <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+                <AlertDialogDescription>
+                  This action cannot be undone. This will permanently delete your account
+                  and remove your data from our servers.
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+              <AlertDialogFooter>
+                <AlertDialogCancel>Cancel</AlertDialogCancel>
+                <AlertDialogAction>Continue</AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </>
+        )
+      },
+      {
+        name: 'Warning',
+        props: {},
+        children: (
+          <>
+            <AlertDialogTrigger asChild>
+              <Button variant="outline">Clear Data</Button>
+            </AlertDialogTrigger>
+            <AlertDialogContent>
+              <AlertDialogHeader>
+                <AlertDialogTitle>Clear all data?</AlertDialogTitle>
+                <AlertDialogDescription>
+                  This will remove all your saved preferences and data.
+                  This action cannot be undone.
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+              <AlertDialogFooter>
+                <AlertDialogCancel>Cancel</AlertDialogCancel>
+                <AlertDialogAction>Clear Data</AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
           </>
         )
       }
