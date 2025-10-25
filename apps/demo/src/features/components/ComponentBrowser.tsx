@@ -613,9 +613,53 @@ const componentData: ComponentInfo[] = [
     description: 'Checkbox for selecting multiple options',
     component: Checkbox,
     examples: [
-      { name: 'Default', props: {} },
-      { name: 'Checked', props: { defaultChecked: true } },
-      { name: 'Disabled', props: { disabled: true } },
+      { 
+        name: 'Default', 
+        props: {} 
+      },
+      { 
+        name: 'With Text', 
+        props: {}, 
+        children: (
+          <div className="flex items-center space-x-2">
+            <Checkbox id="terms" />
+            <Label
+              htmlFor="terms"
+              className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+            >
+              Accept terms and conditions
+            </Label>
+          </div>
+        )
+      },
+      { 
+        name: 'Disabled', 
+        props: { disabled: true } 
+      },
+      { 
+        name: 'Indeterminate', 
+        props: { checked: 'indeterminate' as any } 
+      },
+      { 
+        name: 'With Description', 
+        props: {}, 
+        children: (
+          <div className="items-top flex space-x-2">
+            <Checkbox id="terms1" />
+            <div className="grid gap-1.5 leading-none">
+              <Label
+                htmlFor="terms1"
+                className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+              >
+                Accept terms and conditions
+              </Label>
+              <p className="text-xs text-muted-foreground">
+                You agree to our Terms of Service and Privacy Policy.
+              </p>
+            </div>
+          </div>
+        )
+      }
     ]
   },
   {
