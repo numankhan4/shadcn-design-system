@@ -5,6 +5,7 @@ import {
   Button, Input, Label, Switch, Select, SelectContent, SelectItem, SelectTrigger, SelectValue, Separator, InputOTP,
   Alert, AlertDescription, AlertTitle,
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger,
+  Avatar, AvatarFallback, AvatarImage,
 } from '@c4/reactui';
 import { CodeBlock } from '../../shared/components';
 import { generateComponentCode } from '../../shared/utils/helpers';
@@ -12,6 +13,8 @@ import { InteractiveInputOTP } from './InteractiveInputOTP/InteractiveInputOTP';
 import { interactiveInputOTPCodeString } from './InteractiveInputOTP/InteractiveInputOTPCodeString';
 import { InteractiveAlertDialog } from './InteractiveAlertDialog/InteractiveAlertDialog';
 import { interactiveAlertDialogCodeString } from './InteractiveAlertDialog/InteractiveAlertDialogCodeString';
+import { InteractiveAvatar } from './InteractiveAvatar/InteractiveAvatar';
+import { interactiveAvatarCodeString } from './InteractiveAvatar/InteractiveAvatarCodeString';
 
 interface PropControl {
   name: string;
@@ -149,6 +152,21 @@ const playgroundConfigs: PlaygroundConfig[] = [
         type: 'boolean',
         defaultValue: false,
         description: 'Whether the trigger button is disabled'
+      }
+    ]
+  },
+  {
+    name: 'Avatar',
+    component: Avatar,
+    children: true,
+    defaultChildren: 'CN',
+    props: [
+      {
+        name: 'size',
+        type: 'select',
+        options: ['xs', 'sm', 'md', 'lg', 'xl'],
+        defaultValue: 'md',
+        description: 'Size of the avatar'
       }
     ]
   }
@@ -309,7 +327,7 @@ export function ComponentPlayground() {
             <div className="border border-gray-200 dark:border-gray-700 rounded-lg p-8 bg-white dark:bg-gray-800">
               <div className="flex items-center justify-center">
                 {
-                  selectedConfig?.name !== "InputOTP" && selectedConfig?.name !== "AlertDialog" &&
+                  selectedConfig?.name !== "InputOTP" && selectedConfig?.name !== "AlertDialog" && selectedConfig?.name !== "Avatar" &&
                   <Component {...propValues}>
                     {selectedConfig.children && childrenText}
                   </Component>
@@ -323,6 +341,12 @@ export function ComponentPlayground() {
                 }
                 {selectedConfig?.name === "AlertDialog" &&
                   <InteractiveAlertDialog
+                    propValues={propValues}
+                    childrenText={childrenText}
+                  />
+                }
+                {selectedConfig?.name === "Avatar" &&
+                  <InteractiveAvatar
                     propValues={propValues}
                     childrenText={childrenText}
                   />
@@ -351,7 +375,14 @@ export function ComponentPlayground() {
               />
             }
             {
-              selectedConfig.name !== "InputOTP" && selectedConfig.name !== "AlertDialog" &&
+              selectedConfig.name === "Avatar" && <CodeBlock
+                code={interactiveAvatarCodeString({ propValues, childrenText })}
+                title={`${selectedConfig.name} Component`}
+                showCopy={true}
+              />
+            }
+            {
+              selectedConfig.name !== "InputOTP" && selectedConfig.name !== "AlertDialog" && selectedConfig.name !== "Avatar" &&
               <CodeBlock
                 code={selectedConfig.children && childrenText ?
                   `<${selectedConfig.name}${Object.entries(propValues).filter(([_, value]) => value !== undefined && value !== '').map(([key, value]) =>
