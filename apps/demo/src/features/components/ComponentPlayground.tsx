@@ -3,11 +3,14 @@
 import { useState } from 'react';
 import {
   Button, Input, Label, Switch, Select, SelectContent, SelectItem, SelectTrigger, SelectValue, Separator, InputOTP,
+  Avatar, AvatarFallback, AvatarImage,
 } from '@c4/reactui';
 import { CodeBlock } from '../../shared/components';
 import { generateComponentCode } from '../../shared/utils/helpers';
 import { InteractiveInputOTP } from './InteractiveInputOTP/InteractiveInputOTP';
 import { interactiveInputOTPCodeString } from './InteractiveInputOTP/InteractiveInputOTPCodeString';
+import { InteractiveAvatar } from './InteractiveAvatar/InteractiveAvatar';
+import { interactiveAvatarCodeString } from './InteractiveAvatar/InteractiveAvatarCodeString';
 
 interface PropControl {
   name: string;
@@ -102,6 +105,21 @@ const playgroundConfigs: PlaygroundConfig[] = [
         defaultValue: false,
         description: 'Whether the InputOTP is disabled'
       },
+    ]
+  },
+  {
+    name: 'Avatar',
+    component: Avatar,
+    children: true,
+    defaultChildren: 'CN',
+    props: [
+      {
+        name: 'size',
+        type: 'select',
+        options: ['xs', 'sm', 'md', 'lg', 'xl'],
+        defaultValue: 'md',
+        description: 'Size of the avatar'
+      }
     ]
   }
 
@@ -261,7 +279,7 @@ export function ComponentPlayground() {
             <div className="border border-gray-200 dark:border-gray-700 rounded-lg p-8 bg-white dark:bg-gray-800">
               <div className="flex items-center justify-center">
                 {
-                  selectedConfig?.name !== "InputOTP" &&
+                  selectedConfig?.name !== "InputOTP" && selectedConfig?.name !== "Avatar" &&
                   <Component {...propValues}>
                     {selectedConfig.children && childrenText}
                   </Component>
@@ -271,6 +289,12 @@ export function ComponentPlayground() {
                     value={value}
                     setValue={setValue}
                     propValues={propValues}
+                  />
+                }
+                {selectedConfig?.name === "Avatar" &&
+                  <InteractiveAvatar
+                    propValues={propValues}
+                    childrenText={childrenText}
                   />
                 }
               </div>
@@ -290,7 +314,14 @@ export function ComponentPlayground() {
               />
             }
             {
-              selectedConfig.name !== "InputOTP" &&
+              selectedConfig.name === "Avatar" && <CodeBlock
+                code={interactiveAvatarCodeString({ propValues, childrenText })}
+                title={`${selectedConfig.name} Component`}
+                showCopy={true}
+              />
+            }
+            {
+              selectedConfig.name !== "InputOTP" && selectedConfig.name !== "Avatar" &&
               <CodeBlock
                 code={selectedConfig.children && childrenText ?
                   `<${selectedConfig.name}${Object.entries(propValues).filter(([_, value]) => value !== undefined && value !== '').map(([key, value]) =>
