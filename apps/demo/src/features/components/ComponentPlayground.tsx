@@ -15,7 +15,7 @@ interface PropControl {
   type: 'string' | 'boolean' | 'select' | 'number';
   defaultValue?: any;
   options?: string[];
-  description?: string;
+  description?: string; 
 }
 
 interface PlaygroundConfig {
