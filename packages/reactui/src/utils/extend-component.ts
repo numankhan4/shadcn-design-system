@@ -1,14 +1,13 @@
 import * as React from "react";
-
 import {ClassProp} from "class-variance-authority/types";
 import {cn} from "./cn";
 
 /**
- * Generic higher-order component wrapper
+ * Generic higher-order component wrapper (future-safe)
  */
 export function extendComponent<
     T extends React.ElementType,
-    P extends Record<string, unknown> = Record<string, never>
+    P extends object = {}
 >(
     Component: T,
     render: (
@@ -25,10 +24,10 @@ export function extendComponent<
         ? R
         : unknown;
 
-    const forward: React.ForwardRefRenderFunction<RefType, React.PropsWithoutRef<Props>> = (
-        props,
-        ref
-    ) => render(props as Props, ref);
+    const forward: React.ForwardRefRenderFunction<
+        RefType,
+        React.PropsWithoutRef<Props>
+    > = (props, ref) => render(props as Props, ref);
 
     const ExtendedComponent = React.forwardRef(forward);
 
@@ -42,15 +41,15 @@ export function extendComponent<
 }
 
 /**
- * Merge two CVA functions together
+ * Merge two CVA functions together (safe + typed)
  */
 export function mergeVariants<
     T extends (props?: ClassProp | undefined) => string,
     U extends (props?: ClassProp | undefined) => string
 >(base: T, extension: U) {
     return (props?: Parameters<T>[0] & Parameters<U>[0]): string => {
-        const baseClass = base(props as Parameters<T>[0]);
-        const extraClass = extension(props as Parameters<U>[0]);
+        const baseClass = base?.(props as Parameters<T>[0]);
+        const extraClass = extension?.(props as Parameters<U>[0]);
         return cn(baseClass, extraClass);
     };
 }
@@ -85,14 +84,21 @@ export function autoExtractVariants<T extends React.ElementType>(
     const componentWithVariants = Component as unknown as ComponentWithVariants;
     if (componentWithVariants.__variants) return componentWithVariants.__variants;
 
-    const checkObject = (obj: unknown): ((props?: Record<string, unknown>) => string) | undefined => {
+    const isVariantFn = (
+        fn: unknown
+    ): fn is (props?: Record<string, unknown>) => string =>
+        typeof fn === "function";
+
+    const checkObject = (
+        obj: unknown
+    ): ((props?: Record<string, unknown>) => string) | undefined => {
         if (!obj || typeof obj !== "object") return undefined;
         const objRecord = obj as Record<string, unknown>;
         for (const key of Object.keys(objRecord)) {
             const value = objRecord[key];
-            if (typeof value === "function" && hintKeys.some(h => key.toLowerCase().includes(h.toLowerCase()))) {
-                componentWithVariants.__variants = value as (props?: Record<string, unknown>) => string;
-                return value as (props?: Record<string, unknown>) => string;
+            if (isVariantFn(value) && hintKeys.some(h => key.toLowerCase().includes(h.toLowerCase()))) {
+                componentWithVariants.__variants = value;
+                return value;
             }
             if (typeof value === "object" && value !== null) {
                 const nested = checkObject(value);
@@ -102,32 +108,20 @@ export function autoExtractVariants<T extends React.ElementType>(
         return undefined;
     };
 
-    // Try common spots: component props, prototype, render, etc.
-    const componentRecord = Component as unknown as Record<string, unknown>;
     const found =
         checkObject(Component) ||
-        checkObject(componentRecord.prototype) ||
-        checkObject(componentRecord.render);
+        checkObject((Component as any).prototype) ||
+        checkObject((Component as any).render);
 
-    if (found) return found;
-
-    return undefined;
+    return found;
 }
-
-type ExtendedComponentWithVariants = {
-    baseVariants?: (props?: Record<string, unknown>) => string;
-    extraVariants?: (props?: Record<string, unknown>) => string;
-    variants?: (props?: Record<string, unknown>) => string;
-    fieldVariants?: (props?: Record<string, unknown>) => string;
-};
 
 /**
  * Create an extended component with automatic variant exposure
- * This utility automatically attaches variants as static properties
  */
 export function createExtendedComponent<
     T extends React.ElementType,
-    P extends Record<string, unknown> = Record<string, never>
+    P extends object = {}
 >(config: {
     baseComponent: T;
     baseVariants?: (props?: Record<string, unknown>) => string;
@@ -144,20 +138,20 @@ export function createExtendedComponent<
 }) {
     const {baseComponent, baseVariants, extraVariants, mergedVariants, render} = config;
 
-    // Create the extended component
     const ExtendedComponent = extendComponent<T, P>(baseComponent, render);
-    const extendedWithVariants = ExtendedComponent as typeof ExtendedComponent & ExtendedComponentWithVariants;
 
-    // Attach variants as static properties for easy access
-    if (baseVariants) {
-        extendedWithVariants.baseVariants = baseVariants;
-    }
-    if (extraVariants) {
-        extendedWithVariants.extraVariants = extraVariants;
-    }
+    const extendedWithVariants = ExtendedComponent as typeof ExtendedComponent & {
+        baseVariants?: typeof baseVariants;
+        extraVariants?: typeof extraVariants;
+        variants?: typeof mergedVariants;
+        fieldVariants?: typeof mergedVariants;
+    };
+
+    if (baseVariants) extendedWithVariants.baseVariants = baseVariants;
+    if (extraVariants) extendedWithVariants.extraVariants = extraVariants;
     if (mergedVariants) {
         extendedWithVariants.variants = mergedVariants;
-        extendedWithVariants.fieldVariants = mergedVariants; // Common alias
+        extendedWithVariants.fieldVariants = mergedVariants;
     }
 
     return extendedWithVariants;
@@ -165,7 +159,6 @@ export function createExtendedComponent<
 
 /**
  * Helper to create a variant exports object
- * Usage: const exports = createVariantExports({ baseVariants, extraVariants, mergedVariants });
  */
 export function createVariantExports<
     B extends (props?: Record<string, unknown>) => string,
@@ -180,6 +173,6 @@ export function createVariantExports<
         baseVariants: config.baseVariants,
         extraVariants: config.extraVariants,
         variants: config.mergedVariants,
-        fieldVariants: config.mergedVariants
+        fieldVariants: config.mergedVariants,
     };
 }
