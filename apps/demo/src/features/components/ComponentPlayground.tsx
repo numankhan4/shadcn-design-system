@@ -37,6 +37,8 @@ import { InteractiveCard } from './InteractiveCard/InteractiveCard';
 import { generateCardCode } from './InteractiveCard/generateCardCode';
 import { InteractiveSelect } from './InteractiveSelect/InteractiveSelect';
 import { generateSelectCode } from './InteractiveSelect/generateSelectCode';
+import { InteractiveTextarea } from './InteractiveTextarea/InteractiveTextarea';
+import { generateTextareaCode } from './InteractiveTextarea/generateTextareaCode';
 
 interface PropControl {
   name: string;
@@ -565,6 +567,51 @@ const playgroundConfigs: PlaygroundConfig[] = [
       //   description: 'Default selected value'
       // }
     ]
+  },
+  {
+    name: 'Textarea',
+    component: InteractiveTextarea,
+    children: false,
+    props: [
+      {
+        name: 'variant',
+        type: 'select',
+        options: ['default', 'disabled', 'withError', 'withCharacterCount', 'autoResize', 'withLabel'],
+        defaultValue: 'default',
+        description: 'Textarea variant with different behaviors and styling'
+      },
+      {
+        name: 'placeholder',
+        type: 'string',
+        defaultValue: 'Type your message here.',
+        description: 'Placeholder text displayed when textarea is empty'
+      },
+      {
+        name: 'disabled',
+        type: 'boolean',
+        defaultValue: false,
+        description: 'Disable the textarea component'
+      },
+      {
+        name: 'rows',
+        type: 'number',
+        defaultValue: 4,
+        description: 'Number of visible text lines'
+      },
+      {
+        name: 'maxLength',
+        type: 'number',
+        defaultValue: 100,
+        description: 'Maximum character count (used with withCharacterCount variant)'
+      },
+      {
+        name: 'resize',
+        type: 'select',
+        options: ['none', 'vertical', 'horizontal', 'both'],
+        defaultValue: 'vertical',
+        description: 'Resize behavior of the textarea'
+      }
+    ]
   }
 
 ];
@@ -801,6 +848,16 @@ export function ComponentPlayground() {
                     defaultValue={propValues.defaultValue}
                   />
                 }
+                {selectedConfig?.name === "Textarea" &&
+                  <InteractiveTextarea
+                    variant={propValues.variant}
+                    placeholder={propValues.placeholder}
+                    disabled={propValues.disabled}
+                    rows={propValues.rows}
+                    maxLength={propValues.maxLength}
+                    resize={propValues.resize}
+                  />
+                }
               </div>
             </div>
           </div>
@@ -897,7 +954,21 @@ export function ComponentPlayground() {
               />
             }
             {
-              selectedConfig.name !== "InputOTP" && selectedConfig.name !== "AlertDialog" && selectedConfig.name !== "Avatar" && selectedConfig.name !== "AvatarGroup" && selectedConfig.name !== "Accordion" && selectedConfig.name !== "DropdownMenu" && selectedConfig.name !== "Checkbox" && selectedConfig.name !== "ContextMenu" && selectedConfig.name !== "Badge" && selectedConfig.name !== "Card" && selectedConfig.name !== "Select" &&
+              selectedConfig.name === "Textarea" && <CodeBlock
+                code={generateTextareaCode({
+                  variant: propValues.variant,
+                  placeholder: propValues.placeholder,
+                  disabled: propValues.disabled,
+                  rows: propValues.rows,
+                  maxLength: propValues.maxLength,
+                  resize: propValues.resize
+                })}
+                title={`${selectedConfig.name} Component`}
+                showCopy={true}
+              />
+            }
+            {
+              selectedConfig.name !== "InputOTP" && selectedConfig.name !== "AlertDialog" && selectedConfig.name !== "Avatar" && selectedConfig.name !== "AvatarGroup" && selectedConfig.name !== "Accordion" && selectedConfig.name !== "DropdownMenu" && selectedConfig.name !== "Checkbox" && selectedConfig.name !== "ContextMenu" && selectedConfig.name !== "Badge" && selectedConfig.name !== "Card" && selectedConfig.name !== "Select" && selectedConfig.name !== "Textarea" &&
               <CodeBlock
                 code={selectedConfig.children && childrenText ?
                   `<${selectedConfig.name}${Object.entries(propValues).filter(([_, value]) => value !== undefined && value !== '').map(([key, value]) =>

@@ -11,6 +11,8 @@ import * as ReactUI from '@c4/reactui';
 import {
   Button,
   Input,
+  Textarea,
+  Label,
   Select,
   SelectContent,
   SelectItem,
@@ -81,7 +83,6 @@ import {
   Checkbox,
   RadioGroup,
   RadioGroupItem,
-  Label,
   Tabs,
   TabsContent,
   TabsList,
@@ -272,6 +273,56 @@ const componentData: ComponentInfo[] = [
               <SelectItem value="option2">Option 2</SelectItem>
             </SelectContent>
           </Select>
+        )
+      }
+    ]
+  },
+  {
+    name: 'Textarea',
+    category: 'Input',
+    description: 'Multi-line text input with various configurations and states',
+    component: Textarea,
+    examples: [
+      {
+        name: 'Default',
+        props: { placeholder: 'Type your message here.' },
+        children: null
+      },
+      {
+        name: 'Disabled',
+        props: { disabled: true, placeholder: 'Type your message here.' },
+        children: null
+      },
+      {
+        name: 'With Error',
+        props: {},
+        children: (
+          <div className="grid w-full gap-1.5">
+            <Label htmlFor="feedback">Feedback</Label>
+            <Textarea 
+              id="feedback" 
+              placeholder="Type your message here."
+              className="border-red-500 focus-visible:ring-red-500" 
+            />
+            <p className="text-sm text-red-500">This field is required.</p>
+          </div>
+        )
+      },
+      {
+        name: 'With Label',
+        props: {},
+        children: (
+          <div className="grid w-full gap-1.5">
+            <Label htmlFor="message">Your message</Label>
+            <Textarea 
+              id="message" 
+              placeholder="Type your message here."
+              aria-describedby="message-desc" 
+            />
+            <p id="message-desc" className="text-sm text-slate-500">
+              Please keep your message concise and relevant.
+            </p>
+          </div>
         )
       }
     ]
@@ -1375,12 +1426,12 @@ function ExampleCard({ component, example }: ExampleCardProps) {
           </h4>
         </div>
         <div className="flex items-center justify-center py-4">
-          {component.name === 'Card' || component.name === 'Select' ? (
+          {(component.name === 'Card' || component.name === 'Select') ? (
+            example.children
+          ) : example.children ? (
             example.children
           ) : (
-            <Component {...example.props}>
-              {example.children}
-            </Component>
+            <Component {...example.props} />
           )}
         </div>
       </div>
