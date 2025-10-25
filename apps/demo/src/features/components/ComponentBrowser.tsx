@@ -40,6 +40,21 @@ import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuPortal,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuSeparator,
+  DropdownMenuShortcut,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
+  DropdownMenuTrigger,
+  DropdownMenuCheckboxItem,
   Progress,
   Switch,
   Checkbox,
@@ -54,7 +69,7 @@ import {
   Slider
 } from '@c4/reactui';
 
-import { ChevronRight, Settings, Users } from 'lucide-react';
+import { ChevronRight, Settings, Users, Search, Plus, UserPlus, Mail, PlusCircle, MoreHorizontal } from 'lucide-react';
 
 interface ComponentInfo {
   name: string;
@@ -405,6 +420,166 @@ const componentData: ComponentInfo[] = [
               </AccordionContent>
             </AccordionItem>
           </Accordion>
+        )
+      }
+    ]
+  },
+  {
+    name: 'DropdownMenu',
+    category: 'Navigation',
+    description: 'Menu component triggered by a button with various options and actions',
+    component: DropdownMenu,
+    examples: [
+      {
+        name: 'Default Menu',
+        props: {},
+        children: (
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="outline">Open Menu</Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent className="w-56">
+              <DropdownMenuLabel>My Account</DropdownMenuLabel>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem>Profile</DropdownMenuItem>
+              <DropdownMenuItem>Billing</DropdownMenuItem>
+              <DropdownMenuItem>Team</DropdownMenuItem>
+              <DropdownMenuItem>Subscription</DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        )
+      },
+      {
+        name: 'With Shortcuts',
+        props: {},
+        children: (
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="outline">Controls</Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent className="w-56">
+              <DropdownMenuLabel>Controls</DropdownMenuLabel>
+              <DropdownMenuItem>
+                Back
+                <DropdownMenuShortcut>⌘[</DropdownMenuShortcut>
+              </DropdownMenuItem>
+              <DropdownMenuItem disabled>
+                Forward
+                <DropdownMenuShortcut>⌘]</DropdownMenuShortcut>
+              </DropdownMenuItem>
+              <DropdownMenuItem>
+                Reload
+                <DropdownMenuShortcut>⌘R</DropdownMenuShortcut>
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        )
+      },
+      {
+        name: 'With Submenus',
+        props: {},
+        children: (
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="outline">Actions</Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent className="w-56">
+              <DropdownMenuItem>
+                <Search className="mr-2 h-4 w-4" />
+                <span>Search</span>
+              </DropdownMenuItem>
+              <DropdownMenuSeparator />
+              <DropdownMenuGroup>
+                <DropdownMenuItem>
+                  <Plus className="mr-2 h-4 w-4" />
+                  <span>New Team</span>
+                  <DropdownMenuShortcut>⌘+T</DropdownMenuShortcut>
+                </DropdownMenuItem>
+                <DropdownMenuSub>
+                  <DropdownMenuSubTrigger>
+                    <UserPlus className="mr-2 h-4 w-4" />
+                    <span>Invite users</span>
+                  </DropdownMenuSubTrigger>
+                  <DropdownMenuPortal>
+                    <DropdownMenuSubContent>
+                      <DropdownMenuItem>
+                        <Mail className="mr-2 h-4 w-4" />
+                        <span>Email</span>
+                      </DropdownMenuItem>
+                      <DropdownMenuSeparator />
+                      <DropdownMenuItem>
+                        <PlusCircle className="mr-2 h-4 w-4" />
+                        <span>More...</span>
+                      </DropdownMenuItem>
+                    </DropdownMenuSubContent>
+                  </DropdownMenuPortal>
+                </DropdownMenuSub>
+              </DropdownMenuGroup>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        )
+      },
+      {
+        name: 'Radio Items',
+        props: {},
+        children: (
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="outline">Status</Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent className="w-56">
+              <DropdownMenuLabel inset>Status</DropdownMenuLabel>
+              <DropdownMenuRadioGroup value="warning">
+                <DropdownMenuRadioItem value="info">Info</DropdownMenuRadioItem>
+                <DropdownMenuRadioItem value="warning">Warning</DropdownMenuRadioItem>
+                <DropdownMenuRadioItem value="error">Error</DropdownMenuRadioItem>
+              </DropdownMenuRadioGroup>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        )
+      },
+      {
+        name: 'Checkbox Items',
+        props: {},
+        children: (
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="outline">Preferences</Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent className="w-56">
+              <DropdownMenuLabel>Preferences</DropdownMenuLabel>
+              <DropdownMenuSeparator />
+              <DropdownMenuCheckboxItem defaultChecked>
+                Autosave
+                <DropdownMenuShortcut>⌘S</DropdownMenuShortcut>
+              </DropdownMenuCheckboxItem>
+              <DropdownMenuCheckboxItem>Show Comments</DropdownMenuCheckboxItem>
+              <DropdownMenuCheckboxItem>Show Toolbar</DropdownMenuCheckboxItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        )
+      },
+      {
+        name: 'Icon Menu',
+        props: {},
+        children: (
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="outline" size="icon">
+                <MoreHorizontal className="h-4 w-4" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent className="w-56" align="end">
+              <DropdownMenuLabel>File Actions</DropdownMenuLabel>
+              <DropdownMenuGroup>
+                <DropdownMenuItem>New File...</DropdownMenuItem>
+                <DropdownMenuItem>Share...</DropdownMenuItem>
+                <DropdownMenuItem disabled>Download</DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem className="text-red-600">Delete</DropdownMenuItem>
+              </DropdownMenuGroup>
+            </DropdownMenuContent>
+          </DropdownMenu>
         )
       }
     ]
