@@ -7,6 +7,7 @@ import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger,
   Avatar, AvatarFallback, AvatarImage,
   Accordion, AccordionContent, AccordionItem, AccordionTrigger,
+  DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuPortal, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuShortcut, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger, DropdownMenuTrigger, DropdownMenuCheckboxItem,
 } from '@c4/reactui';
 import { CodeBlock } from '../../shared/components';
 import { generateComponentCode } from '../../shared/utils/helpers';
@@ -20,6 +21,8 @@ import { InteractiveAvatarGroup } from './InteractiveAvatarGroup/InteractiveAvat
 import { interactiveAvatarGroupCodeString } from './InteractiveAvatarGroup/InteractiveAvatarGroupCodeString';
 import { InteractiveAccordion } from './InteractiveAccordion/InteractiveAccordion';
 import { generateAccordionCode } from './InteractiveAccordion/generateAccordionCode';
+import { InteractiveDropdownMenu } from './InteractiveDropdownMenu/InteractiveDropdownMenu';
+import { generateDropdownMenuCode } from './InteractiveDropdownMenu/generateDropdownMenuCode';
 
 interface PropControl {
   name: string;
@@ -227,6 +230,40 @@ const playgroundConfigs: PlaygroundConfig[] = [
         description: 'Disable the accordion'
       }
     ]
+  },
+  {
+    name: 'DropdownMenu',
+    component: DropdownMenu,
+    children: false,
+    props: [
+      {
+        name: 'variant',
+        type: 'select',
+        options: ['default', 'withShortcuts', 'withSubmenus', 'withRadio', 'withCheckboxes'],
+        defaultValue: 'default',
+        description: 'Dropdown menu variant'
+      },
+      {
+        name: 'disabled',
+        type: 'boolean',
+        defaultValue: false,
+        description: 'Disable the dropdown menu trigger'
+      },
+      // {
+      //   name: 'align',
+      //   type: 'select',
+      //   options: ['start', 'center', 'end'],
+      //   defaultValue: 'center',
+      //   description: 'Alignment of the dropdown menu'
+      // },
+      {
+        name: 'side',
+        type: 'select',
+        options: ['top', 'right', 'bottom', 'left'],
+        defaultValue: 'bottom',
+        description: 'Side where the dropdown menu opens'
+      }
+    ]
   }
 
 ];
@@ -385,7 +422,7 @@ export function ComponentPlayground() {
             <div className="border border-gray-200 dark:border-gray-700 rounded-lg p-8 bg-white dark:bg-gray-800">
               <div className="flex items-center justify-center">
                 {
-                  selectedConfig?.name !== "InputOTP" && selectedConfig?.name !== "AlertDialog" && selectedConfig?.name !== "Avatar" && selectedConfig?.name !== "AvatarGroup" && selectedConfig?.name !== "Accordion" &&
+                  selectedConfig?.name !== "InputOTP" && selectedConfig?.name !== "AlertDialog" && selectedConfig?.name !== "Avatar" && selectedConfig?.name !== "AvatarGroup" && selectedConfig?.name !== "Accordion" && selectedConfig?.name !== "DropdownMenu" &&
                   <Component {...propValues}>
                     {selectedConfig.children && childrenText}
                   </Component>
@@ -417,6 +454,12 @@ export function ComponentPlayground() {
                 }
                 {selectedConfig?.name === "Accordion" &&
                   <InteractiveAccordion
+                    propValues={propValues}
+                    childrenText={childrenText}
+                  />
+                }
+                {selectedConfig?.name === "DropdownMenu" &&
+                  <InteractiveDropdownMenu
                     propValues={propValues}
                     childrenText={childrenText}
                   />
@@ -466,7 +509,14 @@ export function ComponentPlayground() {
               />
             }
             {
-              selectedConfig.name !== "InputOTP" && selectedConfig.name !== "AlertDialog" && selectedConfig.name !== "Avatar" && selectedConfig.name !== "AvatarGroup" && selectedConfig.name !== "Accordion" &&
+              selectedConfig.name === "DropdownMenu" && <CodeBlock
+                code={generateDropdownMenuCode(propValues)}
+                title={`${selectedConfig.name} Component`}
+                showCopy={true}
+              />
+            }
+            {
+              selectedConfig.name !== "InputOTP" && selectedConfig.name !== "AlertDialog" && selectedConfig.name !== "Avatar" && selectedConfig.name !== "AvatarGroup" && selectedConfig.name !== "Accordion" && selectedConfig.name !== "DropdownMenu" &&
               <CodeBlock
                 code={selectedConfig.children && childrenText ?
                   `<${selectedConfig.name}${Object.entries(propValues).filter(([_, value]) => value !== undefined && value !== '').map(([key, value]) =>
