@@ -3,13 +3,16 @@
 import { useState } from 'react';
 import {
   Button, Input, Label, Switch, Select, SelectContent, SelectItem, SelectTrigger, SelectValue, Separator, InputOTP,
-  Avatar, AvatarFallback, AvatarImage,
   Alert, AlertDescription, AlertTitle,
+  AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger,
+  Avatar, AvatarFallback, AvatarImage,
 } from '@c4/reactui';
 import { CodeBlock } from '../../shared/components';
 import { generateComponentCode } from '../../shared/utils/helpers';
 import { InteractiveInputOTP } from './InteractiveInputOTP/InteractiveInputOTP';
 import { interactiveInputOTPCodeString } from './InteractiveInputOTP/InteractiveInputOTPCodeString';
+import { InteractiveAlertDialog } from './InteractiveAlertDialog/InteractiveAlertDialog';
+import { interactiveAlertDialogCodeString } from './InteractiveAlertDialog/InteractiveAlertDialogCodeString';
 import { InteractiveAvatar } from './InteractiveAvatar/InteractiveAvatar';
 import { interactiveAvatarCodeString } from './InteractiveAvatar/InteractiveAvatarCodeString';
 
@@ -121,6 +124,35 @@ const playgroundConfigs: PlaygroundConfig[] = [
         defaultValue: false,
         description: 'Whether the InputOTP is disabled'
       },
+    ]
+  },
+  {
+    name: 'Alert',
+    component: Alert,
+    children: true,
+    defaultChildren: 'This is an alert message',
+    props: [
+      {
+        name: 'variant',
+        type: 'select',
+        options: ['default', 'destructive'],
+        defaultValue: 'default',
+        description: 'Visual style of the alert'
+      }
+    ]
+  },
+  {
+    name: 'AlertDialog',
+    component: AlertDialog,
+    children: true,
+    defaultChildren: 'Delete Account',
+    props: [
+      {
+        name: 'disabled',
+        type: 'boolean',
+        defaultValue: false,
+        description: 'Whether the trigger button is disabled'
+      }
     ]
   },
   {
@@ -295,7 +327,7 @@ export function ComponentPlayground() {
             <div className="border border-gray-200 dark:border-gray-700 rounded-lg p-8 bg-white dark:bg-gray-800">
               <div className="flex items-center justify-center">
                 {
-                  selectedConfig?.name !== "InputOTP" && selectedConfig?.name !== "Avatar" &&
+                  selectedConfig?.name !== "InputOTP" && selectedConfig?.name !== "AlertDialog" && selectedConfig?.name !== "Avatar" &&
                   <Component {...propValues}>
                     {selectedConfig.children && childrenText}
                   </Component>
@@ -305,6 +337,12 @@ export function ComponentPlayground() {
                     value={value}
                     setValue={setValue}
                     propValues={propValues}
+                  />
+                }
+                {selectedConfig?.name === "AlertDialog" &&
+                  <InteractiveAlertDialog
+                    propValues={propValues}
+                    childrenText={childrenText}
                   />
                 }
                 {selectedConfig?.name === "Avatar" &&
@@ -330,6 +368,13 @@ export function ComponentPlayground() {
               />
             }
             {
+              selectedConfig.name === "AlertDialog" && <CodeBlock
+                code={interactiveAlertDialogCodeString({ propValues, childrenText })}
+                title={`${selectedConfig.name} Component`}
+                showCopy={true}
+              />
+            }
+            {
               selectedConfig.name === "Avatar" && <CodeBlock
                 code={interactiveAvatarCodeString({ propValues, childrenText })}
                 title={`${selectedConfig.name} Component`}
@@ -337,7 +382,7 @@ export function ComponentPlayground() {
               />
             }
             {
-              selectedConfig.name !== "InputOTP" && selectedConfig.name !== "Avatar" &&
+              selectedConfig.name !== "InputOTP" && selectedConfig.name !== "AlertDialog" && selectedConfig.name !== "Avatar" &&
               <CodeBlock
                 code={selectedConfig.children && childrenText ?
                   `<${selectedConfig.name}${Object.entries(propValues).filter(([_, value]) => value !== undefined && value !== '').map(([key, value]) =>
