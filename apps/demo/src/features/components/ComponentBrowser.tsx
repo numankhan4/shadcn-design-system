@@ -33,6 +33,13 @@ import {
   Avatar,
   AvatarFallback,
   AvatarImage,
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
   Progress,
   Switch,
   Checkbox,
@@ -46,6 +53,8 @@ import {
   Separator,
   Slider
 } from '@c4/reactui';
+
+import { ChevronRight, Settings, Users } from 'lucide-react';
 
 interface ComponentInfo {
   name: string;
@@ -280,6 +289,122 @@ const componentData: ComponentInfo[] = [
               <AvatarFallback>+3</AvatarFallback>
             </Avatar>
           </div>
+        )
+      }
+    ]
+  },
+  {
+    name: 'Accordion',
+    category: 'Layout',
+    description: 'Collapsible content sections with smooth animations',
+    component: Accordion,
+    examples: [
+      {
+        name: 'Single Accordion',
+        props: {},
+        children: (
+          <Accordion type="single" collapsible className="w-full">
+            <AccordionItem value="item-1">
+              <AccordionTrigger>Is it accessible?</AccordionTrigger>
+              <AccordionContent>
+                Yes. It adheres to the WAI-ARIA design pattern and uses proper keyboard navigation.
+              </AccordionContent>
+            </AccordionItem>
+            <AccordionItem value="item-2">
+              <AccordionTrigger>Is it styled?</AccordionTrigger>
+              <AccordionContent>
+                Yes. It comes with default styles that match the design system aesthetics.
+              </AccordionContent>
+            </AccordionItem>
+          </Accordion>
+        )
+      },
+      {
+        name: 'Multiple Accordion',
+        props: {},
+        children: (
+          <Accordion type="multiple" className="w-full">
+            <AccordionItem value="item-1">
+              <AccordionTrigger>Features</AccordionTrigger>
+              <AccordionContent>
+                Multiple items can be opened simultaneously with the multiple type.
+              </AccordionContent>
+            </AccordionItem>
+            <AccordionItem value="item-2">
+              <AccordionTrigger>Performance</AccordionTrigger>
+              <AccordionContent>
+                Built with performance in mind using efficient animations.
+              </AccordionContent>
+            </AccordionItem>
+          </Accordion>
+        )
+      },
+      {
+        name: 'Nested Accordion',
+        props: {},
+        children: (
+          <Accordion type="single" collapsible className="w-full">
+            <AccordionItem value="item-1">
+              <AccordionTrigger>
+                <div className="flex items-center gap-3">
+                  <Settings className="h-4 w-4 text-gray-600" />
+                  <span>Account Settings</span>
+                </div>
+              </AccordionTrigger>
+              <AccordionContent className="pl-7">
+                <div className="space-y-2">
+                  <Collapsible>
+                    <CollapsibleTrigger className="flex items-center gap-2 py-2 text-sm hover:text-foreground">
+                      <ChevronRight className="h-3 w-3 transition-transform" />
+                      Profile Information
+                    </CollapsibleTrigger>
+                    <CollapsibleContent className="pl-5 text-sm text-muted-foreground">
+                      Update your name, email, and profile picture. Changes are saved automatically.
+                    </CollapsibleContent>
+                  </Collapsible>
+                  <Collapsible>
+                    <CollapsibleTrigger className="flex items-center gap-2 py-2 text-sm hover:text-foreground">
+                      <ChevronRight className="h-3 w-3 transition-transform" />
+                      Password Settings
+                    </CollapsibleTrigger>
+                    <CollapsibleContent className="pl-5 text-sm text-muted-foreground">
+                      Change your password, enable two-factor authentication, and manage security settings.
+                    </CollapsibleContent>
+                  </Collapsible>
+                </div>
+              </AccordionContent>
+            </AccordionItem>
+            <AccordionItem value="item-2">
+              <AccordionTrigger>
+                <div className="flex items-center gap-3">
+                  <Users className="h-4 w-4 text-gray-600" />
+                  <span>Team Management</span>
+                </div>
+              </AccordionTrigger>
+              <AccordionContent className="pl-7">
+                <div className="space-y-2">
+                  <Collapsible>
+                    <CollapsibleTrigger className="flex items-center gap-2 py-2 text-sm hover:text-foreground">
+                      <ChevronRight className="h-3 w-3 transition-transform" />
+                      Team Members
+                    </CollapsibleTrigger>
+                    <CollapsibleContent className="pl-5 text-sm text-muted-foreground">
+                      Invite new members, manage roles and permissions, and remove inactive users.
+                    </CollapsibleContent>
+                  </Collapsible>
+                  <Collapsible>
+                    <CollapsibleTrigger className="flex items-center gap-2 py-2 text-sm hover:text-foreground">
+                      <ChevronRight className="h-3 w-3 transition-transform" />
+                      Roles & Permissions
+                    </CollapsibleTrigger>
+                    <CollapsibleContent className="pl-5 text-sm text-muted-foreground">
+                      Create custom roles, assign permissions, and control access to different features.
+                    </CollapsibleContent>
+                  </Collapsible>
+                </div>
+              </AccordionContent>
+            </AccordionItem>
+          </Accordion>
         )
       }
     ]

@@ -6,6 +6,7 @@ import {
   Alert, AlertDescription, AlertTitle,
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger,
   Avatar, AvatarFallback, AvatarImage,
+  Accordion, AccordionContent, AccordionItem, AccordionTrigger,
 } from '@c4/reactui';
 import { CodeBlock } from '../../shared/components';
 import { generateComponentCode } from '../../shared/utils/helpers';
@@ -17,6 +18,8 @@ import { InteractiveAvatar } from './InteractiveAvatar/InteractiveAvatar';
 import { interactiveAvatarCodeString } from './InteractiveAvatar/InteractiveAvatarCodeString';
 import { InteractiveAvatarGroup } from './InteractiveAvatarGroup/InteractiveAvatarGroup';
 import { interactiveAvatarGroupCodeString } from './InteractiveAvatarGroup/InteractiveAvatarGroupCodeString';
+import { InteractiveAccordion } from './InteractiveAccordion/InteractiveAccordion';
+import { generateAccordionCode } from './InteractiveAccordion/generateAccordionCode';
 
 interface PropControl {
   name: string;
@@ -198,6 +201,32 @@ const playgroundConfigs: PlaygroundConfig[] = [
         description: 'Spacing between avatars'
       }
     ]
+  },
+  {
+    name: 'Accordion',
+    component: Accordion,
+    children: false,
+    props: [
+      {
+        name: 'type',
+        type: 'select',
+        options: ['single', 'multiple'],
+        defaultValue: 'single',
+        description: 'Type of accordion'
+      },
+      {
+        name: 'collapsible',
+        type: 'boolean',
+        defaultValue: true,
+        description: 'Allow closing all items (single mode only)'
+      },
+      {
+        name: 'disabled',
+        type: 'boolean',
+        defaultValue: false,
+        description: 'Disable the accordion'
+      }
+    ]
   }
 
 ];
@@ -356,7 +385,7 @@ export function ComponentPlayground() {
             <div className="border border-gray-200 dark:border-gray-700 rounded-lg p-8 bg-white dark:bg-gray-800">
               <div className="flex items-center justify-center">
                 {
-                  selectedConfig?.name !== "InputOTP" && selectedConfig?.name !== "AlertDialog" && selectedConfig?.name !== "Avatar" && selectedConfig?.name !== "AvatarGroup" &&
+                  selectedConfig?.name !== "InputOTP" && selectedConfig?.name !== "AlertDialog" && selectedConfig?.name !== "Avatar" && selectedConfig?.name !== "AvatarGroup" && selectedConfig?.name !== "Accordion" &&
                   <Component {...propValues}>
                     {selectedConfig.children && childrenText}
                   </Component>
@@ -382,6 +411,12 @@ export function ComponentPlayground() {
                 }
                 {selectedConfig?.name === "AvatarGroup" &&
                   <InteractiveAvatarGroup
+                    propValues={propValues}
+                    childrenText={childrenText}
+                  />
+                }
+                {selectedConfig?.name === "Accordion" &&
+                  <InteractiveAccordion
                     propValues={propValues}
                     childrenText={childrenText}
                   />
@@ -424,7 +459,14 @@ export function ComponentPlayground() {
               />
             }
             {
-              selectedConfig.name !== "InputOTP" && selectedConfig.name !== "AlertDialog" && selectedConfig.name !== "Avatar" && selectedConfig.name !== "AvatarGroup" &&
+              selectedConfig.name === "Accordion" && <CodeBlock
+                code={generateAccordionCode(propValues)}
+                title={`${selectedConfig.name} Component`}
+                showCopy={true}
+              />
+            }
+            {
+              selectedConfig.name !== "InputOTP" && selectedConfig.name !== "AlertDialog" && selectedConfig.name !== "Avatar" && selectedConfig.name !== "AvatarGroup" && selectedConfig.name !== "Accordion" &&
               <CodeBlock
                 code={selectedConfig.children && childrenText ?
                   `<${selectedConfig.name}${Object.entries(propValues).filter(([_, value]) => value !== undefined && value !== '').map(([key, value]) =>
