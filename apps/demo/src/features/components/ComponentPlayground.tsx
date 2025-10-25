@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import {
-  Button, Input, Label, Switch, Select, SelectContent, SelectItem, SelectTrigger, SelectValue, Separator, InputOTP,
+  Button, Input, Label, Switch, Select, SelectContent, SelectItem, SelectTrigger, SelectValue, SelectGroup, SelectLabel, SelectSeparator, Separator, InputOTP,
   Alert, AlertDescription, AlertTitle,
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger,
   Avatar, AvatarFallback, AvatarImage,
@@ -35,6 +35,8 @@ import { InteractiveBadge } from './InteractiveBadge/InteractiveBadge';
 import { generateBadgeCode } from './InteractiveBadge/generateBadgeCode';
 import { InteractiveCard } from './InteractiveCard/InteractiveCard';
 import { generateCardCode } from './InteractiveCard/generateCardCode';
+import { InteractiveSelect } from './InteractiveSelect/InteractiveSelect';
+import { generateSelectCode } from './InteractiveSelect/generateSelectCode';
 
 interface PropControl {
   name: string;
@@ -503,6 +505,66 @@ const playgroundConfigs: PlaygroundConfig[] = [
         description: 'Main content text for the card'
       }
     ]
+  },
+  {
+    name: 'Select',
+    component: InteractiveSelect,
+    children: false,
+    props: [
+      {
+        name: 'variant',
+        type: 'select',
+        options: ['basic', 'withGroups', 'withIcons', 'withLabels', 'multiGroup'],
+        defaultValue: 'basic',
+        description: 'Select variant with different content types and layouts'
+      },
+      {
+        name: 'placeholder',
+        type: 'string',
+        defaultValue: 'Select an option',
+        description: 'Placeholder text displayed when no option is selected'
+      },
+      {
+        name: 'disabled',
+        type: 'boolean',
+        defaultValue: false,
+        description: 'Disable the select component'
+      },
+      {
+        name: 'size',
+        type: 'select',
+        options: ['sm', 'default'],
+        defaultValue: 'default',
+        description: 'Size of the select trigger'
+      },
+      // {
+      //   name: 'width',
+      //   type: 'select',
+      //   options: ['auto', 'full', 'fixed'],
+      //   defaultValue: 'auto',
+      //   description: 'Width behavior of the select'
+      // },
+      // {
+      //   name: 'position',
+      //   type: 'select',
+      //   options: ['item-aligned', 'popper'],
+      //   defaultValue: 'item-aligned',
+      //   description: 'Positioning strategy for the dropdown'
+      // },
+      // {
+      //   name: 'align',
+      //   type: 'select',
+      //   options: ['start', 'center', 'end'],
+      //   defaultValue: 'center',
+      //   description: 'Alignment of the dropdown content'
+      // },
+      // {
+      //   name: 'defaultValue',
+      //   type: 'string',
+      //   defaultValue: '',
+      //   description: 'Default selected value'
+      // }
+    ]
   }
 
 ];
@@ -661,7 +723,7 @@ export function ComponentPlayground() {
             <div className="border border-gray-200 dark:border-gray-700 rounded-lg p-8 bg-white dark:bg-gray-800">
               <div className="flex items-center justify-center">
                 {
-                  selectedConfig?.name !== "InputOTP" && selectedConfig?.name !== "AlertDialog" && selectedConfig?.name !== "Avatar" && selectedConfig?.name !== "AvatarGroup" && selectedConfig?.name !== "Accordion" && selectedConfig?.name !== "DropdownMenu" && selectedConfig?.name !== "Checkbox" && selectedConfig?.name !== "ContextMenu" && selectedConfig?.name !== "Badge" && selectedConfig?.name !== "Card" &&
+                  selectedConfig?.name !== "InputOTP" && selectedConfig?.name !== "AlertDialog" && selectedConfig?.name !== "Avatar" && selectedConfig?.name !== "AvatarGroup" && selectedConfig?.name !== "Accordion" && selectedConfig?.name !== "DropdownMenu" && selectedConfig?.name !== "Checkbox" && selectedConfig?.name !== "ContextMenu" && selectedConfig?.name !== "Badge" && selectedConfig?.name !== "Card" && selectedConfig?.name !== "Select" &&
                   <Component {...propValues}>
                     {selectedConfig.children && childrenText}
                   </Component>
@@ -725,6 +787,18 @@ export function ComponentPlayground() {
                   <InteractiveCard
                     propValues={propValues}
                     childrenText={childrenText}
+                  />
+                }
+                {selectedConfig?.name === "Select" &&
+                  <InteractiveSelect
+                    variant={propValues.variant}
+                    placeholder={propValues.placeholder}
+                    disabled={propValues.disabled}
+                    size={propValues.size}
+                    width={propValues.width}
+                    position={propValues.position}
+                    align={propValues.align}
+                    defaultValue={propValues.defaultValue}
                   />
                 }
               </div>
@@ -807,7 +881,23 @@ export function ComponentPlayground() {
               />
             }
             {
-              selectedConfig.name !== "InputOTP" && selectedConfig.name !== "AlertDialog" && selectedConfig.name !== "Avatar" && selectedConfig.name !== "AvatarGroup" && selectedConfig.name !== "Accordion" && selectedConfig.name !== "DropdownMenu" && selectedConfig.name !== "Checkbox" && selectedConfig.name !== "ContextMenu" && selectedConfig.name !== "Badge" && selectedConfig.name !== "Card" &&
+              selectedConfig.name === "Select" && <CodeBlock
+                code={generateSelectCode({
+                  variant: propValues.variant,
+                  placeholder: propValues.placeholder,
+                  disabled: propValues.disabled,
+                  size: propValues.size,
+                  width: propValues.width,
+                  position: propValues.position,
+                  align: propValues.align,
+                  defaultValue: propValues.defaultValue
+                })}
+                title={`${selectedConfig.name} Component`}
+                showCopy={true}
+              />
+            }
+            {
+              selectedConfig.name !== "InputOTP" && selectedConfig.name !== "AlertDialog" && selectedConfig.name !== "Avatar" && selectedConfig.name !== "AvatarGroup" && selectedConfig.name !== "Accordion" && selectedConfig.name !== "DropdownMenu" && selectedConfig.name !== "Checkbox" && selectedConfig.name !== "ContextMenu" && selectedConfig.name !== "Badge" && selectedConfig.name !== "Card" && selectedConfig.name !== "Select" &&
               <CodeBlock
                 code={selectedConfig.children && childrenText ?
                   `<${selectedConfig.name}${Object.entries(propValues).filter(([_, value]) => value !== undefined && value !== '').map(([key, value]) =>
