@@ -11,6 +11,7 @@ import {
   Checkbox,
   ContextMenu, ContextMenuCheckboxItem, ContextMenuContent, ContextMenuItem, ContextMenuLabel, ContextMenuRadioGroup, ContextMenuRadioItem, ContextMenuSeparator, ContextMenuShortcut, ContextMenuSub, ContextMenuSubContent, ContextMenuSubTrigger, ContextMenuTrigger,
   Badge,
+  Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter,
 } from '@c4/reactui';
 import { CodeBlock } from '../../shared/components';
 import { generateComponentCode } from '../../shared/utils/helpers';
@@ -32,6 +33,8 @@ import { InteractiveContextMenu } from './InteractiveContextMenu/InteractiveCont
 import { generateContextMenuCode } from './InteractiveContextMenu/generateContextMenuCode';
 import { InteractiveBadge } from './InteractiveBadge/InteractiveBadge';
 import { generateBadgeCode } from './InteractiveBadge/generateBadgeCode';
+import { InteractiveCard } from './InteractiveCard/InteractiveCard';
+import { generateCardCode } from './InteractiveCard/generateCardCode';
 
 interface PropControl {
   name: string;
@@ -444,6 +447,62 @@ const playgroundConfigs: PlaygroundConfig[] = [
         description: 'Shape of the badge'
       }
     ]
+  },
+  {
+    name: 'Card',
+    component: Card,
+    children: false,
+    props: [
+      {
+        name: 'variant',
+        type: 'select',
+        options: ['basic', 'form', 'stats', 'product'],
+        defaultValue: 'basic',
+        description: 'Card variant with different layouts and content'
+      },
+      {
+        name: 'showHeader',
+        type: 'boolean',
+        defaultValue: true,
+        description: 'Show card header section'
+      },
+      {
+        name: 'showFooter',
+        type: 'boolean',
+        defaultValue: true,
+        description: 'Show card footer section'
+      },
+      {
+        name: 'showDescription',
+        type: 'boolean',
+        defaultValue: true,
+        description: 'Show card description in header'
+      },
+      {
+        name: 'showIcon',
+        type: 'boolean',
+        defaultValue: false,
+        description: 'Show icon in card header'
+      },
+      {
+        name: 'cardTitle',
+        type: 'string',
+        defaultValue: 'Card Title',
+        description: 'Title text for the card'
+      },
+      {
+        name: 'cardDescription',
+        type: 'string',
+        defaultValue: 'This is a card description.',
+        description: 'Description text for the card'
+      },
+      {
+        name: 'cardContent',
+        type: 'string',
+        defaultValue: 'Card content goes here. You can put text, images, forms, or any custom elements.',
+        description: 'Main content text for the card'
+      }
+    ]
   }
 
 ];
@@ -602,7 +661,7 @@ export function ComponentPlayground() {
             <div className="border border-gray-200 dark:border-gray-700 rounded-lg p-8 bg-white dark:bg-gray-800">
               <div className="flex items-center justify-center">
                 {
-                  selectedConfig?.name !== "InputOTP" && selectedConfig?.name !== "AlertDialog" && selectedConfig?.name !== "Avatar" && selectedConfig?.name !== "AvatarGroup" && selectedConfig?.name !== "Accordion" && selectedConfig?.name !== "DropdownMenu" && selectedConfig?.name !== "Checkbox" && selectedConfig?.name !== "ContextMenu" && selectedConfig?.name !== "Badge" &&
+                  selectedConfig?.name !== "InputOTP" && selectedConfig?.name !== "AlertDialog" && selectedConfig?.name !== "Avatar" && selectedConfig?.name !== "AvatarGroup" && selectedConfig?.name !== "Accordion" && selectedConfig?.name !== "DropdownMenu" && selectedConfig?.name !== "Checkbox" && selectedConfig?.name !== "ContextMenu" && selectedConfig?.name !== "Badge" && selectedConfig?.name !== "Card" &&
                   <Component {...propValues}>
                     {selectedConfig.children && childrenText}
                   </Component>
@@ -658,6 +717,12 @@ export function ComponentPlayground() {
                 }
                 {selectedConfig?.name === "Badge" &&
                   <InteractiveBadge
+                    propValues={propValues}
+                    childrenText={childrenText}
+                  />
+                }
+                {selectedConfig?.name === "Card" &&
+                  <InteractiveCard
                     propValues={propValues}
                     childrenText={childrenText}
                   />
@@ -735,7 +800,14 @@ export function ComponentPlayground() {
               />
             }
             {
-              selectedConfig.name !== "InputOTP" && selectedConfig.name !== "AlertDialog" && selectedConfig.name !== "Avatar" && selectedConfig.name !== "AvatarGroup" && selectedConfig.name !== "Accordion" && selectedConfig.name !== "DropdownMenu" && selectedConfig.name !== "Checkbox" && selectedConfig.name !== "ContextMenu" && selectedConfig.name !== "Badge" &&
+              selectedConfig.name === "Card" && <CodeBlock
+                code={generateCardCode(propValues)}
+                title={`${selectedConfig.name} Component`}
+                showCopy={true}
+              />
+            }
+            {
+              selectedConfig.name !== "InputOTP" && selectedConfig.name !== "AlertDialog" && selectedConfig.name !== "Avatar" && selectedConfig.name !== "AvatarGroup" && selectedConfig.name !== "Accordion" && selectedConfig.name !== "DropdownMenu" && selectedConfig.name !== "Checkbox" && selectedConfig.name !== "ContextMenu" && selectedConfig.name !== "Badge" && selectedConfig.name !== "Card" &&
               <CodeBlock
                 code={selectedConfig.children && childrenText ?
                   `<${selectedConfig.name}${Object.entries(propValues).filter(([_, value]) => value !== undefined && value !== '').map(([key, value]) =>

@@ -82,7 +82,7 @@ import {
   Slider
 } from '@c4/reactui';
 
-import { ChevronRight, Settings, Users, Search, Plus, UserPlus, Mail, PlusCircle, MoreHorizontal } from 'lucide-react';
+import { ChevronRight, Settings, Users, Search, Plus, UserPlus, Mail, PlusCircle, MoreHorizontal, DollarSign, Star } from 'lucide-react';
 
 interface ComponentInfo {
   name: string;
@@ -257,6 +257,140 @@ const componentData: ComponentInfo[] = [
               <Badge className="rounded-full">Pill</Badge>
             </div>
           </div>
+        )
+      }
+    ]
+  },
+  {
+    name: 'Card',
+    category: 'Layout',
+    description: 'Container for displaying related information with optional header, content, and footer',
+    component: Card,
+    examples: [
+      {
+        name: 'Basic',
+        props: {},
+        children: (
+          <Card className="w-96">
+            <CardHeader>
+              <CardTitle>Card Title</CardTitle>
+              <CardDescription>This is a card description.</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <p>Card content goes here. You can put text, images, forms, or any custom elements.</p>
+            </CardContent>
+            <CardFooter>
+              <Button className="ml-auto">Action</Button>
+            </CardFooter>
+          </Card>
+        )
+      },
+      {
+        name: 'With Form',
+        props: {},
+        children: (
+          <Card className="w-full max-w-sm">
+            <CardHeader>
+              <CardTitle>Login to your account</CardTitle>
+              <CardDescription>
+                Enter your email below to login to your account
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <form>
+                <div className="flex flex-col gap-6">
+                  <div className="grid gap-2">
+                    <Label htmlFor="email">Email</Label>
+                    <Input
+                      id="email"
+                      type="email"
+                      placeholder="m@example.com"
+                      required
+                    />
+                  </div>
+                  <div className="grid gap-2">
+                    <Label htmlFor="password">Password</Label>
+                    <Input id="password" type="password" required />
+                  </div>
+                </div>
+              </form>
+            </CardContent>
+            <CardFooter className="flex-col gap-2">
+              <Button type="submit" className="w-full">
+                Login
+              </Button>
+              <Button variant="outline" className="w-full">
+                Login with Google
+              </Button>
+            </CardFooter>
+          </Card>
+        )
+      },
+      {
+        name: 'Stats Card',
+        props: {},
+        children: (
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4 w-full max-w-4xl">
+            <Card>
+              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                <CardTitle className="text-sm font-medium">Total Revenue</CardTitle>
+                <DollarSign className="h-4 w-4 text-muted-foreground" />
+              </CardHeader>
+              <CardContent>
+                <div className="text-2xl font-bold">$45,231.89</div>
+                <p className="text-xs text-muted-foreground">
+                  +20.1% from last month
+                </p>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                <CardTitle className="text-sm font-medium">Subscriptions</CardTitle>
+                <Users className="h-4 w-4 text-muted-foreground" />
+              </CardHeader>
+              <CardContent>
+                <div className="text-2xl font-bold">+2350</div>
+                <p className="text-xs text-muted-foreground">
+                  +180.1% from last month
+                </p>
+              </CardContent>
+            </Card>
+          </div>
+        )
+      },
+      {
+        name: 'Product Card',
+        props: {},
+        children: (
+          <Card className="w-48">
+            <CardContent className="p-3">
+              <div className="aspect-square rounded-md bg-gray-200 mb-2">
+                <div className="flex items-center justify-center h-full text-muted-foreground text-xs">
+                  Product Image
+                </div>
+              </div>
+              <CardTitle className="text-sm mb-1">Wireless Headphones</CardTitle>
+              <CardDescription className="text-xs mb-2 line-clamp-2">
+                High-quality wireless headphones
+              </CardDescription>
+              <div className="flex items-center space-x-1 mb-2">
+                <div className="flex">
+                  {[1, 2, 3, 4].map((star) => (
+                    <Star
+                      key={star}
+                      className="h-3 w-3 fill-yellow-400 text-yellow-400"
+                    />
+                  ))}
+                  <Star className="h-3 w-3 text-gray-300" />
+                </div>
+                <span className="text-xs text-muted-foreground">(4.0)</span>
+              </div>
+              <div className="flex items-center justify-between">
+                <span className="text-sm font-bold">$199</span>
+                <Button size="sm" className="text-xs px-2 py-1 h-7">Add</Button>
+              </div>
+            </CardContent>
+          </Card>
         )
       }
     ]
@@ -1113,9 +1247,13 @@ function ExampleCard({ component, example }: ExampleCardProps) {
           </h4>
         </div>
         <div className="flex items-center justify-center py-4">
-          <Component {...example.props}>
-            {example.children}
-          </Component>
+          {component.name === 'Card' ? (
+            example.children
+          ) : (
+            <Component {...example.props}>
+              {example.children}
+            </Component>
+          )}
         </div>
       </div>
 
