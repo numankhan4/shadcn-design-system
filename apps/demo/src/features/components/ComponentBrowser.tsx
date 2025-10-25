@@ -235,6 +235,56 @@ const componentData: ComponentInfo[] = [
     ]
   },
   {
+    name: 'AvatarGroup',
+    category: 'Display', 
+    description: 'Display multiple user avatars in an overlapping group',
+    component: Avatar, // Use Avatar as base component
+    examples: [
+      {
+        name: 'Default Group',
+        props: {},
+        children: (
+          <div className="flex -space-x-2">
+            <Avatar className="border-2 border-background">
+              <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" />
+              <AvatarFallback>CN</AvatarFallback>
+            </Avatar>
+            <Avatar className="border-2 border-background">
+              <AvatarImage src="https://github.com/vercel.png" alt="@vercel" />
+              <AvatarFallback>VC</AvatarFallback>
+            </Avatar>
+            <Avatar className="border-2 border-background">
+              <AvatarImage src="https://github.com/nextjs.png" alt="@nextjs" />
+              <AvatarFallback>NJ</AvatarFallback>
+            </Avatar>
+            <Avatar className="border-2 border-background">
+              <AvatarFallback>+2</AvatarFallback>
+            </Avatar>
+          </div>
+        )
+      },
+      {
+        name: 'Large Size',
+        props: {},
+        children: (
+          <div className="flex -space-x-3">
+            <Avatar className="h-12 w-12 border-2 border-background">
+              <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" />
+              <AvatarFallback>CN</AvatarFallback>
+            </Avatar>
+            <Avatar className="h-12 w-12 border-2 border-background">
+              <AvatarImage src="https://github.com/vercel.png" alt="@vercel" />
+              <AvatarFallback>VC</AvatarFallback>
+            </Avatar>
+            <Avatar className="h-12 w-12 border-2 border-background">
+              <AvatarFallback>+3</AvatarFallback>
+            </Avatar>
+          </div>
+        )
+      }
+    ]
+  },
+  {
     name: 'Progress',
     category: 'Feedback',
     description: 'Shows completion progress of a task',

@@ -15,6 +15,8 @@ import { InteractiveAlertDialog } from './InteractiveAlertDialog/InteractiveAler
 import { interactiveAlertDialogCodeString } from './InteractiveAlertDialog/InteractiveAlertDialogCodeString';
 import { InteractiveAvatar } from './InteractiveAvatar/InteractiveAvatar';
 import { interactiveAvatarCodeString } from './InteractiveAvatar/InteractiveAvatarCodeString';
+import { InteractiveAvatarGroup } from './InteractiveAvatarGroup/InteractiveAvatarGroup';
+import { interactiveAvatarGroupCodeString } from './InteractiveAvatarGroup/InteractiveAvatarGroupCodeString';
 
 interface PropControl {
   name: string;
@@ -167,6 +169,33 @@ const playgroundConfigs: PlaygroundConfig[] = [
         options: ['xs', 'sm', 'md', 'lg', 'xl'],
         defaultValue: 'md',
         description: 'Size of the avatar'
+      }
+    ]
+  },
+  {
+    name: 'AvatarGroup',
+    component: Avatar, // We'll use a custom component but keep Avatar for type checking
+    children: false,
+    props: [
+      {
+        name: 'size',
+        type: 'select',
+        options: ['xs', 'sm', 'md', 'lg', 'xl'],
+        defaultValue: 'md',
+        description: 'Size of the avatars in the group'
+      },
+      {
+        name: 'maxVisible',
+        type: 'number',
+        defaultValue: 3,
+        description: 'Maximum number of avatars to show'
+      },
+      {
+        name: 'spacing',
+        type: 'select',
+        options: ['none', 'xs', 'sm', 'md', 'lg'],
+        defaultValue: 'sm',
+        description: 'Spacing between avatars'
       }
     ]
   }
@@ -327,7 +356,7 @@ export function ComponentPlayground() {
             <div className="border border-gray-200 dark:border-gray-700 rounded-lg p-8 bg-white dark:bg-gray-800">
               <div className="flex items-center justify-center">
                 {
-                  selectedConfig?.name !== "InputOTP" && selectedConfig?.name !== "AlertDialog" && selectedConfig?.name !== "Avatar" &&
+                  selectedConfig?.name !== "InputOTP" && selectedConfig?.name !== "AlertDialog" && selectedConfig?.name !== "Avatar" && selectedConfig?.name !== "AvatarGroup" &&
                   <Component {...propValues}>
                     {selectedConfig.children && childrenText}
                   </Component>
@@ -347,6 +376,12 @@ export function ComponentPlayground() {
                 }
                 {selectedConfig?.name === "Avatar" &&
                   <InteractiveAvatar
+                    propValues={propValues}
+                    childrenText={childrenText}
+                  />
+                }
+                {selectedConfig?.name === "AvatarGroup" &&
+                  <InteractiveAvatarGroup
                     propValues={propValues}
                     childrenText={childrenText}
                   />
@@ -382,7 +417,14 @@ export function ComponentPlayground() {
               />
             }
             {
-              selectedConfig.name !== "InputOTP" && selectedConfig.name !== "AlertDialog" && selectedConfig.name !== "Avatar" &&
+              selectedConfig.name === "AvatarGroup" && <CodeBlock
+                code={interactiveAvatarGroupCodeString({ propValues, childrenText })}
+                title={`${selectedConfig.name} Component`}
+                showCopy={true}
+              />
+            }
+            {
+              selectedConfig.name !== "InputOTP" && selectedConfig.name !== "AlertDialog" && selectedConfig.name !== "Avatar" && selectedConfig.name !== "AvatarGroup" &&
               <CodeBlock
                 code={selectedConfig.children && childrenText ?
                   `<${selectedConfig.name}${Object.entries(propValues).filter(([_, value]) => value !== undefined && value !== '').map(([key, value]) =>
