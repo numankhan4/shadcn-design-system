@@ -55,6 +55,19 @@ import {
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
   DropdownMenuCheckboxItem,
+  ContextMenu,
+  ContextMenuCheckboxItem,
+  ContextMenuContent,
+  ContextMenuItem,
+  ContextMenuLabel,
+  ContextMenuRadioGroup,
+  ContextMenuRadioItem,
+  ContextMenuSeparator,
+  ContextMenuShortcut,
+  ContextMenuSub,
+  ContextMenuSubContent,
+  ContextMenuSubTrigger,
+  ContextMenuTrigger,
   Progress,
   Switch,
   Checkbox,
@@ -580,6 +593,122 @@ const componentData: ComponentInfo[] = [
               </DropdownMenuGroup>
             </DropdownMenuContent>
           </DropdownMenu>
+        )
+      }
+    ]
+  },
+  {
+    name: 'ContextMenu',
+    category: 'Navigation',
+    description: 'Context menu component triggered by right-click with various options and actions',
+    component: ContextMenu,
+    examples: [
+      {
+        name: 'Default',
+        props: {},
+        children: (
+          <ContextMenu>
+            <ContextMenuTrigger className="flex h-[150px] w-[300px] items-center justify-center rounded-md border border-dashed text-sm">
+              Right click here
+            </ContextMenuTrigger>
+            <ContextMenuContent className="w-32">
+              <ContextMenuItem>Profile</ContextMenuItem>
+              <ContextMenuItem>Billing</ContextMenuItem>
+              <ContextMenuItem>Team</ContextMenuItem>
+              <ContextMenuItem>Subscription</ContextMenuItem>
+            </ContextMenuContent>
+          </ContextMenu>
+        )
+      },
+      {
+        name: 'With Shortcuts',
+        props: {},
+        children: (
+          <ContextMenu>
+            <ContextMenuTrigger className="flex h-[150px] w-[300px] items-center justify-center rounded-md border border-dashed text-sm">
+              Right click here
+            </ContextMenuTrigger>
+            <ContextMenuContent className="w-32">
+              <ContextMenuItem>
+                Back
+                <ContextMenuShortcut>⌘[</ContextMenuShortcut>
+              </ContextMenuItem>
+              <ContextMenuItem disabled>
+                Forward
+                <ContextMenuShortcut>⌘]</ContextMenuShortcut>
+              </ContextMenuItem>
+              <ContextMenuItem>
+                Reload
+                <ContextMenuShortcut>⌘R</ContextMenuShortcut>
+              </ContextMenuItem>
+            </ContextMenuContent>
+          </ContextMenu>
+        )
+      },
+      {
+        name: 'With Submenu',
+        props: {},
+        children: (
+          <ContextMenu>
+            <ContextMenuTrigger className="flex h-[150px] w-[300px] items-center justify-center rounded-md border border-dashed text-sm">
+              Right click here
+            </ContextMenuTrigger>
+            <ContextMenuContent className="w-32">
+              <ContextMenuItem>
+                New Tab
+                <ContextMenuShortcut>⌘N</ContextMenuShortcut>
+              </ContextMenuItem>
+              <ContextMenuSub>
+                <ContextMenuSubTrigger>More Tools</ContextMenuSubTrigger>
+                <ContextMenuSubContent>
+                  <ContextMenuItem>
+                    Save Page As...
+                    <ContextMenuShortcut>⇧⌘S</ContextMenuShortcut>
+                  </ContextMenuItem>
+                  <ContextMenuItem>Create Shortcut...</ContextMenuItem>
+                  <ContextMenuItem>Name Window...</ContextMenuItem>
+                  <ContextMenuSeparator />
+                  <ContextMenuItem>Developer Tools</ContextMenuItem>
+                </ContextMenuSubContent>
+              </ContextMenuSub>
+            </ContextMenuContent>
+          </ContextMenu>
+        )
+      },
+      {
+        name: 'With Checkboxes',
+        props: {},
+        children: (
+          <ContextMenu>
+            <ContextMenuTrigger className="flex h-[150px] w-[300px] items-center justify-center rounded-md border border-dashed text-sm">
+              Right click here
+            </ContextMenuTrigger>
+            <ContextMenuContent className="w-64">
+              <ContextMenuCheckboxItem checked>
+                Show Comments
+                <ContextMenuShortcut>⌘⇧C</ContextMenuShortcut>
+              </ContextMenuCheckboxItem>
+              <ContextMenuCheckboxItem>Show Preview</ContextMenuCheckboxItem>
+            </ContextMenuContent>
+          </ContextMenu>
+        )
+      },
+      {
+        name: 'With Radio Group',
+        props: {},
+        children: (
+          <ContextMenu>
+            <ContextMenuTrigger className="flex h-[150px] w-[300px] items-center justify-center rounded-md border border-dashed text-sm">
+              Right click here
+            </ContextMenuTrigger>
+            <ContextMenuContent className="w-64">
+              <ContextMenuRadioGroup value="light">
+                <ContextMenuLabel inset>Theme</ContextMenuLabel>
+                <ContextMenuRadioItem value="light">Light</ContextMenuRadioItem>
+                <ContextMenuRadioItem value="dark">Dark</ContextMenuRadioItem>
+              </ContextMenuRadioGroup>
+            </ContextMenuContent>
+          </ContextMenu>
         )
       }
     ]
