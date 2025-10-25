@@ -8,6 +8,7 @@ import {
   Avatar, AvatarFallback, AvatarImage,
   Accordion, AccordionContent, AccordionItem, AccordionTrigger,
   DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuPortal, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuShortcut, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger, DropdownMenuTrigger, DropdownMenuCheckboxItem,
+  Checkbox,
 } from '@c4/reactui';
 import { CodeBlock } from '../../shared/components';
 import { generateComponentCode } from '../../shared/utils/helpers';
@@ -23,6 +24,8 @@ import { InteractiveAccordion } from './InteractiveAccordion/InteractiveAccordio
 import { generateAccordionCode } from './InteractiveAccordion/generateAccordionCode';
 import { InteractiveDropdownMenu } from './InteractiveDropdownMenu/InteractiveDropdownMenu';
 import { generateDropdownMenuCode } from './InteractiveDropdownMenu/generateDropdownMenuCode';
+import { InteractiveCheckbox } from './InteractiveCheckbox/InteractiveCheckbox';
+import { generateCheckboxCode } from './InteractiveCheckbox/generateCheckboxCode';
 
 interface PropControl {
   name: string;
@@ -264,6 +267,77 @@ const playgroundConfigs: PlaygroundConfig[] = [
         description: 'Side where the dropdown menu opens'
       }
     ]
+  },
+  {
+    name: 'Checkbox',
+    component: Checkbox,
+    children: false,
+    props: [
+      {
+        name: 'checked',
+        type: 'select',
+        options: ['false', 'true', 'indeterminate'],
+        defaultValue: 'false',
+        description: 'The checked state of the checkbox'
+      },
+      {
+        name: 'disabled',
+        type: 'boolean',
+        defaultValue: false,
+        description: 'Whether the checkbox is disabled'
+      },
+      {
+        name: 'required',
+        type: 'boolean',
+        defaultValue: false,
+        description: 'Whether the checkbox is required for form validation'
+      },
+      {
+        name: 'size',
+        type: 'select',
+        options: ['sm', 'md', 'lg'],
+        defaultValue: 'md',
+        description: 'Size of the checkbox'
+      },
+      {
+        name: 'variant',
+        type: 'select',
+        options: ['default', 'destructive', 'outline'],
+        defaultValue: 'default',
+        description: 'Visual style variant of the checkbox'
+      },
+      {
+        name: 'labelText',
+        type: 'string',
+        defaultValue: 'Checkbox label',
+        description: 'Text for the checkbox label'
+      },
+      {
+        name: 'showLabel',
+        type: 'boolean',
+        defaultValue: true,
+        description: 'Show or hide the label'
+      },
+      {
+        name: 'labelPosition',
+        type: 'select',
+        options: ['left', 'right', 'top', 'bottom'],
+        defaultValue: 'right',
+        description: 'Position of the label relative to checkbox'
+      },
+      {
+        name: 'description',
+        type: 'string',
+        defaultValue: 'This is a checkbox description',
+        description: 'Description text below the label'
+      },
+      {
+        name: 'showDescription',
+        type: 'boolean',
+        defaultValue: false,
+        description: 'Show or hide the description'
+      }
+    ]
   }
 
 ];
@@ -464,6 +538,12 @@ export function ComponentPlayground() {
                     childrenText={childrenText}
                   />
                 }
+                {selectedConfig?.name === "Checkbox" &&
+                  <InteractiveCheckbox
+                    propValues={propValues}
+                    childrenText={childrenText}
+                  />
+                }
               </div>
             </div>
           </div>
@@ -516,7 +596,14 @@ export function ComponentPlayground() {
               />
             }
             {
-              selectedConfig.name !== "InputOTP" && selectedConfig.name !== "AlertDialog" && selectedConfig.name !== "Avatar" && selectedConfig.name !== "AvatarGroup" && selectedConfig.name !== "Accordion" && selectedConfig.name !== "DropdownMenu" &&
+              selectedConfig.name === "Checkbox" && <CodeBlock
+                code={generateCheckboxCode(propValues)}
+                title={`${selectedConfig.name} Component`}
+                showCopy={true}
+              />
+            }
+            {
+              selectedConfig.name !== "InputOTP" && selectedConfig.name !== "AlertDialog" && selectedConfig.name !== "Avatar" && selectedConfig.name !== "AvatarGroup" && selectedConfig.name !== "Accordion" && selectedConfig.name !== "DropdownMenu" && selectedConfig.name !== "Checkbox" &&
               <CodeBlock
                 code={selectedConfig.children && childrenText ?
                   `<${selectedConfig.name}${Object.entries(propValues).filter(([_, value]) => value !== undefined && value !== '').map(([key, value]) =>
