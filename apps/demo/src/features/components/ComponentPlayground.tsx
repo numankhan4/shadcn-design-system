@@ -4,6 +4,7 @@ import { useState } from 'react';
 import {
   Button, Input, Label, Switch, Select, SelectContent, SelectItem, SelectTrigger, SelectValue, Separator, InputOTP,
   Avatar, AvatarFallback, AvatarImage,
+  Alert, AlertDescription, AlertTitle,
 } from '@c4/reactui';
 import { CodeBlock } from '../../shared/components';
 import { generateComponentCode } from '../../shared/utils/helpers';
@@ -17,7 +18,7 @@ interface PropControl {
   type: 'string' | 'boolean' | 'select' | 'number';
   defaultValue?: any;
   options?: string[];
-  description?: string;
+  description?: string; 
 }
 
 interface PlaygroundConfig {
@@ -79,6 +80,21 @@ const playgroundConfigs: PlaygroundConfig[] = [
         type: 'boolean',
         defaultValue: false,
         description: 'Whether the input is disabled'
+      }
+    ]
+  },
+  {
+    name: 'Alert',
+    component: Alert,
+    children: true,
+    defaultChildren: 'This is an alert message',
+    props: [
+      {
+        name: 'variant',
+        type: 'select',
+        options: ['default', 'destructive'],
+        defaultValue: 'default',
+        description: 'Visual style of the alert'
       }
     ]
   },
