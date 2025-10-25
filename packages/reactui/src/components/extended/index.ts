@@ -1,9 +1,9 @@
 /**
  * Extended Components
- * 
+ *
  * These components build upon the base shadcn/ui components to provide
  * additional functionality while maintaining compatibility and updatability.
- * 
+ *
  * Architecture:
  * - Base components (ui/) remain unchanged for easy shadcn updates
  * - Extended components (extended/) add features on top of base components
@@ -11,7 +11,8 @@
  */
 
 // Button
-export { ButtonAsync } from "./button-async"
+export {ButtonAsync} from "./button-async"
+export {InputPassword} from "./input-password"
 
 // Phone Input
 export { PhoneInput } from "./PhoneInput"
