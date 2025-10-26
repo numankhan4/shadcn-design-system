@@ -5,18 +5,20 @@ import {
     AlertCircleIcon,
     CheckCircle2Icon,
     CircleUserRoundIcon,
-    FileIcon, ImageIcon,
+    FileIcon,
     PlusIcon,
-    TriangleAlert, Upload,
     User,
     X,
-    XIcon, ZoomInIcon
+    XIcon
 } from 'lucide-react';
-import {FileMetadata, FileWithPreview, formatBytes, useFileUpload} from "../../../hooks/use-file-upload";
+import {FileWithPreview, formatBytes, useFileUpload} from "../../../hooks/use-file-upload";
 import {Alert, AlertDescription, AlertTitle, Button} from "../../../components";
 import {cn} from "../../../utils/cn";
-import {useState} from "react";
 import ProgressUpload from "./ui/ProgressUpload";
+import GalleryUploadStory from "./ui/GalleryUploadStory";
+import TableUpload from "./ui/TableUpload";
+import ImageUpload from "./ui/ImageUpload";
+import SortableImageUpload from "./ui/SortableUpload";
 
 // ------------------------------------------------------
 // Example 1: Basic Upload Demo (Existing)
@@ -284,216 +286,6 @@ function CompactUploadStory({
     );
 }
 
-// ------------------------------------------------------
-// Example 4: Gallery Upload with Preview Modal (New)
-// ------------------------------------------------------
-
-function GalleryUploadStory({
-                                maxFiles = 10,
-                                maxSize = 5 * 1024 * 1024,
-                                accept = 'image/*',
-                                multiple = true,
-                            }: Readonly<{
-    maxFiles?: number;
-    maxSize?: number;
-    accept?: string;
-    multiple?: boolean;
-}>) {
-    const [selectedImage, setSelectedImage] = useState<string | null>(null);
-
-    // DEFAULT IMAGES (FileMetadata)
-    const defaultImages: FileMetadata[] = [
-        {
-            id: 'default-1',
-            name: 'avatar-1.png',
-            size: 44608,
-            type: 'image/png',
-            url: 'https://reui.io/media/avatars/1.png',
-        },
-        {
-            id: 'default-2',
-            name: 'avatar-2.png',
-            size: 42144,
-            type: 'image/png',
-            url: 'https://reui.io/media/avatars/2.png',
-        },
-    ];
-
-    const [
-        {files, isDragging, errors},
-        {
-            removeFile,
-            clearFiles,
-            handleDragEnter,
-            handleDragLeave,
-            handleDragOver,
-            handleDrop,
-            openFileDialog,
-            getInputProps,
-        },
-    ] = useFileUpload({
-        maxFiles,
-        maxSize,
-        accept,
-        multiple,
-        initialFiles: defaultImages, // <-- include defaults here
-    });
-
-    const isImage = (file: File | FileMetadata) => {
-        const type = file instanceof File ? file.type : file.type;
-        return type.startsWith('image/');
-    };
-
-    const totalSize = files.reduce((acc, f) => acc + f.file.size, 0);
-
-    return (
-        <div className="w-full max-w-4xl">
-            {/* Upload Area */}
-            <div
-                className={cn(
-                    'relative rounded-lg border border-dashed p-8 text-center transition-colors',
-                    isDragging ? 'border-primary bg-primary/5' : 'border-muted-foreground/25 hover:border-muted-foreground/50'
-                )}
-                onDragEnter={handleDragEnter}
-                onDragLeave={handleDragLeave}
-                onDragOver={handleDragOver}
-                onDrop={handleDrop}
-            >
-                <input {...getInputProps()} className="sr-only"/>
-
-                <div className="flex flex-col items-center gap-4">
-                    <div
-                        className={cn('flex h-16 w-16 items-center justify-center rounded-full', isDragging ? 'bg-primary/10' : 'bg-muted')}>
-                        <ImageIcon className={cn('h-5 w-5', isDragging ? 'text-primary' : 'text-muted-foreground')}/>
-                    </div>
-
-                    <div className="space-y-2">
-                        <h3 className="text-lg font-semibold">Upload images to gallery</h3>
-                        <p className="text-sm text-muted-foreground">Drag and drop images here or click to browse</p>
-                        <p className="text-xs text-muted-foreground">
-                            PNG, JPG, GIF up to {formatBytes(maxSize)} each (max {maxFiles} files)
-                        </p>
-                    </div>
-
-                    <Button onClick={openFileDialog}>
-                        <Upload className="h-4 w-4"/>
-                        Select images
-                    </Button>
-                </div>
-            </div>
-
-            {/* Gallery Stats */}
-            {files.length > 0 && (
-                <div className="mt-6 flex items-center justify-between">
-                    <div className="flex items-center gap-4">
-                        <h4 className="text-sm font-medium">Gallery ({files.length}/{maxFiles})</h4>
-                        <div className="text-xs text-muted-foreground">Total: {formatBytes(totalSize)}</div>
-                    </div>
-                    <Button onClick={clearFiles} variant="outline" size="sm">
-                        Clear all
-                    </Button>
-                </div>
-            )}
-
-            {/* Image Grid */}
-            {files.length > 0 && (
-                <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4">
-                    {files.map((fileItem) => (
-                        <div key={fileItem.id} className="group relative aspect-square">
-                            {isImage(fileItem.file) && fileItem.preview ? (
-                                <img
-                                    src={fileItem.preview}
-                                    alt={fileItem.file.name}
-                                    className="h-full w-full rounded-lg border object-cover transition-transform group-hover:scale-105"
-                                />
-                            ) : (
-                                <div
-                                    className="flex h-full w-full items-center justify-center rounded-lg border bg-muted">
-                                    <ImageIcon className="h-8 w-8 text-muted-foreground"/>
-                                </div>
-                            )}
-
-                            {/* Overlay */}
-                            <div
-                                className="absolute inset-0 flex items-center justify-center gap-2 rounded-lg bg-black/50 opacity-0 transition-opacity group-hover:opacity-100">
-                                {fileItem.preview && (
-                                    <Button onClick={() => setSelectedImage(fileItem.preview!)} variant="secondary"
-                                            size="icon" className="size-7">
-                                        <ZoomInIcon className="opacity-100/80"/>
-                                    </Button>
-                                )}
-
-                                <Button onClick={() => removeFile(fileItem.id)} variant="secondary" size="icon"
-                                        className="size-7">
-                                    <XIcon className="opacity-100/80"/>
-                                </Button>
-                            </div>
-
-                            {/* File Info */}
-                            <div
-                                className="absolute bottom-0 left-0 right-0 rounded-b-lg bg-black/70 p-2 text-white opacity-0 transition-opacity group-hover:opacity-100">
-                                <p className="truncate text-xs font-medium">{fileItem.file.name}</p>
-                                <p className="text-xs text-gray-300">{formatBytes(fileItem.file.size)}</p>
-                            </div>
-                        </div>
-                    ))}
-                </div>
-            )}
-
-            {/* Error Messages */}
-            {errors.length > 0 && (
-                <Alert variant="destructive" className="mt-5">
-                    <TriangleAlert/>
-                    <AlertTitle>File upload error(s)</AlertTitle>
-                    <AlertDescription>
-                        {errors.map((error, index) => (
-                            <p key={index} className="last:mb-0">
-                                {error}
-                            </p>
-                        ))}
-                    </AlertDescription>
-                </Alert>
-            )}
-
-            {/* Image Preview Modal */}
-            {selectedImage && (
-                <div
-                    className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm transition-all duration-300 p-4"
-                    onClick={() => setSelectedImage(null)}
-                >
-                    <div className="relative max-h-full max-w-full">
-                        <img
-                            src={selectedImage}
-                            alt="Preview"
-                            className="max-h-full max-w-full rounded-lg object-contain"
-                            onClick={(e) => e.stopPropagation()}
-                        />
-                        <Button onClick={() => setSelectedImage(null)} variant="secondary" size="icon"
-                                className="absolute end-2 top-2 size-7 p-0">
-                            <XIcon className="h-4 w-4"/>
-                        </Button>
-                    </div>
-                </div>
-            )}
-        </div>
-    );
-}
-
-// ------------------------------------------------------
-// Example 5: Progress Upload with Status & Simulation (New)
-// ------------------------------------------------------
-
-function ProgressUploadStory() {
-    return (
-        <ProgressUpload
-            simulateUpload={true}
-            maxFiles={5}
-            maxSize={10 * 1024 * 1024}
-            multiple={true}
-        />
-    );
-}
-
 
 // ------------------------------------------------------
 // Storybook Config
@@ -532,13 +324,429 @@ export const CompactUpload: Story = {
 };
 
 export const GalleryUpload: Story = {
-    render: () => <GalleryUploadStory/>,
+    render: args => <GalleryUploadStory {...args} />,
+
     args: {
         maxFiles: 10,
         maxSize: 5 * 1024 * 1024,
+        accept: "image/*",
+        multiple: true,
+        title: "Upload images to gallery",
+        subtitle: "Drag and drop images here or click to browse",
+        supportText: "PNG, JPG, GIF up to 5MB each",
+        showIcon: true,
+        showPreviewModal: true,
+        showOverlayActions: true,
+        showStats: true,
+        showDefaultImages: true,
+        borderStyle: "dashed",
+        buttonVariant: "default",
+        buttonSize: "default",
+        rounded: true,
+        shadow: false,
+        width: "lg",
+        gridColumns: 4
     },
+
+    argTypes: {
+        maxFiles: {control: "number"},
+        maxSize: {control: "number"},
+        accept: {control: "text"},
+        multiple: {control: "boolean"},
+
+        title: {control: "text"},
+        subtitle: {control: "text"},
+        supportText: {control: "text"},
+
+        showIcon: {control: "boolean"},
+        showPreviewModal: {control: "boolean"},
+        showOverlayActions: {control: "boolean"},
+        showStats: {control: "boolean"},
+        showDefaultImages: {control: "boolean"},
+
+        borderStyle: {
+            control: "select",
+            options: ["dashed", "solid", "dotted"]
+        },
+        buttonVariant: {
+            control: "select",
+            options: ["default", "outline", "secondary", "ghost"]
+        },
+        buttonSize: {
+            control: "select",
+            options: ["default", "sm", "lg"]
+        },
+        rounded: {control: "boolean"},
+        shadow: {control: "boolean"},
+
+        width: {
+            control: "select",
+            options: ["full", "md", "lg"]
+        },
+        gridColumns: {
+            control: {type: "range", min: 2, max: 8, step: 1}
+        }
+    }
 };
 
 export const ProgressUploadDemo: Story = {
-    render: () => <ProgressUploadStory />,
+    render: (args) => <ProgressUpload {...args} />,
+    args: {
+        simulateUpload: true,
+        maxFiles: 5,
+        maxSize: 10 * 1024 * 1024,
+        multiple: true,
+        title: "Upload your files",
+        subtitle: "Drag and drop files here or click to browse",
+        supportText: "Support for multiple file types up to 10MB each",
+        buttonLabel: "Select Files",
+        showIcon: true,
+        showStats: true,
+        showBadges: true,
+        showDefaultFiles: true,
+        iconSize: 24,
+        buttonVariant: "default",
+        borderStyle: "dashed",
+        rounded: true,
+        shadow: false,
+        width: "lg",
+        errorRate: 0.1,
+        progressSpeed: 500,
+        autoClearOnComplete: false,
+    },
+    argTypes: {
+        simulateUpload: {
+            control: "boolean",
+            description: "Simulate upload progress animation"
+        },
+        maxFiles: {
+            control: {type: "number", min: 1, max: 20},
+            description: "Maximum number of files allowed"
+        },
+        maxSize: {
+            control: {type: "number", min: 1024, step: 1024},
+            description: "Maximum file size in bytes"
+        },
+        multiple: {
+            control: "boolean",
+            description: "Allow selecting multiple files"
+        },
+        title: {control: "text", description: "Main heading text"},
+        subtitle: {control: "text", description: "Drag and drop hint"},
+        supportText: {control: "text", description: "File type & size guideline"},
+        buttonLabel: {control: "text", description: "Button label"},
+        showIcon: {control: "boolean", description: "Show upload icon"},
+        showStats: {control: "boolean", description: "Show stats section"},
+        showBadges: {control: "boolean", description: "Show status badges"},
+        showDefaultFiles: {control: "boolean", description: "Show initial demo files"},
+        iconSize: {
+            control: {type: "range", min: 16, max: 64},
+            description: "Upload icon size"
+        },
+        buttonVariant: {
+            control: "select",
+            options: ["default", "outline", "secondary"],
+            description: "Upload button style variant"
+        },
+        borderStyle: {
+            control: "radio",
+            options: ["dashed", "solid"],
+            description: "Upload area border style"
+        },
+        rounded: {control: "boolean", description: "Rounded corners"},
+        shadow: {control: "boolean", description: "Drop shadow on container"},
+        width: {
+            control: "select",
+            options: ["full", "md", "lg"],
+            description: "Upload container width"
+        },
+        errorRate: {
+            control: {type: "range", min: 0, max: 0.5, step: 0.01},
+            description: "Probability of upload failure simulation"
+        },
+        progressSpeed: {
+            control: {type: "number", min: 100, max: 2000},
+            description: "Progress update speed (lower = faster)"
+        },
+        autoClearOnComplete: {
+            control: "boolean",
+            description: "Auto remove files when upload finished"
+        }
+    },
+    parameters: {
+        layout: "centered"
+    }
+};
+
+export const TableUploadDemo: Story = {
+    render: (args) => <TableUpload {...args} />,
+    args: {
+        simulateUpload: true,
+        maxFiles: 5,
+        maxSize: 10 * 1024 * 1024,
+        multiple: true,
+        accept: "*",
+        className: "w-full",
+    },
+    argTypes: {
+        simulateUpload: {
+            control: "boolean",
+            description: "Simulate upload progress animation",
+        },
+        maxFiles: {
+            control: {type: "number", min: 1, max: 20},
+            description: "Maximum number of files allowed",
+        },
+        maxSize: {
+            control: {type: "number", min: 1024, step: 1024},
+            description: "Maximum file size per file, in bytes",
+        },
+        multiple: {
+            control: "boolean",
+            description: "Allow selecting multiple files",
+        },
+        accept: {
+            control: "text",
+            description: "Accepted file types (MIME string)",
+        },
+        className: {
+            control: "text",
+            description: "Custom Tailwind classes for styling",
+        },
+        onFilesChange: {
+            table: {disable: true},
+            description: "Callback when file list updates",
+        },
+    },
+    parameters: {
+        layout: "centered",
+    },
+};
+
+export const ImageUploadDemo: Story = {
+    render: (args) => <ImageUpload {...args} />,
+    args: {
+        maxFiles: 4,
+        maxSize: 2 * 1024 * 1024, // 2MB
+        accept: 'image/*',
+        className: 'w-full',
+        gridColumns: 4,
+        previewSize: "sm",
+        rounded: 'lg',
+        hoverEffect: true,
+        layout: 'grid',
+    },
+    argTypes: {
+        // --- Core functional props ---
+        maxFiles: {
+            control: {type: 'number', min: 1, max: 50, step: 1},
+            description: 'Maximum number of images that can be uploaded',
+        },
+        maxSize: {
+            control: {type: 'number', min: 100000, step: 100000},
+            description: 'Maximum file size allowed (in bytes). Default = 2MB',
+        },
+        accept: {
+            control: 'text',
+            description: 'Accepted file MIME types, e.g. "image/*" or "image/png, image/jpeg"',
+        },
+        className: {
+            control: 'text',
+            description: 'Custom container classes for layout (Tailwind supported)',
+        },
+        onImagesChange: {
+            action: 'images changed',
+            description: 'Triggered whenever uploaded images change (add/remove)',
+            table: {category: 'Events'},
+        },
+        onUploadComplete: {
+            action: 'upload complete',
+            description: 'Triggered when all uploads complete successfully',
+            table: {category: 'Events'},
+        },
+
+        // --- UI/Design Controls ---
+        layout: {
+            control: {type: 'radio'},
+            options: ['grid', 'list'],
+            description: 'Switch between grid and list preview layouts',
+            table: {category: 'UI'},
+        },
+        gridColumns: {
+            control: {type: 'range', min: 2, max: 6, step: 1},
+            description: 'Number of columns in grid view (applies only when layout = grid)',
+            table: {category: 'UI'},
+        },
+        previewSize: {
+            control: {type: 'select'},
+            options: ['sm', 'md', 'lg'],
+            description: 'Size of image previews (small, medium, large)',
+            table: {category: 'UI'},
+        },
+        rounded: {
+            control: {type: 'select'},
+            options: ['none', 'sm', 'md', 'lg', 'xl', '2xl', 'full'],
+            description: 'Border radius of image cards',
+            table: {category: 'UI'},
+        },
+        hoverEffect: {
+            control: {type: 'boolean'},
+            description: 'Enable smooth zoom-in hover animation on image previews',
+            table: {category: 'UI'},
+        },
+    },
+    parameters: {
+        layout: 'centered',
+        docs: {
+            description: {
+                story: `
+### 🖼️ Image Upload Demo
+
+A fully interactive **Image Upload Grid** with drag-and-drop, upload simulation, and real-time controls.
+
+#### Features:
+- 🖱️ Drag & Drop Uploads
+- 🔁 Live Upload Progress
+- 🧩 Customizable Grid Layout
+- 🌈 Configurable Border Radius
+- 🔍 Optional Hover Zoom Effect
+- ⚡ Default preview images included
+
+Use this component in product galleries, content upload sections, or admin dashboards.
+        `,
+            },
+        },
+    },
+};
+
+export const SortableUploadDemo: Story = {
+    render: (args) => <SortableImageUpload {...args} />,
+    args: {
+        maxFiles: 8,
+        maxSize: 5 * 1024 * 1024, // 5MB
+        accept: "image/*",
+        multiple: true,
+        layout: "grid",
+        gridColumns: 4,
+        previewSize: "md",
+        rounded: "lg",
+        hoverEffect: true,
+        showOrderBadge: true,
+        enableSorting: true,
+        showStats: true,
+        showOverlayActions: true,
+        showDefaultImages: true,
+        borderStyle: "dashed",
+        shadow: false,
+        width: "lg",
+    },
+    argTypes: {
+        // --- Functional Props ---
+        maxFiles: {
+            control: { type: "number", min: 1, max: 50, step: 1 },
+            description: "Maximum number of images allowed to upload",
+        },
+        maxSize: {
+            control: { type: "number", min: 100000, step: 100000 },
+            description: "Maximum file size allowed (in bytes)",
+        },
+        accept: {
+            control: "text",
+            description: "Accepted file MIME types (e.g. image/*)",
+        },
+        multiple: {
+            control: "boolean",
+            description: "Allow multiple images to be uploaded",
+        },
+        onImagesChange: {
+            action: "images changed",
+            description: "Triggered whenever images are added, removed, or reordered",
+            table: { category: "Events" },
+        },
+        onSortChange: {
+            action: "sort changed",
+            description: "Triggered when image order is changed via drag and drop",
+            table: { category: "Events" },
+        },
+
+        // --- UI/Design Controls ---
+        layout: {
+            control: { type: "radio" },
+            options: ["grid", "list"],
+            description: "Choose between grid or list view layout",
+            table: { category: "UI" },
+        },
+        gridColumns: {
+            control: { type: "range", min: 2, max: 6, step: 1 },
+            description: "Number of columns in grid view (only applies if layout = grid)",
+            table: { category: "UI" },
+        },
+        previewSize: {
+            control: { type: "select" },
+            options: ["sm", "md", "lg"],
+            description: "Thumbnail size for image previews",
+            table: { category: "UI" },
+        },
+        rounded: {
+            control: { type: "select" },
+            options: ["none", "sm", "md", "lg", "xl", "2xl", "full"],
+            description: "Border radius for image cards",
+            table: { category: "UI" },
+        },
+        hoverEffect: {
+            control: "boolean",
+            description: "Enable smooth zoom-in hover animation on image previews",
+            table: { category: "UI" },
+        },
+        showOrderBadge: {
+            control: "boolean",
+            description: "Display small badge showing image order number",
+            table: { category: "UI" },
+        },
+        enableSorting: {
+            control: "boolean",
+            description: "Allow drag-and-drop sorting of uploaded images",
+            table: { category: "UI" },
+        },
+        showOverlayActions: {
+            control: "boolean",
+            description: "Show delete/reorder icons on image hover",
+            table: { category: "UI" },
+        },
+        showStats: {
+            control: "boolean",
+            description: "Display upload stats (file count, size, etc.)",
+            table: { category: "UI" },
+        },
+        showDefaultImages: {
+            control: "boolean",
+            description: "Show default placeholder images at start",
+            table: { category: "UI" },
+        },
+        borderStyle: {
+            control: { type: "select" },
+            options: ["dashed", "solid", "dotted"],
+            description: "Border style for upload area",
+            table: { category: "Style" },
+        },
+        shadow: {
+            control: "boolean",
+            description: "Add subtle shadow to each image card",
+            table: { category: "Style" },
+        },
+        width: {
+            control: { type: "select" },
+            options: ["full", "md", "lg"],
+            description: "Overall component width",
+            table: { category: "Layout" },
+        },
+    },
+    parameters: {
+        layout: "centered",
+        docs: {
+            description: {
+
+            },
+        },
+    },
 };
