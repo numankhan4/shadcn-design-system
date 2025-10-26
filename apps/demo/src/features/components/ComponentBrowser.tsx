@@ -218,7 +218,7 @@ const componentData: ComponentInfo[] = [
               <SelectItem value="github">
                 <span className="flex items-center gap-2">
                   <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                    <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
                   </svg>
                   GitHub
                 </span>
@@ -226,7 +226,7 @@ const componentData: ComponentInfo[] = [
               <SelectItem value="google">
                 <span className="flex items-center gap-2">
                   <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+                    <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4" />
                   </svg>
                   Google
                 </span>
@@ -234,7 +234,7 @@ const componentData: ComponentInfo[] = [
               <SelectItem value="twitter">
                 <span className="flex items-center gap-2">
                   <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
+                    <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z" />
                   </svg>
                   Twitter
                 </span>
@@ -299,10 +299,10 @@ const componentData: ComponentInfo[] = [
         children: (
           <div className="grid w-full gap-1.5">
             <Label htmlFor="feedback">Feedback</Label>
-            <Textarea 
-              id="feedback" 
+            <Textarea
+              id="feedback"
               placeholder="Type your message here."
-              className="border-red-500 focus-visible:ring-red-500" 
+              className="border-red-500 focus-visible:ring-red-500"
             />
             <p className="text-sm text-red-500">This field is required.</p>
           </div>
@@ -314,10 +314,10 @@ const componentData: ComponentInfo[] = [
         children: (
           <div className="grid w-full gap-1.5">
             <Label htmlFor="message">Your message</Label>
-            <Textarea 
-              id="message" 
+            <Textarea
+              id="message"
               placeholder="Type your message here."
-              aria-describedby="message-desc" 
+              aria-describedby="message-desc"
             />
             <p id="message-desc" className="text-sm text-slate-500">
               Please keep your message concise and relevant.
@@ -333,25 +333,33 @@ const componentData: ComponentInfo[] = [
     description: 'Small status indicator or label with multiple variants and interactive options',
     component: Badge,
     examples: [
-      { 
-        name: 'Default', 
-        props: {}, 
-        children: 'Default' 
+      {
+        name: 'Default',
+        props: { variant: 'default' },
+        children: (
+          <Badge>Default</Badge>
+        )
       },
-      { 
-        name: 'Secondary', 
-        props: { variant: 'secondary' }, 
-        children: 'Secondary' 
+      {
+        name: 'Secondary',
+        props: { variant: 'secondary' },
+        children: (
+          <Badge variant="secondary">Secondary</Badge>
+        )
       },
-      { 
-        name: 'Destructive', 
-        props: { variant: 'destructive' }, 
-        children: 'Destructive' 
+      {
+        name: 'Destructive',
+        props: { variant: 'destructive' },
+        children: (
+          <Badge variant="destructive">Destructive</Badge>
+        )
       },
-      { 
-        name: 'Outline', 
-        props: { variant: 'outline' }, 
-        children: 'Outline' 
+      {
+        name: 'Outline',
+        props: { variant: 'outline' },
+        children: (
+          <Badge variant="outline">Outline</Badge>
+        )
       },
       {
         name: 'All Variants',
@@ -584,28 +592,29 @@ const componentData: ComponentInfo[] = [
         name: 'Default',
         props: {},
         children: (
-          <>
+          <Alert>
             <AlertTitle>Heads up!</AlertTitle>
             <AlertDescription>
               You can add components to your app using the cli.
             </AlertDescription>
-          </>
+          </Alert>
         )
       },
       {
         name: 'Destructive',
-        props: { variant: 'destructive' },
+        props: {},
         children: (
-          <>
+          <Alert variant="destructive">
             <AlertTitle>Error</AlertTitle>
             <AlertDescription>
               Your session has expired. Please log in again.
             </AlertDescription>
-          </>
+          </Alert>
         )
       }
     ]
   },
+  // ...existing code...
   {
     name: 'AlertDialog',
     category: 'Feedback',
@@ -616,7 +625,7 @@ const componentData: ComponentInfo[] = [
         name: 'Confirmation',
         props: {},
         children: (
-          <>
+          <AlertDialog>
             <AlertDialogTrigger asChild>
               <Button variant="destructive">Delete Account</Button>
             </AlertDialogTrigger>
@@ -633,14 +642,14 @@ const componentData: ComponentInfo[] = [
                 <AlertDialogAction>Continue</AlertDialogAction>
               </AlertDialogFooter>
             </AlertDialogContent>
-          </>
+          </AlertDialog>
         )
       },
       {
         name: 'Warning',
         props: {},
         children: (
-          <>
+          <AlertDialog>
             <AlertDialogTrigger asChild>
               <Button variant="outline">Clear Data</Button>
             </AlertDialogTrigger>
@@ -657,11 +666,12 @@ const componentData: ComponentInfo[] = [
                 <AlertDialogAction>Clear Data</AlertDialogAction>
               </AlertDialogFooter>
             </AlertDialogContent>
-          </>
+          </AlertDialog>
         )
       }
     ]
   },
+  // ...existing code...
   {
     name: 'Avatar',
     category: 'Display',
@@ -672,22 +682,26 @@ const componentData: ComponentInfo[] = [
         name: 'With Image',
         props: {},
         children: (
-          <>
+          <Avatar>
             <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" />
             <AvatarFallback>CN</AvatarFallback>
-          </>
+          </Avatar>
         )
       },
       {
         name: 'Fallback',
         props: {},
-        children: <AvatarFallback>JD</AvatarFallback>
+        children: (
+          <Avatar>
+            <AvatarFallback>JD</AvatarFallback>
+          </Avatar>
+        )
       }
     ]
   },
   {
     name: 'AvatarGroup',
-    category: 'Display', 
+    category: 'Display',
     description: 'Display multiple user avatars in an overlapping group',
     component: Avatar, // Use Avatar as base component
     examples: [
@@ -1156,13 +1170,13 @@ const componentData: ComponentInfo[] = [
     description: 'Checkbox for selecting multiple options',
     component: Checkbox,
     examples: [
-      { 
-        name: 'Default', 
-        props: {} 
+      {
+        name: 'Default',
+        props: {}
       },
-      { 
-        name: 'With Text', 
-        props: {}, 
+      {
+        name: 'With Text',
+        props: {},
         children: (
           <div className="flex items-center space-x-2">
             <Checkbox id="terms" />
@@ -1175,17 +1189,17 @@ const componentData: ComponentInfo[] = [
           </div>
         )
       },
-      { 
-        name: 'Disabled', 
-        props: { disabled: true } 
+      {
+        name: 'Disabled',
+        props: { disabled: true }
       },
-      { 
-        name: 'Indeterminate', 
-        props: { checked: 'indeterminate' as any } 
+      {
+        name: 'Indeterminate',
+        props: { checked: 'indeterminate' as any }
       },
-      { 
-        name: 'With Description', 
-        props: {}, 
+      {
+        name: 'With Description',
+        props: {},
         children: (
           <div className="items-top flex space-x-2">
             <Checkbox id="terms1" />
@@ -1231,7 +1245,7 @@ const componentData: ComponentInfo[] = [
 export function ComponentBrowser() {
   const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
   const [selectedComponent, setSelectedComponent] = useState<ComponentInfo | null>(null);
-  
+
   const filteredByCategory = useMemo(() => {
     if (selectedCategories.length === 0) return componentData;
     return componentData.filter(component => selectedCategories.includes(component.category));
@@ -1257,7 +1271,7 @@ export function ComponentBrowser() {
           onSearch={setQuery}
           className="max-w-md"
         />
-        
+
         <FilterBar
           title="Filter by category:"
           options={categoryOptions}
@@ -1328,27 +1342,24 @@ function ComponentCard({ component, selected, onClick }: ComponentCardProps) {
   return (
     <button
       onClick={onClick}
-      className={`w-full text-left p-3 rounded-lg border transition-all duration-200 ${
-        selected
-          ? 'border-blue-300 dark:border-blue-600 bg-blue-50 dark:bg-blue-900/20'
-          : 'border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:hover:border-gray-600 bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700'
-      }`}
+      className={`w-full text-left p-3 rounded-lg border transition-all duration-200 ${selected
+        ? 'border-blue-300 dark:border-blue-600 bg-blue-50 dark:bg-blue-900/20'
+        : 'border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:hover:border-gray-600 bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700'
+        }`}
     >
       <div className="flex items-start justify-between">
         <div className="min-w-0 flex-1">
-          <h3 className={`font-medium truncate ${
-            selected ? 'text-blue-900 dark:text-blue-100' : 'text-gray-900 dark:text-gray-100'
-          }`}>
+          <h3 className={`font-medium truncate ${selected ? 'text-blue-900 dark:text-blue-100' : 'text-gray-900 dark:text-gray-100'
+            }`}>
             {component.name}
           </h3>
-          <p className={`text-sm mt-1 ${
-            selected ? 'text-blue-700 dark:text-blue-300' : 'text-gray-600 dark:text-gray-400'
-          }`}>
+          <p className={`text-sm mt-1 ${selected ? 'text-blue-700 dark:text-blue-300' : 'text-gray-600 dark:text-gray-400'
+            }`}>
             {component.description}
           </p>
         </div>
-        <Badge 
-          variant={selected ? 'default' : 'secondary'} 
+        <Badge
+          variant={selected ? 'default' : 'secondary'}
           className="ml-2 text-xs"
         >
           {component.category}
