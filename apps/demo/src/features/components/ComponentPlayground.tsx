@@ -3,15 +3,22 @@
 import { useState } from 'react';
 import {
   Button, Input, Label, Switch, Select, SelectContent, SelectItem, SelectTrigger, SelectValue, InputOTP,
-  Alert, 
+  Alert,
   AlertDialog,
-  Avatar, 
-  Accordion, 
-  DropdownMenu, 
+  Avatar,
+  Accordion,
+  DropdownMenu,
   Checkbox,
-  ContextMenu, 
+  ContextMenu,
   Badge,
   Card,
+  Pagination,
+  PaginationContent,
+  PaginationItem,
+  PaginationLink,
+  PaginationPrevious,
+  PaginationNext,
+  PaginationEllipsis
 } from '@c4/reactui';
 import { CodeBlock } from '../../shared/components';
 import { generateComponentCode } from '../../shared/utils/helpers';
@@ -45,12 +52,14 @@ import { InteractiveCombobox } from './InteractiveCombobox/InteractiveCombobox';
 import { generateComboboxCode } from './InteractiveCombobox/generateComboboxCode';
 import { InteractiveMenubar } from './InteractiveMenubar/InteractiveMenubar';
 import { generateMenubarCode } from './InteractiveMenubar/generateMenubarCode';
+import { InteractivePagination } from './InteractivePagination/InteractivePagination';
+import { generatePaginationCode } from './InteractivePagination/generatePaginationCode';
 import dynamic from 'next/dynamic';
 
 // Dynamically import InteractiveCombobox to avoid SSR issues
 const DynamicInteractiveCombobox = dynamic(
   () => import('./InteractiveCombobox/InteractiveCombobox').then(mod => ({ default: mod.InteractiveCombobox })),
-  { 
+  {
     ssr: false,
     loading: () => <div className="animate-pulse bg-gray-200 h-20 rounded"></div>
   }
@@ -61,7 +70,7 @@ interface PropControl {
   type: 'string' | 'boolean' | 'select' | 'number';
   defaultValue?: any;
   options?: string[];
-  description?: string; 
+  description?: string;
 }
 
 interface PlaygroundConfig {
@@ -123,21 +132,6 @@ const playgroundConfigs: PlaygroundConfig[] = [
         type: 'boolean',
         defaultValue: false,
         description: 'Whether the input is disabled'
-      }
-    ]
-  },
-  {
-    name: 'Alert',
-    component: Alert,
-    children: true,
-    defaultChildren: 'This is an alert message',
-    props: [
-      {
-        name: 'variant',
-        type: 'select',
-        options: ['default', 'destructive'],
-        defaultValue: 'default',
-        description: 'Visual style of the alert'
       }
     ]
   },
@@ -763,7 +757,32 @@ const playgroundConfigs: PlaygroundConfig[] = [
         description: 'Disable all menu items and triggers'
       }
     ]
-  }
+  },
+  {
+    name: 'Pagination',
+    component: Pagination,
+    children: false,
+    props: [
+      {
+        name: 'totalPages',
+        type: 'number',
+        defaultValue: 8,
+        description: 'Total number of pages'
+      },
+      {
+        name: 'currentPage',
+        type: 'number',
+        defaultValue: 2,
+        description: 'Current active page'
+      },
+      {
+        name: 'showEllipsis',
+        type: 'boolean',
+        defaultValue: true,
+        description: 'Show ellipsis for skipped pages'
+      }
+    ]
+  },
 
 ];
 
@@ -921,7 +940,7 @@ export function ComponentPlayground() {
             <div className="border border-gray-200 dark:border-gray-700 rounded-lg p-8 bg-white dark:bg-gray-800">
               <div className="flex items-center justify-center">
                 {
-                  selectedConfig?.name !== "InputOTP" && selectedConfig?.name !== "AlertDialog" && selectedConfig?.name !== "Avatar" && selectedConfig?.name !== "AvatarGroup" && selectedConfig?.name !== "Accordion" && selectedConfig?.name !== "DropdownMenu" && selectedConfig?.name !== "Checkbox" && selectedConfig?.name !== "ContextMenu" && selectedConfig?.name !== "Badge" && selectedConfig?.name !== "Card" && selectedConfig?.name !== "Select" && selectedConfig?.name !== "Dialog" && selectedConfig?.name !== "Textarea" && selectedConfig?.name !== "Combobox" && selectedConfig?.name !== "Menubar" &&
+                  selectedConfig?.name !== "InputOTP" && selectedConfig?.name !== "AlertDialog" && selectedConfig?.name !== "Avatar" && selectedConfig?.name !== "AvatarGroup" && selectedConfig?.name !== "Accordion" && selectedConfig?.name !== "DropdownMenu" && selectedConfig?.name !== "Checkbox" && selectedConfig?.name !== "ContextMenu" && selectedConfig?.name !== "Badge" && selectedConfig?.name !== "Card" && selectedConfig?.name !== "Select" && selectedConfig?.name !== "Dialog" && selectedConfig?.name !== "Textarea" && selectedConfig?.name !== "Combobox" && selectedConfig?.name !== "Menubar" && selectedConfig?.name !== "Pagination" &&
                   <Component {...propValues}>
                     {selectedConfig.children && childrenText}
                   </Component>
@@ -1037,6 +1056,13 @@ export function ComponentPlayground() {
                     enableRadioGroups={propValues.enableRadioGroups}
                     enableSubmenus={propValues.enableSubmenus}
                     disabled={propValues.disabled}
+                  />
+                }
+                {selectedConfig?.name === "Pagination" &&
+                  <InteractivePagination
+                    totalPages={propValues.totalPages}
+                    currentPage={propValues.currentPage}
+                    showEllipsis={propValues.showEllipsis}
                   />
                 }
               </div>
@@ -1190,8 +1216,19 @@ export function ComponentPlayground() {
                 showCopy={true}
               />
             }
+            {selectedConfig.name === "Pagination" && (
+              <CodeBlock
+                code={generatePaginationCode({
+                  totalPages: propValues.totalPages,
+                  currentPage: propValues.currentPage,
+                  showEllipsis: propValues.showEllipsis,
+                })}
+                title="Pagination Component"
+                showCopy={true}
+              />
+            )}
             {
-              selectedConfig.name !== "InputOTP" && selectedConfig.name !== "AlertDialog" && selectedConfig.name !== "Avatar" && selectedConfig.name !== "AvatarGroup" && selectedConfig.name !== "Accordion" && selectedConfig.name !== "DropdownMenu" && selectedConfig.name !== "Checkbox" && selectedConfig.name !== "ContextMenu" && selectedConfig.name !== "Badge" && selectedConfig.name !== "Card" && selectedConfig.name !== "Select" && selectedConfig.name !== "Textarea" && selectedConfig.name !== "Dialog" && selectedConfig.name !== "Combobox" && selectedConfig.name !== "Menubar" &&
+              selectedConfig.name !== "InputOTP" && selectedConfig.name !== "AlertDialog" && selectedConfig.name !== "Avatar" && selectedConfig.name !== "AvatarGroup" && selectedConfig.name !== "Accordion" && selectedConfig.name !== "DropdownMenu" && selectedConfig.name !== "Checkbox" && selectedConfig.name !== "ContextMenu" && selectedConfig.name !== "Badge" && selectedConfig.name !== "Card" && selectedConfig.name !== "Select" && selectedConfig.name !== "Textarea" && selectedConfig.name !== "Dialog" && selectedConfig.name !== "Combobox" && selectedConfig.name !== "Menubar" && selectedConfig.name !== "Pagination" &&
               <CodeBlock
                 code={selectedConfig.children && childrenText ?
                   `<${selectedConfig.name}${Object.entries(propValues).filter(([_, value]) => value !== undefined && value !== '').map(([key, value]) =>

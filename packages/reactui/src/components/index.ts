@@ -44,6 +44,7 @@ export * from './ui/context-menu';
 export * from './ui/dropdown-menu';
 export * from './ui/menubar';
 export * from './ui/popover';
+export * from './ui/pagination';
 
 // Extended Components
 export * from './extended';
