@@ -2,10 +2,16 @@
 
 import { useState } from 'react';
 import {
-  Button, Input, Label, Switch, Select, SelectContent, SelectItem, SelectTrigger, SelectValue, Separator, InputOTP,
+  Button, Input, Label, Switch, Select, SelectContent, SelectItem, SelectTrigger, SelectValue, SelectGroup, SelectLabel, SelectSeparator, Separator, InputOTP,
   Alert, AlertDescription, AlertTitle,
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger,
   Avatar, AvatarFallback, AvatarImage,
+  Accordion, AccordionContent, AccordionItem, AccordionTrigger,
+  DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuPortal, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuShortcut, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger, DropdownMenuTrigger, DropdownMenuCheckboxItem,
+  Checkbox,
+  ContextMenu, ContextMenuCheckboxItem, ContextMenuContent, ContextMenuItem, ContextMenuLabel, ContextMenuRadioGroup, ContextMenuRadioItem, ContextMenuSeparator, ContextMenuShortcut, ContextMenuSub, ContextMenuSubContent, ContextMenuSubTrigger, ContextMenuTrigger,
+  Badge,
+  Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter,
 } from '@c4/reactui';
 import { CodeBlock } from '../../shared/components';
 import { generateComponentCode } from '../../shared/utils/helpers';
@@ -15,6 +21,24 @@ import { InteractiveAlertDialog } from './InteractiveAlertDialog/InteractiveAler
 import { interactiveAlertDialogCodeString } from './InteractiveAlertDialog/InteractiveAlertDialogCodeString';
 import { InteractiveAvatar } from './InteractiveAvatar/InteractiveAvatar';
 import { interactiveAvatarCodeString } from './InteractiveAvatar/InteractiveAvatarCodeString';
+import { InteractiveAvatarGroup } from './InteractiveAvatarGroup/InteractiveAvatarGroup';
+import { interactiveAvatarGroupCodeString } from './InteractiveAvatarGroup/InteractiveAvatarGroupCodeString';
+import { InteractiveAccordion } from './InteractiveAccordion/InteractiveAccordion';
+import { generateAccordionCode } from './InteractiveAccordion/generateAccordionCode';
+import { InteractiveDropdownMenu } from './InteractiveDropdownMenu/InteractiveDropdownMenu';
+import { generateDropdownMenuCode } from './InteractiveDropdownMenu/generateDropdownMenuCode';
+import { InteractiveCheckbox } from './InteractiveCheckbox/InteractiveCheckbox';
+import { generateCheckboxCode } from './InteractiveCheckbox/generateCheckboxCode';
+import { InteractiveContextMenu } from './InteractiveContextMenu/InteractiveContextMenu';
+import { generateContextMenuCode } from './InteractiveContextMenu/generateContextMenuCode';
+import { InteractiveBadge } from './InteractiveBadge/InteractiveBadge';
+import { generateBadgeCode } from './InteractiveBadge/generateBadgeCode';
+import { InteractiveCard } from './InteractiveCard/InteractiveCard';
+import { generateCardCode } from './InteractiveCard/generateCardCode';
+import { InteractiveSelect } from './InteractiveSelect/InteractiveSelect';
+import { generateSelectCode } from './InteractiveSelect/generateSelectCode';
+import { InteractiveTextarea } from './InteractiveTextarea/InteractiveTextarea';
+import { generateTextareaCode } from './InteractiveTextarea/generateTextareaCode';
 
 interface PropControl {
   name: string;
@@ -167,6 +191,425 @@ const playgroundConfigs: PlaygroundConfig[] = [
         options: ['xs', 'sm', 'md', 'lg', 'xl'],
         defaultValue: 'md',
         description: 'Size of the avatar'
+      }
+    ]
+  },
+  {
+    name: 'AvatarGroup',
+    component: Avatar, // We'll use a custom component but keep Avatar for type checking
+    children: false,
+    props: [
+      {
+        name: 'size',
+        type: 'select',
+        options: ['xs', 'sm', 'md', 'lg', 'xl'],
+        defaultValue: 'md',
+        description: 'Size of the avatars in the group'
+      },
+      {
+        name: 'maxVisible',
+        type: 'number',
+        defaultValue: 3,
+        description: 'Maximum number of avatars to show'
+      },
+      {
+        name: 'spacing',
+        type: 'select',
+        options: ['none', 'xs', 'sm', 'md', 'lg'],
+        defaultValue: 'sm',
+        description: 'Spacing between avatars'
+      }
+    ]
+  },
+  {
+    name: 'Accordion',
+    component: Accordion,
+    children: false,
+    props: [
+      {
+        name: 'type',
+        type: 'select',
+        options: ['single', 'multiple'],
+        defaultValue: 'single',
+        description: 'Type of accordion'
+      },
+      {
+        name: 'collapsible',
+        type: 'boolean',
+        defaultValue: true,
+        description: 'Allow closing all items (single mode only)'
+      },
+      {
+        name: 'disabled',
+        type: 'boolean',
+        defaultValue: false,
+        description: 'Disable the accordion'
+      }
+    ]
+  },
+  {
+    name: 'DropdownMenu',
+    component: DropdownMenu,
+    children: false,
+    props: [
+      {
+        name: 'variant',
+        type: 'select',
+        options: ['default', 'withShortcuts', 'withSubmenus', 'withRadio', 'withCheckboxes'],
+        defaultValue: 'default',
+        description: 'Dropdown menu variant'
+      },
+      {
+        name: 'disabled',
+        type: 'boolean',
+        defaultValue: false,
+        description: 'Disable the dropdown menu trigger'
+      },
+      // {
+      //   name: 'align',
+      //   type: 'select',
+      //   options: ['start', 'center', 'end'],
+      //   defaultValue: 'center',
+      //   description: 'Alignment of the dropdown menu'
+      // },
+      {
+        name: 'side',
+        type: 'select',
+        options: ['top', 'right', 'bottom', 'left'],
+        defaultValue: 'bottom',
+        description: 'Side where the dropdown menu opens'
+      }
+    ]
+  },
+  {
+    name: 'Checkbox',
+    component: Checkbox,
+    children: false,
+    props: [
+      {
+        name: 'checked',
+        type: 'select',
+        options: ['false', 'true', 'indeterminate'],
+        defaultValue: 'false',
+        description: 'The checked state of the checkbox'
+      },
+      {
+        name: 'disabled',
+        type: 'boolean',
+        defaultValue: false,
+        description: 'Whether the checkbox is disabled'
+      },
+      {
+        name: 'required',
+        type: 'boolean',
+        defaultValue: false,
+        description: 'Whether the checkbox is required for form validation'
+      },
+      {
+        name: 'size',
+        type: 'select',
+        options: ['sm', 'md', 'lg'],
+        defaultValue: 'md',
+        description: 'Size of the checkbox'
+      },
+      {
+        name: 'variant',
+        type: 'select',
+        options: ['default', 'destructive', 'outline'],
+        defaultValue: 'default',
+        description: 'Visual style variant of the checkbox'
+      },
+      {
+        name: 'labelText',
+        type: 'string',
+        defaultValue: 'Checkbox label',
+        description: 'Text for the checkbox label'
+      },
+      {
+        name: 'showLabel',
+        type: 'boolean',
+        defaultValue: true,
+        description: 'Show or hide the label'
+      },
+      {
+        name: 'labelPosition',
+        type: 'select',
+        options: ['left', 'right', 'top', 'bottom'],
+        defaultValue: 'right',
+        description: 'Position of the label relative to checkbox'
+      },
+      {
+        name: 'description',
+        type: 'string',
+        defaultValue: 'This is a checkbox description',
+        description: 'Description text below the label'
+      },
+      {
+        name: 'showDescription',
+        type: 'boolean',
+        defaultValue: false,
+        description: 'Show or hide the description'
+      }
+    ]
+  },
+  {
+    name: 'ContextMenu',
+    component: ContextMenu,
+    children: false,
+    props: [
+      {
+        name: 'variant',
+        type: 'select',
+        options: ['default', 'withShortcuts', 'withSubmenu', 'withCheckboxes', 'withRadioGroup'],
+        defaultValue: 'default',
+        description: 'The variant of the context menu'
+      },
+      {
+        name: 'disabled',
+        type: 'boolean',
+        defaultValue: false,
+        description: 'Whether the context menu is disabled'
+      },
+      // {
+      //   name: 'triggerWidth',
+      //   type: 'select',
+      //   options: ['w-[200px]', 'w-[300px]', 'w-[400px]'],
+      //   defaultValue: 'w-[300px]',
+      //   description: 'Width of the trigger area'
+      // },
+      // {
+      //   name: 'triggerHeight',
+      //   type: 'select',
+      //   options: ['h-[100px]', 'h-[150px]', 'h-[200px]'],
+      //   defaultValue: 'h-[150px]',
+      //   description: 'Height of the trigger area'
+      // },
+      // {
+      //   name: 'contentWidth',
+      //   type: 'select',
+      //   options: ['w-32', 'w-48', 'w-64'],
+      //   defaultValue: 'w-32',
+      //   description: 'Width of the context menu content'
+      // }
+    ]
+  },
+  {
+    name: 'Badge',
+    component: Badge,
+    children: false,
+    props: [
+      {
+        name: 'variant',
+        type: 'select',
+        options: ['default', 'secondary', 'destructive', 'outline'],
+        defaultValue: 'default',
+        description: 'Visual style variant for different contexts'
+      },
+      {
+        name: 'text',
+        type: 'string',
+        defaultValue: 'Badge',
+        description: 'Badge content text'
+      },
+      {
+        name: 'showIcon',
+        type: 'boolean',
+        defaultValue: false,
+        description: 'Show icon in badge'
+      },
+      {
+        name: 'iconPosition',
+        type: 'select',
+        options: ['left', 'right'],
+        defaultValue: 'left',
+        description: 'Position of the icon relative to text'
+      },
+      {
+        name: 'isClickable',
+        type: 'boolean',
+        defaultValue: false,
+        description: 'Make badge clickable'
+      },
+      {
+        name: 'isDismissible',
+        type: 'boolean',
+        defaultValue: false,
+        description: 'Add dismiss button to badge'
+      },
+      {
+        name: 'size',
+        type: 'select',
+        options: ['sm', 'default', 'lg'],
+        defaultValue: 'default',
+        description: 'Size of the badge'
+      },
+      {
+        name: 'shape',
+        type: 'select',
+        options: ['default', 'pill', 'square', 'rounded'],
+        defaultValue: 'default',
+        description: 'Shape of the badge'
+      }
+    ]
+  },
+  {
+    name: 'Card',
+    component: Card,
+    children: false,
+    props: [
+      {
+        name: 'variant',
+        type: 'select',
+        options: ['basic', 'form', 'stats', 'product'],
+        defaultValue: 'basic',
+        description: 'Card variant with different layouts and content'
+      },
+      {
+        name: 'showHeader',
+        type: 'boolean',
+        defaultValue: true,
+        description: 'Show card header section'
+      },
+      {
+        name: 'showFooter',
+        type: 'boolean',
+        defaultValue: true,
+        description: 'Show card footer section'
+      },
+      {
+        name: 'showDescription',
+        type: 'boolean',
+        defaultValue: true,
+        description: 'Show card description in header'
+      },
+      {
+        name: 'showIcon',
+        type: 'boolean',
+        defaultValue: false,
+        description: 'Show icon in card header'
+      },
+      {
+        name: 'cardTitle',
+        type: 'string',
+        defaultValue: 'Card Title',
+        description: 'Title text for the card'
+      },
+      {
+        name: 'cardDescription',
+        type: 'string',
+        defaultValue: 'This is a card description.',
+        description: 'Description text for the card'
+      },
+      {
+        name: 'cardContent',
+        type: 'string',
+        defaultValue: 'Card content goes here. You can put text, images, forms, or any custom elements.',
+        description: 'Main content text for the card'
+      }
+    ]
+  },
+  {
+    name: 'Select',
+    component: InteractiveSelect,
+    children: false,
+    props: [
+      {
+        name: 'variant',
+        type: 'select',
+        options: ['basic', 'withGroups', 'withIcons', 'withLabels', 'multiGroup'],
+        defaultValue: 'basic',
+        description: 'Select variant with different content types and layouts'
+      },
+      {
+        name: 'placeholder',
+        type: 'string',
+        defaultValue: 'Select an option',
+        description: 'Placeholder text displayed when no option is selected'
+      },
+      {
+        name: 'disabled',
+        type: 'boolean',
+        defaultValue: false,
+        description: 'Disable the select component'
+      },
+      {
+        name: 'size',
+        type: 'select',
+        options: ['sm', 'default'],
+        defaultValue: 'default',
+        description: 'Size of the select trigger'
+      },
+      // {
+      //   name: 'width',
+      //   type: 'select',
+      //   options: ['auto', 'full', 'fixed'],
+      //   defaultValue: 'auto',
+      //   description: 'Width behavior of the select'
+      // },
+      // {
+      //   name: 'position',
+      //   type: 'select',
+      //   options: ['item-aligned', 'popper'],
+      //   defaultValue: 'item-aligned',
+      //   description: 'Positioning strategy for the dropdown'
+      // },
+      // {
+      //   name: 'align',
+      //   type: 'select',
+      //   options: ['start', 'center', 'end'],
+      //   defaultValue: 'center',
+      //   description: 'Alignment of the dropdown content'
+      // },
+      // {
+      //   name: 'defaultValue',
+      //   type: 'string',
+      //   defaultValue: '',
+      //   description: 'Default selected value'
+      // }
+    ]
+  },
+  {
+    name: 'Textarea',
+    component: InteractiveTextarea,
+    children: false,
+    props: [
+      {
+        name: 'variant',
+        type: 'select',
+        options: ['default', 'disabled', 'withError', 'withCharacterCount', 'autoResize', 'withLabel'],
+        defaultValue: 'default',
+        description: 'Textarea variant with different behaviors and styling'
+      },
+      {
+        name: 'placeholder',
+        type: 'string',
+        defaultValue: 'Type your message here.',
+        description: 'Placeholder text displayed when textarea is empty'
+      },
+      {
+        name: 'disabled',
+        type: 'boolean',
+        defaultValue: false,
+        description: 'Disable the textarea component'
+      },
+      {
+        name: 'rows',
+        type: 'number',
+        defaultValue: 4,
+        description: 'Number of visible text lines'
+      },
+      {
+        name: 'maxLength',
+        type: 'number',
+        defaultValue: 100,
+        description: 'Maximum character count (used with withCharacterCount variant)'
+      },
+      {
+        name: 'resize',
+        type: 'select',
+        options: ['none', 'vertical', 'horizontal', 'both'],
+        defaultValue: 'vertical',
+        description: 'Resize behavior of the textarea'
       }
     ]
   }
@@ -327,7 +770,7 @@ export function ComponentPlayground() {
             <div className="border border-gray-200 dark:border-gray-700 rounded-lg p-8 bg-white dark:bg-gray-800">
               <div className="flex items-center justify-center">
                 {
-                  selectedConfig?.name !== "InputOTP" && selectedConfig?.name !== "AlertDialog" && selectedConfig?.name !== "Avatar" &&
+                  selectedConfig?.name !== "InputOTP" && selectedConfig?.name !== "AlertDialog" && selectedConfig?.name !== "Avatar" && selectedConfig?.name !== "AvatarGroup" && selectedConfig?.name !== "Accordion" && selectedConfig?.name !== "DropdownMenu" && selectedConfig?.name !== "Checkbox" && selectedConfig?.name !== "ContextMenu" && selectedConfig?.name !== "Badge" && selectedConfig?.name !== "Card" && selectedConfig?.name !== "Select" &&
                   <Component {...propValues}>
                     {selectedConfig.children && childrenText}
                   </Component>
@@ -349,6 +792,70 @@ export function ComponentPlayground() {
                   <InteractiveAvatar
                     propValues={propValues}
                     childrenText={childrenText}
+                  />
+                }
+                {selectedConfig?.name === "AvatarGroup" &&
+                  <InteractiveAvatarGroup
+                    propValues={propValues}
+                    childrenText={childrenText}
+                  />
+                }
+                {selectedConfig?.name === "Accordion" &&
+                  <InteractiveAccordion
+                    propValues={propValues}
+                    childrenText={childrenText}
+                  />
+                }
+                {selectedConfig?.name === "DropdownMenu" &&
+                  <InteractiveDropdownMenu
+                    propValues={propValues}
+                    childrenText={childrenText}
+                  />
+                }
+                {selectedConfig?.name === "Checkbox" &&
+                  <InteractiveCheckbox
+                    propValues={propValues}
+                    childrenText={childrenText}
+                  />
+                }
+                {selectedConfig?.name === "ContextMenu" &&
+                  <InteractiveContextMenu
+                    propValues={propValues}
+                    childrenText={childrenText}
+                  />
+                }
+                {selectedConfig?.name === "Badge" &&
+                  <InteractiveBadge
+                    propValues={propValues}
+                    childrenText={childrenText}
+                  />
+                }
+                {selectedConfig?.name === "Card" &&
+                  <InteractiveCard
+                    propValues={propValues}
+                    childrenText={childrenText}
+                  />
+                }
+                {selectedConfig?.name === "Select" &&
+                  <InteractiveSelect
+                    variant={propValues.variant}
+                    placeholder={propValues.placeholder}
+                    disabled={propValues.disabled}
+                    size={propValues.size}
+                    width={propValues.width}
+                    position={propValues.position}
+                    align={propValues.align}
+                    defaultValue={propValues.defaultValue}
+                  />
+                }
+                {selectedConfig?.name === "Textarea" &&
+                  <InteractiveTextarea
+                    variant={propValues.variant}
+                    placeholder={propValues.placeholder}
+                    disabled={propValues.disabled}
+                    rows={propValues.rows}
+                    maxLength={propValues.maxLength}
+                    resize={propValues.resize}
                   />
                 }
               </div>
@@ -382,7 +889,86 @@ export function ComponentPlayground() {
               />
             }
             {
-              selectedConfig.name !== "InputOTP" && selectedConfig.name !== "AlertDialog" && selectedConfig.name !== "Avatar" &&
+              selectedConfig.name === "AvatarGroup" && <CodeBlock
+                code={interactiveAvatarGroupCodeString({ propValues, childrenText })}
+                title={`${selectedConfig.name} Component`}
+                showCopy={true}
+              />
+            }
+            {
+              selectedConfig.name === "Accordion" && <CodeBlock
+                code={generateAccordionCode(propValues)}
+                title={`${selectedConfig.name} Component`}
+                showCopy={true}
+              />
+            }
+            {
+              selectedConfig.name === "DropdownMenu" && <CodeBlock
+                code={generateDropdownMenuCode(propValues)}
+                title={`${selectedConfig.name} Component`}
+                showCopy={true}
+              />
+            }
+            {
+              selectedConfig.name === "Checkbox" && <CodeBlock
+                code={generateCheckboxCode(propValues)}
+                title={`${selectedConfig.name} Component`}
+                showCopy={true}
+              />
+            }
+            {
+              selectedConfig.name === "ContextMenu" && <CodeBlock
+                code={generateContextMenuCode(propValues)}
+                title={`${selectedConfig.name} Component`}
+                showCopy={true}
+              />
+            }
+            {
+              selectedConfig.name === "Badge" && <CodeBlock
+                code={generateBadgeCode(propValues)}
+                title={`${selectedConfig.name} Component`}
+                showCopy={true}
+              />
+            }
+            {
+              selectedConfig.name === "Card" && <CodeBlock
+                code={generateCardCode(propValues)}
+                title={`${selectedConfig.name} Component`}
+                showCopy={true}
+              />
+            }
+            {
+              selectedConfig.name === "Select" && <CodeBlock
+                code={generateSelectCode({
+                  variant: propValues.variant,
+                  placeholder: propValues.placeholder,
+                  disabled: propValues.disabled,
+                  size: propValues.size,
+                  width: propValues.width,
+                  position: propValues.position,
+                  align: propValues.align,
+                  defaultValue: propValues.defaultValue
+                })}
+                title={`${selectedConfig.name} Component`}
+                showCopy={true}
+              />
+            }
+            {
+              selectedConfig.name === "Textarea" && <CodeBlock
+                code={generateTextareaCode({
+                  variant: propValues.variant,
+                  placeholder: propValues.placeholder,
+                  disabled: propValues.disabled,
+                  rows: propValues.rows,
+                  maxLength: propValues.maxLength,
+                  resize: propValues.resize
+                })}
+                title={`${selectedConfig.name} Component`}
+                showCopy={true}
+              />
+            }
+            {
+              selectedConfig.name !== "InputOTP" && selectedConfig.name !== "AlertDialog" && selectedConfig.name !== "Avatar" && selectedConfig.name !== "AvatarGroup" && selectedConfig.name !== "Accordion" && selectedConfig.name !== "DropdownMenu" && selectedConfig.name !== "Checkbox" && selectedConfig.name !== "ContextMenu" && selectedConfig.name !== "Badge" && selectedConfig.name !== "Card" && selectedConfig.name !== "Select" && selectedConfig.name !== "Textarea" &&
               <CodeBlock
                 code={selectedConfig.children && childrenText ?
                   `<${selectedConfig.name}${Object.entries(propValues).filter(([_, value]) => value !== undefined && value !== '').map(([key, value]) =>
