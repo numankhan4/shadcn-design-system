@@ -39,6 +39,7 @@ export * from './ui/toggle-group';
 
 // Navigation & Interaction
 export * from './ui/breadcrumb';
+export * from './ui/command';
 export * from './ui/context-menu';
 export * from './ui/dropdown-menu';
 export * from './ui/menubar';
