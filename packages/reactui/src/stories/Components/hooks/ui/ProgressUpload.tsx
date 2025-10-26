@@ -40,21 +40,50 @@ interface ProgressUploadProps {
     maxSize?: number;
     accept?: string;
     multiple?: boolean;
-    className?: string;
-    onFilesChange?: (files: FileWithPreview[]) => void;
+
+    // UI Content
+    title?: string;
+    subtitle?: string;
+    supportText?: string;
+    buttonLabel?: string;
+
+    // Icons & Visuals
+    showIcon?: boolean;
+    iconSize?: number;
+    buttonVariant?: "default" | "outline" | "secondary";
+    borderStyle?: "dashed" | "solid";
+    rounded?: boolean;
+    shadow?: boolean;
+
+    // Display Toggle
+    showStats?: boolean;
+    showBadges?: boolean;
+    showDefaultFiles?: boolean;
+
+    // Styling Controls
+    width?: string; // "full", "md", "lg"
+
+    // Behavior
     simulateUpload?: boolean;
+    errorRate?: number;
+    progressSpeed?: number; // Smaller = faster
+    autoClearOnComplete?: boolean;
+
+    // Events
+    onFilesChange?: (files: FileWithPreview[]) => void;
+    className?: string;
 }
+
 
 export default function ProgressUpload({
                                            maxFiles = 5,
-                                           maxSize = 10 * 1024 * 1024, // 10MB
+                                           maxSize = 10 * 1024 * 1024,
                                            accept = '*',
                                            multiple = true,
                                            className,
                                            onFilesChange,
                                            simulateUpload = true,
                                        }: Readonly<ProgressUploadProps>) {
-    // Create default images using FileMetadata type
     const defaultImages: FileMetadata[] = [
         {
             id: 'default-3',
@@ -209,16 +238,16 @@ export default function ProgressUpload({
     const uploadingCount = uploadFiles.filter((f) => f.status === 'uploading').length;
 
     return (
-        <div className={cn('w-2xl', className)}>
+        <div className={cn('sm:w-80 md:w-lg lg:w-lg xl:w-xl', className)}>
             {/* Upload Area */}
             <div className={cn(
-                    'relative rounded-lg border border-dashed p-8 text-center transition-colors',
-                    isDragging ? 'border-primary bg-primary/5' : 'border-muted-foreground/25 hover:border-muted-foreground/50',
-                )}
-                onDragEnter={handleDragEnter}
-                onDragLeave={handleDragLeave}
-                onDragOver={handleDragOver}
-                onDrop={handleDrop}
+                'relative rounded-lg border border-dashed p-8 text-center transition-colors',
+                isDragging ? 'border-primary bg-primary/5' : 'border-muted-foreground/25 hover:border-muted-foreground/50',
+            )}
+                 onDragEnter={handleDragEnter}
+                 onDragLeave={handleDragLeave}
+                 onDragOver={handleDragOver}
+                 onDrop={handleDrop}
             >
                 <input {...getInputProps()} className="sr-only"/>
 
