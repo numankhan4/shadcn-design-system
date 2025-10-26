@@ -5,6 +5,7 @@ import {
   Button, Input, Label, Switch, Select, SelectContent, SelectItem, SelectTrigger, SelectValue, SelectGroup, SelectLabel, SelectSeparator, Separator, InputOTP,
   Alert, AlertDescription, AlertTitle,
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger,
+  Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger,
   Avatar, AvatarFallback, AvatarImage,
   Accordion, AccordionContent, AccordionItem, AccordionTrigger,
   DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuPortal, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuShortcut, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger, DropdownMenuTrigger, DropdownMenuCheckboxItem,
@@ -39,6 +40,8 @@ import { InteractiveSelect } from './InteractiveSelect/InteractiveSelect';
 import { generateSelectCode } from './InteractiveSelect/generateSelectCode';
 import { InteractiveTextarea } from './InteractiveTextarea/InteractiveTextarea';
 import { generateTextareaCode } from './InteractiveTextarea/generateTextareaCode';
+import { InteractiveDialog } from './InteractiveDialog/InteractiveDialog';
+import { generateDialogCode } from './InteractiveDialog/generateDialogCode';
 
 interface PropControl {
   name: string;
@@ -612,6 +615,39 @@ const playgroundConfigs: PlaygroundConfig[] = [
         description: 'Resize behavior of the textarea'
       }
     ]
+  },
+  {
+    name: 'Dialog',
+    component: InteractiveDialog,
+    children: false,
+    props: [
+      {
+        name: 'variant',
+        type: 'select',
+        options: ['default', 'form', 'confirmation'],
+        defaultValue: 'default',
+        description: 'Dialog variant with different content and use cases'
+      },
+      {
+        name: 'size',
+        type: 'select',
+        options: ['sm', 'md', 'lg'],
+        defaultValue: 'md',
+        description: 'Maximum width of the dialog content'
+      },
+      {
+        name: 'hasCloseButton',
+        type: 'boolean',
+        defaultValue: true,
+        description: 'Show close button in dialog header'
+      },
+      // {
+      //   name: 'className',
+      //   type: 'string',
+      //   defaultValue: '',
+      //   description: 'Additional CSS classes for dialog content'
+      // }
+    ]
   }
 
 ];
@@ -770,7 +806,7 @@ export function ComponentPlayground() {
             <div className="border border-gray-200 dark:border-gray-700 rounded-lg p-8 bg-white dark:bg-gray-800">
               <div className="flex items-center justify-center">
                 {
-                  selectedConfig?.name !== "InputOTP" && selectedConfig?.name !== "AlertDialog" && selectedConfig?.name !== "Avatar" && selectedConfig?.name !== "AvatarGroup" && selectedConfig?.name !== "Accordion" && selectedConfig?.name !== "DropdownMenu" && selectedConfig?.name !== "Checkbox" && selectedConfig?.name !== "ContextMenu" && selectedConfig?.name !== "Badge" && selectedConfig?.name !== "Card" && selectedConfig?.name !== "Select" &&
+                  selectedConfig?.name !== "InputOTP" && selectedConfig?.name !== "AlertDialog" && selectedConfig?.name !== "Avatar" && selectedConfig?.name !== "AvatarGroup" && selectedConfig?.name !== "Accordion" && selectedConfig?.name !== "DropdownMenu" && selectedConfig?.name !== "Checkbox" && selectedConfig?.name !== "ContextMenu" && selectedConfig?.name !== "Badge" && selectedConfig?.name !== "Card" && selectedConfig?.name !== "Select" && selectedConfig?.name !== "Dialog" &&
                   <Component {...propValues}>
                     {selectedConfig.children && childrenText}
                   </Component>
@@ -856,6 +892,14 @@ export function ComponentPlayground() {
                     rows={propValues.rows}
                     maxLength={propValues.maxLength}
                     resize={propValues.resize}
+                  />
+                }
+                {selectedConfig?.name === "Dialog" &&
+                  <InteractiveDialog
+                    variant={propValues.variant}
+                    size={propValues.size}
+                    hasCloseButton={propValues.hasCloseButton}
+                    className={propValues.className}
                   />
                 }
               </div>
@@ -968,7 +1012,19 @@ export function ComponentPlayground() {
               />
             }
             {
-              selectedConfig.name !== "InputOTP" && selectedConfig.name !== "AlertDialog" && selectedConfig.name !== "Avatar" && selectedConfig.name !== "AvatarGroup" && selectedConfig.name !== "Accordion" && selectedConfig.name !== "DropdownMenu" && selectedConfig.name !== "Checkbox" && selectedConfig.name !== "ContextMenu" && selectedConfig.name !== "Badge" && selectedConfig.name !== "Card" && selectedConfig.name !== "Select" && selectedConfig.name !== "Textarea" &&
+              selectedConfig.name === "Dialog" && <CodeBlock
+                code={generateDialogCode({
+                  variant: propValues.variant,
+                  size: propValues.size,
+                  hasCloseButton: propValues.hasCloseButton,
+                  className: propValues.className
+                })}
+                title={`${selectedConfig.name} Component`}
+                showCopy={true}
+              />
+            }
+            {
+              selectedConfig.name !== "InputOTP" && selectedConfig.name !== "AlertDialog" && selectedConfig.name !== "Avatar" && selectedConfig.name !== "AvatarGroup" && selectedConfig.name !== "Accordion" && selectedConfig.name !== "DropdownMenu" && selectedConfig.name !== "Checkbox" && selectedConfig.name !== "ContextMenu" && selectedConfig.name !== "Badge" && selectedConfig.name !== "Card" && selectedConfig.name !== "Select" && selectedConfig.name !== "Textarea" && selectedConfig.name !== "Dialog" &&
               <CodeBlock
                 code={selectedConfig.children && childrenText ?
                   `<${selectedConfig.name}${Object.entries(propValues).filter(([_, value]) => value !== undefined && value !== '').map(([key, value]) =>
