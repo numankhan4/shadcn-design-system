@@ -90,12 +90,6 @@ import {
   Progress,
   Switch,
   Checkbox,
-  RadioGroup,
-  RadioGroupItem,
-  Tabs,
-  TabsContent,
-  TabsList,
-  TabsTrigger,
   Separator,
   Slider,
   Popover,
@@ -115,13 +109,15 @@ import {
   MenubarShortcut,
   MenubarTrigger,
   MenubarCheckboxItem,
-  MenubarRadioGroup,
-  MenubarRadioItem,
-  MenubarSub,
-  MenubarSubContent,
-  MenubarSubTrigger,
-  MenubarLabel
+  Pagination,
+  PaginationContent,
+  PaginationItem,
+  PaginationLink,
+  PaginationPrevious,
+  PaginationNext,
+  PaginationEllipsis
 } from '@c4/reactui';
+
 
 import { ChevronRight, Settings, Users, Search, Plus, UserPlus, Mail, PlusCircle, MoreHorizontal, DollarSign, Star, Check, ChevronsUpDown } from 'lucide-react';
 
@@ -820,6 +816,48 @@ const componentData: ComponentInfo[] = [
     ]
   },
   {
+    name: 'Pagination',
+    category: 'Navigation',
+    description: 'Component for navigating between pages of content.',
+    component: Pagination,
+    examples: [
+      {
+        name: 'Default',
+        props: {},
+        children: (
+          <Pagination>
+            <PaginationContent>
+              <PaginationItem>
+                <PaginationPrevious href="#" />
+              </PaginationItem>
+              <PaginationItem>
+                <PaginationLink href="#">1</PaginationLink>
+              </PaginationItem>
+              <PaginationItem>
+                <PaginationLink href="#" isActive>
+                  2
+                </PaginationLink>
+              </PaginationItem>
+              <PaginationItem>
+                <PaginationLink href="#">3</PaginationLink>
+              </PaginationItem>
+              <PaginationItem>
+                <PaginationEllipsis />
+              </PaginationItem>
+              <PaginationItem>
+                <PaginationLink href="#">8</PaginationLink>
+              </PaginationItem>
+              <PaginationItem>
+                <PaginationNext href="#" />
+              </PaginationItem>
+            </PaginationContent>
+          </Pagination>
+        ),
+      },
+      // Add more variants as in the story (with icons, with ellipsis, etc.)
+    ],
+  },
+  {
     name: 'Card',
     category: 'Layout',
     description: 'Container for displaying related information with optional header, content, and footer',
@@ -1068,9 +1106,9 @@ const componentData: ComponentInfo[] = [
                   <label htmlFor="name" className="text-right text-sm font-medium">
                     Name
                   </label>
-                  <input 
-                    id="name" 
-                    defaultValue="Pedro Duarte" 
+                  <input
+                    id="name"
+                    defaultValue="Pedro Duarte"
                     className="col-span-3 h-10 px-3 rounded-md border border-input bg-background"
                   />
                 </div>
@@ -1078,9 +1116,9 @@ const componentData: ComponentInfo[] = [
                   <label htmlFor="username" className="text-right text-sm font-medium">
                     Username
                   </label>
-                  <input 
-                    id="username" 
-                    defaultValue="@peduarte" 
+                  <input
+                    id="username"
+                    defaultValue="@peduarte"
                     className="col-span-3 h-10 px-3 rounded-md border border-input bg-background"
                   />
                 </div>
@@ -1117,9 +1155,9 @@ const componentData: ComponentInfo[] = [
                   <label htmlFor="email" className="text-sm font-medium">
                     Email
                   </label>
-                  <input 
-                    id="email" 
-                    placeholder="john@example.com" 
+                  <input
+                    id="email"
+                    placeholder="john@example.com"
                     className="h-10 px-3 rounded-md border border-input bg-background"
                   />
                 </div>
