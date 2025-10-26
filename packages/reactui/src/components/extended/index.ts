@@ -13,3 +13,4 @@
 // Button
 export {ButtonAsync} from "./button-async"
 export {InputPassword} from "./input-password"
+export {SidebarExtended} from "./sidebar-extended"
