@@ -28,6 +28,7 @@ export * from './ui/badge';
 export * from './ui/hover-card';
 export * from './ui/progress';
 export * from './ui/tooltip';
+export * from './ui/spinner';
 
 // Form Components
 export * from './ui/checkbox';

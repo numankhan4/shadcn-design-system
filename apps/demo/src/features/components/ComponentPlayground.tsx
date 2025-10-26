@@ -54,6 +54,8 @@ import { InteractiveMenubar } from './InteractiveMenubar/InteractiveMenubar';
 import { generateMenubarCode } from './InteractiveMenubar/generateMenubarCode';
 import { InteractivePagination } from './InteractivePagination/InteractivePagination';
 import { generatePaginationCode } from './InteractivePagination/generatePaginationCode';
+import { InteractiveSpinner } from './InteractiveSpinner/InteractiveSpinner';
+import { generateSpinnerCode } from './InteractiveSpinner/generateSpinnerCode';
 import dynamic from 'next/dynamic';
 
 // Dynamically import InteractiveCombobox to avoid SSR issues
@@ -783,7 +785,25 @@ const playgroundConfigs: PlaygroundConfig[] = [
       }
     ]
   },
-
+  {
+    name: 'Spinner',
+    component: InteractiveSpinner,
+    children: false,
+    props: [
+      {
+        name: 'className',
+        type: 'string',
+        defaultValue: 'size-6',
+        description: 'Tailwind classes for size (e.g. "size-8")'
+      },
+      {
+        name: 'label',
+        type: 'string',
+        defaultValue: '',
+        description: 'Optional label to display next to spinner'
+      }
+    ]
+  },
 ];
 
 export function ComponentPlayground() {
@@ -940,7 +960,7 @@ export function ComponentPlayground() {
             <div className="border border-gray-200 dark:border-gray-700 rounded-lg p-8 bg-white dark:bg-gray-800">
               <div className="flex items-center justify-center">
                 {
-                  selectedConfig?.name !== "InputOTP" && selectedConfig?.name !== "AlertDialog" && selectedConfig?.name !== "Avatar" && selectedConfig?.name !== "AvatarGroup" && selectedConfig?.name !== "Accordion" && selectedConfig?.name !== "DropdownMenu" && selectedConfig?.name !== "Checkbox" && selectedConfig?.name !== "ContextMenu" && selectedConfig?.name !== "Badge" && selectedConfig?.name !== "Card" && selectedConfig?.name !== "Select" && selectedConfig?.name !== "Dialog" && selectedConfig?.name !== "Textarea" && selectedConfig?.name !== "Combobox" && selectedConfig?.name !== "Menubar" && selectedConfig?.name !== "Pagination" &&
+                  selectedConfig?.name !== "InputOTP" && selectedConfig?.name !== "AlertDialog" && selectedConfig?.name !== "Avatar" && selectedConfig?.name !== "AvatarGroup" && selectedConfig?.name !== "Accordion" && selectedConfig?.name !== "DropdownMenu" && selectedConfig?.name !== "Checkbox" && selectedConfig?.name !== "ContextMenu" && selectedConfig?.name !== "Badge" && selectedConfig?.name !== "Card" && selectedConfig?.name !== "Select" && selectedConfig?.name !== "Dialog" && selectedConfig?.name !== "Textarea" && selectedConfig?.name !== "Combobox" && selectedConfig?.name !== "Menubar" && selectedConfig?.name !== "Pagination" && selectedConfig?.name !== "Spinner" &&
                   <Component {...propValues}>
                     {selectedConfig.children && childrenText}
                   </Component>
@@ -1065,6 +1085,12 @@ export function ComponentPlayground() {
                     showEllipsis={propValues.showEllipsis}
                   />
                 }
+                {selectedConfig?.name === "Spinner" && (
+                  <InteractiveSpinner
+                    className={propValues.className}
+                    label={propValues.label}
+                  />
+                )}
               </div>
             </div>
           </div>
@@ -1227,8 +1253,18 @@ export function ComponentPlayground() {
                 showCopy={true}
               />
             )}
+            {selectedConfig.name === "Spinner" && (
+              <CodeBlock
+                code={generateSpinnerCode({
+                  className: propValues.className,
+                  label: propValues.label,
+                })}
+                title={`${selectedConfig.name} Component`}
+                showCopy={true}
+              />
+            )}
             {
-              selectedConfig.name !== "InputOTP" && selectedConfig.name !== "AlertDialog" && selectedConfig.name !== "Avatar" && selectedConfig.name !== "AvatarGroup" && selectedConfig.name !== "Accordion" && selectedConfig.name !== "DropdownMenu" && selectedConfig.name !== "Checkbox" && selectedConfig.name !== "ContextMenu" && selectedConfig.name !== "Badge" && selectedConfig.name !== "Card" && selectedConfig.name !== "Select" && selectedConfig.name !== "Textarea" && selectedConfig.name !== "Dialog" && selectedConfig.name !== "Combobox" && selectedConfig.name !== "Menubar" && selectedConfig.name !== "Pagination" &&
+              selectedConfig.name !== "InputOTP" && selectedConfig.name !== "AlertDialog" && selectedConfig.name !== "Avatar" && selectedConfig.name !== "AvatarGroup" && selectedConfig.name !== "Accordion" && selectedConfig.name !== "DropdownMenu" && selectedConfig.name !== "Checkbox" && selectedConfig.name !== "ContextMenu" && selectedConfig.name !== "Badge" && selectedConfig.name !== "Card" && selectedConfig.name !== "Select" && selectedConfig.name !== "Textarea" && selectedConfig.name !== "Dialog" && selectedConfig.name !== "Combobox" && selectedConfig.name !== "Menubar" && selectedConfig.name !== "Pagination" && selectedConfig.name !== "Spinner" &&
               <CodeBlock
                 code={selectedConfig.children && childrenText ?
                   `<${selectedConfig.name}${Object.entries(propValues).filter(([_, value]) => value !== undefined && value !== '').map(([key, value]) =>
