@@ -115,7 +115,8 @@ import {
   PaginationLink,
   PaginationPrevious,
   PaginationNext,
-  PaginationEllipsis
+  PaginationEllipsis,
+  Spinner
 } from '@c4/reactui';
 
 
@@ -816,6 +817,77 @@ const componentData: ComponentInfo[] = [
     ]
   },
   {
+    name: 'Spinner',
+    category: 'Feedback',
+    description: 'Indicates loading or processing state.',
+    component: Spinner,
+    examples: [
+      {
+        name: 'Default',
+        props: {},
+        children: <Spinner />
+      },
+      {
+        name: 'With Label',
+        props: {},
+        children: (
+          <div className="flex items-center gap-2">
+            <Spinner />
+            <span>Loading data...</span>
+          </div>
+        )
+      },
+      {
+        name: 'Sizes',
+        props: {},
+        children: (
+          <div className="flex items-center gap-6">
+            <Spinner className="size-3" />
+            <Spinner className="size-4" />
+            <Spinner className="size-6" />
+            <Spinner className="size-8" />
+          </div>
+        )
+      },
+      {
+        name: 'Colors',
+        props: {},
+        children: (
+          <div className="flex items-center gap-6">
+            <Spinner className="size-6 text-red-500" />
+            <Spinner className="size-6 text-green-500" />
+            <Spinner className="size-6 text-blue-500" />
+            <Spinner className="size-6 text-yellow-500" />
+            <Spinner className="size-6 text-purple-500" />
+          </div>
+        )
+      },
+      {
+        name: 'With Button',
+        props: {},
+        children: (
+          <div className="flex items-center gap-4">
+            <Button className="btn btn-primary" disabled>
+              <Spinner className="size-4" /> Loading...
+            </Button>
+          </div>
+        )
+      },
+      {
+        name: 'With Badge',
+        props: {},
+        children: (
+          <div className="flex items-center gap-4">
+            <Badge variant='default'>
+              <Spinner className="size-4" /> Syncing
+            </Badge>
+          </div>
+        )
+      }
+      // Add more variants as needed from your story
+    ]
+  },
+  {
     name: 'Pagination',
     category: 'Navigation',
     description: 'Component for navigating between pages of content.',
@@ -1209,7 +1281,6 @@ const componentData: ComponentInfo[] = [
       }
     ]
   },
-  // ...existing code...
   {
     name: 'Avatar',
     category: 'Display',
