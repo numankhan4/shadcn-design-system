@@ -1,27 +1,7 @@
-// import { lucideIcons } from "./lucide-icons";
-// import { allLucideIcons } from "./generated-lucide-icons";
-// Import Icon component from LucideIcon.tsx
-// import { C4Icon } from "./LucideIcon";
-// export type { IconProps } from "./LucideIcon";
+// Auto-generated export file for custom Lucide icons
+// Generated at: 2025-10-26T09:57:42.965Z
+// Total icons: 384
 
-
-// export const icons = {
-//   ...lucideIcons,
-//   ...allLucideIcons,
-// } as const;
-
-// type IconMap = typeof icons;
-
-// export type IconName = keyof IconMap;
-
-// export const getIcon = (name: IconName) => icons[name];
-
-// C4Icon
-
-// export { C4Icon }
-
-// All lucide and custom icons
-export * from "lucide-react";
 export { ActivityIcon } from "../customLucidIcons/ActivityIcon";
 export { AlbumIcon } from "../customLucidIcons/AlbumIcon";
 export { AlignCenterHorizontalIcon } from "../customLucidIcons/AlignCenterHorizontalIcon";
