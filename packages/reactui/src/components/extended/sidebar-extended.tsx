@@ -277,7 +277,6 @@ export const SidebarExtended = ({
             )}
             <SidebarContent>
                 <SidebarGroup>
-                    <SidebarGroupLabel>Menu</SidebarGroupLabel>
                     <SidebarGroupContent>
                         {showSearch && (
                             <div className="px-2 pb-2">
@@ -306,6 +305,7 @@ export const SidebarExtended = ({
                                 )}
                             </div>
                         )}
+                        <SidebarGroupLabel>Menu</SidebarGroupLabel>
                         <SidebarMenu>
                             {filteredItems.length === 0 ? (
                                 <SidebarMenuItem>
