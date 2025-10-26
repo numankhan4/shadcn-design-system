@@ -14,6 +14,7 @@ import {
   Card,
   Pagination,
   RadioGroup,
+  Tabs
 } from '@c4/reactui';
 import { CodeBlock } from '../../shared/components';
 import { generateComponentCode } from '../../shared/utils/helpers';
@@ -53,6 +54,8 @@ import { InteractiveSpinner } from './InteractiveSpinner/InteractiveSpinner';
 import { generateSpinnerCode } from './InteractiveSpinner/generateSpinnerCode';
 import { InteractiveRadioGroup } from './InteractiveRadioGroup/InteractiveRadioGroup';
 import { generateRadioGroupCode } from './InteractiveRadioGroup/generateRadioGroupCode';
+import { InteractiveTabs } from './InteractiveTabs/InteractiveTabs';
+import { generateTabsCode } from './InteractiveTabs/generateTabsCode';
 import dynamic from 'next/dynamic';
 
 // Dynamically import InteractiveCombobox to avoid SSR issues
@@ -831,6 +834,25 @@ const playgroundConfigs: PlaygroundConfig[] = [
       // }
     ]
   },
+  {
+    name: 'Tabs',
+    component: Tabs,
+    children: false,
+    props: [
+      {
+        name: 'defaultValue',
+        type: 'string',
+        defaultValue: 'account',
+        description: 'The value of the tab to select by default'
+      },
+      {
+        name: 'className',
+        type: 'string',
+        defaultValue: 'w-96',
+        description: 'Custom classes for the Tabs container'
+      }
+    ]
+  },
 ];
 
 export function ComponentPlayground() {
@@ -987,7 +1009,7 @@ export function ComponentPlayground() {
             <div className="border border-gray-200 dark:border-gray-700 rounded-lg p-8 bg-white dark:bg-gray-800">
               <div className="flex items-center justify-center">
                 {
-                  selectedConfig?.name !== "InputOTP" && selectedConfig?.name !== "AlertDialog" && selectedConfig?.name !== "Avatar" && selectedConfig?.name !== "AvatarGroup" && selectedConfig?.name !== "Accordion" && selectedConfig?.name !== "DropdownMenu" && selectedConfig?.name !== "Checkbox" && selectedConfig?.name !== "ContextMenu" && selectedConfig?.name !== "Badge" && selectedConfig?.name !== "Card" && selectedConfig?.name !== "Select" && selectedConfig?.name !== "Dialog" && selectedConfig?.name !== "Textarea" && selectedConfig?.name !== "Combobox" && selectedConfig?.name !== "Menubar" && selectedConfig?.name !== "Pagination" && selectedConfig?.name !== "Spinner" && selectedConfig?.name !== "RadioGroup" &&
+                  selectedConfig?.name !== "InputOTP" && selectedConfig?.name !== "AlertDialog" && selectedConfig?.name !== "Avatar" && selectedConfig?.name !== "AvatarGroup" && selectedConfig?.name !== "Accordion" && selectedConfig?.name !== "DropdownMenu" && selectedConfig?.name !== "Checkbox" && selectedConfig?.name !== "ContextMenu" && selectedConfig?.name !== "Badge" && selectedConfig?.name !== "Card" && selectedConfig?.name !== "Select" && selectedConfig?.name !== "Dialog" && selectedConfig?.name !== "Textarea" && selectedConfig?.name !== "Combobox" && selectedConfig?.name !== "Menubar" && selectedConfig?.name !== "Pagination" && selectedConfig?.name !== "Spinner" && selectedConfig?.name !== "RadioGroup" && selectedConfig?.name !== "Tabs" &&
                   <Component {...propValues}>
                     {selectedConfig.children && childrenText}
                   </Component>
@@ -1123,6 +1145,12 @@ export function ComponentPlayground() {
                     options={propValues.options}
                     defaultValue={propValues.defaultValue}
                     orientation={propValues.orientation}
+                  />
+                )}
+                {selectedConfig?.name === "Tabs" && (
+                  <InteractiveTabs
+                    defaultValue={propValues.defaultValue}
+                    className={propValues.className}
                   />
                 )}
               </div>
@@ -1308,8 +1336,18 @@ export function ComponentPlayground() {
                 showCopy={true}
               />
             )}
+            {selectedConfig.name === "Tabs" && (
+              <CodeBlock
+                code={generateTabsCode({
+                  defaultValue: propValues.defaultValue,
+                  className: propValues.className,
+                })}
+                title={`${selectedConfig.name} Component`}
+                showCopy={true}
+              />
+            )}
             {
-              selectedConfig.name !== "InputOTP" && selectedConfig.name !== "AlertDialog" && selectedConfig.name !== "Avatar" && selectedConfig.name !== "AvatarGroup" && selectedConfig.name !== "Accordion" && selectedConfig.name !== "DropdownMenu" && selectedConfig.name !== "Checkbox" && selectedConfig.name !== "ContextMenu" && selectedConfig.name !== "Badge" && selectedConfig.name !== "Card" && selectedConfig.name !== "Select" && selectedConfig.name !== "Textarea" && selectedConfig.name !== "Dialog" && selectedConfig.name !== "Combobox" && selectedConfig.name !== "Menubar" && selectedConfig.name !== "Pagination" && selectedConfig.name !== "Spinner" && selectedConfig.name !== "RadioGroup" &&
+              selectedConfig.name !== "InputOTP" && selectedConfig.name !== "AlertDialog" && selectedConfig.name !== "Avatar" && selectedConfig.name !== "AvatarGroup" && selectedConfig.name !== "Accordion" && selectedConfig.name !== "DropdownMenu" && selectedConfig.name !== "Checkbox" && selectedConfig.name !== "ContextMenu" && selectedConfig.name !== "Badge" && selectedConfig.name !== "Card" && selectedConfig.name !== "Select" && selectedConfig.name !== "Textarea" && selectedConfig.name !== "Dialog" && selectedConfig.name !== "Combobox" && selectedConfig.name !== "Menubar" && selectedConfig.name !== "Pagination" && selectedConfig.name !== "Spinner" && selectedConfig.name !== "RadioGroup" && selectedConfig.name !== "Tabs" &&
               <CodeBlock
                 code={selectedConfig.children && childrenText ?
                   `<${selectedConfig.name}${Object.entries(propValues).filter(([_, value]) => value !== undefined && value !== '').map(([key, value]) =>
