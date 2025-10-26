@@ -37,6 +37,7 @@ export * from './ui/radio-group';
 export * from './ui/slider';
 export * from './ui/toggle';
 export * from './ui/toggle-group';
+export * from './ui/radio-group';
 
 // Navigation & Interaction
 export * from './ui/breadcrumb';

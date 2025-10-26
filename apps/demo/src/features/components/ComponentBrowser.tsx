@@ -116,7 +116,10 @@ import {
   PaginationPrevious,
   PaginationNext,
   PaginationEllipsis,
-  Spinner
+  Spinner,
+  RadioGroup,
+  RadioGroupItem,
+
 } from '@c4/reactui';
 
 
@@ -1095,7 +1098,6 @@ const componentData: ComponentInfo[] = [
       }
     ]
   },
-  // ...existing code...
   {
     name: 'AlertDialog',
     category: 'Feedback',
@@ -1824,6 +1826,82 @@ const componentData: ComponentInfo[] = [
               </p>
             </div>
           </div>
+        )
+      }
+    ]
+  },
+  {
+    name: 'RadioGroup',
+    category: 'Forms',
+    description: 'A set of options where only one can be selected at a time.',
+    component: RadioGroup,
+    examples: [
+      {
+        name: 'Default',
+        props: {},
+        children: (
+          <RadioGroup defaultValue="option-1">
+            <div className="flex items-center space-x-2">
+              <RadioGroupItem value="option-1" id="r1" />
+              <label htmlFor="r1" className="text-sm">Option 1</label>
+            </div>
+            <div className="flex items-center space-x-2">
+              <RadioGroupItem value="option-2" id="r2" />
+              <label htmlFor="r2" className="text-sm">Option 2</label>
+            </div>
+            <div className="flex items-center space-x-2">
+              <RadioGroupItem value="option-3" id="r3" />
+              <label htmlFor="r3" className="text-sm">Option 3</label>
+            </div>
+          </RadioGroup>
+        )
+      },
+      {
+        name: 'With Description',
+        props: {},
+        children: (
+          <RadioGroup defaultValue="b">
+            <div className="flex items-center space-x-2">
+              <RadioGroupItem value="a" id="a"/>
+              <label htmlFor="a" className="text-sm">Apple</label>
+              <RadioGroupItem value="b" id="b"/>
+              <label htmlFor="b" className="text-sm">Banana</label>
+              <RadioGroupItem value="c" id="c"/>
+              <label htmlFor="c" className="text-sm">Cherry</label>
+            </div>
+          </RadioGroup>
+        )
+      },
+      {
+        name: 'Disabled Option',
+        props: {},
+        children: (
+          <RadioGroup defaultValue="2">
+             <div className="flex items-center space-x-2">
+            <RadioGroupItem value="1" id="d1"/>
+            <label htmlFor="d1" className="text-sm">Enabled</label>
+            <RadioGroupItem value="2" id="d2" disabled />
+            <label htmlFor="d2" className="text-sm">Disabled</label>
+            <RadioGroupItem value="3" id="d3"/>
+            <label htmlFor="d3" className="text-sm">Enabled</label>
+            </div>
+          </RadioGroup>
+        )
+      },
+      {
+        name: 'Horizontal Layout',
+        props: {},
+        children: (
+          <RadioGroup defaultValue="left" orientation="horizontal">
+            <div className="flex items-center space-x-2">
+            <RadioGroupItem value="left" id="h1" />
+            <label htmlFor="h1" className="text-sm">Left</label>
+            <RadioGroupItem value="center" id="h2" />
+            <label htmlFor="h2" className="text-sm">Center</label>
+            <RadioGroupItem value="right" id="h3" />
+            <label htmlFor="h3" className="text-sm">Right</label>
+            </div>
+          </RadioGroup>
         )
       }
     ]
