@@ -119,11 +119,14 @@ import {
   Spinner,
   RadioGroup,
   RadioGroupItem,
-
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger
 } from '@c4/reactui';
 
 
-import { ChevronRight, Settings, Users, Search, Plus, UserPlus, Mail, PlusCircle, MoreHorizontal, DollarSign, Star, Check, ChevronsUpDown } from 'lucide-react';
+import { ChevronRight, Settings, Users, Search, Plus, UserPlus, Mail, PlusCircle, MoreHorizontal, DollarSign, Star, Check, ChevronsUpDown, User, Lock, Bell, ListCollapse, ReceiptText, ShieldCheck } from 'lucide-react';
 
 interface ComponentInfo {
   name: string;
@@ -1776,6 +1779,118 @@ const componentData: ComponentInfo[] = [
     ]
   },
   {
+    name: 'Tabs',
+    category: 'Navigation',
+    description: 'A set of layered sections of content—known as tab panels—that are displayed one at a time.',
+    component: Tabs,
+    examples: [
+      {
+        name: 'Default',
+        props: {},
+        children: (
+          <Tabs defaultValue="account" className="w-96">
+            <TabsList className="grid grid-cols-2">
+              <TabsTrigger value="account">Account</TabsTrigger>
+              <TabsTrigger value="password">Password</TabsTrigger>
+            </TabsList>
+            <TabsContent value="account">Make changes to your account here.</TabsContent>
+            <TabsContent value="password">Change your password here.</TabsContent>
+          </Tabs>
+        )
+      },
+      {
+        name: 'Multiple Tabs',
+        props: {},
+        children: (
+          <Tabs defaultValue="profile" className="w-96">
+            <TabsList className="grid grid-cols-3">
+              <TabsTrigger value="profile">Profile</TabsTrigger>
+              <TabsTrigger value="settings">Settings</TabsTrigger>
+              <TabsTrigger value="notifications">Notifications</TabsTrigger>
+            </TabsList>
+            <TabsContent value="profile">Your profile information goes here.</TabsContent>
+            <TabsContent value="settings">Adjust your settings here.</TabsContent>
+            <TabsContent value="notifications">Manage your notifications here.</TabsContent>
+          </Tabs>
+        )
+      },
+      {
+        name: 'Tabs With Icons',
+        props: {},
+        children: (
+          <Tabs defaultValue="account" className="w-96">
+            <TabsList className="grid grid-cols-3">
+              <TabsTrigger value="account" className="flex items-center gap-2">
+                <User className="w-4 h-4" /> Account
+              </TabsTrigger>
+              <TabsTrigger value="password" className="flex items-center gap-2">
+                <Lock className="w-4 h-4" /> Password
+              </TabsTrigger>
+              <TabsTrigger value="notifications" className="flex items-center gap-2">
+                <Bell className="w-4 h-4" /> Notifications
+              </TabsTrigger>
+            </TabsList>
+            <TabsContent value="account">Account content</TabsContent>
+            <TabsContent value="password">Password content</TabsContent>
+            <TabsContent value="notifications">Notifications content</TabsContent>
+          </Tabs>
+        )
+      },
+      {
+        name: 'Disabled Tab',
+        props: {},
+        children: (
+          <Tabs defaultValue="account" className="w-96">
+            <TabsList className="grid grid-cols-3">
+              <TabsTrigger value="account">Account</TabsTrigger>
+              <TabsTrigger value="password">Password</TabsTrigger>
+              <TabsTrigger value="billing" disabled>
+                Billing (Disabled)
+              </TabsTrigger>
+            </TabsList>
+            <TabsContent value="account">Account info.</TabsContent>
+            <TabsContent value="password">Password settings.</TabsContent>
+            <TabsContent value="billing">Billing is unavailable.</TabsContent>
+          </Tabs>
+        )
+      },
+      {
+        name: 'Underline Tabs',
+        props: {},
+        children: (
+          <Tabs defaultValue="general" className="w-96">
+            <TabsList className="bg-background rounded-none p-0 h-auto w-full justify-start overflow-x-auto">
+              <TabsTrigger
+                value="general"
+                className="flex items-center gap-2 bg-background data-[state=active]:border-[#1336EF] data-[state=active]:text-[#1336EF] dark:data-[state=active]:border-primary h-full rounded-none border-0 border-b-2 border-transparent data-[state=active]:shadow-none px-4 py-2.5 font-medium text-sm text-muted-foreground hover:text-foreground transition-colors whitespace-nowrap"
+              >
+                <ListCollapse className="w-4 h-4" />
+                General
+              </TabsTrigger>
+              <TabsTrigger
+                value="billing"
+                className="flex items-center gap-2 bg-background data-[state=active]:border-[#1336EF] data-[state=active]:text-[#1336EF] dark:data-[state=active]:border-primary h-full rounded-none border-0 border-b-2 border-transparent data-[state=active]:shadow-none px-4 py-2.5 font-medium text-sm text-muted-foreground hover:text-foreground transition-colors whitespace-nowrap"
+              >
+                <ReceiptText className="w-4 h-4" />
+                Billing
+              </TabsTrigger>
+              <TabsTrigger
+                value="security"
+                className="flex items-center gap-2 bg-background data-[state=active]:border-[#1336EF] data-[state=active]:text-[#1336EF] dark:data-[state=active]:border-primary h-full rounded-none border-0 border-b-2 border-transparent data-[state=active]:shadow-none px-4 py-2.5 font-medium text-sm text-muted-foreground hover:text-foreground transition-colors whitespace-nowrap"
+              >
+                <ShieldCheck className="w-4 h-4" />
+                Security
+              </TabsTrigger>
+            </TabsList>
+            <TabsContent value="general">General content.</TabsContent>
+            <TabsContent value="billing">Billing content.</TabsContent>
+            <TabsContent value="security">Security content.</TabsContent>
+          </Tabs>
+        )
+      }
+    ]
+  },
+  {
     name: 'Checkbox',
     category: 'Input',
     description: 'Checkbox for selecting multiple options',
@@ -1862,11 +1977,11 @@ const componentData: ComponentInfo[] = [
         children: (
           <RadioGroup defaultValue="b">
             <div className="flex items-center space-x-2">
-              <RadioGroupItem value="a" id="a"/>
+              <RadioGroupItem value="a" id="a" />
               <label htmlFor="a" className="text-sm">Apple</label>
-              <RadioGroupItem value="b" id="b"/>
+              <RadioGroupItem value="b" id="b" />
               <label htmlFor="b" className="text-sm">Banana</label>
-              <RadioGroupItem value="c" id="c"/>
+              <RadioGroupItem value="c" id="c" />
               <label htmlFor="c" className="text-sm">Cherry</label>
             </div>
           </RadioGroup>
@@ -1877,13 +1992,13 @@ const componentData: ComponentInfo[] = [
         props: {},
         children: (
           <RadioGroup defaultValue="2">
-             <div className="flex items-center space-x-2">
-            <RadioGroupItem value="1" id="d1"/>
-            <label htmlFor="d1" className="text-sm">Enabled</label>
-            <RadioGroupItem value="2" id="d2" disabled />
-            <label htmlFor="d2" className="text-sm">Disabled</label>
-            <RadioGroupItem value="3" id="d3"/>
-            <label htmlFor="d3" className="text-sm">Enabled</label>
+            <div className="flex items-center space-x-2">
+              <RadioGroupItem value="1" id="d1" />
+              <label htmlFor="d1" className="text-sm">Enabled</label>
+              <RadioGroupItem value="2" id="d2" disabled />
+              <label htmlFor="d2" className="text-sm">Disabled</label>
+              <RadioGroupItem value="3" id="d3" />
+              <label htmlFor="d3" className="text-sm">Enabled</label>
             </div>
           </RadioGroup>
         )
@@ -1894,12 +2009,12 @@ const componentData: ComponentInfo[] = [
         children: (
           <RadioGroup defaultValue="left" orientation="horizontal">
             <div className="flex items-center space-x-2">
-            <RadioGroupItem value="left" id="h1" />
-            <label htmlFor="h1" className="text-sm">Left</label>
-            <RadioGroupItem value="center" id="h2" />
-            <label htmlFor="h2" className="text-sm">Center</label>
-            <RadioGroupItem value="right" id="h3" />
-            <label htmlFor="h3" className="text-sm">Right</label>
+              <RadioGroupItem value="left" id="h1" />
+              <label htmlFor="h1" className="text-sm">Left</label>
+              <RadioGroupItem value="center" id="h2" />
+              <label htmlFor="h2" className="text-sm">Center</label>
+              <RadioGroupItem value="right" id="h3" />
+              <label htmlFor="h3" className="text-sm">Right</label>
             </div>
           </RadioGroup>
         )
