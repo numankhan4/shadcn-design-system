@@ -2,20 +2,16 @@
 
 import { useState } from 'react';
 import {
-  Button, Input, Label, Switch, Select, SelectContent, SelectItem, SelectTrigger, SelectValue, SelectGroup, SelectLabel, SelectSeparator, Separator, InputOTP,
-  Alert, AlertDescription, AlertTitle,
-  AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger,
-  Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger,
-  Avatar, AvatarFallback, AvatarImage,
-  Accordion, AccordionContent, AccordionItem, AccordionTrigger,
-  DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuPortal, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuShortcut, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger, DropdownMenuTrigger, DropdownMenuCheckboxItem,
+  Button, Input, Label, Switch, Select, SelectContent, SelectItem, SelectTrigger, SelectValue, InputOTP,
+  Alert, 
+  AlertDialog,
+  Avatar, 
+  Accordion, 
+  DropdownMenu, 
   Checkbox,
-  ContextMenu, ContextMenuCheckboxItem, ContextMenuContent, ContextMenuItem, ContextMenuLabel, ContextMenuRadioGroup, ContextMenuRadioItem, ContextMenuSeparator, ContextMenuShortcut, ContextMenuSub, ContextMenuSubContent, ContextMenuSubTrigger, ContextMenuTrigger,
+  ContextMenu, 
   Badge,
-  Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter,
-  Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList,
-  Popover, PopoverContent, PopoverTrigger,
-  Menubar, MenubarContent, MenubarItem, MenubarMenu, MenubarSeparator, MenubarShortcut, MenubarTrigger, MenubarCheckboxItem, MenubarRadioGroup, MenubarRadioItem, MenubarSub, MenubarSubContent, MenubarSubTrigger, MenubarLabel,
+  Card,
 } from '@c4/reactui';
 import { CodeBlock } from '../../shared/components';
 import { generateComponentCode } from '../../shared/utils/helpers';
