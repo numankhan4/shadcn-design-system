@@ -13,6 +13,7 @@ import {
   ContextMenu, ContextMenuCheckboxItem, ContextMenuContent, ContextMenuItem, ContextMenuLabel, ContextMenuRadioGroup, ContextMenuRadioItem, ContextMenuSeparator, ContextMenuShortcut, ContextMenuSub, ContextMenuSubContent, ContextMenuSubTrigger, ContextMenuTrigger,
   Badge,
   Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter,
+  Calendar,
 } from '@c4/reactui';
 import { CodeBlock } from '../../shared/components';
 import { generateComponentCode } from '../../shared/utils/helpers';
@@ -42,6 +43,8 @@ import { InteractiveTextarea } from './InteractiveTextarea/InteractiveTextarea';
 import { generateTextareaCode } from './InteractiveTextarea/generateTextareaCode';
 import { InteractiveDialog } from './InteractiveDialog/InteractiveDialog';
 import { generateDialogCode } from './InteractiveDialog/generateDialogCode';
+import { InteractiveCalendar } from './InteractiveCalendar/InteractiveCalendar';
+import { generateCalendarCode } from './InteractiveCalendar/generateCalendarCode';
 
 interface PropControl {
   name: string;
@@ -648,6 +651,70 @@ const playgroundConfigs: PlaygroundConfig[] = [
       //   description: 'Additional CSS classes for dialog content'
       // }
     ]
+  },
+  {
+    name: 'Calendar',
+    component: InteractiveCalendar,
+    children: false,
+    props: [
+      {
+        name: 'mode',
+        type: 'select',
+        options: ['single', 'multiple', 'range'],
+        defaultValue: 'single',
+        description: 'Calendar selection mode'
+      },
+      {
+        name: 'captionLayout',
+        type: 'select',
+        options: ['label', 'dropdown'],
+        defaultValue: 'label',
+        description: 'Layout style for the calendar caption/header'
+      },
+      {
+        name: 'numberOfMonths',
+        type: 'number',
+        defaultValue: 1,
+        description: 'Number of months to display simultaneously'
+      },
+      {
+        name: 'showOutsideDays',
+        type: 'boolean',
+        defaultValue: true,
+        description: 'Show days outside the current month'
+      },
+      {
+        name: 'fixedWeeks',
+        type: 'boolean',
+        defaultValue: false,
+        description: 'Always show 6 weeks in the calendar'
+      },
+      {
+        name: 'showWeekNumber',
+        type: 'boolean',
+        defaultValue: false,
+        description: 'Display week numbers'
+      },
+      {
+        name: 'disabled',
+        type: 'boolean',
+        defaultValue: false,
+        description: 'Disable the entire calendar'
+      },
+      {
+        name: 'weekStartsOn',
+        type: 'select',
+        options: ['0', '1', '2', '3', '4', '5', '6'],
+        defaultValue: '0',
+        description: 'Day of the week to start on (0=Sunday, 1=Monday, etc.)'
+      },
+      // {
+      //   name: 'className',
+      //   type: 'string',
+      //   defaultValue: '',
+      //   description: 'Additional CSS classes for calendar styling'
+      // }
+    ]
   }
 
 ];
@@ -806,7 +873,7 @@ export function ComponentPlayground() {
             <div className="border border-gray-200 dark:border-gray-700 rounded-lg p-8 bg-white dark:bg-gray-800">
               <div className="flex items-center justify-center">
                 {
-                  selectedConfig?.name !== "InputOTP" && selectedConfig?.name !== "AlertDialog" && selectedConfig?.name !== "Avatar" && selectedConfig?.name !== "AvatarGroup" && selectedConfig?.name !== "Accordion" && selectedConfig?.name !== "DropdownMenu" && selectedConfig?.name !== "Checkbox" && selectedConfig?.name !== "ContextMenu" && selectedConfig?.name !== "Badge" && selectedConfig?.name !== "Card" && selectedConfig?.name !== "Select" && selectedConfig?.name !== "Dialog" &&
+                  selectedConfig?.name !== "InputOTP" && selectedConfig?.name !== "AlertDialog" && selectedConfig?.name !== "Avatar" && selectedConfig?.name !== "AvatarGroup" && selectedConfig?.name !== "Accordion" && selectedConfig?.name !== "DropdownMenu" && selectedConfig?.name !== "Checkbox" && selectedConfig?.name !== "ContextMenu" && selectedConfig?.name !== "Badge" && selectedConfig?.name !== "Card" && selectedConfig?.name !== "Select" && selectedConfig?.name !== "Dialog" && selectedConfig?.name !== "Calendar" &&
                   <Component {...propValues}>
                     {selectedConfig.children && childrenText}
                   </Component>
@@ -899,6 +966,19 @@ export function ComponentPlayground() {
                     variant={propValues.variant}
                     size={propValues.size}
                     hasCloseButton={propValues.hasCloseButton}
+                    className={propValues.className}
+                  />
+                }
+                {selectedConfig?.name === "Calendar" &&
+                  <InteractiveCalendar
+                    mode={propValues.mode}
+                    captionLayout={propValues.captionLayout}
+                    numberOfMonths={parseInt(propValues.numberOfMonths)}
+                    showOutsideDays={propValues.showOutsideDays}
+                    fixedWeeks={propValues.fixedWeeks}
+                    showWeekNumber={propValues.showWeekNumber}
+                    disabled={propValues.disabled}
+                    weekStartsOn={parseInt(propValues.weekStartsOn) as 0 | 1 | 2 | 3 | 4 | 5 | 6}
                     className={propValues.className}
                   />
                 }
@@ -1024,7 +1104,24 @@ export function ComponentPlayground() {
               />
             }
             {
-              selectedConfig.name !== "InputOTP" && selectedConfig.name !== "AlertDialog" && selectedConfig.name !== "Avatar" && selectedConfig.name !== "AvatarGroup" && selectedConfig.name !== "Accordion" && selectedConfig.name !== "DropdownMenu" && selectedConfig.name !== "Checkbox" && selectedConfig.name !== "ContextMenu" && selectedConfig.name !== "Badge" && selectedConfig.name !== "Card" && selectedConfig.name !== "Select" && selectedConfig.name !== "Textarea" && selectedConfig.name !== "Dialog" &&
+              selectedConfig.name === "Calendar" && <CodeBlock
+                code={generateCalendarCode({
+                  mode: propValues.mode,
+                  captionLayout: propValues.captionLayout,
+                  numberOfMonths: parseInt(propValues.numberOfMonths),
+                  showOutsideDays: propValues.showOutsideDays,
+                  fixedWeeks: propValues.fixedWeeks,
+                  showWeekNumber: propValues.showWeekNumber,
+                  disabled: propValues.disabled,
+                  weekStartsOn: parseInt(propValues.weekStartsOn) as 0 | 1 | 2 | 3 | 4 | 5 | 6,
+                  className: propValues.className
+                })}
+                title={`${selectedConfig.name} Component`}
+                showCopy={true}
+              />
+            }
+            {
+              selectedConfig.name !== "InputOTP" && selectedConfig.name !== "AlertDialog" && selectedConfig.name !== "Avatar" && selectedConfig.name !== "AvatarGroup" && selectedConfig.name !== "Accordion" && selectedConfig.name !== "DropdownMenu" && selectedConfig.name !== "Checkbox" && selectedConfig.name !== "ContextMenu" && selectedConfig.name !== "Badge" && selectedConfig.name !== "Card" && selectedConfig.name !== "Select" && selectedConfig.name !== "Textarea" && selectedConfig.name !== "Dialog" && selectedConfig.name !== "Calendar" &&
               <CodeBlock
                 code={selectedConfig.children && childrenText ?
                   `<${selectedConfig.name}${Object.entries(propValues).filter(([_, value]) => value !== undefined && value !== '').map(([key, value]) =>
