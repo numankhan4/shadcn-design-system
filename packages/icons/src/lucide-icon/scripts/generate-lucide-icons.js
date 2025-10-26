@@ -9,8 +9,8 @@ const cheerio = require('cheerio');
 
 // Paths
 const LUCIDE_ICONS_DIR = path.join(__dirname, '..', 'LucidIconsSVG');
-const OUTPUT_FILE = path.join(__dirname, '..', 'src', 'lucide-icons-data.json');
-const COMPONENTS_OUTPUT_FILE = path.join(__dirname, '..', 'src', 'lucide-icons', 'generated-lucide-icons.tsx');
+const OUTPUT_FILE = path.join(__dirname, '..', 'lucide-icons-data.json');
+const COMPONENTS_OUTPUT_FILE = path.join(__dirname, '..', 'icons/generated-lucide-icons.tsx');
 
 /**
  * Extract path elements from SVG content

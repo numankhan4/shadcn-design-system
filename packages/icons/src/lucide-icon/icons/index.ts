@@ -1,5 +1,6 @@
+export * from 'lucide-react';
 // Auto-generated export file for custom Lucide icons
-// Generated at: 2025-10-23T12:37:59.599Z
+// Generated at: 2025-10-26T09:57:42.965Z
 // Total icons: 384
 
 export { ActivityIcon } from "../customLucidIcons/ActivityIcon";
