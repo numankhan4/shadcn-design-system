@@ -13,6 +13,8 @@ import {
   ContextMenu, ContextMenuCheckboxItem, ContextMenuContent, ContextMenuItem, ContextMenuLabel, ContextMenuRadioGroup, ContextMenuRadioItem, ContextMenuSeparator, ContextMenuShortcut, ContextMenuSub, ContextMenuSubContent, ContextMenuSubTrigger, ContextMenuTrigger,
   Badge,
   Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter,
+  Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList,
+  Popover, PopoverContent, PopoverTrigger,
 } from '@c4/reactui';
 import { CodeBlock } from '../../shared/components';
 import { generateComponentCode } from '../../shared/utils/helpers';
@@ -42,6 +44,18 @@ import { InteractiveTextarea } from './InteractiveTextarea/InteractiveTextarea';
 import { generateTextareaCode } from './InteractiveTextarea/generateTextareaCode';
 import { InteractiveDialog } from './InteractiveDialog/InteractiveDialog';
 import { generateDialogCode } from './InteractiveDialog/generateDialogCode';
+import { InteractiveCombobox } from './InteractiveCombobox/InteractiveCombobox';
+import { generateComboboxCode } from './InteractiveCombobox/generateComboboxCode';
+import dynamic from 'next/dynamic';
+
+// Dynamically import InteractiveCombobox to avoid SSR issues
+const DynamicInteractiveCombobox = dynamic(
+  () => import('./InteractiveCombobox/InteractiveCombobox').then(mod => ({ default: mod.InteractiveCombobox })),
+  { 
+    ssr: false,
+    loading: () => <div className="animate-pulse bg-gray-200 h-20 rounded"></div>
+  }
+);
 
 interface PropControl {
   name: string;
@@ -648,6 +662,51 @@ const playgroundConfigs: PlaygroundConfig[] = [
       //   description: 'Additional CSS classes for dialog content'
       // }
     ]
+  },
+  {
+    name: 'Combobox',
+    component: InteractiveCombobox,
+    children: false,
+    props: [
+      {
+        name: 'variant',
+        type: 'select',
+        options: ['basic', 'popover', 'wide'],
+        defaultValue: 'basic',
+        description: 'Visual variant of the combobox with different layouts'
+      },
+      {
+        name: 'dataType',
+        type: 'select',
+        options: ['frameworks', 'statuses', 'libraries'],
+        defaultValue: 'frameworks',
+        description: 'Data type to display in the combobox options'
+      },
+      {
+        name: 'placeholder',
+        type: 'string',
+        defaultValue: 'Select option...',
+        description: 'Placeholder text when no option is selected'
+      },
+      {
+        name: 'searchPlaceholder',
+        type: 'string',
+        defaultValue: 'Search...',
+        description: 'Placeholder text for the search input'
+      },
+      {
+        name: 'emptyText',
+        type: 'string',
+        defaultValue: 'No results found.',
+        description: 'Message shown when no options match the search'
+      },
+      {
+        name: 'disabled',
+        type: 'boolean',
+        defaultValue: false,
+        description: 'Whether the combobox is disabled'
+      }
+    ]
   }
 
 ];
@@ -806,7 +865,7 @@ export function ComponentPlayground() {
             <div className="border border-gray-200 dark:border-gray-700 rounded-lg p-8 bg-white dark:bg-gray-800">
               <div className="flex items-center justify-center">
                 {
-                  selectedConfig?.name !== "InputOTP" && selectedConfig?.name !== "AlertDialog" && selectedConfig?.name !== "Avatar" && selectedConfig?.name !== "AvatarGroup" && selectedConfig?.name !== "Accordion" && selectedConfig?.name !== "DropdownMenu" && selectedConfig?.name !== "Checkbox" && selectedConfig?.name !== "ContextMenu" && selectedConfig?.name !== "Badge" && selectedConfig?.name !== "Card" && selectedConfig?.name !== "Select" && selectedConfig?.name !== "Dialog" &&
+                  selectedConfig?.name !== "InputOTP" && selectedConfig?.name !== "AlertDialog" && selectedConfig?.name !== "Avatar" && selectedConfig?.name !== "AvatarGroup" && selectedConfig?.name !== "Accordion" && selectedConfig?.name !== "DropdownMenu" && selectedConfig?.name !== "Checkbox" && selectedConfig?.name !== "ContextMenu" && selectedConfig?.name !== "Badge" && selectedConfig?.name !== "Card" && selectedConfig?.name !== "Select" && selectedConfig?.name !== "Dialog" && selectedConfig?.name !== "Textarea" && selectedConfig?.name !== "Combobox" &&
                   <Component {...propValues}>
                     {selectedConfig.children && childrenText}
                   </Component>
@@ -900,6 +959,16 @@ export function ComponentPlayground() {
                     size={propValues.size}
                     hasCloseButton={propValues.hasCloseButton}
                     className={propValues.className}
+                  />
+                }
+                {selectedConfig?.name === "Combobox" &&
+                  <DynamicInteractiveCombobox
+                    variant={propValues.variant}
+                    dataType={propValues.dataType}
+                    placeholder={propValues.placeholder}
+                    searchPlaceholder={propValues.searchPlaceholder}
+                    emptyText={propValues.emptyText}
+                    disabled={propValues.disabled}
                   />
                 }
               </div>
@@ -1024,7 +1093,21 @@ export function ComponentPlayground() {
               />
             }
             {
-              selectedConfig.name !== "InputOTP" && selectedConfig.name !== "AlertDialog" && selectedConfig.name !== "Avatar" && selectedConfig.name !== "AvatarGroup" && selectedConfig.name !== "Accordion" && selectedConfig.name !== "DropdownMenu" && selectedConfig.name !== "Checkbox" && selectedConfig.name !== "ContextMenu" && selectedConfig.name !== "Badge" && selectedConfig.name !== "Card" && selectedConfig.name !== "Select" && selectedConfig.name !== "Textarea" && selectedConfig.name !== "Dialog" &&
+              selectedConfig.name === "Combobox" && <CodeBlock
+                code={generateComboboxCode({
+                  variant: propValues.variant,
+                  dataType: propValues.dataType,
+                  placeholder: propValues.placeholder,
+                  searchPlaceholder: propValues.searchPlaceholder,
+                  emptyText: propValues.emptyText,
+                  disabled: propValues.disabled
+                })}
+                title={`${selectedConfig.name} Component`}
+                showCopy={true}
+              />
+            }
+            {
+              selectedConfig.name !== "InputOTP" && selectedConfig.name !== "AlertDialog" && selectedConfig.name !== "Avatar" && selectedConfig.name !== "AvatarGroup" && selectedConfig.name !== "Accordion" && selectedConfig.name !== "DropdownMenu" && selectedConfig.name !== "Checkbox" && selectedConfig.name !== "ContextMenu" && selectedConfig.name !== "Badge" && selectedConfig.name !== "Card" && selectedConfig.name !== "Select" && selectedConfig.name !== "Textarea" && selectedConfig.name !== "Dialog" && selectedConfig.name !== "Combobox" &&
               <CodeBlock
                 code={selectedConfig.children && childrenText ?
                   `<${selectedConfig.name}${Object.entries(propValues).filter(([_, value]) => value !== undefined && value !== '').map(([key, value]) =>

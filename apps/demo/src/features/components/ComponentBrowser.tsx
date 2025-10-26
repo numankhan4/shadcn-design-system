@@ -1,5 +1,6 @@
 'use client';
 
+import * as React from 'react';
 import { useState, useMemo } from 'react';
 import { useSearch } from '../../shared/hooks';
 import { SearchBar, FilterBar, CodeBlock, Section } from '../../shared/components';
@@ -96,10 +97,19 @@ import {
   TabsList,
   TabsTrigger,
   Separator,
-  Slider
+  Slider,
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+  Command,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList
 } from '@c4/reactui';
 
-import { ChevronRight, Settings, Users, Search, Plus, UserPlus, Mail, PlusCircle, MoreHorizontal, DollarSign, Star } from 'lucide-react';
+import { ChevronRight, Settings, Users, Search, Plus, UserPlus, Mail, PlusCircle, MoreHorizontal, DollarSign, Star, Check, ChevronsUpDown } from 'lucide-react';
 
 interface ComponentInfo {
   name: string;
@@ -113,6 +123,167 @@ interface ComponentInfo {
     children?: React.ReactNode;
   }>;
 }
+
+// Combobox example components
+const BasicFrameworkSelector = () => {
+  const [open, setOpen] = React.useState(false);
+  const [value, setValue] = React.useState('');
+  const frameworks = [
+    { value: 'next.js', label: 'Next.js' },
+    { value: 'sveltekit', label: 'SvelteKit' },
+    { value: 'nuxt.js', label: 'Nuxt.js' },
+    { value: 'remix', label: 'Remix' },
+    { value: 'astro', label: 'Astro' },
+  ];
+
+  return (
+    <Popover open={open} onOpenChange={setOpen}>
+      <PopoverTrigger asChild>
+        <Button
+          variant="outline"
+          role="combobox"
+          aria-expanded={open}
+          className="w-[200px] justify-between"
+        >
+          {value ? frameworks.find((framework) => framework.value === value)?.label : 'Select framework...'}
+          <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
+        </Button>
+      </PopoverTrigger>
+      <PopoverContent className="w-[200px] p-0">
+        <Command>
+          <CommandInput placeholder="Search framework..." />
+          <CommandList>
+            <CommandEmpty>No framework found.</CommandEmpty>
+            <CommandGroup>
+              {frameworks.map((framework) => (
+                <CommandItem
+                  key={framework.value}
+                  value={framework.value}
+                  onSelect={(currentValue) => {
+                    setValue(currentValue === value ? '' : currentValue);
+                    setOpen(false);
+                  }}
+                >
+                  <Check
+                    className={`mr-2 h-4 w-4 ${value === framework.value ? 'opacity-100' : 'opacity-0'}`}
+                  />
+                  {framework.label}
+                </CommandItem>
+              ))}
+            </CommandGroup>
+          </CommandList>
+        </Command>
+      </PopoverContent>
+    </Popover>
+  );
+};
+
+const StatusSelector = () => {
+  const [open, setOpen] = React.useState(false);
+  const [value, setValue] = React.useState('');
+  const statuses = [
+    { value: 'backlog', label: 'Backlog' },
+    { value: 'todo', label: 'Todo' },
+    { value: 'in-progress', label: 'In Progress' },
+    { value: 'done', label: 'Done' },
+    { value: 'canceled', label: 'Canceled' },
+  ];
+
+  return (
+    <Popover open={open} onOpenChange={setOpen}>
+      <PopoverTrigger asChild>
+        <Button
+          variant="outline"
+          role="combobox"
+          aria-expanded={open}
+          className="w-[200px] justify-between"
+        >
+          {value ? statuses.find((status) => status.value === value)?.label : 'Select status...'}
+          <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
+        </Button>
+      </PopoverTrigger>
+      <PopoverContent className="w-[200px] p-0">
+        <Command>
+          <CommandInput placeholder="Search status..." />
+          <CommandList>
+            <CommandEmpty>No status found.</CommandEmpty>
+            <CommandGroup>
+              {statuses.map((status) => (
+                <CommandItem
+                  key={status.value}
+                  value={status.value}
+                  onSelect={(currentValue) => {
+                    setValue(currentValue === value ? '' : currentValue);
+                    setOpen(false);
+                  }}
+                >
+                  <Check
+                    className={`mr-2 h-4 w-4 ${value === status.value ? 'opacity-100' : 'opacity-0'}`}
+                  />
+                  {status.label}
+                </CommandItem>
+              ))}
+            </CommandGroup>
+          </CommandList>
+        </Command>
+      </PopoverContent>
+    </Popover>
+  );
+};
+
+const WideCombobox = () => {
+  const [open, setOpen] = React.useState(false);
+  const [value, setValue] = React.useState('');
+  const libraries = [
+    { value: 'react', label: 'React' },
+    { value: 'vue', label: 'Vue.js' },
+    { value: 'angular', label: 'Angular' },
+    { value: 'svelte', label: 'Svelte' },
+    { value: 'solid', label: 'SolidJS' },
+    { value: 'alpine', label: 'Alpine.js' },
+  ];
+
+  return (
+    <Popover open={open} onOpenChange={setOpen}>
+      <PopoverTrigger asChild>
+        <Button
+          variant="outline"
+          role="combobox"
+          aria-expanded={open}
+          className="w-[300px] justify-between"
+        >
+          {value ? libraries.find((library) => library.value === value)?.label : 'Select JavaScript library...'}
+          <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
+        </Button>
+      </PopoverTrigger>
+      <PopoverContent className="w-[300px] p-0">
+        <Command>
+          <CommandInput placeholder="Search libraries..." />
+          <CommandList>
+            <CommandEmpty>No library found.</CommandEmpty>
+            <CommandGroup>
+              {libraries.map((library) => (
+                <CommandItem
+                  key={library.value}
+                  value={library.value}
+                  onSelect={(currentValue) => {
+                    setValue(currentValue === value ? '' : currentValue);
+                    setOpen(false);
+                  }}
+                >
+                  <Check
+                    className={`mr-2 h-4 w-4 ${value === library.value ? 'opacity-100' : 'opacity-0'}`}
+                  />
+                  {library.label}
+                </CommandItem>
+              ))}
+            </CommandGroup>
+          </CommandList>
+        </Command>
+      </PopoverContent>
+    </Popover>
+  );
+};
 
 // Component definitions with examples
 const componentData: ComponentInfo[] = [
@@ -282,6 +453,29 @@ const componentData: ComponentInfo[] = [
             </SelectContent>
           </Select>
         )
+      }
+    ]
+  },
+  {
+    name: 'Combobox',
+    category: 'Input',
+    description: 'Autocomplete input and command palette with a list of suggestions',
+    component: Popover, // We'll use Popover as the base component for simplicity
+    examples: [
+      {
+        name: 'Basic Framework Selector',
+        props: {},
+        children: <BasicFrameworkSelector />
+      },
+      {
+        name: 'Status Selector',
+        props: {},
+        children: <StatusSelector />
+      },
+      {
+        name: 'With Custom Width',
+        props: {},
+        children: <WideCombobox />
       }
     ]
   },
