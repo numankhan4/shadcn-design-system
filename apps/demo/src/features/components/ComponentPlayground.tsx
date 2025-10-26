@@ -15,6 +15,7 @@ import {
   Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter,
   Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList,
   Popover, PopoverContent, PopoverTrigger,
+  Menubar, MenubarContent, MenubarItem, MenubarMenu, MenubarSeparator, MenubarShortcut, MenubarTrigger, MenubarCheckboxItem, MenubarRadioGroup, MenubarRadioItem, MenubarSub, MenubarSubContent, MenubarSubTrigger, MenubarLabel,
 } from '@c4/reactui';
 import { CodeBlock } from '../../shared/components';
 import { generateComponentCode } from '../../shared/utils/helpers';
@@ -46,6 +47,8 @@ import { InteractiveDialog } from './InteractiveDialog/InteractiveDialog';
 import { generateDialogCode } from './InteractiveDialog/generateDialogCode';
 import { InteractiveCombobox } from './InteractiveCombobox/InteractiveCombobox';
 import { generateComboboxCode } from './InteractiveCombobox/generateComboboxCode';
+import { InteractiveMenubar } from './InteractiveMenubar/InteractiveMenubar';
+import { generateMenubarCode } from './InteractiveMenubar/generateMenubarCode';
 import dynamic from 'next/dynamic';
 
 // Dynamically import InteractiveCombobox to avoid SSR issues
@@ -707,6 +710,63 @@ const playgroundConfigs: PlaygroundConfig[] = [
         description: 'Whether the combobox is disabled'
       }
     ]
+  },
+  {
+    name: 'Menubar',
+    component: InteractiveMenubar,
+    children: false,
+    props: [
+      {
+        name: 'variant',
+        type: 'select',
+        options: ['default', 'simple', 'full'],
+        defaultValue: 'default',
+        description: 'Menu structure complexity and content'
+      },
+      {
+        name: 'size',
+        type: 'select',
+        options: ['sm', 'md', 'lg'],
+        defaultValue: 'md',
+        description: 'Size of the menubar and menu items'
+      },
+      {
+        name: 'showShortcuts',
+        type: 'boolean',
+        defaultValue: true,
+        description: 'Show keyboard shortcuts in menu items'
+      },
+      {
+        name: 'showSeparators',
+        type: 'boolean',
+        defaultValue: true,
+        description: 'Show separators between menu sections'
+      },
+      {
+        name: 'enableCheckboxes',
+        type: 'boolean',
+        defaultValue: true,
+        description: 'Include checkbox menu items in View menu'
+      },
+      {
+        name: 'enableRadioGroups',
+        type: 'boolean',
+        defaultValue: true,
+        description: 'Include radio button groups in Tools menu'
+      },
+      {
+        name: 'enableSubmenus',
+        type: 'boolean',
+        defaultValue: true,
+        description: 'Include nested submenus (Export submenu)'
+      },
+      {
+        name: 'disabled',
+        type: 'boolean',
+        defaultValue: false,
+        description: 'Disable all menu items and triggers'
+      }
+    ]
   }
 
 ];
@@ -865,7 +925,7 @@ export function ComponentPlayground() {
             <div className="border border-gray-200 dark:border-gray-700 rounded-lg p-8 bg-white dark:bg-gray-800">
               <div className="flex items-center justify-center">
                 {
-                  selectedConfig?.name !== "InputOTP" && selectedConfig?.name !== "AlertDialog" && selectedConfig?.name !== "Avatar" && selectedConfig?.name !== "AvatarGroup" && selectedConfig?.name !== "Accordion" && selectedConfig?.name !== "DropdownMenu" && selectedConfig?.name !== "Checkbox" && selectedConfig?.name !== "ContextMenu" && selectedConfig?.name !== "Badge" && selectedConfig?.name !== "Card" && selectedConfig?.name !== "Select" && selectedConfig?.name !== "Dialog" && selectedConfig?.name !== "Textarea" && selectedConfig?.name !== "Combobox" &&
+                  selectedConfig?.name !== "InputOTP" && selectedConfig?.name !== "AlertDialog" && selectedConfig?.name !== "Avatar" && selectedConfig?.name !== "AvatarGroup" && selectedConfig?.name !== "Accordion" && selectedConfig?.name !== "DropdownMenu" && selectedConfig?.name !== "Checkbox" && selectedConfig?.name !== "ContextMenu" && selectedConfig?.name !== "Badge" && selectedConfig?.name !== "Card" && selectedConfig?.name !== "Select" && selectedConfig?.name !== "Dialog" && selectedConfig?.name !== "Textarea" && selectedConfig?.name !== "Combobox" && selectedConfig?.name !== "Menubar" &&
                   <Component {...propValues}>
                     {selectedConfig.children && childrenText}
                   </Component>
@@ -968,6 +1028,18 @@ export function ComponentPlayground() {
                     placeholder={propValues.placeholder}
                     searchPlaceholder={propValues.searchPlaceholder}
                     emptyText={propValues.emptyText}
+                    disabled={propValues.disabled}
+                  />
+                }
+                {selectedConfig?.name === "Menubar" &&
+                  <InteractiveMenubar
+                    variant={propValues.variant}
+                    size={propValues.size}
+                    showShortcuts={propValues.showShortcuts}
+                    showSeparators={propValues.showSeparators}
+                    enableCheckboxes={propValues.enableCheckboxes}
+                    enableRadioGroups={propValues.enableRadioGroups}
+                    enableSubmenus={propValues.enableSubmenus}
                     disabled={propValues.disabled}
                   />
                 }
@@ -1107,7 +1179,23 @@ export function ComponentPlayground() {
               />
             }
             {
-              selectedConfig.name !== "InputOTP" && selectedConfig.name !== "AlertDialog" && selectedConfig.name !== "Avatar" && selectedConfig.name !== "AvatarGroup" && selectedConfig.name !== "Accordion" && selectedConfig.name !== "DropdownMenu" && selectedConfig.name !== "Checkbox" && selectedConfig.name !== "ContextMenu" && selectedConfig.name !== "Badge" && selectedConfig.name !== "Card" && selectedConfig.name !== "Select" && selectedConfig.name !== "Textarea" && selectedConfig.name !== "Dialog" && selectedConfig.name !== "Combobox" &&
+              selectedConfig.name === "Menubar" && <CodeBlock
+                code={generateMenubarCode({
+                  variant: propValues.variant,
+                  size: propValues.size,
+                  showShortcuts: propValues.showShortcuts,
+                  showSeparators: propValues.showSeparators,
+                  enableCheckboxes: propValues.enableCheckboxes,
+                  enableRadioGroups: propValues.enableRadioGroups,
+                  enableSubmenus: propValues.enableSubmenus,
+                  disabled: propValues.disabled
+                })}
+                title={`${selectedConfig.name} Component`}
+                showCopy={true}
+              />
+            }
+            {
+              selectedConfig.name !== "InputOTP" && selectedConfig.name !== "AlertDialog" && selectedConfig.name !== "Avatar" && selectedConfig.name !== "AvatarGroup" && selectedConfig.name !== "Accordion" && selectedConfig.name !== "DropdownMenu" && selectedConfig.name !== "Checkbox" && selectedConfig.name !== "ContextMenu" && selectedConfig.name !== "Badge" && selectedConfig.name !== "Card" && selectedConfig.name !== "Select" && selectedConfig.name !== "Textarea" && selectedConfig.name !== "Dialog" && selectedConfig.name !== "Combobox" && selectedConfig.name !== "Menubar" &&
               <CodeBlock
                 code={selectedConfig.children && childrenText ?
                   `<${selectedConfig.name}${Object.entries(propValues).filter(([_, value]) => value !== undefined && value !== '').map(([key, value]) =>

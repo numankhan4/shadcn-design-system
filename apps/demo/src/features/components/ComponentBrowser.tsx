@@ -106,7 +106,21 @@ import {
   CommandGroup,
   CommandInput,
   CommandItem,
-  CommandList
+  CommandList,
+  Menubar,
+  MenubarContent,
+  MenubarItem,
+  MenubarMenu,
+  MenubarSeparator,
+  MenubarShortcut,
+  MenubarTrigger,
+  MenubarCheckboxItem,
+  MenubarRadioGroup,
+  MenubarRadioItem,
+  MenubarSub,
+  MenubarSubContent,
+  MenubarSubTrigger,
+  MenubarLabel
 } from '@c4/reactui';
 
 import { ChevronRight, Settings, Users, Search, Plus, UserPlus, Mail, PlusCircle, MoreHorizontal, DollarSign, Star, Check, ChevronsUpDown } from 'lucide-react';
@@ -476,6 +490,161 @@ const componentData: ComponentInfo[] = [
         name: 'With Custom Width',
         props: {},
         children: <WideCombobox />
+      }
+    ]
+  },
+  {
+    name: 'Menubar',
+    category: 'Navigation',
+    description: 'A visually persistent menu common in desktop applications that provides quick access to a consistent set of commands',
+    component: Menubar,
+    examples: [
+      {
+        name: 'Default',
+        props: {},
+        children: (
+          <Menubar>
+            <MenubarMenu>
+              <MenubarTrigger>File</MenubarTrigger>
+              <MenubarContent>
+                <MenubarItem>
+                  New Tab <MenubarShortcut>⌘T</MenubarShortcut>
+                </MenubarItem>
+                <MenubarItem>New Window</MenubarItem>
+                <MenubarSeparator />
+                <MenubarItem>Share</MenubarItem>
+                <MenubarSeparator />
+                <MenubarItem>Print</MenubarItem>
+              </MenubarContent>
+            </MenubarMenu>
+            <MenubarMenu>
+              <MenubarTrigger>Edit</MenubarTrigger>
+              <MenubarContent>
+                <MenubarItem>
+                  Undo <MenubarShortcut>⌘Z</MenubarShortcut>
+                </MenubarItem>
+                <MenubarItem>
+                  Redo <MenubarShortcut>⌘⇧Z</MenubarShortcut>
+                </MenubarItem>
+                <MenubarSeparator />
+                <MenubarItem>
+                  Cut <MenubarShortcut>⌘X</MenubarShortcut>
+                </MenubarItem>
+                <MenubarItem>
+                  Copy <MenubarShortcut>⌘C</MenubarShortcut>
+                </MenubarItem>
+                <MenubarItem>
+                  Paste <MenubarShortcut>⌘V</MenubarShortcut>
+                </MenubarItem>
+              </MenubarContent>
+            </MenubarMenu>
+            <MenubarMenu>
+              <MenubarTrigger>View</MenubarTrigger>
+              <MenubarContent>
+                <MenubarCheckboxItem>Show Sidebar</MenubarCheckboxItem>
+                <MenubarCheckboxItem checked>
+                  Show Status Bar
+                </MenubarCheckboxItem>
+                <MenubarSeparator />
+                <MenubarItem>Hide Toolbar</MenubarItem>
+              </MenubarContent>
+            </MenubarMenu>
+          </Menubar>
+        )
+      },
+      {
+        name: 'Simple Structure',
+        props: {},
+        children: (
+          <Menubar>
+            <MenubarMenu>
+              <MenubarTrigger>File</MenubarTrigger>
+              <MenubarContent>
+                <MenubarItem>New</MenubarItem>
+                <MenubarItem>Open</MenubarItem>
+                <MenubarItem>Save</MenubarItem>
+                <MenubarSeparator />
+                <MenubarItem>Exit</MenubarItem>
+              </MenubarContent>
+            </MenubarMenu>
+            <MenubarMenu>
+              <MenubarTrigger>Edit</MenubarTrigger>
+              <MenubarContent>
+                <MenubarItem>Cut</MenubarItem>
+                <MenubarItem>Copy</MenubarItem>
+                <MenubarItem>Paste</MenubarItem>
+              </MenubarContent>
+            </MenubarMenu>
+            <MenubarMenu>
+              <MenubarTrigger>View</MenubarTrigger>
+              <MenubarContent>
+                <MenubarItem>Zoom In</MenubarItem>
+                <MenubarItem>Zoom Out</MenubarItem>
+                <MenubarItem>Full Screen</MenubarItem>
+              </MenubarContent>
+            </MenubarMenu>
+          </Menubar>
+        )
+      },
+      {
+        name: 'With Keyboard Shortcuts',
+        props: {},
+        children: (
+          <Menubar>
+            <MenubarMenu>
+              <MenubarTrigger>File</MenubarTrigger>
+              <MenubarContent>
+                <MenubarItem>
+                  New File <MenubarShortcut>⌘N</MenubarShortcut>
+                </MenubarItem>
+                <MenubarItem>
+                  Open File <MenubarShortcut>⌘O</MenubarShortcut>
+                </MenubarItem>
+                <MenubarItem>
+                  Save <MenubarShortcut>⌘S</MenubarShortcut>
+                </MenubarItem>
+                <MenubarItem>
+                  Save As... <MenubarShortcut>⌘⇧S</MenubarShortcut>
+                </MenubarItem>
+                <MenubarSeparator />
+                <MenubarItem>
+                  Print <MenubarShortcut>⌘P</MenubarShortcut>
+                </MenubarItem>
+              </MenubarContent>
+            </MenubarMenu>
+            <MenubarMenu>
+              <MenubarTrigger>Edit</MenubarTrigger>
+              <MenubarContent>
+                <MenubarItem>
+                  Undo <MenubarShortcut>⌘Z</MenubarShortcut>
+                </MenubarItem>
+                <MenubarItem>
+                  Redo <MenubarShortcut>⌘⇧Z</MenubarShortcut>
+                </MenubarItem>
+                <MenubarSeparator />
+                <MenubarItem>
+                  Cut <MenubarShortcut>⌘X</MenubarShortcut>
+                </MenubarItem>
+                <MenubarItem>
+                  Copy <MenubarShortcut>⌘C</MenubarShortcut>
+                </MenubarItem>
+                <MenubarItem>
+                  Paste <MenubarShortcut>⌘V</MenubarShortcut>
+                </MenubarItem>
+                <MenubarSeparator />
+                <MenubarItem>
+                  Select All <MenubarShortcut>⌘A</MenubarShortcut>
+                </MenubarItem>
+                <MenubarItem>
+                  Find <MenubarShortcut>⌘F</MenubarShortcut>
+                </MenubarItem>
+                <MenubarItem>
+                  Replace <MenubarShortcut>⌘H</MenubarShortcut>
+                </MenubarItem>
+              </MenubarContent>
+            </MenubarMenu>
+          </Menubar>
+        )
       }
     ]
   },
