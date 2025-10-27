@@ -166,6 +166,8 @@ const CountrySelect = ({
 };
 
 interface CountrySelectOptionProps extends FlagProps {
+  country: Country;
+  countryName: string;
   selectedCountry: Country;
   onChange: (country: Country) => void;
   onSelectComplete: () => void;
