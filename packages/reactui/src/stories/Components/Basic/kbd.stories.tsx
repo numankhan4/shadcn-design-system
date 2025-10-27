@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { CornerDownLeft, SearchIcon } from "lucide-react";
+import { CornerDownLeftIcon, SearchIcon } from "@c4/icons/lucide-icon";
 
 import { Button } from "../../../components/ui/Button";
 import { ButtonGroup } from "../../../components/ui/button-group";
@@ -57,7 +57,7 @@ export const WithButton: Story = {
   render: (args) => (
     <div className="flex flex-wrap items-center gap-4">
       <Button variant="outline" size="sm" className="pr-2">
-        Accept <Kbd {...args}><CornerDownLeft className='h-1 w-1'/></Kbd>
+        Accept <Kbd {...args}><CornerDownLeftIcon className='h-1 w-1'/></Kbd>
       </Button>
       <Button variant="outline" size="sm" className="pr-2">
         Cancel <Kbd {...args}>Esc</Kbd>
