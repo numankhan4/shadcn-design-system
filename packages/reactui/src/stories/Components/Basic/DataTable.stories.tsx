@@ -41,7 +41,7 @@ import {
   TableHeader,
   TableRow,
 } from "../../../components/ui/table";
-import { Rows2Icon, Rows3Icon, Rows4Icon, ChevronUpIcon, ChevronDownIcon, ArrowLeftFromLineIcon, ArrowRightFromLineIcon, EllipsisIcon, PinOffIcon, GripVerticalIcon, ChevronFirstIcon, ChevronLastIcon, ChevronLeftIcon, ChevronRightIcon, DownloadIcon, FileTextIcon, FileSpreadsheetIcon } from "lucide-react";
+import { SearchIcon,Rows2Icon, Rows3Icon, Rows4Icon, ChevronUpIcon, ChevronDownIcon, ArrowLeftFromLineIcon, ArrowRightFromLineIcon, EllipsisIcon, PinOffIcon, GripVerticalIcon, ChevronFirstIcon, ChevronLastIcon, ChevronLeftIcon, ChevronRightIcon, DownloadIcon, FileTextIcon, FileSpreadsheetIcon } from "@c4/icons/lucide-icon";
 import Papa from 'papaparse';
 import * as XLSX from 'xlsx';
 import {
@@ -66,7 +66,6 @@ import { Input } from "../../../components/ui/Input";
 import { Avatar, AvatarFallback, AvatarImage } from "../../../components/ui/avatar";
 import { Badge } from "../../../components/ui/badge";
 import { Label } from "../../../components/ui/label";
-import { SearchIcon } from "lucide-react";
 
 // Extend TanStack Table types for column meta and table meta
 declare module '@tanstack/react-table' {
