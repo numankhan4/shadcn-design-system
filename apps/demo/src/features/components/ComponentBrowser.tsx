@@ -1,5 +1,6 @@
 'use client';
 
+import * as React from 'react';
 import { useState, useMemo } from 'react';
 import { useSearch } from '../../shared/hooks';
 import { SearchBar, FilterBar, CodeBlock, Section } from '../../shared/components';
@@ -89,14 +90,39 @@ import {
   Progress,
   Switch,
   Checkbox,
+  Separator,
+  Slider,
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+  Command,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+  Menubar,
+  MenubarContent,
+  MenubarItem,
+  MenubarMenu,
+  MenubarSeparator,
+  MenubarShortcut,
+  MenubarTrigger,
+  MenubarCheckboxItem,
+  Pagination,
+  PaginationContent,
+  PaginationItem,
+  PaginationLink,
+  PaginationPrevious,
+  PaginationNext,
+  PaginationEllipsis,
+  Spinner,
   RadioGroup,
   RadioGroupItem,
   Tabs,
   TabsContent,
   TabsList,
   TabsTrigger,
-  Separator,
-  Slider,
   InputOTP,
   InputOTPGroup,
   InputOTPSeparator,
@@ -104,7 +130,8 @@ import {
   Calendar
 } from '@c4/reactui';
 
-import { ChevronRight, Settings, Users, Search, Plus, UserPlus, Mail, PlusCircle, MoreHorizontal, DollarSign, Star } from 'lucide-react';
+
+import { ChevronRight, Settings, Users, Search, Plus, UserPlus, Mail, PlusCircle, MoreHorizontal, DollarSign, Star, Check, ChevronsUpDown, User, Lock, Bell, ListCollapse, ReceiptText, ShieldCheck } from 'lucide-react';
 
 interface ComponentInfo {
   name: string;
@@ -118,6 +145,167 @@ interface ComponentInfo {
     children?: React.ReactNode;
   }>;
 }
+
+// Combobox example components
+const BasicFrameworkSelector = () => {
+  const [open, setOpen] = React.useState(false);
+  const [value, setValue] = React.useState('');
+  const frameworks = [
+    { value: 'next.js', label: 'Next.js' },
+    { value: 'sveltekit', label: 'SvelteKit' },
+    { value: 'nuxt.js', label: 'Nuxt.js' },
+    { value: 'remix', label: 'Remix' },
+    { value: 'astro', label: 'Astro' },
+  ];
+
+  return (
+    <Popover open={open} onOpenChange={setOpen}>
+      <PopoverTrigger asChild>
+        <Button
+          variant="outline"
+          role="combobox"
+          aria-expanded={open}
+          className="w-[200px] justify-between"
+        >
+          {value ? frameworks.find((framework) => framework.value === value)?.label : 'Select framework...'}
+          <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
+        </Button>
+      </PopoverTrigger>
+      <PopoverContent className="w-[200px] p-0">
+        <Command>
+          <CommandInput placeholder="Search framework..." />
+          <CommandList>
+            <CommandEmpty>No framework found.</CommandEmpty>
+            <CommandGroup>
+              {frameworks.map((framework) => (
+                <CommandItem
+                  key={framework.value}
+                  value={framework.value}
+                  onSelect={(currentValue) => {
+                    setValue(currentValue === value ? '' : currentValue);
+                    setOpen(false);
+                  }}
+                >
+                  <Check
+                    className={`mr-2 h-4 w-4 ${value === framework.value ? 'opacity-100' : 'opacity-0'}`}
+                  />
+                  {framework.label}
+                </CommandItem>
+              ))}
+            </CommandGroup>
+          </CommandList>
+        </Command>
+      </PopoverContent>
+    </Popover>
+  );
+};
+
+const StatusSelector = () => {
+  const [open, setOpen] = React.useState(false);
+  const [value, setValue] = React.useState('');
+  const statuses = [
+    { value: 'backlog', label: 'Backlog' },
+    { value: 'todo', label: 'Todo' },
+    { value: 'in-progress', label: 'In Progress' },
+    { value: 'done', label: 'Done' },
+    { value: 'canceled', label: 'Canceled' },
+  ];
+
+  return (
+    <Popover open={open} onOpenChange={setOpen}>
+      <PopoverTrigger asChild>
+        <Button
+          variant="outline"
+          role="combobox"
+          aria-expanded={open}
+          className="w-[200px] justify-between"
+        >
+          {value ? statuses.find((status) => status.value === value)?.label : 'Select status...'}
+          <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
+        </Button>
+      </PopoverTrigger>
+      <PopoverContent className="w-[200px] p-0">
+        <Command>
+          <CommandInput placeholder="Search status..." />
+          <CommandList>
+            <CommandEmpty>No status found.</CommandEmpty>
+            <CommandGroup>
+              {statuses.map((status) => (
+                <CommandItem
+                  key={status.value}
+                  value={status.value}
+                  onSelect={(currentValue) => {
+                    setValue(currentValue === value ? '' : currentValue);
+                    setOpen(false);
+                  }}
+                >
+                  <Check
+                    className={`mr-2 h-4 w-4 ${value === status.value ? 'opacity-100' : 'opacity-0'}`}
+                  />
+                  {status.label}
+                </CommandItem>
+              ))}
+            </CommandGroup>
+          </CommandList>
+        </Command>
+      </PopoverContent>
+    </Popover>
+  );
+};
+
+const WideCombobox = () => {
+  const [open, setOpen] = React.useState(false);
+  const [value, setValue] = React.useState('');
+  const libraries = [
+    { value: 'react', label: 'React' },
+    { value: 'vue', label: 'Vue.js' },
+    { value: 'angular', label: 'Angular' },
+    { value: 'svelte', label: 'Svelte' },
+    { value: 'solid', label: 'SolidJS' },
+    { value: 'alpine', label: 'Alpine.js' },
+  ];
+
+  return (
+    <Popover open={open} onOpenChange={setOpen}>
+      <PopoverTrigger asChild>
+        <Button
+          variant="outline"
+          role="combobox"
+          aria-expanded={open}
+          className="w-[300px] justify-between"
+        >
+          {value ? libraries.find((library) => library.value === value)?.label : 'Select JavaScript library...'}
+          <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
+        </Button>
+      </PopoverTrigger>
+      <PopoverContent className="w-[300px] p-0">
+        <Command>
+          <CommandInput placeholder="Search libraries..." />
+          <CommandList>
+            <CommandEmpty>No library found.</CommandEmpty>
+            <CommandGroup>
+              {libraries.map((library) => (
+                <CommandItem
+                  key={library.value}
+                  value={library.value}
+                  onSelect={(currentValue) => {
+                    setValue(currentValue === value ? '' : currentValue);
+                    setOpen(false);
+                  }}
+                >
+                  <Check
+                    className={`mr-2 h-4 w-4 ${value === library.value ? 'opacity-100' : 'opacity-0'}`}
+                  />
+                  {library.label}
+                </CommandItem>
+              ))}
+            </CommandGroup>
+          </CommandList>
+        </Command>
+      </PopoverContent>
+    </Popover>
+  );
+};
 
 // Component definitions with examples
 const componentData: ComponentInfo[] = [
@@ -286,6 +474,184 @@ const componentData: ComponentInfo[] = [
               <SelectItem value="option2">Option 2</SelectItem>
             </SelectContent>
           </Select>
+        )
+      }
+    ]
+  },
+  {
+    name: 'Combobox',
+    category: 'Input',
+    description: 'Autocomplete input and command palette with a list of suggestions',
+    component: Popover, // We'll use Popover as the base component for simplicity
+    examples: [
+      {
+        name: 'Basic Framework Selector',
+        props: {},
+        children: <BasicFrameworkSelector />
+      },
+      {
+        name: 'Status Selector',
+        props: {},
+        children: <StatusSelector />
+      },
+      {
+        name: 'With Custom Width',
+        props: {},
+        children: <WideCombobox />
+      }
+    ]
+  },
+  {
+    name: 'Menubar',
+    category: 'Navigation',
+    description: 'A visually persistent menu common in desktop applications that provides quick access to a consistent set of commands',
+    component: Menubar,
+    examples: [
+      {
+        name: 'Default',
+        props: {},
+        children: (
+          <Menubar>
+            <MenubarMenu>
+              <MenubarTrigger>File</MenubarTrigger>
+              <MenubarContent>
+                <MenubarItem>
+                  New Tab <MenubarShortcut>⌘T</MenubarShortcut>
+                </MenubarItem>
+                <MenubarItem>New Window</MenubarItem>
+                <MenubarSeparator />
+                <MenubarItem>Share</MenubarItem>
+                <MenubarSeparator />
+                <MenubarItem>Print</MenubarItem>
+              </MenubarContent>
+            </MenubarMenu>
+            <MenubarMenu>
+              <MenubarTrigger>Edit</MenubarTrigger>
+              <MenubarContent>
+                <MenubarItem>
+                  Undo <MenubarShortcut>⌘Z</MenubarShortcut>
+                </MenubarItem>
+                <MenubarItem>
+                  Redo <MenubarShortcut>⌘⇧Z</MenubarShortcut>
+                </MenubarItem>
+                <MenubarSeparator />
+                <MenubarItem>
+                  Cut <MenubarShortcut>⌘X</MenubarShortcut>
+                </MenubarItem>
+                <MenubarItem>
+                  Copy <MenubarShortcut>⌘C</MenubarShortcut>
+                </MenubarItem>
+                <MenubarItem>
+                  Paste <MenubarShortcut>⌘V</MenubarShortcut>
+                </MenubarItem>
+              </MenubarContent>
+            </MenubarMenu>
+            <MenubarMenu>
+              <MenubarTrigger>View</MenubarTrigger>
+              <MenubarContent>
+                <MenubarCheckboxItem>Show Sidebar</MenubarCheckboxItem>
+                <MenubarCheckboxItem checked>
+                  Show Status Bar
+                </MenubarCheckboxItem>
+                <MenubarSeparator />
+                <MenubarItem>Hide Toolbar</MenubarItem>
+              </MenubarContent>
+            </MenubarMenu>
+          </Menubar>
+        )
+      },
+      {
+        name: 'Simple Structure',
+        props: {},
+        children: (
+          <Menubar>
+            <MenubarMenu>
+              <MenubarTrigger>File</MenubarTrigger>
+              <MenubarContent>
+                <MenubarItem>New</MenubarItem>
+                <MenubarItem>Open</MenubarItem>
+                <MenubarItem>Save</MenubarItem>
+                <MenubarSeparator />
+                <MenubarItem>Exit</MenubarItem>
+              </MenubarContent>
+            </MenubarMenu>
+            <MenubarMenu>
+              <MenubarTrigger>Edit</MenubarTrigger>
+              <MenubarContent>
+                <MenubarItem>Cut</MenubarItem>
+                <MenubarItem>Copy</MenubarItem>
+                <MenubarItem>Paste</MenubarItem>
+              </MenubarContent>
+            </MenubarMenu>
+            <MenubarMenu>
+              <MenubarTrigger>View</MenubarTrigger>
+              <MenubarContent>
+                <MenubarItem>Zoom In</MenubarItem>
+                <MenubarItem>Zoom Out</MenubarItem>
+                <MenubarItem>Full Screen</MenubarItem>
+              </MenubarContent>
+            </MenubarMenu>
+          </Menubar>
+        )
+      },
+      {
+        name: 'With Keyboard Shortcuts',
+        props: {},
+        children: (
+          <Menubar>
+            <MenubarMenu>
+              <MenubarTrigger>File</MenubarTrigger>
+              <MenubarContent>
+                <MenubarItem>
+                  New File <MenubarShortcut>⌘N</MenubarShortcut>
+                </MenubarItem>
+                <MenubarItem>
+                  Open File <MenubarShortcut>⌘O</MenubarShortcut>
+                </MenubarItem>
+                <MenubarItem>
+                  Save <MenubarShortcut>⌘S</MenubarShortcut>
+                </MenubarItem>
+                <MenubarItem>
+                  Save As... <MenubarShortcut>⌘⇧S</MenubarShortcut>
+                </MenubarItem>
+                <MenubarSeparator />
+                <MenubarItem>
+                  Print <MenubarShortcut>⌘P</MenubarShortcut>
+                </MenubarItem>
+              </MenubarContent>
+            </MenubarMenu>
+            <MenubarMenu>
+              <MenubarTrigger>Edit</MenubarTrigger>
+              <MenubarContent>
+                <MenubarItem>
+                  Undo <MenubarShortcut>⌘Z</MenubarShortcut>
+                </MenubarItem>
+                <MenubarItem>
+                  Redo <MenubarShortcut>⌘⇧Z</MenubarShortcut>
+                </MenubarItem>
+                <MenubarSeparator />
+                <MenubarItem>
+                  Cut <MenubarShortcut>⌘X</MenubarShortcut>
+                </MenubarItem>
+                <MenubarItem>
+                  Copy <MenubarShortcut>⌘C</MenubarShortcut>
+                </MenubarItem>
+                <MenubarItem>
+                  Paste <MenubarShortcut>⌘V</MenubarShortcut>
+                </MenubarItem>
+                <MenubarSeparator />
+                <MenubarItem>
+                  Select All <MenubarShortcut>⌘A</MenubarShortcut>
+                </MenubarItem>
+                <MenubarItem>
+                  Find <MenubarShortcut>⌘F</MenubarShortcut>
+                </MenubarItem>
+                <MenubarItem>
+                  Replace <MenubarShortcut>⌘H</MenubarShortcut>
+                </MenubarItem>
+              </MenubarContent>
+            </MenubarMenu>
+          </Menubar>
         )
       }
     ]
@@ -523,6 +889,119 @@ const componentData: ComponentInfo[] = [
     ]
   },
   {
+    name: 'Spinner',
+    category: 'Feedback',
+    description: 'Indicates loading or processing state.',
+    component: Spinner,
+    examples: [
+      {
+        name: 'Default',
+        props: {},
+        children: <Spinner />
+      },
+      {
+        name: 'With Label',
+        props: {},
+        children: (
+          <div className="flex items-center gap-2">
+            <Spinner />
+            <span>Loading data...</span>
+          </div>
+        )
+      },
+      {
+        name: 'Sizes',
+        props: {},
+        children: (
+          <div className="flex items-center gap-6">
+            <Spinner className="size-3" />
+            <Spinner className="size-4" />
+            <Spinner className="size-6" />
+            <Spinner className="size-8" />
+          </div>
+        )
+      },
+      {
+        name: 'Colors',
+        props: {},
+        children: (
+          <div className="flex items-center gap-6">
+            <Spinner className="size-6 text-red-500" />
+            <Spinner className="size-6 text-green-500" />
+            <Spinner className="size-6 text-blue-500" />
+            <Spinner className="size-6 text-yellow-500" />
+            <Spinner className="size-6 text-purple-500" />
+          </div>
+        )
+      },
+      {
+        name: 'With Button',
+        props: {},
+        children: (
+          <div className="flex items-center gap-4">
+            <Button className="btn btn-primary" disabled>
+              <Spinner className="size-4" /> Loading...
+            </Button>
+          </div>
+        )
+      },
+      {
+        name: 'With Badge',
+        props: {},
+        children: (
+          <div className="flex items-center gap-4">
+            <Badge variant='default'>
+              <Spinner className="size-4" /> Syncing
+            </Badge>
+          </div>
+        )
+      }
+      // Add more variants as needed from your story
+    ]
+  },
+  {
+    name: 'Pagination',
+    category: 'Navigation',
+    description: 'Component for navigating between pages of content.',
+    component: Pagination,
+    examples: [
+      {
+        name: 'Default',
+        props: {},
+        children: (
+          <Pagination>
+            <PaginationContent>
+              <PaginationItem>
+                <PaginationPrevious href="#" />
+              </PaginationItem>
+              <PaginationItem>
+                <PaginationLink href="#">1</PaginationLink>
+              </PaginationItem>
+              <PaginationItem>
+                <PaginationLink href="#" isActive>
+                  2
+                </PaginationLink>
+              </PaginationItem>
+              <PaginationItem>
+                <PaginationLink href="#">3</PaginationLink>
+              </PaginationItem>
+              <PaginationItem>
+                <PaginationEllipsis />
+              </PaginationItem>
+              <PaginationItem>
+                <PaginationLink href="#">8</PaginationLink>
+              </PaginationItem>
+              <PaginationItem>
+                <PaginationNext href="#" />
+              </PaginationItem>
+            </PaginationContent>
+          </Pagination>
+        ),
+      },
+      // Add more variants as in the story (with icons, with ellipsis, etc.)
+    ],
+  },
+  {
     name: 'Card',
     category: 'Layout',
     description: 'Container for displaying related information with optional header, content, and footer',
@@ -688,7 +1167,6 @@ const componentData: ComponentInfo[] = [
       }
     ]
   },
-  // ...existing code...
   {
     name: 'AlertDialog',
     category: 'Feedback',
@@ -771,9 +1249,9 @@ const componentData: ComponentInfo[] = [
                   <label htmlFor="name" className="text-right text-sm font-medium">
                     Name
                   </label>
-                  <input 
-                    id="name" 
-                    defaultValue="Pedro Duarte" 
+                  <input
+                    id="name"
+                    defaultValue="Pedro Duarte"
                     className="col-span-3 h-10 px-3 rounded-md border border-input bg-background"
                   />
                 </div>
@@ -781,9 +1259,9 @@ const componentData: ComponentInfo[] = [
                   <label htmlFor="username" className="text-right text-sm font-medium">
                     Username
                   </label>
-                  <input 
-                    id="username" 
-                    defaultValue="@peduarte" 
+                  <input
+                    id="username"
+                    defaultValue="@peduarte"
                     className="col-span-3 h-10 px-3 rounded-md border border-input bg-background"
                   />
                 </div>
@@ -820,9 +1298,9 @@ const componentData: ComponentInfo[] = [
                   <label htmlFor="email" className="text-sm font-medium">
                     Email
                   </label>
-                  <input 
-                    id="email" 
-                    placeholder="john@example.com" 
+                  <input
+                    id="email"
+                    placeholder="john@example.com"
                     className="h-10 px-3 rounded-md border border-input bg-background"
                   />
                 </div>
@@ -874,7 +1352,6 @@ const componentData: ComponentInfo[] = [
       }
     ]
   },
-  // ...existing code...
   {
     name: 'Avatar',
     category: 'Display',
@@ -1368,6 +1845,118 @@ const componentData: ComponentInfo[] = [
     ]
   },
   {
+    name: 'Tabs',
+    category: 'Navigation',
+    description: 'A set of layered sections of content—known as tab panels—that are displayed one at a time.',
+    component: Tabs,
+    examples: [
+      {
+        name: 'Default',
+        props: {},
+        children: (
+          <Tabs defaultValue="account" className="w-96">
+            <TabsList className="grid grid-cols-2">
+              <TabsTrigger value="account">Account</TabsTrigger>
+              <TabsTrigger value="password">Password</TabsTrigger>
+            </TabsList>
+            <TabsContent value="account">Make changes to your account here.</TabsContent>
+            <TabsContent value="password">Change your password here.</TabsContent>
+          </Tabs>
+        )
+      },
+      {
+        name: 'Multiple Tabs',
+        props: {},
+        children: (
+          <Tabs defaultValue="profile" className="w-96">
+            <TabsList className="grid grid-cols-3">
+              <TabsTrigger value="profile">Profile</TabsTrigger>
+              <TabsTrigger value="settings">Settings</TabsTrigger>
+              <TabsTrigger value="notifications">Notifications</TabsTrigger>
+            </TabsList>
+            <TabsContent value="profile">Your profile information goes here.</TabsContent>
+            <TabsContent value="settings">Adjust your settings here.</TabsContent>
+            <TabsContent value="notifications">Manage your notifications here.</TabsContent>
+          </Tabs>
+        )
+      },
+      {
+        name: 'Tabs With Icons',
+        props: {},
+        children: (
+          <Tabs defaultValue="account" className="w-96">
+            <TabsList className="grid grid-cols-3">
+              <TabsTrigger value="account" className="flex items-center gap-2">
+                <User className="w-4 h-4" /> Account
+              </TabsTrigger>
+              <TabsTrigger value="password" className="flex items-center gap-2">
+                <Lock className="w-4 h-4" /> Password
+              </TabsTrigger>
+              <TabsTrigger value="notifications" className="flex items-center gap-2">
+                <Bell className="w-4 h-4" /> Notifications
+              </TabsTrigger>
+            </TabsList>
+            <TabsContent value="account">Account content</TabsContent>
+            <TabsContent value="password">Password content</TabsContent>
+            <TabsContent value="notifications">Notifications content</TabsContent>
+          </Tabs>
+        )
+      },
+      {
+        name: 'Disabled Tab',
+        props: {},
+        children: (
+          <Tabs defaultValue="account" className="w-96">
+            <TabsList className="grid grid-cols-3">
+              <TabsTrigger value="account">Account</TabsTrigger>
+              <TabsTrigger value="password">Password</TabsTrigger>
+              <TabsTrigger value="billing" disabled>
+                Billing (Disabled)
+              </TabsTrigger>
+            </TabsList>
+            <TabsContent value="account">Account info.</TabsContent>
+            <TabsContent value="password">Password settings.</TabsContent>
+            <TabsContent value="billing">Billing is unavailable.</TabsContent>
+          </Tabs>
+        )
+      },
+      {
+        name: 'Underline Tabs',
+        props: {},
+        children: (
+          <Tabs defaultValue="general" className="w-96">
+            <TabsList className="bg-background rounded-none p-0 h-auto w-full justify-start overflow-x-auto">
+              <TabsTrigger
+                value="general"
+                className="flex items-center gap-2 bg-background data-[state=active]:border-[#1336EF] data-[state=active]:text-[#1336EF] dark:data-[state=active]:border-primary h-full rounded-none border-0 border-b-2 border-transparent data-[state=active]:shadow-none px-4 py-2.5 font-medium text-sm text-muted-foreground hover:text-foreground transition-colors whitespace-nowrap"
+              >
+                <ListCollapse className="w-4 h-4" />
+                General
+              </TabsTrigger>
+              <TabsTrigger
+                value="billing"
+                className="flex items-center gap-2 bg-background data-[state=active]:border-[#1336EF] data-[state=active]:text-[#1336EF] dark:data-[state=active]:border-primary h-full rounded-none border-0 border-b-2 border-transparent data-[state=active]:shadow-none px-4 py-2.5 font-medium text-sm text-muted-foreground hover:text-foreground transition-colors whitespace-nowrap"
+              >
+                <ReceiptText className="w-4 h-4" />
+                Billing
+              </TabsTrigger>
+              <TabsTrigger
+                value="security"
+                className="flex items-center gap-2 bg-background data-[state=active]:border-[#1336EF] data-[state=active]:text-[#1336EF] dark:data-[state=active]:border-primary h-full rounded-none border-0 border-b-2 border-transparent data-[state=active]:shadow-none px-4 py-2.5 font-medium text-sm text-muted-foreground hover:text-foreground transition-colors whitespace-nowrap"
+              >
+                <ShieldCheck className="w-4 h-4" />
+                Security
+              </TabsTrigger>
+            </TabsList>
+            <TabsContent value="general">General content.</TabsContent>
+            <TabsContent value="billing">Billing content.</TabsContent>
+            <TabsContent value="security">Security content.</TabsContent>
+          </Tabs>
+        )
+      }
+    ]
+  },
+  {
     name: 'Checkbox',
     category: 'Input',
     description: 'Checkbox for selecting multiple options',
@@ -1418,6 +2007,82 @@ const componentData: ComponentInfo[] = [
               </p>
             </div>
           </div>
+        )
+      }
+    ]
+  },
+  {
+    name: 'RadioGroup',
+    category: 'Forms',
+    description: 'A set of options where only one can be selected at a time.',
+    component: RadioGroup,
+    examples: [
+      {
+        name: 'Default',
+        props: {},
+        children: (
+          <RadioGroup defaultValue="option-1">
+            <div className="flex items-center space-x-2">
+              <RadioGroupItem value="option-1" id="r1" />
+              <label htmlFor="r1" className="text-sm">Option 1</label>
+            </div>
+            <div className="flex items-center space-x-2">
+              <RadioGroupItem value="option-2" id="r2" />
+              <label htmlFor="r2" className="text-sm">Option 2</label>
+            </div>
+            <div className="flex items-center space-x-2">
+              <RadioGroupItem value="option-3" id="r3" />
+              <label htmlFor="r3" className="text-sm">Option 3</label>
+            </div>
+          </RadioGroup>
+        )
+      },
+      {
+        name: 'With Description',
+        props: {},
+        children: (
+          <RadioGroup defaultValue="b">
+            <div className="flex items-center space-x-2">
+              <RadioGroupItem value="a" id="a" />
+              <label htmlFor="a" className="text-sm">Apple</label>
+              <RadioGroupItem value="b" id="b" />
+              <label htmlFor="b" className="text-sm">Banana</label>
+              <RadioGroupItem value="c" id="c" />
+              <label htmlFor="c" className="text-sm">Cherry</label>
+            </div>
+          </RadioGroup>
+        )
+      },
+      {
+        name: 'Disabled Option',
+        props: {},
+        children: (
+          <RadioGroup defaultValue="2">
+            <div className="flex items-center space-x-2">
+              <RadioGroupItem value="1" id="d1" />
+              <label htmlFor="d1" className="text-sm">Enabled</label>
+              <RadioGroupItem value="2" id="d2" disabled />
+              <label htmlFor="d2" className="text-sm">Disabled</label>
+              <RadioGroupItem value="3" id="d3" />
+              <label htmlFor="d3" className="text-sm">Enabled</label>
+            </div>
+          </RadioGroup>
+        )
+      },
+      {
+        name: 'Horizontal Layout',
+        props: {},
+        children: (
+          <RadioGroup defaultValue="left" orientation="horizontal">
+            <div className="flex items-center space-x-2">
+              <RadioGroupItem value="left" id="h1" />
+              <label htmlFor="h1" className="text-sm">Left</label>
+              <RadioGroupItem value="center" id="h2" />
+              <label htmlFor="h2" className="text-sm">Center</label>
+              <RadioGroupItem value="right" id="h3" />
+              <label htmlFor="h3" className="text-sm">Right</label>
+            </div>
+          </RadioGroup>
         )
       }
     ]

@@ -2,18 +2,19 @@
 
 import { useState } from 'react';
 import {
-  Button, Input, Label, Switch, Select, SelectContent, SelectItem, SelectTrigger, SelectValue, SelectGroup, SelectLabel, SelectSeparator, Separator, InputOTP,
-  Alert, AlertDescription, AlertTitle,
-  AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger,
-  Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger,
-  Avatar, AvatarFallback, AvatarImage,
-  Accordion, AccordionContent, AccordionItem, AccordionTrigger,
-  DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuPortal, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuShortcut, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger, DropdownMenuTrigger, DropdownMenuCheckboxItem,
+  Button, Input, Label, Switch, Select, SelectContent, SelectItem, SelectTrigger, SelectValue, InputOTP,
+  Alert,
+  AlertDialog,
+  Avatar,
+  Accordion,
+  DropdownMenu,
   Checkbox,
-  ContextMenu, ContextMenuCheckboxItem, ContextMenuContent, ContextMenuItem, ContextMenuLabel, ContextMenuRadioGroup, ContextMenuRadioItem, ContextMenuSeparator, ContextMenuShortcut, ContextMenuSub, ContextMenuSubContent, ContextMenuSubTrigger, ContextMenuTrigger,
+  ContextMenu,
   Badge,
-  Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter,
-  Calendar,
+  Card,
+  Pagination,
+  RadioGroup,
+  Tabs
 } from '@c4/reactui';
 import { CodeBlock } from '../../shared/components';
 import { generateComponentCode } from '../../shared/utils/helpers';
@@ -43,6 +44,28 @@ import { InteractiveTextarea } from './InteractiveTextarea/InteractiveTextarea';
 import { generateTextareaCode } from './InteractiveTextarea/generateTextareaCode';
 import { InteractiveDialog } from './InteractiveDialog/InteractiveDialog';
 import { generateDialogCode } from './InteractiveDialog/generateDialogCode';
+import { InteractiveCombobox } from './InteractiveCombobox/InteractiveCombobox';
+import { generateComboboxCode } from './InteractiveCombobox/generateComboboxCode';
+import { InteractiveMenubar } from './InteractiveMenubar/InteractiveMenubar';
+import { generateMenubarCode } from './InteractiveMenubar/generateMenubarCode';
+import { InteractivePagination } from './InteractivePagination/InteractivePagination';
+import { generatePaginationCode } from './InteractivePagination/generatePaginationCode';
+import { InteractiveSpinner } from './InteractiveSpinner/InteractiveSpinner';
+import { generateSpinnerCode } from './InteractiveSpinner/generateSpinnerCode';
+import { InteractiveRadioGroup } from './InteractiveRadioGroup/InteractiveRadioGroup';
+import { generateRadioGroupCode } from './InteractiveRadioGroup/generateRadioGroupCode';
+import { InteractiveTabs } from './InteractiveTabs/InteractiveTabs';
+import { generateTabsCode } from './InteractiveTabs/generateTabsCode';
+import dynamic from 'next/dynamic';
+
+// Dynamically import InteractiveCombobox to avoid SSR issues
+const DynamicInteractiveCombobox = dynamic(
+  () => import('./InteractiveCombobox/InteractiveCombobox').then(mod => ({ default: mod.InteractiveCombobox })),
+  {
+    ssr: false,
+    loading: () => <div className="animate-pulse bg-gray-200 h-20 rounded"></div>
+  }
+);
 import { InteractiveCalendar } from './InteractiveCalendar/InteractiveCalendar';
 import { generateCalendarCode } from './InteractiveCalendar/generateCalendarCode';
 
@@ -51,7 +74,7 @@ interface PropControl {
   type: 'string' | 'boolean' | 'select' | 'number';
   defaultValue?: any;
   options?: string[];
-  description?: string; 
+  description?: string;
 }
 
 interface PlaygroundConfig {
@@ -113,21 +136,6 @@ const playgroundConfigs: PlaygroundConfig[] = [
         type: 'boolean',
         defaultValue: false,
         description: 'Whether the input is disabled'
-      }
-    ]
-  },
-  {
-    name: 'Alert',
-    component: Alert,
-    children: true,
-    defaultChildren: 'This is an alert message',
-    props: [
-      {
-        name: 'variant',
-        type: 'select',
-        options: ['default', 'destructive'],
-        defaultValue: 'default',
-        description: 'Visual style of the alert'
       }
     ]
   },
@@ -715,8 +723,202 @@ const playgroundConfigs: PlaygroundConfig[] = [
       //   description: 'Additional CSS classes for calendar styling'
       // }
     ]
-  }
-
+  },
+  {
+    name: 'Combobox',
+    component: InteractiveCombobox,
+    children: false,
+    props: [
+      {
+        name: 'variant',
+        type: 'select',
+        options: ['basic', 'popover', 'wide'],
+        defaultValue: 'basic',
+        description: 'Visual variant of the combobox with different layouts'
+      },
+      {
+        name: 'dataType',
+        type: 'select',
+        options: ['frameworks', 'statuses', 'libraries'],
+        defaultValue: 'frameworks',
+        description: 'Data type to display in the combobox options'
+      },
+      {
+        name: 'placeholder',
+        type: 'string',
+        defaultValue: 'Select option...',
+        description: 'Placeholder text when no option is selected'
+      },
+      {
+        name: 'searchPlaceholder',
+        type: 'string',
+        defaultValue: 'Search...',
+        description: 'Placeholder text for the search input'
+      },
+      {
+        name: 'emptyText',
+        type: 'string',
+        defaultValue: 'No results found.',
+        description: 'Message shown when no options match the search'
+      },
+      {
+        name: 'disabled',
+        type: 'boolean',
+        defaultValue: false,
+        description: 'Whether the combobox is disabled'
+      }
+    ]
+  },
+  {
+    name: 'Menubar',
+    component: InteractiveMenubar,
+    children: false,
+    props: [
+      {
+        name: 'variant',
+        type: 'select',
+        options: ['default', 'simple', 'full'],
+        defaultValue: 'default',
+        description: 'Menu structure complexity and content'
+      },
+      {
+        name: 'size',
+        type: 'select',
+        options: ['sm', 'md', 'lg'],
+        defaultValue: 'md',
+        description: 'Size of the menubar and menu items'
+      },
+      {
+        name: 'showShortcuts',
+        type: 'boolean',
+        defaultValue: true,
+        description: 'Show keyboard shortcuts in menu items'
+      },
+      {
+        name: 'showSeparators',
+        type: 'boolean',
+        defaultValue: true,
+        description: 'Show separators between menu sections'
+      },
+      {
+        name: 'enableCheckboxes',
+        type: 'boolean',
+        defaultValue: true,
+        description: 'Include checkbox menu items in View menu'
+      },
+      {
+        name: 'enableRadioGroups',
+        type: 'boolean',
+        defaultValue: true,
+        description: 'Include radio button groups in Tools menu'
+      },
+      {
+        name: 'enableSubmenus',
+        type: 'boolean',
+        defaultValue: true,
+        description: 'Include nested submenus (Export submenu)'
+      },
+      {
+        name: 'disabled',
+        type: 'boolean',
+        defaultValue: false,
+        description: 'Disable all menu items and triggers'
+      }
+    ]
+  },
+  {
+    name: 'Pagination',
+    component: Pagination,
+    children: false,
+    props: [
+      {
+        name: 'totalPages',
+        type: 'number',
+        defaultValue: 8,
+        description: 'Total number of pages'
+      },
+      {
+        name: 'currentPage',
+        type: 'number',
+        defaultValue: 2,
+        description: 'Current active page'
+      },
+      {
+        name: 'showEllipsis',
+        type: 'boolean',
+        defaultValue: true,
+        description: 'Show ellipsis for skipped pages'
+      }
+    ]
+  },
+  {
+    name: 'Spinner',
+    component: InteractiveSpinner,
+    children: false,
+    props: [
+      {
+        name: 'className',
+        type: 'string',
+        defaultValue: 'size-6',
+        description: 'Tailwind classes for size (e.g. "size-8")'
+      },
+      {
+        name: 'label',
+        type: 'string',
+        defaultValue: '',
+        description: 'Optional label to display next to spinner'
+      }
+    ]
+  },
+  {
+    name: 'RadioGroup',
+    component: RadioGroup,
+    children: false,
+    props: [
+      {
+        name: 'options',
+        type: 'select',
+        defaultValue: [
+          { value: 'option-1', label: 'Option 1' },
+          { value: 'option-2', label: 'Option 2' },
+          { value: 'option-3', label: 'Option 3' }
+        ],
+        description: 'Array of radio options',
+      },
+      {
+        name: 'defaultValue',
+        type: 'string',
+        defaultValue: 'option-1',
+        description: 'The default selected value'
+      },
+      // {
+      //   name: 'orientation',
+      //   type: 'select',
+      //   options: ['vertical', 'horizontal'],
+      //   defaultValue: 'vertical',
+      //   description: 'Layout orientation'
+      // }
+    ]
+  },
+  {
+    name: 'Tabs',
+    component: Tabs,
+    children: false,
+    props: [
+      {
+        name: 'defaultValue',
+        type: 'string',
+        defaultValue: 'account',
+        description: 'The value of the tab to select by default'
+      },
+      {
+        name: 'className',
+        type: 'string',
+        defaultValue: 'w-96',
+        description: 'Custom classes for the Tabs container'
+      }
+    ]
+  },
 ];
 
 export function ComponentPlayground() {
@@ -873,7 +1075,7 @@ export function ComponentPlayground() {
             <div className="border border-gray-200 dark:border-gray-700 rounded-lg p-8 bg-white dark:bg-gray-800">
               <div className="flex items-center justify-center">
                 {
-                  selectedConfig?.name !== "InputOTP" && selectedConfig?.name !== "AlertDialog" && selectedConfig?.name !== "Avatar" && selectedConfig?.name !== "AvatarGroup" && selectedConfig?.name !== "Accordion" && selectedConfig?.name !== "DropdownMenu" && selectedConfig?.name !== "Checkbox" && selectedConfig?.name !== "ContextMenu" && selectedConfig?.name !== "Badge" && selectedConfig?.name !== "Card" && selectedConfig?.name !== "Select" && selectedConfig?.name !== "Dialog" && selectedConfig?.name !== "Calendar" &&
+                  selectedConfig?.name !== "InputOTP" && selectedConfig?.name !== "AlertDialog" && selectedConfig?.name !== "Avatar" && selectedConfig?.name !== "AvatarGroup" && selectedConfig?.name !== "Accordion" && selectedConfig?.name !== "DropdownMenu" && selectedConfig?.name !== "Checkbox" && selectedConfig?.name !== "ContextMenu" && selectedConfig?.name !== "Badge" && selectedConfig?.name !== "Card" && selectedConfig?.name !== "Select" && selectedConfig?.name !== "Dialog" && selectedConfig?.name !== "Calendar" && selectedConfig?.name !== "Textarea" && selectedConfig?.name !== "Combobox" && selectedConfig?.name !== "Menubar" && selectedConfig?.name !== "Pagination" && selectedConfig?.name !== "Spinner" && selectedConfig?.name !== "RadioGroup" && selectedConfig?.name !== "Tabs" &&
                   <Component {...propValues}>
                     {selectedConfig.children && childrenText}
                   </Component>
@@ -969,6 +1171,54 @@ export function ComponentPlayground() {
                     className={propValues.className}
                   />
                 }
+                {selectedConfig?.name === "Combobox" &&
+                  <DynamicInteractiveCombobox
+                    variant={propValues.variant}
+                    dataType={propValues.dataType}
+                    placeholder={propValues.placeholder}
+                    searchPlaceholder={propValues.searchPlaceholder}
+                    emptyText={propValues.emptyText}
+                    disabled={propValues.disabled}
+                  />
+                }
+                {selectedConfig?.name === "Menubar" &&
+                  <InteractiveMenubar
+                    variant={propValues.variant}
+                    size={propValues.size}
+                    showShortcuts={propValues.showShortcuts}
+                    showSeparators={propValues.showSeparators}
+                    enableCheckboxes={propValues.enableCheckboxes}
+                    enableRadioGroups={propValues.enableRadioGroups}
+                    enableSubmenus={propValues.enableSubmenus}
+                    disabled={propValues.disabled}
+                  />
+                }
+                {selectedConfig?.name === "Pagination" &&
+                  <InteractivePagination
+                    totalPages={propValues.totalPages}
+                    currentPage={propValues.currentPage}
+                    showEllipsis={propValues.showEllipsis}
+                  />
+                }
+                {selectedConfig?.name === "Spinner" && (
+                  <InteractiveSpinner
+                    className={propValues.className}
+                    label={propValues.label}
+                  />
+                )}
+                {selectedConfig?.name === "RadioGroup" && (
+                  <InteractiveRadioGroup
+                    options={propValues.options}
+                    defaultValue={propValues.defaultValue}
+                    orientation={propValues.orientation}
+                  />
+                )}
+                {selectedConfig?.name === "Tabs" && (
+                  <InteractiveTabs
+                    defaultValue={propValues.defaultValue}
+                    className={propValues.className}
+                  />
+                )}
                 {selectedConfig?.name === "Calendar" &&
                   <InteractiveCalendar
                     mode={propValues.mode}
@@ -1104,6 +1354,78 @@ export function ComponentPlayground() {
               />
             }
             {
+              selectedConfig.name === "Combobox" && <CodeBlock
+                code={generateComboboxCode({
+                  variant: propValues.variant,
+                  dataType: propValues.dataType,
+                  placeholder: propValues.placeholder,
+                  searchPlaceholder: propValues.searchPlaceholder,
+                  emptyText: propValues.emptyText,
+                  disabled: propValues.disabled
+                })}
+                title={`${selectedConfig.name} Component`}
+                showCopy={true}
+              />
+            }
+            {
+              selectedConfig.name === "Menubar" && <CodeBlock
+                code={generateMenubarCode({
+                  variant: propValues.variant,
+                  size: propValues.size,
+                  showShortcuts: propValues.showShortcuts,
+                  showSeparators: propValues.showSeparators,
+                  enableCheckboxes: propValues.enableCheckboxes,
+                  enableRadioGroups: propValues.enableRadioGroups,
+                  enableSubmenus: propValues.enableSubmenus,
+                  disabled: propValues.disabled
+                })}
+                title={`${selectedConfig.name} Component`}
+                showCopy={true}
+              />
+            }
+            {selectedConfig.name === "Pagination" && (
+              <CodeBlock
+                code={generatePaginationCode({
+                  totalPages: propValues.totalPages,
+                  currentPage: propValues.currentPage,
+                  showEllipsis: propValues.showEllipsis,
+                })}
+                title="Pagination Component"
+                showCopy={true}
+              />
+            )}
+            {selectedConfig.name === "Spinner" && (
+              <CodeBlock
+                code={generateSpinnerCode({
+                  className: propValues.className,
+                  label: propValues.label,
+                })}
+                title={`${selectedConfig.name} Component`}
+                showCopy={true}
+              />
+            )}
+            {selectedConfig.name === "RadioGroup" && (
+              <CodeBlock
+                code={generateRadioGroupCode({
+                  options: propValues.options,
+                  defaultValue: propValues.defaultValue,
+                  orientation: propValues.orientation,
+                })}
+                title={`${selectedConfig.name} Component`}
+                showCopy={true}
+              />
+            )}
+            {selectedConfig.name === "Tabs" && (
+              <CodeBlock
+                code={generateTabsCode({
+                  defaultValue: propValues.defaultValue,
+                  className: propValues.className,
+                })}
+                title={`${selectedConfig.name} Component`}
+                showCopy={true}
+              />
+            )}
+            {
               selectedConfig.name === "Calendar" && <CodeBlock
                 code={generateCalendarCode({
                   mode: propValues.mode,
@@ -1121,7 +1443,7 @@ export function ComponentPlayground() {
               />
             }
             {
-              selectedConfig.name !== "InputOTP" && selectedConfig.name !== "AlertDialog" && selectedConfig.name !== "Avatar" && selectedConfig.name !== "AvatarGroup" && selectedConfig.name !== "Accordion" && selectedConfig.name !== "DropdownMenu" && selectedConfig.name !== "Checkbox" && selectedConfig.name !== "ContextMenu" && selectedConfig.name !== "Badge" && selectedConfig.name !== "Card" && selectedConfig.name !== "Select" && selectedConfig.name !== "Textarea" && selectedConfig.name !== "Dialog" && selectedConfig.name !== "Calendar" &&
+              selectedConfig.name !== "InputOTP" && selectedConfig.name !== "AlertDialog" && selectedConfig.name !== "Avatar" && selectedConfig.name !== "AvatarGroup" && selectedConfig.name !== "Accordion" && selectedConfig.name !== "DropdownMenu" && selectedConfig.name !== "Checkbox" && selectedConfig.name !== "ContextMenu" && selectedConfig.name !== "Badge" && selectedConfig.name !== "Card" && selectedConfig.name !== "Select" && selectedConfig.name !== "Textarea" && selectedConfig.name !== "Dialog" && selectedConfig.name !== "Calendar" && selectedConfig.name !== "Combobox" && selectedConfig.name !== "Menubar" && selectedConfig.name !== "Pagination" && selectedConfig.name !== "Spinner" && selectedConfig.name !== "RadioGroup" && selectedConfig.name !== "Tabs" &&
               <CodeBlock
                 code={selectedConfig.children && childrenText ?
                   `<${selectedConfig.name}${Object.entries(propValues).filter(([_, value]) => value !== undefined && value !== '').map(([key, value]) =>
