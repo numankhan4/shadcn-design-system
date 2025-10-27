@@ -7,9 +7,6 @@ export { cn } from "./utils/cn";
 // Extended Components
 export * from './components/extended';
 
-// Hooks
-export * from './hooks';
-
 // Types
 export * from './types';
 
