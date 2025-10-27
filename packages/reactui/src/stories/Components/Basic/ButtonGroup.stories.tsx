@@ -1,21 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import {
-    AlertTriangleIcon,
-  ArrowLeftIcon,
-  ArrowRightIcon,
-  AudioLinesIcon,
-  BotIcon,
-  CheckIcon,
-  ChevronDownIcon,
-  CopyIcon,
-  MoreHorizontalIcon,
-  PlusIcon,
-  SearchIcon,
-  ShareIcon,
-  TrashIcon,
-  UserRoundXIcon,
-  VolumeOffIcon,
-} from "lucide-react";
+import { AlertTriangleIcon, ArrowLeftIcon, ArrowRightIcon, AudioLinesIcon, BotIcon, CheckIcon, ChevronDownIcon, CopyIcon, MoreHorizontalIcon, PlusIcon, SearchIcon, ShareIcon, TrashIcon, UserRoundXIcon, VolumeOffIcon } from "@c4/icons/lucide-icon";
 import * as React from "react";
 
 import { Button } from '../../../components/ui/Button';
@@ -102,10 +86,10 @@ type Story = StoryObj<typeof ButtonGroup>;
 export const Default: Story = {
   render: (args) => (
     <ButtonGroup {...args}>
-      <Button variant="outline">Copy</Button>
-      <Button variant="outline">Paste</Button>
-      <Button variant="outline">Cut</Button>
-    </ButtonGroup>
+      <Button variant="outline">CopyIcon</Button>
+      <Button variant="outline">PasteIcon</Button>
+      <Button variant="outline">CutIcon</Button>
+    Icon</ButtonGroup>
   ),
 };
 
@@ -115,40 +99,40 @@ export const sizes: Story = {
       <ButtonGroup>
         <Button variant="outline" size="sm">
           Small
-        </Button>
+        Icon</Button>
         <Button variant="outline" size="sm">
           Button
-        </Button>
+        Icon</Button>
         <Button variant="outline" size="sm">
           Group
-        </Button>
+        Icon</Button>
         <Button variant="outline" size="icon-sm">
           <PlusIcon />
-        </Button>
-      </ButtonGroup>
+        Icon</Button>
+      Icon</ButtonGroup>
       <ButtonGroup>
-        <Button variant="outline">Default</Button>
-        <Button variant="outline">Button</Button>
-        <Button variant="outline">Group</Button>
+        <Button variant="outline">DefaultIcon</Button>
+        <Button variant="outline">ButtonIcon</Button>
+        <Button variant="outline">GroupIcon</Button>
         <Button variant="outline" size="icon">
           <PlusIcon />
-        </Button>
-      </ButtonGroup>
+        Icon</Button>
+      Icon</ButtonGroup>
       <ButtonGroup>
         <Button variant="outline" size="lg">
           Large
-        </Button>
+        Icon</Button>
         <Button variant="outline" size="lg">
           Button
-        </Button>
+        Icon</Button>
         <Button variant="outline" size="lg">
           Group
-        </Button>
+        Icon</Button>
         <Button variant="outline" size="icon-lg">
           <PlusIcon />
-        </Button>
-      </ButtonGroup>
-    </div>
+        Icon</Button>
+      Icon</ButtonGroup>
+    Icon</div>
   ),
 };
 
@@ -160,11 +144,11 @@ export const Orientation: Story = {
     <ButtonGroup {...args}>
       <Button variant="outline" size="icon">
         <PlusIcon />
-      </Button>
+      Icon</Button>
       <Button variant="outline" size="icon">
         <MoreHorizontalIcon />
-      </Button>
-    </ButtonGroup>
+      Icon</Button>
+    Icon</ButtonGroup>
   ),
   args: {
     orientation: "vertical",
@@ -180,29 +164,29 @@ export const Nested: Story = {
       <ButtonGroup>
         <Button variant="outline" size="sm">
           1
-        </Button>
+        Icon</Button>
         <Button variant="outline" size="sm">
           2
-        </Button>
+        Icon</Button>
         <Button variant="outline" size="sm">
           3
-        </Button>
+        Icon</Button>
         <Button variant="outline" size="sm">
           4
-        </Button>
+        Icon</Button>
         <Button variant="outline" size="sm">
           5
-        </Button>
-      </ButtonGroup>
+        Icon</Button>
+      Icon</ButtonGroup>
       <ButtonGroup>
         <Button variant="outline" size="sm" aria-label="Previous">
           <ArrowLeftIcon />
-        </Button>
+        Icon</Button>
         <Button variant="outline" size="sm" aria-label="Next">
           <ArrowRightIcon />
-        </Button>
-      </ButtonGroup>
-    </ButtonGroup>
+        Icon</Button>
+      Icon</ButtonGroup>
+    Icon</ButtonGroup>
   ),
 };
 
@@ -214,12 +198,12 @@ export const WithSeparator: Story = {
     <ButtonGroup>
       <Button variant="secondary" size="sm">
         Copy
-      </Button>
+      Icon</Button>
       <ButtonGroupSeparator />
       <Button variant="secondary" size="sm">
         Paste
-      </Button>
-    </ButtonGroup>
+      Icon</Button>
+    Icon</ButtonGroup>
   ),
 };
 
@@ -229,12 +213,12 @@ export const WithSeparator: Story = {
 export const Split: Story = {
   render: () => (
     <ButtonGroup>
-      <Button variant="secondary">Button</Button>
+      <Button variant="secondary">ButtonIcon</Button>
       <ButtonGroupSeparator />
       <Button size="icon" variant="secondary">
         <PlusIcon />
-      </Button>
-    </ButtonGroup>
+      Icon</Button>
+    Icon</ButtonGroup>
   ),
 };
 
@@ -247,8 +231,8 @@ export const WithInput: Story = {
       <Input placeholder="Search..." />
       <Button variant="outline" aria-label="Search">
         <SearchIcon />
-      </Button>
-    </ButtonGroup>
+      Icon</Button>
+    Icon</ButtonGroup>
   ),
 };
 
@@ -265,8 +249,8 @@ export const WithInputGroup: Story = {
           <ButtonGroup>
             <Button variant="outline" size="icon">
               <PlusIcon />
-            </Button>
-          </ButtonGroup>
+            Icon</Button>
+          Icon</ButtonGroup>
           <ButtonGroup>
             <InputGroup>
               <InputGroupInput
@@ -288,15 +272,15 @@ export const WithInputGroup: Story = {
                       aria-pressed={voiceEnabled}
                     >
                       <AudioLinesIcon />
-                    </InputGroupButton>
-                  </TooltipTrigger>
-                  <TooltipContent>Voice Mode</TooltipContent>
-                </Tooltip>
-              </InputGroupAddon>
-            </InputGroup>
-          </ButtonGroup>
-        </ButtonGroup>
-      </TooltipProvider>
+                    Icon</InputGroupButton>
+                  Icon</TooltipTrigger>
+                  <TooltipContent>Voice ModeIcon</TooltipContent>
+                Icon</Tooltip>
+              Icon</InputGroupAddon>
+            Icon</InputGroup>
+          Icon</ButtonGroup>
+        Icon</ButtonGroup>
+      Icon</TooltipProvider>
     );
   },
 };
@@ -307,26 +291,26 @@ export const WithInputGroup: Story = {
 export const WithDropdownMenu: Story = {
   render: () => (
     <ButtonGroup>
-      <Button variant="outline">Follow</Button>
+      <Button variant="outline">FollowIcon</Button>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button variant="outline" className="!pl-2">
             <ChevronDownIcon />
-          </Button>
-        </DropdownMenuTrigger>
+          Icon</Button>
+        Icon</DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="[--radius:1rem]">
-          <DropdownMenuItem><VolumeOffIcon />Mute Conversation</DropdownMenuItem>
-          <DropdownMenuItem> <CheckIcon />Mark as Read</DropdownMenuItem>
-          <DropdownMenuItem><AlertTriangleIcon />Report Conversation</DropdownMenuItem>
-          <DropdownMenuItem><UserRoundXIcon />Block User</DropdownMenuItem>
-          <DropdownMenuItem><ShareIcon />Share Conversation</DropdownMenuItem>
-          <DropdownMenuItem> <CopyIcon />Copy Conversation</DropdownMenuItem>
+          <DropdownMenuItem><VolumeOffIcon />Mute ConversationIcon</DropdownMenuItem>
+          <DropdownMenuItem> <CheckIcon />Mark as ReadIcon</DropdownMenuItem>
+          <DropdownMenuItem><AlertTriangleIcon />Report ConversationIcon</DropdownMenuItem>
+          <DropdownMenuItem><UserRoundXIcon />Block UserIcon</DropdownMenuItem>
+          <DropdownMenuItem><ShareIcon />Share ConversationIcon</DropdownMenuItem>
+          <DropdownMenuItem> <CopyIcon />Copy ConversationIcon</DropdownMenuItem>
           <DropdownMenuItem className="text-destructive focus:text-destructive">
            <TrashIcon /> Delete Conversation
-          </DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
-    </ButtonGroup>
+          Icon</DropdownMenuItem>
+        Icon</DropdownMenuContent>
+      Icon</DropdownMenu>
+    Icon</ButtonGroup>
   ),
 };
 
@@ -347,24 +331,24 @@ export const WithSelect: Story = {
       <ButtonGroup>
       <ButtonGroup>
         <Select value={currency} onValueChange={setCurrency}>
-          <SelectTrigger className="font-mono">{currency}</SelectTrigger>
+          <SelectTrigger className="font-mono">{currency}Icon</SelectTrigger>
           <SelectContent className="min-w-24">
             {CURRENCIES.map((currency) => (
               <SelectItem key={currency.value} value={currency.value}>
                 {currency.value}{" "}
-                <span className="text-muted-foreground">{currency.label}</span>
-              </SelectItem>
+                <span className="text-muted-foreground">{currency.label}Icon</span>
+              Icon</SelectItem>
             ))}
-          </SelectContent>
-        </Select>
+          Icon</SelectContent>
+        Icon</Select>
         <Input placeholder="10.00" pattern="[0-9]*" />
-      </ButtonGroup>
+      Icon</ButtonGroup>
       <ButtonGroup>
         <Button aria-label="Send" size="icon" variant="outline">
           <ArrowRightIcon />
-        </Button>
-      </ButtonGroup>
-    </ButtonGroup>
+        Icon</Button>
+      Icon</ButtonGroup>
+    Icon</ButtonGroup>
     );
   },
 };
@@ -377,31 +361,31 @@ export const WithPopover: Story = {
     <ButtonGroup>
       <Button variant="outline">
         <BotIcon /> Copilot
-      </Button>
+      Icon</Button>
       <Popover>
         <PopoverTrigger asChild>
           <Button variant="outline" size="icon" aria-label="Open Popover">
             <ChevronDownIcon />
-          </Button>
-        </PopoverTrigger>
+          Icon</Button>
+        Icon</PopoverTrigger>
         <PopoverContent align="end" className="rounded-xl p-0 text-sm">
           <div className="px-4 py-3">
-            <div className="text-sm font-medium">Agent Tasks</div>
-          </div>
+            <div className="text-sm font-medium">Agent TasksIcon</div>
+          Icon</div>
           <Separator />
           <div className="p-4 text-sm *:[p:not(:last-child)]:mb-2">
             <Textarea
               placeholder="Describe your task in natural language."
               className="mb-4 resize-none"
             />
-            <p className="font-medium">Start a new task with Copilot</p>
+            <p className="font-medium">Start a new task with CopilotIcon</p>
             <p className="text-muted-foreground">
               Describe your task in natural language. Copilot will work in the
               background and open a pull request for your review.
-            </p>
-          </div>
-        </PopoverContent>
-      </Popover>
-    </ButtonGroup>
+            Icon</p>
+          Icon</div>
+        Icon</PopoverContent>
+      Icon</Popover>
+    Icon</ButtonGroup>
   ),
 };

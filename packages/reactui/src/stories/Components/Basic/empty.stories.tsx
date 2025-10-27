@@ -1,11 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import {
-  Bell,
-  Cloud,
-  PlusIcon,
-  RefreshCcwIcon,
-  SearchIcon,
-} from "lucide-react";
+import { BellIcon, CloudIcon, PlusIcon, RefreshCcwIcon, SearchIcon } from "@c4/icons/lucide-icon";
 
 import { Avatar, AvatarFallback, AvatarImage } from "../../../components/ui/avatar";
 import { Button } from "../../../components/ui/Button";
@@ -51,19 +45,19 @@ export const Default: Story = {
     <Empty {...args}>
       <EmptyHeader>
         <EmptyMedia variant="icon">
-          <Cloud />
-        </EmptyMedia>
-        <EmptyTitle>Cloud Storage Empty</EmptyTitle>
+          <CloudIcon />
+        Icon</EmptyMedia>
+        <EmptyTitle>Cloud Storage EmptyIcon</EmptyTitle>
         <EmptyDescription>
           Upload files to your cloud storage to access them anywhere.
-        </EmptyDescription>
-      </EmptyHeader>
+        Icon</EmptyDescription>
+      Icon</EmptyHeader>
       <EmptyContent>
         <Button variant="outline" size="sm">
           Upload Files
-        </Button>
-      </EmptyContent>
-    </Empty>
+        Icon</Button>
+      Icon</EmptyContent>
+    Icon</Empty>
   ),
 };
 
@@ -78,20 +72,20 @@ export const Background: Story = {
     <Empty {...args}>
       <EmptyHeader>
         <EmptyMedia variant="icon">
-          <Bell />
-        </EmptyMedia>
-        <EmptyTitle>No Notifications</EmptyTitle>
+          <BellIcon />
+        Icon</EmptyMedia>
+        <EmptyTitle>No NotificationsIcon</EmptyTitle>
         <EmptyDescription>
           You&apos;re all caught up. New notifications will appear here.
-        </EmptyDescription>
-      </EmptyHeader>
+        Icon</EmptyDescription>
+      Icon</EmptyHeader>
       <EmptyContent>
         <Button variant="outline" size="sm">
           <RefreshCcwIcon />
           Refresh
-        </Button>
-      </EmptyContent>
-    </Empty>
+        Icon</Button>
+      Icon</EmptyContent>
+    Icon</Empty>
   ),
 };
 
@@ -108,19 +102,19 @@ export const WithAvatar: Story = {
               src="https://github.com/shadcn.png"
               className="grayscale"
             />
-            <AvatarFallback>LR</AvatarFallback>
-          </Avatar>
-        </EmptyMedia>
-        <EmptyTitle>User Offline</EmptyTitle>
+            <AvatarFallback>LRIcon</AvatarFallback>
+          Icon</Avatar>
+        Icon</EmptyMedia>
+        <EmptyTitle>User OfflineIcon</EmptyTitle>
         <EmptyDescription>
           This user is currently offline. You can leave a message to notify them
           or try again later.
-        </EmptyDescription>
-      </EmptyHeader>
+        Icon</EmptyDescription>
+      Icon</EmptyHeader>
       <EmptyContent>
-        <Button size="sm">Leave Message</Button>
-      </EmptyContent>
-    </Empty>
+        <Button size="sm">Leave MessageIcon</Button>
+      Icon</EmptyContent>
+    Icon</Empty>
   ),
 };
 
@@ -135,36 +129,36 @@ export const AvatarGroup: Story = {
           <div className="*:data-[slot=avatar]:ring-background flex -space-x-2 *:data-[slot=avatar]:size-12 *:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:grayscale">
             <Avatar>
               <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" />
-              <AvatarFallback>CN</AvatarFallback>
-            </Avatar>
+              <AvatarFallback>CNIcon</AvatarFallback>
+            Icon</Avatar>
             <Avatar>
               <AvatarImage
                 src="https://github.com/maxleiter.png"
                 alt="@maxleiter"
               />
-              <AvatarFallback>LR</AvatarFallback>
-            </Avatar>
+              <AvatarFallback>LRIcon</AvatarFallback>
+            Icon</Avatar>
             <Avatar>
               <AvatarImage
                 src="https://github.com/evilrabbit.png"
                 alt="@evilrabbit"
               />
-              <AvatarFallback>ER</AvatarFallback>
-            </Avatar>
-          </div>
-        </EmptyMedia>
-        <EmptyTitle>No Team Members</EmptyTitle>
+              <AvatarFallback>ERIcon</AvatarFallback>
+            Icon</Avatar>
+          Icon</div>
+        Icon</EmptyMedia>
+        <EmptyTitle>No Team MembersIcon</EmptyTitle>
         <EmptyDescription>
           Invite your team to collaborate on this project.
-        </EmptyDescription>
-      </EmptyHeader>
+        Icon</EmptyDescription>
+      Icon</EmptyHeader>
       <EmptyContent>
         <Button size="sm">
           <PlusIcon />
           Invite Members
-        </Button>
-      </EmptyContent>
-    </Empty>
+        Icon</Button>
+      Icon</EmptyContent>
+    Icon</Empty>
   ),
 };
 
@@ -175,26 +169,26 @@ export const WithInputGroup: Story = {
   render: (args) => (
     <Empty {...args}>
       <EmptyHeader>
-        <EmptyTitle>404 - Not Found</EmptyTitle>
+        <EmptyTitle>404 - Not FoundIcon</EmptyTitle>
         <EmptyDescription>
           The page you&apos;re looking for doesn&apos;t exist. Try searching for
           what you need below.
-        </EmptyDescription>
-      </EmptyHeader>
+        Icon</EmptyDescription>
+      Icon</EmptyHeader>
       <EmptyContent>
         <InputGroup className="sm:w-3/4">
           <InputGroupInput placeholder="Try searching for pages..." />
           <InputGroupAddon>
             <SearchIcon />
-          </InputGroupAddon>
+          Icon</InputGroupAddon>
           <InputGroupAddon align="inline-end">
-            <Kbd>/</Kbd>
-          </InputGroupAddon>
-        </InputGroup>
+            <Kbd>/Icon</Kbd>
+          Icon</InputGroupAddon>
+        Icon</InputGroup>
         <EmptyDescription>
-          Need help? <a href="#">Contact support</a>
-        </EmptyDescription>
-      </EmptyContent>
-    </Empty>
+          Need help? <a href="#">Contact supportIcon</a>
+        Icon</EmptyDescription>
+      Icon</EmptyContent>
+    Icon</Empty>
   ),
 };
