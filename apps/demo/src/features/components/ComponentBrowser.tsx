@@ -122,7 +122,12 @@ import {
   Tabs,
   TabsContent,
   TabsList,
-  TabsTrigger
+  TabsTrigger,
+  InputOTP,
+  InputOTPGroup,
+  InputOTPSeparator,
+  InputOTPSlot,
+  Calendar
 } from '@c4/reactui';
 
 
@@ -647,6 +652,67 @@ const componentData: ComponentInfo[] = [
               </MenubarContent>
             </MenubarMenu>
           </Menubar>
+        )
+      }
+    ]
+  },
+  {
+    name: 'InputOTP',
+    category: 'Input',
+    description: 'One-time password input field with customizable layout and validation',
+    component: InputOTP,
+    examples: [
+      {
+        name: 'Default',
+        props: {},
+        children: (
+          <InputOTP maxLength={6}>
+            <InputOTPGroup>
+              <InputOTPSlot index={0} />
+              <InputOTPSlot index={1} />
+              <InputOTPSlot index={2} />
+            </InputOTPGroup>
+            <InputOTPSeparator />
+            <InputOTPGroup>
+              <InputOTPSlot index={3} />
+              <InputOTPSlot index={4} />
+              <InputOTPSlot index={5} />
+            </InputOTPGroup>
+          </InputOTP>
+        )
+      },
+      {
+        name: 'Pattern (Numbers Only)',
+        props: {},
+        children: (
+          <InputOTP maxLength={4} pattern="^[0-9]+$">
+            <InputOTPGroup>
+              <InputOTPSlot index={0} />
+              <InputOTPSlot index={1} />
+              <InputOTPSlot index={2} />
+              <InputOTPSlot index={3} />
+            </InputOTPGroup>
+          </InputOTP>
+        )
+      },
+      {
+        name: 'With Form',
+        props: {},
+        children: (
+          <div className="space-y-2">
+            <Label htmlFor="pin">One-time password</Label>
+            <InputOTP maxLength={6} id="pin">
+              <InputOTPGroup>
+                <InputOTPSlot index={0} />
+                <InputOTPSlot index={1} />
+                <InputOTPSlot index={2} />
+                <InputOTPSlot index={3} />
+                <InputOTPSlot index={4} />
+                <InputOTPSlot index={5} />
+              </InputOTPGroup>
+            </InputOTP>
+            <p className="text-xs text-gray-600">Please enter the one-time password sent to your device.</p>
+          </div>
         )
       }
     ]
