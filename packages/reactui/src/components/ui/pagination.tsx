@@ -1,9 +1,5 @@
 import * as React from "react"
-import {
-  ChevronLeftIcon,
-  ChevronRightIcon,
-  MoreHorizontalIcon,
-} from "lucide-react"
+import { ChevronLeftIcon, ChevronRightIcon, MoreHorizontalIcon } from "@c4/icons/lucide-icon"
 
 import { cn } from "../../utils/cn";
 import { Button, buttonVariants } from "./Button";
@@ -77,8 +73,8 @@ function PaginationPrevious({
       {...props}
     >
       <ChevronLeftIcon />
-      <span className="hidden sm:block">Previous</span>
-    </PaginationLink>
+      <span className="hidden sm:block">PreviousIcon</span>
+    Icon</PaginationLink>
   )
 }
 
@@ -93,9 +89,9 @@ function PaginationNext({
       className={cn("gap-1 px-2.5 sm:pr-2.5", className)}
       {...props}
     >
-      <span className="hidden sm:block">Next</span>
+      <span className="hidden sm:block">NextIcon</span>
       <ChevronRightIcon />
-    </PaginationLink>
+    Icon</PaginationLink>
   )
 }
 
@@ -111,8 +107,8 @@ function PaginationEllipsis({
       {...props}
     >
       <MoreHorizontalIcon className="size-4" />
-      <span className="sr-only">More pages</span>
-    </span>
+      <span className="sr-only">More pagesIcon</span>
+    Icon</span>
   )
 }
 

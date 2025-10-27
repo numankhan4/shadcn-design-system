@@ -7,7 +7,7 @@ import { Label } from "../../../components/ui/label";
 import { Separator } from "../../../components/ui/separator";
 import { Badge } from "../../../components/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "../../../components/ui/avatar";
-import { MessageSquare, Code2, Users, FileText, Image as ImageIcon, Settings } from "lucide-react";
+import { MessageSquareIcon, Code2Icon, UsersIcon, FileTextIcon, ImageIcon , SettingsIcon } from "@c4/icons/lucide-icon";
 
 interface ScrollAreaPlaygroundProps {
   height: string;
@@ -444,7 +444,7 @@ export const ChatMessages: Story = {
       <Card className="w-96">
         <CardHeader>
           <CardTitle className="flex items-center space-x-2">
-            <MessageSquare className="size-5" />
+            <MessageSquareIcon className="size-5" />
             <span>Team Chat</span>
           </CardTitle>
           <CardDescription>
