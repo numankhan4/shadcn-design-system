@@ -1,6 +1,7 @@
 import type { Preview } from '@storybook/react';
 import '../src/index.css';
 import './mdx-styles.css';
+import * as NextLink from "next/link";
 
 const preview: Preview = {
   parameters: {
