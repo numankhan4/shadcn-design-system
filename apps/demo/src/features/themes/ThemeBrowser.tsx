@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import { useTheme } from '../../shared/hooks';
 // import { applyTheme, themes, type ThemeName, getAvailableThemes } from '@c4/design-tokens';
 import { Button, Badge, Card, CardContent, CardDescription, CardHeader, CardTitle } from '@c4/reactui';
 import { CodeBlock } from '../../shared/components';
@@ -65,14 +66,13 @@ const themeConfigs: ThemeConfig[] = [
   }
 ];
 
+
 export function ThemeBrowser() {
   const [selectedTheme, setSelectedTheme] = useState<ThemeConfig | null>(themeConfigs[0]);
+  const { setTheme } = useTheme();
 
   const handleThemeSelect = (themeConfig: ThemeConfig) => {
-    // Set data-theme attribute on html for theme switching
-    if (typeof document !== 'undefined') {
-      document.documentElement.setAttribute('data-theme', themeConfig.id);
-    }
+    setTheme(themeConfig.id); // Updates CSS variables and theme attribute/class
     setSelectedTheme(themeConfig);
   };
 
