@@ -1,10 +1,11 @@
-import type { Meta, StoryObj } from '@storybook/react';
-import { action } from '@storybook/addon-actions';
+import type { Meta, StoryObj } from "@storybook/react";
 import { Button } from "../../../components/ui/Button";
 import { toast, Toaster } from "sonner";
 
 /**
  * An opinionated toast component for React.
+ * The Sonner component provides beautiful, accessible toasts
+ * with multiple variants and async support.
  */
 const meta: Meta<typeof Toaster> = {
   title: "Components/Basic/Sonner",
@@ -18,49 +19,26 @@ const meta: Meta<typeof Toaster> = {
       </div>
     ),
   ],
-  argTypes: {
-    position: {
-      control: { type: 'select' },
-      options: ['top-left', 'top-center', 'top-right', 'bottom-left', 'bottom-center', 'bottom-right']
-    },
-    theme: {
-      control: { type: 'select' },
-      options: ['light', 'dark', 'system']
-    },
-    richColors: { control: 'boolean' },
-    expand: { control: 'boolean' },
-    closeButton: { control: 'boolean' },
-  },
-  args: {
-    position: "bottom-right",
-    theme: "system",
-    richColors: false,
-    expand: false,
-    closeButton: false,
-  },
+  argTypes: {},
+  args: {},
   parameters: {
     layout: "fullscreen",
   },
 } satisfies Meta<typeof Toaster>;
 
 export default meta;
-
 type Story = StoryObj<typeof meta>;
 
-/**
- * The default form of the toaster.
- */
+/* ---------------------------------- */
+/* 🟢 Default Toast                   */
+/* ---------------------------------- */
 export const Default: Story = {
   render: () => (
-    <div className="flex min-h-96 items-center justify-center space-x-2">
+    <div className="flex min-h-96 items-center justify-center">
       <Button
         onClick={() =>
           toast("Event has been created", {
             description: new Date().toLocaleString(),
-            action: {
-              label: "Undo",
-              onClick: () => action("Undo clicked")(),
-            },
           })
         }
       >
@@ -70,9 +48,9 @@ export const Default: Story = {
   ),
 };
 
-/**
- * Different toast types with various styling options.
- */
+/* ---------------------------------- */
+/* 🟣 Toast Types                      */
+/* ---------------------------------- */
 export const ToastTypes: Story = {
   render: () => (
     <div className="flex min-h-96 items-center justify-center">
@@ -80,23 +58,19 @@ export const ToastTypes: Story = {
         <Button onClick={() => toast.success("Success message")}>
           Success
         </Button>
-        <Button onClick={() => toast.error("Error message")}>
-          Error
-        </Button>
+        <Button onClick={() => toast.error("Error message")}>Error</Button>
         <Button onClick={() => toast.warning("Warning message")}>
           Warning
         </Button>
-        <Button onClick={() => toast.info("Info message")}>
-          Info
-        </Button>
-        <Button onClick={() => toast.loading("Loading...")}>
-          Loading
-        </Button>
-        <Button 
-          onClick={() => toast("Custom", {
-            description: "This is a custom toast",
-            duration: 5000,
-          })}
+        <Button onClick={() => toast.info("Info message")}>Info</Button>
+        <Button onClick={() => toast.loading("Loading...")}>Loading</Button>
+        <Button
+          onClick={() =>
+            toast("Custom Toast", {
+              description: "This is a custom toast with 5s duration.",
+              duration: 5000,
+            })
+          }
         >
           Custom
         </Button>
@@ -105,35 +79,31 @@ export const ToastTypes: Story = {
   ),
 };
 
-/**
- * Toast with action buttons and rich content.
- */
-export const WithActions: Story = {
+/* ---------------------------------- */
+/* 🟡 With Description                 */
+/* ---------------------------------- */
+export const WithDescription: Story = {
   render: () => (
-    <div className="flex min-h-96 items-center justify-center space-x-2">
+    <div className="flex min-h-96 items-center justify-center">
       <Button
         onClick={() =>
-          toast("Event scheduled", {
-            description: "Your meeting is scheduled for tomorrow at 10 AM",
-            action: {
-              label: "View",
-              onClick: () => action("View clicked")(),
-            },
+          toast("New Update Available!", {
+            description: "Version 2.1.0 includes bug fixes and new features.",
           })
         }
       >
-        Schedule Event
+        Show Update Toast
       </Button>
     </div>
   ),
 };
 
-/**
- * Promise-based toasts for async operations.
- */
+/* ---------------------------------- */
+/* 🔵 Promise-based Toasts (Async)     */
+/* ---------------------------------- */
 export const PromiseToast: Story = {
   render: () => (
-    <div className="flex min-h-96 items-center justify-center space-x-2">
+    <div className="flex min-h-96 items-center justify-center">
       <Button
         onClick={() => {
           const promise = new Promise((resolve, reject) => {
@@ -143,13 +113,34 @@ export const PromiseToast: Story = {
           });
 
           toast.promise(promise, {
-            loading: 'Saving data...',
-            success: 'Data saved successfully!',
-            error: 'Failed to save data',
+            loading: "Saving data...",
+            success: "Data saved successfully!",
+            error: "Failed to save data",
           });
         }}
       >
         Save Data
+      </Button>
+    </div>
+  ),
+};
+
+/* ---------------------------------- */
+/* 🧡 Custom Duration & Position        */
+/* ---------------------------------- */
+export const CustomPositionAndDuration: Story = {
+  render: () => (
+    <div className="flex min-h-96 items-center justify-center">
+      <Button
+        onClick={() =>
+          toast("Top-center Toast", {
+            description: "This toast appears at the top center for 8 seconds.",
+            position: "top-center",
+            duration: 8000,
+          })
+        }
+      >
+        Show Custom Toast
       </Button>
     </div>
   ),
