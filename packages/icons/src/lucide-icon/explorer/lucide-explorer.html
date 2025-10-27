@@ -834,7 +834,14 @@ const App = () => {
         // Drawer action buttons
         document.getElementById('downloadSvg').addEventListener('click', downloadSVG);
         document.getElementById('copyName').addEventListener('click', () => {
-            if (currentIcon) copyToClipboard(currentIcon.name, 'Icon name copied!');
+            if (currentIcon) {
+                // Convert kebab-case to PascalCase for component name
+                const componentName = currentIcon.name
+                    .split('-')
+                    .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+                    .join('') + 'Icon';
+                copyToClipboard(componentName, 'Component name copied!');
+            }
         });
         document.getElementById('copySvg').addEventListener('click', () => {
             if (currentIcon) copyToClipboard(generateSVGCode(currentIcon), 'SVG code copied!');
