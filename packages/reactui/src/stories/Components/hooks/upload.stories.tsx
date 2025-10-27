@@ -11,7 +11,7 @@ import {
     X,
     XIcon
 } from 'lucide-react';
-import {FileWithPreview, formatBytes, useFileUpload} from "../../../hooks/use-file-upload";
+import {FileMetadata, FileWithPreview, formatBytes, useFileUpload} from "../../../hooks/use-file-upload";
 import {Alert, AlertDescription, AlertTitle, Button} from "../../../components";
 import {cn} from "../../../utils/cn";
 import ProgressUpload from "./ui/ProgressUpload";
@@ -195,7 +195,7 @@ function CompactUploadStory({
         multiple,
     });
 
-    const isImage = (file: File) => file.type.startsWith('image/');
+    const isImage = (file: File | FileMetadata) => file.type?.startsWith('image/');
 
     return (
         <div className="w-full max-w-lg">
@@ -643,11 +643,11 @@ export const SortableUploadDemo: Story = {
     argTypes: {
         // --- Functional Props ---
         maxFiles: {
-            control: { type: "number", min: 1, max: 50, step: 1 },
+            control: {type: "number", min: 1, max: 50, step: 1},
             description: "Maximum number of images allowed to upload",
         },
         maxSize: {
-            control: { type: "number", min: 100000, step: 100000 },
+            control: {type: "number", min: 100000, step: 100000},
             description: "Maximum file size allowed (in bytes)",
         },
         accept: {
@@ -661,92 +661,90 @@ export const SortableUploadDemo: Story = {
         onImagesChange: {
             action: "images changed",
             description: "Triggered whenever images are added, removed, or reordered",
-            table: { category: "Events" },
+            table: {category: "Events"},
         },
         onSortChange: {
             action: "sort changed",
             description: "Triggered when image order is changed via drag and drop",
-            table: { category: "Events" },
+            table: {category: "Events"},
         },
 
         // --- UI/Design Controls ---
         layout: {
-            control: { type: "radio" },
+            control: {type: "radio"},
             options: ["grid", "list"],
             description: "Choose between grid or list view layout",
-            table: { category: "UI" },
+            table: {category: "UI"},
         },
         gridColumns: {
-            control: { type: "range", min: 2, max: 6, step: 1 },
+            control: {type: "range", min: 2, max: 6, step: 1},
             description: "Number of columns in grid view (only applies if layout = grid)",
-            table: { category: "UI" },
+            table: {category: "UI"},
         },
         previewSize: {
-            control: { type: "select" },
+            control: {type: "select"},
             options: ["sm", "md", "lg"],
             description: "Thumbnail size for image previews",
-            table: { category: "UI" },
+            table: {category: "UI"},
         },
         rounded: {
-            control: { type: "select" },
+            control: {type: "select"},
             options: ["none", "sm", "md", "lg", "xl", "2xl", "full"],
             description: "Border radius for image cards",
-            table: { category: "UI" },
+            table: {category: "UI"},
         },
         hoverEffect: {
             control: "boolean",
             description: "Enable smooth zoom-in hover animation on image previews",
-            table: { category: "UI" },
+            table: {category: "UI"},
         },
         showOrderBadge: {
             control: "boolean",
             description: "Display small badge showing image order number",
-            table: { category: "UI" },
+            table: {category: "UI"},
         },
         enableSorting: {
             control: "boolean",
             description: "Allow drag-and-drop sorting of uploaded images",
-            table: { category: "UI" },
+            table: {category: "UI"},
         },
         showOverlayActions: {
             control: "boolean",
             description: "Show delete/reorder icons on image hover",
-            table: { category: "UI" },
+            table: {category: "UI"},
         },
         showStats: {
             control: "boolean",
             description: "Display upload stats (file count, size, etc.)",
-            table: { category: "UI" },
+            table: {category: "UI"},
         },
         showDefaultImages: {
             control: "boolean",
             description: "Show default placeholder images at start",
-            table: { category: "UI" },
+            table: {category: "UI"},
         },
         borderStyle: {
-            control: { type: "select" },
+            control: {type: "select"},
             options: ["dashed", "solid", "dotted"],
             description: "Border style for upload area",
-            table: { category: "Style" },
+            table: {category: "Style"},
         },
         shadow: {
             control: "boolean",
             description: "Add subtle shadow to each image card",
-            table: { category: "Style" },
+            table: {category: "Style"},
         },
         width: {
-            control: { type: "select" },
+            control: {type: "select"},
             options: ["full", "md", "lg"],
             description: "Overall component width",
-            table: { category: "Layout" },
+            table: {category: "Layout"},
         },
     },
     parameters: {
         layout: "centered",
         docs: {
-            description: {
-
-            },
+            description: {},
         },
     },
 };
