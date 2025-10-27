@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { Plus } from "lucide-react";
+import { PlusIcon } from "@c4/icons/lucide-icon";
 
 import {
   Tooltip,
@@ -45,7 +45,7 @@ const meta: Meta<typeof TooltipContent> = {
     <TooltipProvider delayDuration={0}>
       <Tooltip>
         <TooltipTrigger>
-          <Plus className="h-4 w-4" />
+          <PlusIcon className="h-4 w-4" />
           <span className="sr-only">Add</span>
         </TooltipTrigger>
         <TooltipContent {...args} />
@@ -99,7 +99,7 @@ export const LongDelay: Story = {
     <TooltipProvider>
       <Tooltip delayDuration={1500}>
         <TooltipTrigger>
-          <Plus className="h-4 w-4" />
+          <PlusIcon className="h-4 w-4" />
           <span className="sr-only">Add</span>
         </TooltipTrigger>
         <TooltipContent {...args} />
@@ -129,7 +129,7 @@ export const LongContent: Story = {
         <Tooltip>
           <TooltipTrigger asChild>
             <button className="flex items-center gap-2 border border-gray-300 rounded-md px-3 py-1">
-              <Plus className="h-4 w-4" /> Hover me
+              <PlusIcon className="h-4 w-4" /> Hover me
             </button>
           </TooltipTrigger>
           <TooltipContent
@@ -153,7 +153,7 @@ export const WithCustomContent: Story = {
         <Tooltip>
           <TooltipTrigger asChild>
             <button className="flex items-center gap-2 border border-gray-300 rounded-md px-3 py-1">
-              <Plus className="h-4 w-4" /> Hover for details
+              <PlusIcon className="h-4 w-4" /> Hover for details
             </button>
           </TooltipTrigger>
           <TooltipContent
@@ -162,7 +162,7 @@ export const WithCustomContent: Story = {
           >
             <div className="flex items-center gap-3">
               <div className="h-8 w-8 rounded-full bg-blue-100 flex items-center justify-center">
-                <Plus className="h-4 w-4 text-blue-600" />
+                <PlusIcon className="h-4 w-4 text-blue-600" />
               </div>
               <div className="text-sm leading-tight">
                 <p className="font-semibold text-gray-900">Add to Library</p>

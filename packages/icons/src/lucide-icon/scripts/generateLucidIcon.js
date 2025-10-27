@@ -222,7 +222,7 @@ function toPascalCase(name) {
  */
 function pathsToJSXPaths(paths) {
   return paths.map((pathData, index) => 
-    `      <path d="${pathData}"  stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" vector-effect={absoluteStrokeWidth && "non-scaling-stroke"} />`
+    `      <path d="${pathData}"  strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" vectorEffect={absoluteStrokeWidth ? 'non-scaling-stroke' : undefined} />`
   ).join('\n');
 }
 
