@@ -3,7 +3,7 @@ import { Button } from "../../../components/ui/Button";
 import { Input } from "../../../components/ui/Input";
 import { Label } from "../../../components/ui/label";
 import { Avatar, AvatarFallback, AvatarImage } from "../../../components/ui/avatar";
-import { AlertTriangle, Copy, Gem, Mail, UserRound } from "lucide-react";
+import { AlertTriangleIcon, CopyIcon, GemIcon, MailIcon, UserRoundIcon } from "@c4/icons/lucide-icon";
 
 import {
   Dialog,
@@ -188,19 +188,19 @@ export const WithFormattedContent: Story = {
         <form className="grid gap-4 py-4">
           <div className="flex flex-col  gap-3">
             <Label htmlFor="username" className="flex items-center gap-2">
-             <UserRound className="h-4 w-4 font-medium"/> Username
+             <UserRoundIcon className="h-4 w-4 font-medium"/> Username
             </Label>
             <Input id="username" placeholder="John Doe" className="col-span-3" />
           </div>
           <div className="flex flex-col  gap-3">
             <Label htmlFor="email" className="flex items-center gap-2">
-             <Mail className="h-4 w-4 font-medium"/> Email
+             <MailIcon className="h-4 w-4 font-medium"/> Email
             </Label>
             <Input id="email" placeholder="john@example.com" className="col-span-3" />
           </div>
           <div className="flex flex-col gap-3">
             <Label htmlFor="plan" className="flex items-center gap-2">
-              <Gem className="h-4 w-4 font-medium" /> Select Plan
+              <GemIcon className="h-4 w-4 font-medium" /> Select Plan
             </Label>
             <Select  defaultValue="basic">
               <SelectTrigger className="col-span-3">
@@ -245,7 +245,7 @@ export const ConfirmationDialog: Story = {
       <DialogContent className="sm:max-w-sm text-center">
         <DialogHeader>
           <div className="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-full bg-red-100">
-            <AlertTriangle className="h-5 w-5 text-red-600" />
+            <AlertTriangleIcon className="h-5 w-5 text-red-600" />
           </div>
           <DialogTitle>Delete Account?</DialogTitle>
           <DialogDescription>
@@ -294,7 +294,7 @@ export const ShareLinkDialog: Story = {
           </div>
           <Button type="submit" size="sm" className="px-3">
             <span className="sr-only">Copy</span>
-            <Copy className="h-4 w-4" />
+            <CopyIcon className="h-4 w-4" />
           </Button>
         </div>
         
