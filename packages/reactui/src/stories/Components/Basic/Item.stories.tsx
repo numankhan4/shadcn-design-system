@@ -60,18 +60,18 @@ export const Default: Story = {
     <div className="flex w-full max-w-md flex-col gap-6">
       <Item {...args}>
         <ItemContent>
-          <ItemTitle>Basic ItemIcon</ItemTitle>
+          <ItemTitle>Basic Item</ItemTitle>
           <ItemDescription>
             A simple item with title and description.
-          Icon</ItemDescription>
-        Icon</ItemContent>
+          </ItemDescription>
+        </ItemContent>
         <ItemActions>
           <Button variant="outline" size="sm">
             Action
-          Icon</Button>
-        Icon</ItemActions>
-      Icon</Item>
-    Icon</div>
+          </Button>
+        </ItemActions>
+      </Item>
+    </div>
   ),
 };
 
@@ -85,35 +85,35 @@ export const Outline: Story = {
         <ItemMedia>
           <Avatar className="size-10">
             <AvatarImage src="https://github.com/shadcn.png" />
-            <AvatarFallback>CNIcon</AvatarFallback>
-          Icon</Avatar>
-        Icon</ItemMedia>
+            <AvatarFallback>CN</AvatarFallback>
+          </Avatar>
+        </ItemMedia>
         <ItemContent>
-          <ItemTitle>Software Update AvailableIcon</ItemTitle>
+          <ItemTitle>Software Update Available</ItemTitle>
           <ItemDescription>
             Version 2.0 is now available for download.
-          Icon</ItemDescription>
-        Icon</ItemContent>
+          </ItemDescription>
+        </ItemContent>
         <ItemActions>
           <Button size="sm" variant="outline">
             Update
-          Icon</Button>
-        Icon</ItemActions>
-      Icon</Item>
-            <Item variant='outline' size="sm" asChild>
-        <a href="#"> 
+          </Button>
+        </ItemActions>
+      </Item>
+      <Item variant='outline' size="sm" asChild>
+        <a href="#">
           <ItemMedia>
             <BadgeCheckIcon className="size-5" />
-          Icon</ItemMedia>
+          </ItemMedia>
           <ItemContent>
-            <ItemTitle>Your profile has been verified.Icon</ItemTitle>
-          Icon</ItemContent>
+            <ItemTitle>Your profile has been verified.</ItemTitle>
+          </ItemContent>
           <ItemActions>
             <ChevronRightIcon className="size-4" />
-          Icon</ItemActions>
-        Icon</a>
-      Icon</Item>
-    Icon</div>
+          </ItemActions>
+        </a>
+      </Item>
+    </div>
   ),
 };
 
@@ -126,20 +126,20 @@ export const Muted: Story = {
       <Item {...args} variant="muted">
         <ItemMedia variant="icon">
           <BadgeCheckIcon />
-        Icon</ItemMedia>
+        </ItemMedia>
         <ItemContent>
-          <ItemTitle>Account VerifiedIcon</ItemTitle>
+          <ItemTitle>Account Verified</ItemTitle>
           <ItemDescription>
             Your account has been successfully verified.
-          Icon</ItemDescription>
-        Icon</ItemContent>
+          </ItemDescription>
+        </ItemContent>
         <ItemActions>
           <Button size="sm" variant="ghost">
             Dismiss
-          Icon</Button>
-        Icon</ItemActions>
-      Icon</Item>
-    Icon</div>
+          </Button>
+        </ItemActions>
+      </Item>
+    </div>
   ),
 };
 
@@ -154,29 +154,29 @@ export const Small: Story = {
           <ItemMedia>
             <Avatar className="size-8">
               <AvatarImage src="https://github.com/shadcn.png" />
-              <AvatarFallback>CNIcon</AvatarFallback>
-            Icon</Avatar>
-          Icon</ItemMedia>
+              <AvatarFallback>CN</AvatarFallback>
+            </Avatar>
+          </ItemMedia>
           <ItemContent>
-            <ItemTitle>New message from shadcnIcon</ItemTitle>
-            <ItemDescription>Hey, how are you doing?Icon</ItemDescription>
-          Icon</ItemContent>
-        Icon</Item>
+            <ItemTitle>New message from shadcn</ItemTitle>
+            <ItemDescription>Hey, how are you doing?</ItemDescription>
+          </ItemContent>
+        </Item>
         <ItemSeparator />
         <Item variant="outline" size="sm">
           <ItemMedia>
             <Avatar className="size-8">
               <AvatarImage src="https://github.com/maxleiter.png" />
-              <AvatarFallback>MLIcon</AvatarFallback>
-            Icon</Avatar>
-          Icon</ItemMedia>
+              <AvatarFallback>ML</AvatarFallback>
+            </Avatar>
+          </ItemMedia>
           <ItemContent>
-            <ItemTitle>New message from maxleiterIcon</ItemTitle>
-            <ItemDescription>Check out this new feature!Icon</ItemDescription>
-          Icon</ItemContent>
-        Icon</Item>
-      Icon</ItemGroup>
-    Icon</div>
+            <ItemTitle>New message from maxleiter</ItemTitle>
+            <ItemDescription>Check out this new feature!</ItemDescription>
+          </ItemContent>
+        </Item>
+      </ItemGroup>
+    </div>
   ),
 };
 
@@ -189,20 +189,20 @@ export const WithIcon: Story = {
       <Item {...args} variant="outline">
         <ItemMedia variant="icon">
           <ShieldAlertIcon />
-        Icon</ItemMedia>
+        </ItemMedia>
         <ItemContent>
-          <ItemTitle>Security AlertIcon</ItemTitle>
+          <ItemTitle>Security Alert</ItemTitle>
           <ItemDescription>
             New login detected from unknown device.
-          Icon</ItemDescription>
-        Icon</ItemContent>
+          </ItemDescription>
+        </ItemContent>
         <ItemActions>
           <Button size="sm" variant="outline">
             Review
-          Icon</Button>
-        Icon</ItemActions>
-      Icon</Item>
-    Icon</div>
+          </Button>
+        </ItemActions>
+      </Item>
+    </div>
   ),
 };
 
@@ -216,13 +216,13 @@ export const WithAvatar: Story = {
         <ItemMedia>
           <Avatar className="size-10">
             <AvatarImage src="https://github.com/evilrabbit.png" />
-            <AvatarFallback>ERIcon</AvatarFallback>
-          Icon</Avatar>
-        Icon</ItemMedia>
+            <AvatarFallback>ER</AvatarFallback>
+          </Avatar>
+        </ItemMedia>
         <ItemContent>
-          <ItemTitle>Evil RabbitIcon</ItemTitle>
-          <ItemDescription>Last seen 5 months agoIcon</ItemDescription>
-        Icon</ItemContent>
+          <ItemTitle>Evil Rabbit</ItemTitle>
+          <ItemDescription>Last seen 5 months ago</ItemDescription>
+        </ItemContent>
         <ItemActions>
           <Button
             size="icon-sm"
@@ -231,45 +231,45 @@ export const WithAvatar: Story = {
             aria-label="Invite"
           >
             <PlusIcon />
-          Icon</Button>
-        Icon</ItemActions>
-      Icon</Item>
+          </Button>
+        </ItemActions>
+      </Item>
       <Item variant="outline">
         <ItemMedia>
           <div className="*:data-[slot=avatar]:ring-background flex -space-x-2 *:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:grayscale">
             <Avatar className="hidden sm:flex">
               <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" />
-              <AvatarFallback>CNIcon</AvatarFallback>
-            Icon</Avatar>
+              <AvatarFallback>CN</AvatarFallback>
+            </Avatar>
             <Avatar className="hidden sm:flex">
               <AvatarImage
                 src="https://github.com/maxleiter.png"
                 alt="@maxleiter"
               />
-              <AvatarFallback>LRIcon</AvatarFallback>
-            Icon</Avatar>
+              <AvatarFallback>LR</AvatarFallback>
+            </Avatar>
             <Avatar>
               <AvatarImage
                 src="https://github.com/evilrabbit.png"
                 alt="@evilrabbit"
               />
-              <AvatarFallback>ERIcon</AvatarFallback>
-            Icon</Avatar>
-          Icon</div>
-        Icon</ItemMedia>
+              <AvatarFallback>ER</AvatarFallback>
+            </Avatar>
+          </div>
+        </ItemMedia>
         <ItemContent>
-          <ItemTitle>No Team MembersIcon</ItemTitle>
+          <ItemTitle>No Team Members</ItemTitle>
           <ItemDescription>
             Invite your team to collaborate on this project.
-          Icon</ItemDescription>
-        Icon</ItemContent>
+          </ItemDescription>
+        </ItemContent>
         <ItemActions>
           <Button size="sm" variant="outline">
             Invite
-          Icon</Button>
-        Icon</ItemActions>
-      Icon</Item>
-    Icon</div>
+          </Button>
+        </ItemActions>
+      </Item>
+    </div>
   ),
 };
 
@@ -319,22 +319,22 @@ export const WithImage: Story = {
                     height={32}
                     className="object-cover grayscale"
                   />
-                Icon</ItemMedia>
+                </ItemMedia>
                 <ItemContent>
                   <ItemTitle className="line-clamp-1">
                     {song.title} -{" "}
-                    <span className="text-muted-foreground">{song.album}Icon</span>
-                  Icon</ItemTitle>
-                  <ItemDescription>{song.artist}Icon</ItemDescription>
-                Icon</ItemContent>
+                    <span className="text-muted-foreground">{song.album}</span>
+                  </ItemTitle>
+                  <ItemDescription>{song.artist}</ItemDescription>
+                </ItemContent>
                 <ItemContent className="flex-none text-center">
-                  <ItemDescription>{song.duration}Icon</ItemDescription>
-                Icon</ItemContent>
-              Icon</a>
-            Icon</Item>
+                  <ItemDescription>{song.duration}</ItemDescription>
+                </ItemContent>
+              </a>
+            </Item>
           ))}
-        Icon</ItemGroup>
-      Icon</div>
+        </ItemGroup>
+      </div>
     );
   },
 };
@@ -371,24 +371,24 @@ export const WithGroup: Story = {
                 <ItemMedia>
                   <Avatar>
                     <AvatarImage src={person.avatar} className="grayscale" />
-                    <AvatarFallback>{person.username.charAt(0)}Icon</AvatarFallback>
-                  Icon</Avatar>
-                Icon</ItemMedia>
+                    <AvatarFallback>{person.username.charAt(0)}</AvatarFallback>
+                  </Avatar>
+                </ItemMedia>
                 <ItemContent className="gap-1">
-                  <ItemTitle>{person.username}Icon</ItemTitle>
-                  <ItemDescription>{person.email}Icon</ItemDescription>
-                Icon</ItemContent>
+                  <ItemTitle>{person.username}</ItemTitle>
+                  <ItemDescription>{person.email}</ItemDescription>
+                </ItemContent>
                 <ItemActions>
                   <Button variant="ghost" size="icon" className="rounded-full">
                     <PlusIcon />
-                  Icon</Button>
-                Icon</ItemActions>
-              Icon</Item>
+                  </Button>
+                </ItemActions>
+              </Item>
               {index !== people.length - 1 && <ItemSeparator />}
-            Icon</React.Fragment>
+            </React.Fragment>
           ))}
-        Icon</ItemGroup>
-      Icon</div>
+        </ItemGroup>
+      </div>
     );
   },
 };
@@ -435,15 +435,15 @@ export const WithHeader: Story = {
                   height={128}
                   className="aspect-square w-full rounded-sm object-cover"
                 />
-              Icon</ItemHeader>
+              </ItemHeader>
               <ItemContent>
-                <ItemTitle>{model.name}Icon</ItemTitle>
-                <ItemDescription>{model.description}Icon</ItemDescription>
-              Icon</ItemContent>
-            Icon</Item>
+                <ItemTitle>{model.name}</ItemTitle>
+                <ItemDescription>{model.description}</ItemDescription>
+              </ItemContent>
+            </Item>
           ))}
-        Icon</ItemGroup>
-      Icon</div>
+        </ItemGroup>
+      </div>
     );
   },
 };
@@ -477,8 +477,8 @@ export const WithDropdown: Story = {
           <DropdownMenuTrigger asChild>
             <Button variant="outline" size="sm" className="w-fit">
               Select <ChevronDownIcon />
-            Icon</Button>
-          Icon</DropdownMenuTrigger>
+            </Button>
+          </DropdownMenuTrigger>
           <DropdownMenuContent className="w-72 [--radius:0.65rem]" align="end">
             {people.map((person) => (
               <DropdownMenuItem key={person.username} className="p-0">
@@ -488,19 +488,19 @@ export const WithDropdown: Story = {
                       <AvatarImage src={person.avatar} className="grayscale" />
                       <AvatarFallback>
                         {person.username.charAt(0)}
-                      Icon</AvatarFallback>
-                    Icon</Avatar>
-                  Icon</ItemMedia>
+                      </AvatarFallback>
+                    </Avatar>
+                  </ItemMedia>
                   <ItemContent className="gap-0.5">
-                    <ItemTitle>{person.username}Icon</ItemTitle>
-                    <ItemDescription>{person.email}Icon</ItemDescription>
-                  Icon</ItemContent>
-                Icon</Item>
-              Icon</DropdownMenuItem>
+                    <ItemTitle>{person.username}</ItemTitle>
+                    <ItemDescription>{person.email}</ItemDescription>
+                  </ItemContent>
+                </Item>
+              </DropdownMenuItem>
             ))}
-          Icon</DropdownMenuContent>
-        Icon</DropdownMenu>
-      Icon</div>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </div>
     );
   },
 };
