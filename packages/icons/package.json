@@ -54,7 +54,7 @@
     "CHANGELOG.md"
   ],
   "scripts": {
-    "build": "node scripts/build-icons.js && tsc --project tsconfig.json && tsc --project tsconfig.react.json && pnpm run postbuild:react-index && pnpm run postbuild:react-deps",
+    "build": "pnpm run generate:lucide && node scripts/build-icons.js && tsc --project tsconfig.json && tsc --project tsconfig.react.json && pnpm run postbuild:react-index && pnpm run postbuild:react-deps",
     "generate:lucide": "node src/lucide-icon/scripts/generate-lucide-icons.js && node src/lucide-icon/scripts/generateLucidIcon.js",
     "postbuild:react-index": "node -e \"require('fs').copyFileSync('dist/src/react-entry.js', 'dist/react/index.js')\"",
     "postbuild:react-framework": "echo 'No copy needed, TypeScript emits directly to dist/react/frameworks.'",
