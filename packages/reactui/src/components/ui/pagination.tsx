@@ -73,8 +73,8 @@ function PaginationPrevious({
       {...props}
     >
       <ChevronLeftIcon />
-      <span className="hidden sm:block">PreviousIcon</span>
-    Icon</PaginationLink>
+      <span className="hidden sm:block">Previous</span>
+    </PaginationLink>
   )
 }
 
@@ -89,9 +89,9 @@ function PaginationNext({
       className={cn("gap-1 px-2.5 sm:pr-2.5", className)}
       {...props}
     >
-      <span className="hidden sm:block">NextIcon</span>
+      <span className="hidden sm:block">Next</span>
       <ChevronRightIcon />
-    Icon</PaginationLink>
+    </PaginationLink>
   )
 }
 
@@ -107,8 +107,8 @@ function PaginationEllipsis({
       {...props}
     >
       <MoreHorizontalIcon className="size-4" />
-      <span className="sr-only">More pagesIcon</span>
-    Icon</span>
+      <span className="sr-only">More pages</span>
+    </span>
   )
 }
 
