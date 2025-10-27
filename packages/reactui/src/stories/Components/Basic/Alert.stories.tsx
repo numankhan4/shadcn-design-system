@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { Alert, AlertTitle, AlertDescription } from '../../../components/ui/alert';
-import { AlertCircleIcon, CheckCircle2Icon, PopcornIcon } from "lucide-react"
-import { de } from 'chrono-node';
+import { AlertCircleIcon, CheckCircle2Icon, PopcornIcon } from "@c4/icons/lucide-icon"
 
 const meta: Meta<typeof Alert> = {
     title: 'Components/Basic/Alert',

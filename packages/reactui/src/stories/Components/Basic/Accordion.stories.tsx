@@ -6,7 +6,7 @@ import {
     CollapsibleContent,
     CollapsibleTrigger,
 } from "../../../components/ui/collapsible"
-import { ChevronRight, Settings, Users } from "lucide-react"
+import { ChevronRightIcon, SettingsIcon, UsersIcon } from "@c4/icons/lucide-icon"
 import { useState } from "react"
 interface AccordianStoryProps {
     type: string,
@@ -80,7 +80,7 @@ function AccordionNested({ args }) {
                     <AccordionItem value="item-1">
                         <AccordionTrigger className="text-left">
                             <div className="flex items-center gap-3">
-                                <Settings className="h-4 w-4 text-gray-600" />
+                                <SettingsIcon className="h-4 w-4 text-gray-600" />
                                 <span>Account Settings</span>
                             </div>
                         </AccordionTrigger>
@@ -92,7 +92,7 @@ function AccordionNested({ args }) {
                                         onOpenChange={() => toggleSection('profile')}
                                     >
                                         <CollapsibleTrigger className="flex items-center gap-2 py-2 text-sm hover:text-foreground">
-                                            <ChevronRight className={`h-3 w-3 transition-transform ${openSections.profile ? 'rotate-90' : ''}`} />
+                                            <ChevronRightIcon className={`h-3 w-3 transition-transform ${openSections.profile ? 'rotate-90' : ''}`} />
                                             Profile Information
                                         </CollapsibleTrigger>
                                         <CollapsibleContent className="pl-5 text-sm text-muted-foreground">
@@ -104,7 +104,7 @@ function AccordionNested({ args }) {
                                         onOpenChange={() => toggleSection('password')}
                                     >
                                         <CollapsibleTrigger className="flex items-center gap-2 py-2 text-sm hover:text-foreground">
-                                            <ChevronRight className={`h-3 w-3 transition-transform ${openSections.password ? 'rotate-90' : ''}`} />
+                                            <ChevronRightIcon className={`h-3 w-3 transition-transform ${openSections.password ? 'rotate-90' : ''}`} />
                                             Password & Security
                                         </CollapsibleTrigger>
                                         <CollapsibleContent className="pl-5 text-sm text-muted-foreground break-words">
@@ -130,7 +130,7 @@ function AccordionNested({ args }) {
                     <AccordionItem value="item-2">
                         <AccordionTrigger className="text-left">
                             <div className="flex items-center gap-3">
-                                <Users className="h-4 w-4 text-gray-600" />
+                                <UsersIcon className="h-4 w-4 text-gray-600" />
                                 <span>Team Management</span>
                             </div>
                         </AccordionTrigger>
@@ -142,7 +142,7 @@ function AccordionNested({ args }) {
                                         onOpenChange={() => toggleSection('members')}
                                     >
                                         <CollapsibleTrigger className="flex items-center gap-2 py-2 text-sm hover:text-foreground">
-                                            <ChevronRight className={`h-3 w-3 transition-transform ${openSections.members ? 'rotate-90' : ''}`} />
+                                            <ChevronRightIcon className={`h-3 w-3 transition-transform ${openSections.members ? 'rotate-90' : ''}`} />
                                             Team Members
                                         </CollapsibleTrigger>
                                         <CollapsibleContent className="pl-5 text-sm text-muted-foreground break-words">
@@ -154,7 +154,7 @@ function AccordionNested({ args }) {
                                         onOpenChange={() => toggleSection('roles')}
                                     >
                                         <CollapsibleTrigger className="flex items-center gap-2 py-2 text-sm hover:text-foreground">
-                                            <ChevronRight className={`h-3 w-3 transition-transform ${openSections.roles ? 'rotate-90' : ''}`} />
+                                            <ChevronRightIcon className={`h-3 w-3 transition-transform ${openSections.roles ? 'rotate-90' : ''}`} />
                                             Roles & Permissions
                                         </CollapsibleTrigger>
                                         <CollapsibleContent className="pl-5 text-sm text-muted-foreground break-words">
