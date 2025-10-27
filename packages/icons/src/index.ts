@@ -38,3 +38,5 @@ export * as ReactIcons from './frameworks/react';
 export default {
   // Will be populated by build process
 };
+
+export * from "./lucide-icon/icons";

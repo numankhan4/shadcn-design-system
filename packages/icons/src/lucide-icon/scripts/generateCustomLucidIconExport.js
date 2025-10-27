@@ -8,7 +8,7 @@ const path = require('path');
 
 // Paths
 const CUSTOM_ICONS_DIR = path.join(__dirname, '..', 'customLucidIcons');
-const OUTPUT_FILE = path.join(__dirname, '..', 'lucide-icons/customLucidIcon.ts');
+const OUTPUT_FILE = path.join(__dirname, '..', 'icons/customLucidIcon.ts');
 
 /**
  * Generate export statements for all icon files
