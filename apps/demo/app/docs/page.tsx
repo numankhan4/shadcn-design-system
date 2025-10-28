@@ -1,4 +1,5 @@
-import { PageHeader, Section, CodeBlock } from '../../src/shared/components';
+import {CodeBlock, PageHeader, Section} from "@/app/ui";
+
 
 export default function DocsPage() {
   return (

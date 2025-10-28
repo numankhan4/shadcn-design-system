@@ -7,16 +7,16 @@
   "sideEffects": false,
   "exports": {
     ".": {
-      "import": "./dist/index.js",
-      "require": "./dist/index.js"
+      "import": "./dist/src/index.js",
+      "require": "./dist/src/index.js"
     },
-    "./dist/index.css": "./dist/index.css"
+    "./index.css": "./dist/src/index.css"
   },
   "files": [
     "dist"
   ],
   "scripts": {
-    "build": "tsc && npx postcss ./src/index.css -o ./dist/index.css --env production && npm run storybook:build",
+    "build": "tsc && npx postcss ./src/index.css -o ./dist/src/index.css --env production && npm run storybook:build",
     "dev": "concurrently \"npm run dev:ts\" \"npm run dev:css\"",
     "dev:ts": "tsc --watch",
     "dev:css": "npx postcss ./src/index.css -o ./dist/index.css --watch",
