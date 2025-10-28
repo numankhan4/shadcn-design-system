@@ -1,5 +1,5 @@
 
-import { PageHeader, Section } from '../../src/shared/components';
+import { PageHeader, Section } from '../ui';
 import IconBrowserClient from './IconBrowserClient';
 
 export default function IconsPage() {
