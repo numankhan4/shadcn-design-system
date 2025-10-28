@@ -16,4 +16,5 @@ export {InputPassword} from "./input-password"
 
 // Phone Input
 export { PhoneInput } from "./PhoneInput"
+export {AvatarExtended} from "./avatarextended"
 export {RequiredInput} from "./RequiredInput"
