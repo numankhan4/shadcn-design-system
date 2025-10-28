@@ -1,5 +1,6 @@
-import { PageHeader, Section } from '../../src/shared/components';
-import { ThemeBrowser, ThemePreview, ThemeDocumentation } from '../../src/features/themes';
+import {PageHeader, Section} from "@/app/ui";
+import {ThemeBrowser, ThemeDocumentation, ThemePreview} from "@/app/features/themes";
+
 
 export default function ThemesPage() {
   return (
@@ -24,7 +25,7 @@ export default function ThemesPage() {
         <ThemePreview />
       </Section>
 
-      <Section 
+      <Section
         title="Documentation & Usage" 
         description="Learn how to implement and customize themes in your projects."
       >
