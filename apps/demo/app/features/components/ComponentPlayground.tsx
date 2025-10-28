@@ -14,7 +14,8 @@ import {
     Card,
     Pagination,
     RadioGroup,
-    Tabs
+    Tabs,
+    Table
 } from '@c4/reactui';
 import dynamic from 'next/dynamic';
 import {InteractiveTextarea} from "@/app/features/components/InteractiveTextarea/InteractiveTextarea";
@@ -924,6 +925,20 @@ const playgroundConfigs: PlaygroundConfig[] = [
                 defaultValue: 'w-96',
                 description: 'Custom classes for the Tabs container'
             }
+        ]
+    },
+    {
+        name: 'Table',
+        component: Table,
+        children: false,
+        props: [
+            {
+                name: 'className',
+                type: 'string',
+                defaultValue: 'w-full',
+                description: 'Custom Tailwind classes for Table container'
+            }
+            // You can add more props if your Table supports them
         ]
     },
 ];
