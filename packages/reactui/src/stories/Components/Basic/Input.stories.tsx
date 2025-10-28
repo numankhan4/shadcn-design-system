@@ -132,7 +132,7 @@ type Story = StoryObj<typeof meta>;
 export const Playground: Story = {
   render: (args) => {
     const [value, setValue] = React.useState(args.value);
-    
+
     React.useEffect(() => {
       setValue(args.value);
     }, [args.value]);
@@ -159,7 +159,7 @@ export const Playground: Story = {
           <p>Type: {args.type}</p>
           <p>States: {[
             args.disabled && 'disabled',
-            args.required && 'required', 
+            args.required && 'required',
             args.readOnly && 'readonly',
             args.autoFocus && 'autofocus'
           ].filter(Boolean).join(', ') || 'normal'}</p>
@@ -172,7 +172,7 @@ export const Playground: Story = {
               {args.required && <span className="text-destructive ml-1">*</span>}
             </Label>
           )}
-          
+
           <Input
             key={args.autoFocus ? 'autofocus' : 'no-autofocus'}
             id="playground-input"
@@ -212,37 +212,37 @@ export const InputTypes: Story = {
         <Label className="text-sm">Text</Label>
         <Input type="text" placeholder="Enter text..." />
       </div>
-      
+
       <div className="space-y-2">
         <Label className="text-sm">Email</Label>
         <Input type="email" placeholder="Enter email..." />
       </div>
-      
+
       <div className="space-y-2">
         <Label className="text-sm">Password</Label>
         <Input type="password" placeholder="Enter password..." />
       </div>
-      
+
       <div className="space-y-2">
         <Label className="text-sm">Number</Label>
         <Input type="number" placeholder="Enter number..." />
       </div>
-      
+
       <div className="space-y-2">
         <Label className="text-sm">Tel</Label>
         <Input type="tel" placeholder="Enter phone..." />
       </div>
-      
+
       <div className="space-y-2">
         <Label className="text-sm">Search</Label>
         <Input type="search" placeholder="Search..." />
       </div>
-      
+
       <div className="space-y-2">
         <Label className="text-sm">Date</Label>
         <Input type="date" />
       </div>
-      
+
       <div className="space-y-2">
         <Label className="text-sm">File</Label>
         <Input type="file" />
@@ -265,17 +265,17 @@ export const States: Story = {
         <Label className="text-sm">Normal</Label>
         <Input placeholder="Normal state..." />
       </div>
-      
+
       <div className="space-y-2">
         <Label className="text-sm">Disabled</Label>
         <Input placeholder="Disabled state..." disabled />
       </div>
-      
+
       <div className="space-y-2">
         <Label className="text-sm">Read Only</Label>
         <Input value="Read only value" readOnly />
       </div>
-      
+
       <div className="space-y-2">
         <Label className="text-sm">Required</Label>
         <Input placeholder="Required field..." required />
@@ -301,7 +301,7 @@ export const Variants: Story = {
 
       <div className="space-y-2">
         <Label className="text-sm">Pill Shape</Label>
-        <Input placeholder="Pill shape..."  className='rounded-lg'/>
+        <Input placeholder="Pill shape..." className='rounded-lg' />
       </div>
     </div>
   ),
@@ -321,12 +321,12 @@ export const WithLabels: Story = {
         <Label htmlFor="name">Name</Label>
         <Input id="name" placeholder="Enter your name..." />
       </div>
-      
+
       <div className="space-y-2">
         <Label htmlFor="email">Email <span className="text-destructive">*</span></Label>
         <Input id="email" type="email" placeholder="Enter your email..." required />
       </div>
-      
+
       <div className="space-y-2">
         <Label htmlFor="bio">Bio</Label>
         <Input id="bio" placeholder="Tell us about yourself..." />
@@ -355,9 +355,9 @@ export const WithButtons: Story = {
         </CardHeader>
         <CardContent>
           <div className="flex space-x-2">
-            <Input 
-              type="email" 
-              placeholder="Enter your email..." 
+            <Input
+              type="email"
+              placeholder="Enter your email..."
               className="flex-1"
             />
             <Button type="submit" size="sm">
@@ -366,7 +366,7 @@ export const WithButtons: Story = {
           </div>
         </CardContent>
       </Card>
-      
+
       <Card>
         <CardHeader>
           <CardTitle>File Upload</CardTitle>
@@ -381,7 +381,7 @@ export const WithButtons: Story = {
           </div>
         </CardContent>
       </Card>
-      
+
       <Card>
         <CardHeader>
           <CardTitle>Price Calculator</CardTitle>
@@ -389,9 +389,9 @@ export const WithButtons: Story = {
         </CardHeader>
         <CardContent>
           <div className="flex items-center space-x-2">
-            <Input 
-              type="number" 
-              placeholder="0.00" 
+            <Input
+              type="number"
+              placeholder="0.00"
               className="flex-1"
               step="0.01"
               min="0"
@@ -421,9 +421,9 @@ export const FormValidation: Story = {
       password: '',
       confirmPassword: '',
     });
-    
+
     const [errors, setErrors] = React.useState<Record<string, string>>({});
-    
+
     const validateField = (name: string, value: string) => {
       switch (name) {
         case 'username':
@@ -443,13 +443,13 @@ export const FormValidation: Story = {
       }
       return '';
     };
-    
+
     const handleChange = (name: string, value: string) => {
       setValues(prev => ({ ...prev, [name]: value }));
       const error = validateField(name, value);
       setErrors(prev => ({ ...prev, [name]: error }));
     };
-    
+
     return (
       <div className="w-80 space-y-4">
         <div className="space-y-2">
@@ -463,7 +463,7 @@ export const FormValidation: Story = {
           />
           {errors.username && <p className="text-xs text-destructive">{errors.username}</p>}
         </div>
-        
+
         <div className="space-y-2">
           <Label htmlFor="email">Email <span className="text-destructive">*</span></Label>
           <Input
@@ -475,7 +475,7 @@ export const FormValidation: Story = {
           />
           {errors.email && <p className="text-xs text-destructive">{errors.email}</p>}
         </div>
-        
+
         <div className="space-y-2">
           <Label htmlFor="password">Password <span className="text-destructive">*</span></Label>
           <Input
@@ -488,7 +488,7 @@ export const FormValidation: Story = {
           />
           {errors.password && <p className="text-xs text-destructive">{errors.password}</p>}
         </div>
-        
+
         <div className="space-y-2">
           <Label htmlFor="confirmPassword">Confirm Password <span className="text-destructive">*</span></Label>
           <Input
@@ -500,12 +500,12 @@ export const FormValidation: Story = {
           />
           {errors.confirmPassword && <p className="text-xs text-destructive">{errors.confirmPassword}</p>}
         </div>
-        
+
         <div className="flex justify-between items-center pt-2">
           <Badge variant="outline" className="text-xs">
             {Object.keys(errors).filter(key => !errors[key]).length}/4 valid
           </Badge>
-          <Button 
+          <Button
             disabled={Object.values(errors).some(error => error) || Object.values(values).some(value => !value)}
             size="sm"
           >
@@ -531,17 +531,17 @@ export const FileInput: Story = {
         <Label className="text-sm">Single File</Label>
         <Input type="file" />
       </div>
-      
+
       <div className="space-y-2">
         <Label className="text-sm">Multiple Files</Label>
         <Input type="file" multiple />
       </div>
-      
+
       <div className="space-y-2">
         <Label className="text-sm">Image Files Only</Label>
         <Input type="file" accept="image/*" />
       </div>
-      
+
       <div className="space-y-2">
         <Label className="text-sm">Document Files</Label>
         <Input type="file" accept=".pdf,.doc,.docx,.txt" />
@@ -564,22 +564,22 @@ export const AutoComplete: Story = {
         <Label className="text-sm">Name (autocomplete)</Label>
         <Input autoComplete="name" placeholder="Enter your name..." />
       </div>
-      
+
       <div className="space-y-2">
         <Label className="text-sm">Email (autocomplete)</Label>
         <Input type="email" autoComplete="email" placeholder="Enter your email..." />
       </div>
-      
+
       <div className="space-y-2">
         <Label className="text-sm">Current Password</Label>
         <Input type="password" autoComplete="current-password" placeholder="Enter current password..." />
       </div>
-      
+
       <div className="space-y-2">
         <Label className="text-sm">New Password</Label>
         <Input type="password" autoComplete="new-password" placeholder="Enter new password..." />
       </div>
-      
+
       <div className="space-y-2">
         <Label className="text-sm">Phone (autocomplete)</Label>
         <Input type="tel" autoComplete="tel" placeholder="Enter phone number..." />
@@ -776,7 +776,7 @@ export const PatternValidation: Story = {
                       {validatePattern('hexColor', values.hexColor) ? '✓ Valid' : '✗ Invalid'}
                     </Badge>
                     {validatePattern('hexColor', values.hexColor) && (
-                      <div 
+                      <div
                         className="w-6 h-6 rounded border border-border"
                         style={{ backgroundColor: values.hexColor.startsWith('#') ? values.hexColor : `#${values.hexColor}` }}
                       />
@@ -919,6 +919,55 @@ export const InputWithIcons: Story = {
     docs: {
       description: {
         story: 'Input fields with prefix and suffix icons to provide visual context and enhance user experience. Includes search, currency, email, URL, and clearable inputs.'
+      }
+    }
+  }
+};
+
+export const InputFileDemoVariant: Story = {
+  render: () => {
+    const id = React.useId();
+    return (
+      <div className="w-full max-w-xs space-y-2">
+        <label
+          htmlFor={id}
+          className="block text-sm font-medium text-[var(--foreground)]"
+        >
+          File input
+        </label>
+        <input
+          id={id}
+          type="file"
+          className="
+      w-full
+      rounded-md
+      border border-[var(--border)]
+      bg-white
+      text-muted-foreground
+      text-sm
+      italic
+      px-2 py-1.5
+      [&::file-selector-button]:mr-3
+      [&::file-selector-button]:border-0
+      [&::file-selector-button]:border-r
+      [&::file-selector-button]:border-solid
+      [&::file-selector-button]:border-[var(--border)]
+      [&::file-selector-button]:bg-transparent
+      [&::file-selector-button]:px-3
+      [&::file-selector-button]:text-sm
+      [&::file-selector-button]:font-medium
+      [&::file-selector-button]:text-[var(--foreground)]
+      [&::file-selector-button]:not-italic
+    "
+        />
+      </div>
+
+    );
+  },
+  parameters: {
+    docs: {
+      description: {
+        story: 'Custom file input demo with useId and advanced file styling.'
       }
     }
   }
