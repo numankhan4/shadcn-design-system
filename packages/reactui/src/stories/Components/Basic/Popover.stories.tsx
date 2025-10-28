@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { ArrowRightIcon, MoreHorizontal } from 'lucide-react';
+import { ArrowRightIcon, MoreHorizontalIcon } from "@c4/icons/lucide-icon";
 
 import {
   Popover,
@@ -131,7 +131,7 @@ export const UtilityMenu: Story = {
       <PopoverTrigger asChild>
         {/* Use an IconButton for the trigger */}
         <Button variant="outline" size="icon">
-          <MoreHorizontal className="h-4 w-4" />
+          <MoreHorizontalIcon className="h-4 w-4" />
           <span className="sr-only">Open actions</span>
         </Button>
       </PopoverTrigger>

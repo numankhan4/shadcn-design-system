@@ -1,11 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import {
-  Bell,
-  Cloud,
-  PlusIcon,
-  RefreshCcwIcon,
-  SearchIcon,
-} from "lucide-react";
+import { BellIcon, CloudIcon, PlusIcon, RefreshCcwIcon, SearchIcon } from "@c4/icons/lucide-icon";
 
 import { Avatar, AvatarFallback, AvatarImage } from "../../../components/ui/avatar";
 import { Button } from "../../../components/ui/Button";
@@ -51,7 +45,7 @@ export const Default: Story = {
     <Empty {...args}>
       <EmptyHeader>
         <EmptyMedia variant="icon">
-          <Cloud />
+          <CloudIcon />
         </EmptyMedia>
         <EmptyTitle>Cloud Storage Empty</EmptyTitle>
         <EmptyDescription>
@@ -78,7 +72,7 @@ export const Background: Story = {
     <Empty {...args}>
       <EmptyHeader>
         <EmptyMedia variant="icon">
-          <Bell />
+          <BellIcon />
         </EmptyMedia>
         <EmptyTitle>No Notifications</EmptyTitle>
         <EmptyDescription>

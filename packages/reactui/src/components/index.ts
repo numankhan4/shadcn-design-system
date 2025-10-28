@@ -28,6 +28,7 @@ export * from './ui/badge';
 export * from './ui/hover-card';
 export * from './ui/progress';
 export * from './ui/tooltip';
+export * from './ui/spinner';
 
 // Form Components
 export * from './ui/checkbox';
@@ -36,13 +37,17 @@ export * from './ui/radio-group';
 export * from './ui/slider';
 export * from './ui/toggle';
 export * from './ui/toggle-group';
+export * from './ui/radio-group';
 
 // Navigation & Interaction
 export * from './ui/breadcrumb';
+export * from './ui/command';
 export * from './ui/context-menu';
 export * from './ui/dropdown-menu';
 export * from './ui/menubar';
 export * from './ui/popover';
+export * from './ui/pagination';
+export * from './ui/tabs';
 
 // Extended Components
 export * from './extended';
