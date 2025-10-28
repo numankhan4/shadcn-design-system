@@ -1,5 +1,6 @@
-import { PageHeader, Section } from '../../src/shared/components';
-import { ComponentBrowser, ComponentPlayground } from '../../src/features/components';
+import {PageHeader, Section} from "@/app/ui";
+import {ComponentBrowser, ComponentPlayground} from "@/app/features/components";
+
 
 export default function ComponentsPage() {
   return (

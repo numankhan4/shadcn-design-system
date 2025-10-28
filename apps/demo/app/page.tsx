@@ -1,7 +1,6 @@
 
 import Link from 'next/link';
-import { PageHeader, Section, Grid } from '../src/shared/components';
-import { mainNavigation } from '../src/shared/utils/navigation';
+import { PageHeader, Section, Grid } from './ui';
 import { 
   Component, 
   Star, 
@@ -9,7 +8,6 @@ import {
   Book,
   Arrowright,
   Eye,
-  Setting,
   Code
 } from '@c4/icons/react/components';
 
