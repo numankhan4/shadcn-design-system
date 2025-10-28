@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react';
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "../../../components/ui/tabs";
-import { User, Lock, Bell, ListCollapse, ReceiptText, ShieldCheck } from "lucide-react";
+import { UserIcon, LockIcon, BellIcon, ListCollapseIcon, ReceiptTextIcon, ShieldCheckIcon } from "@c4/icons/lucide-icon";
 
 /**
  * A set of layered sections of content—known as tab panels—that are displayed
@@ -74,13 +74,13 @@ export const TabsWithIcons: Story = {
     <Tabs {...args}>
       <TabsList className="grid grid-cols-3">
         <TabsTrigger value="account" className="flex items-center gap-2">
-          <User className="w-4 h-4" /> Account
+          <UserIcon className="w-4 h-4" /> Account
         </TabsTrigger>
         <TabsTrigger value="password" className="flex items-center gap-2">
-          <Lock className="w-4 h-4" /> Password
+          <LockIcon className="w-4 h-4" /> Password
         </TabsTrigger>
         <TabsTrigger value="notifications" className="flex items-center gap-2">
-          <Bell className="w-4 h-4" /> Notifications
+          <BellIcon className="w-4 h-4" /> Notifications
         </TabsTrigger>
       </TabsList>
       <TabsContent value="account">Account content</TabsContent>
@@ -127,21 +127,21 @@ export const UnderlineTabs: Story = {
           value="general"
           className="flex items-center gap-2 bg-background data-[state=active]:border-[#1336EF] data-[state=active]:text-[#1336EF] dark:data-[state=active]:border-primary h-full rounded-none border-0 border-b-2 border-transparent data-[state=active]:shadow-none px-4 py-2.5 font-medium text-sm text-muted-foreground hover:text-foreground transition-colors whitespace-nowrap"
         >
-          <ListCollapse className="w-4 h-4"/>
+          <ListCollapseIcon className="w-4 h-4"/>
           General
         </TabsTrigger>
         <TabsTrigger
           value="billing"
           className="flex items-center gap-2 bg-background data-[state=active]:border-[#1336EF] data-[state=active]:text-[#1336EF] dark:data-[state=active]:border-primary h-full rounded-none border-0 border-b-2 border-transparent data-[state=active]:shadow-none px-4 py-2.5 font-medium text-sm text-muted-foreground hover:text-foreground transition-colors whitespace-nowrap"
         >
-          <ReceiptText className="w-4 h-4"/>
+          <ReceiptTextIcon className="w-4 h-4"/>
           Billing
         </TabsTrigger>
         <TabsTrigger
           value="security"
           className="flex items-center gap-2 bg-background data-[state=active]:border-[#1336EF] data-[state=active]:text-[#1336EF] dark:data-[state=active]:border-primary h-full rounded-none border-0 border-b-2 border-transparent data-[state=active]:shadow-none px-4 py-2.5 font-medium text-sm text-muted-foreground hover:text-foreground transition-colors whitespace-nowrap"
         >
-          <ShieldCheck className="w-4 h-4"/>
+          <ShieldCheckIcon className="w-4 h-4"/>
           Security
         </TabsTrigger>
       </TabsList>
@@ -152,5 +152,69 @@ export const UnderlineTabs: Story = {
   ),
 };
 
+export const TabsUnderlineDemo: Story = {
+  args: {
+    defaultValue: "general",
+  },
+  render: (args) => {
+    const tabs = [
+      {
+        name: 'Explore',
+        value: 'explore',
+        content: (
+          <>
+            Discover <span className='text-foreground font-semibold'>fresh ideas</span>, trending topics, and hidden gems
+            curated just for you. Start exploring and let your curiosity lead the way!
+          </>
+        )
+      },
+      {
+        name: 'Favorites',
+        value: 'favorites',
+        content: (
+          <>
+            All your <span className='text-foreground font-semibold'>favorites</span> are saved here. Revisit articles,
+            collections, and moments you love, any time you want a little inspiration.
+          </>
+        )
+      },
+      {
+        name: 'Surprise Me',
+        value: 'surprise',
+        content: (
+          <>
+            <span className='text-foreground font-semibold'>Surprise!</span> Here&apos;s something unexpected—a fun fact, a
+            quirky tip, or a daily challenge. Come back for a new surprise every day!
+          </>
+        )
+      }
+    ]
 
+    return (
+      <div className='w-full max-w-md'>
+        <Tabs defaultValue='explore' className='gap-4'>
+          <TabsList className='bg-background rounded-none border-b p-0'>
+            {tabs.map(tab => (
+              <TabsTrigger
+                key={tab.value}
+                value={tab.value}
+                className='bg-background data-[state=active]:border-primary dark:data-[state=active]:border-primary h-full rounded-none border-0 border-b-2 border-transparent data-[state=active]:shadow-none'
+              >
+                {tab.name}
+              </TabsTrigger>
+            ))}
+          </TabsList>
+
+          {tabs.map(tab => (
+            <TabsContent key={tab.value} value={tab.value}>
+              <p className='text-muted-foreground text-sm'>{tab.content}</p>
+            </TabsContent>
+          ))}
+        </Tabs>
+      </div>
+    )
+  },
+
+}
+ 
 

@@ -1,11 +1,7 @@
 "use client"
 
 import * as React from "react"
-import {
-  ChevronDownIcon,
-  ChevronLeftIcon,
-  ChevronRightIcon,
-} from "lucide-react"
+import { ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon } from "@c4/icons/lucide-icon"
 import { DayButton, DayPicker, getDefaultClassNames } from "react-day-picker"
 
 import { cn } from "../../utils/cn";
@@ -161,7 +157,7 @@ function Calendar({
             <td {...props}>
               <div className="flex size-(--cell-size) items-center justify-center text-center">
                 {children}
-              </div>
+            </div>
             </td>
           )
         },

@@ -1,6 +1,6 @@
 import * as React from "react";
 import type { Meta, StoryObj } from '@storybook/react';
-import { Mail, MoreHorizontalIcon, Plus, PlusCircle, Search, UserPlus } from "lucide-react";
+import { MailIcon, MoreHorizontalIcon, PlusIcon, PlusCircleIcon, SearchIcon, UserPlusIcon } from "@c4/icons/lucide-icon";
 
 import {
   DropdownMenu,
@@ -102,30 +102,30 @@ export const WithSubmenus: Story = {
       <DropdownMenuTrigger>Open</DropdownMenuTrigger>
       <DropdownMenuContent className="w-44">
         <DropdownMenuItem>
-          <Search className="mr-2 size-4" />
+          <SearchIcon className="mr-2 size-4" />
           <span>Search</span>
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
           <DropdownMenuItem>
-            <Plus className="mr-2 size-4" />
+            <PlusIcon className="mr-2 size-4" />
             <span>New Team</span>
             <DropdownMenuShortcut>⌘+T</DropdownMenuShortcut>
           </DropdownMenuItem>
           <DropdownMenuSub>
             <DropdownMenuSubTrigger>
-              <UserPlus className="mr-2 size-4" />
+              <UserPlusIcon className="mr-2 size-4" />
               <span>Invite users</span>
             </DropdownMenuSubTrigger>
             <DropdownMenuPortal>
               <DropdownMenuSubContent>
                 <DropdownMenuItem>
-                  <Mail className="mr-2 size-4" />
+                  <MailIcon className="mr-2 size-4" />
                   <span>Email</span>
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem>
-                  <PlusCircle className="mr-2 size-4" />
+                  <PlusCircleIcon className="mr-2 size-4" />
                   <span>More...</span>
                 </DropdownMenuItem>
               </DropdownMenuSubContent>

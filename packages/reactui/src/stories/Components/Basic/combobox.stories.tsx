@@ -1,6 +1,6 @@
 import type {Meta, StoryObj} from '@storybook/react';
 import * as React from 'react';
-import {Check, ChevronsUpDown, MoreHorizontal} from 'lucide-react';
+import { CheckIcon, ChevronsUpDownIcon, MoreHorizontalIcon } from "@c4/icons/lucide-icon";
 import {Button} from '../../../components/ui/Button';
 import {Popover, PopoverContent, PopoverTrigger} from '../../../components/ui/popover';
 import {
@@ -92,7 +92,7 @@ const BasicCombobox = ({
                     className={cn(width, 'justify-between')}
                 >
                     {value ? items.find((item) => item.value === value)?.label : placeholder}
-                    <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50"/>
+                    <ChevronsUpDownIcon className="ml-2 h-4 w-4 shrink-0 opacity-50"/>
                 </Button>
             </PopoverTrigger>
             <PopoverContent className={cn(width, 'p-0')}>
@@ -111,7 +111,7 @@ const BasicCombobox = ({
                                     }}
                                 >
                                     {item.label}
-                                    <Check
+                                    <CheckIcon
                                         className={cn(
                                             'ml-auto h-4 w-4',
                                             value === item.value ? 'opacity-100' : 'opacity-0'
@@ -201,7 +201,7 @@ const DropdownCombobox = ({
             <DropdownMenu open={open} onOpenChange={setOpen}>
                 <DropdownMenuTrigger asChild>
                     <Button variant="ghost" size="sm">
-                        <MoreHorizontal/>
+                        <MoreHorizontalIcon/>
                     </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="w-[200px]">

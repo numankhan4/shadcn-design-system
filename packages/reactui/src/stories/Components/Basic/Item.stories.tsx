@@ -1,12 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import {
-  BadgeCheckIcon,
-  ChevronDownIcon,
-  ChevronRightIcon,
-  Plus,
-  PlusIcon,
-  ShieldAlertIcon,
-} from "lucide-react";
+import { BadgeCheckIcon, ChevronDownIcon, ChevronRightIcon, PlusIcon, ShieldAlertIcon } from "@c4/icons/lucide-icon";
 import * as React from "react";
 
 import { Avatar, AvatarFallback, AvatarImage } from "../../../components/ui/avatar";
@@ -107,8 +100,8 @@ export const Outline: Story = {
           </Button>
         </ItemActions>
       </Item>
-            <Item variant='outline' size="sm" asChild>
-        <a href="#"> 
+      <Item variant='outline' size="sm" asChild>
+        <a href="#">
           <ItemMedia>
             <BadgeCheckIcon className="size-5" />
           </ItemMedia>
@@ -237,7 +230,7 @@ export const WithAvatar: Story = {
             className="rounded-full"
             aria-label="Invite"
           >
-            <Plus />
+            <PlusIcon />
           </Button>
         </ItemActions>
       </Item>

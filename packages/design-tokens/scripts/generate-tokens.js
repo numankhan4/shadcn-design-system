@@ -106,7 +106,7 @@ function generateOutputs({ defaultLight, defaultDark, hcLight, hcDark }) {
     if (dark && Object.keys(dark).length > 0) {
       const darkVars = Object.entries(dark)
         .map(([key, value]) => {
-          // Remove -dark suffix if present
+          // Remove -dark suffix for all dark theme variables
           const keyName = key.replace(/-dark$/, '');
           return `  ${keyName}: ${value};`;
         })
@@ -200,11 +200,17 @@ function generateOutputs({ defaultLight, defaultDark, hcLight, hcDark }) {
   }
 
   // --- NEW: Write theme-variables.json ---
+  // Helper to strip -dark suffix from keys
+  function stripDarkSuffix(obj) {
+    return Object.fromEntries(
+      Object.entries(obj).map(([k, v]) => [k.replace(/-dark$/, ''), v])
+    );
+  }
   const themeVariables = {
     light: filterAndNormalize(defaultLight),
-    dark: filterAndNormalize(defaultDark),
+    dark: stripDarkSuffix(filterAndNormalize(defaultDark)),
     highContrast: filterAndNormalize(hcLight),
-    highContrastDark: filterAndNormalize(hcDark)
+    highContrastDark: stripDarkSuffix(filterAndNormalize(hcDark))
   };
   fs.writeFileSync(
     path.join(__dirname, '../dist/theme-variables.json'),
@@ -416,6 +422,8 @@ function run() {
       if (typeof value === 'object') continue;
       let name = v.name.replace(/^theme\//, '');
       name = normalizeCssVarName(name);
+      // Remove -dark suffix for all dark/highContrastDark tokens
+      name = name.replace(/-dark$/, '');
       tokens[`--${name}`] = value;
     }
     return tokens;

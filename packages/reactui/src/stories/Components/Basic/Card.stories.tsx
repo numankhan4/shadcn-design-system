@@ -7,7 +7,7 @@ import {
     CardContent,
     CardFooter,
 } from "../../../components/ui/card";
-import { StarIcon, TrendingUpIcon, UsersIcon, DollarSignIcon, ActivityIcon } from "lucide-react"
+import { StarIcon, TrendingUpIcon, UsersIcon, DollarSignIcon, ActivityIcon } from "@c4/icons/lucide-icon"
 import { Button } from "../../../components/ui/Button";
 import { Input } from "../../../components/ui/Input"
 import { Label } from "../../../components/ui/label"

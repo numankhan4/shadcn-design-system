@@ -16,6 +16,7 @@
     "utils": "utils"
   },
   "registries": {
-    "@rigidui": "https://rigidui.com/r/{name}.json"
+    "@rigidui": "https://rigidui.com/r/{name}.json",
+    "@reui": "https://reui.io/r/{name}.json"
   }
 }
