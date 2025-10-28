@@ -127,7 +127,15 @@ import {
   InputOTPGroup,
   InputOTPSeparator,
   InputOTPSlot,
-  Calendar
+  Calendar,
+  Table,
+  TableHeader,
+  TableBody,
+  TableFooter,
+  TableHead,
+  TableRow,
+  TableCell,
+  TableCaption,
 } from '@c4/reactui';
 
 
@@ -2107,7 +2115,210 @@ const componentData: ComponentInfo[] = [
       { name: 'Range', props: { defaultValue: [25, 75] } },
       { name: 'Disabled', props: { defaultValue: [50], disabled: true } },
     ]
-  }
+  },
+  {
+    name: 'Table',
+    category: 'Display',
+    description: 'A responsive table component.',
+    component: Table,
+    examples: [
+      {
+        name: 'Invoice Table',
+        props: { className: "border border-secondary rounded-lg shadow w-full" },
+        children: (
+          <div className="w-full max-w-4xl mx-auto p-6">
+            <Table className="border border-secondary rounded-lg shadow w-full">
+              <TableCaption>A list of your recent invoices.</TableCaption>
+              <TableHeader>
+                <TableRow>
+                  <TableHead className="w-[100px]">Invoice</TableHead>
+                  <TableHead>Status</TableHead>
+                  <TableHead>Method</TableHead>
+                  <TableHead className="text-right">Amount</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {[
+                  { invoice: "INV001", paymentStatus: "Paid", totalAmount: "$250.00", paymentMethod: "Credit Card" },
+                  { invoice: "INV002", paymentStatus: "Pending", totalAmount: "$150.00", paymentMethod: "PayPal" },
+                  { invoice: "INV003", paymentStatus: "Unpaid", totalAmount: "$350.00", paymentMethod: "Bank Transfer" },
+                  { invoice: "INV004", paymentStatus: "Paid", totalAmount: "$450.00", paymentMethod: "Credit Card" },
+                  { invoice: "INV005", paymentStatus: "Paid", totalAmount: "$550.00", paymentMethod: "PayPal" },
+                  { invoice: "INV006", paymentStatus: "Pending", totalAmount: "$200.00", paymentMethod: "Bank Transfer" },
+                  { invoice: "INV007", paymentStatus: "Unpaid", totalAmount: "$300.00", paymentMethod: "Credit Card" },
+                ].map((invoice) => (
+                  <TableRow key={invoice.invoice}>
+                    <TableCell className="font-medium">{invoice.invoice}</TableCell>
+                    <TableCell>{invoice.paymentStatus}</TableCell>
+                    <TableCell>{invoice.paymentMethod}</TableCell>
+                    <TableCell className="text-right">{invoice.totalAmount}</TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+              <TableFooter>
+                <TableRow>
+                  <TableCell colSpan={3}>Total</TableCell>
+                  <TableCell className="text-right">$2,500.00</TableCell>
+                </TableRow>
+              </TableFooter>
+            </Table>
+          </div>
+        )
+      },
+      {
+        name: 'User Management Table',
+        props: {},
+        children: (
+          <Table>
+            <TableCaption>User management dashboard.</TableCaption>
+            <TableHeader>
+              <TableRow>
+                <TableHead>User</TableHead>
+                <TableHead>Email</TableHead>
+                <TableHead>Status</TableHead>
+                <TableHead>Role</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              <TableRow>
+                <TableCell className="font-medium">Jane Doe</TableCell>
+                <TableCell>jane@example.com</TableCell>
+                <TableCell>
+                  <Badge variant="default">Active</Badge>
+                </TableCell>
+                <TableCell>Admin</TableCell>
+              </TableRow>
+              <TableRow>
+                <TableCell className="font-medium">John Smith</TableCell>
+                <TableCell>john@example.com</TableCell>
+                <TableCell>
+                  <Badge variant="secondary">Inactive</Badge>
+                </TableCell>
+                <TableCell>User</TableCell>
+              </TableRow>
+            </TableBody>
+          </Table>
+        )
+      },
+      {
+        name: 'Responsive Orders Table',
+        props: {},
+        children: (
+          <div className="w-full max-w-4xl mx-auto p-6">
+            {/* Desktop Table */}
+            <div className="hidden md:block">
+              <Table>
+                <TableCaption>Recent orders from your store.</TableCaption>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead className="w-[100px]">Order</TableHead>
+                    <TableHead>Customer</TableHead>
+                    <TableHead>Product</TableHead>
+                    <TableHead>Status</TableHead>
+                    <TableHead>Date</TableHead>
+                    <TableHead className="text-right">Amount</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {[
+                    { id: "ORD001", customer: "John Doe", product: "MacBook Pro", status: "Shipped", date: "2024-01-15", amount: "$2,499.00" },
+                    { id: "ORD002", customer: "Sarah Wilson", product: "iPhone 15", status: "Processing", date: "2024-01-16", amount: "$999.00" },
+                    { id: "ORD003", customer: "Mike Johnson", product: "AirPods Pro", status: "Delivered", date: "2024-01-14", amount: "$249.00" },
+                    { id: "ORD004", customer: "Emma Brown", product: "iPad Air", status: "Pending", date: "2024-01-17", amount: "$599.00" },
+                    { id: "ORD005", customer: "David Lee", product: "Apple Watch", status: "Shipped", date: "2024-01-13", amount: "$399.00" },
+                  ].map((order) => (
+                    <TableRow key={order.id}>
+                      <TableCell className="font-medium">{order.id}</TableCell>
+                      <TableCell>{order.customer}</TableCell>
+                      <TableCell>{order.product}</TableCell>
+                      <TableCell>
+                        <Badge variant={
+                          order.status === "Delivered" ? "default"
+                            : order.status === "Shipped" ? "secondary"
+                              : order.status === "Processing" ? "outline"
+                                : order.status === "Pending" ? "destructive"
+                                  : "outline"
+                        }>
+                          {order.status}
+                        </Badge>
+                      </TableCell>
+                      <TableCell>{order.date}</TableCell>
+                      <TableCell className="text-right">{order.amount}</TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </div>
+            {/* Mobile Cards */}
+            <div className="md:hidden space-y-4">
+              {[
+                { id: "ORD001", customer: "John Doe", product: "MacBook Pro", status: "shipped", date: "2024-01-15", amount: "$2,499.00" },
+                { id: "ORD002", customer: "Sarah Wilson", product: "iPhone 15", status: "processing", date: "2024-01-16", amount: "$999.00" },
+                { id: "ORD003", customer: "Mike Johnson", product: "AirPods Pro", status: "delivered", date: "2024-01-14", amount: "$249.00" },
+                { id: "ORD004", customer: "Emma Brown", product: "iPad Air", status: "pending", date: "2024-01-17", amount: "$599.00" },
+                { id: "ORD005", customer: "David Lee", product: "Apple Watch", status: "shipped", date: "2024-01-13", amount: "$399.00" },
+              ].map((order) => (
+                <Card key={order.id}>
+                  <CardHeader className="pb-3">
+                    <CardTitle className="flex items-center justify-between text-base">
+                      <span>{order.id}</span>
+                      <Badge variant={
+                        order.status === "delivered" ? "default"
+                          : order.status === "shipped" ? "secondary"
+                            : order.status === "processing" ? "outline"
+                              : order.status === "pending" ? "destructive"
+                                : "outline"
+                      }>
+                        {order.status}
+                      </Badge>
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-2">
+                    <div className="flex justify-between">
+                      <span className="text-sm text-muted-foreground">Customer</span>
+                      <span className="text-sm font-medium">{order.customer}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-sm text-muted-foreground">Product</span>
+                      <span className="text-sm font-medium">{order.product}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-sm text-muted-foreground">Date</span>
+                      <span className="text-sm font-medium">{order.date}</span>
+                    </div>
+                    <div className="flex justify-between pt-1 border-t">
+                      <span className="text-sm text-muted-foreground">Amount</span>
+                      <span className="text-sm font-semibold">{order.amount}</span>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+        )
+      },
+      {
+        name: 'Empty State Table',
+        props: {},
+        children: (
+          <Table>
+            <TableCaption>No data available.</TableCaption>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Name</TableHead>
+                <TableHead>Email</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              <TableRow>
+                {/* <TableCell colSpan={2} className="text-center text-muted-foreground">No users found.</TableCell> */}
+              </TableRow>
+            </TableBody>
+          </Table>
+        )
+      }
+    ]
+  },
 ];
 
 export function ComponentBrowser() {
