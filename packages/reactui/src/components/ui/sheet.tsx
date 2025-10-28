@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import * as SheetPrimitive from "@radix-ui/react-dialog"
-import { XIcon } from "@c4/icons/lucide-icon"
+import { XIcon } from "@c4/shad-icons"
 
 import { cn } from "../../utils/cn";
 

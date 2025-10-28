@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { BoldIcon, ItalicIcon } from "@c4/icons/lucide-icon";
+import { BoldIcon, ItalicIcon } from "@c4/shad-icons";
 
 import { Toggle } from "../../../components/ui/toggle";
 
