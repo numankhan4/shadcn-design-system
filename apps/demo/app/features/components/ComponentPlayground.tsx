@@ -65,6 +65,8 @@ import {
 import {InteractiveTabs} from "@/app/features/components/InteractiveTabs/InteractiveTabs";
 import {InteractiveRadioGroup} from "@/app/features/components/InteractiveRadioGroup/InteractiveRadioGroup";
 import {InteractivePagination} from "@/app/features/components/InteractivePagination/InteractivePagination";
+import {InteractiveTable} from "@/app/features/components/InteractiveTable/InteractiveTable";
+import {generateTableCode} from "@/app/features/components/InteractiveTable/generateTableCode";
 
 const DynamicInteractiveCombobox = dynamic(
     () => import('./InteractiveCombobox/InteractiveCombobox').then(mod => ({default: mod.InteractiveCombobox})),
@@ -1238,6 +1240,12 @@ export function ComponentPlayground() {
                                         className={propValues.className}
                                     />
                                 }
+                                {selectedConfig?.name === "Table" &&
+                                    <InteractiveTable
+                                        className={propValues.className}
+                                        variant={propValues.variant}
+                                    />
+                                }
                             </div>
                         </div>
                     </div>
@@ -1443,6 +1451,16 @@ export function ComponentPlayground() {
                                     disabled: propValues.disabled,
                                     weekStartsOn: parseInt(propValues.weekStartsOn) as 0 | 1 | 2 | 3 | 4 | 5 | 6,
                                     className: propValues.className
+                                })}
+                                title={`${selectedConfig.name} Component`}
+                                showCopy={true}
+                            />
+                        }
+                        {
+                            selectedConfig.name === "Table" && <CodeBlock
+                                code={generateTableCode({
+                                    className: propValues.className,
+                                    variant: propValues.variant
                                 })}
                                 title={`${selectedConfig.name} Component`}
                                 showCopy={true}
