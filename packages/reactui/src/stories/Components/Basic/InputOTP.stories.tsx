@@ -13,6 +13,8 @@ import {
 import { z } from "zod"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Button } from '../../../components/ui/Button';
+import { useId } from 'react';
+import { Label } from '../../../components/ui/label'
 
 import {
   Form,
@@ -270,6 +272,33 @@ export const OTPForm: Story = {
           </form>
         </Form>
       </>
+    );
+  },
+};
+
+
+export const InputOTPResend: Story = {
+
+  render: (args) => {
+    const id = useId()
+    return (
+     <div className='space-y-3'>
+      <Label htmlFor={id}>Input OTP with resend</Label>
+      <InputOTP id={id} maxLength={4}>
+        <InputOTPGroup>
+          <InputOTPSlot index={0} />
+          <InputOTPSlot index={1} />
+          <InputOTPSlot index={2} />
+          <InputOTPSlot index={3} />
+        </InputOTPGroup>
+      </InputOTP>
+      <p className='text-muted-foreground text-xs'>
+        Didn&apos;t get the code?{' '}
+        <a onClick={()=>alert("OTP sent again")} className='text-primary hover:underline'>
+          Resend code
+        </a>
+      </p>
+    </div>
     );
   },
 };
