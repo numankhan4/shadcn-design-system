@@ -1,21 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import {
-    AlertTriangleIcon,
-  ArrowLeftIcon,
-  ArrowRightIcon,
-  AudioLinesIcon,
-  BotIcon,
-  CheckIcon,
-  ChevronDownIcon,
-  CopyIcon,
-  MoreHorizontalIcon,
-  PlusIcon,
-  SearchIcon,
-  ShareIcon,
-  TrashIcon,
-  UserRoundXIcon,
-  VolumeOffIcon,
-} from "lucide-react";
+import { AlertTriangleIcon, ArrowLeftIcon, ArrowRightIcon, AudioLinesIcon, BotIcon, CheckIcon, ChevronDownIcon, CopyIcon, MoreHorizontalIcon, PlusIcon, SearchIcon, ShareIcon, TrashIcon, UserRoundXIcon, VolumeOffIcon } from "@c4/icons/lucide-icon";
 import * as React from "react";
 
 import { Button } from '../../../components/ui/Button';
@@ -102,9 +86,9 @@ type Story = StoryObj<typeof ButtonGroup>;
 export const Default: Story = {
   render: (args) => (
     <ButtonGroup {...args}>
-      <Button variant="outline">Copy</Button>
-      <Button variant="outline">Paste</Button>
-      <Button variant="outline">Cut</Button>
+      <Button variant="outline">CopyIcon</Button>
+      <Button variant="outline">PasteIcon</Button>
+      <Button variant="outline">CutIcon</Button>
     </ButtonGroup>
   ),
 };
@@ -248,7 +232,7 @@ export const WithInput: Story = {
       <Button variant="outline" aria-label="Search">
         <SearchIcon />
       </Button>
-    </ButtonGroup>
+  </ButtonGroup>
   ),
 };
 
@@ -307,7 +291,7 @@ export const WithInputGroup: Story = {
 export const WithDropdownMenu: Story = {
   render: () => (
     <ButtonGroup>
-      <Button variant="outline">Follow</Button>
+      <Button variant="outline">FollowIcon</Button>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button variant="outline" className="!pl-2">
@@ -394,7 +378,7 @@ export const WithPopover: Story = {
               placeholder="Describe your task in natural language."
               className="mb-4 resize-none"
             />
-            <p className="font-medium">Start a new task with Copilot</p>
+            <p className="font-medium">Start a new task with CopilotIcon</p>
             <p className="text-muted-foreground">
               Describe your task in natural language. Copilot will work in the
               background and open a pull request for your review.

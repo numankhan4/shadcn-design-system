@@ -1,14 +1,11 @@
 import './index.css';
 export * from './components';
 export * from './theme';
-export { ThemeProvider } from "./theme";
+export { ThemeProvider } from "./lib/theme-provider";
 export { cn } from "./utils/cn";
 
 // Extended Components
 export * from './components/extended';
-
-// Hooks
-export * from './hooks';
 
 // Types
 export * from './types';
