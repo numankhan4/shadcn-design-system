@@ -6,7 +6,7 @@ import {
     CollapsibleContent,
     CollapsibleTrigger,
 } from "../../../components/ui/collapsible"
-import { ChevronRightIcon, SettingsIcon, UsersIcon } from "@c4/icons/lucide-icon"
+import { ChevronRightIcon, SettingsIcon, UsersIcon } from "@c4/shad-icons"
 import { useState } from "react"
 interface AccordianStoryProps {
     type: string,

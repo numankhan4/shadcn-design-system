@@ -1,5 +1,5 @@
 import * as React from "react"
-import { ChevronLeftIcon, ChevronRightIcon, MoreHorizontalIcon } from "@c4/icons/lucide-icon"
+import { ChevronLeftIcon, ChevronRightIcon, MoreHorizontalIcon } from "@c4/shad-icons"
 
 import { cn } from "../../utils/cn";
 import { Button, buttonVariants } from "./Button";

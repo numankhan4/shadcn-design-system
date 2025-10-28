@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react';
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "../../../components/ui/tabs";
-import { UserIcon, LockIcon, BellIcon, ListCollapseIcon, ReceiptTextIcon, ShieldCheckIcon } from "@c4/icons/lucide-icon";
+import { UserIcon, LockIcon, BellIcon, ListCollapseIcon, ReceiptTextIcon, ShieldCheckIcon } from "@c4/shad-icons";
 
 /**
  * A set of layered sections of content—known as tab panels—that are displayed

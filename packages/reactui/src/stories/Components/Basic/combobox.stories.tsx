@@ -1,6 +1,6 @@
 import type {Meta, StoryObj} from '@storybook/react';
 import * as React from 'react';
-import { CheckIcon, ChevronsUpDownIcon, MoreHorizontalIcon } from "@c4/icons/lucide-icon";
+import { CheckIcon, ChevronsUpDownIcon, MoreHorizontalIcon } from "@c4/shad-icons";
 import {Button} from '../../../components/ui/Button';
 import {Popover, PopoverContent, PopoverTrigger} from '../../../components/ui/popover';
 import {

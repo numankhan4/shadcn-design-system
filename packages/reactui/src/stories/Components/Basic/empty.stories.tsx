@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { BellIcon, CloudIcon, PlusIcon, RefreshCcwIcon, SearchIcon } from "@c4/icons/lucide-icon";
+import { BellIcon, CloudIcon, PlusIcon, RefreshCcwIcon, SearchIcon } from "@c4/shad-icons";
 
 import { Avatar, AvatarFallback, AvatarImage } from "../../../components/ui/avatar";
 import { Button } from "../../../components/ui/Button";

@@ -15,7 +15,7 @@ import {createExtendedComponent, extractVariants} from "../../utils/extend-compo
 import {cn} from "../../utils/cn";
 import {Label} from "../ui/label";
 import {Button} from "../ui/Button";
-import {CheckIcon, EyeIcon, EyeOffIcon, XIcon} from "@c4/icons/lucide-icon";
+import {CheckIcon, EyeIcon, EyeOffIcon, XIcon} from "@c4/shad-icons";
 
 // ============================================================================
 // Variants
