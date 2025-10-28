@@ -49,6 +49,7 @@ const meta: Meta<typeof ButtonGroup> = {
   parameters: {
     layout: 'centered',
     docs: {
+      disable: true,
       description: {
         component: 'A container that groups related buttons together with consistent styling.'
       }
@@ -63,7 +64,7 @@ const meta: Meta<typeof ButtonGroup> = {
       threshold: 0.01, // Allow 1% visual difference
     },
   },
-  tags: ['autodocs'],
+  tags: ['!autodocs', '!dev'],
   argTypes: {
     orientation: {
       control: "select",

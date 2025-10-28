@@ -16,7 +16,13 @@ import {
 const meta = {
   title: "Components/Basic/HoverCard",
   component: HoverCard,
-  tags: ["autodocs"],
+  tags: ['!autodocs', '!dev'],
+  parameters: {
+    layout: "centered",
+    docs: {
+      disable: true,
+    },
+  },
   argTypes: {
     openDelay: {
       control: 'number',
@@ -40,9 +46,6 @@ const meta = {
       </HoverCardContent>
     </HoverCard>
   ),
-  parameters: {
-    layout: "centered",
-  },
 } satisfies Meta<typeof HoverCard>;
 
 

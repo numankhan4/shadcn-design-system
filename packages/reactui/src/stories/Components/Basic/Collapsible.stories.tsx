@@ -26,6 +26,7 @@ const meta: Meta<CollapsiblePlaygroundProps> = {
   parameters: {
     layout: 'centered',
     docs: {
+      disable: true,
       description: {
         component: 'An interactive component which expands/collapses a panel. Built on Radix UI Collapsible primitive with smooth animations and TypeScript support.'
       }
@@ -40,7 +41,7 @@ const meta: Meta<CollapsiblePlaygroundProps> = {
       threshold: 0.01, // Allow 1% visual difference
     },
   },
-  tags: ['autodocs'],
+  tags: ['!autodocs', '!dev'],
   argTypes: {
     defaultOpen: {
       control: 'boolean',

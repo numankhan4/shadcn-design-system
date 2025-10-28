@@ -27,6 +27,7 @@ const meta: Meta<BreadcrumbPlaygroundProps> = {
   parameters: {
     layout: 'centered',
     docs: {
+      disable: true,
       description: {
         component: 'Displays the path to the current resource using a hierarchy of links. Built on Radix UI Slot primitive with framework flexibility and TypeScript autocompletion.'
       }
@@ -41,7 +42,7 @@ const meta: Meta<BreadcrumbPlaygroundProps> = {
       threshold: 0.01, // Allow 1% visual difference
     },
   },
-  tags: ['autodocs'],
+  tags: ['!autodocs', '!dev'],
   argTypes: {
     showHome: {
       control: 'boolean',

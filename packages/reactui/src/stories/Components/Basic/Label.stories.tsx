@@ -7,10 +7,11 @@ import { Textarea } from "../../../components/ui/textarea";
 const meta: Meta<typeof Label> = {
 	title: "Components/Basic/Label",
 	component: Label,
-	tags: ["autodocs"],
+	tags: ['!autodocs', '!dev'],
 	 parameters: {
     layout: 'centered',
     docs: {
+      disable: true,
       description: {
         component: 'Renders an accessible label associated with controls.'
       }

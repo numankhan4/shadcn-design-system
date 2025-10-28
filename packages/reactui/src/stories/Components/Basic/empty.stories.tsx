@@ -24,9 +24,12 @@ import { Kbd } from "../../../components/ui/kbd";
 const meta: Meta<typeof Empty> = {
   title: "Components/Basic/Empty",
   component: Empty,
-  tags: ["autodocs"],
+  tags: ['!autodocs', '!dev'],
   parameters: {
     layout: "centered",
+    docs: {
+      disable: true,
+    },
   },
 } satisfies Meta<typeof Empty>;
 

@@ -22,9 +22,12 @@ import {
 const meta: Meta<typeof Kbd> = {
   title: "Components/Basic/Kbd",
   component: Kbd,
-  tags: ["autodocs"],
+  tags: ['!autodocs', '!dev'],
   parameters: {
     layout: "centered",
+    docs: {
+      disable: true,
+    },
   },
 } satisfies Meta<typeof Kbd>;
 

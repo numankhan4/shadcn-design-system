@@ -32,7 +32,7 @@ import { Textarea } from "../../../components/ui/textarea";
 const meta: Meta<typeof Field> = {
   title: "Components/Basic/Field",
   component: Field,
-  tags: ["autodocs"],
+  tags: ['!autodocs', '!dev'],
   argTypes: {
     orientation: {
       control: "select",
@@ -41,6 +41,9 @@ const meta: Meta<typeof Field> = {
   },
   parameters: {
     layout: "centered",
+    docs: {
+      disable: true,
+    },
   },
   args: {
     orientation: "vertical",

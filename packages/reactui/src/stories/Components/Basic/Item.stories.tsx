@@ -28,7 +28,7 @@ import {
 const meta: Meta<typeof Item> = {
   title: "Components/Basic/Item",
   component: Item,
-  tags: ["autodocs"],
+  tags: ['!autodocs', '!dev'],
   argTypes: {
     variant: {
       control: "select",
@@ -41,6 +41,9 @@ const meta: Meta<typeof Item> = {
   },
   parameters: {
     layout: "centered",
+    docs: {
+      disable: true,
+    },
   },
   args: {
     variant: "default",
