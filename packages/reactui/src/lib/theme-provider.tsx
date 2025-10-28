@@ -14,10 +14,11 @@ import {
 import { Sun, Moon, Monitor } from '@c4/icons/react/components';
 
 
+type ThemeName = "light" | "dark" | "contrast" | "highContrast" | "highContrastDark";
 interface ThemeContextType {
-  currentTheme: "light" | "dark";
-  setTheme: (theme: "light" | "dark") => void;
-  availableThemes: ("light" | "dark")[];
+  currentTheme: ThemeName;
+  setTheme: (theme: ThemeName) => void;
+  availableThemes: ThemeName[];
   switcherVariant: 'select' | 'button';
 }
 
@@ -25,7 +26,7 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 interface ThemeProviderProps {
   children: React.ReactNode;
-  defaultTheme?: "light" | "dark";
+  defaultTheme?: ThemeName;
   storageKey?: string;
   /** Choose switcher type for ThemeSwitcher component */
   switcherVariant?: 'select' | 'button';
@@ -47,56 +48,64 @@ export function ThemeProvider({
   storageKey = 'i2c-dsm-theme',
   switcherVariant = 'select'
 }: ThemeProviderProps) {
-  const [currentTheme, setCurrentTheme] = useState<"light" | "dark">(defaultTheme);
+  const [currentTheme, setCurrentTheme] = useState<ThemeName>(defaultTheme);
+  const [hydrated, setHydrated] = useState(false);
 
-  // Load theme from localStorage on mount
   useEffect(() => {
+    setHydrated(true);
     try {
-      const savedTheme = localStorage.getItem(storageKey) as "light" | "dark";
+      const savedTheme = localStorage.getItem(storageKey) as ThemeName;
       if (savedTheme && tokens[savedTheme]) {
         setCurrentTheme(savedTheme);
       }
     } catch (error) {
-      // localStorage not available, use default
       console.warn('Theme persistence not available:', error);
     }
   }, [storageKey]);
 
-  // Apply theme when it changes
   useEffect(() => {
-    // Set CSS variables for the selected theme
+    if (!hydrated) return;
     const themeVars = tokens[currentTheme];
-    Object.entries(themeVars).forEach(([key, value]) => {
-      document.documentElement.style.setProperty(key, value as string);
-    });
-    // Update data-theme attribute and Tailwind mode class
+    if (themeVars && typeof themeVars === 'object') {
+      Object.entries(themeVars).forEach(([key, value]) => {
+        document.documentElement.style.setProperty(key, value as string);
+      });
+    }
     if (typeof document !== 'undefined') {
       const root = document.documentElement;
       root.setAttribute('data-theme', currentTheme);
-      // Remove all theme classes, add current
+      // Remove all theme classes
       Object.keys(tokens).forEach((theme) => {
         root.classList.remove(theme);
       });
+      // Add class for current theme
       root.classList.add(currentTheme);
+      // Add 'dark' class for dark, highContrastDark
+      if (currentTheme === 'dark' || currentTheme === 'highContrastDark') {
+        root.classList.add('dark');
+      } else {
+        root.classList.remove('dark');
+      }
     }
-    // Save to localStorage
     try {
       localStorage.setItem(storageKey, currentTheme);
     } catch (error) {
       // localStorage not available, continue without persistence
     }
-  }, [currentTheme, storageKey]);
+  }, [currentTheme, storageKey, hydrated]);
 
-  const setTheme = (theme: "light" | "dark") => {
+  const setTheme = (theme: ThemeName) => {
     setCurrentTheme(theme);
   };
 
   const value: ThemeContextType = {
     currentTheme,
     setTheme,
-    availableThemes: Object.keys(tokens) as ("light" | "dark")[],
+    availableThemes: Object.keys(tokens) as ThemeName[],
     switcherVariant,
   };
+
+  if (!hydrated) return null;
 
   return (
     <ThemeContext.Provider value={value}>

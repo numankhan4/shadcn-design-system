@@ -13,4 +13,7 @@
 // Button
 export {ButtonAsync} from "./button-async"
 export {InputPassword} from "./input-password"
+
+// Phone Input
+export { PhoneInput } from "./PhoneInput"
 export {AvatarExtended} from "./avatarextended"

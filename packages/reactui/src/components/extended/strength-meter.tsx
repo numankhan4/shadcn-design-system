@@ -1,6 +1,6 @@
 import * as React from "react"
 import { cn } from "../../utils/cn";
-import { Eye, EyeOff, Check, X, RefreshCw } from "lucide-react"
+import { EyeIcon, EyeOffIcon, CheckIcon, XIcon, RefreshCwIcon } from "@c4/icons/lucide-icon"
 import { Input } from "../ui/Input"
 
 export type StrengthLevel = "empty" | "weak" | "fair" | "good" | "strong"
@@ -281,7 +281,7 @@ export function PasswordStrengthMeter({
               aria-label="Generate strong password"
               title="Generate strong password"
             >
-              <RefreshCw className="h-4 w-4" />
+              <RefreshCwIcon className="h-4 w-4" />
             </button>
           )}
           {showPasswordToggle && (
@@ -291,9 +291,9 @@ export function PasswordStrengthMeter({
               aria-label={showPassword ? "Hide password" : "Show password"}
             >
               {showPassword ? (
-                <EyeOff className="h-4 w-4" />
+                <EyeOffIcon className="h-4 w-4" />
               ) : (
-                <Eye className="h-4 w-4" />
+                <EyeIcon className="h-4 w-4" />
               )}
             </button>
           )}
@@ -339,7 +339,7 @@ export function PasswordStrengthMeter({
           {enableAutoGenerate && (
             <div className="flex items-center justify-between p-3 bg-blue-50 dark:bg-blue-950/30 rounded-lg border border-blue-200 dark:border-blue-800 gap-4">
               <div className="flex items-center gap-2">
-                <RefreshCw className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+                <RefreshCwIcon className="h-4 w-4 text-blue-600 dark:text-blue-400" />
                 <span className="text-sm font-medium text-blue-800 dark:text-blue-200">
                   Auto-generate strong password
                 </span>
@@ -365,9 +365,9 @@ export function PasswordStrengthMeter({
                     className={cn(appliedTheme.requirementItem)}
                   >
                     {passed ? (
-                      <Check className={cn(appliedTheme.requirementIcon, "text-emerald-500 dark:text-emerald-400")} />
+                      <CheckIcon className={cn(appliedTheme.requirementIcon, "text-emerald-500 dark:text-emerald-400")} />
                     ) : (
-                      <X className={cn(appliedTheme.requirementIcon, "text-muted-foreground")} />
+                      <XIcon className={cn(appliedTheme.requirementIcon, "text-muted-foreground")} />
                     )}
                     <span className={cn(
                       appliedTheme.requirementText,

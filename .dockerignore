@@ -51,7 +51,6 @@ coverage
 
 # Version control
 .git
-.gitignore
 .gitattributes
 .github
 
@@ -78,10 +77,10 @@ Thumbs.db
 desktop.ini
 
 # Documentation (build time only)
-*.md
-!README.md
 docs
 **/.storybook/docs
+*.md
+!README.md
 
 # Deployment configs (not needed in container)
 deployment
@@ -133,3 +132,8 @@ chromatic-build-*
 playwright-report
 test-results
 
+# ✅ Keep these files (needed for Docker build)
+!Dockerfile
+!turbo.json
+!pnpm-lock.yaml
+!package.json
