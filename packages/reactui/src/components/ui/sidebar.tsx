@@ -686,7 +686,7 @@ function SidebarMenuSubButton({
         "data-[active=true]:bg-sidebar-accent data-[active=true]:text-sidebar-accent-foreground",
         size === "sm" && "text-xs",
         size === "md" && "text-sm",
-  // Removed 'group-data-[collapsible=icon]:hidden' so icons are always visible when collapsed
+        "group-data-[collapsible=icon]:hidden",
         className
       )}
       {...props}
