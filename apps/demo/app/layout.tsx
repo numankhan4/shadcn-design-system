@@ -1,6 +1,6 @@
 import './globals.css';
-import { MainNavigation } from '../src/shared/components';
-import { ThemeProviderClient } from '../src/shared/components/ThemeProviderClient';
+import { MainNavigation } from './ui';
+import { ThemeProviderClient } from './ui/ThemeProviderClient';
 
 export const metadata = {
   title: 'C4 Design System Demo',
