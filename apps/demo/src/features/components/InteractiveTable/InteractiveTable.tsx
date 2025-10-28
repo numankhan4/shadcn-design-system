@@ -1,0 +1,205 @@
+'use client';
+
+import {
+  Table,
+  TableHeader,
+  TableBody,
+  TableFooter,
+  TableHead,
+  TableRow,
+  TableCell,
+  TableCaption,
+} from '@c4/reactui';
+import { Badge } from '@c4/reactui';
+import { Card, CardContent, CardHeader, CardTitle } from '@c4/reactui';
+
+interface InteractiveTableProps {
+  variant?: 'invoice' | 'user' | 'orders' | 'empty';
+  className?: string;
+}
+
+export const InteractiveTable = ({
+  variant = 'invoice',
+  className = 'w-full',
+}: InteractiveTableProps) => {
+  if (variant === 'invoice') {
+    const invoices = [
+      { invoice: "INV001", paymentStatus: "Paid", totalAmount: "$250.00", paymentMethod: "Credit Card" },
+      { invoice: "INV002", paymentStatus: "Pending", totalAmount: "$150.00", paymentMethod: "PayPal" },
+      { invoice: "INV003", paymentStatus: "Unpaid", totalAmount: "$350.00", paymentMethod: "Bank Transfer" },
+      { invoice: "INV004", paymentStatus: "Paid", totalAmount: "$450.00", paymentMethod: "Credit Card" },
+      { invoice: "INV005", paymentStatus: "Paid", totalAmount: "$550.00", paymentMethod: "PayPal" },
+      { invoice: "INV006", paymentStatus: "Pending", totalAmount: "$200.00", paymentMethod: "Bank Transfer" },
+      { invoice: "INV007", paymentStatus: "Unpaid", totalAmount: "$300.00", paymentMethod: "Credit Card" },
+    ];
+    return (
+      <div className="w-full max-w-4xl mx-auto p-6">
+        <Table className={className}>
+          <TableCaption>A list of your recent invoices.</TableCaption>
+          <TableHeader>
+            <TableRow>
+              <TableHead className="w-[100px]">Invoice</TableHead>
+              <TableHead>Status</TableHead>
+              <TableHead>Method</TableHead>
+              <TableHead className="text-right">Amount</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {invoices.map((invoice) => (
+              <TableRow key={invoice.invoice}>
+                <TableCell className="font-medium">{invoice.invoice}</TableCell>
+                <TableCell>{invoice.paymentStatus}</TableCell>
+                <TableCell>{invoice.paymentMethod}</TableCell>
+                <TableCell className="text-right">{invoice.totalAmount}</TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+          <TableFooter>
+            <TableRow>
+              <TableCell colSpan={3}>Total</TableCell>
+              <TableCell className="text-right">$2,500.00</TableCell>
+            </TableRow>
+          </TableFooter>
+        </Table>
+      </div>
+    );
+  }
+
+  if (variant === 'user') {
+    return (
+      <Table className={className}>
+        <TableCaption>User management dashboard.</TableCaption>
+        <TableHeader>
+          <TableRow>
+            <TableHead>User</TableHead>
+            <TableHead>Email</TableHead>
+            <TableHead>Status</TableHead>
+            <TableHead>Role</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          <TableRow>
+            <TableCell className="font-medium">Jane Doe</TableCell>
+            <TableCell>jane@example.com</TableCell>
+            <TableCell>
+              <Badge variant="default">Active</Badge>
+            </TableCell>
+            <TableCell>Admin</TableCell>
+          </TableRow>
+          <TableRow>
+            <TableCell className="font-medium">John Smith</TableCell>
+            <TableCell>john@example.com</TableCell>
+            <TableCell>
+              <Badge variant="secondary">Inactive</Badge>
+            </TableCell>
+            <TableCell>User</TableCell>
+          </TableRow>
+        </TableBody>
+      </Table>
+    );
+  }
+
+  if (variant === 'orders') {
+    const orders = [
+      { id: "ORD001", customer: "John Doe", product: "MacBook Pro", status: "shipped", date: "2024-01-15", amount: "$2,499.00" },
+      { id: "ORD002", customer: "Sarah Wilson", product: "iPhone 15", status: "processing", date: "2024-01-16", amount: "$999.00" },
+      { id: "ORD003", customer: "Mike Johnson", product: "AirPods Pro", status: "delivered", date: "2024-01-14", amount: "$249.00" },
+      { id: "ORD004", customer: "Emma Brown", product: "iPad Air", status: "pending", date: "2024-01-17", amount: "$599.00" },
+      { id: "ORD005", customer: "David Lee", product: "Apple Watch", status: "shipped", date: "2024-01-13", amount: "$399.00" },
+    ];
+    function getStatusBadgeVariant(status: string) {
+      switch (status) {
+        case "delivered": return "default";
+        case "shipped": return "secondary";
+        case "processing": return "outline";
+        case "pending": return "destructive";
+        default: return "outline";
+      }
+    }
+    return (
+      <div className="w-full max-w-4xl mx-auto p-6">
+        <div className="hidden md:block">
+          <Table className={className}>
+            <TableCaption>Recent orders from your store.</TableCaption>
+            <TableHeader>
+              <TableRow>
+                <TableHead className="w-[100px]">Order</TableHead>
+                <TableHead>Customer</TableHead>
+                <TableHead>Product</TableHead>
+                <TableHead>Status</TableHead>
+                <TableHead>Date</TableHead>
+                <TableHead className="text-right">Amount</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {orders.map((order) => (
+                <TableRow key={order.id}>
+                  <TableCell className="font-medium">{order.id}</TableCell>
+                  <TableCell>{order.customer}</TableCell>
+                  <TableCell>{order.product}</TableCell>
+                  <TableCell>
+                    <Badge variant={getStatusBadgeVariant(order.status)}>
+                      {order.status}
+                    </Badge>
+                  </TableCell>
+                  <TableCell>{order.date}</TableCell>
+                  <TableCell className="text-right">{order.amount}</TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </div>
+        <div className="md:hidden space-y-4">
+          {orders.map((order) => (
+            <Card key={order.id}>
+              <CardHeader className="pb-3">
+                <CardTitle className="flex items-center justify-between text-base">
+                  <span>{order.id}</span>
+                  <Badge variant={getStatusBadgeVariant(order.status)}>
+                    {order.status}
+                  </Badge>
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-2">
+                <div className="flex justify-between">
+                  <span className="text-sm text-muted-foreground">Customer</span>
+                  <span className="text-sm font-medium">{order.customer}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-sm text-muted-foreground">Product</span>
+                  <span className="text-sm font-medium">{order.product}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-sm text-muted-foreground">Date</span>
+                  <span className="text-sm font-medium">{order.date}</span>
+                </div>
+                <div className="flex justify-between pt-1 border-t">
+                  <span className="text-sm text-muted-foreground">Amount</span>
+                  <span className="text-sm font-semibold">{order.amount}</span>
+                </div>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  // Empty state
+  return (
+    <Table className={className}>
+      <TableCaption>No data available.</TableCaption>
+      <TableHeader>
+        <TableRow>
+          <TableHead>Name</TableHead>
+          <TableHead>Email</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        <TableRow>
+          <TableCell colSpan={2} className="text-center text-muted-foreground">No users found.</TableCell>
+        </TableRow>
+      </TableBody>
+    </Table>
+  );
+};
