@@ -14,7 +14,8 @@ import {
   Card,
   Pagination,
   RadioGroup,
-  Tabs
+  Tabs,
+  Table,
 } from '@c4/reactui';
 import { CodeBlock } from '../../shared/components';
 import { generateComponentCode } from '../../shared/utils/helpers';
@@ -56,6 +57,8 @@ import { InteractiveRadioGroup } from './InteractiveRadioGroup/InteractiveRadioG
 import { generateRadioGroupCode } from './InteractiveRadioGroup/generateRadioGroupCode';
 import { InteractiveTabs } from './InteractiveTabs/InteractiveTabs';
 import { generateTabsCode } from './InteractiveTabs/generateTabsCode';
+import { InteractiveTable } from './InteractiveTable/InteractiveTable';
+import { generateTableCode } from './InteractiveTable/generateTableCode';
 import dynamic from 'next/dynamic';
 
 // Dynamically import InteractiveCombobox to avoid SSR issues
@@ -919,6 +922,20 @@ const playgroundConfigs: PlaygroundConfig[] = [
       }
     ]
   },
+  {
+  name: 'Table',
+  component: Table,
+  children: false,
+  props: [
+    {
+      name: 'className',
+      type: 'string',
+      defaultValue: 'w-full',
+      description: 'Custom Tailwind classes for Table container'
+    }
+    // You can add more props if your Table supports them
+  ]
+},
 ];
 
 export function ComponentPlayground() {
@@ -1075,7 +1092,7 @@ export function ComponentPlayground() {
             <div className="border border-gray-200 dark:border-gray-700 rounded-lg p-8 bg-white dark:bg-gray-800">
               <div className="flex items-center justify-center">
                 {
-                  selectedConfig?.name !== "InputOTP" && selectedConfig?.name !== "AlertDialog" && selectedConfig?.name !== "Avatar" && selectedConfig?.name !== "AvatarGroup" && selectedConfig?.name !== "Accordion" && selectedConfig?.name !== "DropdownMenu" && selectedConfig?.name !== "Checkbox" && selectedConfig?.name !== "ContextMenu" && selectedConfig?.name !== "Badge" && selectedConfig?.name !== "Card" && selectedConfig?.name !== "Select" && selectedConfig?.name !== "Dialog" && selectedConfig?.name !== "Calendar" && selectedConfig?.name !== "Textarea" && selectedConfig?.name !== "Combobox" && selectedConfig?.name !== "Menubar" && selectedConfig?.name !== "Pagination" && selectedConfig?.name !== "Spinner" && selectedConfig?.name !== "RadioGroup" && selectedConfig?.name !== "Tabs" &&
+                  selectedConfig?.name !== "InputOTP" && selectedConfig?.name !== "AlertDialog" && selectedConfig?.name !== "Avatar" && selectedConfig?.name !== "AvatarGroup" && selectedConfig?.name !== "Accordion" && selectedConfig?.name !== "DropdownMenu" && selectedConfig?.name !== "Checkbox" && selectedConfig?.name !== "ContextMenu" && selectedConfig?.name !== "Badge" && selectedConfig?.name !== "Card" && selectedConfig?.name !== "Select" && selectedConfig?.name !== "Dialog" && selectedConfig?.name !== "Calendar" && selectedConfig?.name !== "Textarea" && selectedConfig?.name !== "Combobox" && selectedConfig?.name !== "Menubar" && selectedConfig?.name !== "Pagination" && selectedConfig?.name !== "Spinner" && selectedConfig?.name !== "RadioGroup" && selectedConfig?.name !== "Tabs" && selectedConfig?.name !== "Table" &&
                   <Component {...propValues}>
                     {selectedConfig.children && childrenText}
                   </Component>
@@ -1230,6 +1247,12 @@ export function ComponentPlayground() {
                     disabled={propValues.disabled}
                     weekStartsOn={parseInt(propValues.weekStartsOn) as 0 | 1 | 2 | 3 | 4 | 5 | 6}
                     className={propValues.className}
+                  />
+                }
+                {selectedConfig?.name === "Table" &&
+                  <InteractiveTable
+                    className={propValues.className}
+                    variant={propValues.variant}
                   />
                 }
               </div>
@@ -1443,7 +1466,17 @@ export function ComponentPlayground() {
               />
             }
             {
-              selectedConfig.name !== "InputOTP" && selectedConfig.name !== "AlertDialog" && selectedConfig.name !== "Avatar" && selectedConfig.name !== "AvatarGroup" && selectedConfig.name !== "Accordion" && selectedConfig.name !== "DropdownMenu" && selectedConfig.name !== "Checkbox" && selectedConfig.name !== "ContextMenu" && selectedConfig.name !== "Badge" && selectedConfig.name !== "Card" && selectedConfig.name !== "Select" && selectedConfig.name !== "Textarea" && selectedConfig.name !== "Dialog" && selectedConfig.name !== "Calendar" && selectedConfig.name !== "Combobox" && selectedConfig.name !== "Menubar" && selectedConfig.name !== "Pagination" && selectedConfig.name !== "Spinner" && selectedConfig.name !== "RadioGroup" && selectedConfig.name !== "Tabs" &&
+              selectedConfig.name === "Table" && <CodeBlock
+                code={generateTableCode({
+                  className: propValues.className,
+                  variant: propValues.variant
+                })}
+                title={`${selectedConfig.name} Component`}
+                showCopy={true}
+              />
+            }
+            {
+              selectedConfig.name !== "InputOTP" && selectedConfig.name !== "AlertDialog" && selectedConfig.name !== "Avatar" && selectedConfig.name !== "AvatarGroup" && selectedConfig.name !== "Accordion" && selectedConfig.name !== "DropdownMenu" && selectedConfig.name !== "Checkbox" && selectedConfig.name !== "ContextMenu" && selectedConfig.name !== "Badge" && selectedConfig.name !== "Card" && selectedConfig.name !== "Select" && selectedConfig.name !== "Textarea" && selectedConfig.name !== "Dialog" && selectedConfig.name !== "Calendar" && selectedConfig.name !== "Combobox" && selectedConfig.name !== "Menubar" && selectedConfig.name !== "Pagination" && selectedConfig.name !== "Spinner" && selectedConfig.name !== "RadioGroup" && selectedConfig.name !== "Tabs" && selectedConfig.name !== "Table" &&
               <CodeBlock
                 code={selectedConfig.children && childrenText ?
                   `<${selectedConfig.name}${Object.entries(propValues).filter(([_, value]) => value !== undefined && value !== '').map(([key, value]) =>
