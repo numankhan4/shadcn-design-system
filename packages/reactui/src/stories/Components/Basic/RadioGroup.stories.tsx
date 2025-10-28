@@ -6,7 +6,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../..
 import { Label } from "../../../components/ui/label";
 import { Separator } from "../../../components/ui/separator";
 import { Badge } from "../../../components/ui/badge";
-import { AlertCircle, CreditCard, Wallet, Apple, CheckCircle } from "lucide-react";
+import { AlertCircleIcon, CreditCardIcon, WalletIcon, AppleIcon, CheckCircleIcon } from "@c4/icons/lucide-icon";
 
 interface RadioGroupPlaygroundProps {
   orientation: 'vertical' | 'horizontal';
@@ -500,7 +500,7 @@ export const FormWithValidation: Story = {
               </RadioGroup>
               {errors.length > 0 && (
                 <div className="flex items-center space-x-2 text-sm text-red-600">
-                  <AlertCircle className="size-4" />
+                  <AlertCircleIcon className="size-4" />
                   <span>{errors[0]}</span>
                 </div>
               )}
@@ -601,7 +601,7 @@ export const CardStyleSelection: Story = {
                   <ul className="space-y-2">
                     {planOption.features.map((feature, index) => (
                       <li key={index} className="flex items-center space-x-2 text-sm">
-                        <CheckCircle className="size-4 text-green-600" />
+                        <CheckCircleIcon className="size-4 text-green-600" />
                         <span>{feature}</span>
                       </li>
                     ))}
@@ -639,19 +639,19 @@ export const PaymentMethodSelection: Story = {
         value: 'card',
         name: 'Credit Card',
         description: 'Pay with your credit or debit card',
-        icon: CreditCard,
+        icon: CreditCardIcon,
       },
       {
         value: 'paypal',
         name: 'PayPal',
         description: 'Pay with your PayPal account',
-        icon: Wallet,
+        icon: WalletIcon,
       },
       {
         value: 'apple',
         name: 'Apple Pay',
         description: 'Pay with Touch ID or Face ID',
-        icon: Apple,
+        icon: AppleIcon,
       },
     ];
 
