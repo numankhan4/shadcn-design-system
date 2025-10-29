@@ -81,7 +81,7 @@ export default function HomePage() {
       description: 'Comprehensive icon system with search, categories, and usage examples.',
       href: '/icons',
       icon: <Star className="w-5 h-5" />,
-      badge: '990+ Icons',
+      badge: '1800+ Icons',
       features: [
         'Searchable icon library',
         'Multiple variants',
