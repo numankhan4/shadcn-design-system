@@ -6,7 +6,7 @@ import {Button} from '../../../../components/ui/Button';
 import {Card, CardContent} from '../../../../components/ui/card';
 import {Progress} from '../../../../components/ui/progress';
 import {Sortable, SortableItem, SortableItemHandle} from '../../../../components/ui/sortable';
-import {CircleX, CloudUpload, GripVertical, ImageIcon, TriangleAlert, XIcon} from 'lucide-react';
+import {CircleX, CloudUpload, GripVertical, ImageIcon, TriangleAlert, XIcon} from '@c4/shad-icons';
 import {toast} from 'sonner';
 import {cn} from '../../../../utils/cn';
 
