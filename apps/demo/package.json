@@ -16,6 +16,7 @@
   "dependencies": {
     "@c4/design-tokens": "workspace:*",
     "@c4/icons": "workspace:*",
+    "@c4/shad-icons": "workspace:*",
     "@c4/reactui": "workspace:*",
     "lucide-react": "^0.546.0",
     "next": "15.4.7",

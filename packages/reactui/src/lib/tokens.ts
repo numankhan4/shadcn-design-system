@@ -4,8 +4,8 @@
  */
 
 // Import tokens from the auto-generated tokens
-export { baseTokens, colorTokens, layoutTokens } from '../tokens-generated/tokens.js';
+export { baseTokens, colorTokens, layoutTokens } from '@c4/design-tokens/tokens.js';
 
 // Export types for backwards compatibility
-export type { BaseToken, ColorToken, LayoutToken } from '../tokens-generated/tokens.js';
+export type { BaseToken, ColorToken, LayoutToken } from '@c4/design-tokens/tokens.js';
 

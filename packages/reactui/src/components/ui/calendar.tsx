@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon } from "@c4/icons/lucide-icon"
+import { ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon } from "@c4/shad-icons"
 import { DayButton, DayPicker, getDefaultClassNames } from "react-day-picker"
 
 import { cn } from "../../utils/cn";

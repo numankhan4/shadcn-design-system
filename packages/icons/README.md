@@ -29,7 +29,7 @@ pnpm add react react-dom @c4/design-tokens
 
 ```tsx
 // Tree-shakeable imports - only bundles icons you use
-import { Home, User, Search } from '@c4/icons/react/components';
+import { Home, User, Search } from '@c4/shad-icons';
 
 export default function Navigation() {
   return (
@@ -321,7 +321,7 @@ export default function RootLayout({ children }) {
 
 ```tsx
 // app/components/Navigation.tsx
-import { Home, User, Settings } from '@c4/icons/react/components';
+import { Home, User, Settings } from '@c4/shad-icons';
 
 export function Navigation() {
   return (
@@ -365,13 +365,13 @@ Recommended: Use individual imports for optimal bundle size
 
 ```tsx
 // ✅ Excellent - Only bundles specific icons (2KB each)
-import { Home, User } from '@c4/icons/react/components';
+import { Home, User } from '@c4/shad-icons';
 
 // ✅ Good - Runtime icon loading (~15KB base + icons used)
 import { Icon } from '@c4/icons/react';
 
 // ❌ Avoid - Bundles entire library (~2.8MB)
-import * as Icons from '@c4/icons/react/components';
+import * as Icons from '@c4/shad-icons';
 ```
 
 ## 🔄 Migration Guide

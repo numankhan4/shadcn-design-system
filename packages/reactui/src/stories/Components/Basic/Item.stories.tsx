@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { BadgeCheckIcon, ChevronDownIcon, ChevronRightIcon, PlusIcon, ShieldAlertIcon } from "@c4/icons/lucide-icon";
+import { BadgeCheckIcon, ChevronDownIcon, ChevronRightIcon, PlusIcon, ShieldAlertIcon } from "@c4/shad-icons";
 import * as React from "react";
 
 import { Avatar, AvatarFallback, AvatarImage } from "../../../components/ui/avatar";

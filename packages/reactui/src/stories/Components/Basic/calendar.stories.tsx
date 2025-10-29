@@ -68,7 +68,7 @@ import {
     FormLabel,
     FormMessage,
 } from "../../../components/ui/form";
-import {CalendarIcon, ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon} from "@c4/icons/lucide-icon";
+import {CalendarIcon, ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon} from "@c4/shad-icons";
 import {parseDate} from "chrono-node";
 import type {DateRange} from "react-day-picker";
 import {DayButton, getDefaultClassNames} from "react-day-picker";
