@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import * as RadioGroupPrimitive from "@radix-ui/react-radio-group"
-import { CircleIcon } from "@c4/icons/lucide-icon"
+import { CircleIcon } from "@c4/shad-icons"
 
 import { cn } from "../../utils/cn";
 

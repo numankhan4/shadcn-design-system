@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { GripVerticalIcon } from "@c4/icons/lucide-icon"
+import { GripVerticalIcon } from "@c4/shad-icons"
 const ResizablePrimitive = require("react-resizable-panels");
 
 import { cn } from "../../utils/cn";

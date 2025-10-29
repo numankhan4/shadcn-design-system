@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { CornerDownLeftIcon, SearchIcon } from "@c4/icons/lucide-icon";
+import { CornerDownLeftIcon, SearchIcon } from "@c4/shad-icons";
 
 import { Button } from "../../../components/ui/Button";
 import { ButtonGroup } from "../../../components/ui/button-group";

@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import * as SelectPrimitive from "@radix-ui/react-select"
-import { CheckIcon, ChevronDownIcon, ChevronUpIcon } from "@c4/icons/lucide-icon"
+import { CheckIcon, ChevronDownIcon, ChevronUpIcon } from "@c4/shad-icons"
 
 import { cn } from "../../utils/cn";
 
