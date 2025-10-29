@@ -9,7 +9,7 @@ import {
   Arrowright,
   Eye,
   Code
-} from '@c4/icons/react/components';
+} from '@c4/shad-icons';
 
 interface FeatureCardProps {
   title: string;
