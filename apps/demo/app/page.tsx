@@ -4,9 +4,9 @@ import { PageHeader, Section, Grid } from './ui';
 import { 
   Component, 
   Star, 
-  Colorssquare, 
+  SquareIcon, 
   Book,
-  Arrowright,
+  ArrowRight,
   Eye,
   Code
 } from '@c4/shad-icons';
@@ -54,7 +54,7 @@ function FeatureCard({ title, description, href, icon, badge, features }: Featur
         
         <div className="flex items-center text-blue-600 dark:text-blue-400 text-sm font-medium group-hover:text-blue-700 dark:group-hover:text-blue-300">
           Explore {title.toLowerCase()}
-          <Arrowright className="w-4 h-4 ml-1 transition-transform group-hover:translate-x-1" />
+          <ArrowRight className="w-4 h-4 ml-1 transition-transform group-hover:translate-x-1" />
         </div>
       </div>
     </Link>
@@ -93,7 +93,7 @@ export default function HomePage() {
       title: 'Themes',
       description: 'Theme customization tools with live preview and design token management.',
       href: '/themes',
-      icon: <Colorssquare className="w-5 h-5" />,
+      icon: <SquareIcon className="w-5 h-5" />,
       badge: 'Customizable',
       features: [
         'Live theme preview',
