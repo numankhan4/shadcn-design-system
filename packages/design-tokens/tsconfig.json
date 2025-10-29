@@ -14,6 +14,11 @@
   "resolveJsonModule": true,
   "jsx": "react-jsx"
   },
+  "baseUrl": ".",
+  "paths": {
+    "@c4/design-tokens": ["./dist"],
+    "@c4/design-tokens/*": ["./dist/*"]
+  },
   "include": [
     "src/**/*",
     "src/explorer/**/*"

@@ -5,8 +5,14 @@
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "exports": {
-    ".": "./dist/tokens.js",
-    "./tokens.js": "./dist/tokens.js",
+    ".": {
+      "types": "./dist/tokens.d.ts",
+      "default": "./dist/tokens.js"
+    },
+    "./tokens.js": {
+      "types": "./dist/tokens.d.ts",
+      "default": "./dist/tokens.js"
+    },
     "./tokens.css": "./dist/tokens.css",
     "./tokens.theme.css": "./dist/tokens.theme.css"
   },
@@ -21,7 +27,8 @@
     "watch": "chokidar \"src/**/*\" -c \"npm run build\"",
     "watch:enhanced": "chokidar \"src/**/*\" -c \"npm run build\"",
     "dev": "npm run watch:enhanced",
-    "clean": "rm -rf dist"
+    "clean": "rm -rf dist",
+    "colors-explorer": "node explorer/server.js"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.3.0",
@@ -50,6 +57,7 @@
   "dependencies": {
     "@types/react": "^19.2.2",
     "@types/react-dom": "^19.2.2",
+    "color-core": "^1.4.0",
     "react": "19.2.0",
     "react-dom": "19.2.0"
   }

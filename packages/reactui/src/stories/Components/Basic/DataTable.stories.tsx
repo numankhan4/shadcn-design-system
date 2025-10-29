@@ -41,7 +41,7 @@ import {
   TableHeader,
   TableRow,
 } from "../../../components/ui/table";
-import { SearchIcon,Rows2Icon, Rows3Icon, Rows4Icon, ChevronUpIcon, ChevronDownIcon, ArrowLeftFromLineIcon, ArrowRightFromLineIcon, EllipsisIcon, PinOffIcon, GripVerticalIcon, ChevronFirstIcon, ChevronLastIcon, ChevronLeftIcon, ChevronRightIcon, DownloadIcon, FileTextIcon, FileSpreadsheetIcon } from "@c4/icons/lucide-icon";
+import { SearchIcon,Rows2Icon, Rows3Icon, Rows4Icon, ChevronUpIcon, ChevronDownIcon, ArrowLeftFromLineIcon, ArrowRightFromLineIcon, EllipsisIcon, PinOffIcon, GripVerticalIcon, ChevronFirstIcon, ChevronLastIcon, ChevronLeftIcon, ChevronRightIcon, DownloadIcon, FileTextIcon, FileSpreadsheetIcon } from "@c4/shad-icons";
 import Papa from 'papaparse';
 import * as XLSX from 'xlsx';
 import {

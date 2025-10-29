@@ -7,7 +7,7 @@ import { Label } from "../../../components/ui/label";
 import { Separator } from "../../../components/ui/separator";
 import { Badge } from "../../../components/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "../../../components/ui/avatar";
-import { MessageSquareIcon, Code2Icon, UsersIcon, FileTextIcon, ImageIcon , SettingsIcon } from "@c4/icons/lucide-icon";
+import { MessageSquareIcon, Code2Icon, UsersIcon, FileTextIcon, ImageIcon , SettingsIcon } from "@c4/shad-icons";
 
 interface ScrollAreaPlaygroundProps {
   height: string;

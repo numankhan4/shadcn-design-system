@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { OTPInput, OTPInputContext } from "input-otp"
-import { MinusIcon } from "@c4/icons/lucide-icon"
+import { MinusIcon } from "@c4/shad-icons"
 
 import { cn } from "../../utils/cn";
 

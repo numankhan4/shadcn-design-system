@@ -1,6 +1,6 @@
 import * as React from "react"
 import { cn } from "../../utils/cn";
-import { EyeIcon, EyeOffIcon, CheckIcon, XIcon, RefreshCwIcon } from "@c4/icons/lucide-icon"
+import { EyeIcon, EyeOffIcon, CheckIcon, XIcon, RefreshCwIcon } from "@c4/shad-icons"
 import { Input } from "../ui/Input"
 
 export type StrengthLevel = "empty" | "weak" | "fair" | "good" | "strong"

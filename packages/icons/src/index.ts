@@ -40,3 +40,5 @@ export default {
 };
 
 export * from "./lucide-icon/icons";
+
+//  "build": "node src/lucide-icon/scripts/buildwithassets.js && node scripts/build-icons.js && tsc --project tsconfig.json && tsc --project tsconfig.react.json && pnpm run postbuild:react-index && pnpm run postbuild:react-deps",
