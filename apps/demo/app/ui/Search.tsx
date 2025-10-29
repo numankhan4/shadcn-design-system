@@ -1,7 +1,7 @@
 'use client';
 
 import {Input, Button} from '@c4/reactui';
-import {Searchnormal} from '@c4/icons/react/components';
+import {Searchnormal} from '@c4/shad-icons';
 
 interface SearchBarProps {
     placeholder?: string;

@@ -11,7 +11,7 @@ import {
   SelectValue,
   SelectItem
 } from '../components/ui/select';
-import { Sun, Moon, Monitor } from '@c4/icons/react/components';
+import { Sun, Moon, Monitor } from '@c4/shad-icons';
 
 
 type ThemeName = "light" | "dark" | "contrast" | "highContrast" | "highContrastDark";
