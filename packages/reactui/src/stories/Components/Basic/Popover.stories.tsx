@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { ArrowRightIcon, MoreHorizontalIcon } from "@c4/icons/lucide-icon";
+import { ArrowRightIcon, MoreHorizontalIcon } from "@c4/shad-icons";
 
 import {
   Popover,

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { Alert, AlertTitle, AlertDescription } from '../../../components/ui/alert';
-import { AlertCircleIcon, CheckCircle2Icon, PopcornIcon } from "@c4/icons/lucide-icon"
+import { AlertCircleIcon, CheckCircle2Icon, PopcornIcon } from "@c4/shad-icons"
 
 const meta: Meta<typeof Alert> = {
     title: 'Components/Basic/Alert',

@@ -6,7 +6,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../..
 import { Label } from "../../../components/ui/label";
 import { Separator } from "../../../components/ui/separator";
 import { Badge } from "../../../components/ui/badge";
-import { AlertCircleIcon, CreditCardIcon, WalletIcon, AppleIcon, CheckCircleIcon } from "@c4/icons/lucide-icon";
+import { AlertCircleIcon, CreditCardIcon, WalletIcon, AppleIcon, CheckCircleIcon } from "@c4/shad-icons";
 
 interface RadioGroupPlaygroundProps {
   orientation: 'vertical' | 'horizontal';

@@ -1,0 +1,47 @@
+{
+  "name": "@c4/shad-icons",
+  "version": "1.0.0",
+  "main": "dist/index.js",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.js"
+    },
+    "./customLucidIcons": {
+      "types": "./dist/customLucidIcons/index.d.ts",
+      "import": "./dist/customLucidIcons/index.js",
+      "require": "./dist/customLucidIcons/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "pnpm run generate:lucide-icons && tsc",
+    "generate:lucide-data": "node ./scripts/generate-lucide-icons.cjs",
+    "generate:lucide-icons": "pnpm run generate:lucide-data && node ./scripts/generateLucidIcon.cjs && node ./scripts/generateCustomLucidIconExport.cjs",
+    "explorer:lucide": "npx http-server -p 5502 -o /explorer/lucide-explorer.html"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "devDependencies": {
+    "cheerio": "^1.0.0",
+    "@types/node": "^24.9.1",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "@c4/design-tokens": "workspace:*",
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^3.3.1",
+    "lucide-react": "^0.546.0"
+  }
+}

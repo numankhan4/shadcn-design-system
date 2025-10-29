@@ -1,6 +1,6 @@
 import * as React from "react";
 import type { Meta, StoryObj } from '@storybook/react';
-import { MailIcon, MoreHorizontalIcon, PlusIcon, PlusCircleIcon, SearchIcon, UserPlusIcon } from "@c4/icons/lucide-icon";
+import { MailIcon, MoreHorizontalIcon, PlusIcon, PlusCircleIcon, SearchIcon, UserPlusIcon } from "@c4/shad-icons";
 
 import {
   DropdownMenu,

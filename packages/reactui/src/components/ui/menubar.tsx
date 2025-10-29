@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import * as MenubarPrimitive from "@radix-ui/react-menubar"
-import { CheckIcon, ChevronRightIcon, CircleIcon } from "@c4/icons/lucide-icon"
+import { CheckIcon, ChevronRightIcon, CircleIcon } from "@c4/shad-icons"
 
 import { cn } from "../../utils/cn";
 

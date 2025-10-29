@@ -13,7 +13,7 @@ import { useId } from 'react'
 import { Label } from '../../../components/ui/label'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../../../components/ui/select'
 import { Tooltip, TooltipContent, TooltipTrigger } from '../../../components/ui/tooltip'
-import { ChevronFirstIcon, ChevronLastIcon, ChevronLeftIcon, ChevronRightIcon } from '@c4/icons/lucide-icon'
+import { ChevronFirstIcon, ChevronLastIcon, ChevronLeftIcon, ChevronRightIcon } from "@c4/shad-icons"
 
 /**
  * Pagination with page navigation, next and previous links.

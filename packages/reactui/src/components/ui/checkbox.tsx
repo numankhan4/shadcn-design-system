@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import * as CheckboxPrimitive from "@radix-ui/react-checkbox"
-import { CheckIcon } from "@c4/icons/lucide-icon"
+import { CheckIcon } from "@c4/shad-icons"
 
 import { cn } from "../../utils/cn";
 

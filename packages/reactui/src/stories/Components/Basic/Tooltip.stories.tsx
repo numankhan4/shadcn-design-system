@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { PlusIcon } from "@c4/icons/lucide-icon";
+import { PlusIcon } from "@c4/shad-icons";
 
 import {
   Tooltip,

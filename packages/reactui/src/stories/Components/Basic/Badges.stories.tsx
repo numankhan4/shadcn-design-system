@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { Badge } from "../../../components/ui/badge";
 import { Button } from "../../../components/ui/Button";
-import { BadgeCheckIcon } from "@c4/icons/lucide-icon"
+import { BadgeCheckIcon } from "@c4/shad-icons"
 
 interface BadgePlaygroundProps {
     children: string;
