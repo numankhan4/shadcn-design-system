@@ -9,7 +9,7 @@ import {
     Star,
     Searchnormal,
     User
-} from '@c4/icons/react/components';
+} from '@c4/shad-icons';
 import {CodeBlock} from "@/app/ui";
 
 interface ComponentPreview {

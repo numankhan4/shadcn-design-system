@@ -1,7 +1,7 @@
 'use client';
 
 
-import {Star, User} from '@c4/icons/react/components';
+import {Star, User} from '@c4/shad-icons';
 import {Card} from '@c4/reactui';
 import {CodeBlock} from "@/app/ui";
 
