@@ -1,7 +1,7 @@
 'use client';
 
 import { Button } from '@c4/reactui';
-import { Copy, Tickcircle } from '@c4/icons/react/components';
+import { Copy, Tickcircle } from '@c4/shad-icons';
 import {useClipboard} from "@/app/hooks";
 import {formatCode} from "@/app/utils/helpers";
 

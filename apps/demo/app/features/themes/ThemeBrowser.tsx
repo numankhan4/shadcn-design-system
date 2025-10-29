@@ -3,7 +3,7 @@
 import React, {useState} from 'react';
 import {Button, Badge, Card, CardContent, CardDescription, CardHeader, CardTitle} from '@c4/reactui';
 
-import {Sun, Moon, Monitor} from '@c4/icons/react/components';
+import {Sun, Moon, Monitor} from '@c4/shad-icons';
 import {useTheme} from "@/app/hooks";
 import {CodeBlock} from "@/app/ui";
 
