@@ -10,12 +10,8 @@
  * - Composite components (composite/) combine multiple components for complex use cases
  */
 
-// Button
-export {ButtonAsync} from "./button-async"
-export {InputPassword} from "./input-password"
-
-// Phone Input
-export { PhoneInput } from "./PhoneInput"
-export {AvatarExtended} from "./avatarextended"
-export {RequiredInput} from "./RequiredInput"
-export {SidebarExtended} from "./sidebar-extended"
+export * from "./button-async"
+export * from "./input-password"
+export * from "./avatarextended"
+export * from "./RequiredInput"
+export * from "./sidebar-extended"

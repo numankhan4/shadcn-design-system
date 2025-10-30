@@ -4,6 +4,9 @@
  * Organized story structure for maintainable component documentation
  */
 
+export * from "lucide-react";
+import("react-phone-number-input");
+
 // This file serves as documentation for the story organization
 // Stories are automatically discovered by Storybook
 
