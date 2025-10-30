@@ -207,7 +207,7 @@ function DataTableDemo() {
           <TableBody>
             {table.getRowModel().rows?.length ? (
               table.getRowModel().rows.map(row => (
-                <TableRow key={row.id} data-state={row.getIsSelected() && "selected"}>
+                <TableRow key={row.id} data-state={row.getIsSelected() && "selected"} className="border-b border-border">
                   {row.getVisibleCells().map(cell => (
                     <TableCell key={cell.id}>{flexRender(cell.column.columnDef.cell, cell.getContext())}</TableCell>
                   ))}
@@ -379,7 +379,7 @@ export default function DataTableDemo() {
           <TableBody>
             {table.getRowModel().rows?.length ? (
               table.getRowModel().rows.map(row => (
-                <TableRow key={row.id} data-state={row.getIsSelected() && "selected"}>
+                <TableRow key={row.id} data-state={row.getIsSelected() && "selected"} className="border-b border-border">
                   {row.getVisibleCells().map(cell => (
                     <TableCell key={cell.id}>{flexRender(cell.column.columnDef.cell, cell.getContext())}</TableCell>
                   ))}
@@ -482,7 +482,7 @@ export const Density: Story = {
             <TableBody>
               {table.getRowModel().rows?.length ? (
                 table.getRowModel().rows.map(row => (
-                  <TableRow key={row.id} data-state={row.getIsSelected() && "selected"}>
+                  <TableRow key={row.id} data-state={row.getIsSelected() && "selected"} className="border-b border-border">
                     {row.getVisibleCells().map(cell => (
                       <TableCell key={cell.id}>{flexRender(cell.column.columnDef.cell, cell.getContext())}</TableCell>
                     ))}
@@ -676,7 +676,7 @@ export default function DensityDemo() {
           <TableBody>
             {table.getRowModel().rows?.length ? (
               table.getRowModel().rows.map((row) => (
-                <TableRow key={row.id} data-state={row.getIsSelected() && "selected"}>
+                <TableRow key={row.id} data-state={row.getIsSelected() && "selected"} className="border-b border-border">
                   {row.getVisibleCells().map((cell) => (
                     <TableCell key={cell.id}>
                       {flexRender(cell.column.columnDef.cell, cell.getContext())}
@@ -788,7 +788,7 @@ export const ColumnVisibility: Story = {
             <TableBody>
               {table.getRowModel().rows?.length ? (
                 table.getRowModel().rows.map(row => (
-                  <TableRow key={row.id} data-state={row.getIsSelected() && "selected"}>
+                  <TableRow key={row.id} data-state={row.getIsSelected() && "selected"} className="border-b border-border">
                     {row.getVisibleCells().map(cell => (
                       <TableCell key={cell.id}>{flexRender(cell.column.columnDef.cell, cell.getContext())}</TableCell>
                     ))}
@@ -1004,7 +1004,7 @@ export default function ColumnVisibilityDemo() {
           <TableBody>
             {table.getRowModel().rows?.length ? (
               table.getRowModel().rows.map((row) => (
-                <TableRow key={row.id} data-state={row.getIsSelected() && "selected"}>
+                <TableRow key={row.id} data-state={row.getIsSelected() && "selected"} className="border-b border-border">
                   {row.getVisibleCells().map((cell) => (
                     <TableCell key={cell.id}>
                       {flexRender(cell.column.columnDef.cell, cell.getContext())}
@@ -1271,7 +1271,7 @@ function ColumnFilterDemo() {
             <TableBody>
               {table.getRowModel().rows?.length ? (
                 table.getRowModel().rows.map(row => (
-                  <TableRow key={row.id} data-state={row.getIsSelected() && "selected"}>
+                  <TableRow key={row.id} data-state={row.getIsSelected() && "selected"} className="border-b border-border">
                     {row.getVisibleCells().map(cell => (
                       <TableCell key={cell.id}>{flexRender(cell.column.columnDef.cell, cell.getContext())}</TableCell>
                     ))}
@@ -1556,7 +1556,7 @@ export default function ColumnFilterDemo() {
           <TableBody>
             {table.getRowModel().rows?.length ? (
               table.getRowModel().rows.map(row => (
-                <TableRow key={row.id} data-state={row.getIsSelected() && "selected"}>
+                <TableRow key={row.id} data-state={row.getIsSelected() && "selected"} className="border-b border-border">
                   {row.getVisibleCells().map(cell => (
                     <TableCell key={cell.id}>{flexRender(cell.column.columnDef.cell, cell.getContext())}</TableCell>
                   ))}
@@ -1658,7 +1658,7 @@ export const SortableColumns: Story = {
             <TableBody>
               {table.getRowModel().rows?.length ? (
                 table.getRowModel().rows.map(row => (
-                  <TableRow key={row.id} data-state={row.getIsSelected() && "selected"}>
+                  <TableRow key={row.id} data-state={row.getIsSelected() && "selected"} className="border-b border-border">
                     {row.getVisibleCells().map(cell => (
                       <TableCell key={cell.id}>{flexRender(cell.column.columnDef.cell, cell.getContext())}</TableCell>
                     ))}
@@ -1937,7 +1937,7 @@ function ResizableColumnsDemo() {
           <TableBody>
             {table.getRowModel().rows?.length ? (
               table.getRowModel().rows.map(row => (
-                <TableRow key={row.id} data-state={row.getIsSelected() && "selected"}>
+                <TableRow key={row.id} data-state={row.getIsSelected() && "selected"} className="border-b border-border">
                   {row.getVisibleCells().map(cell => (
                     <TableCell key={cell.id} className="truncate">
                       {flexRender(cell.column.columnDef.cell, cell.getContext())}
@@ -2085,7 +2085,7 @@ export default function ResizableColumnsDemo() {
           <TableBody>
             {table.getRowModel().rows?.length ? (
               table.getRowModel().rows.map(row => (
-                <TableRow key={row.id} data-state={row.getIsSelected() && "selected"}>
+                <TableRow key={row.id} data-state={row.getIsSelected() && "selected"} className="border-b border-border">
                   {row.getVisibleCells().map(cell => (
                     <TableCell key={cell.id} style={{ width: cell.column.getSize() }}>
                       {flexRender(cell.column.columnDef.cell, cell.getContext())}
@@ -2268,7 +2268,7 @@ function PinnableColumnsDemo() {
           <TableBody>
             {table.getRowModel().rows?.length ? (
               table.getRowModel().rows.map(row => (
-                <TableRow key={row.id} data-state={row.getIsSelected() && "selected"}>
+                <TableRow key={row.id} data-state={row.getIsSelected() && "selected"} className="border-b border-border">
                   {row.getVisibleCells().map(cell => {
                     const { column } = cell;
                     const isPinned = column.getIsPinned();
@@ -2484,7 +2484,7 @@ export default function PinnableColumnsDemo() {
           <TableBody>
             {table.getRowModel().rows?.length ? (
               table.getRowModel().rows.map(row => (
-                <TableRow key={row.id} data-state={row.getIsSelected() && "selected"}>
+                <TableRow key={row.id} data-state={row.getIsSelected() && "selected"} className="border-b border-border">
                   {row.getVisibleCells().map(cell => {
                     const { column } = cell;
                     const isPinned = column.getIsPinned();
@@ -2743,7 +2743,7 @@ export const DraggableColumns: Story = {
               <TableBody>
                 {table.getRowModel().rows?.length ? (
                   table.getRowModel().rows.map(row => (
-                    <TableRow key={row.id} data-state={row.getIsSelected() && "selected"}>
+                    <TableRow key={row.id} data-state={row.getIsSelected() && "selected"} className="border-b border-border">
                       {row.getVisibleCells().map(cell => (
                         <SortableContext key={cell.id} items={columnOrder} strategy={horizontalListSortingStrategy}>
                           <DragAlongCell key={cell.id} cell={cell} />
@@ -2975,7 +2975,7 @@ export default function DraggableColumnsDemo() {
             <TableBody>
               {table.getRowModel().rows?.length ? (
                 table.getRowModel().rows.map(row => (
-                  <TableRow key={row.id} data-state={row.getIsSelected() && 'selected'}>
+                  <TableRow key={row.id} data-state={row.getIsSelected() && 'selected'} className="border-b border-border">
                     {row.getVisibleCells().map(cell => (
                       <TableCell key={cell.id} style={{ width: cell.column.getSize() }}>
                         {flexRender(cell.column.columnDef.cell, cell.getContext())}
@@ -3170,7 +3170,7 @@ function ExpandingSubRowsDemo() {
             {table.getRowModel().rows?.length ? (
               table.getRowModel().rows.map(row => (
                 <React.Fragment key={row.id}>
-                  <TableRow key={row.id} data-state={row.getIsSelected() && "selected"}>
+                  <TableRow key={row.id} data-state={row.getIsSelected() && "selected"} className="border-b border-border">
                     {row.getVisibleCells().map(cell => (
                       <TableCell
                         key={cell.id}
@@ -3184,7 +3184,7 @@ function ExpandingSubRowsDemo() {
                     <TableRow className="hover:bg-transparent">
                       <TableCell colSpan={row.getVisibleCells().length} className="p-0">
                         <Table>
-                          <TableHeader className="border-b">
+                          <TableHeader className="border-b border-border">
                             <TableRow className="hover:bg-muted/30!">
                               <TableHead className="w-23.5"></TableHead>
                               <TableHead>Member Name</TableHead>
@@ -3418,7 +3418,7 @@ export default function ExpandingSubRowsDemo() {
             {table.getRowModel().rows?.length ? (
               table.getRowModel().rows.map(row => (
                 <React.Fragment key={row.id}>
-                  <TableRow key={row.id} data-state={row.getIsSelected() && "selected"}>
+                  <TableRow key={row.id} data-state={row.getIsSelected() && "selected"} className="border-b border-border">
                     {row.getVisibleCells().map(cell => (
                       <TableCell
                         key={cell.id}
@@ -3432,7 +3432,7 @@ export default function ExpandingSubRowsDemo() {
                     <TableRow className="hover:bg-transparent">
                       <TableCell colSpan={row.getVisibleCells().length} className="p-0">
                         <Table>
-                          <TableHeader className="border-b">
+                          <TableHeader className="border-b border-border">
                             <TableRow className="hover:bg-muted/30!">
                               <TableHead className="w-23.5"></TableHead>
                               <TableHead>Member Name</TableHead>
@@ -3637,7 +3637,7 @@ function PaginatedDataTableDemo() {
           <TableBody>
             {table.getRowModel().rows?.length ? (
               table.getRowModel().rows.map(row => (
-                <TableRow key={row.id} data-state={row.getIsSelected() && 'selected'}>
+                <TableRow key={row.id} data-state={row.getIsSelected() && 'selected'} className="border-b border-border">
                   {row.getVisibleCells().map(cell => (
                     <TableCell key={cell.id}>{flexRender(cell.column.columnDef.cell, cell.getContext())}</TableCell>
                   ))}
@@ -3946,7 +3946,7 @@ export default function PaginatedDataTableDemo() {
           <TableBody>
             {table.getRowModel().rows?.length ? (
               table.getRowModel().rows.map(row => (
-                <TableRow key={row.id} data-state={row.getIsSelected() && 'selected'}>
+                <TableRow key={row.id} data-state={row.getIsSelected() && 'selected'} className="border-b border-border">
                   {row.getVisibleCells().map(cell => (
                     <TableCell key={cell.id}>{flexRender(cell.column.columnDef.cell, cell.getContext())}</TableCell>
                   ))}
@@ -4230,7 +4230,7 @@ function DataTableWithPaginationDemo() {
           <TableBody>
             {table.getRowModel().rows?.length ? (
               table.getRowModel().rows.map(row => (
-                <TableRow key={row.id} data-state={row.getIsSelected() && 'selected'}>
+                <TableRow key={row.id} data-state={row.getIsSelected() && 'selected'} className="border-b border-border">
                   {row.getVisibleCells().map(cell => (
                     <TableCell key={cell.id}>{flexRender(cell.column.columnDef.cell, cell.getContext())}</TableCell>
                   ))}
@@ -4590,7 +4590,7 @@ export default function DataTableWithPaginationDemo() {
           <TableBody>
             {table.getRowModel().rows?.length ? (
               table.getRowModel().rows.map(row => (
-                <TableRow key={row.id} data-state={row.getIsSelected() && 'selected'}>
+                <TableRow key={row.id} data-state={row.getIsSelected() && 'selected'} className="border-b border-border">
                   {row.getVisibleCells().map(cell => (
                     <TableCell key={cell.id}>{flexRender(cell.column.columnDef.cell, cell.getContext())}</TableCell>
                   ))}
@@ -5001,7 +5001,7 @@ const DataTableWithExportDemo = () => {
           <TableBody>
             {table.getRowModel().rows?.length ? (
               table.getRowModel().rows.map(row => (
-                <TableRow key={row.id} data-state={row.getIsSelected() && 'selected'}>
+                <TableRow key={row.id} data-state={row.getIsSelected() && 'selected'} className="border-b border-border">
                   {row.getVisibleCells().map(cell => (
                     <TableCell key={cell.id}>{flexRender(cell.column.columnDef.cell, cell.getContext())}</TableCell>
                   ))}
@@ -5299,7 +5299,7 @@ export default function DataTableWithExportDemo() {
           <TableBody>
             {table.getRowModel().rows?.length ? (
               table.getRowModel().rows.map(row => (
-                <TableRow key={row.id} data-state={row.getIsSelected() && 'selected'}>
+                <TableRow key={row.id} data-state={row.getIsSelected() && 'selected'} className="border-b border-border">
                   {row.getVisibleCells().map(cell => (
                     <TableCell key={cell.id}>{flexRender(cell.column.columnDef.cell, cell.getContext())}</TableCell>
                   ))}
@@ -5593,7 +5593,7 @@ const EditableDataTableDemo = () => {
           <TableBody>
             {table.getRowModel().rows?.length ? (
               table.getRowModel().rows.map(row => (
-                <TableRow key={row.id} data-state={row.getIsSelected() && 'selected'}>
+                <TableRow key={row.id} data-state={row.getIsSelected() && 'selected'} className="border-b border-border">
                   {row.getVisibleCells().map(cell => (
                     <TableCell key={cell.id}>{flexRender(cell.column.columnDef.cell, cell.getContext())}</TableCell>
                   ))}
@@ -5841,7 +5841,7 @@ export default function EditableDataTableDemo() {
           <TableBody>
             {table.getRowModel().rows?.length ? (
               table.getRowModel().rows.map(row => (
-                <TableRow key={row.id} data-state={row.getIsSelected() && 'selected'}>
+                <TableRow key={row.id} data-state={row.getIsSelected() && 'selected'} className="border-b border-border">
                   {row.getVisibleCells().map(cell => (
                     <TableCell key={cell.id}>{flexRender(cell.column.columnDef.cell, cell.getContext())}</TableCell>
                   ))}
@@ -5862,6 +5862,619 @@ export default function EditableDataTableDemo() {
         <Button variant='outline' size='sm' onClick={refreshData}>
           Refresh Data
         </Button>
+      </div>
+    </div>
+  );
+}`
+      }
+    }
+  }
+};
+
+// Nested Rows Story
+type OrganizationAccount = {
+  id: string;
+  accountInfo: string;
+  cardholderName: string;
+  cardNumber: string;
+  assignedLimit: number;
+  availableLimit: number;
+  subRows?: OrganizationAccount[];
+};
+
+const nestedRowsData: OrganizationAccount[] = [
+  {
+    id: "1",
+    accountInfo: "Community Bank of the Chesapeake",
+    cardholderName: "Community Bank of the Chesapeake",
+    cardNumber: "9534 •••• •••• ••84",
+    assignedLimit: 250000.00,
+    availableLimit: 199605.00,
+    subRows: [
+      {
+        id: "1-1",
+        accountInfo: "Engineering",
+        cardholderName: "",
+        cardNumber: "",
+        assignedLimit: 230000.00,
+        availableLimit: 299790.00,
+        subRows: [
+          {
+            id: "1-1-1",
+            accountInfo: "Digital Design",
+            cardholderName: "",
+            cardNumber: "",
+            assignedLimit: 25000.00,
+            availableLimit: 19605.00,
+            subRows: [
+              {
+                id: "1-1-1-1",
+                accountInfo: "Product Design",
+                cardholderName: "",
+                cardNumber: "",
+                assignedLimit: 25.00,
+                availableLimit: 19.60,
+                subRows: [
+                  {
+                    id: "1-1-1-1-1",
+                    accountInfo: "",
+                    cardholderName: "Bonita Barrett",
+                    cardNumber: "9534 •••• •••• ••84",
+                    assignedLimit: 1000.00,
+                    availableLimit: 699.00,
+                  },
+                  {
+                    id: "1-1-1-1-2",
+                    accountInfo: "",
+                    cardholderName: "David Belman",
+                    cardNumber: "9534 •••• •••• ••84",
+                    assignedLimit: 1000.00,
+                    availableLimit: 750.00,
+                  },
+                  {
+                    id: "1-1-1-1-3",
+                    accountInfo: "",
+                    cardholderName: "Donna Bowling-Goldey",
+                    cardNumber: "9534 •••• •••• ••84",
+                    assignedLimit: 1000.00,
+                    availableLimit: 1000.00,
+                  },
+                  {
+                    id: "1-1-1-1-4",
+                    accountInfo: "",
+                    cardholderName: "Erin Burch",
+                    cardNumber: "9534 •••• •••• ••84",
+                    assignedLimit: 1000.00,
+                    availableLimit: 699.00,
+                  },
+                  {
+                    id: "1-1-1-1-5",
+                    accountInfo: "",
+                    cardholderName: "James Burke",
+                    cardNumber: "9534 •••• •••• ••84",
+                    assignedLimit: 1000.00,
+                    availableLimit: 750.00,
+                  },
+                ],
+              },
+            ],
+          },
+          {
+            id: "1-1-2",
+            accountInfo: "Video Production",
+            cardholderName: "",
+            cardNumber: "",
+            assignedLimit: 25.00,
+            availableLimit: 19.60,
+            subRows: [
+              {
+                id: "1-1-2-1",
+                accountInfo: "",
+                cardholderName: "David Belman",
+                cardNumber: "9534 •••• •••• ••84",
+                assignedLimit: 1000.00,
+                availableLimit: 1000.00,
+              },
+              {
+                id: "1-1-2-2",
+                accountInfo: "",
+                cardholderName: "Erin Burch",
+                cardNumber: "9534 •••• •••• ••84",
+                assignedLimit: 1000.00,
+                availableLimit: 750.00,
+              },
+            ],
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "2",
+    accountInfo: "First National Bank",
+    cardholderName: "First National Bank",
+    cardNumber: "8765 •••• •••• ••21",
+    assignedLimit: 150000.00,
+    availableLimit: 145000.00,
+  },
+  {
+    id: "3",
+    accountInfo: "Tech Startup Inc",
+    cardholderName: "Tech Startup Inc",
+    cardNumber: "4532 •••• •••• ••99",
+    assignedLimit: 75000.00,
+    availableLimit: 68500.00,
+    subRows: [
+      {
+        id: "3-1",
+        accountInfo: "Marketing",
+        cardholderName: "",
+        cardNumber: "",
+        assignedLimit: 30000.00,
+        availableLimit: 22000.00,
+        subRows: [
+          {
+            id: "3-1-1",
+            accountInfo: "",
+            cardholderName: "Sarah Johnson",
+            cardNumber: "4532 •••• •••• ••99",
+            assignedLimit: 2500.00,
+            availableLimit: 1800.00,
+          },
+          {
+            id: "3-1-2",
+            accountInfo: "",
+            cardholderName: "Michael Chen",
+            cardNumber: "4532 •••• •••• ••99",
+            assignedLimit: 2500.00,
+            availableLimit: 2100.00,
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "4",
+    accountInfo: "",
+    cardholderName: "John Anderson",
+    cardNumber: "6011 •••• •••• ••43",
+    assignedLimit: 5000.00,
+    availableLimit: 4250.00,
+  },
+  {
+    id: "5",
+    accountInfo: "",
+    cardholderName: "Emma Wilson",
+    cardNumber: "3782 •••• •••• ••67",
+    assignedLimit: 3000.00,
+    availableLimit: 2900.00,
+  },
+];
+
+const nestedRowsColumns: ColumnDef<OrganizationAccount>[] = [
+  {
+    accessorKey: "accountInfo",
+    header: "Account Info",
+    cell: ({ row }) => {
+      const depth = row.depth;
+      const value = row.getValue("accountInfo") as string;
+      const hasSubRows = row.getCanExpand();
+      
+      if (!value) return null;
+      
+      return (
+        <div 
+          className="flex items-center gap-1 font-medium"
+          style={{ paddingLeft: `${depth * 1.5}rem` }}
+        >
+          {hasSubRows ? (
+            <button
+              onClick={row.getToggleExpandedHandler()}
+              className="flex items-center justify-center hover:bg-muted rounded p-0.5 -ml-1"
+            >
+              {row.getIsExpanded() ? (
+                <ChevronDownIcon className="h-4 w-4 shrink-0" />
+              ) : (
+                <ChevronRightIcon className="h-4 w-4 shrink-0" />
+              )}
+            </button>
+          ) : (
+            <span className="w-5" />
+          )}
+          <span>{value}</span>
+        </div>
+      );
+    },
+  },
+  {
+    accessorKey: "cardholderName",
+    header: "Cardholder Name",
+    cell: ({ row }) => {
+      const value = row.getValue("cardholderName") as string;
+      if (!value) return null;
+      return <div>{value}</div>;
+    },
+  },
+  {
+    accessorKey: "cardNumber",
+    header: "Card Number",
+    cell: ({ row }) => {
+      const value = row.getValue("cardNumber") as string;
+      if (!value) return null;
+      return <div className="font-mono">{value}</div>;
+    },
+  },
+  {
+    accessorKey: "assignedLimit",
+    header: () => <div className="text-right">Assigned Limit</div>,
+    cell: ({ row }) => {
+      const amount = row.getValue("assignedLimit") as number;
+      const formatted = new Intl.NumberFormat("en-US", {
+        style: "currency",
+        currency: "USD",
+      }).format(amount);
+      return <div className="text-right font-medium">{formatted}</div>;
+    },
+  },
+  {
+    accessorKey: "availableLimit",
+    header: () => <div className="text-right">Available Limit</div>,
+    cell: ({ row }) => {
+      const amount = row.getValue("availableLimit") as number;
+      const formatted = new Intl.NumberFormat("en-US", {
+        style: "currency",
+        currency: "USD",
+      }).format(amount);
+      return <div className="text-right font-medium">{formatted}</div>;
+    },
+  },
+];
+
+export const NestedRows: Story = {
+  render: () => {
+    const [expanded, setExpanded] = React.useState({});
+
+    const table = useReactTable({
+      data: nestedRowsData,
+      columns: nestedRowsColumns,
+      getCoreRowModel: getCoreRowModel(),
+      getExpandedRowModel: getExpandedRowModel(),
+      onExpandedChange: setExpanded,
+      getSubRows: row => row.subRows,
+      state: {
+        expanded,
+      },
+    });
+
+    return (
+      <div className="w-full">
+        <div className="rounded-md border">
+          <Table>
+            <TableHeader>
+              {table.getHeaderGroups().map(headerGroup => (
+                <TableRow key={headerGroup.id}>
+                  {headerGroup.headers.map(header => (
+                    <TableHead key={header.id}>
+                      {header.isPlaceholder
+                        ? null
+                        : flexRender(header.column.columnDef.header, header.getContext())}
+                    </TableHead>
+                  ))}
+                </TableRow>
+              ))}
+            </TableHeader>
+            <TableBody>
+              {table.getRowModel().rows?.length ? (
+                table.getRowModel().rows.map(row => (
+                  <TableRow 
+                    key={row.id}
+                    className={row.depth > 0 ? "bg-muted/30 border-b" : "border-b"}
+                  >
+                    {row.getVisibleCells().map(cell => (
+                      <TableCell key={cell.id}>
+                        {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                      </TableCell>
+                    ))}
+                  </TableRow>
+                ))
+              ) : (
+                <TableRow>
+                  <TableCell colSpan={nestedRowsColumns.length} className="h-24 text-center">
+                    No results.
+                  </TableCell>
+                </TableRow>
+              )}
+            </TableBody>
+          </Table>
+        </div>
+        <p className="text-muted-foreground mt-4 text-center text-sm">
+          Nested rows with expandable hierarchy
+        </p>
+      </div>
+    );
+  },
+  parameters: {
+    docs: {
+      description: {
+        story: "Hierarchical data table with expandable nested rows showing organizational structure with accounts, departments, and cardholders."
+      },
+      source: {
+        code: `'use client'
+
+import * as React from "react";
+import {
+  ColumnDef,
+  flexRender,
+  getCoreRowModel,
+  getExpandedRowModel,
+  useReactTable,
+} from "@tanstack/react-table";
+import { ChevronDownIcon, ChevronRightIcon } from "@c4/shad-icons";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+
+type OrganizationAccount = {
+  id: string;
+  accountInfo: string;
+  cardholderName: string;
+  cardNumber: string;
+  assignedLimit: number;
+  availableLimit: number;
+  subRows?: OrganizationAccount[];
+};
+
+const data: OrganizationAccount[] = [
+  {
+    id: "1",
+    accountInfo: "Community Bank of the Chesapeake",
+    cardholderName: "Community Bank of the Chesapeake",
+    cardNumber: "9534 •••• •••• ••84",
+    assignedLimit: 250000.00,
+    availableLimit: 199605.00,
+    subRows: [
+      {
+        id: "1-1",
+        accountInfo: "Engineering",
+        cardholderName: "",
+        cardNumber: "",
+        assignedLimit: 230000.00,
+        availableLimit: 299790.00,
+        subRows: [
+          {
+            id: "1-1-1",
+            accountInfo: "Digital Design",
+            cardholderName: "",
+            cardNumber: "",
+            assignedLimit: 25000.00,
+            availableLimit: 19605.00,
+            subRows: [
+              {
+                id: "1-1-1-1",
+                accountInfo: "Product Design",
+                cardholderName: "",
+                cardNumber: "",
+                assignedLimit: 25.00,
+                availableLimit: 19.60,
+                subRows: [
+                  {
+                    id: "1-1-1-1-1",
+                    accountInfo: "",
+                    cardholderName: "Bonita Barrett",
+                    cardNumber: "9534 •••• •••• ••84",
+                    assignedLimit: 1000.00,
+                    availableLimit: 699.00,
+                  },
+                  {
+                    id: "1-1-1-1-2",
+                    accountInfo: "",
+                    cardholderName: "David Belman",
+                    cardNumber: "9534 •••• •••• ••84",
+                    assignedLimit: 1000.00,
+                    availableLimit: 750.00,
+                  },
+                ],
+              },
+            ],
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "2",
+    accountInfo: "First National Bank",
+    cardholderName: "First National Bank",
+    cardNumber: "8765 •••• •••• ••21",
+    assignedLimit: 150000.00,
+    availableLimit: 145000.00,
+  },
+  {
+    id: "3",
+    accountInfo: "Tech Startup Inc",
+    cardholderName: "Tech Startup Inc",
+    cardNumber: "4532 •••• •••• ••99",
+    assignedLimit: 75000.00,
+    availableLimit: 68500.00,
+    subRows: [
+      {
+        id: "3-1",
+        accountInfo: "Marketing",
+        cardholderName: "",
+        cardNumber: "",
+        assignedLimit: 30000.00,
+        availableLimit: 22000.00,
+        subRows: [
+          {
+            id: "3-1-1",
+            accountInfo: "",
+            cardholderName: "Sarah Johnson",
+            cardNumber: "4532 •••• •••• ••99",
+            assignedLimit: 2500.00,
+            availableLimit: 1800.00,
+          },
+          {
+            id: "3-1-2",
+            accountInfo: "",
+            cardholderName: "Michael Chen",
+            cardNumber: "4532 •••• •••• ••99",
+            assignedLimit: 2500.00,
+            availableLimit: 2100.00,
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "4",
+    accountInfo: "",
+    cardholderName: "John Anderson",
+    cardNumber: "6011 •••• •••• ••43",
+    assignedLimit: 5000.00,
+    availableLimit: 4250.00,
+  },
+  {
+    id: "5",
+    accountInfo: "",
+    cardholderName: "Emma Wilson",
+    cardNumber: "3782 •••• •••• ••67",
+    assignedLimit: 3000.00,
+    availableLimit: 2900.00,
+  },
+];
+
+const columns: ColumnDef<OrganizationAccount>[] = [
+  {
+    accessorKey: "accountInfo",
+    header: "Account Info",
+    cell: ({ row }) => {
+      const depth = row.depth;
+      const value = row.getValue("accountInfo") as string;
+      const hasSubRows = row.getCanExpand();
+      
+      if (!value) return null;
+      
+      return (
+        <div 
+          className="flex items-center gap-1 font-medium"
+          style={{ paddingLeft: \`\${depth * 1.5}rem\` }}
+        >
+          {hasSubRows ? (
+            <button
+              onClick={row.getToggleExpandedHandler()}
+              className="flex items-center justify-center hover:bg-muted rounded p-0.5 -ml-1"
+            >
+              {row.getIsExpanded() ? (
+                <ChevronDownIcon className="h-4 w-4 shrink-0" />
+              ) : (
+                <ChevronRightIcon className="h-4 w-4 shrink-0" />
+              )}
+            </button>
+          ) : (
+            <span className="w-5" />
+          )}
+          <span>{value}</span>
+        </div>
+      );
+    },
+  },
+  {
+    accessorKey: "cardholderName",
+    header: "Cardholder Name",
+    cell: ({ row }) => {
+      const value = row.getValue("cardholderName") as string;
+      if (!value) return null;
+      return <div>{value}</div>;
+    },
+  },
+  {
+    accessorKey: "cardNumber",
+    header: "Card Number",
+    cell: ({ row }) => {
+      const value = row.getValue("cardNumber") as string;
+      if (!value) return null;
+      return <div className="font-mono">{value}</div>;
+    },
+  },
+  {
+    accessorKey: "assignedLimit",
+    header: () => <div className="text-right">Assigned Limit</div>,
+    cell: ({ row }) => {
+      const amount = row.getValue("assignedLimit") as number;
+      const formatted = new Intl.NumberFormat("en-US", {
+        style: "currency",
+        currency: "USD",
+      }).format(amount);
+      return <div className="text-right font-medium">{formatted}</div>;
+    },
+  },
+  {
+    accessorKey: "availableLimit",
+    header: () => <div className="text-right">Available Limit</div>,
+    cell: ({ row }) => {
+      const amount = row.getValue("availableLimit") as number;
+      const formatted = new Intl.NumberFormat("en-US", {
+        style: "currency",
+        currency: "USD",
+      }).format(amount);
+      return <div className="text-right font-medium">{formatted}</div>;
+    },
+  },
+];
+
+export default function NestedRowsDemo() {
+  const [expanded, setExpanded] = React.useState({});
+
+  const table = useReactTable({
+    data,
+    columns,
+    getCoreRowModel: getCoreRowModel(),
+    getExpandedRowModel: getExpandedRowModel(),
+    onExpandedChange: setExpanded,
+    getSubRows: row => row.subRows,
+    state: {
+      expanded,
+    },
+  });
+
+  return (
+    <div className="w-full">
+      <div className="rounded-md border">
+        <Table>
+          <TableHeader>
+            {table.getHeaderGroups().map(headerGroup => (
+              <TableRow key={headerGroup.id}>
+                {headerGroup.headers.map(header => (
+                  <TableHead key={header.id}>
+                    {header.isPlaceholder
+                      ? null
+                      : flexRender(header.column.columnDef.header, header.getContext())}
+                  </TableHead>
+                ))}
+              </TableRow>
+            ))}
+          </TableHeader>
+          <TableBody>
+            {table.getRowModel().rows?.length ? (
+              table.getRowModel().rows.map(row => (
+                <TableRow 
+                  key={row.id}
+                  className={row.depth > 0 ? "bg-muted/30 border-b" : "border-b"}
+                >
+                  {row.getVisibleCells().map(cell => (
+                    <TableCell key={cell.id}>
+                      {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                    </TableCell>
+                  ))}
+                </TableRow>
+              ))
+            ) : (
+              <TableRow>
+                <TableCell colSpan={columns.length} className="h-24 text-center">
+                  No results.
+                </TableCell>
+              </TableRow>
+            )}
+          </TableBody>
+        </Table>
       </div>
     </div>
   );
