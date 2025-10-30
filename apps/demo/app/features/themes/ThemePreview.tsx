@@ -195,7 +195,8 @@ export function ThemePreview() {
     const tabs = [
         {id: 'components', label: 'Components', count: componentPreviews.length},
         {id: 'colors', label: 'Colors', count: 6},
-        {id: 'typography', label: 'Typography', count: 5},
+        {id: 'typography', label: 'Typography', count: 7},
+        {id: 'tokens', label: 'Design Tokens', count: 3},
     ];
 
     return (
@@ -275,6 +276,7 @@ export function ThemePreview() {
 
                 {activeTab === 'colors' && <ColorSystemPreview/>}
                 {activeTab === 'typography' && <TypographyPreview/>}
+                {activeTab === 'tokens' && <DesignTokensPreview/>}
             </div>
         </div>
     );
@@ -319,13 +321,13 @@ function ColorSystemPreview() {
 
 function TypographyPreview() {
     const typographyStyles = [
-        {name: 'Heading 1', element: 'h1', className: 'text-4xl font-bold'},
-        {name: 'Heading 2', element: 'h2', className: 'text-3xl font-semibold'},
-        {name: 'Heading 3', element: 'h3', className: 'text-2xl font-semibold'},
-        {name: 'Body Large', element: 'p', className: 'text-lg'},
-        {name: 'Body Regular', element: 'p', className: 'text-base'},
-        {name: 'Body Small', element: 'p', className: 'text-sm'},
-        {name: 'Caption', element: 'span', className: 'text-xs text-gray-500 dark:text-gray-400'},
+        {name: 'Heading 1 (Design Token)', element: 'h1', className: 'text-h1 font-bold', token: '--font-size-h1: 36px'},
+        {name: 'Heading 2 (Design Token)', element: 'h2', className: 'text-h2 font-semibold', token: '--font-size-h2: 30px'},
+        {name: 'Heading 3 (Design Token)', element: 'h3', className: 'text-h3 font-semibold', token: '--font-size-h3: 24px'},
+        {name: 'Lead (Design Token)', element: 'p', className: 'text-lead', token: '--font-size-lead: 20px'},
+        {name: 'Large (Design Token)', element: 'p', className: 'text-large', token: '--font-size-large: 18px'},
+        {name: 'Small (Design Token)', element: 'p', className: 'text-small', token: '--font-size-small: 14px'},
+        {name: 'Muted (Design Token)', element: 'span', className: 'text-muted text-muted-foreground', token: '--font-size-muted: 14px'},
     ];
 
     return (
@@ -334,20 +336,146 @@ function TypographyPreview() {
                 Typography System
             </h3>
 
-            <div className="space-y-4">
+            <div className="space-y-6">
                 {typographyStyles.map((style) => {
                     const Element = style.element as keyof JSX.IntrinsicElements;
                     return (
-                        <div key={style.name} className="flex items-baseline gap-6">
-                            <div className="w-24 text-sm text-gray-500 dark:text-gray-400 font-medium">
-                                {style.name}
+                        <div key={style.name} className="space-y-2">
+                            <div className="flex items-baseline gap-6">
+                                <div className="w-48 text-sm text-gray-500 dark:text-gray-400 font-medium">
+                                    {style.name}
+                                </div>
+                                <Element className={`${style.className} text-gray-900 dark:text-gray-100`}>
+                                    The quick brown fox jumps over the lazy dog
+                                </Element>
                             </div>
-                            <Element className={`${style.className} text-gray-900 dark:text-gray-100`}>
-                                The quick brown fox jumps over the lazy dog
-                            </Element>
+                            <div className="ml-48 text-xs font-mono text-muted-foreground bg-muted/30 rounded px-2 py-1 inline-block">
+                                {style.token}
+                            </div>
                         </div>
                     );
                 })}
+            </div>
+        </div>
+    );
+}
+
+function DesignTokensPreview() {
+    return (
+        <div className="space-y-6">
+            {/* Border Radius Tokens */}
+            <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6 space-y-6">
+                <div>
+                    <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-2">
+                        Border Radius Utilities
+                    </h3>
+                    <p className="text-sm text-muted-foreground mb-4">
+                        Auto-generated from <code className="px-1 py-0.5 bg-muted rounded">--radius-*</code> CSS variables
+                    </p>
+                </div>
+
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    {[
+                        {name: 'rounded-none', var: '--radius-none: 0px'},
+                        {name: 'rounded-xs', var: '--radius-xs: 2px'},
+                        {name: 'rounded-sm', var: '--radius-sm: 6px'},
+                        {name: 'rounded-md', var: '--radius-md: 8px'},
+                        {name: 'rounded-lg', var: '--radius-lg: 10px'},
+                        {name: 'rounded-xl', var: '--radius-xl: 14px'},
+                    ].map((item) => (
+                        <div key={item.name} className="space-y-2">
+                            <div className={`w-full h-20 bg-primary/20 border-2 border-primary ${item.name}`}></div>
+                            <div className="text-sm font-medium text-gray-900 dark:text-gray-100">
+                                {item.name}
+                            </div>
+                            <div className="text-xs font-mono text-muted-foreground">
+                                {item.var}
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            </div>
+
+            {/* Shadow Tokens */}
+            <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6 space-y-6">
+                <div>
+                    <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-2">
+                        Shadow Utilities
+                    </h3>
+                    <p className="text-sm text-muted-foreground mb-4">
+                        Auto-generated from <code className="px-1 py-0.5 bg-muted rounded">--shadow-*</code> CSS variables
+                    </p>
+                </div>
+
+                <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
+                    {[
+                        {name: 'shadow-2xs', label: '2XS Shadow'},
+                        {name: 'shadow-xs', label: 'XS Shadow'},
+                        {name: 'shadow-sm-1', label: 'SM Shadow (1)'},
+                        {name: 'shadow-md-1', label: 'MD Shadow (1)'},
+                        {name: 'shadow-lg-1', label: 'LG Shadow (1)'},
+                        {name: 'shadow-xl-1', label: 'XL Shadow (1)'},
+                    ].map((item) => (
+                        <div key={item.name} className="space-y-3">
+                            <div className={`w-full h-24 bg-white dark:bg-gray-700 rounded-lg ${item.name} flex items-center justify-center`}>
+                                <span className="text-sm text-muted-foreground">{item.label}</span>
+                            </div>
+                            <div className="text-xs font-mono text-muted-foreground">
+                                {item.name}
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            </div>
+
+            {/* Font Families */}
+            <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6 space-y-6">
+                <div>
+                    <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-2">
+                        Font Family Utilities
+                    </h3>
+                    <p className="text-sm text-muted-foreground mb-4">
+                        Auto-generated from <code className="px-1 py-0.5 bg-muted rounded">--font-*</code> CSS variables
+                    </p>
+                </div>
+
+                <div className="space-y-4">
+                    {[
+                        {className: 'font-sans', name: 'Sans Serif', var: '--font-sans: Inter, ui-sans-serif, system-ui, sans-serif'},
+                        {className: 'font-serif', name: 'Serif', var: '--font-serif: Inter, ui-serif, Georgia, serif'},
+                        {className: 'font-mono', name: 'Monospace', var: '--font-mono: Inter, ui-monospace, monospace'},
+                    ].map((item) => (
+                        <div key={item.className} className="space-y-2">
+                            <div className={`${item.className} text-lg text-gray-900 dark:text-gray-100`}>
+                                The quick brown fox jumps over the lazy dog (using {item.className})
+                            </div>
+                            <div className="text-xs font-mono text-muted-foreground bg-muted/30 rounded px-2 py-1 inline-block">
+                                {item.var}
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            </div>
+
+            {/* Usage Example */}
+            <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-6">
+                <h4 className="text-base font-semibold text-blue-900 dark:text-blue-100 mb-3">
+                    💡 How to Use These Utilities
+                </h4>
+                <div className="space-y-2 text-sm text-blue-800 dark:text-blue-200">
+                    <p>
+                        <strong>Typography:</strong> Use <code className="px-1 py-0.5 bg-blue-100 dark:bg-blue-800 rounded">text-h1</code>, <code className="px-1 py-0.5 bg-blue-100 dark:bg-blue-800 rounded">text-lead</code>, <code className="px-1 py-0.5 bg-blue-100 dark:bg-blue-800 rounded">text-small</code> for design token font sizes
+                    </p>
+                    <p>
+                        <strong>Border Radius:</strong> Use <code className="px-1 py-0.5 bg-blue-100 dark:bg-blue-800 rounded">rounded-xs</code>, <code className="px-1 py-0.5 bg-blue-100 dark:bg-blue-800 rounded">rounded-md</code>, <code className="px-1 py-0.5 bg-blue-100 dark:bg-blue-800 rounded">rounded-xl</code> for consistent corner radii
+                    </p>
+                    <p>
+                        <strong>Shadows:</strong> Use <code className="px-1 py-0.5 bg-blue-100 dark:bg-blue-800 rounded">shadow-xs</code>, <code className="px-1 py-0.5 bg-blue-100 dark:bg-blue-800 rounded">shadow-md-1</code>, <code className="px-1 py-0.5 bg-blue-100 dark:bg-blue-800 rounded">shadow-xl-1</code> for design system shadows
+                    </p>
+                    <p>
+                        <strong>Font Families:</strong> Use <code className="px-1 py-0.5 bg-blue-100 dark:bg-blue-800 rounded">font-sans</code>, <code className="px-1 py-0.5 bg-blue-100 dark:bg-blue-800 rounded">font-serif</code>, <code className="px-1 py-0.5 bg-blue-100 dark:bg-blue-800 rounded">font-mono</code> with fallback stacks
+                    </p>
+                </div>
             </div>
         </div>
     );
