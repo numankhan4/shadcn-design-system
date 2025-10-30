@@ -70,7 +70,7 @@ function addIconSuffix(content) {
         return replacements.get(importName) || importName;
       });
       
-      return `import { ${updatedImports.join(', ')} } from "@c4/icons/lucide-icon"`;
+      return `import { ${updatedImports.join(', ')} } from "@c4/shad-icons"`;
     });
     
     // Update all usages in the file - only in JSX/component contexts
@@ -106,8 +106,8 @@ for (const file of files) {
   const originalContent = content;
   
   // Replace both single and double quote imports
-  let updatedContent = content.replace(/from "lucide-react"/g, 'from "@c4/icons/lucide-icon"');
-  updatedContent = updatedContent.replace(/from 'lucide-react'/g, 'from "@c4/icons/lucide-icon"');
+  let updatedContent = content.replace(/from "lucide-react"/g, 'from "@c4/shad-icons"');
+  updatedContent = updatedContent.replace(/from 'lucide-react'/g, 'from "@c4/shad-icons"');
   
   // Add Icon suffix to imports
   const result = addIconSuffix(updatedContent);

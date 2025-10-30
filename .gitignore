@@ -52,6 +52,10 @@ packages/reactui/src/tokens-generated/
 # Generated icon files (built from source SVGs)
 packages/icons/src/icons/
 packages/icons/src/lucide-icon/customLucidIcons/
+packages/shad-icons/src/lucide-icons-data.json/
+packages/shad-icons/src/lucide-icons/generated-lucide-icons.tsx/
+packages/shad-icons/src/customLucidIcons/
+
 packages/icons/src/metadata.json
 packages/icons/src/categories.json
 packages/reactui/vite.config.mjs.timestamp-*.mjs

@@ -41,7 +41,7 @@ import {
   TableHeader,
   TableRow,
 } from "../../../components/ui/table";
-import { SearchIcon,Rows2Icon, Rows3Icon, Rows4Icon, ChevronUpIcon, ChevronDownIcon, ArrowLeftFromLineIcon, ArrowRightFromLineIcon, EllipsisIcon, PinOffIcon, GripVerticalIcon, ChevronFirstIcon, ChevronLastIcon, ChevronLeftIcon, ChevronRightIcon, DownloadIcon, FileTextIcon, FileSpreadsheetIcon } from "@c4/icons/lucide-icon";
+import { SearchIcon,Rows2Icon, Rows3Icon, Rows4Icon, ChevronUpIcon, ChevronDownIcon, ArrowLeftFromLineIcon, ArrowRightFromLineIcon, EllipsisIcon, PinOffIcon, GripVerticalIcon, ChevronFirstIcon, ChevronLastIcon, ChevronLeftIcon, ChevronRightIcon, DownloadIcon, FileTextIcon, FileSpreadsheetIcon } from "@c4/shad-icons";
 import Papa from 'papaparse';
 import * as XLSX from 'xlsx';
 import {
@@ -513,7 +513,7 @@ export const Density: Story = {
         code: `'use client'
 
 import { useState } from "react";
-import { Rows2Icon, Rows3Icon, Rows4Icon } from "lucide-react";
+import { Rows2Icon, Rows3Icon, Rows4Icon } from "@c4/shad-icons";
 import type { ColumnDef, SortingState, ColumnFiltersState, VisibilityState } from "@tanstack/react-table";
 import {
   flexRender,
@@ -833,11 +833,11 @@ import {
 } from "@tanstack/react-table";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { Rows2Icon, Rows3Icon, Rows4Icon } from "lucide-react";
+import { Rows2Icon, Rows3Icon, Rows4Icon } from "@c4/shad-icons";
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
-import { SearchIcon } from "lucide-react";
+import { SearchIcon } from "@c4/shad-icons";
 
 type Payment = {
   id: string;
@@ -1325,7 +1325,7 @@ import { Input } from "@/components/ui/Input";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { SearchIcon } from "lucide-react";
+import { SearchIcon } from "@c4/shad-icons";
 
 // Extend TanStack Table types for column meta
 declare module '@tanstack/react-table' {
@@ -1687,7 +1687,7 @@ export const SortableColumns: Story = {
         code: `'use client'
 
 import { useState } from "react";
-import { ChevronUpIcon, ChevronDownIcon } from "lucide-react";
+import { ChevronUpIcon, ChevronDownIcon } from "@c4/shad-icons";
 import type { ColumnDef, SortingState } from "@tanstack/react-table";
 import {
   flexRender,
@@ -2326,7 +2326,7 @@ import { flexRender, getCoreRowModel, getSortedRowModel, useReactTable } from "@
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-import { PinOffIcon, EllipsisIcon, ArrowLeftFromLineIcon, ArrowRightFromLineIcon } from "lucide-react";
+import { PinOffIcon, EllipsisIcon, ArrowLeftFromLineIcon, ArrowRightFromLineIcon } from "@c4/shad-icons";
 
 type PinnableProduct = {
   productId: number;
@@ -2807,7 +2807,7 @@ import {
 import { restrictToHorizontalAxis } from '@dnd-kit/modifiers';
 import { arrayMove, horizontalListSortingStrategy, SortableContext, useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import { ChevronUpIcon, ChevronDownIcon, GripVerticalIcon } from 'lucide-react';
+import { ChevronUpIcon, ChevronDownIcon, GripVerticalIcon } from '@c4/shad-icons';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 
@@ -3249,7 +3249,7 @@ import { flexRender, getCoreRowModel, getExpandedRowModel, useReactTable } from 
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
-import { ChevronUpIcon, ChevronDownIcon } from "lucide-react";
+import { ChevronUpIcon, ChevronDownIcon } from "@c4/shad-icons";
 
 type Member = {
   name: string;
@@ -3785,7 +3785,7 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Pagination, PaginationContent, PaginationItem } from "@/components/ui/pagination";
 import { Badge } from "@/components/ui/badge";
-import { ChevronUpIcon, ChevronDownIcon, ChevronFirstIcon, ChevronLastIcon, ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
+import { ChevronUpIcon, ChevronDownIcon, ChevronFirstIcon, ChevronLastIcon, ChevronLeftIcon, ChevronRightIcon } from "@c4/shad-icons";
 import { cn } from "@/lib/utils";
 
 type PaginatedItem = {
@@ -4365,7 +4365,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Pagination, PaginationContent, PaginationItem, PaginationEllipsis } from "@/components/ui/pagination";
 import { Badge } from "@/components/ui/badge";
-import { ChevronUpIcon, ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
+import { ChevronUpIcon, ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon } from "@c4/shad-icons";
 import { cn } from "@/lib/utils";
 
 type PaginatedItem = {
@@ -5047,7 +5047,7 @@ pnpm add -D @types/papaparse
         code: `'use client'
 
 import { useState } from 'react';
-import { DownloadIcon, FileTextIcon, FileSpreadsheetIcon } from 'lucide-react';
+import { DownloadIcon, FileTextIcon, FileSpreadsheetIcon } from '@c4/shad-icons';
 import Papa from 'papaparse';
 import * as XLSX from 'xlsx';
 

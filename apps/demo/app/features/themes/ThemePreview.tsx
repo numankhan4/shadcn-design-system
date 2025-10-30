@@ -7,9 +7,9 @@ import {Button, Input, Badge, Card, CardHeader, CardContent, CardTitle} from '@c
 import {
     Heart,
     Star,
-    Searchnormal,
+    SearchIcon,
     User
-} from '@c4/icons/react/components';
+} from '@c4/shad-icons';
 import {CodeBlock} from "@/app/ui";
 
 interface ComponentPreview {
@@ -165,7 +165,7 @@ export function ThemePreview() {
                         </Button>
                         <Button variant="default" size="sm" className="gap-2">
                             Share
-                            <Searchnormal className="w-4 h-4"/>
+                            <SearchIcon className="w-4 h-4"/>
                         </Button>
                     </div>
 
