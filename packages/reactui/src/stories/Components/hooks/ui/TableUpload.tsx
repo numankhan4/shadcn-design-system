@@ -35,7 +35,7 @@ import {
     TriangleAlert,
     Upload,
     VideoIcon,
-} from 'lucide-react';
+} from '@c4/shad-icons';
 import {cn} from "../../../../../utils/cn";
 import {toAbsoluteUrl} from "../../../../lib/helpers";
 

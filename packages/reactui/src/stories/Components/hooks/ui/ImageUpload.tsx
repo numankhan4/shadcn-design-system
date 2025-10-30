@@ -5,7 +5,7 @@ import { Alert, AlertDescription, AlertTitle } from '../../../../components/ui/a
 import { Button } from '../../../../components/ui/Button';
 import { Card, CardContent } from '../../../../components/ui/card';
 import { Progress } from '../../../../components/ui/progress';
-import { CircleX, CloudUpload, ImageIcon, TriangleAlert, XIcon } from 'lucide-react';
+import { CircleX, CloudUpload, ImageIcon, TriangleAlert, XIcon } from '@c4/shad-icons';
 import { cn } from '../../../../utils/cn';
 
 interface ImageFile {

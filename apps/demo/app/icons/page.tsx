@@ -8,7 +8,7 @@ export default function IconsPage() {
       <PageHeader
         title="Icons"
         description="Comprehensive icon system with search, categories, and usage examples."
-        badge="990+ Icons"
+        badge="1800+ Icons"
       />
       <Section
         title="Icon Browser"

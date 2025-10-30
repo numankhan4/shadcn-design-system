@@ -24,7 +24,7 @@ const createIconData = (): IconInfo[] => {
                 name !== 'default' &&
                 name !== 'createLucideIcon' &&
                 name !== 'Icon' &&
-                !name.startsWith('_')
+                !name.startsWith('_') && name?.includes("Icon")
             ) {
                 icons.push({
                     name,
