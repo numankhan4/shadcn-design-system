@@ -476,15 +476,15 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from "@c4/reactuibreadcrumb"
+} from "@c4/reactui"
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "@c4/reactuidropdown-menu"
-import { Label } from "@c4/reactuilabel"
-import { Separator } from "@c4/reactuiseparator"
+} from "@c4/reactui"
+import { Label } from "@c4/reactui"
+import { Separator } from "@c4/reactui"
 import {
   Sidebar,
   SidebarContent,
@@ -500,7 +500,7 @@ import {
   SidebarProvider,
   SidebarRail,
   SidebarTrigger,
-} from "@c4/reactuisidebar"
+} from "@c4/reactui"
 
 const data = {
   versions: ["1.0.1", "1.1.0-alpha", "2.0.0-beta1"],
@@ -944,16 +944,16 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from "@c4/reactuibreadcrumb"
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@c4/reactuicollapsible"
+} from "@c4/reactui"
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@c4/reactui"
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "@c4/reactuidropdown-menu"
-import { Label } from "@c4/reactuilabel"
-import { Separator } from "@c4/reactuiseparator"
+} from "@c4/reactui"
+import { Label } from "@c4/reactui"
+import { Separator } from "@c4/reactui"
 import {
   Sidebar,
   SidebarContent,
@@ -969,7 +969,7 @@ import {
   SidebarProvider,
   SidebarRail,
   SidebarTrigger,
-} from "@c4/reactuisidebar"
+} from "@c4/reactui"
 
 const data = {
   versions: ["1.0.1", "1.1.0-alpha", "2.0.0-beta1"],
@@ -1440,8 +1440,8 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from "@c4/reactuibreadcrumb"
-import { Separator } from "@c4/reactuiseparator"
+} from "@c4/reactui"
+import { Separator } from "@c4/reactui"
 import {
   Sidebar,
   SidebarContent,
@@ -1457,7 +1457,7 @@ import {
   SidebarProvider,
   SidebarRail,
   SidebarTrigger,
-} from "@c4/reactuisidebar"
+} from "@c4/reactui"
 
 const data = {
   navMain: [
@@ -2161,7 +2161,7 @@ import {
   Avatar,
   AvatarFallback,
   AvatarImage,
-} from "@c4/reactuiavatar"
+} from "@c4/reactui"
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -2169,12 +2169,12 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from "@c4/reactuibreadcrumb"
+} from "@c4/reactui"
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
-} from "@c4/reactuicollapsible"
+} from "@c4/reactui"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -2183,8 +2183,8 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@c4/reactuidropdown-menu"
-import { Separator } from "@c4/reactuiseparator"
+} from "@c4/reactui"
+import { Separator } from "@c4/reactui"
 import {
   Sidebar,
   SidebarContent,
@@ -2204,7 +2204,7 @@ import {
   SidebarProvider,
   SidebarTrigger,
   useSidebar,
-} from "@c4/reactuisidebar"
+} from "@c4/reactui"
 
 const data = {
   user: {
@@ -2920,7 +2920,7 @@ import {
   Avatar,
   AvatarFallback,
   AvatarImage,
-} from "@c4/reactuiavatar"
+} from "@c4/reactui"
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -2928,7 +2928,7 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from "@c4/reactuibreadcrumb"
+} from "@c4/reactui"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -2937,9 +2937,9 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@c4/reactuidropdown-menu"
-import { Label } from "@c4/reactuilabel"
-import { Separator } from "@c4/reactuiseparator"
+} from "@c4/reactui"
+import { Label } from "@c4/reactui"
+import { Separator } from "@c4/reactui"
 import {
   Sidebar,
   SidebarContent,
@@ -2955,8 +2955,8 @@ import {
   SidebarProvider,
   SidebarTrigger,
   useSidebar,
-} from "@c4/reactuisidebar"
-import { Switch } from "@c4/reactuiswitch"
+} from "@c4/reactui"
+import { Switch } from "@c4/reactui"
 
 const data = {
   user: {
@@ -3881,9 +3881,9 @@ import {
   BreadcrumbItem,
   BreadcrumbList,
   BreadcrumbPage,
-} from "@c4/reactuibreadcrumb"
-import { Button } from "@c4/reactuibutton"
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@c4/reactuicollapsible"
+} from "@c4/reactui"
+import { Button } from "@c4/reactui"
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@c4/reactui"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -3892,9 +3892,9 @@ import {
   DropdownMenuSeparator,
   DropdownMenuShortcut,
   DropdownMenuTrigger,
-} from "@c4/reactuidropdown-menu"
-import { Popover, PopoverContent, PopoverTrigger } from "@c4/reactuipopover"
-import { Separator } from "@c4/reactuiseparator"
+} from "@c4/reactui"
+import { Popover, PopoverContent, PopoverTrigger } from "@c4/reactui"
+import { Separator } from "@c4/reactui"
 import {
   Sidebar,
   SidebarContent,
@@ -3915,7 +3915,7 @@ import {
   SidebarRail,
   SidebarTrigger,
   useSidebar,
-} from "@c4/reactuisidebar"
+} from "@c4/reactui"
 
 const data = {
   teams: [
@@ -4290,13 +4290,13 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from "@c4/reactuibreadcrumb"
+} from "@c4/reactui"
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
-} from "@c4/reactuicollapsible"
-import { Separator } from "@c4/reactuiseparator"
+} from "@c4/reactui"
+import { Separator } from "@c4/reactui"
 import {
   Sidebar,
   SidebarContent,
@@ -4312,7 +4312,7 @@ import {
   SidebarProvider,
   SidebarRail,
   SidebarTrigger,
-} from "@c4/reactuisidebar"
+} from "@c4/reactui"
 
 const data = {
   changes: [
@@ -4710,19 +4710,19 @@ import {
   Avatar,
   AvatarFallback,
   AvatarImage,
-} from "@c4/reactuiavatar"
+} from "@c4/reactui"
 import {
   Breadcrumb,
   BreadcrumbItem,
   BreadcrumbList,
   BreadcrumbPage,
-} from "@c4/reactuibreadcrumb"
-import { Calendar } from "@c4/reactuicalendar"
+} from "@c4/reactui"
+import { Calendar } from "@c4/reactui"
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
-} from "@c4/reactuicollapsible"
+} from "@c4/reactui"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -4731,8 +4731,8 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@c4/reactuidropdown-menu"
-import { Separator } from "@c4/reactuiseparator"
+} from "@c4/reactui"
+import { Separator } from "@c4/reactui"
 import {
   Sidebar,
   SidebarContent,
@@ -4750,7 +4750,7 @@ import {
   SidebarSeparator,
   SidebarTrigger,
   useSidebar,
-} from "@c4/reactuisidebar"
+} from "@c4/reactui"
 
 const data = {
   user: {
@@ -5082,15 +5082,15 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from "@c4/reactuibreadcrumb"
-import { Button } from "@c4/reactuibutton"
+} from "@c4/reactui"
+import { Button } from "@c4/reactui"
 import {
   Dialog,
   DialogContent,
   DialogDescription,
   DialogTitle,
   DialogTrigger,
-} from "@c4/reactuidialog"
+} from "@c4/reactui"
 import {
   Sidebar,
   SidebarContent,
@@ -5100,7 +5100,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarProvider,
-} from "@c4/reactuisidebar"
+} from "@c4/reactui"
 
 const data = {
   nav: [
@@ -5431,7 +5431,7 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from "@c4/reactuibreadcrumb"
+} from "@c4/reactui"
 import {
   Sidebar,
   SidebarContent,
@@ -5448,7 +5448,7 @@ import {
   SidebarProvider,
   SidebarRail,
   SidebarTrigger,
-} from "@c4/reactuisidebar"
+} from "@c4/reactui"
 
 const data = {
   navMain: [
@@ -5848,14 +5848,14 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from "@c4/reactuibreadcrumb"
+} from "@c4/reactui"
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
-} from "@c4/reactuicollapsible"
-import { Label } from "@c4/reactuilabel"
-import { Separator } from "@c4/reactuiseparator"
+} from "@c4/reactui"
+import { Label } from "@c4/reactui"
+import { Separator } from "@c4/reactui"
 import {
   Sidebar,
   SidebarContent,
@@ -5873,7 +5873,7 @@ import {
   SidebarProvider,
   SidebarRail,
   SidebarTrigger,
-} from "@c4/reactuisidebar"
+} from "@c4/reactui"
 
 const data = {
   navMain: [
@@ -7910,7 +7910,7 @@ export const DualSidebars: Story = {
 			},
 			source: {
 				code: `import { Home, Bot, Settings, FileText, Tag } from "@c4/shad-icons"
-import { Separator } from "@c4/reactuiseparator"
+import { Separator } from "@c4/reactui"
 import {
   Sidebar,
   SidebarContent,
@@ -7923,7 +7923,7 @@ import {
   SidebarMenuItem,
   SidebarProvider,
   SidebarTrigger,
-} from "@c4/reactuisidebar"
+} from "@c4/reactui"
 
 export default function DualSidebars() {
   return (
@@ -8089,7 +8089,7 @@ export const StickyHeader: Story = {
 			},
 			source: {
 				code: `import { GalleryVerticalEnd, Home, BarChart, Users, Settings } from "@c4/shad-icons"
-import { Separator } from "@c4/reactuiseparator"
+import { Separator } from "@c4/reactui"
 import {
   Sidebar,
   SidebarContent,
@@ -8103,7 +8103,7 @@ import {
   SidebarProvider,
   SidebarRail,
   SidebarTrigger,
-} from "@c4/reactuisidebar"
+} from "@c4/reactui"
 
 export default function StickyHeader() {
   return (
