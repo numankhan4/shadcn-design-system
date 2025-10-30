@@ -924,51 +924,170 @@ export const InputWithIcons: Story = {
   }
 };
 
-export const InputFileDemoVariant: Story = {
+export const InputPasswordStrengthDemoVariant: Story = {
   render: () => {
-    const id = React.useId();
+    const [password, setPassword] = React.useState('')
+    const [isVisible, setIsVisible] = React.useState(false)
+
+    const id = React.useId()
+
+    const toggleVisibility = () => setIsVisible(prevState => !prevState)
+
+    const requirements = [
+      { regex: /.{12,}/, text: 'At least 12 characters' },
+      { regex: /[a-z]/, text: 'At least 1 lowercase letter' },
+      { regex: /[A-Z]/, text: 'At least 1 uppercase letter' },
+      { regex: /[0-9]/, text: 'At least 1 number' },
+      {
+        regex: /[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>/?]/,
+        text: 'At least 1 special character'
+      }
+    ]
+
+    const strength = requirements.map(req => ({
+      met: req.regex.test(password),
+      text: req.text
+    }))
+
+    const strengthScore = strength.filter(req => req.met).length
+
+    const getColor = (score: number) => {
+      if (score === 0) return 'bg-[var(--border)]'
+      if (score <= 1) return 'bg-[var(--destructive)]'
+      if (score <= 2) return 'bg-orange-500'
+      if (score <= 3) return 'bg-amber-500'
+      if (score === 4) return 'bg-yellow-400'
+      return 'bg-green-500'
+    }
+
+    const getText = (score: number) => {
+      if (score === 0) return 'Enter a password'
+      if (score <= 2) return 'Weak password'
+      if (score <= 3) return 'Medium password'
+      if (score === 4) return 'Strong password'
+      return 'Very strong password'
+    }
+
     return (
       <div className="w-full max-w-xs space-y-2">
         <label
           htmlFor={id}
           className="block text-sm font-medium text-[var(--foreground)]"
         >
-          File input
+          Input with password strength
         </label>
-        <input
-          id={id}
-          type="file"
-          className="
-      w-full
-      rounded-md
-      border border-[var(--border)]
-      bg-white
-      text-muted-foreground
-      text-sm
-      italic
-      px-2 py-1.5
-      [&::file-selector-button]:mr-3
-      [&::file-selector-button]:border-0
-      [&::file-selector-button]:border-r
-      [&::file-selector-button]:border-solid
-      [&::file-selector-button]:border-[var(--border)]
-      [&::file-selector-button]:bg-transparent
-      [&::file-selector-button]:px-3
-      [&::file-selector-button]:text-sm
-      [&::file-selector-button]:font-medium
-      [&::file-selector-button]:text-[var(--foreground)]
-      [&::file-selector-button]:not-italic
-    "
-        />
-      </div>
+        
+        <div className="relative mb-3">
+          <input
+            id={id}
+            type={isVisible ? 'text' : 'password'}
+            placeholder="Password"
+            value={password}
+            onChange={e => setPassword(e.target.value)}
+            className="
+              w-full
+              rounded-md
+              border border-[var(--border)]
+              bg-white
+              text-[var(--foreground)]
+              text-sm
+              px-3
+              py-2
+              pr-9
+              focus:outline-none
+              focus:ring-2
+              focus:ring-[var(--ring)]
+              focus:border-transparent
+            "
+          />
+          <button
+            type="button"
+            onClick={toggleVisibility}
+            className="
+              absolute
+              inset-y-0
+              right-0
+              rounded-l-none
+              hover:bg-transparent
+              text-[var(--muted-foreground)]
+              focus-visible:ring-[var(--ring)]/50
+              px-3
+              flex
+              items-center
+              justify-center
+            "
+          >
+            {isVisible ? (
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" />
+                <line x1="1" y1="1" x2="23" y2="23" />
+              </svg>
+            ) : (
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            )}
+            <span className="sr-only">{isVisible ? 'Hide password' : 'Show password'}</span>
+          </button>
+        </div>
 
-    );
+        <div className="mb-4 flex h-1 w-full gap-1">
+          {Array.from({ length: 5 }).map((_, index) => (
+            <span
+              key={index}
+              className={`
+                h-full flex-1 rounded-full transition-all duration-500 ease-out
+                ${index < strengthScore ? getColor(strengthScore) : 'bg-[var(--border)]'}
+              `}
+            />
+          ))}
+        </div>
+
+        <p className="text-sm font-medium text-[var(--foreground)]">
+          {getText(strengthScore)}. Must contain:
+        </p>
+
+        <ul className="mb-4 space-y-1.5">
+          {strength.map((req, index) => (
+            <li key={index} className="flex items-center gap-2">
+              {req.met ? (
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-green-600 dark:text-green-400">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              ) : (
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-[var(--muted-foreground)]">
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+              )}
+              <span className={`text-xs ${req.met ? 'text-green-600 dark:text-green-400' : 'text-[var(--muted-foreground)]'}`}>
+                {req.text}
+                <span className="sr-only">{req.met ? ' - Requirement met' : ' - Requirement not met'}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+
+        <p className="text-xs text-[var(--muted-foreground)]">
+          Inspired by{' '}
+          <a
+            className="underline hover:text-[var(--foreground)]"
+            href="https://flyonui.com/docs/advanced-forms/strong-password/#indicator-and-hints"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            FlyonUI
+          </a>
+        </p>
+      </div>
+    )
   },
   parameters: {
     docs: {
       description: {
-        story: 'Custom file input demo with useId and advanced file styling.'
+        story: 'Password input with strength indicator showing real-time validation feedback.'
       }
     }
   }
-};
+}

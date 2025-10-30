@@ -117,7 +117,7 @@ import {
 	Video,
 	Lock,
 	type LucideIcon,
-} from "lucide-react";
+} from "@c4/shad-icons";
 
 const meta = {
 	title: "Components/Basic/Sidebar",
@@ -468,7 +468,7 @@ export const SimpleNavigationGrouped: Story = {
 			},
 			source: {
 				code: `import * as React from "react"
-import { Check, ChevronsUpDown, GalleryVerticalEnd, Search } from "lucide-react"
+import { Check, ChevronsUpDown, GalleryVerticalEnd, Search } from "@c4/shad-icons"
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -936,7 +936,7 @@ export const CollapsibleSections: Story = {
 			},
 			source: {
 				code: `import * as React from "react"
-import { Check, ChevronRight, ChevronsUpDown, GalleryVerticalEnd, Search } from "lucide-react"
+import { Check, ChevronRight, ChevronsUpDown, GalleryVerticalEnd, Search } from "@c4/shad-icons"
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -1432,7 +1432,7 @@ export const WithSubmenus: Story = {
 			},
 			source: {
 				code: `import * as React from "react"
-import { GalleryVerticalEnd } from "lucide-react"
+import { GalleryVerticalEnd } from "@c4/shad-icons"
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -2156,7 +2156,7 @@ import {
   SquareTerminal,
   Trash2,
   type LucideIcon,
-} from "lucide-react"
+} from "@c4/shad-icons"
 import {
   Avatar,
   AvatarFallback,
@@ -2915,7 +2915,7 @@ export const CollapsibleNestedSidebars: Story = {
 				code: `"use client"
 
 import * as React from "react"
-import { ArchiveX, BadgeCheck, Bell, Command, CreditCard, ChevronsUpDown, File, Inbox, LogOut, Send, Sparkles, Trash2 } from "lucide-react"
+import { ArchiveX, BadgeCheck, Bell, Command, CreditCard, ChevronsUpDown, File, Inbox, LogOut, Send, Sparkles, Trash2 } from "@c4/shad-icons"
 import {
   Avatar,
   AvatarFallback,
@@ -3874,7 +3874,7 @@ import {
   Trash,
   Trash2,
   type LucideIcon,
-} from "lucide-react"
+} from "@c4/shad-icons"
 
 import {
   Breadcrumb,
@@ -4281,7 +4281,7 @@ export const CollapsibleFileTree: Story = {
 			},
 			source: {
 				code: `import * as React from "react"
-import { ChevronRight, File, Folder } from "lucide-react"
+import { ChevronRight, File, Folder } from "@c4/shad-icons"
 
 import {
   Breadcrumb,
@@ -4704,7 +4704,7 @@ export const SidebarWithCalendar: Story = {
 			},
 			source: {
 				code: `import * as React from "react"
-import { Check, ChevronRight, ChevronsUpDown, Plus, BadgeCheck, Bell, CreditCard, LogOut, Sparkles } from "lucide-react"
+import { Check, ChevronRight, ChevronsUpDown, Plus, BadgeCheck, Bell, CreditCard, LogOut, Sparkles } from "@c4/shad-icons"
 
 import {
   Avatar,
@@ -5073,7 +5073,7 @@ import {
   Paintbrush,
   Settings,
   Video,
-} from "lucide-react"
+} from "@c4/shad-icons"
 
 import {
   Breadcrumb,
@@ -7909,7 +7909,7 @@ export const DualSidebars: Story = {
 				story: "Layout with sidebars on both left and right sides for maximum information density.",
 			},
 			source: {
-				code: `import { Home, Bot, Settings, FileText, Tag } from "lucide-react"
+				code: `import { Home, Bot, Settings, FileText, Tag } from "@c4/shad-icons"
 import { Separator } from "@/components/ui/separator"
 import {
   Sidebar,
@@ -8088,7 +8088,7 @@ export const StickyHeader: Story = {
 				story: "Sidebar layout with a sticky site header positioned above the sidebar. The header stays fixed at the top while content scrolls.",
 			},
 			source: {
-				code: `import { GalleryVerticalEnd, Home, BarChart, Users, Settings } from "lucide-react"
+				code: `import { GalleryVerticalEnd, Home, BarChart, Users, Settings } from "@c4/shad-icons"
 import { Separator } from "@/components/ui/separator"
 import {
   Sidebar,

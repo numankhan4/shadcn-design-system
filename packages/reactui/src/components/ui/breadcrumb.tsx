@@ -1,6 +1,6 @@
 import * as React from "react"
 import { Slot } from "@radix-ui/react-slot"
-import { ChevronRightIcon, MoreHorizontalIcon } from "@c4/icons/lucide-icon"
+import { ChevronRightIcon, MoreHorizontalIcon } from "@c4/shad-icons"
 
 import { cn } from "../../utils/cn";
 

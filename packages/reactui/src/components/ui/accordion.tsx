@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import * as AccordionPrimitive from "@radix-ui/react-accordion"
-import { ChevronDownIcon } from "@c4/icons/lucide-icon"
+import { ChevronDownIcon } from "@c4/shad-icons"
 
 import { cn } from "../../utils/cn";
 

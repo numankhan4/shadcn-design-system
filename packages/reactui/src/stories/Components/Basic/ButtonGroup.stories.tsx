@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { AlertTriangleIcon, ArrowLeftIcon, ArrowRightIcon, AudioLinesIcon, BotIcon, CheckIcon, ChevronDownIcon, CopyIcon, MoreHorizontalIcon, PlusIcon, SearchIcon, ShareIcon, TrashIcon, UserRoundXIcon, VolumeOffIcon } from "@c4/icons/lucide-icon";
+import { AlertTriangleIcon, ArrowLeftIcon, ArrowRightIcon, AudioLinesIcon, BotIcon, CheckIcon, ChevronDownIcon, CopyIcon, MoreHorizontalIcon, PlusIcon, SearchIcon, ShareIcon, TrashIcon, UserRoundXIcon, VolumeOffIcon } from "@c4/shad-icons";
 import * as React from "react";
 
 import { Button } from '../../../components/ui/Button';

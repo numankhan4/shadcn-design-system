@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import * as React from "react";
-import { MoonIcon, SunIcon, CheckIcon, XIcon, DatabaseIcon, ChartPieIcon, CodeIcon, PaletteIcon } from "lucide-react";
+import { MoonIcon, SunIcon, DatabaseIcon, } from "@c4/shad-icons";
 
 import { Switch } from "../../../components/ui/switch";
 import { Label } from "../../../components/ui/label";

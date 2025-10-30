@@ -3,7 +3,7 @@ import { Button } from "../../../components/ui/Button";
 import { Input } from "../../../components/ui/Input";
 import { Label } from "../../../components/ui/label";
 import { Avatar, AvatarFallback, AvatarImage } from "../../../components/ui/avatar";
-import { AlertTriangleIcon, CopyIcon, GemIcon, MailIcon, UserRoundIcon } from "@c4/icons/lucide-icon";
+import { AlertTriangleIcon, CopyIcon, GemIcon, MailIcon, UserRoundIcon } from "@c4/shad-icons";
 
 import {
   Dialog,

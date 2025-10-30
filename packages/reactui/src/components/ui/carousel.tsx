@@ -4,7 +4,7 @@ import * as React from "react"
 import useEmblaCarousel, {
   type UseEmblaCarouselType,
 } from "embla-carousel-react"
-import { ArrowLeftIcon, ArrowRightIcon } from "@c4/icons/lucide-icon"
+import { ArrowLeftIcon, ArrowRightIcon } from "@c4/shad-icons"
 
 import { cn } from "../../utils/cn";
 import { Button } from "./Button";

@@ -1,7 +1,7 @@
 import * as React from "react"
 import * as NavigationMenuPrimitive from "@radix-ui/react-navigation-menu"
 import { cva } from "class-variance-authority"
-import { ChevronDownIcon } from "@c4/icons/lucide-icon"
+import { ChevronDownIcon } from "@c4/shad-icons"
 
 import { cn } from "../../utils/cn";
 

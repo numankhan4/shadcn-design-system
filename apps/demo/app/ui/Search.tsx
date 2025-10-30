@@ -1,7 +1,7 @@
 'use client';
 
-import {Input, Button} from '@c4/reactui';
-import {Searchnormal} from '@c4/icons/react/components';
+import { Input, Button } from '@c4/reactui';
+import { SearchIcon } from '@c4/shad-icons';
 
 interface SearchBarProps {
     placeholder?: string;
@@ -10,13 +10,13 @@ interface SearchBarProps {
 }
 
 export function SearchBar({
-                              placeholder = 'Search...',
-                              onSearch,
-                              className = '',
-                          }: Readonly<SearchBarProps>) {
+    placeholder = 'Search...',
+    onSearch,
+    className = '',
+}: Readonly<SearchBarProps>) {
     return (
         <div className={`relative ${className}`}>
-            <Searchnormal className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"/>
+            <SearchIcon className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
             <Input
                 type="text"
                 placeholder={placeholder}
@@ -41,12 +41,12 @@ interface FilterBarProps {
 }
 
 export function FilterBar({
-                              options,
-                              selected,
-                              onSelectionChange,
-                              title = 'Filter by:',
-                              className = '',
-                          }: Readonly<FilterBarProps>) {
+    options,
+    selected,
+    onSelectionChange,
+    title = 'Filter by:',
+    className = '',
+}: Readonly<FilterBarProps>) {
     const handleToggle = (value: string) => {
         const newSelected = selected.includes(value)
             ? selected.filter(item => item !== value)
