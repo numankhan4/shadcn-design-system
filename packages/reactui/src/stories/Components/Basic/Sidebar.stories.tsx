@@ -117,7 +117,7 @@ import {
 	Video,
 	Lock,
 	type LucideIcon,
-} from "lucide-react";
+} from "@c4/shad-icons";
 
 const meta = {
 	title: "Components/Basic/Sidebar",
@@ -5840,7 +5840,7 @@ export const CollapsibleSubmenusBlock: Story = {
 			},
 			source: {
 				code: `import * as React from "react"
-import { GalleryVerticalEnd, Minus, Plus, Search } from "lucide-react"
+import { GalleryVerticalEnd, Minus, Plus, Search } from "@c4/shad-icons"
 import {
   Breadcrumb,
   BreadcrumbItem,
