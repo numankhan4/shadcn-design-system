@@ -1,7 +1,7 @@
 'use client';
 
 import { Button } from '@c4/reactui';
-import { Copy, Tickcircle } from '@c4/shad-icons';
+import { Copy, Check } from '@c4/shad-icons';
 import {useClipboard} from "@/app/hooks";
 import {formatCode} from "@/app/utils/helpers";
 
@@ -42,7 +42,7 @@ export function CodeBlock({
             >
               {copied ? (
                 <>
-                  <Tickcircle className="w-3 h-3" />
+                  <Check className="w-3 h-3" />
                   Copied!
                 </>
               ) : (

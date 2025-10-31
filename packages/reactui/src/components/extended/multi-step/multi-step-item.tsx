@@ -1,0 +1,345 @@
+"use client"
+
+import * as React from "react"
+import { cn } from "../../../utils/cn"
+import { useMultiStepContext } from "./multi-step-context"
+import { Check, AlertCircle } from "lucide-react"
+
+export interface MultiStepItemProps
+  extends Omit<React.HTMLAttributes<HTMLDivElement>, "onClick"> {
+  step: number
+  label?: string
+  description?: string
+  optional?: boolean
+  icon?: React.ReactNode
+  completed?: boolean
+  error?: boolean
+  disabled?: boolean
+  onClick?: (step: number) => void
+  "data-is-last"?: boolean
+}
+
+export const MultiStepItem = React.forwardRef<HTMLDivElement, MultiStepItemProps>(
+  (
+    {
+      step,
+      label,
+      description,
+      optional,
+      icon,
+      completed: completedProp,
+      error: errorProp,
+      disabled,
+      onClick,
+      className,
+      "data-is-last": isLast,
+      children,
+      ...props
+    },
+    ref
+  ) => {
+    const {
+      activeStep,
+      setActiveStep,
+      completedSteps,
+      color,
+      size,
+      variant,
+      orientation,
+      linear,
+      canNavigateToStep,
+      setStepConfig,
+      getStepState,
+    } = useMultiStepContext()
+
+    // Register step configuration
+    React.useEffect(() => {
+      setStepConfig(step, { label, description, optional, error: errorProp })
+    }, [step, label, description, optional, errorProp, setStepConfig])
+
+    const stepState = getStepState(step)
+    const isActive = activeStep === step
+    const isCompleted = completedProp ?? completedSteps.has(step)
+    const hasError = errorProp ?? stepState === "error"
+    const isDisabled = disabled ?? (linear && !canNavigateToStep(step))
+    const isClickable = !isDisabled && !isActive
+
+    const handleClick = () => {
+      if (isClickable) {
+        onClick?.(step)
+        setActiveStep(step)
+      }
+    }
+
+    // Size classes
+    const iconSizeClasses = {
+      sm: "w-6 h-6 text-xs",
+      md: "w-8 h-8 text-sm",
+      lg: "w-10 h-10 text-base"
+    }
+
+    // Color classes - using standard Tailwind colors
+    const getColorClasses = () => {
+      if (hasError) {
+        return "border-destructive bg-destructive text-destructive-foreground"
+      }
+      if (isCompleted) {
+        const colorMap = {
+          default: "border-muted-foreground bg-muted-foreground text-white",
+          primary: "border-primary bg-primary text-primary-foreground",
+          secondary: "border-secondary bg-secondary text-secondary-foreground",
+          success: "border-green-600 bg-green-600 text-white",
+          destructive: "border-destructive bg-destructive text-destructive-foreground"
+        }
+        return colorMap[color]
+      }
+      if (isActive) {
+        const colorMap = {
+          default: "border-muted-foreground text-muted-foreground",
+          primary: "border-primary text-primary",
+          secondary: "border-secondary text-secondary",
+          success: "border-green-600 text-green-600",
+          destructive: "border-destructive text-destructive"
+        }
+        return colorMap[color]
+      }
+      return "border-muted text-muted-foreground bg-background"
+    }
+    const getConnectorColor = (completed: boolean) => {
+      if (!completed) return "bg-muted"
+
+      const connectorColorMap = {
+        default: "bg-muted-foreground",
+        primary: "bg-primary",
+        secondary: "bg-secondary",
+        success: "bg-green-600",
+        destructive: "bg-destructive",
+      }
+
+      return connectorColorMap[color]
+    }
+
+
+    const renderIcon = () => {
+      if (hasError) return <AlertCircle className="w-4 h-4" />
+      if (isCompleted) return <Check className="w-4 h-4" />
+      if (icon) return icon
+      return step + 1
+    }
+
+    const renderConnector = () => {
+      if (orientation === "vertical") {
+        return (
+          <div
+            className={cn(
+              "w-0.5  flex-1 min-h-10",
+              isCompleted ? "bg-primary" : "bg-muted"
+            )}
+          />
+        )
+      }
+      return (
+        <div
+          className={cn(
+            "h-0.5 flex-1 min-w-8",
+            isCompleted ? "bg-primary" : "bg-muted"
+          )}
+        />
+      )
+    }
+
+    // Vertical stepper layout
+    if (orientation === "vertical") {
+      return (
+        <div ref={ref} className={cn("flex", className)} {...props}>
+          {/* Left side: Icon and connector */}
+          <div className="flex flex-col items-center mr-4">
+            <div
+              className={cn(
+                "flex items-center justify-center border-2 rounded-full transition-all duration-200 shrink-0",
+                iconSizeClasses[size],
+                getColorClasses(),
+                isClickable && "cursor-pointer hover:opacity-80",
+                isDisabled && "opacity-50 cursor-not-allowed"
+              )}
+              onClick={handleClick}
+              role="tab"
+              aria-selected={isActive}
+              aria-disabled={isDisabled}
+              tabIndex={isDisabled ? -1 : 0}
+            >
+              {renderIcon()}
+            </div>
+            {!isLast && renderConnector()}
+          </div>
+
+          {/* Right side: Label and content */}
+          <div className="flex-1 pb-8">
+            <div
+              className={cn("cursor-pointer", isClickable && "hover:opacity-80")}
+              onClick={handleClick}
+            >
+              <h3 className={cn(
+                "text-base font-medium mb-1",
+                isActive && "text-primary",
+                hasError && "text-destructive",
+                isDisabled && "text-muted-foreground"
+              )}>
+                {label}
+              </h3>
+              {description && !isActive && (
+                <p className="text-xs text-muted-foreground">{description}</p>
+              )}
+              {optional && !isCompleted && !hasError && (
+                <span className="text-xs text-muted-foreground">Optional</span>
+              )}
+            </div>
+
+            {/* Content area - children for vertical */}
+            {children}
+          </div>
+        </div>
+      )
+    }
+
+    // Horizontal layouts (default and alternative-label)
+    return (
+      <div
+        ref={ref}
+        className={cn(
+          "flex",
+          variant === "alternative-label" ? "flex-col items-center flex-1" : "flex-1 items-center flex-row gap-2",
+          className
+        )}
+        {...props}
+      >
+        {/* Alternative Label Layout */}
+        {variant === "alternative-label" ? (
+          <>
+            <div className="relative w-full flex items-center justify-center">
+              {/* Connector line - left side */}
+              {step > 0 && (
+                <div
+                  className={cn(
+                    "absolute right-1/2 left-0 h-0.5 top-1/2 -translate-y-1/2",
+                    completedSteps.has(step - 1) ? "bg-primary" : "bg-muted"
+                  )}
+                />
+              )}
+
+              {/* Step Icon */}
+              <div
+                className={cn(
+                  "flex items-center justify-center border-2 rounded-full transition-all duration-200 shrink-0 bg-background relative z-10",
+                  iconSizeClasses[size],
+                  getColorClasses(),
+                  isClickable && "cursor-pointer hover:opacity-80",
+                  isDisabled && "opacity-50 cursor-not-allowed"
+                )}
+                onClick={handleClick}
+                role="tab"
+                aria-selected={isActive}
+                aria-disabled={isDisabled}
+                tabIndex={isDisabled ? -1 : 0}
+              >
+                {renderIcon()}
+              </div>
+
+              {/* Connector line - right side */}
+              {!isLast && (
+                <div
+                  className={cn(
+                    "absolute left-1/2 right-0 h-0.5 top-1/2 -translate-y-1/2",
+                    isCompleted ? "bg-primary" : "bg-muted"
+                  )}
+                />
+              )}
+            </div>
+
+            {/* Step Label */}
+            {label && (
+              <div className="flex flex-col items-center text-center mt-2">
+                <span
+                  className={cn(
+                    "text-sm transition-colors",
+                    isActive && "font-semibold",
+                    hasError && "text-destructive",
+                    isDisabled && "text-muted-foreground"
+                  )}
+                >
+                  {label}
+                </span>
+                {description && (
+                  <span className="text-xs text-muted-foreground mt-0.5">
+                    {description}
+                  </span>
+                )}
+                {optional && !isCompleted && !hasError && (
+                  <span className="text-xs text-muted-foreground mt-0.5">
+                    Optional
+                  </span>
+                )}
+              </div>
+            )}
+          </>
+        ) : (
+          /* Default Horizontal Layout */
+          <>
+            <div
+              className="flex items-center gap-2"
+              onClick={handleClick}
+              role="tab"
+              aria-selected={isActive}
+              aria-disabled={isDisabled}
+              tabIndex={isDisabled ? -1 : 0}
+            >
+              {/* Step Icon */}
+              <div
+                className={cn(
+                  "flex items-center justify-center border-2 rounded-full transition-all duration-200 shrink-0",
+                  iconSizeClasses[size],
+                  getColorClasses(),
+                  isClickable && "cursor-pointer hover:opacity-80",
+                  isDisabled && "opacity-50 cursor-not-allowed"
+                )}
+              >
+                {renderIcon()}
+              </div>
+
+              {/* Step Label */}
+              {label && (
+                <div className="flex flex-col">
+                  <span
+                    className={cn(
+                      "text-sm transition-colors",
+                      isActive && "font-semibold",
+                      hasError && "text-destructive",
+                      isDisabled && "text-muted-foreground"
+                    )}
+                  >
+                    {label}
+                  </span>
+                  {description && (
+                    <span className="text-xs text-muted-foreground mt-0.5">
+                      {description}
+                    </span>
+                  )}
+                  {optional && !isCompleted && !hasError && (
+                    <span className="text-xs text-muted-foreground mt-0.5">
+                      Optional
+                    </span>
+                  )}
+                </div>
+              )}
+            </div>
+
+            {/* Connector */}
+            {renderConnector()}
+          </>
+        )}
+      </div>
+    )
+  }
+)
+
+MultiStepItem.displayName = "MultiStepItem"

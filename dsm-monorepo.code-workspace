@@ -43,7 +43,7 @@
       "package.json": "package-lock.json,pnpm-lock.yaml,yarn.lock,bun.lockb",
       "tsconfig.json": "tsconfig.*.json",
       "tailwind.config.js": "tailwind.config.ts,postcss.config.js,postcss.config.ts",
-      "next.config.js": "next.config.ts,next-env.d.ts",
+      "next.config.js": "next.config.js,next-env.d.ts",
       "README.md": "README.*,CHANGELOG.*,LICENSE.*"
     },
     
