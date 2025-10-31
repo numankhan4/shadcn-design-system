@@ -746,12 +746,12 @@
         async function loadColors() {
             try {
                 // Load theme colors
-                const themeResponse = await fetch('../dist/theme-variables.json');
+                const themeResponse = await fetch('./dist/theme-variables.json');
                 if (!themeResponse.ok) throw new Error('Failed to load theme-variables.json');
                 themeColors = await themeResponse.json();
 
                 // Load primitive colors
-                const primitiveResponse = await fetch('../dist/primitives.json');
+                const primitiveResponse = await fetch('./dist/primitives.json');
                 if (!primitiveResponse.ok) throw new Error('Failed to load primitives.json');
                 primitiveColors = await primitiveResponse.json();
 
