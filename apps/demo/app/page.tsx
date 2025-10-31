@@ -10,6 +10,7 @@ import {
   Eye,
   Code
 } from '@c4/shad-icons';
+import React from "react";
 
 interface FeatureCardProps {
   title: string;
