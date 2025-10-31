@@ -70,6 +70,7 @@ import {
 	BookOpen,
 	LifeBuoy,
 	Plus,
+	Minus,
 	MoreHorizontal,
 	GalleryVerticalEnd,
 	Tag,
@@ -164,10 +165,6 @@ const meta = {
 
 export default meta;
 type Story = StoryObj<typeof meta>;
-
-const Demo = ({ children }: { children: React.ReactNode }) => {
-	return <div className="h-[600px] w-full flex">{children}</div>;
-};
 
 // ============================================================================
 // Sidebar 01: Simple Navigation Grouped
@@ -418,7 +415,7 @@ function Sidebar01Page() {
 						<div className="bg-muted/50 aspect-video rounded-xl" />
 						<div className="bg-muted/50 aspect-video rounded-xl" />
 					</div>
-					<div className="bg-muted/50 min-h-[100vh] flex-1 rounded-xl md:min-h-min" />
+					<div className="bg-muted/50 flex-1 rounded-xl" />
 				</div>
 			</SidebarInset>
 		</SidebarProvider>
@@ -427,9 +424,9 @@ function Sidebar01Page() {
 
 export const SimpleNavigationGrouped: Story = {
 	render: (args) => (
-		<Demo>
+		
 			<SidebarProvider>
-				<AppSidebar side={args.side} variant={args.variant} collapsible={args.collapsible} />
+				{args.side === "left" && <AppSidebar side={args.side} variant={args.variant} collapsible={args.collapsible} />}
 				<SidebarInset>
 					<header className="flex h-16 shrink-0 items-center gap-2 border-b px-4">
 						<SidebarTrigger className="-ml-1" />
@@ -452,11 +449,12 @@ export const SimpleNavigationGrouped: Story = {
 							<div className="bg-muted/50 aspect-video rounded-xl" />
 							<div className="bg-muted/50 aspect-video rounded-xl" />
 						</div>
-						<div className="bg-muted/50 min-h-[100vh] flex-1 rounded-xl md:min-h-min" />
+						<div className="bg-muted/50 flex-1 rounded-xl" />
 					</div>
 				</SidebarInset>
+				{args.side === "right" && <AppSidebar side={args.side} variant={args.variant} collapsible={args.collapsible} />}
 			</SidebarProvider>
-		</Demo>
+		
 	),
 	args: {
 		side: "left",
@@ -478,15 +476,15 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb"
+} from "@c4/reactui"
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
-import { Label } from "@/components/ui/label"
-import { Separator } from "@/components/ui/separator"
+} from "@c4/reactui"
+import { Label } from "@c4/reactui"
+import { Separator } from "@c4/reactui"
 import {
   Sidebar,
   SidebarContent,
@@ -502,7 +500,7 @@ import {
   SidebarProvider,
   SidebarRail,
   SidebarTrigger,
-} from "@/components/ui/sidebar"
+} from "@c4/reactui"
 
 const data = {
   versions: ["1.0.1", "1.1.0-alpha", "2.0.0-beta1"],
@@ -666,7 +664,7 @@ export default function Page() {
             <div className="bg-muted/50 aspect-video rounded-xl" />
             <div className="bg-muted/50 aspect-video rounded-xl" />
           </div>
-          <div className="bg-muted/50 min-h-[100vh] flex-1 rounded-xl md:min-h-min" />
+          <div className="bg-muted/50 flex-1 rounded-xl" />
         </div>
       </SidebarInset>
     </SidebarProvider>
@@ -886,7 +884,7 @@ function Sidebar02Page() {
 					</Breadcrumb>
 				</header>
 				<div className="flex flex-1 flex-col gap-4 p-4">
-					{Array.from({ length: 24 }).map((_, index) => (
+					{Array.from({ length: 14 }).map((_, index) => (
 						<div key={index} className="bg-muted/50 aspect-video h-12 w-full rounded-lg" />
 					))}
 				</div>
@@ -897,9 +895,9 @@ function Sidebar02Page() {
 
 export const CollapsibleSections: Story = {
 	render: (args) => (
-		<Demo>
+		
 			<SidebarProvider>
-				<AppSidebar02 side={args.side} variant={args.variant} collapsible={args.collapsible} />
+				{args.side === "left" && <AppSidebar02 side={args.side} variant={args.variant} collapsible={args.collapsible} />}
 				<SidebarInset>
 					<header className="bg-background sticky top-0 flex h-16 shrink-0 items-center gap-2 border-b px-4">
 						<SidebarTrigger className="-ml-1" />
@@ -917,13 +915,14 @@ export const CollapsibleSections: Story = {
 						</Breadcrumb>
 					</header>
 					<div className="flex flex-1 flex-col gap-4 p-4">
-						{Array.from({ length: 24 }).map((_, index) => (
+						{Array.from({ length: 14 }).map((_, index) => (
 							<div key={index} className="bg-muted/50 aspect-video h-12 w-full rounded-lg" />
 						))}
 					</div>
 				</SidebarInset>
+				{args.side === "right" && <AppSidebar02 side={args.side} variant={args.variant} collapsible={args.collapsible} />}
 			</SidebarProvider>
-		</Demo>
+		
 	),
 	args: {
 		side: "left",
@@ -945,16 +944,16 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb"
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
+} from "@c4/reactui"
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@c4/reactui"
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
-import { Label } from "@/components/ui/label"
-import { Separator } from "@/components/ui/separator"
+} from "@c4/reactui"
+import { Label } from "@c4/reactui"
+import { Separator } from "@c4/reactui"
 import {
   Sidebar,
   SidebarContent,
@@ -970,7 +969,7 @@ import {
   SidebarProvider,
   SidebarRail,
   SidebarTrigger,
-} from "@/components/ui/sidebar"
+} from "@c4/reactui"
 
 const data = {
   versions: ["1.0.1", "1.1.0-alpha", "2.0.0-beta1"],
@@ -1145,7 +1144,7 @@ export default function Page() {
           </Breadcrumb>
         </header>
         <div className="flex flex-1 flex-col gap-4 p-4">
-          {Array.from({ length: 24 }).map((_, index) => (
+          {Array.from({ length: 14 }).map((_, index) => (
             <div key={index} className="bg-muted/50 aspect-video h-12 w-full rounded-lg" />
           ))}
         </div>
@@ -1378,7 +1377,7 @@ function Sidebar03Page() {
 						<div className="bg-muted/50 aspect-video rounded-xl" />
 						<div className="bg-muted/50 aspect-video rounded-xl" />
 					</div>
-					<div className="bg-muted/50 min-h-[100vh] flex-1 rounded-xl md:min-h-min" />
+					<div className="bg-muted/50 flex-1 rounded-xl" />
 				</div>
 			</SidebarInset>
 		</SidebarProvider>
@@ -1387,9 +1386,9 @@ function Sidebar03Page() {
 
 export const WithSubmenus: Story = {
 	render: (args) => (
-		<Demo>
+		
 			<SidebarProvider>
-				<AppSidebar03 side={args.side} variant={args.variant} collapsible={args.collapsible} />
+				{args.side === "left" && <AppSidebar03 side={args.side} variant={args.variant} collapsible={args.collapsible} />}
 				<SidebarInset>
 					<header className="flex h-16 shrink-0 items-center gap-2 border-b">
 						<div className="flex items-center gap-2 px-3">
@@ -1414,11 +1413,12 @@ export const WithSubmenus: Story = {
 							<div className="bg-muted/50 aspect-video rounded-xl" />
 							<div className="bg-muted/50 aspect-video rounded-xl" />
 						</div>
-						<div className="bg-muted/50 min-h-[100vh] flex-1 rounded-xl md:min-h-min" />
+						<div className="bg-muted/50 flex-1 rounded-xl" />
 					</div>
 				</SidebarInset>
+				{args.side === "right" && <AppSidebar03 side={args.side} variant={args.variant} collapsible={args.collapsible} />}
 			</SidebarProvider>
-		</Demo>
+		
 	),
 	args: {
 		side: "left",
@@ -1440,8 +1440,8 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb"
-import { Separator } from "@/components/ui/separator"
+} from "@c4/reactui"
+import { Separator } from "@c4/reactui"
 import {
   Sidebar,
   SidebarContent,
@@ -1457,7 +1457,7 @@ import {
   SidebarProvider,
   SidebarRail,
   SidebarTrigger,
-} from "@/components/ui/sidebar"
+} from "@c4/reactui"
 
 const data = {
   navMain: [
@@ -1680,7 +1680,7 @@ export default function Page() {
             <div className="bg-muted/50 aspect-video rounded-xl" />
             <div className="bg-muted/50 aspect-video rounded-xl" />
           </div>
-          <div className="bg-muted/50 min-h-[100vh] flex-1 rounded-xl md:min-h-min" />
+          <div className="bg-muted/50 flex-1 rounded-xl" />
         </div>
       </SidebarInset>
     </SidebarProvider>
@@ -2052,7 +2052,7 @@ function NavUser04({
 
 function AppSidebar04({ ...props }: React.ComponentProps<typeof Sidebar>) {
 	return (
-		<Sidebar variant="inset" {...props}>
+		<Sidebar variant="floating" {...props}>
 			<SidebarHeader>
 				<SidebarMenu>
 					<SidebarMenuItem>
@@ -2061,8 +2061,8 @@ function AppSidebar04({ ...props }: React.ComponentProps<typeof Sidebar>) {
 								<div className="bg-sidebar-primary text-sidebar-primary-foreground flex aspect-square size-8 items-center justify-center rounded-lg">
 									<Command className="size-4" />
 								</div>
-								<div className="grid flex-1 text-left text-sm leading-tight">
-									<span className="truncate font-medium">Acme Inc</span>
+				<div className="grid flex-1 text-left text-sm leading-tight">
+					<span className="truncate font-medium">Acme Inc</span>
 									<span className="truncate text-xs">Enterprise</span>
 								</div>
 							</a>
@@ -2084,9 +2084,9 @@ function AppSidebar04({ ...props }: React.ComponentProps<typeof Sidebar>) {
 
 export const SecondaryNavigation: Story = {
 	render: (args) => (
-		<Demo>
+		
 			<SidebarProvider>
-				<AppSidebar04 side={args.side} variant={args.variant} collapsible={args.collapsible} />
+				{args.side === "left" && <AppSidebar04 side={args.side} variant={args.variant} collapsible={args.collapsible} />}
 				<SidebarInset>
 					<header className="flex h-16 shrink-0 items-center gap-2">
 						<div className="flex items-center gap-2 px-4">
@@ -2111,22 +2111,23 @@ export const SecondaryNavigation: Story = {
 							<div className="bg-muted/50 aspect-video rounded-xl" />
 							<div className="bg-muted/50 aspect-video rounded-xl" />
 						</div>
-						<div className="bg-muted/50 min-h-[100vh] flex-1 rounded-xl md:min-h-min" />
+						<div className="bg-muted/50 flex-1 rounded-xl" />
 					</div>
 				</SidebarInset>
+				{args.side === "right" && <AppSidebar04 side={args.side} variant={args.variant} collapsible={args.collapsible} />}
 			</SidebarProvider>
-		</Demo>
+		
 	),
 	args: {
 		side: "left",
-		variant: "sidebar",
+		variant: "floating",
 		collapsible: "offcanvas",
 	},
 	parameters: {
 		docs: {
 			description: {
 				story:
-					"A sidebar with main navigation, projects section, secondary navigation (Support/Feedback), and user menu in footer. Uses inset variant and features collapsible items with action menus.",
+					"Sidebar 04 - A floating sidebar with submenus. Features main navigation with nested items displayed inline below each parent item.",
 			},
 			source: {
 				code: `"use client"
@@ -2160,7 +2161,7 @@ import {
   Avatar,
   AvatarFallback,
   AvatarImage,
-} from "@/components/ui/avatar"
+} from "@c4/reactui"
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -2168,12 +2169,12 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb"
+} from "@c4/reactui"
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
-} from "@/components/ui/collapsible"
+} from "@c4/reactui"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -2182,8 +2183,8 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
-import { Separator } from "@/components/ui/separator"
+} from "@c4/reactui"
+import { Separator } from "@c4/reactui"
 import {
   Sidebar,
   SidebarContent,
@@ -2203,7 +2204,7 @@ import {
   SidebarProvider,
   SidebarTrigger,
   useSidebar,
-} from "@/components/ui/sidebar"
+} from "@c4/reactui"
 
 const data = {
   user: {
@@ -2539,7 +2540,7 @@ export default function Page() {
             <div className="bg-muted/50 aspect-video rounded-xl" />
             <div className="bg-muted/50 aspect-video rounded-xl" />
           </div>
-          <div className="bg-muted/50 min-h-[100vh] flex-1 rounded-xl md:min-h-min" />
+          <div className="bg-muted/50 flex-1 rounded-xl" />
         </div>
       </SidebarInset>
     </SidebarProvider>
@@ -2860,7 +2861,7 @@ function AppSidebar05({ ...props }: React.ComponentProps<typeof Sidebar>) {
 
 export const CollapsibleNestedSidebars: Story = {
 	render: (args) => (
-		<Demo>
+		
 			<SidebarProvider
 				style={
 					{
@@ -2868,7 +2869,9 @@ export const CollapsibleNestedSidebars: Story = {
 					} as React.CSSProperties
 				}
 			>
-				<AppSidebar05 side={args.side} variant={args.variant} collapsible={args.collapsible} />
+				{args.side === "left" && (
+					<AppSidebar05 side={args.side} variant={args.variant} collapsible={args.collapsible} />
+				)}
 				<SidebarInset>
 					<header className="bg-background sticky top-0 flex shrink-0 items-center gap-2 border-b p-4">
 						<SidebarTrigger className="-ml-1" />
@@ -2886,18 +2889,21 @@ export const CollapsibleNestedSidebars: Story = {
 						</Breadcrumb>
 					</header>
 					<div className="flex flex-1 flex-col gap-4 p-4">
-						{Array.from({ length: 24 }).map((_, index) => (
+						{Array.from({ length: 14 }).map((_, index) => (
 							<div key={index} className="bg-muted/50 aspect-video h-12 w-full rounded-lg" />
 						))}
 					</div>
 				</SidebarInset>
+				{args.side === "right" && (
+					<AppSidebar05 side={args.side} variant={args.variant} collapsible={args.collapsible} />
+				)}
 			</SidebarProvider>
-		</Demo>
+		
 	),
 	args: {
 		side: "left",
 		variant: "sidebar",
-		collapsible: "offcanvas",
+		collapsible: "icon",
 	},
 	parameters: {
 		docs: {
@@ -2914,7 +2920,7 @@ import {
   Avatar,
   AvatarFallback,
   AvatarImage,
-} from "@/components/ui/avatar"
+} from "@c4/reactui"
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -2922,7 +2928,7 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb"
+} from "@c4/reactui"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -2931,9 +2937,9 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
-import { Label } from "@/components/ui/label"
-import { Separator } from "@/components/ui/separator"
+} from "@c4/reactui"
+import { Label } from "@c4/reactui"
+import { Separator } from "@c4/reactui"
 import {
   Sidebar,
   SidebarContent,
@@ -2949,8 +2955,8 @@ import {
   SidebarProvider,
   SidebarTrigger,
   useSidebar,
-} from "@/components/ui/sidebar"
-import { Switch } from "@/components/ui/switch"
+} from "@c4/reactui"
+import { Switch } from "@c4/reactui"
 
 const data = {
   user: {
@@ -3168,7 +3174,7 @@ export default function Page() {
           </Breadcrumb>
         </header>
         <div className="flex flex-1 flex-col gap-4 p-4">
-          {Array.from({ length: 24 }).map((_, index) => (
+          {Array.from({ length: 14 }).map((_, index) => (
             <div key={index} className="bg-muted/50 aspect-video h-12 w-full rounded-lg" />
           ))}
         </div>
@@ -3787,9 +3793,11 @@ function AppSidebar06({ ...props }: React.ComponentProps<typeof Sidebar>) {
 
 export const SidebarInPopover: Story = {
 	render: (args) => (
-		<Demo>
+		
 			<SidebarProvider>
-				<AppSidebar06 side={args.side} variant={args.variant} collapsible={args.collapsible} />
+				{args.side === "left" && (
+					<AppSidebar06 side={args.side} variant={args.variant} collapsible={args.collapsible} />
+				)}
 				<SidebarInset>
 					<header className="flex h-14 shrink-0 items-center gap-2">
 						<div className="flex flex-1 items-center gap-2 px-3">
@@ -3814,8 +3822,11 @@ export const SidebarInPopover: Story = {
 						<div className="bg-muted/50 mx-auto h-full w-full max-w-3xl rounded-xl" />
 					</div>
 				</SidebarInset>
+				{args.side === "right" && (
+					<AppSidebar06 side={args.side} variant={args.variant} collapsible={args.collapsible} />
+				)}
 			</SidebarProvider>
-		</Demo>
+		
 	),
 	args: {
 		side: "left",
@@ -3870,9 +3881,9 @@ import {
   BreadcrumbItem,
   BreadcrumbList,
   BreadcrumbPage,
-} from "@/components/ui/breadcrumb"
-import { Button } from "@/components/ui/button"
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
+} from "@c4/reactui"
+import { Button } from "@c4/reactui"
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@c4/reactui"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -3881,9 +3892,9 @@ import {
   DropdownMenuSeparator,
   DropdownMenuShortcut,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
-import { Separator } from "@/components/ui/separator"
+} from "@c4/reactui"
+import { Popover, PopoverContent, PopoverTrigger } from "@c4/reactui"
+import { Separator } from "@c4/reactui"
 import {
   Sidebar,
   SidebarContent,
@@ -3904,7 +3915,7 @@ import {
   SidebarRail,
   SidebarTrigger,
   useSidebar,
-} from "@/components/ui/sidebar"
+} from "@c4/reactui"
 
 const data = {
   teams: [
@@ -4217,9 +4228,11 @@ function AppSidebar07({ ...props }: React.ComponentProps<typeof Sidebar>) {
 
 export const CollapsibleFileTree: Story = {
 	render: (args) => (
-		<Demo>
+		
 			<SidebarProvider>
-				<AppSidebar07 side={args.side} variant={args.variant} collapsible={args.collapsible} />
+				{args.side === "left" && (
+					<AppSidebar07 side={args.side} variant={args.variant} collapsible={args.collapsible} />
+				)}
 				<SidebarInset>
 					<header className="flex h-16 shrink-0 items-center gap-2 border-b px-4">
 						<SidebarTrigger className="-ml-1" />
@@ -4246,11 +4259,14 @@ export const CollapsibleFileTree: Story = {
 							<div className="bg-muted/50 aspect-video rounded-xl" />
 							<div className="bg-muted/50 aspect-video rounded-xl" />
 						</div>
-						<div className="bg-muted/50 min-h-[100vh] flex-1 rounded-xl md:min-h-min" />
+						<div className="bg-muted/50 flex-1 rounded-xl" />
 					</div>
 				</SidebarInset>
+				{args.side === "right" && (
+					<AppSidebar07 side={args.side} variant={args.variant} collapsible={args.collapsible} />
+				)}
 			</SidebarProvider>
-		</Demo>
+		
 	),
 	args: {
 		side: "left",
@@ -4274,13 +4290,13 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb"
+} from "@c4/reactui"
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
-} from "@/components/ui/collapsible"
-import { Separator } from "@/components/ui/separator"
+} from "@c4/reactui"
+import { Separator } from "@c4/reactui"
 import {
   Sidebar,
   SidebarContent,
@@ -4296,7 +4312,7 @@ import {
   SidebarProvider,
   SidebarRail,
   SidebarTrigger,
-} from "@/components/ui/sidebar"
+} from "@c4/reactui"
 
 const data = {
   changes: [
@@ -4438,7 +4454,7 @@ export default function Page() {
             <div className="bg-muted/50 aspect-video rounded-xl" />
             <div className="bg-muted/50 aspect-video rounded-xl" />
           </div>
-          <div className="bg-muted/50 min-h-[100vh] flex-1 rounded-xl md:min-h-min" />
+          <div className="bg-muted/50 flex-1 rounded-xl" />
         </div>
       </SidebarInset>
     </SidebarProvider>
@@ -4472,7 +4488,7 @@ const data08 = {
 	],
 };
 
-function NavUser08({
+function NavUserCalendar({
 	user,
 }: {
 	user: {
@@ -4620,7 +4636,7 @@ function AppSidebar08({ ...props }: React.ComponentProps<typeof Sidebar>) {
 	return (
 		<Sidebar {...props}>
 			<SidebarHeader className="border-sidebar-border h-16 border-b">
-				<NavUser08 user={data08.user} />
+				<NavUserCalendar user={data08.user} />
 			</SidebarHeader>
 			<SidebarContent>
 				<DatePicker08 />
@@ -4644,9 +4660,11 @@ function AppSidebar08({ ...props }: React.ComponentProps<typeof Sidebar>) {
 
 export const SidebarWithCalendar: Story = {
 	render: (args) => (
-		<Demo>
+		
 			<SidebarProvider>
-				<AppSidebar08 side={args.side} variant={args.variant} collapsible={args.collapsible} />
+				{args.side === "left" && (
+					<AppSidebar08 side={args.side} variant={args.variant} collapsible={args.collapsible} />
+				)}
 				<SidebarInset>
 					<header className="bg-background sticky top-0 flex h-16 shrink-0 items-center gap-2 border-b px-4">
 						<SidebarTrigger className="-ml-1" />
@@ -4667,8 +4685,11 @@ export const SidebarWithCalendar: Story = {
 						</div>
 					</div>
 				</SidebarInset>
+				{args.side === "right" && (
+					<AppSidebar08 side={args.side} variant={args.variant} collapsible={args.collapsible} />
+				)}
 			</SidebarProvider>
-		</Demo>
+		
 	),
 	args: {
 		side: "left",
@@ -4689,19 +4710,19 @@ import {
   Avatar,
   AvatarFallback,
   AvatarImage,
-} from "@/components/ui/avatar"
+} from "@c4/reactui"
 import {
   Breadcrumb,
   BreadcrumbItem,
   BreadcrumbList,
   BreadcrumbPage,
-} from "@/components/ui/breadcrumb"
-import { Calendar } from "@/components/ui/calendar"
+} from "@c4/reactui"
+import { Calendar } from "@c4/reactui"
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
-} from "@/components/ui/collapsible"
+} from "@c4/reactui"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -4710,8 +4731,8 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
-import { Separator } from "@/components/ui/separator"
+} from "@c4/reactui"
+import { Separator } from "@c4/reactui"
 import {
   Sidebar,
   SidebarContent,
@@ -4729,7 +4750,7 @@ import {
   SidebarSeparator,
   SidebarTrigger,
   useSidebar,
-} from "@/components/ui/sidebar"
+} from "@c4/reactui"
 
 const data = {
   user: {
@@ -5061,15 +5082,15 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb"
-import { Button } from "@/components/ui/button"
+} from "@c4/reactui"
+import { Button } from "@c4/reactui"
 import {
   Dialog,
   DialogContent,
   DialogDescription,
   DialogTitle,
   DialogTrigger,
-} from "@/components/ui/dialog"
+} from "@c4/reactui"
 import {
   Sidebar,
   SidebarContent,
@@ -5079,7 +5100,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarProvider,
-} from "@/components/ui/sidebar"
+} from "@c4/reactui"
 
 const data = {
   nav: [
@@ -5358,8 +5379,9 @@ function AppSidebar10({ ...props }: React.ComponentProps<typeof Sidebar>) {
 
 export const SidebarOnRight: Story = {
 	render: (args) => (
-		<Demo>
+		
 			<SidebarProvider>
+				{args.side === "left" && <AppSidebar10 side={args.side} variant={args.variant} collapsible={args.collapsible} />}
 				<SidebarInset>
 					<header className="flex h-16 shrink-0 items-center gap-2 border-b px-4">
 						<Breadcrumb>
@@ -5373,7 +5395,7 @@ export const SidebarOnRight: Story = {
 								</BreadcrumbItem>
 							</BreadcrumbList>
 						</Breadcrumb>
-						<SidebarTrigger className="-mr-1 ml-auto rotate-180" />
+						<SidebarTrigger className={`${args.side === "left" ? "-ml-1" : "-mr-1 ml-auto rotate-180"}`} />
 					</header>
 					<div className="flex flex-1 flex-col gap-4 p-4">
 						<div className="grid auto-rows-min gap-4 md:grid-cols-3">
@@ -5381,12 +5403,12 @@ export const SidebarOnRight: Story = {
 							<div className="bg-muted/50 aspect-video rounded-xl" />
 							<div className="bg-muted/50 aspect-video rounded-xl" />
 						</div>
-						<div className="bg-muted/50 min-h-[100vh] flex-1 rounded-xl md:min-h-min" />
+						<div className="bg-muted/50 flex-1 rounded-xl" />
 					</div>
 				</SidebarInset>
-				<AppSidebar10 side="right" variant={args.variant} collapsible={args.collapsible} />
+				{args.side === "right" && <AppSidebar10 side={args.side} variant={args.variant} collapsible={args.collapsible} />}
 			</SidebarProvider>
-		</Demo>
+		
 	),
 	args: {
 		side: "right",
@@ -5409,7 +5431,7 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb"
+} from "@c4/reactui"
 import {
   Sidebar,
   SidebarContent,
@@ -5426,7 +5448,7 @@ import {
   SidebarProvider,
   SidebarRail,
   SidebarTrigger,
-} from "@/components/ui/sidebar"
+} from "@c4/reactui"
 
 const data = {
   navMain: [
@@ -5634,7 +5656,7 @@ export default function Page() {
             <div className="bg-muted/50 aspect-video rounded-xl" />
             <div className="bg-muted/50 aspect-video rounded-xl" />
           </div>
-          <div className="bg-muted/50 min-h-[100vh] flex-1 rounded-xl md:min-h-min" />
+          <div className="bg-muted/50 flex-1 rounded-xl" />
         </div>
       </SidebarInset>
       <AppSidebar side="right" />
@@ -5646,238 +5668,166 @@ export default function Page() {
 	},
 };
 
-export const FloatingWithSubmenus: Story = {
-	render: (args) => {
-		return (
-			<Demo>
-				<SidebarProvider>
-					<Sidebar side={args.side} variant={args.variant} collapsible={args.collapsible}>
-						<SidebarContent>
-							<SidebarMenu>
-								<SidebarMenuItem>
-									<SidebarMenuButton>
-										<Home />
-										<span>Dashboard</span>
-									</SidebarMenuButton>
-									<SidebarMenuSub>
-										<SidebarMenuSubItem>
-											<SidebarMenuSubButton>
-												<span>Overview</span>
-											</SidebarMenuSubButton>
-										</SidebarMenuSubItem>
-										<SidebarMenuSubItem>
-											<SidebarMenuSubButton>
-												<span>Analytics</span>
-											</SidebarMenuSubButton>
-										</SidebarMenuSubItem>
-									</SidebarMenuSub>
-								</SidebarMenuItem>
-								<SidebarMenuItem>
-									<SidebarMenuButton>
-										<SquareTerminal />
-										<span>Projects</span>
-									</SidebarMenuButton>
-								</SidebarMenuItem>
-								<SidebarMenuItem>
-									<SidebarMenuButton>
-										<Bot />
-										<span>Models</span>
-									</SidebarMenuButton>
-								</SidebarMenuItem>
-								<SidebarMenuItem>
-									<SidebarMenuButton>
-										<Settings />
-										<span>Settings</span>
-									</SidebarMenuButton>
-								</SidebarMenuItem>
-							</SidebarMenu>
-						</SidebarContent>
-					</Sidebar>
-					<SidebarInset>
-						<div className="p-4">
-							<SidebarTrigger />
-							<p className="mt-4 text-sm text-muted-foreground">Floating variant with elevated appearance</p>
-						</div>
-					</SidebarInset>
-				</SidebarProvider>
-			</Demo>
-		);
-	},
-	args: {
-		side: "left",
-		variant: "floating",
-		collapsible: "offcanvas",
-	},
-	parameters: {
-		docs: {
-			description: {
-				story: "Floating variant sidebar with submenus and elevated shadow appearance.",
-			},
-			source: {
-				code: `import { Home, SquareTerminal, Bot, Settings } from "@c4/shad-icons"
-import {
-  Sidebar,
-  SidebarContent,
-  SidebarInset,
-  SidebarMenu,
-  SidebarMenuButton,
-  SidebarMenuItem,
-  SidebarMenuSub,
-  SidebarMenuSubButton,
-  SidebarMenuSubItem,
-  SidebarProvider,
-  SidebarTrigger,
-} from "@/components/ui/sidebar"
-
-export default function FloatingWithSubmenus() {
-  return (
-    <SidebarProvider>
-      <Sidebar side="left" variant="floating" collapsible="offcanvas">
-        <SidebarContent>
-          <SidebarMenu>
-            <SidebarMenuItem>
-              <SidebarMenuButton>
-                <Home />
-                <span>Dashboard</span>
-              </SidebarMenuButton>
-              <SidebarMenuSub>
-                <SidebarMenuSubItem>
-                  <SidebarMenuSubButton>
-                    <span>Overview</span>
-                  </SidebarMenuSubButton>
-                </SidebarMenuSubItem>
-                <SidebarMenuSubItem>
-                  <SidebarMenuSubButton>
-                    <span>Analytics</span>
-                  </SidebarMenuSubButton>
-                </SidebarMenuSubItem>
-              </SidebarMenuSub>
-            </SidebarMenuItem>
-            <SidebarMenuItem>
-              <SidebarMenuButton>
-                <SquareTerminal />
-                <span>Projects</span>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-            <SidebarMenuItem>
-              <SidebarMenuButton>
-                <Bot />
-                <span>Models</span>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-            <SidebarMenuItem>
-              <SidebarMenuButton>
-                <Settings />
-                <span>Settings</span>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-          </SidebarMenu>
-        </SidebarContent>
-      </Sidebar>
-      <SidebarInset>
-        <div className="p-4">
-          <SidebarTrigger />
-          <p className="mt-4 text-sm text-muted-foreground">Floating variant with elevated appearance</p>
-        </div>
-      </SidebarInset>
-    </SidebarProvider>
-  )
-}`,
-			},
+// Sidebar 05: Collapsible Submenus
+const dataSidebar05 = {
+	navMain: [
+		{
+			title: "Getting Started",
+			url: "#",
+			items: [
+				{ title: "Installation", url: "#" },
+				{ title: "Project Structure", url: "#" },
+			],
 		},
-	},
+		{
+			title: "Building Your Application",
+			url: "#",
+			items: [
+				{ title: "Routing", url: "#" },
+				{ title: "Data Fetching", url: "#", isActive: true },
+				{ title: "Rendering", url: "#" },
+				{ title: "Caching", url: "#" },
+				{ title: "Styling", url: "#" },
+				{ title: "Optimizing", url: "#" },
+				{ title: "Configuring", url: "#" },
+				{ title: "Testing", url: "#" },
+				{ title: "Authentication", url: "#" },
+				{ title: "Deploying", url: "#" },
+				{ title: "Upgrading", url: "#" },
+				{ title: "Examples", url: "#" },
+			],
+		},
+		{
+			title: "API Reference",
+			url: "#",
+			items: [
+				{ title: "Components", url: "#" },
+				{ title: "File Conventions", url: "#" },
+				{ title: "Functions", url: "#" },
+				{ title: "next.config.js Options", url: "#" },
+				{ title: "CLI", url: "#" },
+				{ title: "Edge Runtime", url: "#" },
+			],
+		},
+		{
+			title: "Architecture",
+			url: "#",
+			items: [
+				{ title: "Accessibility", url: "#" },
+				{ title: "Fast Refresh", url: "#" },
+				{ title: "Next.js Compiler", url: "#" },
+				{ title: "Supported Browsers", url: "#" },
+				{ title: "Turbopack", url: "#" },
+			],
+		},
+		{
+			title: "Community",
+			url: "#",
+			items: [{ title: "Contribution Guide", url: "#" }],
+		},
+	],
 };
 
-export const CollapsibleSubmenus: Story = {
-	render: (args) => {
-		const [openMenus, setOpenMenus] = React.useState<Record<string, boolean>>({
-			dashboard: true,
-			projects: false,
-		});
+function AppSidebarCollapsible05({ ...props }: React.ComponentProps<typeof Sidebar>) {
+	return (
+		<Sidebar {...props}>
+			<SidebarHeader>
+				<SidebarMenu>
+					<SidebarMenuItem>
+						<SidebarMenuButton size="lg" asChild>
+							<a href="#">
+								<div className="bg-sidebar-primary text-sidebar-primary-foreground flex aspect-square size-8 items-center justify-center rounded-lg">
+									<GalleryVerticalEnd className="size-4" />
+								</div>
+								<div className="flex flex-col gap-0.5 leading-none">
+									<span className="font-medium">Documentation</span>
+									<span className="">v1.0.0</span>
+								</div>
+							</a>
+						</SidebarMenuButton>
+					</SidebarMenuItem>
+				</SidebarMenu>
+				<form>
+					<SidebarGroup className="py-0">
+						<SidebarGroupContent className="relative">
+							<Label htmlFor="search-05" className="sr-only">
+								Search
+							</Label>
+							<SidebarInput id="search-05" placeholder="Search the docs..." className="pl-8" />
+							<Search className="pointer-events-none absolute top-1/2 left-2 size-4 -translate-y-1/2 opacity-50 select-none" />
+						</SidebarGroupContent>
+					</SidebarGroup>
+				</form>
+			</SidebarHeader>
+			<SidebarContent>
+				<SidebarGroup>
+					<SidebarMenu>
+						{dataSidebar05.navMain.map((item, index) => (
+							<Collapsible key={item.title} defaultOpen={index === 1} className="group/collapsible">
+								<SidebarMenuItem>
+									<CollapsibleTrigger asChild>
+										<SidebarMenuButton>
+											{item.title}{" "}
+											<Plus className="ml-auto group-data-[state=open]/collapsible:hidden" />
+											<Minus className="ml-auto group-data-[state=closed]/collapsible:hidden" />
+										</SidebarMenuButton>
+									</CollapsibleTrigger>
+									{item.items?.length ? (
+										<CollapsibleContent>
+											<SidebarMenuSub>
+												{item.items.map((subItem) => (
+													<SidebarMenuSubItem key={subItem.title}>
+														<SidebarMenuSubButton asChild isActive={subItem.isActive}>
+															<a href={subItem.url}>{subItem.title}</a>
+														</SidebarMenuSubButton>
+													</SidebarMenuSubItem>
+												))}
+											</SidebarMenuSub>
+										</CollapsibleContent>
+									) : null}
+								</SidebarMenuItem>
+							</Collapsible>
+						))}
+					</SidebarMenu>
+				</SidebarGroup>
+			</SidebarContent>
+			<SidebarRail />
+		</Sidebar>
+	);
+}
 
-		return (
-			<Demo>
-				<SidebarProvider>
-					<Sidebar side={args.side} variant={args.variant} collapsible={args.collapsible}>
-						<SidebarContent>
-							<SidebarGroup>
-								<SidebarGroupContent>
-									<SidebarMenu>
-										<Collapsible
-											open={openMenus.dashboard}
-											onOpenChange={(open) => setOpenMenus((prev) => ({ ...prev, dashboard: open }))}
-											className="group/collapsible"
-										>
-											<SidebarMenuItem>
-												<CollapsibleTrigger className="w-full">
-													<SidebarMenuButton>
-														<Home />
-														<span>Dashboard</span>
-														<ChevronRight className="ml-auto h-4 w-4 transition-transform group-data-[state=open]/collapsible:rotate-90" />
-													</SidebarMenuButton>
-												</CollapsibleTrigger>
-												<CollapsibleContent>
-													<SidebarMenuSub>
-														<SidebarMenuSubItem>
-															<SidebarMenuSubButton>
-																<span>Overview</span>
-															</SidebarMenuSubButton>
-														</SidebarMenuSubItem>
-														<SidebarMenuSubItem>
-															<SidebarMenuSubButton>
-																<span>Analytics</span>
-															</SidebarMenuSubButton>
-														</SidebarMenuSubItem>
-													</SidebarMenuSub>
-												</CollapsibleContent>
-											</SidebarMenuItem>
-										</Collapsible>
-										<Collapsible
-											open={openMenus.projects}
-											onOpenChange={(open) => setOpenMenus((prev) => ({ ...prev, projects: open }))}
-											className="group/collapsible"
-										>
-											<SidebarMenuItem>
-												<CollapsibleTrigger className="w-full">
-													<SidebarMenuButton>
-														<SquareTerminal />
-														<span>Projects</span>
-														<ChevronRight className="ml-auto h-4 w-4 transition-transform group-data-[state=open]/collapsible:rotate-90" />
-													</SidebarMenuButton>
-												</CollapsibleTrigger>
-												<CollapsibleContent>
-													<SidebarMenuSub>
-														<SidebarMenuSubItem>
-															<SidebarMenuSubButton>
-																<span>Active</span>
-															</SidebarMenuSubButton>
-														</SidebarMenuSubItem>
-														<SidebarMenuSubItem>
-															<SidebarMenuSubButton>
-																<span>Archived</span>
-															</SidebarMenuSubButton>
-														</SidebarMenuSubItem>
-													</SidebarMenuSub>
-												</CollapsibleContent>
-											</SidebarMenuItem>
-										</Collapsible>
-									</SidebarMenu>
-								</SidebarGroupContent>
-							</SidebarGroup>
-						</SidebarContent>
-					</Sidebar>
-					<SidebarInset>
-						<div className="p-4">
-							<SidebarTrigger />
-							<p className="mt-4 text-sm text-muted-foreground">
-								Interactive collapsible submenus with chevron rotation
-							</p>
-						</div>
-					</SidebarInset>
-				</SidebarProvider>
-			</Demo>
-		);
-	},
+export const CollapsibleSubmenusBlock: Story = {
+	render: (args) => (
+		<SidebarProvider>
+			{args.side === "left" && <AppSidebarCollapsible05 side={args.side} variant={args.variant} collapsible={args.collapsible} />}
+			<SidebarInset>
+				<header className="flex h-16 shrink-0 items-center gap-2 border-b px-4">
+					<SidebarTrigger className="-ml-1" />
+					<Separator orientation="vertical" className="mr-2 data-[orientation=vertical]:h-4" />
+					<Breadcrumb>
+						<BreadcrumbList>
+							<BreadcrumbItem className="hidden md:block">
+								<BreadcrumbLink href="#">Building Your Application</BreadcrumbLink>
+							</BreadcrumbItem>
+							<BreadcrumbSeparator className="hidden md:block" />
+							<BreadcrumbItem>
+								<BreadcrumbPage>Data Fetching</BreadcrumbPage>
+							</BreadcrumbItem>
+						</BreadcrumbList>
+					</Breadcrumb>
+				</header>
+				<div className="flex flex-1 flex-col gap-4 p-4">
+					<div className="grid auto-rows-min gap-4 md:grid-cols-3">
+						<div className="bg-muted/50 aspect-video rounded-xl" />
+						<div className="bg-muted/50 aspect-video rounded-xl" />
+						<div className="bg-muted/50 aspect-video rounded-xl" />
+					</div>
+					<div className="bg-muted/50 flex-1 rounded-xl" />
+				</div>
+			</SidebarInset>
+			{args.side === "right" && <AppSidebarCollapsible05 side={args.side} variant={args.variant} collapsible={args.collapsible} />}
+		</SidebarProvider>
+	),
 	args: {
 		side: "left",
 		variant: "sidebar",
@@ -5886,23 +5836,33 @@ export const CollapsibleSubmenus: Story = {
 	parameters: {
 		docs: {
 			description: {
-				story: "Sidebar with interactive collapsible submenus. Click menu items to expand/collapse their submenus.",
+				story: "A sidebar with collapsible submenus. Features Plus/Minus toggle icons and search functionality.",
 			},
 			source: {
-				code: `"use client"
-
-import * as React from "react"
-import { Home, SquareTerminal, ChevronRight } from "@c4/shad-icons"
+				code: `import * as React from "react"
+import { GalleryVerticalEnd, Minus, Plus, Search } from "@c4/shad-icons"
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@c4/reactui"
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
-} from "@/components/ui/collapsible"
+} from "@c4/reactui"
+import { Label } from "@c4/reactui"
+import { Separator } from "@c4/reactui"
 import {
   Sidebar,
   SidebarContent,
   SidebarGroup,
   SidebarGroupContent,
+  SidebarHeader,
+  SidebarInput,
   SidebarInset,
   SidebarMenu,
   SidebarMenuButton,
@@ -5911,91 +5871,148 @@ import {
   SidebarMenuSubButton,
   SidebarMenuSubItem,
   SidebarProvider,
+  SidebarRail,
   SidebarTrigger,
-} from "@/components/ui/sidebar"
+} from "@c4/reactui"
 
-export default function CollapsibleSubmenus() {
-  const [openMenus, setOpenMenus] = React.useState<Record<string, boolean>>({
-    dashboard: true,
-    projects: false,
-  })
+const data = {
+  navMain: [
+    {
+      title: "Getting Started",
+      url: "#",
+      items: [
+        { title: "Installation", url: "#" },
+        { title: "Project Structure", url: "#" },
+      ],
+    },
+    {
+      title: "Building Your Application",
+      url: "#",
+      items: [
+        { title: "Routing", url: "#" },
+        { title: "Data Fetching", url: "#", isActive: true },
+        { title: "Rendering", url: "#" },
+        { title: "Caching", url: "#" },
+        { title: "Styling", url: "#" },
+        { title: "Optimizing", url: "#" },
+        { title: "Configuring", url: "#" },
+        { title: "Testing", url: "#" },
+        { title: "Authentication", url: "#" },
+        { title: "Deploying", url: "#" },
+        { title: "Upgrading", url: "#" },
+        { title: "Examples", url: "#" },
+      ],
+    },
+    {
+      title: "API Reference",
+      url: "#",
+      items: [
+        { title: "Components", url: "#" },
+        { title: "File Conventions", url: "#" },
+        { title: "Functions", url: "#" },
+        { title: "next.config.js Options", url: "#" },
+        { title: "CLI", url: "#" },
+        { title: "Edge Runtime", url: "#" },
+      ],
+    },
+  ],
+}
 
+function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   return (
-    <SidebarProvider>
-      <Sidebar side="left" variant="sidebar" collapsible="offcanvas">
-        <SidebarContent>
-          <SidebarGroup>
-            <SidebarGroupContent>
-              <SidebarMenu>
-                <Collapsible
-                  open={openMenus.dashboard}
-                  onOpenChange={(open) => setOpenMenus((prev) => ({ ...prev, dashboard: open }))}
-                  className="group/collapsible"
-                >
-                  <SidebarMenuItem>
-                    <CollapsibleTrigger className="w-full">
-                      <SidebarMenuButton>
-                        <Home />
-                        <span>Dashboard</span>
-                        <ChevronRight className="ml-auto h-4 w-4 transition-transform group-data-[state=open]/collapsible:rotate-90" />
-                      </SidebarMenuButton>
-                    </CollapsibleTrigger>
-                    <CollapsibleContent>
-                      <SidebarMenuSub>
-                        <SidebarMenuSubItem>
-                          <SidebarMenuSubButton>
-                            <span>Overview</span>
-                          </SidebarMenuSubButton>
-                        </SidebarMenuSubItem>
-                        <SidebarMenuSubItem>
-                          <SidebarMenuSubButton>
-                            <span>Analytics</span>
-                          </SidebarMenuSubButton>
-                        </SidebarMenuSubItem>
-                      </SidebarMenuSub>
-                    </CollapsibleContent>
-                  </SidebarMenuItem>
-                </Collapsible>
-                <Collapsible
-                  open={openMenus.projects}
-                  onOpenChange={(open) => setOpenMenus((prev) => ({ ...prev, projects: open }))}
-                  className="group/collapsible"
-                >
-                  <SidebarMenuItem>
-                    <CollapsibleTrigger className="w-full">
-                      <SidebarMenuButton>
-                        <SquareTerminal />
-                        <span>Projects</span>
-                        <ChevronRight className="ml-auto h-4 w-4 transition-transform group-data-[state=open]/collapsible:rotate-90" />
-                      </SidebarMenuButton>
-                    </CollapsibleTrigger>
-                    <CollapsibleContent>
-                      <SidebarMenuSub>
-                        <SidebarMenuSubItem>
-                          <SidebarMenuSubButton>
-                            <span>Active</span>
-                          </SidebarMenuSubButton>
-                        </SidebarMenuSubItem>
-                        <SidebarMenuSubItem>
-                          <SidebarMenuSubButton>
-                            <span>Archived</span>
-                          </SidebarMenuSubButton>
-                        </SidebarMenuSubItem>
-                      </SidebarMenuSub>
-                    </CollapsibleContent>
-                  </SidebarMenuItem>
-                </Collapsible>
-              </SidebarMenu>
+    <Sidebar {...props}>
+      <SidebarHeader>
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <SidebarMenuButton size="lg" asChild>
+              <a href="#">
+                <div className="bg-sidebar-primary text-sidebar-primary-foreground flex aspect-square size-8 items-center justify-center rounded-lg">
+                  <GalleryVerticalEnd className="size-4" />
+                </div>
+                <div className="flex flex-col gap-0.5 leading-none">
+                  <span className="font-medium">Documentation</span>
+                  <span>v1.0.0</span>
+                </div>
+              </a>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+        </SidebarMenu>
+        <form>
+          <SidebarGroup className="py-0">
+            <SidebarGroupContent className="relative">
+              <Label htmlFor="search" className="sr-only">
+                Search
+              </Label>
+              <SidebarInput id="search" placeholder="Search the docs..." className="pl-8" />
+              <Search className="pointer-events-none absolute top-1/2 left-2 size-4 -translate-y-1/2 opacity-50 select-none" />
             </SidebarGroupContent>
           </SidebarGroup>
-        </SidebarContent>
-      </Sidebar>
+        </form>
+      </SidebarHeader>
+      <SidebarContent>
+        <SidebarGroup>
+          <SidebarMenu>
+            {data.navMain.map((item, index) => (
+              <Collapsible key={item.title} defaultOpen={index === 1} className="group/collapsible">
+                <SidebarMenuItem>
+                  <CollapsibleTrigger asChild>
+                    <SidebarMenuButton>
+                      {item.title}{" "}
+                      <Plus className="ml-auto group-data-[state=open]/collapsible:hidden" />
+                      <Minus className="ml-auto group-data-[state=closed]/collapsible:hidden" />
+                    </SidebarMenuButton>
+                  </CollapsibleTrigger>
+                  {item.items?.length ? (
+                    <CollapsibleContent>
+                      <SidebarMenuSub>
+                        {item.items.map((subItem) => (
+                          <SidebarMenuSubItem key={subItem.title}>
+                            <SidebarMenuSubButton asChild isActive={subItem.isActive}>
+                              <a href={subItem.url}>{subItem.title}</a>
+                            </SidebarMenuSubButton>
+                          </SidebarMenuSubItem>
+                        ))}
+                      </SidebarMenuSub>
+                    </CollapsibleContent>
+                  ) : null}
+                </SidebarMenuItem>
+              </Collapsible>
+            ))}
+          </SidebarMenu>
+        </SidebarGroup>
+      </SidebarContent>
+      <SidebarRail />
+    </Sidebar>
+  )
+}
+
+export default function Page() {
+  return (
+    <SidebarProvider>
+      <AppSidebar />
       <SidebarInset>
-        <div className="p-4">
-          <SidebarTrigger />
-          <p className="mt-4 text-sm text-muted-foreground">
-            Interactive collapsible submenus with chevron rotation
-          </p>
+        <header className="flex h-16 shrink-0 items-center gap-2 border-b px-4">
+          <SidebarTrigger className="-ml-1" />
+          <Separator orientation="vertical" className="mr-2 data-[orientation=vertical]:h-4" />
+          <Breadcrumb>
+            <BreadcrumbList>
+              <BreadcrumbItem className="hidden md:block">
+                <BreadcrumbLink href="#">Building Your Application</BreadcrumbLink>
+              </BreadcrumbItem>
+              <BreadcrumbSeparator className="hidden md:block" />
+              <BreadcrumbItem>
+                <BreadcrumbPage>Data Fetching</BreadcrumbPage>
+              </BreadcrumbItem>
+            </BreadcrumbList>
+          </Breadcrumb>
+        </header>
+        <div className="flex flex-1 flex-col gap-4 p-4">
+          <div className="grid auto-rows-min gap-4 md:grid-cols-3">
+            <div className="bg-muted/50 aspect-video rounded-xl" />
+            <div className="bg-muted/50 aspect-video rounded-xl" />
+            <div className="bg-muted/50 aspect-video rounded-xl" />
+          </div>
+          <div className="bg-muted/50 min-h-[100vh] flex-1 rounded-xl md:min-h-min" />
         </div>
       </SidebarInset>
     </SidebarProvider>
@@ -6006,88 +6023,164 @@ export default function CollapsibleSubmenus() {
 	},
 };
 
-export const SubmenusAsDropdowns: Story = {
-	render: (args) => {
-		return (
-			<Demo>
-				<SidebarProvider>
-					<Sidebar side={args.side} variant={args.variant} collapsible={args.collapsible}>
-						<SidebarContent>
-							<SidebarGroup>
-								<SidebarGroupContent>
-									<SidebarMenu>
-										<SidebarMenuItem>
-											<DropdownMenu>
-												<DropdownMenuTrigger>
-													<SidebarMenuButton>
-														<Home />
-														<span>Dashboard</span>
-														<ChevronDown className="ml-auto h-4 w-4" />
-													</SidebarMenuButton>
-												</DropdownMenuTrigger>
-												<DropdownMenuContent side="right" align="start" className="w-48">
-													<DropdownMenuItem>
-														<span>Overview</span>
-													</DropdownMenuItem>
-													<DropdownMenuItem>
-														<span>Analytics</span>
-													</DropdownMenuItem>
-													<DropdownMenuItem>
-														<span>Reports</span>
-													</DropdownMenuItem>
-												</DropdownMenuContent>
-											</DropdownMenu>
-										</SidebarMenuItem>
-										<SidebarMenuItem>
-											<DropdownMenu>
-												<DropdownMenuTrigger>
-													<SidebarMenuButton>
-														<SquareTerminal />
-														<span>Projects</span>
-														<ChevronDown className="ml-auto h-4 w-4" />
-													</SidebarMenuButton>
-												</DropdownMenuTrigger>
-												<DropdownMenuContent side="right" align="start" className="w-48">
-													<DropdownMenuItem>
-														<span>Active Projects</span>
-													</DropdownMenuItem>
-													<DropdownMenuItem>
-														<span>Archived</span>
-													</DropdownMenuItem>
-													<DropdownMenuSeparator />
-													<DropdownMenuItem>
-														<span>New Project</span>
-													</DropdownMenuItem>
-												</DropdownMenuContent>
-											</DropdownMenu>
-										</SidebarMenuItem>
-										<SidebarMenuItem>
-											<SidebarMenuButton>
-												<Bot />
-												<span>Models</span>
-											</SidebarMenuButton>
-										</SidebarMenuItem>
-										<SidebarMenuItem>
-											<SidebarMenuButton>
-												<Settings />
-												<span>Settings</span>
-											</SidebarMenuButton>
-										</SidebarMenuItem>
-									</SidebarMenu>
-								</SidebarGroupContent>
-							</SidebarGroup>
-						</SidebarContent>
-					</Sidebar>
-					<SidebarInset>
-						<div className="p-4">
-							<SidebarTrigger />
-							<p className="mt-4 text-sm text-muted-foreground">Submenus rendered as dropdown menus to save space</p>
-						</div>
-					</SidebarInset>
-				</SidebarProvider>
-			</Demo>
-		);
-	},
+// Sidebar 06: Submenus as Dropdowns
+const dataSidebar06 = {
+	navMain: [
+		{
+			title: "Getting Started",
+			url: "#",
+			items: [
+				{ title: "Installation", url: "#" },
+				{ title: "Project Structure", url: "#" },
+			],
+		},
+		{
+			title: "Building Your Application",
+			url: "#",
+			items: [
+				{ title: "Routing", url: "#" },
+				{ title: "Data Fetching", url: "#", isActive: true },
+				{ title: "Rendering", url: "#" },
+				{ title: "Caching", url: "#" },
+				{ title: "Styling", url: "#" },
+				{ title: "Optimizing", url: "#" },
+				{ title: "Configuring", url: "#" },
+				{ title: "Testing", url: "#" },
+				{ title: "Authentication", url: "#" },
+				{ title: "Deploying", url: "#" },
+				{ title: "Upgrading", url: "#" },
+				{ title: "Examples", url: "#" },
+			],
+		},
+		{
+			title: "API Reference",
+			url: "#",
+			items: [
+				{ title: "Components", url: "#" },
+				{ title: "File Conventions", url: "#" },
+				{ title: "Functions", url: "#" },
+				{ title: "next.config.js Options", url: "#" },
+				{ title: "CLI", url: "#" },
+				{ title: "Edge Runtime", url: "#" },
+			],
+		},
+		{
+			title: "Architecture",
+			url: "#",
+			items: [
+				{ title: "Accessibility", url: "#" },
+				{ title: "Fast Refresh", url: "#" },
+				{ title: "Next.js Compiler", url: "#" },
+				{ title: "Supported Browsers", url: "#" },
+				{ title: "Turbopack", url: "#" },
+			],
+		},
+		{
+			title: "Community",
+			url: "#",
+			items: [{ title: "Contribution Guide", url: "#" }],
+		},
+	],
+};
+
+function AppSidebarDropdown06({ ...props }: React.ComponentProps<typeof Sidebar>) {
+	return (
+		<Sidebar {...props}>
+			<SidebarHeader>
+				<SidebarMenu>
+					<SidebarMenuItem>
+						<SidebarMenuButton size="lg" asChild>
+							<a href="#">
+								<div className="bg-sidebar-primary text-sidebar-primary-foreground flex aspect-square size-8 items-center justify-center rounded-lg">
+									<GalleryVerticalEnd className="size-4" />
+								</div>
+								<div className="flex flex-col gap-0.5 leading-none">
+									<span className="font-medium">Documentation</span>
+									<span className="">v1.0.0</span>
+								</div>
+							</a>
+						</SidebarMenuButton>
+					</SidebarMenuItem>
+				</SidebarMenu>
+			</SidebarHeader>
+			<SidebarContent>
+				<SidebarGroup>
+					<SidebarMenu>
+						{dataSidebar06.navMain.map((item) => (
+							<DropdownMenu key={item.title}>
+								<SidebarMenuItem>
+									<DropdownMenuTrigger asChild>
+										<SidebarMenuButton className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground">
+											{item.title}
+											<ChevronRight className="ml-auto" />
+										</SidebarMenuButton>
+									</DropdownMenuTrigger>
+									{item.items?.length ? (
+										<DropdownMenuContent side="right" align="start" sideOffset={4} className="min-w-56">
+											{item.items.map((subItem) => (
+												<DropdownMenuItem asChild key={subItem.title}>
+													<a href={subItem.url} className={subItem.isActive ? "bg-accent" : ""}>
+														{subItem.title}
+													</a>
+												</DropdownMenuItem>
+											))}
+										</DropdownMenuContent>
+									) : null}
+								</SidebarMenuItem>
+							</DropdownMenu>
+						))}
+					</SidebarMenu>
+				</SidebarGroup>
+			</SidebarContent>
+			<SidebarFooter>
+				<div className="border-sidebar-border bg-sidebar-accent/50 p-4 rounded-lg border">
+					<h4 className="font-medium text-sm">Newsletter</h4>
+					<p className="text-sidebar-foreground/70 text-xs">Subscribe to our newsletter for updates.</p>
+					<form className="mt-2 space-y-2">
+						<Input type="email" placeholder="Email" className="h-8 text-xs" />
+						<Button size="sm" variant="outline" className="w-full h-7 text-xs">
+							Subscribe
+						</Button>
+					</form>
+				</div>
+			</SidebarFooter>
+			<SidebarRail />
+		</Sidebar>
+	);
+}
+
+export const SubmenusAsDropdownsBlock: Story = {
+	render: (args) => (
+		<SidebarProvider>
+			{args.side === "left" && <AppSidebarDropdown06 side={args.side} variant={args.variant} collapsible={args.collapsible} />}
+			<SidebarInset>
+				<header className="flex h-16 shrink-0 items-center gap-2 border-b px-4">
+					<SidebarTrigger className="-ml-1" />
+					<Separator orientation="vertical" className="mr-2 data-[orientation=vertical]:h-4" />
+					<Breadcrumb>
+						<BreadcrumbList>
+							<BreadcrumbItem className="hidden md:block">
+								<BreadcrumbLink href="#">Building Your Application</BreadcrumbLink>
+							</BreadcrumbItem>
+							<BreadcrumbSeparator className="hidden md:block" />
+							<BreadcrumbItem>
+								<BreadcrumbPage>Data Fetching</BreadcrumbPage>
+							</BreadcrumbItem>
+						</BreadcrumbList>
+					</Breadcrumb>
+				</header>
+				<div className="flex flex-1 flex-col gap-4 p-4">
+					<div className="grid auto-rows-min gap-4 md:grid-cols-3">
+						<div className="bg-muted/50 aspect-video rounded-xl" />
+						<div className="bg-muted/50 aspect-video rounded-xl" />
+						<div className="bg-muted/50 aspect-video rounded-xl" />
+					</div>
+					<div className="bg-muted/50 flex-1 rounded-xl" />
+				</div>
+			</SidebarInset>
+			{args.side === "right" && <AppSidebarDropdown06 side={args.side} variant={args.variant} collapsible={args.collapsible} />}
+		</SidebarProvider>
+	),
 	args: {
 		side: "left",
 		variant: "sidebar",
@@ -6096,199 +6189,545 @@ export const SubmenusAsDropdowns: Story = {
 	parameters: {
 		docs: {
 			description: {
-				story: "Sidebar using DropdownMenu for submenus, providing a more compact navigation pattern.",
+				story:
+					"Sidebar 06 - Submenus as Dropdowns: A documentation sidebar with dropdown menus for navigation sections and a newsletter opt-in form in the footer.",
 			},
 			source: {
-				code: `import { Home, SquareTerminal, Bot, Settings, ChevronDown } from "@c4/shad-icons"
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
-import {
-  Sidebar,
-  SidebarContent,
-  SidebarGroup,
-  SidebarGroupContent,
-  SidebarInset,
-  SidebarMenu,
-  SidebarMenuButton,
-  SidebarMenuItem,
-  SidebarProvider,
-  SidebarTrigger,
-} from "@/components/ui/sidebar"
+				code: `const data = {
+  navMain: [
+    {
+      title: "Getting Started",
+      url: "#",
+      items: [
+        { title: "Installation", url: "#" },
+        { title: "Project Structure", url: "#" },
+      ],
+    },
+    {
+      title: "Building Your Application",
+      url: "#",
+      items: [
+        { title: "Routing", url: "#" },
+        { title: "Data Fetching", url: "#", isActive: true },
+        { title: "Rendering", url: "#" },
+        { title: "Caching", url: "#" },
+        { title: "Styling", url: "#" },
+        { title: "Optimizing", url: "#" },
+        { title: "Configuring", url: "#" },
+        { title: "Testing", url: "#" },
+        { title: "Authentication", url: "#" },
+        { title: "Deploying", url: "#" },
+        { title: "Upgrading", url: "#" },
+        { title: "Examples", url: "#" },
+      ],
+    },
+    {
+      title: "API Reference",
+      url: "#",
+      items: [
+        { title: "Components", url: "#" },
+        { title: "File Conventions", url: "#" },
+        { title: "Functions", url: "#" },
+        { title: "next.config.js Options", url: "#" },
+        { title: "CLI", url: "#" },
+        { title: "Edge Runtime", url: "#" },
+      ],
+    },
+    {
+      title: "Architecture",
+      url: "#",
+      items: [
+        { title: "Accessibility", url: "#" },
+        { title: "Fast Refresh", url: "#" },
+        { title: "Next.js Compiler", url: "#" },
+        { title: "Supported Browsers", url: "#" },
+        { title: "Turbopack", url: "#" },
+      ],
+    },
+    {
+      title: "Community",
+      url: "#",
+      items: [{ title: "Contribution Guide", url: "#" }],
+    },
+  ],
+};
 
-export default function SubmenusAsDropdowns() {
+function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   return (
-    <SidebarProvider>
-      <Sidebar side="left" variant="sidebar" collapsible="offcanvas">
-        <SidebarContent>
-          <SidebarGroup>
-            <SidebarGroupContent>
-              <SidebarMenu>
+    <Sidebar {...props}>
+      <SidebarHeader>
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <SidebarMenuButton size="lg" asChild>
+              <a href="#">
+                <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
+                  <GalleryVerticalEnd className="size-4" />
+                </div>
+                <div className="flex flex-col gap-0.5 leading-none">
+                  <span className="font-medium">Documentation</span>
+                  <span className="">v1.0.0</span>
+                </div>
+              </a>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+        </SidebarMenu>
+      </SidebarHeader>
+      <SidebarContent>
+        <SidebarGroup>
+          <SidebarMenu>
+            {data.navMain.map((item) => (
+              <DropdownMenu key={item.title}>
                 <SidebarMenuItem>
-                  <DropdownMenu>
-                    <DropdownMenuTrigger>
-                      <SidebarMenuButton>
-                        <Home />
-                        <span>Dashboard</span>
-                        <ChevronDown className="ml-auto h-4 w-4" />
-                      </SidebarMenuButton>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent side="right" align="start" className="w-48">
-                      <DropdownMenuItem>
-                        <span>Overview</span>
-                      </DropdownMenuItem>
-                      <DropdownMenuItem>
-                        <span>Analytics</span>
-                      </DropdownMenuItem>
-                      <DropdownMenuItem>
-                        <span>Reports</span>
-                      </DropdownMenuItem>
+                  <DropdownMenuTrigger asChild>
+                    <SidebarMenuButton className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground">
+                      {item.title}
+                      <ChevronRight className="ml-auto" />
+                    </SidebarMenuButton>
+                  </DropdownMenuTrigger>
+                  {item.items?.length ? (
+                    <DropdownMenuContent
+                      side="right"
+                      align="start"
+                      sideOffset={4}
+                      className="min-w-56"
+                    >
+                      {item.items.map((subItem) => (
+                        <DropdownMenuItem asChild key={subItem.title}>
+                          <a
+                            href={subItem.url}
+                            className={subItem.isActive ? "bg-accent" : ""}
+                          >
+                            {subItem.title}
+                          </a>
+                        </DropdownMenuItem>
+                      ))}
                     </DropdownMenuContent>
-                  </DropdownMenu>
+                  ) : null}
                 </SidebarMenuItem>
-                <SidebarMenuItem>
-                  <DropdownMenu>
-                    <DropdownMenuTrigger>
-                      <SidebarMenuButton>
-                        <SquareTerminal />
-                        <span>Projects</span>
-                        <ChevronDown className="ml-auto h-4 w-4" />
-                      </SidebarMenuButton>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent side="right" align="start" className="w-48">
-                      <DropdownMenuItem>
-                        <span>Active Projects</span>
-                      </DropdownMenuItem>
-                      <DropdownMenuItem>
-                        <span>Archived</span>
-                      </DropdownMenuItem>
-                      <DropdownMenuSeparator />
-                      <DropdownMenuItem>
-                        <span>New Project</span>
-                      </DropdownMenuItem>
-                    </DropdownMenuContent>
-                  </DropdownMenu>
-                </SidebarMenuItem>
-                <SidebarMenuItem>
-                  <SidebarMenuButton>
-                    <Bot />
-                    <span>Models</span>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-                <SidebarMenuItem>
-                  <SidebarMenuButton>
-                    <Settings />
-                    <span>Settings</span>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              </SidebarMenu>
-            </SidebarGroupContent>
-          </SidebarGroup>
-        </SidebarContent>
-      </Sidebar>
-      <SidebarInset>
-        <div className="p-4">
-          <SidebarTrigger />
-          <p className="mt-4 text-sm text-muted-foreground">Submenus rendered as dropdown menus to save space</p>
+              </DropdownMenu>
+            ))}
+          </SidebarMenu>
+        </SidebarGroup>
+      </SidebarContent>
+      <SidebarFooter>
+        <div className="rounded-lg border border-sidebar-border bg-sidebar-accent/50 p-4">
+          <h4 className="text-sm font-medium">Newsletter</h4>
+          <p className="text-xs text-sidebar-foreground/70">
+            Subscribe to our newsletter for updates.
+          </p>
+          <form className="mt-2 space-y-2">
+            <Input type="email" placeholder="Email" className="h-8 text-xs" />
+            <Button size="sm" variant="outline" className="h-7 w-full text-xs">
+              Subscribe
+            </Button>
+          </form>
         </div>
-      </SidebarInset>
-    </SidebarProvider>
+      </SidebarFooter>
+      <SidebarRail />
+    </Sidebar>
   )
-}`,
+}
+
+<SidebarProvider>
+  <AppSidebar />
+  <SidebarInset>
+    <header className="flex h-16 shrink-0 items-center gap-2 border-b px-4">
+      <SidebarTrigger className="-ml-1" />
+      <Separator orientation="vertical" className="mr-2 h-4" />
+      <Breadcrumb>
+        <BreadcrumbList>
+          <BreadcrumbItem className="hidden md:block">
+            <BreadcrumbLink href="#">Building Your Application</BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator className="hidden md:block" />
+          <BreadcrumbItem>
+            <BreadcrumbPage>Data Fetching</BreadcrumbPage>
+          </BreadcrumbItem>
+        </BreadcrumbList>
+      </Breadcrumb>
+    </header>
+    <div className="flex flex-1 flex-col gap-4 p-4">
+      <div className="grid auto-rows-min gap-4 md:grid-cols-3">
+        <div className="aspect-video rounded-xl bg-muted/50" />
+        <div className="aspect-video rounded-xl bg-muted/50" />
+        <div className="aspect-video rounded-xl bg-muted/50" />
+      </div>
+      <div className="min-h-[100vh] flex-1 rounded-xl bg-muted/50 md:min-h-min" />
+    </div>
+  </SidebarInset>
+</SidebarProvider>`,
 			},
 		},
 	},
 };
 
-export const CollapsesToIcons: Story = {
-	render: (args) => {
-		return (
-			<Demo>
-				<SidebarProvider>
-					<Sidebar side={args.side} variant={args.variant} collapsible={args.collapsible}>
-						<SidebarContent>
-							<SidebarGroup>
-								<SidebarGroupContent>
-									<SidebarMenu>
-										<SidebarMenuItem>
-											<SidebarMenuButton tooltip="Home">
-												<Home />
-												<span>Home</span>
-											</SidebarMenuButton>
-										</SidebarMenuItem>
-										<SidebarMenuItem>
-											<SidebarMenuButton tooltip="Inbox">
-												<Inbox />
-												<span>Inbox</span>
-											</SidebarMenuButton>
-										</SidebarMenuItem>
-										<SidebarMenuItem>
-											<SidebarMenuButton tooltip="Calendar">
-												<CalendarIcon />
-												<span>Calendar</span>
-											</SidebarMenuButton>
-										</SidebarMenuItem>
-										<SidebarMenuItem>
-											<SidebarMenuButton tooltip="Search">
-												<Search />
-												<span>Search</span>
-											</SidebarMenuButton>
-										</SidebarMenuItem>
-										<SidebarMenuItem>
-											<SidebarMenuButton tooltip="Settings">
-												<Settings />
-												<span>Settings</span>
-											</SidebarMenuButton>
-										</SidebarMenuItem>
-									</SidebarMenu>
-								</SidebarGroupContent>
-							</SidebarGroup>
-						</SidebarContent>
-						<SidebarFooter>
-							<SidebarMenu>
-								<SidebarMenuItem>
-									<DropdownMenu>
-										<DropdownMenuTrigger>
-											<SidebarMenuButton tooltip="User Account">
-												<User2 />
-												<span>Username</span>
-												<ChevronUp className="ml-auto" />
-											</SidebarMenuButton>
-										</DropdownMenuTrigger>
-										<DropdownMenuContent side="top" className="w-[--radix-popper-anchor-width]">
-											<DropdownMenuItem>
-												<span>Account</span>
-											</DropdownMenuItem>
-											<DropdownMenuItem>
-												<span>Billing</span>
-											</DropdownMenuItem>
-											<DropdownMenuSeparator />
-											<DropdownMenuItem>
-												<span>Sign out</span>
-											</DropdownMenuItem>
-										</DropdownMenuContent>
-									</DropdownMenu>
-								</SidebarMenuItem>
-							</SidebarMenu>
-						</SidebarFooter>
-						<SidebarRail />
-					</Sidebar>
-					<SidebarInset>
-						<div className="p-4">
-							<SidebarTrigger />
-							<p className="mt-4 text-sm text-muted-foreground">
-								Sidebar collapses to icon-only mode with tooltips
-							</p>
-						</div>
-					</SidebarInset>
-				</SidebarProvider>
-			</Demo>
-		);
+// Sidebar 07: Collapses to Icons
+const dataSidebar07 = {
+	user: {
+		name: "shadcn",
+		email: "m@example.com",
+		avatar: "/avatars/shadcn.jpg",
 	},
+	teams: [
+		{
+			name: "Acme Inc",
+			logo: GalleryVerticalEnd,
+			plan: "Enterprise",
+		},
+		{
+			name: "Acme Corp.",
+			logo: AudioWaveform,
+			plan: "Startup",
+		},
+		{
+			name: "Evil Corp.",
+			logo: Command,
+			plan: "Free",
+		},
+	],
+	navMain: [
+		{
+			title: "Playground",
+			url: "#",
+			icon: SquareTerminal,
+			isActive: true,
+			items: [
+				{ title: "History", url: "#" },
+				{ title: "Starred", url: "#" },
+				{ title: "Settings", url: "#" },
+			],
+		},
+		{
+			title: "Models",
+			url: "#",
+			icon: Bot,
+			items: [
+				{ title: "Genesis", url: "#" },
+				{ title: "Explorer", url: "#" },
+				{ title: "Quantum", url: "#" },
+			],
+		},
+		{
+			title: "Documentation",
+			url: "#",
+			icon: BookOpen,
+			items: [
+				{ title: "Introduction", url: "#" },
+				{ title: "Get Started", url: "#" },
+				{ title: "Tutorials", url: "#" },
+				{ title: "Changelog", url: "#" },
+			],
+		},
+		{
+			title: "Settings",
+			url: "#",
+			icon: Settings2,
+			items: [
+				{ title: "General", url: "#" },
+				{ title: "Team", url: "#" },
+				{ title: "Billing", url: "#" },
+				{ title: "Limits", url: "#" },
+			],
+		},
+	],
+	projects: [
+		{
+			name: "Design Engineering",
+			url: "#",
+			icon: Frame,
+		},
+		{
+			name: "Sales & Marketing",
+			url: "#",
+			icon: PieChart,
+		},
+		{
+			name: "Travel",
+			url: "#",
+			icon: Map,
+		},
+	],
+};
+
+function TeamSwitcher07({
+	teams,
+}: {
+	teams: typeof dataSidebar07.teams;
+}) {
+	const { isMobile } = useSidebar();
+	const [activeTeam, setActiveTeam] = React.useState(teams[0]);
+
+	return (
+		<SidebarMenu>
+			<SidebarMenuItem>
+				<DropdownMenu>
+					<DropdownMenuTrigger asChild>
+						<SidebarMenuButton
+							size="lg"
+							className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
+						>
+							<div className="bg-sidebar-primary text-sidebar-primary-foreground flex aspect-square size-8 items-center justify-center rounded-lg">
+								<activeTeam.logo className="size-4" />
+							</div>
+							<div className="grid flex-1 text-left text-sm leading-tight">
+								<span className="truncate font-semibold">{activeTeam.name}</span>
+								<span className="truncate text-xs">{activeTeam.plan}</span>
+							</div>
+							<ChevronsUpDown className="ml-auto" />
+						</SidebarMenuButton>
+					</DropdownMenuTrigger>
+					<DropdownMenuContent
+						className="w-[--radix-dropdown-menu-trigger-width] min-w-56 rounded-lg"
+						align="start"
+						side={isMobile ? "bottom" : "right"}
+						sideOffset={4}
+					>
+						<DropdownMenuLabel className="text-xs text-muted-foreground">Teams</DropdownMenuLabel>
+						{teams.map((team, index) => (
+							<DropdownMenuItem key={team.name} onClick={() => setActiveTeam(team)} className="gap-2 p-2">
+								<div className="flex size-6 items-center justify-center rounded-sm border">
+									<team.logo className="size-4 shrink-0" />
+								</div>
+								{team.name}
+								<DropdownMenuShortcut>⌘{index + 1}</DropdownMenuShortcut>
+							</DropdownMenuItem>
+						))}
+						<DropdownMenuSeparator />
+						<DropdownMenuItem className="gap-2 p-2">
+							<div className="bg-background flex size-6 items-center justify-center rounded-md border">
+								<Plus className="size-4" />
+							</div>
+							<div className="text-muted-foreground font-medium">Add team</div>
+						</DropdownMenuItem>
+					</DropdownMenuContent>
+				</DropdownMenu>
+			</SidebarMenuItem>
+		</SidebarMenu>
+	);
+}
+
+function NavMain07({
+	items,
+}: {
+	items: typeof dataSidebar07.navMain;
+}) {
+	return (
+		<SidebarGroup>
+			<SidebarGroupLabel>Platform</SidebarGroupLabel>
+			<SidebarMenu>
+				{items.map((item) => (
+					<Collapsible key={item.title} asChild defaultOpen={item.isActive} className="group/collapsible">
+						<SidebarMenuItem>
+							<CollapsibleTrigger asChild>
+								<SidebarMenuButton tooltip={item.title}>
+									{item.icon && <item.icon />}
+									<span>{item.title}</span>
+									<ChevronRight className="ml-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" />
+								</SidebarMenuButton>
+							</CollapsibleTrigger>
+							<CollapsibleContent>
+								<SidebarMenuSub>
+									{item.items?.map((subItem) => (
+										<SidebarMenuSubItem key={subItem.title}>
+											<SidebarMenuSubButton asChild>
+												<a href={subItem.url}>
+													<span>{subItem.title}</span>
+												</a>
+											</SidebarMenuSubButton>
+										</SidebarMenuSubItem>
+									))}
+								</SidebarMenuSub>
+							</CollapsibleContent>
+						</SidebarMenuItem>
+					</Collapsible>
+				))}
+			</SidebarMenu>
+		</SidebarGroup>
+	);
+}
+
+function NavProjects07({
+	projects,
+}: {
+	projects: typeof dataSidebar07.projects;
+}) {
+	return (
+		<SidebarGroup className="group-data-[collapsible=icon]:hidden">
+			<SidebarGroupLabel>Projects</SidebarGroupLabel>
+			<SidebarMenu>
+				{projects.map((item) => (
+					<SidebarMenuItem key={item.name}>
+						<SidebarMenuButton asChild>
+							<a href={item.url}>
+								<item.icon />
+								<span>{item.name}</span>
+							</a>
+						</SidebarMenuButton>
+						<DropdownMenu>
+							<DropdownMenuTrigger asChild>
+								<SidebarMenuAction showOnHover>
+									<MoreHorizontal />
+									<span className="sr-only">More</span>
+								</SidebarMenuAction>
+							</DropdownMenuTrigger>
+							<DropdownMenuContent className="w-48 rounded-lg" side="bottom" align="end">
+								<DropdownMenuItem>
+									<Folder className="text-muted-foreground" />
+									<span>View Project</span>
+								</DropdownMenuItem>
+								<DropdownMenuItem>
+									<Share className="text-muted-foreground" />
+									<span>Share Project</span>
+								</DropdownMenuItem>
+								<DropdownMenuSeparator />
+								<DropdownMenuItem>
+									<Trash2 className="text-muted-foreground" />
+									<span>Delete Project</span>
+								</DropdownMenuItem>
+							</DropdownMenuContent>
+						</DropdownMenu>
+					</SidebarMenuItem>
+				))}
+				<SidebarMenuItem>
+					<SidebarMenuButton className="text-sidebar-foreground/70">
+						<MoreHorizontal className="text-sidebar-foreground/70" />
+						<span>More</span>
+					</SidebarMenuButton>
+				</SidebarMenuItem>
+			</SidebarMenu>
+		</SidebarGroup>
+	);
+}
+
+function NavUser07({
+	user,
+}: {
+	user: typeof dataSidebar07.user;
+}) {
+	const { isMobile } = useSidebar();
+
+	return (
+		<SidebarMenu>
+			<SidebarMenuItem>
+				<DropdownMenu>
+					<DropdownMenuTrigger asChild>
+						<SidebarMenuButton
+							size="lg"
+							className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
+						>
+							<Avatar className="h-8 w-8 rounded-lg">
+								<AvatarImage src={user.avatar} alt={user.name} />
+								<AvatarFallback className="rounded-lg">CN</AvatarFallback>
+							</Avatar>
+							<div className="grid flex-1 text-left text-sm leading-tight">
+								<span className="truncate font-semibold">{user.name}</span>
+								<span className="truncate text-xs">{user.email}</span>
+							</div>
+							<ChevronsUpDown className="ml-auto size-4" />
+						</SidebarMenuButton>
+					</DropdownMenuTrigger>
+					<DropdownMenuContent
+						className="w-[--radix-dropdown-menu-trigger-width] min-w-56 rounded-lg"
+						side={isMobile ? "bottom" : "right"}
+						align="end"
+						sideOffset={4}
+					>
+						<DropdownMenuLabel className="p-0 font-normal">
+							<div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
+								<Avatar className="h-8 w-8 rounded-lg">
+									<AvatarImage src={user.avatar} alt={user.name} />
+									<AvatarFallback className="rounded-lg">CN</AvatarFallback>
+								</Avatar>
+								<div className="grid flex-1 text-left text-sm leading-tight">
+									<span className="truncate font-semibold">{user.name}</span>
+									<span className="truncate text-xs">{user.email}</span>
+								</div>
+							</div>
+						</DropdownMenuLabel>
+						<DropdownMenuSeparator />
+						<DropdownMenuGroup>
+							<DropdownMenuItem>
+								<Sparkles />
+								Upgrade to Pro
+							</DropdownMenuItem>
+						</DropdownMenuGroup>
+						<DropdownMenuSeparator />
+						<DropdownMenuGroup>
+							<DropdownMenuItem>
+								<BadgeCheck />
+								Account
+							</DropdownMenuItem>
+							<DropdownMenuItem>
+								<CreditCard />
+								Billing
+							</DropdownMenuItem>
+							<DropdownMenuItem>
+								<Bell />
+								Notifications
+							</DropdownMenuItem>
+						</DropdownMenuGroup>
+						<DropdownMenuSeparator />
+						<DropdownMenuItem>
+							<LogOut />
+							Log out
+						</DropdownMenuItem>
+					</DropdownMenuContent>
+				</DropdownMenu>
+			</SidebarMenuItem>
+		</SidebarMenu>
+	);
+}
+
+function AppSidebarIcon07({ ...props }: React.ComponentProps<typeof Sidebar>) {
+	return (
+		<Sidebar collapsible="icon" {...props}>
+			<SidebarHeader>
+				<TeamSwitcher07 teams={dataSidebar07.teams} />
+			</SidebarHeader>
+			<SidebarContent>
+				<NavMain07 items={dataSidebar07.navMain} />
+				<NavProjects07 projects={dataSidebar07.projects} />
+			</SidebarContent>
+			<SidebarFooter>
+				<NavUser07 user={dataSidebar07.user} />
+			</SidebarFooter>
+			<SidebarRail />
+		</Sidebar>
+	);
+}
+
+export const CollapsesToIconsBlock: Story = {
+	render: (args) => (
+		<SidebarProvider>
+			{args.side === "left" && <AppSidebarIcon07 side={args.side} variant={args.variant} />}
+			<SidebarInset>
+				<header className="flex h-16 shrink-0 items-center gap-2 border-b px-4">
+					<SidebarTrigger className="-ml-1" />
+					<Separator orientation="vertical" className="mr-2 data-[orientation=vertical]:h-4" />
+					<Breadcrumb>
+						<BreadcrumbList>
+							<BreadcrumbItem className="hidden md:block">
+								<BreadcrumbLink href="#">Building Your Application</BreadcrumbLink>
+							</BreadcrumbItem>
+							<BreadcrumbSeparator className="hidden md:block" />
+							<BreadcrumbItem>
+								<BreadcrumbPage>Data Fetching</BreadcrumbPage>
+							</BreadcrumbItem>
+						</BreadcrumbList>
+					</Breadcrumb>
+				</header>
+				<div className="flex flex-1 flex-col gap-4 p-4">
+					<div className="grid auto-rows-min gap-4 md:grid-cols-3">
+						<div className="bg-muted/50 aspect-video rounded-xl" />
+						<div className="bg-muted/50 aspect-video rounded-xl" />
+						<div className="bg-muted/50 aspect-video rounded-xl" />
+					</div>
+					<div className="bg-muted/50 flex-1 rounded-xl" />
+				</div>
+			</SidebarInset>
+			{args.side === "right" && <AppSidebarIcon07 side={args.side} variant={args.variant} />}
+		</SidebarProvider>
+	),
 	args: {
 		side: "left",
 		variant: "sidebar",
@@ -6297,193 +6736,730 @@ export const CollapsesToIcons: Story = {
 	parameters: {
 		docs: {
 			description: {
-				story: "Sidebar with icon collapsible mode. When collapsed, shows only icons with tooltips on hover.",
+				story:
+					"Sidebar 07 - Collapses to Icons: A full-featured sidebar with team switcher, collapsible navigation, projects, and user menu that collapses to icon-only mode.",
 			},
 			source: {
-				code: `import { Home, Inbox, CalendarIcon, Search, Settings, User2, ChevronUp } from "@c4/shad-icons"
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
-import {
-  Sidebar,
-  SidebarContent,
-  SidebarFooter,
-  SidebarGroup,
-  SidebarGroupContent,
-  SidebarInset,
-  SidebarMenu,
-  SidebarMenuButton,
-  SidebarMenuItem,
-  SidebarProvider,
-  SidebarRail,
-  SidebarTrigger,
-} from "@/components/ui/sidebar"
+				code: `const data = {
+  user: {
+    name: "shadcn",
+    email: "m@example.com",
+    avatar: "/avatars/shadcn.jpg",
+  },
+  teams: [
+    {
+      name: "Acme Inc",
+      logo: GalleryVerticalEnd,
+      plan: "Enterprise",
+    },
+    {
+      name: "Acme Corp.",
+      logo: AudioWaveform,
+      plan: "Startup",
+    },
+    {
+      name: "Evil Corp.",
+      logo: Command,
+      plan: "Free",
+    },
+  ],
+  navMain: [
+    {
+      title: "Playground",
+      url: "#",
+      icon: SquareTerminal,
+      isActive: true,
+      items: [
+        { title: "History", url: "#" },
+        { title: "Starred", url: "#" },
+        { title: "Settings", url: "#" },
+      ],
+    },
+    {
+      title: "Models",
+      url: "#",
+      icon: Bot,
+      items: [
+        { title: "Genesis", url: "#" },
+        { title: "Explorer", url: "#" },
+        { title: "Quantum", url: "#" },
+      ],
+    },
+    {
+      title: "Documentation",
+      url: "#",
+      icon: BookOpen,
+      items: [
+        { title: "Introduction", url: "#" },
+        { title: "Get Started", url: "#" },
+        { title: "Tutorials", url: "#" },
+        { title: "Changelog", url: "#" },
+      ],
+    },
+    {
+      title: "Settings",
+      url: "#",
+      icon: Settings2,
+      items: [
+        { title: "General", url: "#" },
+        { title: "Team", url: "#" },
+        { title: "Billing", url: "#" },
+        { title: "Limits", url: "#" },
+      ],
+    },
+  ],
+  projects: [
+    {
+      name: "Design Engineering",
+      url: "#",
+      icon: Frame,
+    },
+    {
+      name: "Sales & Marketing",
+      url: "#",
+      icon: PieChart,
+    },
+    {
+      name: "Travel",
+      url: "#",
+      icon: Map,
+    },
+  ],
+};
 
-export default function CollapsesToIcons() {
+function TeamSwitcher({ teams }: { teams: typeof data.teams }) {
+  const { isMobile } = useSidebar()
+  const [activeTeam, setActiveTeam] = React.useState(teams[0])
+
   return (
-    <SidebarProvider>
-      <Sidebar side="left" variant="sidebar" collapsible="icon">
-        <SidebarContent>
-          <SidebarGroup>
-            <SidebarGroupContent>
-              <SidebarMenu>
-                <SidebarMenuItem>
-                  <SidebarMenuButton tooltip="Home">
-                    <Home />
-                    <span>Home</span>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-                <SidebarMenuItem>
-                  <SidebarMenuButton tooltip="Inbox">
-                    <Inbox />
-                    <span>Inbox</span>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-                <SidebarMenuItem>
-                  <SidebarMenuButton tooltip="Calendar">
-                    <CalendarIcon />
-                    <span>Calendar</span>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-                <SidebarMenuItem>
-                  <SidebarMenuButton tooltip="Search">
-                    <Search />
-                    <span>Search</span>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-                <SidebarMenuItem>
-                  <SidebarMenuButton tooltip="Settings">
-                    <Settings />
-                    <span>Settings</span>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              </SidebarMenu>
-            </SidebarGroupContent>
-          </SidebarGroup>
-        </SidebarContent>
-        <SidebarFooter>
-          <SidebarMenu>
-            <SidebarMenuItem>
-              <DropdownMenu>
-                <DropdownMenuTrigger>
-                  <SidebarMenuButton tooltip="User Account">
-                    <User2 />
-                    <span>Username</span>
-                    <ChevronUp className="ml-auto" />
-                  </SidebarMenuButton>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent side="top" className="w-[--radix-popper-anchor-width]">
-                  <DropdownMenuItem>
-                    <span>Account</span>
-                  </DropdownMenuItem>
-                  <DropdownMenuItem>
-                    <span>Billing</span>
-                  </DropdownMenuItem>
-                  <DropdownMenuSeparator />
-                  <DropdownMenuItem>
-                    <span>Sign out</span>
-                  </DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
-            </SidebarMenuItem>
-          </SidebarMenu>
-        </SidebarFooter>
-        <SidebarRail />
-      </Sidebar>
-      <SidebarInset>
-        <div className="p-4">
-          <SidebarTrigger />
-          <p className="mt-4 text-sm text-muted-foreground">
-            Sidebar collapses to icon-only mode with tooltips
-          </p>
-        </div>
-      </SidebarInset>
-    </SidebarProvider>
+    <SidebarMenu>
+      <SidebarMenuItem>
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <SidebarMenuButton
+              size="lg"
+              className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
+            >
+              <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
+                <activeTeam.logo className="size-4" />
+              </div>
+              <div className="grid flex-1 text-left text-sm leading-tight">
+                <span className="truncate font-semibold">{activeTeam.name}</span>
+                <span className="truncate text-xs">{activeTeam.plan}</span>
+              </div>
+              <ChevronsUpDown className="ml-auto" />
+            </SidebarMenuButton>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent
+            className="w-[--radix-dropdown-menu-trigger-width] min-w-56 rounded-lg"
+            align="start"
+            side={isMobile ? "bottom" : "right"}
+            sideOffset={4}
+          >
+            <DropdownMenuLabel className="text-xs text-muted-foreground">
+              Teams
+            </DropdownMenuLabel>
+            {teams.map((team, index) => (
+              <DropdownMenuItem
+                key={team.name}
+                onClick={() => setActiveTeam(team)}
+                className="gap-2 p-2"
+              >
+                <div className="flex size-6 items-center justify-center rounded-sm border">
+                  <team.logo className="size-4 shrink-0" />
+                </div>
+                {team.name}
+                <DropdownMenuShortcut>⌘{index + 1}</DropdownMenuShortcut>
+              </DropdownMenuItem>
+            ))}
+            <DropdownMenuSeparator />
+            <DropdownMenuItem className="gap-2 p-2">
+              <div className="flex size-6 items-center justify-center rounded-md border bg-background">
+                <Plus className="size-4" />
+              </div>
+              <div className="font-medium text-muted-foreground">Add team</div>
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </SidebarMenuItem>
+    </SidebarMenu>
   )
-}`,
+}
+
+function NavMain({ items }: { items: typeof data.navMain }) {
+  return (
+    <SidebarGroup>
+      <SidebarGroupLabel>Platform</SidebarGroupLabel>
+      <SidebarMenu>
+        {items.map((item) => (
+          <Collapsible
+            key={item.title}
+            asChild
+            defaultOpen={item.isActive}
+            className="group/collapsible"
+          >
+            <SidebarMenuItem>
+              <CollapsibleTrigger asChild>
+                <SidebarMenuButton tooltip={item.title}>
+                  {item.icon && <item.icon />}
+                  <span>{item.title}</span>
+                  <ChevronRight className="ml-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" />
+                </SidebarMenuButton>
+              </CollapsibleTrigger>
+              <CollapsibleContent>
+                <SidebarMenuSub>
+                  {item.items?.map((subItem) => (
+                    <SidebarMenuSubItem key={subItem.title}>
+                      <SidebarMenuSubButton asChild>
+                        <a href={subItem.url}>
+                          <span>{subItem.title}</span>
+                        </a>
+                      </SidebarMenuSubButton>
+                    </SidebarMenuSubItem>
+                  ))}
+                </SidebarMenuSub>
+              </CollapsibleContent>
+            </SidebarMenuItem>
+          </Collapsible>
+        ))}
+      </SidebarMenu>
+    </SidebarGroup>
+  )
+}
+
+function NavProjects({ projects }: { projects: typeof data.projects }) {
+  return (
+    <SidebarGroup className="group-data-[collapsible=icon]:hidden">
+      <SidebarGroupLabel>Projects</SidebarGroupLabel>
+      <SidebarMenu>
+        {projects.map((item) => (
+          <SidebarMenuItem key={item.name}>
+            <SidebarMenuButton asChild>
+              <a href={item.url}>
+                <item.icon />
+                <span>{item.name}</span>
+              </a>
+            </SidebarMenuButton>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <SidebarMenuAction showOnHover>
+                  <MoreHorizontal />
+                  <span className="sr-only">More</span>
+                </SidebarMenuAction>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent
+                className="w-48 rounded-lg"
+                side="bottom"
+                align="end"
+              >
+                <DropdownMenuItem>
+                  <Folder className="text-muted-foreground" />
+                  <span>View Project</span>
+                </DropdownMenuItem>
+                <DropdownMenuItem>
+                  <Share className="text-muted-foreground" />
+                  <span>Share Project</span>
+                </DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem>
+                  <Trash2 className="text-muted-foreground" />
+                  <span>Delete Project</span>
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </SidebarMenuItem>
+        ))}
+        <SidebarMenuItem>
+          <SidebarMenuButton className="text-sidebar-foreground/70">
+            <MoreHorizontal className="text-sidebar-foreground/70" />
+            <span>More</span>
+          </SidebarMenuButton>
+        </SidebarMenuItem>
+      </SidebarMenu>
+    </SidebarGroup>
+  )
+}
+
+function NavUser({ user }: { user: typeof data.user }) {
+  const { isMobile } = useSidebar()
+
+  return (
+    <SidebarMenu>
+      <SidebarMenuItem>
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <SidebarMenuButton
+              size="lg"
+              className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
+            >
+              <Avatar className="h-8 w-8 rounded-lg">
+                <AvatarImage src={user.avatar} alt={user.name} />
+                <AvatarFallback className="rounded-lg">CN</AvatarFallback>
+              </Avatar>
+              <div className="grid flex-1 text-left text-sm leading-tight">
+                <span className="truncate font-semibold">{user.name}</span>
+                <span className="truncate text-xs">{user.email}</span>
+              </div>
+              <ChevronsUpDown className="ml-auto size-4" />
+            </SidebarMenuButton>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent
+            className="w-[--radix-dropdown-menu-trigger-width] min-w-56 rounded-lg"
+            side={isMobile ? "bottom" : "right"}
+            align="end"
+            sideOffset={4}
+          >
+            <DropdownMenuLabel className="p-0 font-normal">
+              <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
+                <Avatar className="h-8 w-8 rounded-lg">
+                  <AvatarImage src={user.avatar} alt={user.name} />
+                  <AvatarFallback className="rounded-lg">CN</AvatarFallback>
+                </Avatar>
+                <div className="grid flex-1 text-left text-sm leading-tight">
+                  <span className="truncate font-semibold">{user.name}</span>
+                  <span className="truncate text-xs">{user.email}</span>
+                </div>
+              </div>
+            </DropdownMenuLabel>
+            <DropdownMenuSeparator />
+            <DropdownMenuGroup>
+              <DropdownMenuItem>
+                <Sparkles />
+                Upgrade to Pro
+              </DropdownMenuItem>
+            </DropdownMenuGroup>
+            <DropdownMenuSeparator />
+            <DropdownMenuGroup>
+              <DropdownMenuItem>
+                <BadgeCheck />
+                Account
+              </DropdownMenuItem>
+              <DropdownMenuItem>
+                <CreditCard />
+                Billing
+              </DropdownMenuItem>
+              <DropdownMenuItem>
+                <Bell />
+                Notifications
+              </DropdownMenuItem>
+            </DropdownMenuGroup>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem>
+              <LogOut />
+              Log out
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </SidebarMenuItem>
+    </SidebarMenu>
+  )
+}
+
+function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
+  return (
+    <Sidebar collapsible="icon" {...props}>
+      <SidebarHeader>
+        <TeamSwitcher teams={data.teams} />
+      </SidebarHeader>
+      <SidebarContent>
+        <NavMain items={data.navMain} />
+        <NavProjects projects={data.projects} />
+      </SidebarContent>
+      <SidebarFooter>
+        <NavUser user={data.user} />
+      </SidebarFooter>
+      <SidebarRail />
+    </Sidebar>
+  )
+}
+
+<SidebarProvider>
+  <AppSidebar />
+  <SidebarInset>
+    <header className="flex h-16 shrink-0 items-center gap-2 border-b px-4">
+      <SidebarTrigger className="-ml-1" />
+      <Separator orientation="vertical" className="mr-2 h-4" />
+      <Breadcrumb>
+        <BreadcrumbList>
+          <BreadcrumbItem className="hidden md:block">
+            <BreadcrumbLink href="#">
+              Building Your Application
+            </BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator className="hidden md:block" />
+          <BreadcrumbItem>
+            <BreadcrumbPage>Data Fetching</BreadcrumbPage>
+          </BreadcrumbItem>
+        </BreadcrumbList>
+      </Breadcrumb>
+    </header>
+    <div className="flex flex-1 flex-col gap-4 p-4">
+      <div className="grid auto-rows-min gap-4 md:grid-cols-3">
+        <div className="aspect-video rounded-xl bg-muted/50" />
+        <div className="aspect-video rounded-xl bg-muted/50" />
+        <div className="aspect-video rounded-xl bg-muted/50" />
+      </div>
+      <div className="min-h-[100vh] flex-1 rounded-xl bg-muted/50 md:min-h-min" />
+    </div>
+  </SidebarInset>
+</SidebarProvider>`,
 			},
 		},
 	},
 };
 
-export const InsetWithSecondaryNav: Story = {
-	render: (args) => {
-		return (
-			<Demo>
-				<SidebarProvider>
-					<Sidebar side={args.side} variant={args.variant} collapsible={args.collapsible}>
-						<SidebarContent>
-							<SidebarGroup>
-								<SidebarGroupLabel>Primary Navigation</SidebarGroupLabel>
-								<SidebarGroupContent>
-									<SidebarMenu>
-										<SidebarMenuItem>
-											<SidebarMenuButton>
-												<Home />
-												<span>Dashboard</span>
-											</SidebarMenuButton>
-										</SidebarMenuItem>
-										<SidebarMenuItem>
-											<SidebarMenuButton>
-												<SquareTerminal />
-												<span>Projects</span>
-											</SidebarMenuButton>
-										</SidebarMenuItem>
-										<SidebarMenuItem>
-											<SidebarMenuButton>
-												<Bot />
-												<span>Models</span>
-											</SidebarMenuButton>
-										</SidebarMenuItem>
-									</SidebarMenu>
-								</SidebarGroupContent>
-							</SidebarGroup>
-							<SidebarSeparator />
-							<SidebarGroup>
-								<SidebarGroupLabel>Secondary</SidebarGroupLabel>
-								<SidebarGroupContent>
-									<SidebarMenu>
-										<SidebarMenuItem>
-											<SidebarMenuButton>
-												<BookOpen />
-												<span>Documentation</span>
-											</SidebarMenuButton>
-										</SidebarMenuItem>
-										<SidebarMenuItem>
-											<SidebarMenuButton>
-												<LifeBuoy />
-												<span>Support</span>
-											</SidebarMenuButton>
-										</SidebarMenuItem>
-										<SidebarMenuItem>
-											<SidebarMenuButton>
-												<Settings />
-												<span>Settings</span>
-											</SidebarMenuButton>
-										</SidebarMenuItem>
-									</SidebarMenu>
-								</SidebarGroupContent>
-							</SidebarGroup>
-						</SidebarContent>
-					</Sidebar>
-					<SidebarInset>
-						<div className="flex h-16 items-center gap-2 border-b px-4">
-							<SidebarTrigger />
-							<Separator orientation="vertical" className="h-6" />
-							<h2 className="text-lg font-semibold">Dashboard</h2>
-						</div>
-						<div className="flex-1 p-4">
-							<p className="text-sm text-muted-foreground">Inset variant with primary and secondary navigation groups</p>
-						</div>
-					</SidebarInset>
-				</SidebarProvider>
-			</Demo>
-		);
+// Sidebar 08: Inset with Secondary Navigation
+const dataSidebar08 = {
+	user: {
+		name: "shadcn",
+		email: "m@example.com",
+		avatar: "/avatars/shadcn.jpg",
 	},
+	navMain: [
+		{
+			title: "Playground",
+			url: "#",
+			icon: SquareTerminal,
+			isActive: true,
+			items: [
+				{ title: "History", url: "#" },
+				{ title: "Starred", url: "#" },
+				{ title: "Settings", url: "#" },
+			],
+		},
+		{
+			title: "Models",
+			url: "#",
+			icon: Bot,
+			items: [
+				{ title: "Genesis", url: "#" },
+				{ title: "Explorer", url: "#" },
+				{ title: "Quantum", url: "#" },
+			],
+		},
+		{
+			title: "Documentation",
+			url: "#",
+			icon: BookOpen,
+			items: [
+				{ title: "Introduction", url: "#" },
+				{ title: "Get Started", url: "#" },
+				{ title: "Tutorials", url: "#" },
+				{ title: "Changelog", url: "#" },
+			],
+		},
+		{
+			title: "Settings",
+			url: "#",
+			icon: Settings2,
+			items: [
+				{ title: "General", url: "#" },
+				{ title: "Team", url: "#" },
+				{ title: "Billing", url: "#" },
+				{ title: "Limits", url: "#" },
+			],
+		},
+	],
+	projects: [
+		{
+			name: "Design Engineering",
+			url: "#",
+			icon: Frame,
+		},
+		{
+			name: "Sales & Marketing",
+			url: "#",
+			icon: PieChart,
+		},
+		{
+			name: "Travel",
+			url: "#",
+			icon: Map,
+		},
+	],
+};
+
+function NavMain08({
+	items,
+}: {
+	items: typeof dataSidebar08.navMain;
+}) {
+	return (
+		<SidebarGroup>
+			<SidebarGroupLabel>Platform</SidebarGroupLabel>
+			<SidebarMenu>
+				{items.map((item) => (
+					<Collapsible key={item.title} asChild defaultOpen={item.isActive} className="group/collapsible">
+						<SidebarMenuItem>
+							<CollapsibleTrigger asChild>
+								<SidebarMenuButton tooltip={item.title}>
+									{item.icon && <item.icon />}
+									<span>{item.title}</span>
+									<ChevronRight className="ml-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" />
+								</SidebarMenuButton>
+							</CollapsibleTrigger>
+							<CollapsibleContent>
+								<SidebarMenuSub>
+									{item.items?.map((subItem) => (
+										<SidebarMenuSubItem key={subItem.title}>
+											<SidebarMenuSubButton asChild>
+												<a href={subItem.url}>
+													<span>{subItem.title}</span>
+												</a>
+											</SidebarMenuSubButton>
+										</SidebarMenuSubItem>
+									))}
+								</SidebarMenuSub>
+							</CollapsibleContent>
+						</SidebarMenuItem>
+					</Collapsible>
+				))}
+			</SidebarMenu>
+		</SidebarGroup>
+	);
+}
+
+function NavProjects08({
+	projects,
+}: {
+	projects: typeof dataSidebar08.projects;
+}) {
+	return (
+		<SidebarGroup className="group-data-[collapsible=icon]:hidden">
+			<SidebarGroupLabel>Projects</SidebarGroupLabel>
+			<SidebarMenu>
+				{projects.map((item) => (
+					<SidebarMenuItem key={item.name}>
+						<SidebarMenuButton asChild>
+							<a href={item.url}>
+								<item.icon />
+								<span>{item.name}</span>
+							</a>
+						</SidebarMenuButton>
+						<DropdownMenu>
+							<DropdownMenuTrigger asChild>
+								<SidebarMenuAction showOnHover>
+									<MoreHorizontal />
+									<span className="sr-only">More</span>
+								</SidebarMenuAction>
+							</DropdownMenuTrigger>
+							<DropdownMenuContent className="w-48 rounded-lg" side="bottom" align="end">
+								<DropdownMenuItem>
+									<Folder className="text-muted-foreground" />
+									<span>View Project</span>
+								</DropdownMenuItem>
+								<DropdownMenuItem>
+									<Share className="text-muted-foreground" />
+									<span>Share Project</span>
+								</DropdownMenuItem>
+								<DropdownMenuSeparator />
+								<DropdownMenuItem>
+									<Trash2 className="text-muted-foreground" />
+									<span>Delete Project</span>
+								</DropdownMenuItem>
+							</DropdownMenuContent>
+						</DropdownMenu>
+					</SidebarMenuItem>
+				))}
+				<SidebarMenuItem>
+					<SidebarMenuButton className="text-sidebar-foreground/70">
+						<MoreHorizontal className="text-sidebar-foreground/70" />
+						<span>More</span>
+					</SidebarMenuButton>
+				</SidebarMenuItem>
+			</SidebarMenu>
+		</SidebarGroup>
+	);
+}
+
+function NavSecondary08({
+	items,
+	...props
+}: {
+	items: {
+		title: string;
+		url: string;
+		icon: LucideIcon;
+	}[];
+} & React.ComponentPropsWithoutRef<typeof SidebarGroup>) {
+	return (
+		<SidebarGroup {...props}>
+			<SidebarGroupContent>
+				<SidebarMenu>
+					{items.map((item) => (
+						<SidebarMenuItem key={item.title}>
+							<SidebarMenuButton asChild size="sm">
+								<a href={item.url}>
+									<item.icon />
+									<span>{item.title}</span>
+								</a>
+							</SidebarMenuButton>
+						</SidebarMenuItem>
+					))}
+				</SidebarMenu>
+			</SidebarGroupContent>
+		</SidebarGroup>
+	);
+}
+
+function NavUser08({
+	user,
+}: {
+	user: typeof dataSidebar08.user;
+}) {
+	const { isMobile } = useSidebar();
+
+	return (
+		<SidebarMenu>
+			<SidebarMenuItem>
+				<DropdownMenu>
+					<DropdownMenuTrigger asChild>
+						<SidebarMenuButton
+							size="lg"
+							className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
+						>
+							<Avatar className="h-8 w-8 rounded-lg">
+								<AvatarImage src={user.avatar} alt={user.name} />
+								<AvatarFallback className="rounded-lg">CN</AvatarFallback>
+							</Avatar>
+							<div className="grid flex-1 text-left text-sm leading-tight">
+								<span className="truncate font-semibold">{user.name}</span>
+								<span className="truncate text-xs">{user.email}</span>
+							</div>
+							<ChevronsUpDown className="ml-auto size-4" />
+						</SidebarMenuButton>
+					</DropdownMenuTrigger>
+					<DropdownMenuContent
+						className="w-[--radix-dropdown-menu-trigger-width] min-w-56 rounded-lg"
+						side={isMobile ? "bottom" : "right"}
+						align="end"
+						sideOffset={4}
+					>
+						<DropdownMenuLabel className="p-0 font-normal">
+							<div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
+								<Avatar className="h-8 w-8 rounded-lg">
+									<AvatarImage src={user.avatar} alt={user.name} />
+									<AvatarFallback className="rounded-lg">CN</AvatarFallback>
+								</Avatar>
+								<div className="grid flex-1 text-left text-sm leading-tight">
+									<span className="truncate font-semibold">{user.name}</span>
+									<span className="truncate text-xs">{user.email}</span>
+								</div>
+							</div>
+						</DropdownMenuLabel>
+						<DropdownMenuSeparator />
+						<DropdownMenuGroup>
+							<DropdownMenuItem>
+								<Sparkles />
+								Upgrade to Pro
+							</DropdownMenuItem>
+						</DropdownMenuGroup>
+						<DropdownMenuSeparator />
+						<DropdownMenuGroup>
+							<DropdownMenuItem>
+								<BadgeCheck />
+								Account
+							</DropdownMenuItem>
+							<DropdownMenuItem>
+								<CreditCard />
+								Billing
+							</DropdownMenuItem>
+							<DropdownMenuItem>
+								<Bell />
+								Notifications
+							</DropdownMenuItem>
+						</DropdownMenuGroup>
+						<DropdownMenuSeparator />
+						<DropdownMenuItem>
+							<LogOut />
+							Log out
+						</DropdownMenuItem>
+					</DropdownMenuContent>
+				</DropdownMenu>
+			</SidebarMenuItem>
+		</SidebarMenu>
+	);
+}
+
+function AppSidebarInset08({ ...props }: React.ComponentProps<typeof Sidebar>) {
+	return (
+		<Sidebar variant="inset" {...props}>
+			<SidebarHeader>
+				<SidebarMenu>
+					<SidebarMenuItem>
+						<SidebarMenuButton size="lg" asChild>
+							<a href="#">
+								<div className="bg-sidebar-primary text-sidebar-primary-foreground flex aspect-square size-8 items-center justify-center rounded-lg">
+									<Command className="size-4" />
+								</div>
+								<div className="grid flex-1 text-left text-sm leading-tight">
+									<span className="truncate font-semibold">Acme Inc</span>
+									<span className="truncate text-xs">Enterprise</span>
+								</div>
+							</a>
+						</SidebarMenuButton>
+					</SidebarMenuItem>
+				</SidebarMenu>
+			</SidebarHeader>
+			<SidebarContent>
+				<NavMain08 items={dataSidebar08.navMain} />
+				<NavProjects08 projects={dataSidebar08.projects} />
+				<NavSecondary08
+					items={[
+						{
+							title: "Support",
+							url: "#",
+							icon: LifeBuoy,
+						},
+						{
+							title: "Feedback",
+							url: "#",
+							icon: Send,
+						},
+					]}
+					className="mt-auto"
+				/>
+			</SidebarContent>
+			<SidebarFooter>
+				<NavUser08 user={dataSidebar08.user} />
+			</SidebarFooter>
+			<SidebarRail />
+		</Sidebar>
+	);
+}
+
+export const InsetSecondaryNavBlock: Story = {
+	render: (args) => (
+		<SidebarProvider>
+			{args.side === "left" && <AppSidebarInset08 side={args.side} collapsible={args.collapsible} />}
+			<SidebarInset>
+				<header className="flex h-16 shrink-0 items-center gap-2 border-b px-4">
+					<SidebarTrigger className="-ml-1" />
+					<Separator orientation="vertical" className="mr-2 data-[orientation=vertical]:h-4" />
+					<Breadcrumb>
+						<BreadcrumbList>
+							<BreadcrumbItem className="hidden md:block">
+								<BreadcrumbLink href="#">Building Your Application</BreadcrumbLink>
+							</BreadcrumbItem>
+							<BreadcrumbSeparator className="hidden md:block" />
+							<BreadcrumbItem>
+								<BreadcrumbPage>Data Fetching</BreadcrumbPage>
+							</BreadcrumbItem>
+						</BreadcrumbList>
+					</Breadcrumb>
+				</header>
+				<div className="flex flex-1 flex-col gap-4 p-4">
+					<div className="grid auto-rows-min gap-4 md:grid-cols-3">
+						<div className="bg-muted/50 aspect-video rounded-xl" />
+						<div className="bg-muted/50 aspect-video rounded-xl" />
+						<div className="bg-muted/50 aspect-video rounded-xl" />
+					</div>
+					<div className="bg-muted/50 flex-1 rounded-xl" />
+				</div>
+			</SidebarInset>
+			{args.side === "right" && <AppSidebarInset08 side={args.side} collapsible={args.collapsible} />}
+		</SidebarProvider>
+	),
 	args: {
 		side: "left",
 		variant: "inset",
@@ -6492,97 +7468,356 @@ export const InsetWithSecondaryNav: Story = {
 	parameters: {
 		docs: {
 			description: {
-				story: "Inset variant sidebar with primary and secondary navigation groups separated by a divider.",
+				story:
+					"Sidebar 08 - Inset with Secondary Navigation: An inset sidebar with platform navigation, projects, secondary navigation (Support/Feedback), and user menu.",
 			},
 			source: {
-				code: `import { Home, SquareTerminal, Bot, BookOpen, LifeBuoy, Settings } from "@c4/shad-icons"
-import { Separator } from "@/components/ui/separator"
-import {
-  Sidebar,
-  SidebarContent,
-  SidebarGroup,
-  SidebarGroupContent,
-  SidebarGroupLabel,
-  SidebarInset,
-  SidebarMenu,
-  SidebarMenuButton,
-  SidebarMenuItem,
-  SidebarProvider,
-  SidebarSeparator,
-  SidebarTrigger,
-} from "@/components/ui/sidebar"
+				code: `const data = {
+  user: {
+    name: "shadcn",
+    email: "m@example.com",
+    avatar: "/avatars/shadcn.jpg",
+  },
+  navMain: [
+    {
+      title: "Playground",
+      url: "#",
+      icon: SquareTerminal,
+      isActive: true,
+      items: [
+        { title: "History", url: "#" },
+        { title: "Starred", url: "#" },
+        { title: "Settings", url: "#" },
+      ],
+    },
+    {
+      title: "Models",
+      url: "#",
+      icon: Bot,
+      items: [
+        { title: "Genesis", url: "#" },
+        { title: "Explorer", url: "#" },
+        { title: "Quantum", url: "#" },
+      ],
+    },
+    {
+      title: "Documentation",
+      url: "#",
+      icon: BookOpen,
+      items: [
+        { title: "Introduction", url: "#" },
+        { title: "Get Started", url: "#" },
+        { title: "Tutorials", url: "#" },
+        { title: "Changelog", url: "#" },
+      ],
+    },
+    {
+      title: "Settings",
+      url: "#",
+      icon: Settings2,
+      items: [
+        { title: "General", url: "#" },
+        { title: "Team", url: "#" },
+        { title: "Billing", url: "#" },
+        { title: "Limits", url: "#" },
+      ],
+    },
+  ],
+  projects: [
+    {
+      name: "Design Engineering",
+      url: "#",
+      icon: Frame,
+    },
+    {
+      name: "Sales & Marketing",
+      url: "#",
+      icon: PieChart,
+    },
+    {
+      name: "Travel",
+      url: "#",
+      icon: Map,
+    },
+  ],
+};
 
-export default function InsetWithSecondaryNav() {
+function NavMain({ items }: { items: typeof data.navMain }) {
   return (
-    <SidebarProvider>
-      <Sidebar side="left" variant="inset" collapsible="offcanvas">
-        <SidebarContent>
-          <SidebarGroup>
-            <SidebarGroupLabel>Primary Navigation</SidebarGroupLabel>
-            <SidebarGroupContent>
-              <SidebarMenu>
-                <SidebarMenuItem>
-                  <SidebarMenuButton>
-                    <Home />
-                    <span>Dashboard</span>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-                <SidebarMenuItem>
-                  <SidebarMenuButton>
-                    <SquareTerminal />
-                    <span>Projects</span>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-                <SidebarMenuItem>
-                  <SidebarMenuButton>
-                    <Bot />
-                    <span>Models</span>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              </SidebarMenu>
-            </SidebarGroupContent>
-          </SidebarGroup>
-          <SidebarSeparator />
-          <SidebarGroup>
-            <SidebarGroupLabel>Secondary</SidebarGroupLabel>
-            <SidebarGroupContent>
-              <SidebarMenu>
-                <SidebarMenuItem>
-                  <SidebarMenuButton>
-                    <BookOpen />
-                    <span>Documentation</span>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-                <SidebarMenuItem>
-                  <SidebarMenuButton>
-                    <LifeBuoy />
-                    <span>Support</span>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-                <SidebarMenuItem>
-                  <SidebarMenuButton>
-                    <Settings />
-                    <span>Settings</span>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              </SidebarMenu>
-            </SidebarGroupContent>
-          </SidebarGroup>
-        </SidebarContent>
-      </Sidebar>
-      <SidebarInset>
-        <div className="flex h-16 items-center gap-2 border-b px-4">
-          <SidebarTrigger />
-          <Separator orientation="vertical" className="h-6" />
-          <h2 className="text-lg font-semibold">Dashboard</h2>
-        </div>
-        <div className="flex-1 p-4">
-          <p className="text-sm text-muted-foreground">Inset variant with primary and secondary navigation groups</p>
-        </div>
-      </SidebarInset>
-    </SidebarProvider>
+    <SidebarGroup>
+      <SidebarGroupLabel>Platform</SidebarGroupLabel>
+      <SidebarMenu>
+        {items.map((item) => (
+          <Collapsible
+            key={item.title}
+            asChild
+            defaultOpen={item.isActive}
+            className="group/collapsible"
+          >
+            <SidebarMenuItem>
+              <CollapsibleTrigger asChild>
+                <SidebarMenuButton tooltip={item.title}>
+                  {item.icon && <item.icon />}
+                  <span>{item.title}</span>
+                  <ChevronRight className="ml-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" />
+                </SidebarMenuButton>
+              </CollapsibleTrigger>
+              <CollapsibleContent>
+                <SidebarMenuSub>
+                  {item.items?.map((subItem) => (
+                    <SidebarMenuSubItem key={subItem.title}>
+                      <SidebarMenuSubButton asChild>
+                        <a href={subItem.url}>
+                          <span>{subItem.title}</span>
+                        </a>
+                      </SidebarMenuSubButton>
+                    </SidebarMenuSubItem>
+                  ))}
+                </SidebarMenuSub>
+              </CollapsibleContent>
+            </SidebarMenuItem>
+          </Collapsible>
+        ))}
+      </SidebarMenu>
+    </SidebarGroup>
   )
-}`,
+}
+
+function NavProjects({ projects }: { projects: typeof data.projects }) {
+  return (
+    <SidebarGroup className="group-data-[collapsible=icon]:hidden">
+      <SidebarGroupLabel>Projects</SidebarGroupLabel>
+      <SidebarMenu>
+        {projects.map((item) => (
+          <SidebarMenuItem key={item.name}>
+            <SidebarMenuButton asChild>
+              <a href={item.url}>
+                <item.icon />
+                <span>{item.name}</span>
+              </a>
+            </SidebarMenuButton>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <SidebarMenuAction showOnHover>
+                  <MoreHorizontal />
+                  <span className="sr-only">More</span>
+                </SidebarMenuAction>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent
+                className="w-48 rounded-lg"
+                side="bottom"
+                align="end"
+              >
+                <DropdownMenuItem>
+                  <Folder className="text-muted-foreground" />
+                  <span>View Project</span>
+                </DropdownMenuItem>
+                <DropdownMenuItem>
+                  <Share className="text-muted-foreground" />
+                  <span>Share Project</span>
+                </DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem>
+                  <Trash2 className="text-muted-foreground" />
+                  <span>Delete Project</span>
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </SidebarMenuItem>
+        ))}
+        <SidebarMenuItem>
+          <SidebarMenuButton className="text-sidebar-foreground/70">
+            <MoreHorizontal className="text-sidebar-foreground/70" />
+            <span>More</span>
+          </SidebarMenuButton>
+        </SidebarMenuItem>
+      </SidebarMenu>
+    </SidebarGroup>
+  )
+}
+
+function NavSecondary({
+  items,
+  ...props
+}: {
+  items: {
+    title: string
+    url: string
+    icon: LucideIcon
+  }[]
+} & React.ComponentPropsWithoutRef<typeof SidebarGroup>) {
+  return (
+    <SidebarGroup {...props}>
+      <SidebarGroupContent>
+        <SidebarMenu>
+          {items.map((item) => (
+            <SidebarMenuItem key={item.title}>
+              <SidebarMenuButton asChild size="sm">
+                <a href={item.url}>
+                  <item.icon />
+                  <span>{item.title}</span>
+                </a>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          ))}
+        </SidebarMenu>
+      </SidebarGroupContent>
+    </SidebarGroup>
+  )
+}
+
+function NavUser({ user }: { user: typeof data.user }) {
+  const { isMobile } = useSidebar()
+
+  return (
+    <SidebarMenu>
+      <SidebarMenuItem>
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <SidebarMenuButton
+              size="lg"
+              className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
+            >
+              <Avatar className="h-8 w-8 rounded-lg">
+                <AvatarImage src={user.avatar} alt={user.name} />
+                <AvatarFallback className="rounded-lg">CN</AvatarFallback>
+              </Avatar>
+              <div className="grid flex-1 text-left text-sm leading-tight">
+                <span className="truncate font-semibold">{user.name}</span>
+                <span className="truncate text-xs">{user.email}</span>
+              </div>
+              <ChevronsUpDown className="ml-auto size-4" />
+            </SidebarMenuButton>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent
+            className="w-[--radix-dropdown-menu-trigger-width] min-w-56 rounded-lg"
+            side={isMobile ? "bottom" : "right"}
+            align="end"
+            sideOffset={4}
+          >
+            <DropdownMenuLabel className="p-0 font-normal">
+              <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
+                <Avatar className="h-8 w-8 rounded-lg">
+                  <AvatarImage src={user.avatar} alt={user.name} />
+                  <AvatarFallback className="rounded-lg">CN</AvatarFallback>
+                </Avatar>
+                <div className="grid flex-1 text-left text-sm leading-tight">
+                  <span className="truncate font-semibold">{user.name}</span>
+                  <span className="truncate text-xs">{user.email}</span>
+                </div>
+              </div>
+            </DropdownMenuLabel>
+            <DropdownMenuSeparator />
+            <DropdownMenuGroup>
+              <DropdownMenuItem>
+                <Sparkles />
+                Upgrade to Pro
+              </DropdownMenuItem>
+            </DropdownMenuGroup>
+            <DropdownMenuSeparator />
+            <DropdownMenuGroup>
+              <DropdownMenuItem>
+                <BadgeCheck />
+                Account
+              </DropdownMenuItem>
+              <DropdownMenuItem>
+                <CreditCard />
+                Billing
+              </DropdownMenuItem>
+              <DropdownMenuItem>
+                <Bell />
+                Notifications
+              </DropdownMenuItem>
+            </DropdownMenuGroup>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem>
+              <LogOut />
+              Log out
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </SidebarMenuItem>
+    </SidebarMenu>
+  )
+}
+
+function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
+  return (
+    <Sidebar variant="inset" {...props}>
+      <SidebarHeader>
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <SidebarMenuButton size="lg" asChild>
+              <a href="#">
+                <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
+                  <Command className="size-4" />
+                </div>
+                <div className="grid flex-1 text-left text-sm leading-tight">
+                  <span className="truncate font-semibold">Acme Inc</span>
+                  <span className="truncate text-xs">Enterprise</span>
+                </div>
+              </a>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+        </SidebarMenu>
+      </SidebarHeader>
+      <SidebarContent>
+        <NavMain items={data.navMain} />
+        <NavProjects projects={data.projects} />
+        <NavSecondary
+          items={[
+            {
+              title: "Support",
+              url: "#",
+              icon: LifeBuoy,
+            },
+            {
+              title: "Feedback",
+              url: "#",
+              icon: Send,
+            },
+          ]}
+          className="mt-auto"
+        />
+      </SidebarContent>
+      <SidebarFooter>
+        <NavUser user={data.user} />
+      </SidebarFooter>
+      <SidebarRail />
+    </Sidebar>
+  )
+}
+
+<SidebarProvider>
+  <AppSidebar />
+  <SidebarInset>
+    <header className="flex h-16 shrink-0 items-center gap-2 border-b px-4">
+      <SidebarTrigger className="-ml-1" />
+      <Separator orientation="vertical" className="mr-2 h-4" />
+      <Breadcrumb>
+        <BreadcrumbList>
+          <BreadcrumbItem className="hidden md:block">
+            <BreadcrumbLink href="#">
+              Building Your Application
+            </BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator className="hidden md:block" />
+          <BreadcrumbItem>
+            <BreadcrumbPage>Data Fetching</BreadcrumbPage>
+          </BreadcrumbItem>
+        </BreadcrumbList>
+      </Breadcrumb>
+    </header>
+    <div className="flex flex-1 flex-col gap-4 p-4">
+      <div className="grid auto-rows-min gap-4 md:grid-cols-3">
+        <div className="aspect-video rounded-xl bg-muted/50" />
+        <div className="aspect-video rounded-xl bg-muted/50" />
+        <div className="aspect-video rounded-xl bg-muted/50" />
+      </div>
+      <div className="min-h-[100vh] flex-1 rounded-xl bg-muted/50 md:min-h-min" />
+    </div>
+  </SidebarInset>
+</SidebarProvider>`,
 			},
 		},
 	},
@@ -6591,7 +7826,7 @@ export default function InsetWithSecondaryNav() {
 export const DualSidebars: Story = {
 	render: (args) => {
 		return (
-			<Demo>
+			
 				<SidebarProvider>
 					<Sidebar side="left" variant={args.variant} collapsible={args.collapsible}>
 						<SidebarHeader className="border-b p-4">
@@ -6660,7 +7895,7 @@ export const DualSidebars: Story = {
 						</SidebarContent>
 					</Sidebar>
 				</SidebarProvider>
-			</Demo>
+			
 		);
 	},
 	args: {
@@ -6675,7 +7910,7 @@ export const DualSidebars: Story = {
 			},
 			source: {
 				code: `import { Home, Bot, Settings, FileText, Tag } from "@c4/shad-icons"
-import { Separator } from "@/components/ui/separator"
+import { Separator } from "@c4/reactui"
 import {
   Sidebar,
   SidebarContent,
@@ -6688,7 +7923,7 @@ import {
   SidebarMenuItem,
   SidebarProvider,
   SidebarTrigger,
-} from "@/components/ui/sidebar"
+} from "@c4/reactui"
 
 export default function DualSidebars() {
   return (
@@ -6734,7 +7969,7 @@ export default function DualSidebars() {
           <p className="text-sm text-muted-foreground">Content area with sidebars on both left and right</p>
         </div>
       </SidebarInset>
-      <Sidebar side="right" variant="sidebar" collapsible="offcanvas">
+      <Sidebar side="right" variant="sidebar" collapsible="none">
         <SidebarHeader className="border-b p-4">
           <h3 className="font-semibold">Details</h3>
         </SidebarHeader>
@@ -6831,8 +8066,8 @@ export const StickyHeader: Story = {
 									<p className="text-muted-foreground">
 										Sidebar with sticky site header above it. The header remains fixed at the top while the sidebar and content scroll independently.
 									</p>
-									<div className="h-[1000px] rounded-lg border border-dashed border-muted-foreground/25 p-4">
-										<p className="text-sm text-muted-foreground">Scrollable content area - scroll to see the sticky header in action</p>
+									<div className="rounded-lg border border-dashed border-muted-foreground/25 p-4">
+										<p className="text-sm text-muted-foreground">Scrollable content area</p>
 									</div>
 								</div>
 							</div>
@@ -6844,7 +8079,7 @@ export const StickyHeader: Story = {
 	},
 	args: {
 		side: "left",
-		variant: "inset",
+		variant: "sidebar",
 		collapsible: "offcanvas",
 	},
 	parameters: {
@@ -6854,7 +8089,7 @@ export const StickyHeader: Story = {
 			},
 			source: {
 				code: `import { GalleryVerticalEnd, Home, BarChart, Users, Settings } from "@c4/shad-icons"
-import { Separator } from "@/components/ui/separator"
+import { Separator } from "@c4/reactui"
 import {
   Sidebar,
   SidebarContent,
@@ -6868,7 +8103,7 @@ import {
   SidebarProvider,
   SidebarRail,
   SidebarTrigger,
-} from "@/components/ui/sidebar"
+} from "@c4/reactui"
 
 export default function StickyHeader() {
   return (
@@ -6933,8 +8168,8 @@ export default function StickyHeader() {
                 <p className="text-muted-foreground">
                   Sidebar with sticky site header above it. The header remains fixed at the top while the sidebar and content scroll independently.
                 </p>
-                <div className="h-[1000px] rounded-lg border border-dashed border-muted-foreground/25 p-4">
-                  <p className="text-sm text-muted-foreground">Scrollable content area - scroll to see the sticky header in action</p>
+                <div className="rounded-lg border border-dashed border-muted-foreground/25 p-4">
+                  <p className="text-sm text-muted-foreground">Scrollable content area</p>
                 </div>
               </div>
             </div>

@@ -1,4 +1,5 @@
 @import "@c4/design-tokens/tokens.theme.css";
+@source "../node_modules/@c4/reactui";
 
 body {
     background-color: var(--background);
