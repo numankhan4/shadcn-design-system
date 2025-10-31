@@ -1003,7 +1003,6 @@ const componentData: ComponentInfo[] = [
           </Pagination>
         ),
       },
-      // Add more variants as in the story (with icons, with ellipsis, etc.)
     ],
   },
   {
