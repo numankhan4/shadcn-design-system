@@ -226,10 +226,6 @@ a:not([class]):hover {
     margin: 0 !important;
 }
 
-.welcome-container h1 {
-  font-size: px;
-}
-
 .welcome-container p, .welcome-container h1 {
   color: #fff;
 }
