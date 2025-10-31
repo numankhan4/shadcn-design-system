@@ -198,22 +198,123 @@ function generateOutputs({ defaultLight, defaultDark, hcLight, hcDark }) {
     JSON.stringify(themeVariables, null, 2)
   );
 
-  // Copy colors-explorer.html to dist and fix JSON paths
+  // Ensure explorer directory exists before writing files
+  const explorerDistDir = path.join(__dirname, '../dist/explorer');
+  if (!fs.existsSync(explorerDistDir)) {
+    fs.mkdirSync(explorerDistDir, { recursive: true });
+  }
+
+  // for explorer
+   fs.writeFileSync(
+    path.join(__dirname, '../dist/explorer/theme-variables.json'),
+    JSON.stringify(themeVariables, null, 2)
+  );
+
+  // Copy colors-explorer.html to dist and resolve all dependencies
   const explorerHtmlPath = path.join(__dirname, '../explorer/colors-explorer.html');
-  const distExplorerPath = path.join(__dirname, '../dist/colors-explorer.html');
+  const distExplorerPath = path.join(__dirname, '../dist/explorer/colors-explorer.html');
   
   if (fs.existsSync(explorerHtmlPath)) {
     let htmlContent = fs.readFileSync(explorerHtmlPath, 'utf-8');
     
-    // Fix JSON fetch paths to work from dist folder
-    // Change ../dist/ to ./
+    // Fix JSON fetch paths: ./dist/ becomes ./
     htmlContent = htmlContent.replace(
-      /\.\.\//g,
-      "./"
+      /fetch\s*\(\s*['"`]\.\/dist\//g,
+      "fetch('./"
+    );
+    
+    // Remove the import map and ES module import dependencies
+    // Replace the importmap section with inline color conversion functions
+    htmlContent = htmlContent.replace(
+      /<script type="importmap">[\s\S]*?<\/script>/,
+      ''
+    );
+    
+    // Replace the ES module import with inline color functions
+    htmlContent = htmlContent.replace(
+      /import \{ Color \} from 'color-core';/,
+      `// Inline color conversion functions (replaces color-core dependency)
+        function parseHex(hex) {
+          const r = parseInt(hex.slice(1, 3), 16) / 255;
+          const g = parseInt(hex.slice(3, 5), 16) / 255;
+          const b = parseInt(hex.slice(5, 7), 16) / 255;
+          return { r, g, b };
+        }
+        
+        function rgbToHsl(r, g, b) {
+          const max = Math.max(r, g, b);
+          const min = Math.min(r, g, b);
+          let h, s, l = (max + min) / 2;
+          
+          if (max === min) {
+            h = s = 0;
+          } else {
+            const d = max - min;
+            s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+            switch (max) {
+              case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+              case g: h = (b - r) / d + 2; break;
+              case b: h = (r - g) / d + 4; break;
+            }
+            h /= 6;
+          }
+          
+          return { h: h * 360, s: s * 100, l: l * 100 };
+        }
+        
+        function Color(colorString) {
+          return {
+            toHex: function() {
+              if (colorString.startsWith('#')) return colorString;
+              if (colorString.startsWith('rgb')) {
+                const matches = colorString.match(/\d+/g);
+                if (matches && matches.length >= 3) {
+                  const r = parseInt(matches[0]);
+                  const g = parseInt(matches[1]);
+                  const b = parseInt(matches[2]);
+                  return '#' + [r, g, b].map(x => x.toString(16).padStart(2, '0')).join('');
+                }
+              }
+              return colorString;
+            },
+            toRgb: function() {
+              if (colorString.startsWith('#')) {
+                const { r, g, b } = parseHex(colorString);
+                return { r: r * 255, g: g * 255, b: b * 255 };
+              }
+              if (colorString.startsWith('rgb')) {
+                const matches = colorString.match(/\d+/g);
+                if (matches && matches.length >= 3) {
+                  return { r: parseInt(matches[0]), g: parseInt(matches[1]), b: parseInt(matches[2]) };
+                }
+              }
+              return { r: 0, g: 0, b: 0 };
+            },
+            toHsl: function() {
+              let rgb;
+              if (colorString.startsWith('#')) {
+                const parsed = parseHex(colorString);
+                rgb = { r: parsed.r, g: parsed.g, b: parsed.b };
+              } else if (colorString.startsWith('rgb')) {
+                const matches = colorString.match(/\d+/g);
+                if (matches && matches.length >= 3) {
+                  rgb = { r: parseInt(matches[0]) / 255, g: parseInt(matches[1]) / 255, b: parseInt(matches[2]) / 255 };
+                } else {
+                  rgb = { r: 0, g: 0, b: 0 };
+                }
+              } else {
+                rgb = { r: 0, g: 0, b: 0 };
+              }
+              
+              const hsl = rgbToHsl(rgb.r, rgb.g, rgb.b);
+              return { h: hsl.h, s: hsl.s, l: hsl.l };
+            }
+          };
+        }`
     );
     
     fs.writeFileSync(distExplorerPath, htmlContent);
-    console.log('✅ Copied colors-explorer.html to dist with fixed paths');
+    console.log('✅ Copied colors-explorer.html to dist with all dependencies resolved');
   }
 
   // --- NEW: Write primitives.json ---
@@ -235,6 +336,15 @@ function generateOutputs({ defaultLight, defaultDark, hcLight, hcDark }) {
     }
     fs.writeFileSync(
       path.join(__dirname, '../dist/primitives.json'),
+      JSON.stringify(primitives, null, 2)
+    );
+    // Ensure explorer directory exists before writing files (already created above, but being explicit)
+    if (!fs.existsSync(explorerDistDir)) {
+      fs.mkdirSync(explorerDistDir, { recursive: true });
+    }
+    // for explorer
+    fs.writeFileSync(
+      path.join(__dirname, '../dist/explorer/primitives.json'),
       JSON.stringify(primitives, null, 2)
     );
   }

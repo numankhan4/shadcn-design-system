@@ -615,12 +615,40 @@
         // Load icons data
         async function loadIcons() {
             try {
-                const response = await fetch('../src/lucide-icons-data.json');
-                const data = await response.json();
+                // Try multiple possible paths for the JSON file
+                const possiblePaths = [
+                    './lucide-icons-data.json',  // When HTML is in dist/explorer/
+                    '../src/lucide-icons-data.json',  // When HTML is in explorer/
+                    '../dist/explorer/lucide-icons-data.json',  // When HTML is in root
+                    './src/lucide-icons-data.json'  // Alternative path
+                ];
+                
+                let data = null;
+                let loadedFrom = '';
+                
+                for (const path of possiblePaths) {
+                    try {
+                        const response = await fetch(path);
+                        if (response.ok) {
+                            data = await response.json();
+                            loadedFrom = path;
+                            break;
+                        }
+                    } catch (e) {
+                        // Continue to next path
+                        continue;
+                    }
+                }
+                
+                if (!data) {
+                    throw new Error('Could not load lucide-icons-data.json from any expected location');
+                }
+                
                 allIcons = data.icons;
                 filteredIcons = [...allIcons];
                 updateStats(data.metadata);
                 renderIcons();
+                console.log(`✅ Icons loaded from: ${loadedFrom}`);
             } catch (error) {
                 console.error('Failed to load icons:', error);
                 statsElement.textContent = 'Failed to load icons. Please check the console.';
