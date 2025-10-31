@@ -14,10 +14,20 @@
       "default": "./dist/tokens.js"
     },
     "./tokens.css": "./dist/tokens.css",
-    "./tokens.theme.css": "./dist/tokens.theme.css"
+    "./tokens.theme.css": "./dist/tokens.theme.css",
+    "./primitives.json": "./dist/primitives.json",
+    "./theme-variables.json": "./dist/theme-variables.json",
+    "./colors-explorer.html": "./dist/colors-explorer.html"
   },
   "files": [
     "dist",
+    "dist/primitives.json",
+    "dist/theme-variables.json",
+    "dist/tokens.css",
+    "dist/tokens.d.ts",
+    "dist/tokens.js",
+    "dist/tokens.theme.css",
+    "dist/colors-explorer.html",
     "README.md"
   ],
   "scripts": {
@@ -36,7 +46,13 @@
     "chokidar": "^4.0.3",
     "postcss": "^8.5.6",
     "typescript": "^5.9.3",
-    "vite": "^7.1.12"
+    "vite": "^7.1.12",
+    "culori": "^4.0.2"
+  },
+  "peerDependencies": {
+    "tw-animate-css": "^1.4.0",
+    "tailwindcss": "^4.1.15",
+    "@tailwindcss/postcss": "^4.1.14"
   },
   "keywords": [
     "design-tokens",

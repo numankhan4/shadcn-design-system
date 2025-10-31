@@ -26,7 +26,7 @@ import {
     UploadIcon,
     VideoIcon,
     XIcon,
-} from 'lucide-react';
+} from '@c4/shad-icons';
 import {cn} from "../../../../../utils/cn";
 
 interface FileUploadItem extends FileWithPreview {
