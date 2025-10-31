@@ -15,13 +15,18 @@
       "types": "./dist/customLucidIcons/index.d.ts",
       "import": "./dist/customLucidIcons/index.js",
       "require": "./dist/customLucidIcons/index.js"
-    }
+    },
+    "./lucide-icons-data": "./dist/src/lucide-icons-data.json",
+    "./explorer": "./dist/explorer/lucide-explorer.html"
   },
   "files": [
-    "dist"
+    "dist",
+    "explorer/lucide-explorer.html",
+    "src/lucide-icons-data.json"
   ],
   "scripts": {
-    "build": "pnpm run generate:lucide-icons && tsc",
+    "build": "pnpm run generate:lucide-icons && tsc && pnpm run copy:assets",
+    "copy:assets": "node -e \"const fs = require('fs'); const path = require('path'); if (!fs.existsSync('dist/explorer')) fs.mkdirSync('dist/explorer', { recursive: true }); fs.copyFileSync('explorer/lucide-explorer.html', 'dist/explorer/lucide-explorer.html'); if (!fs.existsSync('dist/src')) fs.mkdirSync('dist/src', { recursive: true }); fs.copyFileSync('src/lucide-icons-data.json', 'dist/src/lucide-icons-data.json'); console.log('✅ Assets copied to dist')\"",
     "generate:lucide-data": "node ./scripts/generate-lucide-icons.cjs",
     "generate:lucide-icons": "pnpm run generate:lucide-data && node ./scripts/generateLucidIcon.cjs && node ./scripts/generateCustomLucidIconExport.cjs",
     "explorer:lucide": "npx http-server -p 5502 -o /explorer/lucide-explorer.html",
@@ -43,6 +48,8 @@
     "@c4/design-tokens": "workspace:*",
     "clsx": "^2.1.1",
     "tailwind-merge": "^3.3.1",
-    "lucide-react": "^0.546.0"
+    "lucide-react": "^0.546.0",
+    "cheerio": "^1.0.0",
+    "fs-extra": "^11.2.0"
   }
 }

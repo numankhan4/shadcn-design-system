@@ -54,18 +54,6 @@ function normalizeTokens(tokens) {
   return normalized;
 }
 
-// Utility: Convert color values to oklch format if needed
-function convertColorsToOklch(tokens) {
-  // Example: If value is hex or rgb, convert to oklch
-  // For now, assume values are already oklch or valid CSS
-  return tokens;
-}
-
-// Utility: Deep merge custom variables over Figma tokens
-function mergeCustomTokens(base, custom) {
-  return { ...base, ...custom };
-}
-
 // Utility: Validate token schema (basic)
 function validateTokens(tokens) {
   // Example: Ensure required keys and oklch format
@@ -209,6 +197,24 @@ function generateOutputs({ defaultLight, defaultDark, hcLight, hcDark }) {
     path.join(__dirname, '../dist/theme-variables.json'),
     JSON.stringify(themeVariables, null, 2)
   );
+
+  // Copy colors-explorer.html to dist and fix JSON paths
+  const explorerHtmlPath = path.join(__dirname, '../explorer/colors-explorer.html');
+  const distExplorerPath = path.join(__dirname, '../dist/colors-explorer.html');
+  
+  if (fs.existsSync(explorerHtmlPath)) {
+    let htmlContent = fs.readFileSync(explorerHtmlPath, 'utf-8');
+    
+    // Fix JSON fetch paths to work from dist folder
+    // Change ../dist/ to ./
+    htmlContent = htmlContent.replace(
+      /\.\.\//g,
+      "./"
+    );
+    
+    fs.writeFileSync(distExplorerPath, htmlContent);
+    console.log('✅ Copied colors-explorer.html to dist with fixed paths');
+  }
 
   // --- NEW: Write primitives.json ---
   // Primitives: all variables from 💨 Tailwind collection (colors, radii, font sizes, etc.)
