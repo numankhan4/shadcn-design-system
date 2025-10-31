@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { ArrowUpIcon } from "lucide-react";
+import { ArrowUpIcon } from "@c4/shad-icons";
 
 import { Badge } from "../../../components/ui/badge";
 import { Button } from "../../../components/ui/Button";

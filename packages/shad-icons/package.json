@@ -24,7 +24,8 @@
     "build": "pnpm run generate:lucide-icons && tsc",
     "generate:lucide-data": "node ./scripts/generate-lucide-icons.cjs",
     "generate:lucide-icons": "pnpm run generate:lucide-data && node ./scripts/generateLucidIcon.cjs && node ./scripts/generateCustomLucidIconExport.cjs",
-    "explorer:lucide": "npx http-server -p 5502 -o /explorer/lucide-explorer.html"
+    "explorer:lucide": "npx http-server -p 5502 -o /explorer/lucide-explorer.html",
+    "explorer:icons": "node explorer/server.js"
   },
   "peerDependencies": {
     "react": ">=18",
@@ -42,6 +43,8 @@
     "@c4/design-tokens": "workspace:*",
     "clsx": "^2.1.1",
     "tailwind-merge": "^3.3.1",
-    "lucide-react": "^0.546.0"
+    "lucide-react": "^0.546.0",
+    "cheerio": "^1.0.0",
+    "fs-extra": "^11.2.0"
   }
 }

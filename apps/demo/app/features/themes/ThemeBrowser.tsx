@@ -16,7 +16,7 @@ interface ThemeConfig {
 }
 
 // Available themes are defined locally in themeConfigs
-const availableThemes = ['light', 'dark', 'contrast'];
+const availableThemes = ['light', 'dark', 'contrast', 'highContrast', 'highContrastDark'];
 
 const themeConfigs: ThemeConfig[] = [
     {
@@ -49,10 +49,40 @@ const themeConfigs: ThemeConfig[] = [
             </div>
         )
     },
+    // {
+    //     id: 'contrast',
+    //     name: 'High Contrast Theme',
+    //     description: 'WCAG AAA compliant high contrast theme for maximum accessibility',
+    //     icon: Monitor,
+    //     preview: (
+    //         <div className="p-4 bg-background rounded-lg border-2 border-border">
+    //             <div className="space-y-2">
+    //                 <div className="w-full h-2 bg-primary rounded"></div>
+    //                 <div className="w-3/4 h-2 bg-secondary rounded"></div>
+    //                 <div className="w-1/2 h-2 bg-accent rounded"></div>
+    //             </div>
+    //         </div>
+    //     )
+    // },
     {
-        id: 'contrast',
-        name: 'High Contrast Theme',
-        description: 'WCAG AAA compliant high contrast theme for maximum accessibility',
+        id: 'highContrast',
+        name: 'High Contrast Light Theme',
+        description: 'Light theme with enhanced contrast for better visibility',
+        icon: Monitor,
+        preview: (
+            <div className="p-4 bg-background rounded-lg border-2 border-border">
+                <div className="space-y-2">
+                    <div className="w-full h-2 bg-primary rounded"></div>
+                    <div className="w-3/4 h-2 bg-secondary rounded"></div>
+                    <div className="w-1/2 h-2 bg-accent rounded"></div>
+                </div>
+            </div>
+        )
+    },
+    {
+        id: 'highContrastDark',
+        name: 'High Contrast Dark Theme',
+        description: 'Dark theme with enhanced contrast for better visibility',
         icon: Monitor,
         preview: (
             <div className="p-4 bg-background rounded-lg border-2 border-border">

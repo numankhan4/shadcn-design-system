@@ -7,7 +7,7 @@ import {
     Upload as UploadIcon,
     ZoomInIcon,
     XIcon,
-} from "lucide-react";
+} from "@c4/shad-icons";
 import {Button, Alert, AlertTitle, AlertDescription} from "../../../../components";
 import {useFileUpload, formatBytes, FileMetadata} from "../../../../hooks/use-file-upload";
 import {cn} from "../../../../utils/cn";
