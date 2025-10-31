@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import * as React from "react";
 import { format } from "date-fns";
-import { Calendar as CalendarIcon, ChevronDown } from "lucide-react";
+import { Calendar as CalendarIcon, ChevronDown } from "@c4/shad-icons";
 import { cn } from "../../../utils/cn";
 import { Button } from "../../../components/ui/Button";
 import { Calendar } from "../../../components/ui/calendar";
@@ -70,7 +70,7 @@ export const Basic: Story = {
 
 import * as React from "react"
 import { format } from "date-fns"
-import { Calendar as CalendarIcon } from "lucide-react"
+import { Calendar as CalendarIcon } from "@c4/shad-icons"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Calendar } from "@/components/ui/calendar"
@@ -149,7 +149,7 @@ export const WithIcon: Story = {
 
 import * as React from "react"
 import { format } from "date-fns"
-import { Calendar as CalendarIcon } from "lucide-react"
+import { Calendar as CalendarIcon } from "@c4/shad-icons"
 import { Button } from "@/components/ui/button"
 import { Calendar } from "@/components/ui/calendar"
 import {
@@ -233,7 +233,7 @@ export const DateOfBirth: Story = {
 				code: `"use client"
 
 import * as React from "react"
-import { ChevronDown } from "lucide-react"
+import { ChevronDown } from "@c4/shad-icons"
 import { Button } from "@/components/ui/button"
 import { Calendar } from "@/components/ui/calendar"
 import { Label } from "@/components/ui/label"
@@ -375,7 +375,7 @@ export const PickerWithInput: Story = {
 				code: `"use client"
 
 import * as React from "react"
-import { CalendarIcon } from "lucide-react"
+import { CalendarIcon } from "@c4/shad-icons"
 import { Button } from "@/components/ui/button"
 import { Calendar } from "@/components/ui/calendar"
 import { Input } from "@/components/ui/input"
@@ -532,7 +532,7 @@ export const DateAndTime: Story = {
 				code: `"use client"
 
 import * as React from "react"
-import { ChevronDown } from "lucide-react"
+import { ChevronDown } from "@c4/shad-icons"
 import { Button } from "@/components/ui/button"
 import { Calendar } from "@/components/ui/calendar"
 import { Input } from "@/components/ui/input"
@@ -646,7 +646,7 @@ export const WithinInput: Story = {
 
 import * as React from "react"
 import { format } from "date-fns"
-import { CalendarIcon } from "lucide-react"
+import { CalendarIcon } from "@c4/shad-icons"
 import { Button } from "@/components/ui/button"
 import { Calendar } from "@/components/ui/calendar"
 import { Input } from "@/components/ui/input"
@@ -755,7 +755,7 @@ export const RangePicker: Story = {
 
 import * as React from "react"
 import { format } from "date-fns"
-import { Calendar as CalendarIcon } from "lucide-react"
+import { Calendar as CalendarIcon } from "@c4/shad-icons"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Calendar } from "@/components/ui/calendar"
@@ -943,7 +943,7 @@ export const RangeWithPresets: Story = {
 
 import * as React from "react"
 import { format } from "date-fns"
-import { Calendar as CalendarIcon } from "lucide-react"
+import { Calendar as CalendarIcon } from "@c4/shad-icons"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Calendar } from "@/components/ui/calendar"
@@ -1116,7 +1116,7 @@ export const DisabledDates: Story = {
 
 import * as React from "react"
 import { format } from "date-fns"
-import { Calendar as CalendarIcon } from "lucide-react"
+import { Calendar as CalendarIcon } from "@c4/shad-icons"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Calendar } from "@/components/ui/calendar"
@@ -1201,7 +1201,7 @@ export const WithDefaultMonth: Story = {
 
 import * as React from "react"
 import { format } from "date-fns"
-import { Calendar as CalendarIcon } from "lucide-react"
+import { Calendar as CalendarIcon } from "@c4/shad-icons"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Calendar } from "@/components/ui/calendar"
@@ -1337,7 +1337,7 @@ export const MultiMonth: Story = {
 
 import * as React from "react"
 import { format } from "date-fns"
-import { Calendar as CalendarIcon } from "lucide-react"
+import { Calendar as CalendarIcon } from "@c4/shad-icons"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Calendar } from "@/components/ui/calendar"
@@ -1578,7 +1578,7 @@ export const NaturalLanguagePicker: Story = {
 
 import * as React from "react"
 import { parseDate } from "chrono-node"
-import { CalendarIcon } from "lucide-react"
+import { CalendarIcon } from "@c4/shad-icons"
 import { Button } from "@/components/ui/button"
 import { Calendar } from "@/components/ui/calendar"
 import { Input } from "@/components/ui/input"

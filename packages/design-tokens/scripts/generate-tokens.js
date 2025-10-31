@@ -54,18 +54,6 @@ function normalizeTokens(tokens) {
   return normalized;
 }
 
-// Utility: Convert color values to oklch format if needed
-function convertColorsToOklch(tokens) {
-  // Example: If value is hex or rgb, convert to oklch
-  // For now, assume values are already oklch or valid CSS
-  return tokens;
-}
-
-// Utility: Deep merge custom variables over Figma tokens
-function mergeCustomTokens(base, custom) {
-  return { ...base, ...custom };
-}
-
 // Utility: Validate token schema (basic)
 function validateTokens(tokens) {
   // Example: Ensure required keys and oklch format
@@ -116,37 +104,30 @@ function generateOutputs({ defaultLight, defaultDark, hcLight, hcDark }) {
 
     // --- PATCH: Map all base primitives in @theme inline ---
     // Group primitives by type for Tailwind v4
-    const primitivePrefixes = [
-      'color-', 'colors-', 'primary-', 'secondary-', 'accent-', 'neutral-', 'success-', 'warning-', 'destructive-', 'info-',
-      'background', 'foreground', 'border', 'input', 'ring', 'popover', 'card', 'brand-', 'overlay', 'surface', 'highlight',
-      'spacing-', 'font-size-', 'border-radius-', 'shadow-', 'font-family-', 'typography-', 'custom-', 'exception-', 'radius'
-    ];
     const inlineVars = Object.keys(light)
       .map((key) => {
         const name = key.replace(/^--/, '');
-        // Find the prefix for mapping
+        // Find the prefix for mapping - use Tailwind v4 conventions
         let twPrefix = '';
         if (name.startsWith('color-') || name.startsWith('colors-')) {
           twPrefix = '--' + name;
         } else if (name.startsWith('spacing-')) {
-          twPrefix = '--spacing-' + name.replace('spacing-', '');
+          twPrefix = '--' + name;
         } else if (name.startsWith('font-size-')) {
-          twPrefix = '--font-size-' + name.replace('font-size-', '');
-        } else if (name.startsWith('border-radius-')) {
-          twPrefix = '--border-radius-' + name.replace('border-radius-', '');
+          twPrefix = '--' + name;
+        } else if (name.startsWith('radius-')) {
+          twPrefix = '--' + name;
         } else if (name.startsWith('shadow-')) {
-          twPrefix = '--shadow-' + name.replace('shadow-', '');
-        } else if (name.startsWith('font-family-')) {
-          twPrefix = '--font-family-' + name.replace('font-family-', '');
-        } else if (name.startsWith('typography-')) {
+          twPrefix = '--' + name;
+        } else if (name.startsWith('font-')) {
           twPrefix = '--' + name;
         } else if (name.startsWith('custom-')) {
           twPrefix = '--' + name;
         } else if (name.startsWith('exception-')) {
           twPrefix = '--' + name;
         } else {
-          // Default: map as --color-{name} for color tokens, else --{name}
-          if (/^(primary|secondary|accent|muted|destructive|success|warning|info|danger|background|foreground|border|input|ring|popover|card|brand|overlay|surface|highlight|radius)/.test(name)) {
+          // Default: map as --color-{name} for semantic color tokens
+          if (/^(primary|secondary|accent|muted|destructive|success|warning|info|danger|background|foreground|border|input|ring|popover|card|brand|overlay|surface|highlight)/.test(name)) {
             twPrefix = '--color-' + name;
           } else {
             twPrefix = '--' + name;
@@ -369,14 +350,14 @@ export default tokens;
         config.colors[cleanKey] = value;
       } else if (/^(spacing-)/.test(cleanKey)) {
         config.spacing[cleanKey.replace('spacing-', '')] = value;
-      } else if (/^(typography-font-size-)/.test(cleanKey)) {
-        config.fontSize[cleanKey.replace('typography-font-size-', '')] = value;
+      } else if (/^(font-size-)/.test(cleanKey)) {
+        config.fontSize[cleanKey.replace('font-size-', '')] = value;
       } else if (/^(shadow-)/.test(cleanKey)) {
-        config.boxShadow[cleanKey] = value;
-      } else if (/^(border-radius-)/.test(cleanKey)) {
-        config.borderRadius[cleanKey.replace('border-radius-', '')] = value;
-      } else if (/^(font-family-)/.test(cleanKey)) {
-        config.fontFamily[cleanKey.replace('font-family-', '')] = value;
+        config.boxShadow[cleanKey.replace('shadow-', '')] = value;
+      } else if (/^(radius-)/.test(cleanKey)) {
+        config.borderRadius[cleanKey.replace('radius-', '')] = value;
+      } else if (/^(font-)/.test(cleanKey) && !cleanKey.startsWith('font-size-')) {
+        config.fontFamily[cleanKey.replace('font-', '')] = value;
       }
       // Add more mappings as needed
     }
@@ -472,6 +453,8 @@ function run() {
   // Build tokens for Default and High Contrast
   function buildTokens(vars) {
     const tokens = {};
+    const shadowGroups = {}; // Track shadow components for combining
+    
     for (const v of vars) {
       let value = v.value;
       if (v.isAlias) {
@@ -486,8 +469,73 @@ function run() {
       name = normalizeCssVarName(name);
       // Remove -dark suffix for all dark/highContrastDark tokens
       name = name.replace(/-dark$/, '');
+      
+      // Transform to Tailwind v4 conventions
+      // 1. Border radius: --border-radius-* → --radius-* with px units
+      if (name.startsWith('border-radius-')) {
+        const radiusName = name.replace('border-radius-', '');
+        name = `radius-${radiusName}`;
+        if (typeof value === 'number') {
+          value = value === 9999 ? '9999px' : `${value}px`;
+        }
+      }
+      
+      // 2. Typography: --typography-* → --font-size-* with px units
+      else if (name.startsWith('typography-')) {
+        const typeName = name.replace('typography-', '');
+        name = `font-size-${typeName}`;
+        if (typeof value === 'number') {
+          value = `${value}px`;
+        }
+      }
+      
+      // 3. Font families: --font-family-font-* → --font-* with fallbacks
+      else if (name.startsWith('font-family-font-')) {
+        const fontName = name.replace('font-family-font-', '');
+        name = `font-${fontName}`;
+        // Add fallback stacks
+        if (fontName === 'sans') {
+          value = `${value}, ui-sans-serif, system-ui, sans-serif`;
+        } else if (fontName === 'serif') {
+          value = `${value}, ui-serif, Georgia, serif`;
+        } else if (fontName === 'mono') {
+          value = `${value}, ui-monospace, monospace`;
+        }
+      }
+      
+      // 4. Shadows: Group decomposed properties for later combining
+      else if (name.match(/^shadow-(.+?)-(offset-x|offset-y|blur-radius|spread-radius|color)$/)) {
+        const match = name.match(/^shadow-(.+?)-(offset-x|offset-y|blur-radius|spread-radius|color)$/);
+        const shadowName = match[1];
+        const prop = match[2];
+        
+        if (!shadowGroups[shadowName]) {
+          shadowGroups[shadowName] = {};
+        }
+        shadowGroups[shadowName][prop] = value;
+        continue; // Don't add decomposed properties directly
+      }
+      
       tokens[`--${name}`] = value;
     }
+    
+    // Combine shadow properties into box-shadow values
+    for (const [shadowName, props] of Object.entries(shadowGroups)) {
+      const x = props['offset-x'] || '0';
+      const y = props['offset-y'] || '0';
+      const blur = props['blur-radius'] || '0';
+      const spread = props['spread-radius'] || '0';
+      const color = props['color'] || 'transparent';
+      
+      // Add px units to numeric values
+      const xPx = typeof x === 'number' ? `${x}px` : x;
+      const yPx = typeof y === 'number' ? `${y}px` : y;
+      const blurPx = typeof blur === 'number' ? `${blur}px` : blur;
+      const spreadPx = typeof spread === 'number' ? `${spread}px` : spread;
+      
+      tokens[`--shadow-${shadowName}`] = `${xPx} ${yPx} ${blurPx} ${spreadPx} ${color}`;
+    }
+    
     return tokens;
   }
 
