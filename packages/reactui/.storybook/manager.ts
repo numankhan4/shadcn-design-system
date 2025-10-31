@@ -1,7 +1,6 @@
-// Storybook 8 Manager Configuration
-// This file configures the Storybook UI manager
+import { addons } from '@storybook/manager-api';
+import yourTheme from './YourTheme';
 
-// Note: In Storybook 8, most UI configuration is handled via preview.ts parameters
-// The manager.ts is primarily for theme customization
-
-export {};
+addons.setConfig({
+  theme: yourTheme,
+});

@@ -1,10 +1,22 @@
 import type { Preview } from '@storybook/react';
 import '../src/index.css';
 import './mdx-styles.css';
-import * as NextLink from "next/link";
 
 const preview: Preview = {
   parameters: {
+    options: {
+      storySort: {
+        order: [
+          'Introduction',
+          ['Welcome', 'Usage Guide', 'Changelog'],
+          'Design Tokens',
+          'Components',
+          'Patterns',
+          'Developer',
+          'Changelog'
+        ],
+      },
+    },
     actions: { argTypesRegex: '^on[A-Z].*' },
     controls: { 
       expanded: true,
