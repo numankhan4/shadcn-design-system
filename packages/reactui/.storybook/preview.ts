@@ -4,6 +4,19 @@ import './mdx-styles.css';
 
 const preview: Preview = {
   parameters: {
+    options: {
+      storySort: {
+        order: [
+          'Introduction',
+          ['Welcome', 'Usage Guide', 'Changelog'],
+          'Design Tokens',
+          'Components',
+          'Patterns',
+          'Developer',
+          'Changelog'
+        ],
+      },
+    },
     actions: { argTypesRegex: '^on[A-Z].*' },
     controls: { 
       expanded: true,

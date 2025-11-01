@@ -214,3 +214,18 @@ a:not([class]):hover {
   border-left: 4px solid hsl(var(--primary));
 }
 
+.welcome-container {
+      position: fixed;
+    padding: 3rem;
+    background: url("../__snapshots__/welcome.png") no-repeat center center fixed; 
+    background-size: cover;
+    block-size: 100vh;
+    inline-size: 100vw;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    margin: 0 !important;
+}
+
+.welcome-container p, .welcome-container h1 {
+  color: #fff;
+}
