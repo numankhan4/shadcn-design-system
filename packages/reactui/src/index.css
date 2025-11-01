@@ -12,3 +12,12 @@
     }
 }
 
+/* Multi-step horizontal scrolling - only for stepper lists */
+.multi-step-scroll {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.multi-step-scroll::-webkit-scrollbar {
+    display: none;
+}
