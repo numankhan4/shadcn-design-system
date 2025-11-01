@@ -161,7 +161,7 @@ export const MultiStepRoot = React.forwardRef<HTMLDivElement, MultiStepRootProps
           ref={ref}
           className={cn(
             "flex w-full",
-            orientation === "vertical" ? "flex-row gap-2" : "flex-col gap-4",
+            orientation === "vertical" ? "flex-row gap-2 sm:gap-4" : "flex-col gap-3 sm:gap-4",
             className
           )}
           {...props}

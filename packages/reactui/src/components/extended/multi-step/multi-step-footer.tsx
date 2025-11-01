@@ -96,7 +96,7 @@ export const MultiStepFooter = React.forwardRef<HTMLDivElement, MultiStepFooterP
       return (
         <div
           ref={ref}
-          className={cn("flex items-center justify-between gap-2 pt-4", className)}
+          className={cn("flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 sm:gap-2 pt-4", className)}
           {...props}
         >
           {children}
@@ -107,28 +107,30 @@ export const MultiStepFooter = React.forwardRef<HTMLDivElement, MultiStepFooterP
     return (
       <div
         ref={ref}
-        className={cn("flex items-center justify-between gap-2 pt-4", className)}
+        className={cn("flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 sm:gap-2 pt-4", className)}
         {...props}
       >
-        <div className="flex gap-2">
+        <div className="flex gap-2 order-2 sm:order-1">
           {showBack && !isFirstStep && (
             <Button
               type="button"
               variant="outline"
               onClick={handleBack}
               disabled={backDisabled}
+              className="flex-1 sm:flex-none"
             >
               {backLabel}
             </Button>
           )}
         </div>
 
-        <div className="flex gap-2">
+        <div className="flex gap-2 order-1 sm:order-2">
           {showSkip && isOptional && !isLastStep && (
             <Button
               type="button"
               variant="ghost"
               onClick={handleSkip}
+              className="flex-1 sm:flex-none"
             >
               {skipLabel}
             </Button>
@@ -139,6 +141,7 @@ export const MultiStepFooter = React.forwardRef<HTMLDivElement, MultiStepFooterP
               type="button"
               onClick={handleNext}
               disabled={nextDisabled}
+              className="flex-1 sm:flex-none"
             >
               {nextLabel}
             </Button>
@@ -149,6 +152,7 @@ export const MultiStepFooter = React.forwardRef<HTMLDivElement, MultiStepFooterP
               type="button"
               onClick={handleFinish}
               disabled={nextDisabled}
+              className="flex-1 sm:flex-none"
             >
               {finishLabel}
             </Button>
