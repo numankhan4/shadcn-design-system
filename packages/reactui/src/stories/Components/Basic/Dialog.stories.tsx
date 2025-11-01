@@ -3,7 +3,7 @@ import { Button } from "../../../components/ui/Button";
 import { Input } from "../../../components/ui/Input";
 import { Label } from "../../../components/ui/label";
 import { Avatar, AvatarFallback, AvatarImage } from "../../../components/ui/avatar";
-import { AlertTriangleIcon, CopyIcon, GemIcon, MailIcon, UserRoundIcon } from "@c4/shad-icons";
+import { AlertTriangleIcon, CopyIcon } from "@c4/shad-icons";
 
 import {
   Dialog,
@@ -45,10 +45,10 @@ export const Default: Story = {
       <DialogTrigger asChild>
         <Button>Open Default Dialog</Button>
       </DialogTrigger>
-      <DialogContent>
+      <DialogContent showCloseButton={false}>
         <DialogHeader>
-          <DialogTitle>Are you absolutely sure?</DialogTitle>
-          <DialogDescription>
+          <DialogTitle className="text-lg">Are you absolutely sure?</DialogTitle>
+          <DialogDescription className="text-sm">
             This action cannot be undone. It will permanently delete your data from our servers.
           </DialogDescription>
         </DialogHeader>
@@ -74,7 +74,7 @@ export const WithForm: Story = {
       <DialogTrigger asChild>
         <Button>Open Form Dialog</Button>
       </DialogTrigger>
-      <DialogContent className="sm:max-w-md">
+      <DialogContent className="sm:max-w-md" showCloseButton={false}>
         <DialogHeader>
           <DialogTitle>Subscribe to Newsletter</DialogTitle>
           <DialogDescription>
@@ -82,30 +82,30 @@ export const WithForm: Story = {
           </DialogDescription>
         </DialogHeader>
         <form className="grid gap-4 py-4">
-          <div className="flex flex-col  gap-3">
-            <Label htmlFor="name" className="">
+          <div className="flex flex-col gap-3">
+            <Label htmlFor="name">
               Name
             </Label>
-            <Input id="name" placeholder="John Doe" className="col-span-3" />
+            <Input id="name" placeholder="John Doe" />
           </div>
-          <div className="flex flex-col  gap-3">
-            <Label htmlFor="email" className="">
+          <div className="flex flex-col gap-3">
+            <Label htmlFor="email">
               Email
             </Label>
-            <Input id="email" placeholder="john@example.com" className="col-span-3" />
+            <Input id="email" placeholder="john@example.com" />
           </div>
           <div className="flex items-center space-x-2">
             <Switch id="updates" />
-            <Label htmlFor="updates" className="cursor-pointer">
+            <Label htmlFor="updates" className="cursor-pointer text-sm">
               Send me occasional email updates
             </Label>
           </div>
           <div className="flex flex-col gap-3">
-            <Label htmlFor="plan" className="">
+            <Label htmlFor="plan">
               Select Plan
             </Label>
-            <Select  defaultValue="basic">
-              <SelectTrigger className="col-span-3">
+            <Select defaultValue="basic">
+              <SelectTrigger>
                 <SelectValue placeholder="Select a plan" />
               </SelectTrigger>
               <SelectContent>
@@ -118,8 +118,9 @@ export const WithForm: Story = {
         </form>
         <DialogFooter>
           <DialogClose asChild>
-            <Button type="submit">Submit</Button>
+            <Button variant="outline">Cancel</Button>
           </DialogClose>
+          <Button type="submit">Submit</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>
@@ -135,7 +136,7 @@ export const Scrollable: Story = {
       <DialogTrigger asChild>
         <Button>Open Scrollable Dialog</Button>
       </DialogTrigger>
-      <DialogContent className="max-h-[70vh] flex flex-col sm:max-w-lg">
+      <DialogContent className="max-h-[70vh] flex flex-col sm:max-w-lg" showCloseButton={false}>
         <DialogHeader>
           <DialogTitle>Terms and Conditions</DialogTitle>
           <DialogDescription>
@@ -154,6 +155,9 @@ export const Scrollable: Story = {
           </div>
         </div>
         <DialogFooter>
+          <DialogClose asChild>
+            <Button variant="outline">Cancel</Button>
+          </DialogClose>
           <DialogClose asChild>
             <Button>I Agree</Button>
           </DialogClose>
@@ -187,23 +191,23 @@ export const WithFormattedContent: Story = {
         </DialogHeader>
         <form className="grid gap-4 py-4">
           <div className="flex flex-col  gap-3">
-            <Label htmlFor="username" className="flex items-center gap-2">
-             <UserRoundIcon className="h-4 w-4 font-medium"/> Username
+            <Label htmlFor="username">
+              Username
             </Label>
-            <Input id="username" placeholder="John Doe" className="col-span-3" />
+            <Input id="username" placeholder="John Doe" />
           </div>
           <div className="flex flex-col  gap-3">
-            <Label htmlFor="email" className="flex items-center gap-2">
-             <MailIcon className="h-4 w-4 font-medium"/> Email
+            <Label htmlFor="email">
+              Email
             </Label>
-            <Input id="email" placeholder="john@example.com" className="col-span-3" />
+            <Input id="email" placeholder="john@example.com" />
           </div>
           <div className="flex flex-col gap-3">
-            <Label htmlFor="plan" className="flex items-center gap-2">
-              <GemIcon className="h-4 w-4 font-medium" /> Select Plan
+            <Label htmlFor="plan">
+              Select Plan
             </Label>
-            <Select  defaultValue="basic">
-              <SelectTrigger className="col-span-3">
+            <Select defaultValue="basic">
+              <SelectTrigger>
                 <SelectValue placeholder="Select a plan" />
               </SelectTrigger>
               <SelectContent>
@@ -242,17 +246,17 @@ export const ConfirmationDialog: Story = {
       <DialogTrigger asChild>
         <Button variant="destructive">Delete Account</Button>
       </DialogTrigger>
-      <DialogContent className="sm:max-w-sm text-center">
-        <DialogHeader>
+      <DialogContent className="sm:max-w-sm" showCloseButton={false}>
+        <DialogHeader className="text-center items-center">
           <div className="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-full bg-red-100">
             <AlertTriangleIcon className="h-5 w-5 text-red-600" />
           </div>
-          <DialogTitle>Delete Account?</DialogTitle>
-          <DialogDescription>
+          <DialogTitle className="text-lg text-center">Delete Account?</DialogTitle>
+          <DialogDescription className="text-sm text-center">
             This action cannot be undone. Your data will be permanently removed.
           </DialogDescription>
         </DialogHeader>
-        <DialogFooter className="flex justify-center gap-3 mt-3">
+        <DialogFooter className="sm:justify-center gap-3 mt-3">
           <DialogClose asChild>
             <Button variant="outline">Cancel</Button>
           </DialogClose>
@@ -274,7 +278,7 @@ export const ShareLinkDialog: Story = {
       <DialogTrigger asChild>
         <Button variant="outline">Share</Button>
       </DialogTrigger>
-      <DialogContent className="sm:max-w-md">
+      <DialogContent className="sm:max-w-md" showCloseButton={false}>
         <DialogHeader>
           <DialogTitle>Share Link</DialogTitle>
           <DialogDescription>
@@ -298,7 +302,7 @@ export const ShareLinkDialog: Story = {
           </Button>
         </div>
         
-        <DialogFooter className="sm:justify-start">
+        <DialogFooter className="sm:justify-end">
           <DialogClose asChild>
             <Button type="button" variant="secondary">
               Close
