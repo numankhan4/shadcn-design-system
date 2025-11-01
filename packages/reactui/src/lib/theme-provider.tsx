@@ -14,7 +14,7 @@ import {
 import { Sun, Moon, Monitor } from '@c4/shad-icons';
 
 
-type ThemeName = "light" | "dark" | "contrast" | "highContrast" | "highContrastDark";
+type ThemeName = "light" | "dark" | "highContrast" | "highContrastDark";
 interface ThemeContextType {
   currentTheme: ThemeName;
   setTheme: (theme: ThemeName) => void;
@@ -65,22 +65,11 @@ export function ThemeProvider({
 
   useEffect(() => {
     if (!hydrated) return;
-    const themeVars = tokens[currentTheme];
-    if (themeVars && typeof themeVars === 'object') {
-      Object.entries(themeVars).forEach(([key, value]) => {
-        document.documentElement.style.setProperty(key, value as string);
-      });
-    }
     if (typeof document !== 'undefined') {
       const root = document.documentElement;
+      // Set only the data-theme attribute for theme switching
       root.setAttribute('data-theme', currentTheme);
-      // Remove all theme classes
-      Object.keys(tokens).forEach((theme) => {
-        root.classList.remove(theme);
-      });
-      // Add class for current theme
-      root.classList.add(currentTheme);
-      // Add 'dark' class for dark, highContrastDark
+      // Optionally, handle 'dark' class for legacy support
       if (currentTheme === 'dark' || currentTheme === 'highContrastDark') {
         root.classList.add('dark');
       } else {
@@ -188,22 +177,15 @@ export function ThemeToggleButton({ className = "" }: { className?: string }) {
 
   // Apply default theme on mount
   React.useEffect(() => {
-    // Set CSS variables for the selected theme
-    const themeVars = tokens[currentTheme];
-    Object.entries(themeVars).forEach(([key, value]) => {
-      document.documentElement.style.setProperty(key, value as string);
-    });
-  }, []);
+    // Set only the data-theme attribute for theme switching
+    document.documentElement.setAttribute('data-theme', currentTheme);
+  }, [currentTheme]);
 
   // Cycle theme and apply
   const cycleTheme = () => {
     const idx = availableThemes.indexOf(currentTheme);
     const next = availableThemes[(idx + 1) % availableThemes.length];
-    // Set CSS variables for the selected theme
-    const themeVars = tokens[next];
-    Object.entries(themeVars).forEach(([key, value]) => {
-      document.documentElement.style.setProperty(key, value as string);
-    });
+    document.documentElement.setAttribute('data-theme', next);
     setCurrentTheme(next);
   };
 

@@ -3,7 +3,7 @@
 import React from 'react';
 import { ThemeProvider } from '@c4/reactui';
 
-type ThemeName = "light" | "dark" | "contrast" | "highContrast" | "highContrastDark";
+type ThemeName = "light" | "dark" | "highContrast" | "highContrastDark";
 interface Props {
   children: React.ReactNode;
   defaultTheme?: ThemeName;
