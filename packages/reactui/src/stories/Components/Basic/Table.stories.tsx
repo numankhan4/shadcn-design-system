@@ -287,7 +287,7 @@ export const ResponsiveOrdersTable: Story = {
                 id: "ORD002",
                 customer: "Sarah Wilson",
                 product: "iPhone 15",
-                status: "processing",
+                status: "delivered",
                 date: "2024-01-16",
                 amount: "$999.00",
             },
@@ -322,7 +322,7 @@ export const ResponsiveOrdersTable: Story = {
                     return "default"
                 case "shipped":
                     return "secondary"
-                case "processing":
+                case "delivered":
                     return "outline"
                 case "pending":
                     return "destructive"
@@ -331,34 +331,34 @@ export const ResponsiveOrdersTable: Story = {
             }
         }
         return (
-            <div className="w-full max-w-4xl mx-auto p-6">
+            <div className="w-full max-w-4xl mx-auto sm:p-6">
                 {/* Desktop Table */}
                 <div className="hidden md:block">
                     <Table>
                         <TableCaption>Recent orders from your store.</TableCaption>
                         <TableHeader>
                             <TableRow>
-                                <TableHead className="w-[100px]">Order</TableHead>
-                                <TableHead>Customer</TableHead>
-                                <TableHead>Product</TableHead>
-                                <TableHead>Status</TableHead>
-                                <TableHead>Date</TableHead>
-                                <TableHead className="text-right">Amount</TableHead>
+                                <TableHead className="w-[100px] text-sm">Order</TableHead>
+                                <TableHead className="text-sm">Customer</TableHead>
+                                <TableHead className="text-sm">Product</TableHead>
+                                <TableHead className="text-sm">Status</TableHead>
+                                <TableHead className="text-sm">Date</TableHead>
+                                <TableHead className="text-right text-sm">Amount</TableHead>
                             </TableRow>
                         </TableHeader>
                         <TableBody>
                             {orders.map((order) => (
                                 <TableRow key={order.id}>
-                                    <TableCell className="font-medium">{order.id}</TableCell>
-                                    <TableCell>{order.customer}</TableCell>
-                                    <TableCell>{order.product}</TableCell>
+                                    <TableCell className="font-medium text-xs">{order.id}</TableCell>
+                                    <TableCell className="text-xs">{order.customer}</TableCell>
+                                    <TableCell className="text-xs">{order.product}</TableCell>
                                     <TableCell>
                                         <Badge variant={getStatusBadgeVariant(order.status)}>
                                             {order.status}
                                         </Badge>
                                     </TableCell>
-                                    <TableCell>{order.date}</TableCell>
-                                    <TableCell className="text-right">{order.amount}</TableCell>
+                                    <TableCell className="text-xs">{order.date}</TableCell>
+                                    <TableCell className="text-right text-xs">{order.amount}</TableCell>
                                 </TableRow>
                             ))}
                         </TableBody>
@@ -367,31 +367,31 @@ export const ResponsiveOrdersTable: Story = {
                 {/* Mobile Cards */}
                 <div className="md:hidden space-y-4">
                     {orders.map((order) => (
-                        <Card key={order.id}>
-                            <CardHeader className="pb-3">
-                                <CardTitle className="flex items-center justify-between text-base">
-                                    <span>{order.id}</span>
+                        <Card key={order.id} className="bg-card dark:bg-card border-border dark:border-border p-0">
+                            <CardHeader className="pb-3 p-4">
+                                <CardTitle className="flex items-center justify-between text-sm">
+                                    <span className="font-semibold text-foreground dark:text-foreground">{order.id}</span>
                                     <Badge variant={getStatusBadgeVariant(order.status)}>
                                         {order.status}
                                     </Badge>
                                 </CardTitle>
                             </CardHeader>
-                            <CardContent className="space-y-2">
+                            <CardContent className="space-y-2 p-4 pt-0">
                                 <div className="flex justify-between">
-                                    <span className="text-sm text-muted-foreground">Customer</span>
-                                    <span className="text-sm font-medium">{order.customer}</span>
+                                    <span className="text-sm text-muted-foreground dark:text-muted-foreground">Customer</span>
+                                    <span className="text-sm font-medium text-foreground dark:text-foreground">{order.customer}</span>
                                 </div>
                                 <div className="flex justify-between">
-                                    <span className="text-sm text-muted-foreground">Product</span>
-                                    <span className="text-sm font-medium">{order.product}</span>
+                                    <span className="text-sm text-muted-foreground dark:text-muted-foreground">Product</span>
+                                    <span className="text-sm font-medium text-foreground dark:text-foreground">{order.product}</span>
                                 </div>
                                 <div className="flex justify-between">
-                                    <span className="text-sm text-muted-foreground">Date</span>
-                                    <span className="text-sm font-medium">{order.date}</span>
+                                    <span className="text-sm text-muted-foreground dark:text-muted-foreground">Date</span>
+                                    <span className="text-sm font-medium text-foreground dark:text-foreground">{order.date}</span>
                                 </div>
-                                <div className="flex justify-between pt-1 border-t">
-                                    <span className="text-sm text-muted-foreground">Amount</span>
-                                    <span className="text-sm font-semibold">{order.amount}</span>
+                                <div className="flex justify-between pt-1 border-t border-border dark:border-border">
+                                    <span className="text-sm text-muted-foreground dark:text-muted-foreground">Amount</span>
+                                    <span className="text-sm font-semibold text-foreground dark:text-foreground">{order.amount}</span>
                                 </div>
                             </CardContent>
                         </Card>
