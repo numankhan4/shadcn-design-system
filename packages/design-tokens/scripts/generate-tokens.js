@@ -89,7 +89,7 @@ function generateOutputs({ defaultLight, defaultDark, hcLight, hcDark }) {
       .join('\n');
 
     let out = customTop;
-    out += ':root {\n' + themeVars + '\n}\n';
+  out += ':root {\n  color-scheme: light;\n' + themeVars + '\n}\n';
 
     if (dark && Object.keys(dark).length > 0) {
       const darkVars = Object.entries(dark)
@@ -99,10 +99,10 @@ function generateOutputs({ defaultLight, defaultDark, hcLight, hcDark }) {
           return `  ${keyName}: ${value};`;
         })
         .join('\n');
-      out += '\n@theme dark {\n' + darkVars + '\n}\n';
+      out += '\n[data-theme="dark"] {\n  color-scheme: dark;\n' + darkVars + '\n}\n';
     }
 
-    // --- PATCH: Map all base primitives in @theme inline ---
+    // --- PATCH: Map all base primitives in [data-theme="inline"] ---
     // Group primitives by type for Tailwind v4
     const inlineVars = Object.keys(light)
       .map((key) => {
@@ -136,7 +136,7 @@ function generateOutputs({ defaultLight, defaultDark, hcLight, hcDark }) {
         return `  ${twPrefix}: var(--${name});`;
       })
       .join('\n');
-    out += '\n@theme inline {\n' + inlineVars + '\n}\n';
+  out += '\n@theme inline {\n' + inlineVars + '\n}\n';
 
     out += customBottom;
     return out;
@@ -168,11 +168,11 @@ function generateOutputs({ defaultLight, defaultDark, hcLight, hcDark }) {
   themeCss += themeBlock(filterAndNormalize(_defaultLight), filterAndNormalize(_defaultDark));
   // Insert high contrast blocks before @theme inline
   let hcCss = '';
-  hcCss += '\n.high-contrast {\n';
+  hcCss += '\n[data-theme="highContrast"] {\n';
   hcCss += Object.entries(filterAndNormalize(_hcLight)).map(([key, value]) => `  ${key}: ${value};`).join('\n');
   hcCss += '\n}\n';
   if (_hcDark && Object.keys(_hcDark).length > 0) {
-    hcCss += '.high-contrast.dark {\n';
+    hcCss += '[data-theme="highContrastDark"] {\n';
     hcCss += Object.entries(filterAndNormalize(_hcDark)).map(([key, value]) => {
       const keyName = key.replace(/-dark$/, '');
       return `  ${keyName}: ${value};`;
