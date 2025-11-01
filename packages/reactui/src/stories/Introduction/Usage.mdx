@@ -2,57 +2,150 @@ import { Meta } from '@storybook/blocks';
 
 <Meta title="Introduction/Usage Guide" />
 
-# 🚀 Usage Guide
+# 🚀 Getting Started
 
 Learn how to install, import, and use Component4 Design System in your project.
 
+## Prerequisites:
+Before you begin, ensure you have:
+- <b>Node.js:</b> LTS version (18.x or 20.x recommended) - Check latest LTS
+- <b>Package Manager:</b> npm 8.x+, yarn 1.22+, or pnpm 8.x+
+- <b>React:</b> Version 18.x or 19.x
+- <b>Next.js:</b> Version 13.x, 14.x, or 15.x
+- <b>Tailwind CSS:</b> 4.x
+
 ## 📦 Installation
-
-```bash
-
-# Install the core packages
-npm install @c4/design-tokens @c4/reactui
-
-# Install peer dependencies
-npm install tailwindcss class-variance-authority clsx tailwind-merge
-
-# For Next.js projects, also install:
-npm install next-themes  # for SSR theme support
-```
-
-## ⚡ Quick Start (2 minutes)
 
 <div>
   **🎯 Goal:** Get your app running with Component4 Design System in under 2 minutes!
 </div>
 
-### 1. Configure Tailwind CSS (30 seconds)
+### Configure NPM Registry
+The C4 Design System is hosted on a private npm registry. Create the <b>.npmrc</b> file in the root directory of your project:
 
-Update your \`tailwind.config.js\` to include the design tokens:
+```bash
+# NPM Registry Configuration for @c4 Design System
+# =============================================================================
 
-```javascript
+# DEFAULT REGISTRY (Public NPM) - for React, TypeScript, etc.
+registry=https://registry.npmjs.org/
 
-const { getTailwindTheme } = require('@c4/design-tokens');
+# PRIVATE REGISTRY (@c4 scope) - for @c4/design-tokens & @c4/reactui
+@c4:registry=https://artifacts-local.i2cinc.com/repository/dd-npm-private/
 
-module.exports = {
-  content: [
-    './src/**/*.{js,ts,jsx,tsx}',
-    './app/**/*.{js,ts,jsx,tsx}',
-    './pages/**/*.{js,ts,jsx,tsx}',
-    // Include component library in content scanning
-    './node_modules/@c4/reactui/dist/**/*.js'
-  ],
-  darkMode: ['class'],
-  theme: {
-    extend: {
-      ...getTailwindTheme(), // Load all design tokens
-    },
-  },
-  plugins: [require('tailwindcss-animate')],
-};
+# Authentication for private registry (use environment variable in production)
+#$env:NPM_TOKEN
+#$env:NPM_TOKEN="your-actual-npm-token"
+//artifacts-local.i2cinc.com/repository/dd-npm-private/:_authToken=${NPM_TOKEN}
+
+# Security settings
+//artifacts-local.i2cinc.com/repository/dd-npm-private/:always-auth=true
+strict-ssl=true
+
 ```
 
-### 2. Setup App Wrapper (30 seconds)
+---
+
+## 1. Understanding the Configuration
+
+### Default Registry (Public NPM)
+
+```properties
+registry=https://registry.npmjs.org/
+```
+
+This sets the default registry for all non-scoped packages. When you install packages like `react`, `typescript`, or `next`, npm will fetch them from the public npm registry.
+
+### Scoped Registry (Private - C4 Packages)
+
+```properties
+@c4:registry=https://artifacts-local.i2cinc.com/repository/dd-npm-private/
+```
+
+This tells npm that any package starting with `@c4/` (like `@c4/reactui` or `@c4/design-tokens`) should be fetched from your private internal registry instead of the public one. This is called a "scoped package registry."
+
+### Authentication Token
+
+```properties
+//artifacts-local.i2cinc.com/repository/dd-npm-private/:_authToken=${NPM_TOKEN}
+```
+
+This line configures authentication for your private registry. The `${NPM_TOKEN}` is a placeholder that will be replaced by an environment variable. This allows you to:
+
+- Keep tokens out of version control (security best practice)
+- Use different tokens for different environments (dev, staging, production)
+- Easily rotate tokens without updating multiple files
+
+### Security Settings
+
+```properties
+//artifacts-local.i2cinc.com/repository/dd-npm-private/:always-auth=true
+strict-ssl=true
+```
+
+- `always-auth=true`: Forces npm to always send authentication credentials when accessing this registry, even for read operations. This ensures secure access to private packages.
+- `strict-ssl=true`: Enforces SSL certificate verification, preventing man-in-the-middle attacks and ensuring you're connecting to the legitimate registry server.
+
+## 2. Install Component4 packages
+
+```bash
+
+# Install the core packages
+npm install @c4/design-tokens@0.1.0 @c4/reactui@0.1.0 @c4/shad-icons@1.0.0
+``` 
+## 3. Install peer dependencies
+C4 components require specific dependencies based on your Next.js and Tailwind CSS version:
+
+```bash
+npm install @tailwindcss/postcss tailwindcss tw-animate-css
+``` 
+
+### What these packages do: 
+- `@tailwindcss/postcss` – PostCSS plugin for Tailwind CSS v4 integration with Next.js
+- `tailwindcss` – Core Tailwind CSS framework (v4)
+- `tw-animate-css` – Animation utilities for Tailwind CSS v4 (replaces `tailwindcss-animate`)
+
+## 4. Configure Tailwind CSS
+
+### Configure PostCSS
+
+Create or update `postcss.config.js` in your project root:
+
+```javascript
+const config = {
+  plugins: {
+    '@tailwindcss/postcss': {}
+  },
+};
+
+export default config;
+```
+
+### Import C4 Styles
+
+Import the C4 Design System styles in your root CSS file.
+
+Create or update your global CSS file (`app/globals.css` or `src/app/globals.css`):
+
+```css
+@import "@c4/design-tokens/tokens.theme.css";
+@source "../node_modules/@c4/reactui";
+```
+
+That's it! The C4 React UI package includes all necessary styles, including Tailwind base styles and component styles.
+
+## 5. Setup Theme Provider (Optional but Recommended)
+
+C4 Design System includes a theme provider for managing light/dark mode and theme switching. Wrap your app with the `ThemeProvider` component.
+
+**Why use ThemeProvider?**
+
+The `ThemeProvider` component:
+
+- Manages light and dark theme switching
+- Persists user theme preference
+- Provides theme context to all child components
+- Enables seamless theme transitions
 
 Import styles and wrap your app with the theme provider:
 
@@ -72,8 +165,7 @@ function App() {
   );
 }
 ```
-
-### 3. Start Using Components (1 minute)
+Use `ThemeSwitcher` in any component to switch theme:
 
 ```typescript
 
@@ -114,76 +206,7 @@ function WelcomePage() {
 }
 ```
 
-## 🎉 You're Ready!
-
-Your app now has:
-- ✅ **Automatic theming** (light/dark/contrast modes)
-- ✅ **Design token integration** with Tailwind CSS
-- ✅ **Pre-built accessible components**
-- ✅ **TypeScript support** out of the box
-- ✅ **Hot reload** for development
-
-## 🧩 Explore Components
-
-### Available Components
-
-```tsx
-
-import { 
-  // Layout & Structure
-  Card, CardHeader, CardContent, CardTitle, CardDescription,
-  
-  // Form Components
-  Button, Input, Label, Textarea, Select,
-  
-  // Feedback & Status
-  Alert, Badge, Progress, Skeleton,
-  
-  // Navigation & Interaction
-  Dialog, AlertDialog, Popover, Tooltip,
-  
-  // Theme Management
-  ThemeProvider, ThemeSwitcher, QuickThemeSwitcher,
-  
-  // Utilities
-  Separator, Avatar, ScrollArea,
-  // ... and many more
-} from '@c4/reactui';
-```
-
-### Design Token Usage
-
-Use design tokens in your custom components for consistent theming:
-
-```tsx
-
-// Custom component using design tokens
-function MyCustomCard() {
-  return (
-    <div class="bg-primary text-primary-foreground p-4 rounded-md">
-      <h3 class="text-lg font-semibold mb-2">Custom Component</h3>
-      <p class="text-primary-foreground/80">
-        This component uses design tokens that automatically 
-        adapt to the current theme!
-      </p>
-      
-      {/* Use semantic color variants */}
-      <div class="mt-4 space-x-2">
-        <span class="bg-primary-200 text-primary-800 px-2 py-1 rounded text-sm">
-          Light variant
-        </span>
-        <span class="bg-primary-700 text-primary-100 px-2 py-1 rounded text-sm">
-          Dark variant
-        </span>
-      </div>
-    </div>
-  );
-}
-```
-
-## 🎨 Theming & Customization
-
-### Quick Theme Switching
+`switcherVariant="button"`
 
 ```tsx
 
@@ -197,167 +220,3 @@ import { ThemeSwitcher, ThemeProvider } from '@c4/reactui';
   <ThemeSwitcher />
 </ThemeProvider>
 ```
-
-### Next.js Integration
-
-For server-side rendering with Next.js:
-
-```tsx
-
-// _app.tsx or layout.tsx
-import { ThemeProvider } from 'next-themes';
-import '@c4/reactui/dist/index.css';
-
-function MyApp({ Component, pageProps }) {
-  return (
-    <ThemeProvider
-      attribute="class"
-      defaultTheme="system"
-      enableSystem
-      disableTransitionOnChange
-    >
-      <Component {...pageProps} />
-    </ThemeProvider>
-  );
-}
-```
-
-## 🛠️ Advanced Usage
-
-### Development Workflow
-
-<div class="sb-card">
-
-**🚀 Recommended development workflow:**
-
-```bash
-
-# Simple demo app (clean and fast)
-npm run dev:demo                    # Just Next.js dev server
-
-# With component watching (if you're modifying components)
-npm run dev:demo:with-components   # Demo + React component watching
-
-# Individual services
-npm run dev:components             # React components watch only
-npm run dev:storybook             # Storybook with component watching
-```
-
-**⚠️ Important:** Color token changes require manual rebuild:
-
-```bash
-
-# After editing design tokens:
-cd packages/design-tokens
-npm run build
-
-# Then refresh your browser to see changes
-```
-
-</div>
-
-```javascript
-
-// custom-theme.js
-const { getTokens } = require('@c4/design-tokens');
-
-const customTokens = {
-  ...getTokens(),
-  colors: {
-    ...getTokens().colors,
-    brand: {
-      50: '#f0f9ff',
-      500: '#0ea5e9',
-      900: '#0c4a6e',
-    }
-  }
-};
-
-module.exports = { customTokens };
-```
-
-### TypeScript Support
-
-All components come with full TypeScript support:
-
-```typescript
-
-import { Button, ButtonProps } from '@c4/reactui';
-
-interface MyButtonProps extends ButtonProps {
-  customProp?: string;
-}
-
-const MyButton: React.FC<MyButtonProps> = ({ customProp, ...props }) => {
-  return <Button {...props} />;
-};
-```
-
-### Server-Side Rendering
-
-For Next.js applications, wrap your app with the theme provider:
-
-```typescript
-
-// _app.tsx or layout.tsx
-import { ThemeProvider } from 'next-themes';
-import '@c4/reactui/dist/index.css';
-
-export default function App({ Component, pageProps }) {
-  return (
-    <ThemeProvider
-      attribute="class"
-      defaultTheme="system"
-      enableSystem
-      disableTransitionOnChange
-    >
-      <Component {...pageProps} />
-    </ThemeProvider>
-  );
-}
-```
-
-## 🚨 Common Issues
-
-### Build Errors
-
-If you encounter build errors, ensure all peer dependencies are installed:
-
-```bash
-
-npm install --save-dev @types/react @types/react-dom
-npm install tailwindcss postcss autoprefixer
-```
-
-### Styles Not Loading
-
-Make sure you've imported the CSS file and configured Tailwind correctly:
-
-1. Import `@c4/reactui/dist/index.css`
-2. Include the component paths in Tailwind's `content` array
-3. Extend Tailwind theme with design tokens
-
-### TypeScript Errors
-
-If using TypeScript, you may need to add type definitions:
-
-```typescript
-
-// types/globals.d.ts
-declare module '@c4/reactui' {
-  export * from '@c4/reactui/dist/types';
-}
-```
-
-## 📚 Next Steps
-
-- **[🎨 Design Tokens](/?path=/docs/design-tokens-getting-started--docs)** - Learn about the token system
-- **[🧩 Components](/?path=/docs/components-basic-button--default)** - Explore all available components  
-- **[🛠️ Theming](/?path=/docs/developer-theming--docs)** - Deep dive into customization
-- **[🏗️ Architecture](/?path=/docs/developer-architecture--docs)** - Understand the system design
-
----
-
-<div class="sb-bg-muted">
-  **Need help?** Check out our comprehensive developer guides or reach out to the team.
-</div>

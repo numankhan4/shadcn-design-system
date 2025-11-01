@@ -151,6 +151,25 @@ export const AlphanumericPattern: Story = {
   ),
 };
 
+export const Nummeric: Story = {
+  render: (args) => {
+    const id = useId()
+    return (
+     <div className='space-y-3'>
+      <Label htmlFor={id}>Input OTP with resend</Label>
+      <InputOTP id={id} maxLength={4} pattern="^\d+$">
+        <InputOTPGroup>
+          <InputOTPSlot index={0} />
+          <InputOTPSlot index={1} />
+          <InputOTPSlot index={2} />
+          <InputOTPSlot index={3} />
+        </InputOTPGroup>
+      </InputOTP>
+    </div>
+    );
+  },
+};
+
 export const Disabled: Story = {
   args: {
     disabled: true,

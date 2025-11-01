@@ -127,6 +127,17 @@ export const Playground: Story = {
       }
     };
 
+    const getIndicatorSizeStyle = () => {
+      switch (args.size) {
+        case 'sm':
+          return { '--indicator-size': '0.375rem' } as React.CSSProperties;
+        case 'lg':
+          return { '--indicator-size': '0.79rem' } as React.CSSProperties;
+        default:
+          return { '--indicator-size': '0.5rem' } as React.CSSProperties;
+      }
+    };
+
     const getGapClasses = () => {
       switch (args.gap) {
         case 'sm':
@@ -164,7 +175,14 @@ export const Playground: Story = {
 
     if (args.variant === 'card') {
       return (
-        <div className="w-96 space-y-4">
+        <>
+          <style>{`
+            [data-slot="radio-group-item"][style*="--indicator-size"] svg {
+              width: var(--indicator-size) !important;
+              height: var(--indicator-size) !important;
+            }
+          `}</style>
+          <div className="w-96 space-y-4">
           <div className="space-y-2">
             <Label className="text-sm font-medium">
               Choose your plan {args.required && <span className="text-red-500">*</span>}
@@ -196,6 +214,7 @@ export const Playground: Story = {
                     value={option.value}
                     id={option.value}
                     className={getSizeClasses()}
+                    style={getIndicatorSizeStyle()}
                   />
                   <div className="space-y-1 leading-none">
                     <p className="font-medium text-sm">{option.label}</p>
@@ -214,6 +233,7 @@ export const Playground: Story = {
             Selected: {value || 'None'}
           </div>
         </div>
+        </>
       );
     }
 
@@ -266,7 +286,14 @@ export const Playground: Story = {
     }
 
     return (
-      <div className="w-96 space-y-4">
+      <>
+        <style>{`
+          [data-slot="radio-group-item"][style*="--indicator-size"] svg {
+            width: var(--indicator-size) !important;
+            height: var(--indicator-size) !important;
+          }
+        `}</style>
+        <div className="w-96 space-y-4">
         <div className="space-y-2">
           <Label className="text-sm font-medium">
             Select an option {args.required && <span className="text-red-500">*</span>}
@@ -290,6 +317,7 @@ export const Playground: Story = {
                 value={option.value}
                 id={option.value}
                 className={getSizeClasses()}
+                style={getIndicatorSizeStyle()}
               />
               {args.showLabels && (
                 <div className="space-y-1 leading-none">
@@ -314,6 +342,7 @@ export const Playground: Story = {
           Selected: {value || 'None'}
         </div>
       </div>
+      </>
     );
   },
 };
