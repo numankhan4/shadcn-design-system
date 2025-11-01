@@ -240,25 +240,23 @@ export default function ProgressUpload({
     return (
         <div className={cn('sm:w-80 md:w-lg lg:w-lg xl:w-xl', className)}>
             {/* Upload Area */}
-            <div className={cn(
-                'relative rounded-lg border border-dashed p-8 text-center transition-colors',
-                isDragging ? 'border-primary bg-primary/5' : 'border-muted-foreground/25 hover:border-muted-foreground/50',
-            )}
-                 onDragEnter={handleDragEnter}
-                 onDragLeave={handleDragLeave}
-                 onDragOver={handleDragOver}
-                 onDrop={handleDrop}
+            <div
+                className={cn(
+                    'relative rounded-lg border border-dashed p-8 text-center transition-colors',
+                    isDragging ? 'border-primary bg-primary/5' : 'border-muted-foreground/25 hover:border-muted-foreground/50',
+                )}
+                onDragEnter={handleDragEnter}
+                onDragLeave={handleDragLeave}
+                onDragOver={handleDragOver}
+                onDrop={handleDrop}
             >
                 <input {...getInputProps()} className="sr-only"/>
 
                 <div className="flex flex-col items-center gap-4">
                     <div
-                        className={cn(
-                            'flex h-16 w-16 items-center justify-center rounded-full',
-                            isDragging ? 'bg-primary/10' : 'bg-muted',
-                        )}
+                        className={cn("flex h-16 w-16 items-center justify-center rounded-full", isDragging ? "bg-primary/10 duration-150 ease-in" : "bg-secondary duration-150 ease-out")}
                     >
-                        <UploadIcon className={cn('h-6', isDragging ? 'text-primary' : 'text-muted-foreground')}/>
+                        <UploadIcon className={cn('h-5 w-5', isDragging ? 'text-primary' : 'text-muted-foreground')}/>
                     </div>
 
                     <div className="space-y-2">
@@ -359,9 +357,13 @@ export default function ProgressUpload({
                                     {/* Error Message */}
                                     {fileItem.status === 'error' && fileItem.error && (
                                         <Alert variant="destructive"
-                                               className="items-center gap-1.5 mt-2 px-2 py-1">
-                                            <TriangleAlert className="size-4!"/>
-                                            <AlertTitle className="text-xs">{fileItem.error}</AlertTitle>
+                                               className="flex items-center gap-1.5 py-2 px-3 mt-2">
+                                            <div className={'flex items-center gap-1.5 flex-1'}>
+                                                <div className="size-4 flex items-center justify-center">
+                                                    <TriangleAlert className={'w-full'} />
+                                                </div>
+                                                <AlertTitle className="text-xs">{fileItem.error}</AlertTitle>
+                                            </div>
                                             <Button
                                                 onClick={() => retryUpload(fileItem.id)}
                                                 variant="ghost"

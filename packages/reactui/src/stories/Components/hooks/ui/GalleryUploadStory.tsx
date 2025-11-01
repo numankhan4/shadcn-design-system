@@ -71,6 +71,7 @@ export function GalleryUploadStory({
 
     return (
         <div className="w-full max-w-4xl">
+
             {/* Upload Dropzone */}
             <div
                 className={cn(
@@ -86,7 +87,8 @@ export function GalleryUploadStory({
 
                 <div className="flex flex-col items-center gap-4">
                     <div
-                        className={cn("flex h-16 w-16 items-center justify-center rounded-full", isDragging ? "bg-primary/10" : "bg-muted")}>
+                        className={cn("flex h-16 w-16 items-center justify-center rounded-full", isDragging ? "bg-primary/10 duration-150 ease-in" : "bg-secondary duration-150 ease-out")}
+                    >
                         <ImageIcon className={cn("h-5 w-5", isDragging ? "text-primary" : "text-muted-foreground")}/>
                     </div>
 
@@ -148,6 +150,12 @@ export function GalleryUploadStory({
                                         className="size-7">
                                     <XIcon/>
                                 </Button>
+                            </div>
+                            {/* File Info */}
+                            <div
+                                className="absolute bottom-0 left-0 right-0 rounded-b-lg bg-black/70 p-2 text-white opacity-0 transition-opacity group-hover:opacity-100">
+                                <p className="truncate text-xs font-medium">{fileItem.file.name}</p>
+                                <p className="text-xs text-gray-300">{formatBytes(fileItem.file.size)}</p>
                             </div>
                         </div>
                     ))}
