@@ -217,7 +217,7 @@ a:not([class]):hover {
 .welcome-container {
       position: fixed;
     padding: 3rem;
-    background: url("../__snapshots__/welcome.png") no-repeat center center fixed; 
+    background: url("../assets/storybook/welcome.png") no-repeat center center fixed; 
     background-size: cover;
     block-size: 100vh;
     inline-size: 100vw;
