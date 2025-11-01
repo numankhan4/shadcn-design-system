@@ -24,10 +24,6 @@ const meta: Meta<typeof Switch> = {
       control: "boolean",
       description: "The controlled checked state of the switch"
     },
-    defaultChecked: {
-      control: "boolean",
-      description: "The default checked state when initially rendered"
-    },
     disabled: {
       control: "boolean",
       description: "When true, prevents the user from interacting with the switch"
@@ -41,6 +37,41 @@ const meta: Meta<typeof Switch> = {
 
 export default meta;
 type Story = StoryObj<typeof Switch>;
+
+// ===== Playground =====
+
+export const Playground: Story = {
+  args: {
+    checked: false,
+    disabled: false,
+  },
+  render: (args) => {
+    const [checked, setChecked] = React.useState(args.checked);
+
+    React.useEffect(() => {
+      setChecked(args.checked);
+    }, [args.checked]);
+
+    return (
+      <div className="flex items-center space-x-2">
+        <Switch 
+          id="playground-switch" 
+          checked={checked}
+          onCheckedChange={setChecked}
+          disabled={args.disabled}
+        />
+        <Label htmlFor="playground-switch">Toggle me</Label>
+      </div>
+    );
+  },
+  parameters: {
+    docs: {
+      description: {
+        story: "Interactive playground to test switch with different props. Use the controls to change the switch state and behavior."
+      }
+    }
+  }
+};
 
 // ===== Basic Switch =====
 
