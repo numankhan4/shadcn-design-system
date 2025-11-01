@@ -1,5 +1,10 @@
 @import "https://rsms.me/inter/inter.css";
+@import "tailwindcss";
+@import "tw-animate-css";
+
 @import "@c4/design-tokens/tokens.theme.css";
+@source "../node_modules/@c4/design-tokens/dist/**/*.{js,jsx,ts,tsx}";
+@source "../node_modules/@c4/shad-icons/dist/**/*.{js,jsx,ts,tsx}";
 
 :root {
     font-family: Inter, sans-serif;
