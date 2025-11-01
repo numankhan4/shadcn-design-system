@@ -100,6 +100,12 @@ import {
 } from "../../../components/ui/avatar";
 import { Badge } from "../../../components/ui/badge";
 import { Label } from "../../../components/ui/label";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "../../../components/ui/tooltip";
 
 // Extend TanStack Table types for column meta and table meta
 declare module "@tanstack/react-table" {
@@ -452,6 +458,7 @@ function DebouncedInput({
       {...props}
       value={value}
       onChange={(e) => setValue(e.target.value)}
+      className={`bg-background dark:bg-background ${props.className || ''}`}
     />
   );
 }
@@ -552,11 +559,11 @@ function DataTableDemo({
               <span>Name</span>
               {enableSorting && (
                 <>
-                  {column.getIsSorted() === "asc"
-                    ? " 🔼"
-                    : column.getIsSorted() === "desc"
-                    ? " 🔽"
-                    : null}
+                  {column.getIsSorted() === "asc" ? (
+                    <ChevronUpIcon className="ml-1 h-4 w-4" />
+                  ) : column.getIsSorted() === "desc" ? (
+                    <ChevronDownIcon className="ml-1 h-4 w-4" />
+                  ) : null}
                 </>
               )}
             </div>
@@ -607,11 +614,11 @@ function DataTableDemo({
               <span>Amount</span>
               {enableSorting && (
                 <>
-                  {column.getIsSorted() === "asc"
-                    ? " 🔼"
-                    : column.getIsSorted() === "desc"
-                    ? " 🔽"
-                    : null}
+                  {column.getIsSorted() === "asc" ? (
+                    <ChevronUpIcon className="ml-1 h-4 w-4" />
+                  ) : column.getIsSorted() === "desc" ? (
+                    <ChevronDownIcon className="ml-1 h-4 w-4" />
+                  ) : null}
                 </>
               )}
             </div>
@@ -678,7 +685,7 @@ function DataTableDemo({
   return (
     <div className="w-full space-y-4">
       {(enableFiltering || enableColumnVisibility) && (
-        <div className="flex items-center justify-between">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 sm:gap-2">
           {enableFiltering && table.getColumn("name")?.getCanFilter() && (
             <DebouncedInput
               placeholder="Filter by name..."
@@ -688,13 +695,13 @@ function DataTableDemo({
               onChange={(value) =>
                 table.getColumn("name")?.setFilterValue(value)
               }
-              className="max-w-sm"
+              className="max-w-sm w-full sm:w-auto h-9"
             />
           )}
           {enableColumnVisibility && (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="outline" className="ml-auto">
+                <Button variant="outline" className="ml-auto h-9">
                   Columns <ChevronDownIcon className="ml-2 h-4 w-4" />
                 </Button>
               </DropdownMenuTrigger>
@@ -704,24 +711,23 @@ function DataTableDemo({
                     placeholder="Search columns..."
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
-                    className="mb-2"
+                    className="mb-2 h-8 text-sm bg-background dark:bg-background"
                   />
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    className="w-full mb-2"
-                    onClick={() => {
-                      setColumnVisibility({});
-                      setSearch("");
-                    }}
-                  >
-                    Reset
-                  </Button>
+                  <div className="flex items-center gap-2 mb-2">
+                    <Checkbox
+                      checked={table.getIsAllColumnsVisible()}
+                      onCheckedChange={(value) =>
+                        table.toggleAllColumnsVisible(!!value)
+                      }
+                      aria-label="Toggle all columns"
+                    />
+                    <span className="text-sm font-medium">Select All</span>
+                  </div>
                   <div className="max-h-40 overflow-y-auto">
                     {filteredColumns.map((col) => (
                       <div
                         key={col.id}
-                        className="flex items-center gap-2 py-1"
+                        className="flex items-center gap-2 py-1.5"
                       >
                         <Checkbox
                           checked={table.getColumn(col.id)?.getIsVisible()}
@@ -747,7 +753,7 @@ function DataTableDemo({
             {table.getHeaderGroups().map((headerGroup) => (
               <TableRow key={headerGroup.id}>
                 {headerGroup.headers.map((header) => (
-                  <TableHead key={header.id}>
+                  <TableHead key={header.id} className="bg-muted/50 dark:bg-muted/50 text-sm font-medium">
                     {header.isPlaceholder
                       ? null
                       : flexRender(
@@ -773,7 +779,7 @@ function DataTableDemo({
                   )}
                 >
                   {row.getVisibleCells().map((cell) => (
-                    <TableCell key={cell.id}>
+                    <TableCell key={cell.id} className="bg-background dark:bg-background text-xs">
                       {flexRender(
                         cell.column.columnDef.cell,
                         cell.getContext()
@@ -786,7 +792,7 @@ function DataTableDemo({
               <TableRow>
                 <TableCell
                   colSpan={columns.length}
-                  className="h-24 text-center"
+                  className="h-24 text-center bg-background dark:bg-background"
                 >
                   No results.
                 </TableCell>
@@ -797,8 +803,8 @@ function DataTableDemo({
       </div>
 
       {enablePagination && (
-        <div className="flex items-center justify-between px-2">
-          <div className="flex-1 text-sm text-muted-foreground">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 px-2">
+          <div className="flex-1 text-xs sm:text-sm text-muted-foreground">
             {enableRowSelection && (
               <span>
                 {table.getFilteredSelectedRowModel().rows.length} of{" "}
@@ -806,9 +812,9 @@ function DataTableDemo({
               </span>
             )}
           </div>
-          <div className="flex items-center space-x-6 lg:space-x-8">
+          <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-6 lg:gap-8 w-full sm:w-auto">
             <div className="flex items-center space-x-2">
-              <p className="text-sm font-medium">Rows per page</p>
+              <p className="text-xs sm:text-sm font-medium whitespace-nowrap">Rows per page</p>
               <Select
                 value={`${table.getState().pagination.pageSize}`}
                 onValueChange={(value) => {
@@ -829,48 +835,117 @@ function DataTableDemo({
                 </SelectContent>
               </Select>
             </div>
-            <div className="flex w-[100px] items-center justify-center text-sm font-medium">
+            <div className="flex w-[100px] items-center justify-center text-xs sm:text-sm font-medium">
               Page {table.getState().pagination.pageIndex + 1} of{" "}
               {table.getPageCount()}
             </div>
-            <div className="flex items-center space-x-2">
-              <Button
-                variant="outline"
-                className="hidden h-8 w-8 p-0 lg:flex"
-                onClick={() => table.setPageIndex(0)}
-                disabled={!table.getCanPreviousPage()}
-              >
-                <span className="sr-only">Go to first page</span>
-                <ChevronFirstIcon className="h-4 w-4" />
-              </Button>
-              <Button
-                variant="outline"
-                className="h-8 w-8 p-0"
-                onClick={() => table.previousPage()}
-                disabled={!table.getCanPreviousPage()}
-              >
-                <span className="sr-only">Go to previous page</span>
-                <ChevronLeftIcon className="h-4 w-4" />
-              </Button>
-              <Button
-                variant="outline"
-                className="h-8 w-8 p-0"
-                onClick={() => table.nextPage()}
-                disabled={!table.getCanNextPage()}
-              >
-                <span className="sr-only">Go to next page</span>
-                <ChevronRightIcon className="h-4 w-4" />
-              </Button>
-              <Button
-                variant="outline"
-                className="hidden h-8 w-8 p-0 lg:flex"
-                onClick={() => table.setPageIndex(table.getPageCount() - 1)}
-                disabled={!table.getCanNextPage()}
-              >
-                <span className="sr-only">Go to last page</span>
-                <ChevronLastIcon className="h-4 w-4" />
-              </Button>
-            </div>
+            <Pagination>
+              <PaginationContent>
+                <PaginationItem>
+                  <Button
+                    variant="outline"
+                    className="h-8 w-8 p-0"
+                    onClick={() => table.setPageIndex(0)}
+                    disabled={!table.getCanPreviousPage()}
+                  >
+                    <span className="sr-only">Go to first page</span>
+                    <ChevronFirstIcon className="h-4 w-4" />
+                  </Button>
+                </PaginationItem>
+                <PaginationItem>
+                  <Button
+                    variant="outline"
+                    className="h-8 w-8 p-0"
+                    onClick={() => table.previousPage()}
+                    disabled={!table.getCanPreviousPage()}
+                  >
+                    <span className="sr-only">Go to previous page</span>
+                    <ChevronLeftIcon className="h-4 w-4" />
+                  </Button>
+                </PaginationItem>
+                
+                {/* Page Numbers */}
+                {(() => {
+                  const currentPage = table.getState().pagination.pageIndex;
+                  const pageCount = table.getPageCount();
+                  const pages: (number | 'ellipsis')[] = [];
+                  
+                  if (pageCount <= 7) {
+                    // Show all pages if 7 or fewer
+                    for (let i = 0; i < pageCount; i++) {
+                      pages.push(i);
+                    }
+                  } else {
+                    // Always show first page
+                    pages.push(0);
+                    
+                    if (currentPage > 3) {
+                      pages.push('ellipsis');
+                    }
+                    
+                    // Show pages around current page
+                    const start = Math.max(1, currentPage - 1);
+                    const end = Math.min(pageCount - 2, currentPage + 1);
+                    
+                    for (let i = start; i <= end; i++) {
+                      pages.push(i);
+                    }
+                    
+                    if (currentPage < pageCount - 4) {
+                      pages.push('ellipsis');
+                    }
+                    
+                    // Always show last page
+                    pages.push(pageCount - 1);
+                  }
+                  
+                  return pages.map((page, idx) => {
+                    if (page === 'ellipsis') {
+                      return (
+                        <PaginationItem key={`ellipsis-${idx}`}>
+                          <PaginationEllipsis />
+                        </PaginationItem>
+                      );
+                    }
+                    
+                    return (
+                      <PaginationItem key={page}>
+                        <Button
+                          variant={currentPage === page ? "default" : "outline"}
+                          className="h-8 w-8 p-0"
+                          onClick={() => table.setPageIndex(page)}
+                        >
+                          {page + 1}
+                        </Button>
+                      </PaginationItem>
+                    );
+                  });
+                })()}
+                
+                <PaginationItem>
+                  <Button
+                    variant="outline"
+                    className="h-8 w-8 p-0"
+                    onClick={() => table.nextPage()}
+                    disabled={!table.getCanNextPage()}
+                  >
+                    <span className="sr-only">Go to next page</span>
+                    <ChevronRightIcon className="h-4 w-4" />
+                  </Button>
+                </PaginationItem>
+                <PaginationItem>
+                  <Button
+                    variant="outline"
+                    className="h-8 w-8 p-0"
+                    onClick={() => table.setPageIndex(table.getPageCount() - 1)}
+                    disabled={!table.getCanNextPage()}
+                  >
+                    <span className="sr-only">Go to last page</span>
+                    <ChevronLastIcon className="h-4 w-4" />
+                  </Button>
+                </PaginationItem>
+              </PaginationContent>
+            </Pagination>
           </div>
         </div>
       )}
@@ -2685,7 +2760,7 @@ export const Density: Story = {
               {table.getHeaderGroups().map((headerGroup) => (
                 <TableRow key={headerGroup.id}>
                   {headerGroup.headers.map((header) => (
-                    <TableHead key={header.id}>
+                    <TableHead key={header.id} className="bg-muted/50 dark:bg-muted/50 text-sm font-medium">
                       {header.isPlaceholder
                         ? null
                         : flexRender(
@@ -2706,7 +2781,7 @@ export const Density: Story = {
                     className="border-b border-border"
                   >
                     {row.getVisibleCells().map((cell) => (
-                      <TableCell key={cell.id}>
+                      <TableCell key={cell.id} className="bg-background dark:bg-background text-xs">
                         {flexRender(
                           cell.column.columnDef.cell,
                           cell.getContext()
@@ -2985,21 +3060,18 @@ export const ColumnVisibility: Story = {
                   placeholder="Search columns..."
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  className="mb-2"
+                  className="mb-2 h-8 text-sm bg-background dark:bg-background"
                 />
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  className="w-full mb-2"
-                  onClick={() => {
-                    setColumnVisibility({});
-                  }}
-                >
-                  Reset
-                </Button>
+                <div className="flex items-center gap-2 mb-2">
+                  <Checkbox
+                    checked={table.getIsAllColumnsVisible()}
+                    onCheckedChange={(value) => table.toggleAllColumnsVisible(!!value)}
+                  />
+                  <span className="text-sm font-medium">Select All</span>
+                </div>
                 <div className="max-h-40 overflow-y-auto">
                   {filteredColumns.map((col) => (
-                    <div key={col.id} className="flex items-center gap-2 py-1">
+                    <div key={col.id} className="flex items-center gap-2 py-1.5">
                       <Checkbox
                         checked={table.getColumn(col.id)?.getIsVisible()}
                         onCheckedChange={(value) =>
@@ -3021,7 +3093,7 @@ export const ColumnVisibility: Story = {
               {table.getHeaderGroups().map((headerGroup) => (
                 <TableRow key={headerGroup.id}>
                   {headerGroup.headers.map((header) => (
-                    <TableHead key={header.id}>
+                    <TableHead key={header.id} className="bg-muted/50 dark:bg-muted/50 text-sm font-medium">
                       {header.isPlaceholder
                         ? null
                         : flexRender(
@@ -3042,7 +3114,7 @@ export const ColumnVisibility: Story = {
                     className="border-b border-border"
                   >
                     {row.getVisibleCells().map((cell) => (
-                      <TableCell key={cell.id}>
+                      <TableCell key={cell.id} className="bg-background dark:bg-background text-xs">
                         {flexRender(
                           cell.column.columnDef.cell,
                           cell.getContext()
@@ -3253,7 +3325,7 @@ export default function ColumnVisibilityDemo() {
             {table.getHeaderGroups().map((headerGroup) => (
               <TableRow key={headerGroup.id}>
                 {headerGroup.headers.map((header) => (
-                  <TableHead key={header.id}>
+                  <TableHead key={header.id} className="bg-muted/50 dark:bg-muted/50 text-sm font-medium">
                     {header.isPlaceholder
                       ? null
                       : flexRender(header.column.columnDef.header, header.getContext())}
@@ -3267,7 +3339,7 @@ export default function ColumnVisibilityDemo() {
               table.getRowModel().rows.map((row) => (
                 <TableRow key={row.id} data-state={row.getIsSelected() && "selected"} className="border-b border-border">
                   {row.getVisibleCells().map((cell) => (
-                    <TableCell key={cell.id}>
+                    <TableCell key={cell.id} className="bg-background dark:bg-background text-xs">
                       {flexRender(cell.column.columnDef.cell, cell.getContext())}
                     </TableCell>
                   ))}
@@ -3992,10 +4064,11 @@ export const SortableColumns: Story = {
               }
             >
               Name
-              {{
-                asc: " 🔼",
-                desc: " 🔽",
-              }[column.getIsSorted() as string] ?? null}
+              {column.getIsSorted() === "asc" ? (
+                <ChevronUpIcon className="ml-1 h-4 w-4" />
+              ) : column.getIsSorted() === "desc" ? (
+                <ChevronDownIcon className="ml-1 h-4 w-4" />
+              ) : null}
             </div>
           ),
           cell: ({ row }) => (
@@ -4021,10 +4094,11 @@ export const SortableColumns: Story = {
               }
             >
               Status
-              {{
-                asc: " 🔼",
-                desc: " 🔽",
-              }[column.getIsSorted() as string] ?? null}
+              {column.getIsSorted() === "asc" ? (
+                <ChevronUpIcon className="ml-1 h-4 w-4" />
+              ) : column.getIsSorted() === "desc" ? (
+                <ChevronDownIcon className="ml-1 h-4 w-4" />
+              ) : null}
             </div>
           ),
           cell: ({ row }) => (
@@ -4050,10 +4124,11 @@ export const SortableColumns: Story = {
               }
             >
               Email
-              {{
-                asc: " 🔼",
-                desc: " 🔽",
-              }[column.getIsSorted() as string] ?? null}
+              {column.getIsSorted() === "asc" ? (
+                <ChevronUpIcon className="ml-1 h-4 w-4" />
+              ) : column.getIsSorted() === "desc" ? (
+                <ChevronDownIcon className="ml-1 h-4 w-4" />
+              ) : null}
             </div>
           ),
           cell: ({ row }) => (
@@ -4080,10 +4155,11 @@ export const SortableColumns: Story = {
               }
             >
               Amount
-              {{
-                asc: " 🔼",
-                desc: " 🔽",
-              }[column.getIsSorted() as string] ?? null}
+              {column.getIsSorted() === "asc" ? (
+                <ChevronUpIcon className="ml-1 h-4 w-4" />
+              ) : column.getIsSorted() === "desc" ? (
+                <ChevronDownIcon className="ml-1 h-4 w-4" />
+              ) : null}
             </div>
           ),
           cell: ({ row }) => {
@@ -4120,7 +4196,7 @@ export const SortableColumns: Story = {
               {table.getHeaderGroups().map((headerGroup) => (
                 <TableRow key={headerGroup.id}>
                   {headerGroup.headers.map((header) => (
-                    <TableHead key={header.id}>
+                    <TableHead key={header.id} className="bg-muted/50 dark:bg-muted/50 text-sm font-medium">
                       {header.isPlaceholder
                         ? null
                         : flexRender(
@@ -4137,7 +4213,7 @@ export const SortableColumns: Story = {
                 table.getRowModel().rows.map((row) => (
                   <TableRow key={row.id}>
                     {row.getVisibleCells().map((cell) => (
-                      <TableCell key={cell.id}>
+                      <TableCell key={cell.id} className="bg-background dark:bg-background text-xs">
                         {flexRender(
                           cell.column.columnDef.cell,
                           cell.getContext()
@@ -4290,7 +4366,7 @@ export default function SortableColumnsDemo() {
             {table.getHeaderGroups().map(headerGroup => (
               <TableRow key={headerGroup.id}>
                 {headerGroup.headers.map(header => (
-                  <TableHead key={header.id}>
+                  <TableHead key={header.id} className="bg-muted/50 dark:bg-muted/50 text-sm font-medium">
                     {header.isPlaceholder ? null : flexRender(header.column.columnDef.header, header.getContext())}
                   </TableHead>
                 ))}
@@ -4302,7 +4378,7 @@ export default function SortableColumnsDemo() {
               table.getRowModel().rows.map(row => (
                 <TableRow key={row.id}>
                   {row.getVisibleCells().map(cell => (
-                    <TableCell key={cell.id}>{flexRender(cell.column.columnDef.cell, cell.getContext())}</TableCell>
+                    <TableCell key={cell.id} className="bg-background dark:bg-background text-xs">{flexRender(cell.column.columnDef.cell, cell.getContext())}</TableCell>
                   ))}
                 </TableRow>
               ))
@@ -4826,7 +4902,7 @@ function PinnableColumnsDemo() {
                   return (
                     <TableHead
                       key={header.id}
-                      className="data-pinned:bg-muted/90 relative h-10 truncate data-pinned:backdrop-blur-xs [&:not([data-pinned]):has(+[data-pinned])_div.cursor-col-resize:last-child]:opacity-0 [&[data-last-col=left]_div.cursor-col-resize:last-child]:opacity-0 [&[data-pinned=right]:last-child_div.cursor-col-resize:last-child]:opacity-0"
+                      className="data-pinned:bg-muted relative h-10 truncate [&:not([data-pinned]):has(+[data-pinned])_div.cursor-col-resize:last-child]:opacity-0 [&[data-last-col=left]_div.cursor-col-resize:last-child]:opacity-0 [&[data-pinned=right]:last-child_div.cursor-col-resize:last-child]:opacity-0"
                       colSpan={header.colSpan}
                       style={{ ...getPinningStyles(column) }}
                       data-pinned={isPinned || undefined}
@@ -4940,7 +5016,7 @@ function PinnableColumnsDemo() {
                     return (
                       <TableCell
                         key={cell.id}
-                        className="data-pinned:bg-background/90 truncate data-pinned:backdrop-blur-xs"
+                        className="data-pinned:bg-background truncate"
                         style={{ ...getPinningStyles(column) }}
                         data-pinned={isPinned || undefined}
                         data-last-col={
@@ -5101,7 +5177,7 @@ export default function PinnableColumnsDemo() {
                   return (
                     <TableHead
                       key={header.id}
-                      className="data-pinned:bg-muted/90 relative h-10 truncate data-pinned:backdrop-blur-xs [&:not([data-pinned]):has(+[data-pinned])_div.cursor-col-resize:last-child]:opacity-0 [&[data-last-col=left]_div.cursor-col-resize:last-child]:opacity-0 [&[data-pinned=right]:last-child_div.cursor-col-resize:last-child]:opacity-0"
+                      className="data-pinned:bg-muted relative h-10 truncate [&:not([data-pinned]):has(+[data-pinned])_div.cursor-col-resize:last-child]:opacity-0 [&[data-last-col=left]_div.cursor-col-resize:last-child]:opacity-0 [&[data-pinned=right]:last-child_div.cursor-col-resize:last-child]:opacity-0"
                       colSpan={header.colSpan}
                       style={{ ...getPinningStyles(column) }}
                       data-pinned={isPinned || undefined}
@@ -5170,7 +5246,7 @@ export default function PinnableColumnsDemo() {
                     return (
                       <TableCell
                         key={cell.id}
-                        className="data-pinned:bg-background/90 truncate data-pinned:backdrop-blur-xs"
+                        className="data-pinned:bg-background truncate"
                         style={{ ...getPinningStyles(column) }}
                         data-pinned={isPinned || undefined}
                         data-last-col={isLastLeftPinned ? "left" : isFirstRightPinned ? "right" : undefined}
@@ -5997,7 +6073,7 @@ function ExpandingSubRowsDemo() {
               <TableRow key={headerGroup.id} className="hover:bg-transparent">
                 {headerGroup.headers.map((header) => {
                   return (
-                    <TableHead key={header.id}>
+                    <TableHead key={header.id} className="bg-muted/50 dark:bg-muted/50 text-sm font-medium">
                       {header.isPlaceholder
                         ? null
                         : flexRender(
@@ -6022,7 +6098,7 @@ function ExpandingSubRowsDemo() {
                     {row.getVisibleCells().map((cell) => (
                       <TableCell
                         key={cell.id}
-                        className="[&:has([aria-expanded])]: [&:has([aria-expanded])]:w-px [&:has([aria-expanded])]:py-0"
+                        className="bg-background dark:bg-background text-xs [&:has([aria-expanded])]: [&:has([aria-expanded])]:w-px [&:has([aria-expanded])]:py-0"
                       >
                         {flexRender(
                           cell.column.columnDef.cell,
@@ -6265,7 +6341,7 @@ export default function ExpandingSubRowsDemo() {
               <TableRow key={headerGroup.id} className="hover:bg-transparent">
                 {headerGroup.headers.map(header => {
                   return (
-                    <TableHead key={header.id}>
+                    <TableHead key={header.id} className="bg-muted/50 dark:bg-muted/50 text-sm font-medium">
                       {header.isPlaceholder ? null : flexRender(header.column.columnDef.header, header.getContext())}
                     </TableHead>
                   );
@@ -6281,7 +6357,7 @@ export default function ExpandingSubRowsDemo() {
                     {row.getVisibleCells().map(cell => (
                       <TableCell
                         key={cell.id}
-                        className="[&:has([aria-expanded])]: [&:has([aria-expanded])]:w-px [&:has([aria-expanded])]:py-0"
+                        className="bg-background dark:bg-background text-xs [&:has([aria-expanded])]: [&:has([aria-expanded])]:w-px [&:has([aria-expanded])]:py-0"
                       >
                         {flexRender(cell.column.columnDef.cell, cell.getContext())}
                       </TableCell>
@@ -7992,7 +8068,7 @@ const DataTableWithExportDemo = () => {
               <TableRow key={headerGroup.id}>
                 {headerGroup.headers.map((header) => {
                   return (
-                    <TableHead key={header.id}>
+                    <TableHead key={header.id} className="bg-muted/50 dark:bg-muted/50 text-sm font-medium">
                       {header.isPlaceholder
                         ? null
                         : flexRender(
@@ -8014,7 +8090,7 @@ const DataTableWithExportDemo = () => {
                   className="border-b border-border"
                 >
                   {row.getVisibleCells().map((cell) => (
-                    <TableCell key={cell.id}>
+                    <TableCell key={cell.id} className="bg-background dark:bg-background text-xs">
                       {flexRender(
                         cell.column.columnDef.cell,
                         cell.getContext()
@@ -8308,7 +8384,7 @@ export default function DataTableWithExportDemo() {
             {table.getHeaderGroups().map(headerGroup => (
               <TableRow key={headerGroup.id}>
                 {headerGroup.headers.map(header => (
-                  <TableHead key={header.id}>
+                  <TableHead key={header.id} className="bg-muted/50 dark:bg-muted/50 text-sm font-medium">
                     {header.isPlaceholder ? null : flexRender(header.column.columnDef.header, header.getContext())}
                   </TableHead>
                 ))}
@@ -8320,7 +8396,7 @@ export default function DataTableWithExportDemo() {
               table.getRowModel().rows.map(row => (
                 <TableRow key={row.id} data-state={row.getIsSelected() && 'selected'} className="border-b border-border">
                   {row.getVisibleCells().map(cell => (
-                    <TableCell key={cell.id}>{flexRender(cell.column.columnDef.cell, cell.getContext())}</TableCell>
+                    <TableCell key={cell.id} className="bg-background dark:bg-background text-xs">{flexRender(cell.column.columnDef.cell, cell.getContext())}</TableCell>
                   ))}
                 </TableRow>
               ))
@@ -9212,7 +9288,7 @@ export const NestedRows: Story = {
               {table.getHeaderGroups().map((headerGroup) => (
                 <TableRow key={headerGroup.id}>
                   {headerGroup.headers.map((header) => (
-                    <TableHead key={header.id}>
+                    <TableHead key={header.id} className="bg-muted/50 dark:bg-muted/50 text-sm font-medium">
                       {header.isPlaceholder
                         ? null
                         : flexRender(
@@ -9237,7 +9313,7 @@ export const NestedRows: Story = {
                     }
                   >
                     {row.getVisibleCells().map((cell) => (
-                      <TableCell key={cell.id}>
+                      <TableCell key={cell.id} className="dark:bg-background text-xs">
                         {flexRender(
                           cell.column.columnDef.cell,
                           cell.getContext()
@@ -9724,7 +9800,7 @@ export const NestedRowsExpanded: Story = {
               {table.getHeaderGroups().map((headerGroup) => (
                 <TableRow key={headerGroup.id}>
                   {headerGroup.headers.map((header) => (
-                    <TableHead key={header.id}>
+                    <TableHead key={header.id} className="bg-muted/50 dark:bg-muted/50 text-sm font-medium">
                       {header.isPlaceholder
                         ? null
                         : flexRender(
@@ -9749,7 +9825,7 @@ export const NestedRowsExpanded: Story = {
                     }
                   >
                     {row.getVisibleCells().map((cell) => (
-                      <TableCell key={cell.id}>
+                      <TableCell key={cell.id} className="dark:bg-background text-xs">
                         {flexRender(
                           cell.column.columnDef.cell,
                           cell.getContext()
@@ -9971,7 +10047,7 @@ export default function NestedRowsExpandedDemo() {
             {table.getHeaderGroups().map(headerGroup => (
               <TableRow key={headerGroup.id}>
                 {headerGroup.headers.map(header => (
-                  <TableHead key={header.id}>
+                  <TableHead key={header.id} className="bg-muted/50 dark:bg-muted/50 text-sm font-medium">
                     {header.isPlaceholder
                       ? null
                       : flexRender(header.column.columnDef.header, header.getContext())}
@@ -9988,7 +10064,7 @@ export default function NestedRowsExpandedDemo() {
                   className={row.depth > 0 ? "border-b border-border bg-muted/30" : "border-b border-border bg-background font-medium"}
                 >
                   {row.getVisibleCells().map(cell => (
-                    <TableCell key={cell.id}>
+                    <TableCell key={cell.id} className="dark:bg-background text-xs">
                       {flexRender(cell.column.columnDef.cell, cell.getContext())}
                     </TableCell>
                   ))}
@@ -10275,7 +10351,7 @@ const DataTableWithRowSeparatorsDemo = () => {
             {table.getHeaderGroups().map((headerGroup) => (
               <TableRow key={headerGroup.id}>
                 {headerGroup.headers.map((header) => (
-                  <TableHead key={header.id}>
+                  <TableHead key={header.id} className="bg-muted/50 dark:bg-muted/50 text-sm font-medium">
                     {header.isPlaceholder
                       ? null
                       : flexRender(
@@ -10298,7 +10374,7 @@ const DataTableWithRowSeparatorsDemo = () => {
                     >
                       <TableCell
                         colSpan={rowSeparatorColumns.length}
-                        className="font-medium py-3"
+                        className="font-medium py-3 text-xs"
                       >
                         {row.original.separatorLabel}
                       </TableCell>
@@ -10559,7 +10635,7 @@ export default function DataTableWithRowSeparatorsDemo() {
             {table.getHeaderGroups().map(headerGroup => (
               <TableRow key={headerGroup.id}>
                 {headerGroup.headers.map(header => (
-                  <TableHead key={header.id}>
+                  <TableHead key={header.id} className="bg-muted/50 dark:bg-muted/50 text-sm font-medium">
                     {header.isPlaceholder
                       ? null
                       : flexRender(header.column.columnDef.header, header.getContext())}
@@ -10576,7 +10652,7 @@ export default function DataTableWithRowSeparatorsDemo() {
                     <TableRow key={row.id} className='bg-muted/50 hover:bg-muted/50'>
                       <TableCell 
                         colSpan={columns.length} 
-                        className='font-medium py-3'
+                        className='font-medium py-3 text-xs'
                       >
                         {row.original.separatorLabel}
                       </TableCell>
@@ -10586,7 +10662,7 @@ export default function DataTableWithRowSeparatorsDemo() {
                 return (
                   <TableRow key={row.id} className='border-b border-border'>
                     {row.getVisibleCells().map(cell => (
-                      <TableCell key={cell.id}>
+                      <TableCell key={cell.id} className="bg-background dark:bg-background text-xs">
                         {flexRender(cell.column.columnDef.cell, cell.getContext())}
                       </TableCell>
                     ))}
@@ -10641,7 +10717,7 @@ const richCellData: DeviceInfo[] = [
     deviceCategory: "Mobile Phone",
     tokenId: "1284654",
     type: "Domestic Appliances",
-    location: "78 East 4th Street, Tuc...",
+    location: "78 East 4th Street, Tucson, AZ 85701",
     status: "Inactive",
     expiryDate: "Dec 15, 2025",
     created: "Jan 10, 2025",
@@ -10655,7 +10731,7 @@ const richCellData: DeviceInfo[] = [
     deviceCategory: "Tablet",
     tokenId: "1284654",
     type: "Vehicle",
-    location: "2715 Ash Dr. San Jose, So...",
+    location: "2715 Ash Dr. San Jose, South Dakota 57117",
     status: "Discarded/Deleted",
     expiryDate: "Jan 5, 2026",
     created: "Mar 15, 2025",
@@ -10669,7 +10745,7 @@ const richCellData: DeviceInfo[] = [
     deviceCategory: "Mobile Phone",
     tokenId: "1284654",
     type: "Gaming Device",
-    location: "3891 Ranchview Dr. Richar...",
+    location: "3891 Ranchview Dr. Richardson, TX 75080",
     status: "Deactivated",
     expiryDate: "Sep 20, 2025",
     created: "Feb 5, 2025",
@@ -10683,7 +10759,7 @@ const richCellData: DeviceInfo[] = [
     deviceCategory: "Mobile Phone",
     tokenId: "1284654",
     type: "VR Headset",
-    location: "4517 Washington Ave...",
+    location: "4517 Washington Ave. Manchester, KY 40962",
     status: "Active",
     expiryDate: "Nov 30, 2025",
     created: "Apr 20, 2025",
@@ -10697,7 +10773,7 @@ const richCellData: DeviceInfo[] = [
     deviceCategory: "Mobile Phone",
     tokenId: "1284532",
     type: "Wirstband",
-    location: "2464 Royal Ln. Mesa, Ne...",
+    location: "2464 Royal Ln. Mesa, New Jersey 08520",
     status: "Suspended",
     expiryDate: "Aug 10, 2025",
     created: "May 1, 2025",
@@ -10760,30 +10836,44 @@ const richCellColumns: ColumnDef<DeviceInfo>[] = [
   {
     accessorKey: "location",
     header: "Location",
-    cell: ({ row }) => (
-      <div className="flex items-center gap-1">
-        <svg
-          className="h-4 w-4 text-muted-foreground"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth={2}
-            d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
-          />
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth={2}
-            d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
-          />
-        </svg>
-        <span className="text-sm">{row.getValue("location")}</span>
-      </div>
-    ),
+    cell: ({ row }) => {
+      const location = row.getValue("location") as string;
+      const truncatedLocation = location.length > 30 ? location.slice(0, 30) + "..." : location;
+      
+      return (
+        <TooltipProvider>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <div className="flex items-center gap-1 cursor-help">
+                <svg
+                  className="h-4 w-4 text-muted-foreground flex-shrink-0"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                  />
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                  />
+                </svg>
+                <span className="text-sm truncate">{truncatedLocation}</span>
+              </div>
+            </TooltipTrigger>
+            <TooltipContent>
+              <p className="max-w-xs">{location}</p>
+            </TooltipContent>
+          </Tooltip>
+        </TooltipProvider>
+      );
+    },
   },
   {
     accessorKey: "status",
@@ -10898,7 +10988,7 @@ const DataTableWithRichCellsDemo = () => {
             {table.getHeaderGroups().map((headerGroup) => (
               <TableRow key={headerGroup.id}>
                 {headerGroup.headers.map((header) => (
-                  <TableHead key={header.id}>
+                  <TableHead key={header.id} className="bg-muted/50 dark:bg-muted/50 text-sm font-medium">
                     {header.isPlaceholder
                       ? null
                       : flexRender(
@@ -10919,7 +11009,7 @@ const DataTableWithRichCellsDemo = () => {
                   className="border-b border-border"
                 >
                   {row.getVisibleCells().map((cell) => (
-                    <TableCell key={cell.id}>
+                    <TableCell key={cell.id} className="bg-background dark:bg-background text-xs">
                       {flexRender(
                         cell.column.columnDef.cell,
                         cell.getContext()
@@ -10994,7 +11084,7 @@ const data: DeviceInfo[] = [
     deviceCategory: 'Mobile Phone',
     tokenId: '1284654',
     type: 'Domestic Appliances',
-    location: '78 East 4th Street, Tuc...',
+    location: '78 East 4th Street, Tucson, AZ 85701',
     status: 'Inactive',
     expiryDate: 'Oct 25, 2025',
     created: 'Oct 25, 2025',
@@ -11008,7 +11098,7 @@ const data: DeviceInfo[] = [
     deviceCategory: 'Tablet',
     tokenId: '1284654',
     type: 'Vehicle',
-    location: '2715 Ash Dr. San Jose, So...',
+    location: '2715 Ash Dr. San Jose, South Dakota 57117',
     status: 'Discarded/Deleted',
     expiryDate: 'Oct 25, 2025',
     created: 'Oct 25, 2025',
@@ -11067,15 +11157,29 @@ const columns: ColumnDef<DeviceInfo>[] = [
   {
     accessorKey: 'location',
     header: 'Location',
-    cell: ({ row }) => (
-      <div className='flex items-center gap-1'>
-        <svg className='h-4 w-4 text-muted-foreground' fill='none' viewBox='0 0 24 24' stroke='currentColor'>
-          <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z' />
-          <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M15 11a3 3 0 11-6 0 3 3 0 016 0z' />
-        </svg>
-        <span className='text-sm'>{row.getValue('location')}</span>
-      </div>
-    )
+    cell: ({ row }) => {
+      const location = row.getValue('location') as string;
+      const truncatedLocation = location.length > 30 ? location.slice(0, 30) + '...' : location;
+      
+      return (
+        <TooltipProvider>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <div className='flex items-center gap-1 cursor-help'>
+                <svg className='h-4 w-4 text-muted-foreground flex-shrink-0' fill='none' viewBox='0 0 24 24' stroke='currentColor'>
+                  <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z' />
+                  <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M15 11a3 3 0 11-6 0 3 3 0 016 0z' />
+                </svg>
+                <span className='text-sm truncate'>{truncatedLocation}</span>
+              </div>
+            </TooltipTrigger>
+            <TooltipContent>
+              <p className='max-w-xs'>{location}</p>
+            </TooltipContent>
+          </Tooltip>
+        </TooltipProvider>
+      );
+    }
   },
   {
     accessorKey: 'status',
@@ -11167,7 +11271,7 @@ export default function DataTableWithRichCellsDemo() {
             {table.getHeaderGroups().map(headerGroup => (
               <TableRow key={headerGroup.id}>
                 {headerGroup.headers.map(header => (
-                  <TableHead key={header.id}>
+                  <TableHead key={header.id} className="bg-muted/50 dark:bg-muted/50 text-sm font-medium">
                     {header.isPlaceholder
                       ? null
                       : flexRender(header.column.columnDef.header, header.getContext())}
@@ -11185,7 +11289,7 @@ export default function DataTableWithRichCellsDemo() {
                   className='border-b border-border'
                 >
                   {row.getVisibleCells().map(cell => (
-                    <TableCell key={cell.id}>
+                    <TableCell key={cell.id} className="bg-background dark:bg-background text-xs">
                       {flexRender(cell.column.columnDef.cell, cell.getContext())}
                     </TableCell>
                   ))}
@@ -11371,19 +11475,19 @@ const DataTableWithDualHeadersDemo = () => {
               </TableHead>
               <TableHead
                 colSpan={2}
-                className="text-center bg-muted/30 font-medium border-b border-r"
+                className="text-center font-medium border-b border-r"
               >
                 Units
               </TableHead>
               <TableHead
                 colSpan={4}
-                className="text-center bg-muted/30 font-medium border-b border-r"
+                className="text-center font-medium border-b border-r"
               >
                 Values
               </TableHead>
               <TableHead
                 colSpan={2}
-                className="text-center bg-muted/30 font-medium border-b border-r"
+                className="text-center font-medium border-b border-r"
               >
                 Alerts
               </TableHead>
@@ -11638,13 +11742,13 @@ export default function DataTableWithDualHeadersDemo() {
             {/* First header row - Group headers */}
             <TableRow>
               <TableHead rowSpan={2} className='border-b-2 border-r align-middle'>Services</TableHead>
-              <TableHead colSpan={2} className='text-center bg-muted/30 font-medium border-b border-r'>
+              <TableHead colSpan={2} className='text-center font-medium border-b border-r'>
                 Units
               </TableHead>
-              <TableHead colSpan={4} className='text-center bg-muted/30 font-medium border-b border-r'>
+              <TableHead colSpan={4} className='text-center font-medium border-b border-r'>
                 Values
               </TableHead>
-              <TableHead colSpan={2} className='text-center bg-muted/30 font-medium border-b border-r'>
+              <TableHead colSpan={2} className='text-center font-medium border-b border-r'>
                 Alerts
               </TableHead>
               <TableHead rowSpan={2} className='border-b-2 align-middle'>Card Limit</TableHead>
@@ -11726,14 +11830,14 @@ const nestedTableData: MemberData[] = [
   {
     id: "1",
     fullName: "Jason Lee",
-    ssn: "•••••8374",
+    ssn: "****•8374",
     numberOfCards: 4,
     memberId: "5840001858",
     cards: [
       {
         cardNumber: "••65",
         programType: "Prepaid",
-        status: "In Active",
+        status: "Inactive",
         amount: "$230,000.00",
         actions: "Continue",
       },
@@ -11763,7 +11867,7 @@ const nestedTableData: MemberData[] = [
   {
     id: "2",
     fullName: "Sophia Martinez",
-    ssn: "•••••3214",
+    ssn: "****•3214",
     numberOfCards: 1,
     memberId: "5840001859",
     cards: [
@@ -11779,7 +11883,7 @@ const nestedTableData: MemberData[] = [
   {
     id: "3",
     fullName: "Oliver Thompson",
-    ssn: "•••••5643",
+    ssn: "****•5843",
     numberOfCards: 1,
     memberId: "5840001860",
     cards: [
@@ -11795,7 +11899,7 @@ const nestedTableData: MemberData[] = [
   {
     id: "4",
     fullName: "Emma Wilson",
-    ssn: "•••••7865",
+    ssn: "****•7865",
     numberOfCards: 3,
     memberId: "5840001861",
     cards: [
@@ -11825,7 +11929,7 @@ const nestedTableData: MemberData[] = [
   {
     id: "5",
     fullName: "Noah Brown",
-    ssn: "•••••9012",
+    ssn: "****•9012",
     numberOfCards: 2,
     memberId: "5840001862",
     cards: [
@@ -11916,7 +12020,7 @@ const DataTableWithNestedTableDemo = () => {
             {table.getHeaderGroups().map((headerGroup) => (
               <TableRow key={headerGroup.id}>
                 {headerGroup.headers.map((header) => (
-                  <TableHead key={header.id}>
+                  <TableHead key={header.id} className="bg-muted/50 dark:bg-muted/50 text-sm font-medium">
                     {header.isPlaceholder
                       ? null
                       : flexRender(
@@ -11937,7 +12041,7 @@ const DataTableWithNestedTableDemo = () => {
                     className="border-b border-border hover:bg-muted/50"
                   >
                     {row.getVisibleCells().map((cell) => (
-                      <TableCell key={cell.id}>
+                      <TableCell key={cell.id} className="bg-background dark:bg-background text-xs">
                         {flexRender(
                           cell.column.columnDef.cell,
                           cell.getContext()
@@ -11956,19 +12060,19 @@ const DataTableWithNestedTableDemo = () => {
                             <Table>
                               <TableHeader>
                                 <TableRow className="border-b">
-                                  <TableHead className="font-semibold">
+                                  <TableHead className="bg-muted/50 dark:bg-muted/50 text-sm font-semibold">
                                     Card Number
                                   </TableHead>
-                                  <TableHead className="font-semibold">
+                                  <TableHead className="bg-muted/50 dark:bg-muted/50 text-sm font-semibold">
                                     Program Type
                                   </TableHead>
-                                  <TableHead className="font-semibold">
+                                  <TableHead className="bg-muted/50 dark:bg-muted/50 text-sm font-semibold">
                                     Status
                                   </TableHead>
-                                  <TableHead className="font-semibold">
+                                  <TableHead className="bg-muted/50 dark:bg-muted/50 text-sm font-semibold">
                                     Amount
                                   </TableHead>
-                                  <TableHead className="font-semibold">
+                                  <TableHead className="bg-muted/50 dark:bg-muted/50 text-sm font-semibold">
                                     Actions
                                   </TableHead>
                                 </TableRow>
@@ -11979,7 +12083,7 @@ const DataTableWithNestedTableDemo = () => {
                                     key={idx}
                                     className="border-b border-border bg-background"
                                   >
-                                    <TableCell>
+                                    <TableCell className="bg-background dark:bg-background text-xs">
                                       <div className="flex items-center gap-3">
                                         <div
                                           className={`w-12 h-7 rounded-sm ${
@@ -11999,21 +12103,21 @@ const DataTableWithNestedTableDemo = () => {
                                         </span>
                                       </div>
                                     </TableCell>
-                                    <TableCell className="text-sm">
+                                    <TableCell className="bg-background dark:bg-background text-xs">
                                       {card.programType}
                                     </TableCell>
-                                    <TableCell>
+                                    <TableCell className="bg-background dark:bg-background text-xs">
                                       {card.status === "Active" ? (
-                                        <span className="text-green-600 font-medium text-sm">
+                                        <Badge variant="default" className="bg-green-100 text-green-700 hover:bg-green-100">
                                           Active
-                                        </span>
+                                        </Badge>
                                       ) : (
-                                        <span className="inline-flex items-center rounded-sm bg-red-100 px-2 py-0.5 text-xs font-medium text-red-700">
-                                          In Active
-                                        </span>
+                                        <Badge variant="destructive" className="bg-red-100 text-red-700 hover:bg-red-100">
+                                          Inactive
+                                        </Badge>
                                       )}
                                     </TableCell>
-                                    <TableCell className="font-semibold text-sm">
+                                    <TableCell className="bg-background dark:bg-background text-xs font-semibold">
                                       <div className="flex items-center gap-1">
                                         {card.amount}
                                         <svg
@@ -12037,7 +12141,7 @@ const DataTableWithNestedTableDemo = () => {
                                         </svg>
                                       </div>
                                     </TableCell>
-                                    <TableCell>
+                                    <TableCell className="bg-background dark:bg-background text-xs">
                                       <button className="text-blue-600 hover:text-blue-700 font-medium text-sm flex items-center gap-1">
                                         Continue
                                         <svg
@@ -12129,14 +12233,14 @@ const data: MemberData[] = [
   {
     id: '1',
     fullName: 'Jason Lee',
-    ssn: '•••••8374',
+    ssn: '****•8374',
     numberOfCards: 4,
     memberId: '5840001858',
     cards: [
       {
         cardNumber: '••65',
         programType: 'Prepaid',
-        status: 'In Active',
+        status: 'Inactive',
         amount: '$230,000.00',
         actions: 'Continue'
       },
@@ -12166,7 +12270,7 @@ const data: MemberData[] = [
   {
     id: '2',
     fullName: 'Sophia Martinez',
-    ssn: '•••••3214',
+    ssn: '****•3214',
     numberOfCards: 1,
     memberId: '5840001859',
     cards: [
@@ -12251,7 +12355,7 @@ export default function DataTableWithNestedTableDemo() {
             {table.getHeaderGroups().map(headerGroup => (
               <TableRow key={headerGroup.id}>
                 {headerGroup.headers.map(header => (
-                  <TableHead key={header.id}>
+                  <TableHead key={header.id} className="bg-muted/50 dark:bg-muted/50 text-sm font-medium">
                     {header.isPlaceholder
                       ? null
                       : flexRender(header.column.columnDef.header, header.getContext())}
@@ -12266,7 +12370,7 @@ export default function DataTableWithNestedTableDemo() {
                 <React.Fragment key={row.id}>
                   <TableRow className='border-b border-border hover:bg-muted/50'>
                     {row.getVisibleCells().map(cell => (
-                      <TableCell key={cell.id}>
+                      <TableCell key={cell.id} className="bg-background dark:bg-background text-xs">
                         {flexRender(cell.column.columnDef.cell, cell.getContext())}
                       </TableCell>
                     ))}
@@ -12278,17 +12382,17 @@ export default function DataTableWithNestedTableDemo() {
                           <Table>
                             <TableHeader>
                               <TableRow className='border-b'>
-                                <TableHead className='font-semibold'>Card Number</TableHead>
-                                <TableHead className='font-semibold'>Program Type</TableHead>
-                                <TableHead className='font-semibold'>Status</TableHead>
-                                <TableHead className='font-semibold'>Amount</TableHead>
-                                <TableHead className='font-semibold'>Actions</TableHead>
+                                <TableHead className='bg-muted/50 dark:bg-muted/50 text-sm font-semibold'>Card Number</TableHead>
+                                <TableHead className='bg-muted/50 dark:bg-muted/50 text-sm font-semibold'>Program Type</TableHead>
+                                <TableHead className='bg-muted/50 dark:bg-muted/50 text-sm font-semibold'>Status</TableHead>
+                                <TableHead className='bg-muted/50 dark:bg-muted/50 text-sm font-semibold'>Amount</TableHead>
+                                <TableHead className='bg-muted/50 dark:bg-muted/50 text-sm font-semibold'>Actions</TableHead>
                               </TableRow>
                             </TableHeader>
                             <TableBody>
                               {row.original.cards.map((card, idx) => (
                                 <TableRow key={idx} className='border-b border-border bg-background'>
-                                  <TableCell>
+                                  <TableCell className="bg-background dark:bg-background text-xs">
                                     <div className='flex items-center gap-3'>
                                       <div className={\`w-12 h-7 rounded-sm \${
                                         card.cardNumber === '••65' ? 'bg-orange-500' :
@@ -12303,11 +12407,13 @@ export default function DataTableWithNestedTableDemo() {
                                   <TableCell className='text-sm'>{card.programType}</TableCell>
                                   <TableCell>
                                     {card.status === 'Active' ? (
-                                      <span className='text-green-600 font-medium text-sm'>Active</span>
+                                      <Badge variant="default" className="bg-green-100 text-green-700 hover:bg-green-100">
+                                        Active
+                                      </Badge>
                                     ) : (
-                                      <span className='inline-flex items-center rounded-sm bg-red-100 px-2 py-0.5 text-xs font-medium text-red-700'>
-                                        In Active
-                                      </span>
+                                      <Badge variant="destructive" className="bg-red-100 text-red-700 hover:bg-red-100">
+                                        Inactive
+                                      </Badge>
                                     )}
                                   </TableCell>
                                   <TableCell className='font-semibold text-sm'>
