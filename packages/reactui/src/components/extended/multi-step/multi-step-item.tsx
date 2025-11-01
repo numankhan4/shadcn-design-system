@@ -59,7 +59,8 @@ export const MultiStepItem = React.forwardRef<HTMLDivElement, MultiStepItemProps
 
     const stepState = getStepState(step)
     const isActive = activeStep === step
-    const isCompleted = completedProp ?? completedSteps.has(step)
+    // If step is active, it's not completed (even if in completedSteps set)
+    const isCompleted = completedProp ?? (completedSteps.has(step) && !isActive)
     const hasError = errorProp ?? stepState === "error"
     const isDisabled = disabled ?? (linear && !canNavigateToStep(step))
     const isClickable = !isDisabled && !isActive

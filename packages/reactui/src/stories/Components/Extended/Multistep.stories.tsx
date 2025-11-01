@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react"
 import React from "react"
 import {
   MultiStepRoot,
+  MultiStepRouter,
   MultiStepList,
   MultiStepItem,
   MultiStepPanels,
@@ -94,16 +95,6 @@ type Story = StoryObj<typeof meta>
 export const Playground: Story = {
   render: (args) => {
     const [activeStep, setActiveStep] = React.useState(0)
-    const [completedSteps, setCompletedSteps] = React.useState<Set<number>>(new Set())
-
-    const handleNext = () => {
-      setCompletedSteps(prev => new Set(prev).add(activeStep))
-      setActiveStep(prev => Math.min(prev + 1, args.totalSteps - 1))
-    }
-
-    const handleBack = () => {
-      setActiveStep(prev => Math.max(prev - 1, 0))
-    }
 
     return (
       <div className="w-full max-w-3xl space-y-6">
@@ -120,7 +111,6 @@ export const Playground: Story = {
                 step={i}
                 label={`Step ${i + 1}`}
                 description={`Description for step ${i + 1}`}
-                completed={completedSteps.has(i)}
               />
             ))}
           </MultiStepList>
@@ -139,23 +129,7 @@ export const Playground: Story = {
             ))}
           </MultiStepPanels>
 
-          <MultiStepFooter>
-            <div className="flex items-center justify-between w-full">
-              <Button
-                variant="outline"
-                onClick={handleBack}
-                disabled={activeStep === 0}
-              >
-                Back
-              </Button>
-              <Button
-                onClick={handleNext}
-                disabled={activeStep === args.totalSteps - 1}
-              >
-                {activeStep === args.totalSteps - 1 ? "Finish" : "Next"}
-              </Button>
-            </div>
-          </MultiStepFooter>
+          <MultiStepFooter />
         </MultiStepRoot>
       </div>
     )
@@ -1150,6 +1124,269 @@ export const CheckoutFlow: Story = {
             onFinish={() => alert("Order placed!")}
           />
         </MultiStepRoot>
+      </div>
+    )
+  },
+}
+
+/**
+ * Test backward navigation - active state should reset when going back to completed steps
+ */
+export const BackwardNavigation: Story = {
+  render: () => {
+    const [activeStep, setActiveStep] = React.useState(0)
+
+    return (
+      <div className="w-full max-w-3xl">
+        <div className="mb-6 p-4 bg-blue-50 rounded-lg">
+          <h3 className="font-semibold mb-2">🔧 Bug Fix Test: Backward Navigation</h3>
+          <p className="text-sm text-muted-foreground">
+            1. Click "Next" to complete steps and move forward<br/>
+            2. Click "Back" to return to completed steps<br/>
+            3. ✅ The step should show as ACTIVE (not completed) when you go back to it
+          </p>
+        </div>
+
+        <MultiStepRoot
+          totalSteps={4}
+          activeStep={activeStep}
+          onStepChange={setActiveStep}
+        >
+          <MultiStepList>
+            <MultiStepItem step={0} label="Account Setup" />
+            <MultiStepItem step={1} label="Personal Info" />
+            <MultiStepItem step={2} label="Verification" />
+            <MultiStepItem step={3} label="Complete" />
+          </MultiStepList>
+
+          <MultiStepPanels>
+            <MultiStepPanel step={0}>
+              <div className="p-6 bg-gray-50 rounded-lg">
+                <h3 className="text-xl font-semibold mb-4">Step 1: Account Setup</h3>
+                <p className="text-muted-foreground mb-4">
+                  Current Step: {activeStep + 1}
+                </p>
+                <div className="space-y-3">
+                  <input 
+                    type="email" 
+                    placeholder="Email address" 
+                    className="w-full px-4 py-2 border rounded-md"
+                  />
+                  <input 
+                    type="password" 
+                    placeholder="Password" 
+                    className="w-full px-4 py-2 border rounded-md"
+                  />
+                </div>
+              </div>
+            </MultiStepPanel>
+
+            <MultiStepPanel step={1}>
+              <div className="p-6 bg-gray-50 rounded-lg">
+                <h3 className="text-xl font-semibold mb-4">Step 2: Personal Information</h3>
+                <p className="text-muted-foreground mb-4">
+                  Current Step: {activeStep + 1}
+                </p>
+                <div className="space-y-3">
+                  <input 
+                    type="text" 
+                    placeholder="Full Name" 
+                    className="w-full px-4 py-2 border rounded-md"
+                  />
+                  <input 
+                    type="tel" 
+                    placeholder="Phone Number" 
+                    className="w-full px-4 py-2 border rounded-md"
+                  />
+                </div>
+              </div>
+            </MultiStepPanel>
+
+            <MultiStepPanel step={2}>
+              <div className="p-6 bg-gray-50 rounded-lg">
+                <h3 className="text-xl font-semibold mb-4">Step 3: Verify Your Email</h3>
+                <p className="text-muted-foreground mb-4">
+                  Current Step: {activeStep + 1}
+                </p>
+                <p className="text-muted-foreground">
+                  We've sent a verification code to your email address.
+                </p>
+              </div>
+            </MultiStepPanel>
+
+            <MultiStepPanel step={3}>
+              <div className="p-6 bg-green-50 rounded-lg text-center">
+                <CheckCircle className="w-16 h-16 mx-auto text-green-600 mb-4" />
+                <h3 className="text-xl font-semibold mb-2">All Done!</h3>
+                <p className="text-muted-foreground">
+                  Your account has been created successfully.
+                </p>
+              </div>
+            </MultiStepPanel>
+          </MultiStepPanels>
+
+          <MultiStepFooter />
+        </MultiStepRoot>
+
+        <div className="mt-6 p-4 bg-gray-100 rounded-lg">
+          <h4 className="text-sm font-semibold mb-2">Debug Info:</h4>
+          <p className="text-xs text-muted-foreground">
+            Active Step: {activeStep + 1} / 4
+          </p>
+        </div>
+      </div>
+    )
+  },
+}
+
+/**
+ * Router integration example - simulates Next.js route-based navigation
+ */
+export const RouterIntegration: Story = {
+  render: () => {
+    // Simulate Next.js router
+    const [currentRoute, setCurrentRoute] = React.useState("/account")
+    const routes = ["/account", "/profile", "/verification", "/complete"]
+
+    return (
+      <div className="w-full max-w-3xl">
+        <div className="mb-6 p-4 bg-purple-50 rounded-lg">
+          <h3 className="font-semibold mb-2">🚀 Next.js Router Integration</h3>
+          <p className="text-sm text-muted-foreground mb-3">
+            Each step corresponds to a different route. Navigation updates the URL.
+          </p>
+          <div className="flex items-center gap-2 text-xs font-mono bg-white p-2 rounded border">
+            <span className="text-muted-foreground">Current Route:</span>
+            <span className="font-bold text-primary">{currentRoute}</span>
+          </div>
+        </div>
+
+        <MultiStepRouter
+          totalSteps={4}
+          routes={routes}
+          basePath=""
+          getCurrentRoute={() => currentRoute}
+          navigateToRoute={(route) => {
+            console.log("Navigating to:", route)
+            setCurrentRoute(route)
+          }}
+          onRouteChange={(route, step) => {
+            console.log("Route changed:", route, "Step:", step)
+          }}
+        >
+          <MultiStepList>
+            <MultiStepItem step={0} label="Account" description="/account" />
+            <MultiStepItem step={1} label="Profile" description="/profile" />
+            <MultiStepItem step={2} label="Verify" description="/verification" />
+            <MultiStepItem step={3} label="Done" description="/complete" />
+          </MultiStepList>
+
+          <MultiStepPanels>
+            <MultiStepPanel step={0}>
+              <div className="p-6 bg-gray-50 rounded-lg">
+                <h3 className="text-xl font-semibold mb-2">Account Setup</h3>
+                <p className="text-sm text-muted-foreground mb-4">Route: /account</p>
+                <div className="space-y-3">
+                  <input 
+                    type="email" 
+                    placeholder="Email" 
+                    className="w-full px-4 py-2 border rounded-md"
+                  />
+                  <input 
+                    type="password" 
+                    placeholder="Password" 
+                    className="w-full px-4 py-2 border rounded-md"
+                  />
+                </div>
+              </div>
+            </MultiStepPanel>
+
+            <MultiStepPanel step={1}>
+              <div className="p-6 bg-gray-50 rounded-lg">
+                <h3 className="text-xl font-semibold mb-2">Profile Information</h3>
+                <p className="text-sm text-muted-foreground mb-4">Route: /profile</p>
+                <div className="space-y-3">
+                  <input 
+                    type="text" 
+                    placeholder="Full Name" 
+                    className="w-full px-4 py-2 border rounded-md"
+                  />
+                  <input 
+                    type="tel" 
+                    placeholder="Phone" 
+                    className="w-full px-4 py-2 border rounded-md"
+                  />
+                </div>
+              </div>
+            </MultiStepPanel>
+
+            <MultiStepPanel step={2}>
+              <div className="p-6 bg-gray-50 rounded-lg">
+                <h3 className="text-xl font-semibold mb-2">Email Verification</h3>
+                <p className="text-sm text-muted-foreground mb-4">Route: /verification</p>
+                <p className="text-muted-foreground">
+                  Check your email for the verification code.
+                </p>
+              </div>
+            </MultiStepPanel>
+
+            <MultiStepPanel step={3}>
+              <div className="p-6 bg-green-50 rounded-lg text-center">
+                <CheckCircle className="w-16 h-16 mx-auto text-green-600 mb-4" />
+                <h3 className="text-xl font-semibold mb-2">Registration Complete!</h3>
+                <p className="text-sm text-muted-foreground mb-4">Route: /complete</p>
+                <p className="text-muted-foreground">
+                  Your account is ready to use.
+                </p>
+              </div>
+            </MultiStepPanel>
+          </MultiStepPanels>
+
+          <MultiStepFooter />
+        </MultiStepRouter>
+
+        <div className="mt-6 space-y-3">
+          <div className="p-4 bg-gray-100 rounded-lg">
+            <h4 className="text-sm font-semibold mb-2">How to use with Next.js App Router:</h4>
+            <pre className="text-xs bg-white p-3 rounded border overflow-x-auto">
+{`import { useRouter, usePathname } from "next/navigation"
+import { MultiStepRouter } from "@c4/reactui"
+
+export default function OnboardingLayout() {
+  const router = useRouter()
+  const pathname = usePathname()
+
+  return (
+    <MultiStepRouter
+      totalSteps={4}
+      routes={["/account", "/profile", "/verification", "/complete"]}
+      basePath="/onboarding"
+      getCurrentRoute={() => pathname}
+      navigateToRoute={(route) => router.push(route)}
+    >
+      {/* Your step content */}
+    </MultiStepRouter>
+  )
+}`}
+            </pre>
+          </div>
+
+          <div className="p-4 bg-gray-100 rounded-lg">
+            <h4 className="text-sm font-semibold mb-2">Quick Test:</h4>
+            <div className="flex flex-wrap gap-2">
+              {routes.map((route, index) => (
+                <Button
+                  key={route}
+                  size="sm"
+                  variant={currentRoute === route ? "default" : "outline"}
+                  onClick={() => setCurrentRoute(route)}
+                >
+                  Go to {route}
+                </Button>
+              ))}
+            </div>
+          </div>
+        </div>
       </div>
     )
   },

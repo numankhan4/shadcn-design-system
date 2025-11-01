@@ -2,6 +2,9 @@
 export { MultiStepRoot } from "./multi-step-root"
 export type { MultiStepRootProps } from "./multi-step-root"
 
+export { MultiStepRouter } from "./multi-step-router"
+export type { MultiStepRouterProps } from "./multi-step-router"
+
 export { MultiStepList } from "./multi-step-list"
 export type { MultiStepListProps } from "./multi-step-list"
 
