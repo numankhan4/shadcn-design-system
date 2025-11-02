@@ -62,11 +62,15 @@ import { useTheme } from '@c4/reactui';
 
 function Component() {
   const { 
-    currentTheme,     // "light" | "dark" | "system" | "highContrast" 
-    resolvedTheme,    // Actual theme being applied
+    theme,            // "light" | "dark" | "highContrast" | "highContrastDark" | "system" | "systemContrast"
+    resolvedTheme,    // Actual theme being applied: "light" | "dark" | "highContrast" | "highContrastDark"
     systemTheme,      // OS preference: "light" | "dark"
     setTheme,         // Function to change theme
     toggleTheme,      // Quick light/dark toggle
+    toggleContrastTheme, // Toggle between high contrast themes
+    cycleTheme,       // Cycle through all available themes
+    lightCycleTheme,  // Cycle through light themes only (light, dark, system)
+    contrastCycleTheme, // Cycle through contrast themes only (highContrast, highContrastDark, systemContrast)
     mounted           // Ready state for SSR
   } = useTheme();
   
@@ -107,13 +111,37 @@ import { useStandaloneTheme, useSystemTheme } from '@c4/reactui';
 
 function Component() {
   // Works without ThemeProvider wrapper
-  const { theme, setTheme, toggleTheme } = useStandaloneTheme();
+  const { 
+    theme, 
+    resolvedTheme,
+    setTheme, 
+    toggleTheme,
+    toggleContrastTheme,
+    cycleTheme,
+    lightCycleTheme,
+    contrastCycleTheme,
+    mounted 
+  } = useStandaloneTheme();
   const systemTheme = useSystemTheme();
   
   return (
-    <button onClick={toggleTheme}>
-      Toggle Theme (current: {theme})
-    </button>
+    <div>
+      <button onClick={toggleTheme}>
+        Toggle Theme (current: {theme})
+      </button>
+      <button onClick={toggleContrastTheme}>
+        Toggle Contrast Theme
+      </button>
+      <button onClick={cycleTheme}>
+        Cycle All Themes
+      </button>
+      <button onClick={lightCycleTheme}>
+        Cycle Light Themes
+      </button>
+      <button onClick={contrastCycleTheme}>
+        Cycle Contrast Themes
+      </button>
+    </div>
   );
 }
 ```
@@ -123,10 +151,11 @@ function Component() {
 ```tsx
 interface ThemeProviderProps {
   children: React.ReactNode;
-  defaultTheme?: "light" | "dark" | "highContrast" | "highContrastDark" | "system";
-  storageKey?: string;                    // localStorage key (default: "i2c-dsm-theme")
+  defaultTheme?: "light" | "dark" | "highContrast" | "highContrastDark" | "system" | "systemContrast";
+  storageKey?: string;                    // localStorage key (default: "theme")
   switcherVariant?: 'select' | 'button';  // Default UI for ThemeSwitcher
-  enableSystem?: boolean;                 // Enable system theme detection
+  themeDisplayNames?: Record<string, string>; // Custom display names for themes
+  allowAllThemes?: boolean;               // Show all themes or contextual subset
 }
 ```
 
@@ -136,7 +165,8 @@ interface ThemeProviderProps {
 - `dark` - Standard dark theme  
 - `highContrast` - High contrast light theme
 - `highContrastDark` - High contrast dark theme
-- `system` - Follow OS preference
+- `system` - Follow OS preference (light/dark)
+- `systemContrast` - Follow OS preference (high contrast variants)
 
 ## CSS Classes Applied
 
@@ -159,14 +189,33 @@ The theme system automatically applies CSS classes to `document.documentElement`
 ## TypeScript Types
 
 ```tsx
-type Theme = "light" | "dark" | "highContrast" | "highContrastDark" | "system";
+type Theme = "light" | "dark" | "highContrast" | "highContrastDark" | "system" | "systemContrast";
 type ResolvedTheme = "light" | "dark" | "highContrast" | "highContrastDark";
 ```
 
+## Theme Functions
+
+### Theme Toggling
+- `toggleTheme()` - Toggles between light and dark themes
+- `toggleContrastTheme()` - Toggles between high contrast themes
+
+### Theme Cycling  
+- `cycleTheme()` - Cycles through all available themes
+- `lightCycleTheme()` - Cycles through: light → dark → system
+- `contrastCycleTheme()` - Cycles through: highContrast → highContrastDark → systemContrast
+
+### Theme Resolution
+- `system` resolves to user's OS preference (light or dark)
+- `systemContrast` resolves to high contrast variant based on OS preference
+
 ## Best Practices
 
-1. **Always use ThemeProvider** at the root of your app
+1. **Always use ThemeProvider** at the root of your app for consistency
 2. **Check `mounted` state** for SSR safety when needed
-3. **Use utility hooks** for specific theme checks
-4. **Set `enableSystem={true}`** to respect user OS preferences
-5. **Use `defaultTheme="system"`** for best UX
+3. **Use utility hooks** for specific theme checks (useIsDarkMode, useIsHighContrast, etc.)
+4. **Use `defaultTheme="system"`** for best user experience
+5. **Use specific cycling functions** for targeted theme switching:
+   - Use `lightCycleTheme()` for basic light/dark switching
+   - Use `contrastCycleTheme()` for accessibility-focused interfaces
+   - Use `cycleTheme()` for full theme exploration
+6. **Leverage `systemContrast`** for automatic high contrast based on OS preferences
