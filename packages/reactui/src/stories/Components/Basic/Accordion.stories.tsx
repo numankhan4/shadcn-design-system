@@ -8,14 +8,14 @@ import {
 } from "../../../components/ui/collapsible"
 import { ChevronRightIcon, SettingsIcon, UsersIcon } from "@c4/shad-icons"
 import { useState } from "react"
-interface AccordianStoryProps {
+interface AccordionStoryProps {
     type: string,
     collapsible: boolean,
     defaultValue: string,
     disabled?: boolean,
     onValueChange?(value: string): void,
 }
-const meta: Meta<AccordianStoryProps> = {
+const meta: Meta<AccordionStoryProps> = {
     title: 'Components/Basic/Accordion',
     component: Accordion,
     parameters: {
@@ -189,26 +189,26 @@ export const Default: Story = {
     )
 };
 
-export const NestedAccordian: Story = {
+export const NestedAccordion: Story = {
     render: (args) => (
         <AccordionNested args={{ ...args, type: "nested" }} />
     )
 };
 
 
-export const CollapsibleAccordian: Story = {
+export const CollapsibleAccordion: Story = {
     render: (args) => (
         <AccordionNested args={{ ...args, collapsible: true }} />
     ),
 };
 
-export const NonCollapsibleAccordian: Story = {
+export const NonCollapsibleAccordion: Story = {
     render: (args) => (
         <AccordionNested args={{ ...args, collapsible: false }} />
     ),
 };
 
-export const DisabledAccordian: Story = {
+export const DisabledAccordion: Story = {
     render: (args) => (
         <AccordionNested args={{ ...args, disabled: true, defaultValue: "" }} />
     ),
