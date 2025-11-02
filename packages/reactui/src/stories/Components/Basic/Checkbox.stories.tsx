@@ -221,12 +221,12 @@ export const Playground: Story = {
           );
         default: // right
           return (
-            <div className="space-y-1">
-              <div className="flex items-center space-x-2">
-                {checkbox}
+            <div className="flex items-start gap-2">
+              {checkbox}
+              <div className="grid gap-0.5 leading-none">
                 {label}
+                {description}
               </div>
-              {description}
             </div>
           );
       }
@@ -265,26 +265,30 @@ export const Default: Story = {
 export const WithText: Story = {
   render: () => (
     <div className="space-y-4">
-      <div className="space-y-2">
-        <div className="flex items-center space-x-2">
-          <Checkbox id="terms1" />
-          <Label htmlFor="terms1">Accept terms and conditions</Label>
+      <div className="flex items-start gap-2">
+        <Checkbox id="terms1" />
+        <div className="grid gap-0.5 leading-none">
+          <Label htmlFor="terms1">
+            Accept terms and conditions
+          </Label>
+          <p className="text-xs text-muted-foreground">
+            By checking this box, you agree to our terms and conditions.
+          </p>
         </div>
-        <p className="text-xs text-muted-foreground">
-          By clicking this checkbox, you agree to the terms and conditions.
-        </p>
       </div>
 
       <Separator />
 
-      <div className="space-y-2">
-        <div className="flex items-center space-x-2">
-          <Checkbox id="notifications" />
-          <Label htmlFor="notifications">Enable notifications</Label>
+      <div className="flex items-start gap-2">
+        <Checkbox id="notifications" />
+        <div className="grid gap-0.5 leading-none">
+          <Label htmlFor="notifications">
+            Enable notifications
+          </Label>
+          <p className="text-xs text-muted-foreground">
+            You can enable or disable notifications at any time.
+          </p>
         </div>
-        <p className="text-xs text-muted-foreground">
-          You can enable or disable notifications at any time.
-        </p>
       </div>
     </div>
   ),
@@ -354,18 +358,18 @@ export const Indeterminate: Story = {
 
     return (
       <div className="space-y-4">
-        <div className="space-y-2">
-          <div className="flex items-center space-x-2">
-            <Checkbox 
-              id="parent" 
-              checked={parentChecked}
-              onCheckedChange={handleParentChange}
-            />
+        <div className="flex items-start gap-2">
+          <Checkbox 
+            id="parent" 
+            checked={parentChecked}
+            onCheckedChange={handleParentChange}
+          />
+          <div className="grid gap-1.5 leading-none">
             <Label htmlFor="parent" className="font-medium">Select all features</Label>
+            <p className="text-xs text-muted-foreground">
+              Parent checkbox showing indeterminate state when some children are selected.
+            </p>
           </div>
-          <p className="text-xs text-muted-foreground">
-            Parent checkbox showing indeterminate state when some children are selected.
-          </p>
         </div>
 
         <div className="ml-6 space-y-3">
@@ -434,18 +438,18 @@ export const MultipleSelections: Story = {
           <h3 className="text-lg font-medium mb-4">Notification Preferences</h3>
           <div className="space-y-4">
             {items.map((item) => (
-              <div key={item.id} className="space-y-2">
-                <div className="flex items-center space-x-2">
-                  <Checkbox 
-                    id={item.id}
-                    checked={selectedItems.includes(item.id)}
-                    onCheckedChange={(checked) => handleItemToggle(item.id, checked)}
-                  />
+              <div key={item.id} className="flex items-start gap-2">
+                <Checkbox 
+                  id={item.id}
+                  checked={selectedItems.includes(item.id)}
+                  onCheckedChange={(checked) => handleItemToggle(item.id, checked)}
+                />
+                <div className="grid gap-0.5 leading-none">
                   <Label htmlFor={item.id}>{item.label}</Label>
+                  <p className="text-xs text-muted-foreground">
+                    {item.description}
+                  </p>
                 </div>
-                <p className="text-xs text-muted-foreground ml-6">
-                  {item.description}
-                </p>
               </div>
             ))}
           </div>
@@ -484,7 +488,7 @@ export const Controlled: Story = {
       <div className="space-y-6">
         <div className="space-y-4">
           <h4 className="text-sm font-medium">External Controls</h4>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             <Button size="sm" onClick={() => setChecked(!checked)}>
               Toggle First
             </Button>
@@ -507,32 +511,32 @@ export const Controlled: Story = {
         </div>
 
         <div className="space-y-4">
-          <div className="space-y-2">
-            <div className="flex items-center space-x-2">
-              <Checkbox 
-                id="controlled1"
-                checked={checked}
-                onCheckedChange={(checked) => setChecked(checked === true)}
-              />
+          <div className="flex items-start gap-2">
+            <Checkbox 
+              id="controlled1"
+              checked={checked}
+              onCheckedChange={(checked) => setChecked(checked === true)}
+            />
+            <div className="grid gap-0.5 leading-none">
               <Label htmlFor="controlled1">Controlled checkbox 1</Label>
+              <p className="text-xs text-muted-foreground">
+                State: {checked ? 'checked' : 'unchecked'}
+              </p>
             </div>
-            <p className="text-xs text-muted-foreground">
-              State: {checked ? 'checked' : 'unchecked'}
-            </p>
           </div>
 
-          <div className="space-y-2">
-            <div className="flex items-center space-x-2">
-              <Checkbox 
-                id="controlled2"
-                checked={secondChecked}
-                onCheckedChange={(checked) => setSecondChecked(checked === true)}
-              />
+          <div className="flex items-start gap-2">
+            <Checkbox 
+              id="controlled2"
+              checked={secondChecked}
+              onCheckedChange={(checked) => setSecondChecked(checked === true)}
+            />
+            <div className="grid gap-0.5 leading-none">
               <Label htmlFor="controlled2">Controlled checkbox 2</Label>
+              <p className="text-xs text-muted-foreground">
+                State: {secondChecked ? 'checked' : 'unchecked'}
+              </p>
             </div>
-            <p className="text-xs text-muted-foreground">
-              State: {secondChecked ? 'checked' : 'unchecked'}
-            </p>
           </div>
         </div>
       </div>
@@ -582,13 +586,13 @@ export const WithCards: Story = {
     };
 
     return (
-      <div className="space-y-4">
+      <div className="space-y-4 w-full max-w-5xl">
         <h3 className="text-lg font-medium">Select Plans</h3>
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="grid gap-4 grid-cols-1 md:grid-cols-3">
           {plans.map((plan) => (
             <Card 
               key={plan.id} 
-              className={`cursor-pointer transition-colors ${
+              className={`cursor-pointer transition-all ${
                 selectedPlans.includes(plan.id) ? 'ring-2 ring-primary' : ''
               }`}
               onClick={() => handlePlanToggle(plan.id, !selectedPlans.includes(plan.id))}
@@ -632,6 +636,7 @@ export const WithCards: Story = {
     );
   },
   parameters: {
+    layout: 'padded',
     docs: {
       description: {
         story: 'Checkboxes integrated with card components for plan selection.'
@@ -758,34 +763,34 @@ export const FormIntegration: Story = {
 
             <Separator />
 
-            <div className="space-y-2">
-              <div className="flex items-center space-x-2">
-                <Checkbox 
-                  id="newsletter"
-                  name="newsletter"
-                  checked={formData.newsletter}
-                  onCheckedChange={(checked) => handleCheckboxChange('newsletter', checked)}
-                />
+            <div className="flex items-start gap-2">
+              <Checkbox 
+                id="newsletter"
+                name="newsletter"
+                checked={formData.newsletter}
+                onCheckedChange={(checked) => handleCheckboxChange('newsletter', checked)}
+              />
+              <div className="grid gap-0.5 leading-none">
                 <Label htmlFor="newsletter">Subscribe to newsletter</Label>
+                <p className="text-xs text-muted-foreground">
+                  Get updates about new features and promotions
+                </p>
               </div>
-              <p className="text-xs text-muted-foreground ml-6">
-                Get updates about new features and promotions
-              </p>
             </div>
 
-            <div className="space-y-2">
-              <div className="flex items-center space-x-2">
-                <Checkbox 
-                  id="marketing"
-                  name="marketing"
-                  checked={formData.marketing}
-                  onCheckedChange={(checked) => handleCheckboxChange('marketing', checked)}
-                />
+            <div className="flex items-start gap-2">
+              <Checkbox 
+                id="marketing"
+                name="marketing"
+                checked={formData.marketing}
+                onCheckedChange={(checked) => handleCheckboxChange('marketing', checked)}
+              />
+              <div className="grid gap-0.5 leading-none">
                 <Label htmlFor="marketing">Receive marketing communications</Label>
+                <p className="text-xs text-muted-foreground">
+                  Allow us to contact you about special offers
+                </p>
               </div>
-              <p className="text-xs text-muted-foreground ml-6">
-                Allow us to contact you about special offers
-              </p>
             </div>
           </div>
 
@@ -810,6 +815,63 @@ export const FormIntegration: Story = {
     docs: {
       description: {
         story: 'Checkbox integration in forms with validation, required fields, and error handling.'
+      }
+    }
+  }
+};
+
+// Checkbox with card styling
+export const CheckboxCard: Story = {
+  render: () => {
+    const [autoStart, setAutoStart] = React.useState(true);
+    const [autoUpdate, setAutoUpdate] = React.useState(false);
+
+    return (
+      <div className="space-y-2 max-w-md">
+        <Label 
+          htmlFor="auto-start"
+          className={`flex items-start gap-2 rounded-lg border p-3 cursor-pointer transition-colors hover:bg-[color-mix(in_srgb,var(--accent)_50%,transparent)] ${
+            autoStart 
+              ? 'border-blue-500 bg-blue-50 dark:border-blue-600 dark:bg-blue-950' 
+              : ''
+          }`}
+        >
+          <Checkbox
+            id="auto-start"
+            checked={autoStart}
+            onCheckedChange={(checked) => setAutoStart(checked === true)}
+          />
+          <div className="grid gap-1.5 font-normal">
+            <p className="text-sm leading-none font-medium">Auto Start</p>
+            <p className="text-muted-foreground text-sm">Starting with your OS.</p>
+          </div>
+        </Label>
+
+        <Label 
+          htmlFor="auto-update"
+          className={`flex items-start gap-2 rounded-lg border p-3 cursor-pointer transition-colors hover:bg-[color-mix(in_srgb,var(--accent)_50%,transparent)] ${
+            autoUpdate 
+              ? 'border-blue-500 bg-blue-50 dark:border-blue-600 dark:bg-blue-950' 
+              : ''
+          }`}
+        >
+          <Checkbox 
+            id="auto-update"
+            checked={autoUpdate}
+            onCheckedChange={(checked) => setAutoUpdate(checked === true)}
+          />
+          <div className="grid gap-1.5 font-normal">
+            <p className="text-sm leading-none font-medium">Auto update</p>
+            <p className="text-muted-foreground text-sm">Download and install new version</p>
+          </div>
+        </Label>
+      </div>
+    );
+  },
+  parameters: {
+    docs: {
+      description: {
+        story: 'Checkboxes integrated with card-style labels. The label border and background change when the checkbox is checked.'
       }
     }
   }
