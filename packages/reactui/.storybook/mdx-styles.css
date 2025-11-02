@@ -1,5 +1,35 @@
 /* Storybook MDX Global Styles - Replaces inline JSX styles for SB10 compatibility */
 
+body, .sbdocs-wrapper {
+    background-color: var(--background) !important;
+    color: var(--foreground) !important;
+}
+.sbdocs-preview {
+  background-color: var(--card) !important;
+      border-style: var(--tw-border-style) !important;
+    border-width: 1px;
+        --tw-shadow: var(--shadow-sm);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow) !important;
+}
+.sb-bar{
+  background-color: var(--muted) !important;
+}
+.docblock-argstable thead > tr > *{
+    background-color: var(--muted) !important;
+    color: var(--foreground) !important;
+}
+.docblock-argstable tbody > tr > *{
+    background-color: var(--background) !important;
+    color: var(--foreground) !important;
+}
+.sbdocs-title,
+.css-qa4clq :where(h3:not(.sb-anchor, .sb-unstyled, .sb-unstyled h3)){
+  color: var(--foreground) !important;
+}
+.css-qa4clq :where(p:not(.sb-anchor, .sb-unstyled, .sb-unstyled p)){
+   color: var(--foreground) !important;
+}
+
 /* Hero Banners */
 .sb-hero-banner {
   background: linear-gradient(135deg, hsl(var(--destructive)) 0%, hsl(var(--primary)) 100%);

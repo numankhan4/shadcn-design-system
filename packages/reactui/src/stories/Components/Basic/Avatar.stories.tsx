@@ -305,37 +305,45 @@ export const AvatarGroup: Story = {
 // Avatar with status indicators
 export const WithStatusIndicator: Story = {
   render: () => (
-    <div className="flex items-center gap-6">
-      <div className="relative">
-        <Avatar>
-          <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" />
-          <AvatarFallback>CN</AvatarFallback>
-        </Avatar>
-        <div className="absolute -bottom-0 -right-0 h-3 w-3 bg-green-500 rounded-full border-2 border-background" />
-        <p className="text-xs mt-1 text-center">Online</p>
+    <div className="flex items-start gap-6">
+      <div className="flex flex-col items-center gap-2">
+        <div className="relative">
+          <Avatar>
+            <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" />
+            <AvatarFallback>CN</AvatarFallback>
+          </Avatar>
+          <div className="absolute bottom-0 right-0 h-3 w-3 bg-green-500 rounded-full border-2 border-background" />
+        </div>
+        <p className="text-xs text-center">Online</p>
       </div>
-      <div className="relative">
-        <Avatar>
-          <AvatarImage src="https://github.com/vercel.png" alt="@vercel" />
-          <AvatarFallback>VC</AvatarFallback>
-        </Avatar>
-        <div className="absolute -bottom-0 -right-0 h-3 w-3 bg-yellow-500 rounded-full border-2 border-background" />
-        <p className="text-xs mt-1 text-center">Away</p>
+      <div className="flex flex-col items-center gap-2">
+        <div className="relative">
+          <Avatar>
+            <AvatarImage src="https://github.com/vercel.png" alt="@vercel" />
+            <AvatarFallback>VC</AvatarFallback>
+          </Avatar>
+          <div className="absolute bottom-0 right-0 h-3 w-3 bg-yellow-500 rounded-full border-2 border-background" />
+        </div>
+        <p className="text-xs text-center">Away</p>
       </div>
-      <div className="relative">
-        <Avatar>
-          <AvatarImage src="https://github.com/nextjs.png" alt="@nextjs" />
-          <AvatarFallback>NJ</AvatarFallback>
-        </Avatar>
-        <div className="absolute -bottom-0 -right-0 h-3 w-3 bg-red-500 rounded-full border-2 border-background" />
-        <p className="text-xs mt-1 text-center">Busy</p>
+      <div className="flex flex-col items-center gap-2">
+        <div className="relative">
+          <Avatar>
+            <AvatarImage src="https://github.com/nextjs.png" alt="@nextjs" />
+            <AvatarFallback>NJ</AvatarFallback>
+          </Avatar>
+          <div className="absolute bottom-0 right-0 h-3 w-3 bg-red-500 rounded-full border-2 border-background" />
+        </div>
+        <p className="text-xs text-center">Busy</p>
       </div>
-      <div className="relative">
-        <Avatar>
-          <AvatarFallback>OF</AvatarFallback>
-        </Avatar>
-        <div className="absolute -bottom-0 -right-0 h-3 w-3 bg-gray-400 rounded-full border-2 border-background" />
-        <p className="text-xs mt-1 text-center">Offline</p>
+      <div className="flex flex-col items-center gap-2">
+        <div className="relative">
+          <Avatar>
+            <AvatarFallback>OF</AvatarFallback>
+          </Avatar>
+          <div className="absolute bottom-0 right-0 h-3 w-3 bg-gray-400 rounded-full border-2 border-background" />
+        </div>
+        <p className="text-xs text-center">Offline</p>
       </div>
     </div>
   ),
@@ -347,65 +355,6 @@ export const WithStatusIndicator: Story = {
     }
   }
 };
-
-// Loading states
-export const LoadingStates: Story = {
-  render: () => {
-    const [status, setStatus] = useState<'idle' | 'loading' | 'loaded' | 'error'>('idle');
-    
-    return (
-      <div className="space-y-4">
-        <div className="flex gap-4">
-          <button 
-            onClick={() => setStatus('loading')}
-            className="px-3 py-1 text-xs bg-blue-500 text-white rounded"
-          >
-            Loading
-          </button>
-          <button 
-            onClick={() => setStatus('loaded')}
-            className="px-3 py-1 text-xs bg-green-500 text-white rounded"
-          >
-            Loaded
-          </button>
-          <button 
-            onClick={() => setStatus('error')}
-            className="px-3 py-1 text-xs bg-red-500 text-white rounded"
-          >
-            Error
-          </button>
-        </div>
-        
-        <div className="flex items-center gap-4">
-          <Avatar>
-            <AvatarImage 
-              src={status === 'error' ? 'invalid-url' : 'https://github.com/shadcn.png'}
-              alt="@shadcn"
-              onLoadingStatusChange={setStatus}
-            />
-            <AvatarFallback delayMs={600}>
-              {status === 'loading' ? '...' : 'CN'}
-            </AvatarFallback>
-          </Avatar>
-          <div className="text-sm">
-            <p>Status: <span className="font-mono">{status}</span></p>
-            <p className="text-muted-foreground text-xs">
-              Click buttons to simulate different loading states
-            </p>
-          </div>
-        </div>
-      </div>
-    );
-  },
-  parameters: {
-    docs: {
-      description: {
-        story: 'Interactive example showing different loading states with callbacks.'
-      }
-    }
-  }
-};
-
 // Custom fallback content
 export const CustomFallback: Story = {
   render: () => (
