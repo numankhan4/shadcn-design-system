@@ -46,7 +46,9 @@ const meta = {
   argTypes: {},
   render: (args) => (
     <DropdownMenu {...args}>
-      <DropdownMenuTrigger>Open</DropdownMenuTrigger>
+      <DropdownMenuTrigger>
+        <Button variant="outline">Open</Button>
+      </DropdownMenuTrigger>
       <DropdownMenuContent className="w-44">
         <DropdownMenuLabel>My Account</DropdownMenuLabel>
         <DropdownMenuSeparator />
@@ -77,7 +79,9 @@ export const Default: Story = {};
 export const WithShortcuts: Story = {
   render: (args) => (
     <DropdownMenu {...args}>
-      <DropdownMenuTrigger>Open</DropdownMenuTrigger>
+      <DropdownMenuTrigger>
+        <Button variant="outline">Open</Button>
+      </DropdownMenuTrigger>
       <DropdownMenuContent className="w-44">
         <DropdownMenuLabel>Controls</DropdownMenuLabel>
         <DropdownMenuItem>
@@ -99,7 +103,9 @@ export const WithShortcuts: Story = {
 export const WithSubmenus: Story = {
   render: (args) => (
     <DropdownMenu {...args}>
-      <DropdownMenuTrigger>Open</DropdownMenuTrigger>
+      <DropdownMenuTrigger>
+        <Button variant="outline">Open</Button>
+      </DropdownMenuTrigger>
       <DropdownMenuContent className="w-44">
         <DropdownMenuItem>
           <SearchIcon className="mr-2 size-4" />
@@ -143,9 +149,11 @@ export const WithSubmenus: Story = {
 export const WithRadioItems: Story = {
   render: (args) => (
     <DropdownMenu {...args}>
-      <DropdownMenuTrigger>Open</DropdownMenuTrigger>
-      <DropdownMenuContent className="w-44">
-        <DropdownMenuLabel inset>Status</DropdownMenuLabel>
+      <DropdownMenuTrigger>
+        <Button variant="outline">Open</Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent className="w-44" align="start">
+        <DropdownMenuLabel >Status</DropdownMenuLabel>
         <DropdownMenuRadioGroup value="warning">
           <DropdownMenuRadioItem value="info">Info</DropdownMenuRadioItem>
           <DropdownMenuRadioItem value="warning">Warning</DropdownMenuRadioItem>
@@ -162,7 +170,9 @@ export const WithRadioItems: Story = {
 export const WithCheckboxes: Story = {
   render: (args) => (
     <DropdownMenu {...args}>
-      <DropdownMenuTrigger>Open</DropdownMenuTrigger>
+      <DropdownMenuTrigger>
+        <Button variant="outline">Open</Button>
+      </DropdownMenuTrigger>
       <DropdownMenuContent className="w-44">
         <DropdownMenuCheckboxItem checked>
           Autosave

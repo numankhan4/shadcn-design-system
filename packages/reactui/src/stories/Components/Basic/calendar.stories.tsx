@@ -756,41 +756,42 @@ export const CalendarHijri: Story = {
                     selected={date}
                     onSelect={setDate}
                     dir="ltr"
-                    className="rounded-lg border shadow-sm size-72"
+                    className="rounded-lg border shadow-sm"
                 />
             </div>
         );
     }
 };
 
-export const DateRangeMode: Story = {
+export const DateRangeMode: StoryObj = {
     args: {
-        disabled: true,
-        mode: "multiple",
-        captionLayout: "dropdown-months"
+        disabled: false,
+        mode: "range",
+        captionLayout: "dropdown-months",
     },
 
     parameters: {
-        controls: {hideNoControlsWarning: true}
+        controls: { hideNoControlsWarning: true },
     },
 
     render: () => {
-        const [date, setDate] = useState<Date | undefined>(
-            new Date(2025, 5, 12)
-        );
+        const [dateRange, setDateRange] = React.useState<DateRange | undefined>({
+            from: new Date(2025, 5, 12),
+            to: new Date(2025, 6, 15),
+        })
 
         return (
             <Calendar
-                mode="single"
-                defaultMonth={date}
+                mode="range"
+                defaultMonth={dateRange?.from}
+                selected={dateRange}
+                onSelect={setDateRange}
                 numberOfMonths={2}
-                selected={date}
-                onSelect={setDate}
                 className="rounded-lg border shadow-sm"
             />
-        );
-    }
-};
+        )
+    },
+}
 
 export const CaptionLayoutVariations: Story = {
     args: {
@@ -1084,7 +1085,6 @@ export const DateOfBirthPicker: Story = {
                         <Button
                             variant="outline"
                             id="date"
-                            className="size-48 justify-between font-normal"
                         >
                             {date && date instanceof Date ? date.toLocaleDateString() : "Select date"}
                             <ChevronDownIcon/>
@@ -1137,7 +1137,7 @@ export const DateAndTimePicker: Story = {
                             <Button
                                 variant="outline"
                                 id="date-picker"
-                                className="size-32 justify-between font-normal"
+
                             >
                                 {date && date instanceof Date ? date.toLocaleDateString() : "Select date"}
                                 <ChevronDownIcon/>

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import {useEffect, useState} from 'react';
 import {
     formatBytes,
     useFileUpload,
@@ -12,8 +12,8 @@ import {
     AlertDescription,
     AlertTitle,
 } from '../../../../components/ui/alert';
-import { Badge } from '../../../../components/ui/badge';
-import { Button } from '../../../../components/ui/Button';
+import {Badge} from '../../../../components/ui/badge';
+import {Button} from '../../../../components/ui/Button';
 import {
     Table,
     TableBody,
@@ -113,7 +113,7 @@ export default function TableUpload({
         useState<FileUploadItem[]>(defaultUploadFiles);
 
     const [
-        { isDragging, errors },
+        {isDragging, errors},
         {
             removeFile,
             clearFiles,
@@ -133,8 +133,8 @@ export default function TableUpload({
         onFilesChange: (newFiles) => {
             const newUploadFiles = newFiles.map((file) => {
                 const existing = uploadFiles.find((f) => f.id === file.id);
-                if (existing) return { ...existing, ...file };
-                return { ...file, progress: 0, status: 'uploading' as const };
+                if (existing) return {...existing, ...file};
+                return {...file, progress: 0, status: 'uploading' as const};
             });
             setUploadFiles(newUploadFiles);
             onFilesChange?.(newFiles);
@@ -159,7 +159,7 @@ export default function TableUpload({
                             error: shouldFail ? 'Upload failed. Please retry.' : undefined,
                         };
                     }
-                    return { ...file, progress: nextProgress };
+                    return {...file, progress: nextProgress};
                 }),
             );
         }, 500);
@@ -175,7 +175,7 @@ export default function TableUpload({
         setUploadFiles((prev) =>
             prev.map((f) =>
                 f.id === id
-                    ? { ...f, progress: 0, status: 'uploading', error: undefined }
+                    ? {...f, progress: 0, status: 'uploading', error: undefined}
                     : f,
             ),
         );
@@ -183,13 +183,13 @@ export default function TableUpload({
 
     const getFileIcon = (file: File | FileMetadata) => {
         const type = file.type;
-        if (type.startsWith('image/')) return <ImageIcon className="size-4" />;
-        if (type.startsWith('video/')) return <VideoIcon className="size-4" />;
-        if (type.startsWith('audio/')) return <HeadphonesIcon className="size-4" />;
-        if (type.includes('pdf')) return <FileTextIcon className="size-4" />;
-        if (type.includes('sheet')) return <FileSpreadsheetIcon className="size-4" />;
-        if (type.includes('zip')) return <FileArchiveIcon className="size-4" />;
-        return <FileTextIcon className="size-4" />;
+        if (type.startsWith('image/')) return <ImageIcon className="size-4"/>;
+        if (type.startsWith('video/')) return <VideoIcon className="size-4"/>;
+        if (type.startsWith('audio/')) return <HeadphonesIcon className="size-4"/>;
+        if (type.includes('pdf')) return <FileTextIcon className="size-4"/>;
+        if (type.includes('sheet')) return <FileSpreadsheetIcon className="size-4"/>;
+        if (type.includes('zip')) return <FileArchiveIcon className="size-4"/>;
+        return <FileTextIcon className="size-4"/>;
     };
 
     const getFileTypeLabel = (file: File | FileMetadata) => {
@@ -219,10 +219,10 @@ export default function TableUpload({
                 onDragOver={handleDragOver}
                 onDrop={handleDrop}
             >
-                <input {...getInputProps()} className="sr-only" />
+                <input {...getInputProps()} className="sr-only"/>
                 <div className="flex flex-col items-center gap-4">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-full bg-muted">
-                        <Upload className="h-5 w-5 text-muted-foreground" />
+                    <div  className={cn("flex h-12 w-12 items-center justify-center rounded-full", isDragging ? "bg-primary/10 duration-150 ease-in" : "bg-secondary duration-150 ease-out")}>
+                        <Upload className="h-4 w-4 text-muted-foreground"/>
                     </div>
                     <div className="space-y-2">
                         <p className="text-sm font-medium">
@@ -251,11 +251,11 @@ export default function TableUpload({
                         </h3>
                         <div className="flex gap-2">
                             <Button onClick={openFileDialog} variant="outline" size="sm">
-                                <CloudUpload />
+                                <CloudUpload/>
                                 Add files
                             </Button>
                             <Button onClick={clearFiles} variant="outline" size="sm">
-                                <Trash2 />
+                                <Trash2/>
                                 Remove all
                             </Button>
                         </div>
@@ -264,103 +264,105 @@ export default function TableUpload({
                     <div className="rounded-lg border">
                         <Table>
                             <TableHeader>
-                                <TableRow>
-                                    <TableHead>Name</TableHead>
-                                    <TableHead>Type</TableHead>
-                                    <TableHead>Size</TableHead>
-                                    <TableHead className="text-end">Actions</TableHead>
+                                <TableRow className="border-b transition-colors hover:bg-secondary-foreground  [&:has(td):hover]:bg-orange-900 data-[state=selected]:bg-orange-300 text-xs font-medium text-muted-foreground">
+                                    <TableHead className="px-4 text-left rtl:text-right align-middle font-normal text-muted-foreground [&:has([role=checkbox])]:pe-0 h-9">Name</TableHead>
+                                    <TableHead className="px-4 text-left rtl:text-right align-middle font-normal text-muted-foreground [&:has([role=checkbox])]:pe-0 h-9">Type</TableHead>
+                                    <TableHead className="px-4 text-left rtl:text-right align-middle font-normal text-muted-foreground [&:has([role=checkbox])]:pe-0 h-9">Size</TableHead>
+                                    <TableHead className="px-4 rtl:text-right align-middle font-normal text-muted-foreground [&:has([role=checkbox])]:pe-0 h-9 w-[100px] text-end">Actions</TableHead>
                                 </TableRow>
                             </TableHeader>
                             <TableBody>
                                 {uploadFiles.map((fileItem) => (
                                     <TableRow key={fileItem.id}>
-                                        <TableCell className="py-2">
-                                            <div className="flex items-center gap-2">
-                                                <div className="relative size-8 flex items-center justify-center text-muted-foreground">
+                                        <TableCell className="py-2 ps-1.5">
+                                            <div className="flex items-center gap-1">
+                                                <div
+                                                    className={cn(
+                                                        'size-8 shrink-0 relative flex items-center justify-center text-muted-foreground/80',
+                                                    )}
+                                                >
                                                     {fileItem.status === 'uploading' ? (
-                                                        <svg
-                                                            className="size-8 -rotate-90"
-                                                            viewBox="0 0 32 32"
-                                                        >
-                                                            <circle
-                                                                cx="16"
-                                                                cy="16"
-                                                                r="14"
-                                                                fill="none"
-                                                                stroke="currentColor"
-                                                                strokeWidth="2"
-                                                                className="text-muted-foreground/20"
-                                                            />
-                                                            <circle
-                                                                cx="16"
-                                                                cy="16"
-                                                                r="14"
-                                                                fill="none"
-                                                                stroke="currentColor"
-                                                                strokeWidth="2"
-                                                                strokeDasharray={`${2 * Math.PI * 14}`}
-                                                                strokeDashoffset={`${
-                                                                    2 *
-                                                                    Math.PI *
-                                                                    14 *
-                                                                    (1 - fileItem.progress / 100)
-                                                                }`}
-                                                                className="text-primary transition-all duration-300"
-                                                                strokeLinecap="round"
-                                                            />
-                                                        </svg>
+                                                        <div className="relative">
+                                                            <svg className="size-8 -rotate-90" viewBox="0 0 32 32">
+                                                                <circle
+                                                                    cx="16"
+                                                                    cy="16"
+                                                                    r="14"
+                                                                    fill="none"
+                                                                    stroke="currentColor"
+                                                                    strokeWidth="2"
+                                                                    className="text-muted-foreground/20"
+                                                                />
+                                                                {/* Progress circle */}
+                                                                <circle
+                                                                    cx="16"
+                                                                    cy="16"
+                                                                    r="14"
+                                                                    fill="none"
+                                                                    stroke="currentColor"
+                                                                    strokeWidth="2"
+                                                                    strokeDasharray={`${2 * Math.PI * 14}`}
+                                                                    strokeDashoffset={`${2 * Math.PI * 14 * (1 - fileItem.progress / 100)}`}
+                                                                    className="text-primary transition-all duration-300"
+                                                                    strokeLinecap="round"
+                                                                />
+                                                            </svg>
+                                                            {/* File icon in center */}
+                                                            <div
+                                                                className="absolute inset-0 flex items-center justify-center">
+                                                                {getFileIcon(fileItem.file)}
+                                                            </div>
+                                                        </div>
                                                     ) : (
-                                                        getFileIcon(fileItem.file)
+                                                        <div className="not-[]:size-8 flex items-center justify-center">
+                                                            {getFileIcon(fileItem.file)}
+                                                        </div>
                                                     )}
                                                 </div>
-                                                <p className="truncate text-sm font-medium">
+                                                <p className="flex items-center gap-1 truncate text-sm font-medium">
                                                     {fileItem.file.name}
                                                     {fileItem.status === 'error' && (
-                                                        <Badge variant="destructive" className="ml-1">
+                                                        <Badge variant="destructive">
                                                             Error
                                                         </Badge>
                                                     )}
                                                 </p>
                                             </div>
                                         </TableCell>
-                                        <TableCell>
+                                        <TableCell className="py-2">
                                             <Badge variant="secondary" className="text-xs">
                                                 {getFileTypeLabel(fileItem.file)}
                                             </Badge>
                                         </TableCell>
-                                        <TableCell className="text-sm text-muted-foreground">
+                                        <TableCell className="py-2 text-sm text-muted-foreground">
                                             {formatBytes(fileItem.file.size)}
                                         </TableCell>
-                                        <TableCell className="text-end">
-                                            <div className="flex justify-end gap-1">
+                                        <TableCell className="py-2 pe-1">
+                                            <div className="flex items-center gap-1">
                                                 {fileItem.preview && (
-                                                    <Button variant={'ghost'} size="icon" className="size-8">
-                                                        <a
-                                                            href={fileItem.preview}
-                                                            target="_blank"
-                                                            rel="noopener noreferrer"
-                                                        >
-                                                            <Download className="size-3.5" />
+                                                    <Button variant={'link'} size="icon" className="cursor-pointer group focus-visible:outline-hidden inline-flex items-center justify-center has-data-[arrow=true]:justify-between whitespace-nowrap text-sm font-medium ring-offset-background transition-[color,box-shadow] disabled:pointer-events-none disabled:opacity-60 [&_svg]:shrink-0 text-muted-foreground hover:text-foreground data-[state=open]:text-foreground shrink-0 rounded-md focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 p-0 [&_svg:not([class*=size-])]:size-4 size-8" asChild>
+                                                        <a href={fileItem.preview} target="_blank">
+                                                            <Download className="size-3.5"/>
                                                         </a>
                                                     </Button>
                                                 )}
                                                 {fileItem.status === 'error' ? (
                                                     <Button
-                                                        variant={'ghost'}
+                                                        variant={'link'}
                                                         onClick={() => retryUpload(fileItem.id)}
                                                         size="icon"
                                                         className="size-8 text-destructive/80 hover:text-destructive"
                                                     >
-                                                        <RefreshCwIcon className="size-3.5" />
+                                                        <RefreshCwIcon className="size-3.5"/>
                                                     </Button>
                                                 ) : (
                                                     <Button
-                                                        variant={'ghost'}
+                                                        variant={'link'}
                                                         onClick={() => removeUploadFile(fileItem.id)}
                                                         size="icon"
-                                                        className="size-8"
+                                                        className="cursor-pointer group focus-visible:outline-hidden inline-flex items-center justify-center has-data-[arrow=true]:justify-between whitespace-nowrap text-sm font-medium ring-offset-background transition-[color,box-shadow] disabled:pointer-events-none disabled:opacity-60 [&_svg]:shrink-0 text-muted-foreground hover:text-foreground data-[state=open]:text-foreground shrink-0 rounded-md focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 p-0 [&_svg:not([class*=size-])]:size-4 size-8"
                                                     >
-                                                        <Trash2 className="size-3.5" />
+                                                        <Trash2 className="size-3.5"/>
                                                     </Button>
                                                 )}
                                             </div>
@@ -376,7 +378,7 @@ export default function TableUpload({
             {/* Error Alert */}
             {errors.length > 0 && (
                 <Alert variant="destructive" className="mt-5">
-                    <TriangleAlert />
+                    <TriangleAlert/>
                     <AlertTitle>File upload error(s)</AlertTitle>
                     <AlertDescription>
                         {errors.map((err, i) => (

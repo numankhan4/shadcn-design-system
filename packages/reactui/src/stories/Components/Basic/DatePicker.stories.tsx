@@ -902,7 +902,7 @@ export const RangeWithPresets: Story = {
 				</PopoverTrigger>
 				<PopoverContent className="w-auto p-0" align="start">
 					<div className="flex">
-						<div className="border-r p-3 space-y-1">
+						<div className=" border-r p-3 space-y-1 w-min">
 							<div className="text-sm font-medium mb-2">Presets</div>
 							{presets.map((preset) => (
 								<Button
@@ -916,17 +916,20 @@ export const RangeWithPresets: Story = {
 								</Button>
 							))}
 						</div>
-						<div>
-							<Calendar
-								mode="range"
-								selected={date}
-								onSelect={(range) => {
-									if (range) {
-										setDate(range as { from: Date | undefined; to: Date | undefined });
-									}
-								}}
-								numberOfMonths={2}
-							/>
+						<div className={'flex-3/4'}>
+							<div className={'grid grid-cols-1 gap-2'}>
+								<Calendar
+									className={'w-full'}
+									mode="range"
+									selected={date}
+									onSelect={(range) => {
+										if (range) {
+											setDate(range as { from: Date | undefined; to: Date | undefined });
+										}
+									}}
+									numberOfMonths={2}
+								/>
+							</div>
 						</div>
 					</div>
 				</PopoverContent>
@@ -1452,7 +1455,7 @@ export const NaturalLanguagePicker: Story = {
 		function parseNaturalDate(value: string): Date | null {
 			const today = new Date();
 			const lower = value.toLowerCase().trim();
-			
+
 			if (lower === "today") return today;
 			if (lower === "tomorrow") {
 				const tomorrow = new Date(today);
@@ -1464,7 +1467,7 @@ export const NaturalLanguagePicker: Story = {
 				yesterday.setDate(yesterday.getDate() - 1);
 				return yesterday;
 			}
-			
+
 			// Match "in X days"
 			const inDaysMatch = lower.match(/^in (\d+) days?$/);
 			if (inDaysMatch) {
@@ -1473,7 +1476,7 @@ export const NaturalLanguagePicker: Story = {
 				future.setDate(future.getDate() + days);
 				return future;
 			}
-			
+
 			// Match "X days ago"
 			const daysAgoMatch = lower.match(/^(\d+) days? ago$/);
 			if (daysAgoMatch) {
@@ -1482,14 +1485,14 @@ export const NaturalLanguagePicker: Story = {
 				past.setDate(past.getDate() - days);
 				return past;
 			}
-			
+
 			// Match "next week"
 			if (lower === "next week") {
 				const nextWeek = new Date(today);
 				nextWeek.setDate(nextWeek.getDate() + 7);
 				return nextWeek;
 			}
-			
+
 			// Try standard date parsing
 			const parsedDate = new Date(value);
 			return !isNaN(parsedDate.getTime()) ? parsedDate : null;

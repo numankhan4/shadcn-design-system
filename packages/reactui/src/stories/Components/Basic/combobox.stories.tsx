@@ -72,12 +72,14 @@ const BasicCombobox = ({
                            searchPlaceholder = 'Search framework...',
                            emptyText = 'No framework found.',
                            width = 'w-[200px]',
+                           size = 'default',
                        }: {
     items?: Framework[];
     placeholder?: string;
     searchPlaceholder?: string;
     emptyText?: string;
     width?: string;
+    size?: 'default' | 'sm' | 'lg' | 'icon' | 'icon-sm' | 'icon-lg';
 }) => {
     const [open, setOpen] = React.useState(false);
     const [value, setValue] = React.useState('');
@@ -86,6 +88,7 @@ const BasicCombobox = ({
         <Popover open={open} onOpenChange={setOpen}>
             <PopoverTrigger asChild>
                 <Button
+                    size={size}
                     variant="outline"
                     role="combobox"
                     aria-expanded={open}
@@ -131,9 +134,11 @@ const BasicCombobox = ({
 const PopoverCombobox = ({
                              items = statuses,
                              placeholder = '+ Set status',
+                             size = 'default',
                          }: {
     items?: Status[];
     placeholder?: string;
+    size?: 'default' | 'sm' | 'lg' | 'icon' | 'icon-sm' | 'icon-lg';
 }) => {
     const [open, setOpen] = React.useState(false);
     const [selectedStatus, setSelectedStatus] = React.useState<Status | null>(null);
@@ -143,7 +148,7 @@ const PopoverCombobox = ({
             <p className="text-sm text-muted-foreground">Status</p>
             <Popover open={open} onOpenChange={setOpen}>
                 <PopoverTrigger asChild>
-                    <Button variant="outline" className="w-[150px] justify-start">
+                    <Button variant="outline" size={size} className="w-[150px] justify-start">
                         {selectedStatus ? <>{selectedStatus.label}</> : <>{placeholder}</>}
                     </Button>
                 </PopoverTrigger>
@@ -191,11 +196,11 @@ const DropdownCombobox = ({
 
     return (
         <div
-            className="flex w-full flex-col items-start justify-between rounded-md border px-4 py-3 sm:flex-row sm:items-center">
+            className="flex w-full min-w-xs flex-col items-start justify-between rounded-md border px-4 py-3 sm:flex-row sm:items-center">
             <p className="text-sm font-medium leading-none">
-        <span className="mr-2 rounded-lg bg-primary px-2 py-1 text-xs text-primary-foreground">
-          {label}
-        </span>
+                <span className="mr-2 rounded-lg bg-primary px-2 py-1 text-xs text-primary-foreground">
+                    {label}
+                </span>
                 <span className="text-muted-foreground">{taskText}</span>
             </p>
             <DropdownMenu open={open} onOpenChange={setOpen}>
@@ -248,9 +253,11 @@ const DropdownCombobox = ({
 const ResponsiveCombobox = ({
                                 items = statuses,
                                 placeholder = '+ Set status',
+                                size = 'default',
                             }: {
     items?: Status[];
     placeholder?: string;
+    size?: 'default' | 'sm' | 'lg' | 'icon' | 'icon-sm' | 'icon-lg';
 }) => {
     const [open, setOpen] = React.useState(false);
     const isDesktop = useMediaQuery('(min-width: 768px)');
@@ -260,7 +267,7 @@ const ResponsiveCombobox = ({
         return (
             <Popover open={open} onOpenChange={setOpen}>
                 <PopoverTrigger asChild>
-                    <Button variant="outline" className="w-[150px] justify-start">
+                    <Button variant="outline" size={size} className="w-[150px] justify-start">
                         {selectedStatus ? <>{selectedStatus.label}</> : <>{placeholder}</>}
                     </Button>
                 </PopoverTrigger>
@@ -274,7 +281,7 @@ const ResponsiveCombobox = ({
     return (
         <Drawer open={open} onOpenChange={setOpen}>
             <DrawerTrigger asChild>
-                <Button variant="outline" className="w-[150px] justify-start">
+                <Button variant="outline" size={size} className="w-[150px] justify-start">
                     {selectedStatus ? <>{selectedStatus.label}</> : <>{placeholder}</>}
                 </Button>
             </DrawerTrigger>
@@ -358,6 +365,7 @@ export const Basic: Story = {
         searchPlaceholder: 'Search framework...',
         emptyText: 'No framework found.',
         width: 'w-[200px]',
+        size: 'default',
     },
     argTypes: {
         items: {
@@ -380,6 +388,11 @@ export const Basic: Story = {
             control: 'text',
             description: 'Width of the combobox',
         },
+        size: {
+            control: 'select',
+            options: ['default', 'sm', 'lg', 'icon', 'icon-sm', 'icon-lg'],
+            description: 'Size of the trigger button (default: h-9, sm: h-8, lg: h-10, icon: size-9)',
+        },
     },
     parameters: {
         docs: {
@@ -395,6 +408,7 @@ export const PopoverStyle: Story = {
     args: {
         items: statuses,
         placeholder: '+ Set status',
+        size: 'default',
     },
     argTypes: {
         items: {
@@ -404,6 +418,11 @@ export const PopoverStyle: Story = {
         placeholder: {
             control: 'text',
             description: 'Placeholder text for the trigger button',
+        },
+        size: {
+            control: 'select',
+            options: ['default', 'sm', 'lg', 'icon', 'icon-sm', 'icon-lg'],
+            description: 'Size of the trigger button',
         },
     },
     parameters: {
@@ -452,6 +471,7 @@ export const Responsive: Story = {
     args: {
         items: statuses,
         placeholder: '+ Set status',
+        size: 'default',
     },
     argTypes: {
         items: {
@@ -461,6 +481,11 @@ export const Responsive: Story = {
         placeholder: {
             control: 'text',
             description: 'Placeholder text for the trigger button',
+        },
+        size: {
+            control: 'select',
+            options: ['default', 'sm', 'lg', 'icon', 'icon-sm', 'icon-lg'],
+            description: 'Size of the trigger button (responsive)',
         },
     },
     parameters: {
@@ -481,6 +506,7 @@ export const WithCustomWidth: Story = {
         searchPlaceholder: 'Search framework...',
         emptyText: 'No framework found.',
         width: 'w-[300px]',
+        size: 'default',
     },
     parameters: {
         docs: {
@@ -505,11 +531,64 @@ export const WithCustomData: Story = {
         searchPlaceholder: 'Search library...',
         emptyText: 'No library found.',
         width: 'w-[200px]',
+        size: 'default',
     },
     parameters: {
         docs: {
             description: {
                 story: 'Combobox with custom data set for UI libraries.',
+            },
+        },
+    },
+};
+
+export const Sizes: Story = {
+    render: () => (
+        <div className="space-y-6">
+            <div className="space-y-2">
+                <p className="text-sm font-medium">Small Size</p>
+                <BasicCombobox
+                    items={frameworks}
+                    placeholder="Small combobox..."
+                    size="sm"
+                    width="w-[220px]"
+                />
+                <p className="text-xs text-muted-foreground">
+                    Height: 32px (h-8) | Padding: px-3 | Gap: 1.5
+                </p>
+            </div>
+
+            <div className="space-y-2">
+                <p className="text-sm font-medium">Default Size</p>
+                <BasicCombobox
+                    items={frameworks}
+                    placeholder="Default combobox..."
+                    size="default"
+                    width="w-[220px]"
+                />
+                <p className="text-xs text-muted-foreground">
+                    Height: 36px (h-9) | Padding: px-4 | Standard styling
+                </p>
+            </div>
+
+            <div className="space-y-2">
+                <p className="text-sm font-medium">Large Size</p>
+                <BasicCombobox
+                    items={frameworks}
+                    placeholder="Large combobox..."
+                    size="lg"
+                    width="w-[220px]"
+                />
+                <p className="text-xs text-muted-foreground">
+                    Height: 40px (h-10) | Padding: px-6 | Larger touch targets
+                </p>
+            </div>
+        </div>
+    ),
+    parameters: {
+        docs: {
+            description: {
+                story: 'Different size variants for the Combobox trigger button. Sizes affect height, padding, and overall appearance.',
             },
         },
     },
