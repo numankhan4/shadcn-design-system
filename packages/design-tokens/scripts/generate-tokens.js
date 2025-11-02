@@ -125,6 +125,10 @@ function generateOutputs({ defaultLight, defaultDark, hcLight, hcDark }) {
           twPrefix = '--' + name;
         } else if (name.startsWith('exception-')) {
           twPrefix = '--' + name;
+        } else if (/^chart-\d+$/.test(name)) {
+          twPrefix = '--color-' + name;
+        } else if (name.startsWith('sidebar') || name.startsWith('sidebar-')) {
+          twPrefix = '--color-' + name;
         } else {
           // Default: map as --color-{name} for semantic color tokens
           if (/^(primary|secondary|accent|muted|destructive|success|warning|info|danger|background|foreground|border|input|ring|popover|card|brand|overlay|surface|highlight)/.test(name)) {

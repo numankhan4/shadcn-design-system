@@ -134,89 +134,168 @@ Create or update your global CSS file (`app/globals.css` or `src/app/globals.css
 
 That's it! The C4 React UI package includes all necessary styles, including Tailwind base styles and component styles.
 
-## 5. Setup Theme Provider (Optional but Recommended)
 
-C4 Design System includes a theme provider for managing light/dark mode and theme switching. Wrap your app with the `ThemeProvider` component.
+# Enhanced Theme System Usage
 
-**Why use ThemeProvider?**
+This enhanced theme system provides comprehensive theme management with system theme detection and multiple theme options.
 
-The `ThemeProvider` component:
+## Features
 
-- Manages light and dark theme switching
-- Persists user theme preference
-- Provides theme context to all child components
-- Enables seamless theme transitions
+- ✅ **System Theme Detection** - Automatically detects user's OS theme preference
+- ✅ **Multiple Themes** - Light, Dark, High Contrast variants
+- ✅ **Persistence** - Saves theme preference to localStorage
+- ✅ **SSR Safe** - Prevents hydration mismatches
+- ✅ **TypeScript Support** - Full type safety
+- ✅ **Utility Hooks** - Multiple hooks for different use cases
 
-Import styles and wrap your app with the theme provider:
+## Basic Setup
 
-```typescript
+### 1. Wrap your app with ThemeProvider
 
-// App.tsx
+```tsx
 import { ThemeProvider } from '@c4/reactui';
-import '@c4/reactui/dist/index.css';
 
 function App() {
   return (
-    <ThemeProvider defaultTheme="light">
-      <div class="min-h-screen bg-background text-foreground">
-        <YourAppContent />
-      </div>
+    <ThemeProvider defaultTheme="system" enableSystem>
+      <YourAppContent />
     </ThemeProvider>
   );
 }
 ```
-Use `ThemeSwitcher` in any component to switch theme:
 
-```typescript
+### 2. Use theme components
 
-import {
-  Button,
-  Card,
-  CardHeader,
-  CardContent,
-  CardTitle,
-  ThemeSwitcher,
-} from '@c4/reactui';
+```tsx
+import { ThemeSwitcher, ThemeSelect, ThemeToggleButton } from '@c4/reactui';
 
-function WelcomePage() {
+function Header() {
   return (
-    <div class="container mx-auto p-8">
-      {/* Theme switcher in navigation */}
-      <nav class="flex justify-end mb-8">
-        <ThemeSwitcher />
-      </nav>
-
-      {/* Main content with themed components */}
-      <Card class="max-w-md mx-auto">
-        <CardHeader>
-          <CardTitle class="text-2xl font-bold">Welcome!</CardTitle>
-          <p class="text-muted-foreground">
-            Component4 Design System is ready to use.
-          </p>
-        </CardHeader>
-        <CardContent class="space-y-4">
-          <Button class="w-full">Get Started</Button>
-          <Button variant="outline" class="w-full">
-            Learn More
-          </Button>
-        </CardContent>
-      </Card>
+    <div>
+      {/* Option 1: Unified switcher (respects provider config) */}
+      <ThemeSwitcher />
+      {/* Option 2: Dropdown select */}
+      <ThemeSelect />
+      {/* Option 3: Toggle button */}
+      <ThemeToggleButton />
     </div>
   );
 }
 ```
 
-`switcherVariant="button"`
+## Available Hooks
+
+### Main Theme Hook
+```tsx
+import { useTheme } from '@c4/reactui';
+
+function Component() {
+  const { 
+    currentTheme,     // "light" | "dark" | "system" | "highContrast" 
+    resolvedTheme,    // Actual theme being applied
+    systemTheme,      // OS preference: "light" | "dark"
+    setTheme,         // Function to change theme
+    toggleTheme,      // Quick light/dark toggle
+    mounted           // Ready state for SSR
+  } = useTheme();
+  
+  return <div>Current theme: {resolvedTheme}</div>;
+}
+```
+
+### Utility Hooks
+```tsx
+import { 
+  useIsDarkMode,
+  useIsLightMode, 
+  useIsHighContrast,
+  useSystemTheme,
+  useThemeClass,
+  useThemeMounted
+} from '@c4/reactui';
+
+function Component() {
+  const isDark = useIsDarkMode();           // boolean
+  const isLight = useIsLightMode();         // boolean  
+  const isHighContrast = useIsHighContrast(); // boolean
+  const systemTheme = useSystemTheme();     // "light" | "dark"
+  const themeClass = useThemeClass();       // CSS class name
+  const isMounted = useThemeMounted();      // SSR ready state
+  
+  return (
+    <div className={`theme-${themeClass}`}>
+      {isDark ? '🌙' : '☀️'} Theme: {themeClass}
+    </div>
+  );
+}
+```
+
+### Standalone Usage (without Provider)
+```tsx
+import { useStandaloneTheme, useSystemTheme } from '@c4/reactui';
+
+function Component() {
+  // Works without ThemeProvider wrapper
+  const { theme, setTheme, toggleTheme } = useStandaloneTheme();
+  const systemTheme = useSystemTheme();
+  
+  return (
+    <button onClick={toggleTheme}>
+      Toggle Theme (current: {theme})
+    </button>
+  );
+}
+```
+
+## Theme Provider Props
 
 ```tsx
-
-import { ThemeSwitcher, ThemeProvider } from '@c4/reactui';
-
-// Default dropdown select
-<ThemeSwitcher />
-
-// Button variant
-<ThemeProvider switcherVariant="button">
-  <ThemeSwitcher />
-</ThemeProvider>
+interface ThemeProviderProps {
+  children: React.ReactNode;
+  defaultTheme?: "light" | "dark" | "highContrast" | "highContrastDark" | "system";
+  storageKey?: string;                    // localStorage key (default: "i2c-dsm-theme")
+  switcherVariant?: 'select' | 'button';  // Default UI for ThemeSwitcher
+  enableSystem?: boolean;                 // Enable system theme detection
+}
 ```
+
+## Available Themes
+
+- `light` - Standard light theme
+- `dark` - Standard dark theme  
+- `highContrast` - High contrast light theme
+- `highContrastDark` - High contrast dark theme
+- `system` - Follow OS preference
+
+## CSS Classes Applied
+
+The theme system automatically applies CSS classes to `document.documentElement`:
+
+```html
+<!-- Light theme -->
+<html data-theme="light" class="light">
+
+<!-- Dark theme -->  
+<html data-theme="dark" class="dark">
+
+<!-- High contrast -->
+<html data-theme="highContrast" class="highContrast">
+
+<!-- System theme (resolves to actual theme) -->
+<html data-theme="light" class="light"> <!-- if system prefers light -->
+```
+
+## TypeScript Types
+
+```tsx
+type Theme = "light" | "dark" | "highContrast" | "highContrastDark" | "system";
+type ResolvedTheme = "light" | "dark" | "highContrast" | "highContrastDark";
+```
+
+## Best Practices
+
+1. **Always use ThemeProvider** at the root of your app
+2. **Check `mounted` state** for SSR safety when needed
+3. **Use utility hooks** for specific theme checks
+4. **Set `enableSystem={true}`** to respect user OS preferences
+5. **Use `defaultTheme="system"`** for best UX
