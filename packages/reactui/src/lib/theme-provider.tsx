@@ -66,14 +66,29 @@ export function ThemeProvider({
   useEffect(() => {
     if (!hydrated) return;
     if (typeof document !== 'undefined') {
+      const themeVars = tokens[currentTheme];
+      if (themeVars && typeof themeVars === "object") {
+        Object.entries(themeVars).forEach(([key, value]) => {
+          document.documentElement.style.setProperty(key, value as string);
+        });
+      }
+
       const root = document.documentElement;
-      // Set only the data-theme attribute for theme switching
-      root.setAttribute('data-theme', currentTheme);
-      // Optionally, handle 'dark' class for legacy support
-      if (currentTheme === 'dark' || currentTheme === 'highContrastDark') {
-        root.classList.add('dark');
+      root.setAttribute("data-theme", currentTheme);
+
+      // Remove all theme classes
+      Object.keys(tokens).forEach((theme) => {
+        root.classList.remove(theme);
+      });
+
+      // Add class for the current theme
+      root.classList.add(currentTheme);
+
+      // Special handling for dark and highContrastDark themes
+      if (currentTheme === "dark" || currentTheme === "highContrastDark") {
+        root.classList.add("dark");
       } else {
-        root.classList.remove('dark');
+        root.classList.remove("dark");
       }
     }
     try {
@@ -111,11 +126,11 @@ export function ThemeProvider({
  */
 export function useTheme() {
   const context = useContext(ThemeContext);
-  
+
   if (context === undefined) {
     throw new Error('useTheme must be used within a ThemeProvider');
   }
-  
+
   return context;
 }
 
@@ -137,18 +152,26 @@ export function useTheme() {
 export function ThemeSelect({ className = "" }: { className?: string }) {
   const { currentTheme, setTheme, availableThemes } = useTheme();
 
+  // Theme display name mapping
+  const themeDisplayNames: Record<ThemeName, string> = {
+    "light": "Light",
+    "dark": "Dark", 
+    "highContrast": "High Contrast",
+    "highContrastDark": "High Contrast Dark"
+  };
+
   return (
     <Select
       value={currentTheme}
-  onValueChange={(value) => setTheme(value as "light" | "dark")}
+      onValueChange={(value) => setTheme(value as "light" | "dark")}
     >
-  <SelectTrigger className={`px-3 py-2 border rounded-md bg-background text-foreground ${className}`}>
+      <SelectTrigger className={`px-3 py-2 border rounded-md bg-background text-foreground ${className}`}>
         <SelectValue />
       </SelectTrigger>
       <SelectContent>
         {availableThemes.map((theme) => (
           <SelectItem key={theme} value={theme}>
-            {theme.charAt(0).toUpperCase() + theme.slice(1)}
+            {themeDisplayNames[theme] || theme.charAt(0).toUpperCase() + theme.slice(1)}
           </SelectItem>
         ))}
       </SelectContent>
@@ -167,10 +190,10 @@ export function ThemeSelect({ className = "" }: { className?: string }) {
  * Theme Toggle Button (Standalone)
  * Cycles through themes with one button. No provider needed.
  */
- /**
- * Theme Toggle Button (Standalone)
- * Cycles through themes with an icon-only button.
- */
+/**
+* Theme Toggle Button (Standalone)
+* Cycles through themes with an icon-only button.
+*/
 export function ThemeToggleButton({ className = "" }: { className?: string }) {
   const [currentTheme, setCurrentTheme] = useState<"light" | "dark">('light');
   const availableThemes = Object.keys(tokens) as ("light" | "dark")[];
@@ -192,7 +215,7 @@ export function ThemeToggleButton({ className = "" }: { className?: string }) {
   // Choose icon based on current theme
   const Icon =
     currentTheme === 'light' ? Moon :
-    currentTheme === 'dark' ? Monitor : Sun;
+      currentTheme === 'dark' ? Monitor : Sun;
 
   return (
     <Button

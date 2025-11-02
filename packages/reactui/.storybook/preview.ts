@@ -3,7 +3,40 @@ import '../src/index.css';
 import './mdx-styles.css';
 
 const preview: Preview = {
+ 
+  globalTypes: {
+    theme: {
+      name: "Theme",
+      description: "Global theme for components",
+      defaultValue: "light",
+      toolbar: {
+        icon: "circlehollow",
+        items: [
+          { value: "light", title: "Light" },
+          { value: "dark", title: "Dark" },
+          { value: "highContrast", title: "High Contrast" },
+          { value: "highContrastDark", title: "High Contrast Dark" },
+        ],
+      },
+    },
+  },
+  decorators: [
+  (Story, context) => {
+    const theme = context.globals.theme;
+    // Set theme on Storybook UI
+    document.documentElement.setAttribute("data-theme", theme);
+
+    // Set theme on preview iframe
+    const iframe = document.getElementById('storybook-preview-iframe') as HTMLIFrameElement;
+    if (iframe && iframe.contentDocument) {
+      iframe.contentDocument.documentElement.setAttribute("data-theme", theme);
+    }
+
+    return Story();
+  },
+],
   parameters: {
+     backgrounds: { disable: true },
     options: {
       storySort: {
         order: [
