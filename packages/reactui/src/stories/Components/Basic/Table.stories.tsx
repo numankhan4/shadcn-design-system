@@ -322,8 +322,6 @@ export const ResponsiveOrdersTable: Story = {
                     return "default"
                 case "shipped":
                     return "secondary"
-                case "delivered":
-                    return "outline"
                 case "pending":
                     return "destructive"
                 default:
