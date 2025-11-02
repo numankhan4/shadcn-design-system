@@ -5,6 +5,7 @@ import { Button } from "../../../components/ui/Button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../../../components/ui/card";
 import { Label } from "../../../components/ui/label";
 import { Badge } from "../../../components/ui/badge";
+import { CheckIcon, XIcon, SearchIcon, MailIcon } from "@c4/shad-icons";
 
 interface InputPlaygroundProps {
   type: 'text' | 'email' | 'password' | 'number' | 'tel' | 'url' | 'search' | 'date' | 'time' | 'file' | 'color';
@@ -293,7 +294,7 @@ export const States: Story = {
 
 export const Variants: Story = {
   render: () => (
-    <div className="w-80 space-y-4">
+    <div className="w-full max-w-md space-y-4 p-4">
       <div className="space-y-2">
         <Label className="text-sm">Default</Label>
         <Input placeholder="Default style..." />
@@ -301,14 +302,14 @@ export const Variants: Story = {
 
       <div className="space-y-2">
         <Label className="text-sm">Pill Shape</Label>
-        <Input placeholder="Pill shape..." className='rounded-lg' />
+        <Input placeholder="Pill shape..." className='rounded-full' />
       </div>
     </div>
   ),
   parameters: {
     docs: {
       description: {
-        story: 'Input style variants: default, filled background, pill shape, and combinations.'
+        story: 'Input style variants: default and pill shape (fully rounded).'
       }
     }
   }
@@ -316,14 +317,19 @@ export const Variants: Story = {
 
 export const WithLabels: Story = {
   render: () => (
-    <div className="w-80 space-y-6">
+    <div className="w-full max-w-md space-y-4 p-4">
       <div className="space-y-2">
-        <Label htmlFor="name">Name</Label>
+        <Label htmlFor="name" className="flex items-center justify-between">
+          <span>Name</span>
+        </Label>
         <Input id="name" placeholder="Enter your name..." />
       </div>
 
-      <div className="space-y-2">
-        <Label htmlFor="email">Email <span className="text-destructive">*</span></Label>
+      <div className="space-y-1.5">
+        <Label htmlFor="email" className="flex items-center justify-between">
+          <span>Email</span>
+          <span className="text-destructive text-sm">*</span>
+        </Label>
         <Input id="email" type="email" placeholder="Enter your email..." required />
       </div>
 
@@ -339,7 +345,7 @@ export const WithLabels: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Input fields with labels, required indicators, and helper text.'
+        story: 'Input fields with labels positioned at top-left and top-right, required indicators, and helper text. Labels use flexbox for alignment with reduced spacing.'
       }
     }
   }
@@ -451,9 +457,12 @@ export const FormValidation: Story = {
     };
 
     return (
-      <div className="w-80 space-y-4">
-        <div className="space-y-2">
-          <Label htmlFor="username">Username <span className="text-destructive">*</span></Label>
+      <div className="w-full max-w-md space-y-2 p-4">
+        <div className="space-y-1.5">
+          <Label htmlFor="username" className="flex items-center justify-between">
+            <span>Username</span>
+            <span className="text-destructive text-sm">*</span>
+          </Label>
           <Input
             id="username"
             value={values.username}
@@ -464,8 +473,11 @@ export const FormValidation: Story = {
           {errors.username && <p className="text-xs text-destructive">{errors.username}</p>}
         </div>
 
-        <div className="space-y-2">
-          <Label htmlFor="email">Email <span className="text-destructive">*</span></Label>
+        <div className="space-y-1.5">
+          <Label htmlFor="email" className="flex items-center justify-between">
+            <span>Email</span>
+            <span className="text-destructive text-sm">*</span>
+          </Label>
           <Input
             id="email"
             type="email"
@@ -476,8 +488,11 @@ export const FormValidation: Story = {
           {errors.email && <p className="text-xs text-destructive">{errors.email}</p>}
         </div>
 
-        <div className="space-y-2">
-          <Label htmlFor="password">Password <span className="text-destructive">*</span></Label>
+        <div className="space-y-1.5">
+          <Label htmlFor="password" className="flex items-center justify-between">
+            <span>Password</span>
+            <span className="text-destructive text-sm">*</span>
+          </Label>
           <Input
             id="password"
             type="password"
@@ -489,8 +504,11 @@ export const FormValidation: Story = {
           {errors.password && <p className="text-xs text-destructive">{errors.password}</p>}
         </div>
 
-        <div className="space-y-2">
-          <Label htmlFor="confirmPassword">Confirm Password <span className="text-destructive">*</span></Label>
+        <div className="space-y-1.5">
+          <Label htmlFor="confirmPassword" className="flex items-center justify-between">
+            <span>Confirm Password</span>
+            <span className="text-destructive text-sm">*</span>
+          </Label>
           <Input
             id="confirmPassword"
             type="password"
@@ -518,7 +536,7 @@ export const FormValidation: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Input fields with real-time validation, error messages, and form state management.'
+        story: 'Input fields with real-time validation, error messages, form state management, and mandatory field indicators positioned at top-right. Spacing reduced to 2px between label and input.'
       }
     }
   }
@@ -526,7 +544,7 @@ export const FormValidation: Story = {
 
 export const FileInput: Story = {
   render: () => (
-    <div className="w-80 space-y-4">
+    <div className="w-full max-w-md space-y-4 p-4 sm:space-y-8">
       <div className="space-y-2">
         <Label className="text-sm">Single File</Label>
         <Input type="file" />
@@ -551,7 +569,7 @@ export const FileInput: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'File input variants with different accept types and multiple file selection.'
+        story: 'File input variants with different accept types and multiple file selection. Spacing increases from 4 (16px) to 8 (32px) on larger screens for better visual separation.'
       }
     }
   }
@@ -699,7 +717,7 @@ export const PatternValidation: Story = {
     };
 
     return (
-      <div className="w-96 space-y-4">
+      <div className="w-full max-w-md p-4">
         <Card>
           <CardHeader>
             <CardTitle>Pattern Validation</CardTitle>
@@ -802,7 +820,7 @@ export const PatternValidation: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Input fields with pattern validation for specific formats like ZIP codes, phone numbers, credit cards, and hex colors.'
+        story: 'Input fields with pattern validation for specific formats like ZIP codes, phone numbers, credit cards, and hex colors. Fully responsive on mobile devices.'
       }
     }
   }
@@ -814,7 +832,7 @@ export const InputWithIcons: Story = {
     const [amount, setAmount] = React.useState('');
 
     return (
-      <div className="w-96 space-y-6">
+      <div className="w-full max-w-md p-4">
         <Card>
           <CardHeader>
             <CardTitle>Input with Icons</CardTitle>
@@ -827,7 +845,7 @@ export const InputWithIcons: Story = {
               <Label htmlFor="search-icon">Search with Icon</Label>
               <div className="relative">
                 <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">
-                  🔍
+                  <SearchIcon className="w-4 h-4" strokeWidth={2} />
                 </span>
                 <Input
                   id="search-icon"
@@ -863,7 +881,7 @@ export const InputWithIcons: Story = {
               <Label htmlFor="email-icon">Email with Icon</Label>
               <div className="relative">
                 <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">
-                  ✉️
+                  <MailIcon className="w-4 h-4" strokeWidth={2} />
                 </span>
                 <Input
                   id="email-icon"
@@ -905,7 +923,7 @@ export const InputWithIcons: Story = {
                     onClick={() => setSearchQuery('')}
                     className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
                   >
-                    ✕
+                    <XIcon className="w-4 h-4" strokeWidth={2} />
                   </button>
                 )}
               </div>
@@ -918,7 +936,7 @@ export const InputWithIcons: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Input fields with prefix and suffix icons to provide visual context and enhance user experience. Includes search, currency, email, URL, and clearable inputs.'
+        story: 'Input fields enhanced with linear stroke icons for prefix and suffix. Icons use strokeWidth={2} for consistency and are fully responsive on mobile.'
       }
     }
   }
@@ -969,7 +987,7 @@ export const InputPasswordStrengthDemoVariant: Story = {
     }
 
     return (
-      <div className="w-full max-w-xs space-y-2">
+      <div className="w-full max-w-md p-4 space-y-2">
         <label
           htmlFor={id}
           className="block text-sm font-medium text-[var(--foreground)]"

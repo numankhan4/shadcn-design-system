@@ -13,11 +13,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Quick Links
 
-- 📦 [NPM Package - @c4/reactui](https://npmjs.com/@c4/reactui)
-- 📦 [NPM Package - @c4/design-tokens](https://npmjs.com/@c4/design-tokens)
-- 📦 [NPM Package - @c4/icons](https://npmjs.com/@c4/icons)
-- 🐛 [Report Issues](https://github.com/your-org/c4-monorepo/issues)
-- 💬 [Discussions](https://github.com/your-org/c4-monorepo/discussions)
+- 📦 [NPM Package - @c4/reactui](https://artifacts-local.i2cinc.com/repository/dd-npm-private/%40c4/reactui)
+- 📦 [NPM Package - @c4/design-tokens](https://artifacts-local.i2cinc.com/repository/dd-npm-private/%40c4/design-tokens)
+- 📦 [NPM Package - @c4/shad-icons](https://artifacts-local.i2cinc.com/repository/dd-npm-private/%40c4/shad-icons)
 
 ---
 
@@ -50,62 +48,74 @@ This changelog is **automatically generated** from our changesets. When we relea
 
 ---
 
-## [0.1.0] - 2025-10-11 (Beta)
+## [0.1.0] - 2025-11-03 (Beta)
 
 ### 🎉 First Beta Release
 
-Initial beta release of the C4 Design System - a comprehensive, accessible, and themeable component library built with React, TypeScript, and Tailwind CSS.
-
+Initial beta release of the C4 Design System - a comprehensive, accessible, and themeable component library built with React, TypeScript, and Tailwind CSS. Built on top of shadcn/ui components with extensive customizations and enhancements.
 ### Added
 
 #### 📦 Core Packages
 
 - **@c4/reactui** - Complete React component library with 30+ production-ready components
 - **@c4/design-tokens** - Design tokens system with multi-platform support (CSS, SCSS, JS, TypeScript)
-- **@c4/icons** - Icon library forked from Iconsax with 1000+ icons in multiple variants
+- **@c4/shad-icons** - Icon library forked from lucide with 380+ custom icons  and 5000+ lucide icons
 
-#### 🎨 Component Library (30+ Components)
 
-**Layout Components**
-- Card, Separator, Scroll Area, Aspect Ratio
+#### 🎨 Component Library
 
-**Form Components**
-- Input, Textarea, Select, Checkbox, Radio Group, Switch, Slider, Form
-
-**Button Components**
-- Button (8 variants: default, secondary, destructive, outline, ghost, link, icon, loading)
-- Toggle, Toggle Group
-
-**Feedback Components**
-- Alert, Alert Dialog, Dialog, Tooltip, Popover, Hover Card
-
-**Navigation Components**
-- Breadcrumb, Tabs, Menubar, Dropdown Menu, Context Menu
-
-**Data Display Components**
-- Table, Badge, Avatar, Skeleton, Progress
-
-**Interactive Components**
-- Accordion, Collapsible
+- Alerts
+- Alert Dialog
+- Input
+- Avatar, Avatar Group
+- Accordions
+- Dropdown Menu
+- Checkboxes
+- Context menu
+- Badges
+- Buttons
+- Card
+- DatePicker
+- Calendar
+- Select
+- Combo box
+- Dialog
+- Sidebar
+- Menubar
+- OTP Input
+- Pagination
+- Spinner
+- Radio
+- Textarea
+- Table
+- Data table
+- Tabs
+- Switch
+- Tooltips
 
 **Extended Components**
 - AsyncButton - Async operations with loading states
-- LoadingButton - Button with loading indicator
-- ExtendedButton - Enhanced button with success/error states
+- Field  - A composable form field system using Field, FieldGroup, FieldSet, and FieldLabel primitives with different size variations.
+- InputPassword - New password strength component with visibility toggle and strength meter.
+- MultiStep - Multi-step progress indicator for forms and processes.
+- RadioGroup - Extended RadioGroup component with size variants. Built on top of the base RadioGroup with additional customization options
+- RequiredInput - A comprehensive input component that combines Field, FieldLabel, and Input with built-in support for required indicators, descriptions, and error states. Based on shadcn studio patterns
+- Upload - File upload component with drag-and-drop support, file previews, and validation.
+- Phone Field - up-coming component.
 
 #### 🎯 Design System Features
 
 **Design Tokens System**
-- Multi-platform output (CSS, SCSS, JS, TypeScript)
-- Semantic token structure (colors, spacing, typography, shadows, borders)
+- Tailwind CSS v4 integration
+- Theme tokens that are align with Figma exported json and tailwind variables. 
 - Multiple brand theme support
 - Type-safe with full TypeScript definitions
 
 **Theming System**
-- Multi-theme support with light and dark variants
+- Multi-theme support with system, light, dark, high contrast, high-contrast dark variants
 - CSS Custom Properties for runtime theme switching
 - Theme components: ThemeProvider, ThemeSwitcher, ThemeSelect, ThemeToggleButton
-- React hook: useTheme() for programmatic control
+- React hook:  useIsDarkMode, useIsLightMode, useIsHighContrast, useSystemTheme, useThemeClass, useThemeMounted
 - Automatic localStorage persistence
 
 #### ♿ Accessibility Features
@@ -178,13 +188,13 @@ Initial beta release of the C4 Design System - a comprehensive, accessible, and 
 
 ```bash
 # Install all packages
-npm install @c4/reactui @c4/design-tokens @c4/icons
+npm install @c4/reactui @c4/design-tokens @c4/reactui
 
 # Or with pnpm
-pnpm add @c4/reactui @c4/design-tokens @c4/icons
+pnpm add @c4/reactui @c4/design-tokens @c4/reactui
 
 # Or with yarn
-yarn add @c4/reactui @c4/design-tokens @c4/icons
+yarn add @c4/reactui @c4/design-tokens @c4/reactui
 ```
 
 ## Quick Start
@@ -192,7 +202,8 @@ yarn add @c4/reactui @c4/design-tokens @c4/icons
 ```tsx
 import { Button, Card, Input } from '@c4/reactui';
 import { ThemeProvider } from '@c4/reactui';
-import '@c4/reactui/dist/index.css';
+@import "@c4/design-tokens/tokens.theme.css";
+@source "../node_modules/@c4/reactui";
 
 function App() {
   return (
@@ -206,7 +217,19 @@ function App() {
   );
 }
 ```
+### Configure PostCSS
 
+Create or update `postcss.config.js` in your project root:
+
+```javascript
+const config = {
+  plugins: {
+    '@tailwindcss/postcss': {}
+  },
+};
+
+export default config;
+```
 ---
 
 ## Beta Release Notes
@@ -232,7 +255,7 @@ We follow semantic versioning. Breaking changes will result in major version bum
 ## Acknowledgments
 
 - Built on [shadcn/ui](https://ui.shadcn.com/) components
-- Icons forked from [Iconsax](https://iconsax.io/)
+- Icons forked from [Lucide](https://lucide.dev/icons/)
 - Accessibility powered by [axe-core](https://github.com/dequelabs/axe-core)
 - Visual testing with [Playwright](https://playwright.dev/)
 
