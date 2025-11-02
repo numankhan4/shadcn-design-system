@@ -32,7 +32,7 @@ const meta = {
       <ContextMenuTrigger className="flex h-[150px] w-[300px] items-center justify-center rounded-md border border-dashed text-sm">
         Right click here
       </ContextMenuTrigger>
-      <ContextMenuContent className="w-32">
+      <ContextMenuContent className="w-52">
         <ContextMenuItem>Profile</ContextMenuItem>
         <ContextMenuItem>Billing</ContextMenuItem>
         <ContextMenuItem>Team</ContextMenuItem>
@@ -63,7 +63,7 @@ export const WithShortcuts: Story = {
       <ContextMenuTrigger className="flex h-[150px] w-[300px] items-center justify-center rounded-md border border-dashed text-sm">
         Right click here
       </ContextMenuTrigger>
-      <ContextMenuContent className="w-32">
+      <ContextMenuContent className="w-52">
         <ContextMenuItem>
           Back
           <ContextMenuShortcut>⌘[</ContextMenuShortcut>
@@ -90,7 +90,7 @@ export const WithSubmenu: Story = {
       <ContextMenuTrigger className="flex h-[150px] w-[300px] items-center justify-center rounded-md border border-dashed text-sm">
         Right click here
       </ContextMenuTrigger>
-      <ContextMenuContent className="w-32">
+      <ContextMenuContent className="w-52">
         <ContextMenuItem>
           New Tab
           <ContextMenuShortcut>⌘N</ContextMenuShortcut>
@@ -122,7 +122,7 @@ export const WithCheckboxes: Story = {
       <ContextMenuTrigger className="flex h-[150px] w-[300px] items-center justify-center rounded-md border border-dashed text-sm">
         Right click here
       </ContextMenuTrigger>
-      <ContextMenuContent className="w-64">
+      <ContextMenuContent className="w-52">
         <ContextMenuCheckboxItem checked>
           Show Comments
           <ContextMenuShortcut>⌘⇧C</ContextMenuShortcut>
@@ -142,7 +142,7 @@ export const WithRadioGroup: Story = {
       <ContextMenuTrigger className="flex h-[150px] w-[300px] items-center justify-center rounded-md border border-dashed text-sm">
         Right click here
       </ContextMenuTrigger>
-      <ContextMenuContent className="w-64">
+      <ContextMenuContent className="w-52">
         <ContextMenuRadioGroup value="light">
           <ContextMenuLabel inset>Theme</ContextMenuLabel>
           <ContextMenuRadioItem value="light">Light</ContextMenuRadioItem>

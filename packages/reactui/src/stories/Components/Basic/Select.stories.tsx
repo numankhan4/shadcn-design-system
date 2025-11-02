@@ -1,7 +1,6 @@
 import * as React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import {
-  Select,
   SelectContent,
   SelectGroup,
   SelectItem,
@@ -14,6 +13,7 @@ import { Label } from "../../../components/ui/label";
 import { Button } from "../../../components/ui/Button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../../../components/ui/card";
 import { Badge } from "../../../components/ui/badge";
+import {Select} from "../../../components/extended/select-base";
 
 interface SelectPlaygroundProps {
   placeholder: string;
@@ -24,6 +24,9 @@ interface SelectPlaygroundProps {
   defaultValue: string;
   position: 'item-aligned' | 'popper';
   align: 'start' | 'center' | 'end';
+  size: 'sm' | 'default' | 'lg';
+  state: 'normal' | 'error' | 'success';
+  errorMessage?: string;
 }
 
 const meta: Meta<SelectPlaygroundProps> = {
@@ -95,6 +98,26 @@ const meta: Meta<SelectPlaygroundProps> = {
       name: 'Align',
       defaultValue: 'center',
     },
+    size: {
+      control: { type: 'select' },
+      options: ['sm', 'default', 'lg'],
+      description: 'Size of the select trigger',
+      name: 'Size',
+      defaultValue: 'default',
+    },
+    state: {
+      control: { type: 'select' },
+      options: ['normal', 'error', 'success'],
+      description: 'Visual state of the select',
+      name: 'State',
+      defaultValue: 'normal',
+    },
+    errorMessage: {
+      control: 'text',
+      description: 'Error message to display (automatically sets state to error)',
+      name: 'Error Message',
+      defaultValue: '',
+    },
   },
   args: {
     placeholder: 'Select an option...',
@@ -105,6 +128,9 @@ const meta: Meta<SelectPlaygroundProps> = {
     defaultValue: '',
     position: 'popper',
     align: 'center',
+    size: 'default',
+    state: 'normal',
+    errorMessage: '',
   },
 };
 
@@ -122,7 +148,8 @@ export const Playground: Story = {
     return (
       <div className="w-80 space-y-4">
         <div className="text-sm text-muted-foreground space-y-1">
-          <p>Position: {args.position} | Align: {args.align}</p>
+          <p>Position: {args.position} | Align: {args.align} | Size: {args.size}</p>
+          <p>State: {args.errorMessage ? 'error' : args.state}</p>
           <p>States: {[
             args.disabled && 'disabled',
             args.required && 'required',
@@ -143,6 +170,9 @@ export const Playground: Story = {
             onValueChange={setValue}
             disabled={args.disabled}
             defaultValue={args.defaultValue}
+            size={args.size}
+            state={args.state}
+            error={args.errorMessage}
           >
             <SelectTrigger id="playground-select" className="w-full">
               <SelectValue placeholder={args.placeholder} />
@@ -248,12 +278,102 @@ export const States: Story = {
           </SelectContent>
         </Select>
       </div>
+
+      <div className="space-y-2">
+        <Label className="text-sm">Error State</Label>
+        <Select state="error" error="This field is required">
+          <SelectTrigger className="w-[180px]">
+            <SelectValue placeholder="Error state" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="error1">Option 1</SelectItem>
+            <SelectItem value="error2">Option 2</SelectItem>
+          </SelectContent>
+        </Select>
+      </div>
+
+      <div className="space-y-2">
+        <Label className="text-sm">Success State</Label>
+        <Select state="success" defaultValue="success1">
+          <SelectTrigger className="w-[180px]">
+            <SelectValue placeholder="Success state" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="success1">Valid Option</SelectItem>
+            <SelectItem value="success2">Another Option</SelectItem>
+          </SelectContent>
+        </Select>
+      </div>
     </div>
   ),
   parameters: {
     docs: {
       description: {
-        story: 'Select components in different states: normal, disabled, with default value, and with disabled items.'
+        story: 'Select components in different states: normal, disabled, with default value, disabled items, error, and success states.'
+      }
+    }
+  }
+};
+
+export const Sizes: Story = {
+  render: () => (
+    <div className="space-y-6">
+      <div className="space-y-2">
+        <Label className="text-sm">Small Size</Label>
+        <Select size="sm">
+          <SelectTrigger className="w-[240px]">
+            <SelectValue placeholder="Small select (h-8)" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="sm1">Small Option 1</SelectItem>
+            <SelectItem value="sm2">Small Option 2</SelectItem>
+            <SelectItem value="sm3">Small Option 3</SelectItem>
+          </SelectContent>
+        </Select>
+        <p className="text-xs text-muted-foreground">
+          Height: 32px (h-8) | Font: 14px (text-small) | Radius: 6px (rounded-sm)
+        </p>
+      </div>
+
+      <div className="space-y-2">
+        <Label className="text-sm">Default Size</Label>
+        <Select size="default">
+          <SelectTrigger className="w-[240px]">
+            <SelectValue placeholder="Default select (h-9)" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="def1">Default Option 1</SelectItem>
+            <SelectItem value="def2">Default Option 2</SelectItem>
+            <SelectItem value="def3">Default Option 3</SelectItem>
+          </SelectContent>
+        </Select>
+        <p className="text-xs text-muted-foreground">
+          Height: 36px (h-9) | Font: 14px (text-sm) | Radius: 8px (rounded-md)
+        </p>
+      </div>
+
+      <div className="space-y-2">
+        <Label className="text-sm">Large Size</Label>
+        <Select size="lg">
+          <SelectTrigger className="w-[240px]">
+            <SelectValue placeholder="Large select (h-11)" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="lg1">Large Option 1</SelectItem>
+            <SelectItem value="lg2">Large Option 2</SelectItem>
+            <SelectItem value="lg3">Large Option 3</SelectItem>
+          </SelectContent>
+        </Select>
+        <p className="text-xs text-muted-foreground">
+          Height: 44px (h-11) | Font: 16px (text-paragraph) | Radius: 10px (rounded-lg)
+        </p>
+      </div>
+    </div>
+  ),
+  parameters: {
+    docs: {
+      description: {
+        story: 'Different size variants for the Select component using Tailwind 4 design tokens. Sizes affect height, padding, font size, and border radius.'
       }
     }
   }
@@ -674,6 +794,10 @@ export const WithIcons: Story = {
 };
 
 export const ComplexOptions: Story = {
+  args: {
+    size: "lg"
+  },
+
   render: () => {
     const [selected, setSelected] = React.useState('');
 
@@ -727,6 +851,7 @@ export const ComplexOptions: Story = {
       </div>
     );
   },
+
   parameters: {
     docs: {
       description: {

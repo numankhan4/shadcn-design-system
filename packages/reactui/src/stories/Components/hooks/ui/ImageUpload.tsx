@@ -1,12 +1,12 @@
 'use client';
 
-import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Alert, AlertDescription, AlertTitle } from '../../../../components/ui/alert';
-import { Button } from '../../../../components/ui/Button';
-import { Card, CardContent } from '../../../../components/ui/card';
-import { Progress } from '../../../../components/ui/progress';
-import { CircleX, CloudUpload, ImageIcon, TriangleAlert, XIcon } from '@c4/shad-icons';
-import { cn } from '../../../../utils/cn';
+import React, {useCallback, useEffect, useRef, useState} from 'react';
+import {Alert, AlertDescription, AlertTitle} from '../../../../components/ui/alert';
+import {Button} from '../../../../components/ui/Button';
+import {Card, CardContent} from '../../../../components/ui/card';
+import {Progress} from '../../../../components/ui/progress';
+import {CircleX, CloudUpload, ImageIcon, TriangleAlert, XIcon} from '@c4/shad-icons';
+import {cn} from '../../../../utils/cn';
 
 interface ImageFile {
     id: string;
@@ -100,16 +100,16 @@ export default function ImageUpload({
                     clearInterval(interval);
                     setImages((prev) =>
                         prev.map((img) =>
-                            img.id === imageFile.id ? { ...img, progress: 100, status: 'completed' } : img,
+                            img.id === imageFile.id ? {...img, progress: 100, status: 'completed'} : img,
                         ),
                     );
                     onUploadComplete?.(
                         images.map((img) =>
-                            img.id === imageFile.id ? { ...img, progress: 100, status: 'completed' } : img,
+                            img.id === imageFile.id ? {...img, progress: 100, status: 'completed'} : img,
                         ),
                     );
                 } else {
-                    setImages((prev) => prev.map((img) => (img.id === imageFile.id ? { ...img, progress } : img)));
+                    setImages((prev) => prev.map((img) => (img.id === imageFile.id ? {...img, progress} : img)));
                 }
             }, 100);
             intervalsRef.current.push(interval);
@@ -207,92 +207,65 @@ export default function ImageUpload({
         input.click();
     }, [accept, addImages]);
 
-    // --- Dynamic Styles ---
-    const gridClass =
-        layout === 'grid'
-            ? `grid grid-cols-${gridColumns} gap-2.5`
-            : 'flex flex-col gap-2.5';
-    const sizeClass =
-        previewSize === 'sm'
-            ? 'h-[80px]'
-            : previewSize === 'lg'
-                ? 'h-[160px]'
-                : 'h-[120px]'; // md
-    const roundedClass = rounded === 'none' ? '' : `rounded-${rounded}`;
-
     return (
-        <div className={cn('w-full max-w-4xl', className)}>
-            {/* Image Grid */}
-            <div className="mb-4">
-                <div className={cn(gridClass)}>
-                    {visibleDefaultImages.map((img) => (
+        <div className={cn('max-w-lg', className)}>
+            {/* Image Grid - Moved to top */}
+            <div className="mb-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-2 2xl:grid-cols-4 gap-2.5">
+                    {/* Always show all visible default images first */}
+                    {visibleDefaultImages.map((defaultImg) => (
                         <Card
-                            key={img.id}
-                            className={cn(
-                                'relative group aspect-square overflow-hidden bg-accent/50 shadow-none p-0',
-                                roundedClass,
-                            )}
+                            key={defaultImg.id}
+                            className={cn('gap-0 p-0 flex-col text-card-foreground border border-border black/5 flex items-center justify-center rounded-md bg-accent/50 shadow-none shrink-0 relative group')}
                         >
-                            <img
-                                src={img.src}
-                                alt={img.alt}
-                                className={cn(
-                                    'object-cover w-full h-full transition-transform duration-300',
-                                    hoverEffect && 'group-hover:scale-105',
-                                )}
-                            />
+                            <img src={defaultImg.src}  className={cn('h-32 w-full object-cover rounded-md')}
+                                 alt={defaultImg.alt}/>
+                            {/* Remove Button Overlay for default images too */}
                             <Button
-                                onClick={() => removeImage(img.id)}
+                                onClick={() => removeImage(defaultImg.id)}
                                 variant="outline"
                                 size="icon"
-                                className="absolute top-2 right-2 size-6 opacity-0 group-hover:opacity-100 rounded-full shadow-sm"
+                                className="shadow-sm absolute top-2 right-2 size-6 opacity-0 group-hover:opacity-100 rounded-full"
                             >
-                                <XIcon className="size-3.5" />
+                                <XIcon className="size-3.5"/>
                             </Button>
                         </Card>
                     ))}
-                </div>
 
-                {images.length > 0 && (
-                    <div className={cn(gridClass, 'mt-4')}>
-                        {images.map((img, index) => (
-                            <Card
-                                key={img.id}
-                                className={cn(
-                                    'relative group aspect-square overflow-hidden bg-accent/50 shadow-none',
-                                    roundedClass,
-                                )}
-                            >
-                                <img
-                                    src={img.preview}
-                                    alt={`Product view ${index + 1}`}
-                                    className={cn(
-                                        'object-cover w-full transition-transform duration-300',
-                                        sizeClass,
-                                        hoverEffect && 'group-hover:scale-105',
-                                    )}
-                                />
-                                <Button
-                                    onClick={() => removeImage(img.id)}
-                                    variant="outline"
-                                    size="icon"
-                                    className="absolute top-2 right-2 size-6 opacity-0 group-hover:opacity-100 rounded-full shadow-sm"
+                    {/* Show uploaded images in a separate grid below */}
+                    {images.length > 0 && (
+                        <>
+                            {images.map((imageFile, index) => (
+                                <Card
+                                    key={imageFile.id}
+                                    className={cn('gap-0 p-0 flex-col text-card-foreground border border-border black/5 flex items-center justify-center rounded-md bg-accent/50 shadow-none shrink-0 relative group')}
                                 >
-                                    <XIcon className="size-3.5" />
-                                </Button>
-                            </Card>
-                        ))}
-                    </div>
-                )}
+                                    <img
+                                        src={imageFile.preview}
+                                        className={cn('h-32 w-full object-cover rounded-md')}
+                                        alt={`Product view ${index + 1}`}
+                                    />
+                                    {/* Remove Button Overlay */}
+                                    <Button
+                                        onClick={() => removeImage(imageFile.id)}
+                                        variant="outline"
+                                        size="icon"
+                                        className="shadow-sm absolute top-2 end-2 size-6 opacity-0 group-hover:opacity-100 rounded-full"
+                                    >
+                                        <XIcon className="size-3.5"/>
+                                    </Button>
+                                </Card>
+                            ))}
+                        </>
+                    )}
+                </div>
             </div>
 
             {/* Upload Area */}
             <Card
                 className={cn(
                     'border-dashed shadow-none rounded-md transition-colors',
-                    isDragging
-                        ? 'border-primary bg-primary/5'
-                        : 'border-muted-foreground/25 hover:border-muted-foreground/50',
+                    isDragging ? 'border-primary bg-primary/5' : 'border-muted-foreground/25 hover:border-muted-foreground/50',
                 )}
                 onDragEnter={handleDragEnter}
                 onDragLeave={handleDragLeave}
@@ -300,16 +273,16 @@ export default function ImageUpload({
                 onDrop={handleDrop}
             >
                 <CardContent className="text-center">
-                    <div className="flex items-center justify-center w-10 h-10 mx-auto mb-3 rounded-full border border-border">
-                        <CloudUpload className="size-4" />
+                    <div
+                        className="flex items-center justify-center size-8 rounded-full border border-border mx-auto mb-3">
+                        <CloudUpload className="size-4"/>
                     </div>
-                    <h3 className="text-sm font-semibold text-foreground mb-0.5">
-                        Choose a file or drag & drop here.
-                    </h3>
-                    <span className="block mb-3 text-xs font-normal text-secondary-foreground">
+                    <h3 className="text-2sm text-foreground font-semibold mb-0.5">Choose a file or drag & drop
+                        here.</h3>
+                    <span className="text-xs text-secondary-foreground font-normal block mb-3">
             JPEG, PNG, up to {formatBytes(maxSize)}.
           </span>
-                    <Button size="sm" variant="default" onClick={openFileDialog}>
+                    <Button size="sm" onClick={openFileDialog}>
                         Browse File
                     </Button>
                 </CardContent>
@@ -318,42 +291,33 @@ export default function ImageUpload({
             {/* Upload Progress */}
             {images.length > 0 && (
                 <div className="mt-6 space-y-3">
-                    {images.map((img) => (
-                        <Card key={img.id} className="shadow-none rounded-md">
+                    {images.map((imageFile) => (
+                        <Card key={imageFile.id} className="shadow-none rounded-md">
                             <CardContent className="flex items-center gap-2 p-3">
-                                <div className="flex items-center justify-center w-8 h-8 rounded-md border border-border shrink-0">
-                                    <ImageIcon className="size-4 text-muted-foreground" />
+                                <div
+                                    className="flex items-center justify-center size-[32px] rounded-md border border-border shrink-0">
+                                    <ImageIcon className="size-4 text-muted-foreground"/>
                                 </div>
-                                <div className="flex flex-col w-full gap-1.5">
-                                    <div className="flex items-center justify-between w-full gap-2.5 -mt-2">
+                                <div className="flex flex-col gap-1.5 w-full">
+                                    <div className="flex items-center justify-between gap-2.5 -mt-2 w-full">
                                         <div className="flex items-center gap-2.5">
-                      <span className="text-xs font-medium text-foreground leading-none">
-                        {img.file.name}
+                                            <span
+                                                className="text-xs text-foreground font-medium leading-none">{imageFile.file.name}</span>
+                                            <span className="text-xs text-muted-foreground font-normal leading-none">
+                        {formatBytes(imageFile.file.size)}
                       </span>
-                                            <span className="text-xs font-normal text-muted-foreground leading-none">
-                        {formatBytes(img.file.size)}
-                      </span>
-                                            {img.status === 'uploading' && (
-                                                <p className="text-xs text-muted-foreground">
-                                                    Uploading... {Math.round(img.progress)}%
-                                                </p>
+                                            {imageFile.status === 'uploading' && (
+                                                <p className="text-xs text-muted-foreground">Uploading... {Math.round(imageFile.progress)}%</p>
                                             )}
                                         </div>
-                                        <Button
-                                            onClick={() => removeImage(img.id)}
-                                            variant="ghost"
-                                            size="icon"
-                                            className="size-6"
-                                        >
-                                            <CircleX className="size-3.5" />
+                                        <Button onClick={() => removeImage(imageFile.id)} variant="ghost" size="icon"
+                                                className="size-6">
+                                            <CircleX className="size-3.5"/>
                                         </Button>
                                     </div>
                                     <Progress
-                                        value={img.progress}
-                                        className={cn(
-                                            'h-1 transition-all duration-300',
-                                            '[&>div]:bg-zinc-950 dark:[&>div]:bg-zinc-50',
-                                        )}
+                                        value={imageFile.progress}
+                                        className={cn('h-1 transition-all duration-300', '[&>div]:bg-zinc-950 dark:[&>div]:bg-zinc-50')}
                                     />
                                 </div>
                             </CardContent>
@@ -365,7 +329,7 @@ export default function ImageUpload({
             {/* Error Messages */}
             {errors.length > 0 && (
                 <Alert variant="destructive" className="mt-5">
-                    <TriangleAlert />
+                    <TriangleAlert/>
                     <AlertTitle>File upload error(s)</AlertTitle>
                     <AlertDescription>
                         {errors.map((err, index) => (

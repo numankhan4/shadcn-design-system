@@ -64,7 +64,7 @@ export default function SortableImageUpload({
         {id: 'default-1', src: 'https://images.pexels.com/photos/8474460/pexels-photo-8474460.jpeg', alt: 'Product 1', type: 'default'},
         {id: 'default-2', src: 'https://images.pexels.com/photos/34160487/pexels-photo-34160487.jpeg', alt: 'Product 2', type: 'default'},
         {id: 'default-3', src: 'https://images.pexels.com/photos/17820545/pexels-photo-17820545.jpeg', alt: 'Product 3', type: 'default'},
-        {id: 'default-4', src: 'https://images.pexels.com/photos/17820545/pexels-photo-17820545.jpeg', alt: 'Product 4', type: 'default'},
+        {id: 'default-4', src: 'https://images.pexels.com/photos/34175651/pexels-photo-34175651.jpeg', alt: 'Product view 4', type: 'default'},
     ]);
 
     const createSortableImage = useCallback(
@@ -189,7 +189,7 @@ export default function SortableImageUpload({
     const roundedClass = rounded === 'none' ? '' : `rounded-${rounded}`;
 
     return (
-        <div className={cn('w-full max-w-4xl', className)}>
+        <div className={cn('max-w-lg', className)}>
             <div className="mb-4 text-center text-sm text-muted-foreground">
                 Upload up to {maxFiles} images. Drag and drop to reorder.
             </div>
@@ -207,13 +207,13 @@ export default function SortableImageUpload({
                 }}
                 getItemValue={(i) => i}
                 strategy="grid"
-                className={`grid grid-cols-${gridColumns} gap-2.5`}
+                className={`grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-2 2xl:grid-cols-4 gap-2.5`}
             >
                 {allImages.map((item) => (
                     <SortableItem key={item.id} value={item.id}>
                         <div
                             className={cn(
-                                'relative group overflow-hidden bg-accent/50 shadow-none aspect-square flex items-center justify-center',
+                                'gap-0 p-0 flex-col text-card-foreground border border-border black/5 flex items-center justify-center rounded-md bg-accent/50 shadow-none shrink-0 relative group',
                                 roundedClass,
                             )}
                         >
@@ -221,7 +221,7 @@ export default function SortableImageUpload({
                                 src={item.src}
                                 alt={item.alt}
                                 className={cn(
-                                    'object-cover w-full h-full transition-transform duration-300',
+                                    'h-32  w-full object-cover rounded-md',
                                     hoverEffect && 'group-hover:scale-105',
                                 )}
                             />
