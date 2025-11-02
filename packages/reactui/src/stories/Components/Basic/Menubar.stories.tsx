@@ -364,7 +364,7 @@ export const Playground: Story = {
 // Default menubar
 export const Default: Story = {
   render: () => (
-    <Menubar>
+    <Menubar className="w-fit">
       <MenubarMenu>
         <MenubarTrigger>File</MenubarTrigger>
         <MenubarContent>
@@ -424,7 +424,7 @@ export const Default: Story = {
 // Simple menu structure
 export const SimpleStructure: Story = {
   render: () => (
-    <Menubar>
+    <Menubar className="w-fit">
       <MenubarMenu>
         <MenubarTrigger>File</MenubarTrigger>
         <MenubarContent>
@@ -465,7 +465,7 @@ export const SimpleStructure: Story = {
 // With keyboard shortcuts
 export const WithKeyboardShortcuts: Story = {
   render: () => (
-    <Menubar>
+    <Menubar className="w-fit">
       <MenubarMenu>
         <MenubarTrigger>File</MenubarTrigger>
         <MenubarContent>
@@ -529,94 +529,10 @@ export const WithKeyboardShortcuts: Story = {
   }
 };
 
-// Checkbox toggles
-export const CheckboxToggles: Story = {
-  render: () => {
-    const [showSidebar, setShowSidebar] = React.useState(true);
-    const [showStatusBar, setShowStatusBar] = React.useState(false);
-    const [showToolbar, setShowToolbar] = React.useState(true);
-    const [showMinimap, setShowMinimap] = React.useState(false);
-
-    return (
-      <div className="space-y-4">
-        <Menubar>
-          <MenubarMenu>
-            <MenubarTrigger>View</MenubarTrigger>
-            <MenubarContent>
-              <MenubarCheckboxItem 
-                checked={showSidebar}
-                onCheckedChange={setShowSidebar}
-              >
-                Show Sidebar
-              </MenubarCheckboxItem>
-              <MenubarCheckboxItem 
-                checked={showStatusBar}
-                onCheckedChange={setShowStatusBar}
-              >
-                Show Status Bar
-              </MenubarCheckboxItem>
-              <MenubarCheckboxItem 
-                checked={showToolbar}
-                onCheckedChange={setShowToolbar}
-              >
-                Show Toolbar
-              </MenubarCheckboxItem>
-              <MenubarCheckboxItem 
-                checked={showMinimap}
-                onCheckedChange={setShowMinimap}
-              >
-                Show Minimap
-              </MenubarCheckboxItem>
-              <MenubarSeparator />
-              <MenubarItem>Toggle Full Screen</MenubarItem>
-            </MenubarContent>
-          </MenubarMenu>
-          <MenubarMenu>
-            <MenubarTrigger>Options</MenubarTrigger>
-            <MenubarContent>
-              <MenubarCheckboxItem defaultChecked>
-                Word Wrap
-              </MenubarCheckboxItem>
-              <MenubarCheckboxItem>
-                Line Numbers
-              </MenubarCheckboxItem>
-              <MenubarCheckboxItem defaultChecked>
-                Auto Save
-              </MenubarCheckboxItem>
-            </MenubarContent>
-          </MenubarMenu>
-        </Menubar>
-
-        <Card>
-          <CardHeader>
-            <CardTitle>Current View Settings</CardTitle>
-            <CardDescription>View options controlled by the menubar</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <div className="space-y-2 text-sm">
-              <div>Sidebar: {showSidebar ? 'Visible' : 'Hidden'}</div>
-              <div>Status Bar: {showStatusBar ? 'Visible' : 'Hidden'}</div>
-              <div>Toolbar: {showToolbar ? 'Visible' : 'Hidden'}</div>
-              <div>Minimap: {showMinimap ? 'Visible' : 'Hidden'}</div>
-            </div>
-          </CardContent>
-        </Card>
-      </div>
-    );
-  },
-  parameters: {
-    docs: {
-      description: {
-        story: 'Checkbox menu items for toggling view options and feature states.'
-      }
-    }
-  }
-};
-
 // Nested submenus
 export const NestedSubmenus: Story = {
   render: () => (
-    <Menubar>
+    <Menubar className="w-fit">
       <MenubarMenu>
         <MenubarTrigger>File</MenubarTrigger>
         <MenubarContent>
@@ -698,89 +614,13 @@ export const NestedSubmenus: Story = {
   }
 };
 
-// Radio button groups
-export const RadioButtonGroups: Story = {
-  render: () => {
-    const [theme, setTheme] = React.useState('light');
-    const [layout, setLayout] = React.useState('default');
-    const [language, setLanguage] = React.useState('english');
-
-    return (
-      <div className="space-y-4">
-        <Menubar>
-          <MenubarMenu>
-            <MenubarTrigger>Preferences</MenubarTrigger>
-            <MenubarContent>
-              <MenubarLabel>Theme</MenubarLabel>
-              <MenubarRadioGroup value={theme} onValueChange={setTheme}>
-                <MenubarRadioItem value="light">Light</MenubarRadioItem>
-                <MenubarRadioItem value="dark">Dark</MenubarRadioItem>
-                <MenubarRadioItem value="system">System</MenubarRadioItem>
-              </MenubarRadioGroup>
-              <MenubarSeparator />
-              <MenubarLabel>Layout</MenubarLabel>
-              <MenubarRadioGroup value={layout} onValueChange={setLayout}>
-                <MenubarRadioItem value="default">Default</MenubarRadioItem>
-                <MenubarRadioItem value="compact">Compact</MenubarRadioItem>
-                <MenubarRadioItem value="comfortable">Comfortable</MenubarRadioItem>
-              </MenubarRadioGroup>
-              <MenubarSeparator />
-              <MenubarLabel>Language</MenubarLabel>
-              <MenubarRadioGroup value={language} onValueChange={setLanguage}>
-                <MenubarRadioItem value="english">English</MenubarRadioItem>
-                <MenubarRadioItem value="spanish">Español</MenubarRadioItem>
-                <MenubarRadioItem value="french">Français</MenubarRadioItem>
-                <MenubarRadioItem value="german">Deutsch</MenubarRadioItem>
-              </MenubarRadioGroup>
-            </MenubarContent>
-          </MenubarMenu>
-          <MenubarMenu>
-            <MenubarTrigger>View</MenubarTrigger>
-            <MenubarContent>
-              <MenubarLabel>Zoom Level</MenubarLabel>
-              <MenubarRadioGroup defaultValue="100">
-                <MenubarRadioItem value="50">50%</MenubarRadioItem>
-                <MenubarRadioItem value="75">75%</MenubarRadioItem>
-                <MenubarRadioItem value="100">100%</MenubarRadioItem>
-                <MenubarRadioItem value="125">125%</MenubarRadioItem>
-                <MenubarRadioItem value="150">150%</MenubarRadioItem>
-              </MenubarRadioGroup>
-            </MenubarContent>
-          </MenubarMenu>
-        </Menubar>
-
-        <Card>
-          <CardHeader>
-            <CardTitle>Current Settings</CardTitle>
-            <CardDescription>Settings controlled by radio button groups</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <div className="space-y-2 text-sm">
-              <div>Theme: <span className="font-medium capitalize">{theme}</span></div>
-              <div>Layout: <span className="font-medium capitalize">{layout}</span></div>
-              <div>Language: <span className="font-medium capitalize">{language}</span></div>
-            </div>
-          </CardContent>
-        </Card>
-      </div>
-    );
-  },
-  parameters: {
-    docs: {
-      description: {
-        story: 'Radio button groups for single-choice options like themes, layouts, and settings.'
-      }
-    }
-  }
-};
-
 // Different sizes
 export const Sizes: Story = {
   render: () => (
     <div className="space-y-6">
       <div>
         <h4 className="text-sm font-medium mb-3">Small</h4>
-        <Menubar className="h-8 text-xs [&>button]:px-2 [&>button]:py-1 [&>button]:text-xs">
+        <Menubar className="w-fit h-8 text-xs [&>button]:px-2 [&>button]:py-1 [&>button]:text-xs">
           <MenubarMenu>
             <MenubarTrigger>File</MenubarTrigger>
             <MenubarContent>
@@ -802,7 +642,7 @@ export const Sizes: Story = {
 
       <div>
         <h4 className="text-sm font-medium mb-3">Medium (Default)</h4>
-        <Menubar>
+        <Menubar className="w-fit">
           <MenubarMenu>
             <MenubarTrigger>File</MenubarTrigger>
             <MenubarContent>
@@ -824,7 +664,7 @@ export const Sizes: Story = {
 
       <div>
         <h4 className="text-sm font-medium mb-3">Large</h4>
-        <Menubar className="h-12 text-base [&>button]:px-4 [&>button]:py-2 [&>button]:text-base">
+        <Menubar className="w-fit h-12 text-base [&>button]:px-4 [&>button]:py-2 [&>button]:text-base">
           <MenubarMenu>
             <MenubarTrigger>File</MenubarTrigger>
             <MenubarContent>
@@ -860,7 +700,7 @@ export const Disabled: Story = {
     <div className="space-y-4">
       <div>
         <h4 className="text-sm font-medium mb-3">Fully Disabled Menubar</h4>
-        <Menubar>
+        <Menubar className="w-fit text-muted-foreground opacity-60">
           <MenubarMenu>
             <MenubarTrigger disabled>File</MenubarTrigger>
             <MenubarContent>
@@ -882,7 +722,7 @@ export const Disabled: Story = {
 
       <div>
         <h4 className="text-sm font-medium mb-3">Partially Disabled Items</h4>
-        <Menubar>
+        <Menubar className="w-fit">
           <MenubarMenu>
             <MenubarTrigger>File</MenubarTrigger>
             <MenubarContent>
