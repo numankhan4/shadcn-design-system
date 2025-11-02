@@ -527,9 +527,9 @@ export const ImageUploadDemo: Story = {
     render: (args) => <ImageUpload {...args} />,
     args: {
         maxFiles: 4,
-        maxSize: 2 * 1024 * 1024, // 2MB
+        maxSize: 5 * 1024 * 1024, // 2MB
         accept: 'image/*',
-        className: 'w-full',
+        className: '',
         gridColumns: 4,
         previewSize: "sm",
         rounded: 'lg',
