@@ -152,6 +152,14 @@ export function useTheme() {
 export function ThemeSelect({ className = "" }: { className?: string }) {
   const { currentTheme, setTheme, availableThemes } = useTheme();
 
+  // Theme display name mapping
+  const themeDisplayNames: Record<ThemeName, string> = {
+    "light": "Light",
+    "dark": "Dark", 
+    "highContrast": "High Contrast",
+    "highContrastDark": "High Contrast Dark"
+  };
+
   return (
     <Select
       value={currentTheme}
@@ -163,7 +171,7 @@ export function ThemeSelect({ className = "" }: { className?: string }) {
       <SelectContent>
         {availableThemes.map((theme) => (
           <SelectItem key={theme} value={theme}>
-            {theme.charAt(0).toUpperCase() + theme.slice(1)}
+            {themeDisplayNames[theme] || theme.charAt(0).toUpperCase() + theme.slice(1)}
           </SelectItem>
         ))}
       </SelectContent>
