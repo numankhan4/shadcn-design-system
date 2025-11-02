@@ -18,8 +18,13 @@ export const MultiStepList = React.forwardRef<HTMLDivElement, MultiStepListProps
           "flex",
           orientation === "horizontal"
             ? cn(
+                // Responsive horizontal layout
                 "flex-row items-center",
-                variant === "alternative-label" ? "justify-between" : "gap-2"
+                // On mobile, allow scrolling for many steps with hidden scrollbar
+                "overflow-x-auto multi-step-scroll",
+                variant === "alternative-label" 
+                  ? "justify-between w-full" 
+                  : "gap-1 sm:gap-2"
               )
             : "flex-col gap-0",
           className

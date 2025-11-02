@@ -13,7 +13,7 @@ export const MultiStepPanels = React.forwardRef<HTMLDivElement, MultiStepPanelsP
     return (
       <div
         ref={ref}
-        className={cn("w-full", className)}
+        className={cn("w-full min-h-[200px] sm:min-h-[250px]", className)}
         {...props}
       >
         {children}
