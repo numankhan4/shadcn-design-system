@@ -91,6 +91,7 @@ import {
   PaginationItem,
   PaginationEllipsis,
 } from "../../../components/ui/pagination";
+import { PaginationCompactWithInput } from "../../../components/extended/pagination-extended";
 import { Button } from "../../../components/ui/Button";
 import { Input } from "../../../components/ui/Input";
 import {
@@ -493,8 +494,6 @@ function DataTableDemo({
     pageSize: 3,
   });
   const [search, setSearch] = React.useState("");
-  const [pageInput, setPageInput] = React.useState("");
-  const inputRef = React.useRef<HTMLInputElement>(null);
 
   // Memoize data to prevent table resets
   const memoizedData = React.useMemo(() => data, []);
@@ -816,85 +815,19 @@ function DataTableDemo({
               </span>
             )}
           </div>
-          <div className="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
-            <div className="flex items-center gap-2">
-              <span className="text-xs sm:text-sm text-muted-foreground whitespace-nowrap">Rows per page</span>
-              <Select
-                value={`${table.getState().pagination.pageSize}`}
-                onValueChange={(value) => {
-                  table.setPageSize(Number(value));
-                  setPageInput("");
-                }}
-              >
-                <SelectTrigger className="h-8 w-[70px]">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent side="top">
-                  {[3, 5, 10, 15, 20, 30].map((pageSize) => (
-                    <SelectItem key={pageSize} value={`${pageSize}`}>
-                      {pageSize}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-            <div className="flex items-center gap-2">
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => table.previousPage()}
-                disabled={!table.getCanPreviousPage()}
-                className="h-8"
-              >
-                Previous
-              </Button>
-              <Input
-                ref={inputRef}
-                type="number"
-                min="1"
-                max={table.getPageCount()}
-                value={pageInput}
-                onChange={(e) => setPageInput(e.target.value)}
-                onKeyPress={(e) => {
-                  if (e.key === 'Enter') {
-                    const pageNumber = parseInt(pageInput, 10);
-                    if (isNaN(pageNumber) || pageNumber < 1) {
-                      table.setPageIndex(0);
-                    } else if (pageNumber > table.getPageCount()) {
-                      table.setPageIndex(table.getPageCount() - 1);
-                    } else {
-                      table.setPageIndex(pageNumber - 1);
-                    }
-                    setPageInput("");
-                  }
-                }}
-                onBlur={() => {
-                  if (pageInput) {
-                    const pageNumber = parseInt(pageInput, 10);
-                    if (isNaN(pageNumber) || pageNumber < 1) {
-                      table.setPageIndex(0);
-                    } else if (pageNumber > table.getPageCount()) {
-                      table.setPageIndex(table.getPageCount() - 1);
-                    } else {
-                      table.setPageIndex(pageNumber - 1);
-                    }
-                  }
-                  setPageInput("");
-                }}
-                placeholder={(table.getState().pagination.pageIndex + 1).toString().padStart(2, '0')}
-                className="w-14 h-8 text-center px-2 text-sm font-medium bg-background dark:bg-background [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1"
-              />
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => table.nextPage()}
-                disabled={!table.getCanNextPage()}
-                className="h-8"
-              >
-                Next
-              </Button>
-            </div>
-          </div>
+          <PaginationCompactWithInput
+            currentPage={table.getState().pagination.pageIndex + 1}
+            rowsPerPage={table.getState().pagination.pageSize}
+            totalItems={table.getFilteredRowModel().rows.length}
+            onPageChange={(page) => {
+              table.setPageIndex(page - 1);
+            }}
+            onRowsPerPageChange={(rowsPerPage) => {
+              table.setPageSize(rowsPerPage);
+            }}
+            itemLabel="rows"
+            className="max-w-none"
+          />
         </div>
       )}
 
