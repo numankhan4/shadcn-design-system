@@ -69,9 +69,18 @@ export const MultiStepRoot = React.forwardRef<HTMLDivElement, MultiStepRootProps
 
     const goToPrevious = React.useCallback(() => {
       if (activeStep > 0) {
+        // Reset completion state for current and future steps when going back
+        setCompletedSteps(prev => {
+          const newSet = new Set(prev)
+          // Remove current step and all steps after it from completed
+          for (let i = activeStep; i < totalSteps; i++) {
+            newSet.delete(i)
+          }
+          return newSet
+        })
         handleStepChange(activeStep - 1)
       }
-    }, [activeStep, handleStepChange])
+    }, [activeStep, totalSteps, handleStepChange])
 
     const setStepConfig = React.useCallback((step: number, config: Partial<StepConfig>) => {
       setSteps(prev => {
@@ -85,8 +94,9 @@ export const MultiStepRoot = React.forwardRef<HTMLDivElement, MultiStepRootProps
     const getStepState = React.useCallback((step: number): StepState => {
       const stepConfig = steps.get(step)
       if (stepConfig?.error) return "error"
-      if (completedSteps.has(step)) return "complete"
+      // Active step takes priority over completed state
       if (step === activeStep) return "active"
+      if (completedSteps.has(step)) return "complete"
       return "incomplete"
     }, [activeStep, completedSteps, steps])
 
@@ -151,7 +161,7 @@ export const MultiStepRoot = React.forwardRef<HTMLDivElement, MultiStepRootProps
           ref={ref}
           className={cn(
             "flex w-full",
-            orientation === "vertical" ? "flex-row gap-2" : "flex-col gap-4",
+            orientation === "vertical" ? "flex-row gap-2 sm:gap-4" : "flex-col gap-3 sm:gap-4",
             className
           )}
           {...props}
