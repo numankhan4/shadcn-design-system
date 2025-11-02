@@ -41,7 +41,8 @@ const config: StorybookConfig = {
   framework: {
     name: '@storybook/react-vite',
     options: {}
-  }
+  },
+  staticDirs: ['../.storybook/static']
 
 };
 export default config;
