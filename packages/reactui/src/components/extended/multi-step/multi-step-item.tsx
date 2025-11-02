@@ -59,7 +59,8 @@ export const MultiStepItem = React.forwardRef<HTMLDivElement, MultiStepItemProps
 
     const stepState = getStepState(step)
     const isActive = activeStep === step
-    const isCompleted = completedProp ?? completedSteps.has(step)
+    // If step is active, it's not completed (even if in completedSteps set)
+    const isCompleted = completedProp ?? (completedSteps.has(step) && !isActive)
     const hasError = errorProp ?? stepState === "error"
     const isDisabled = disabled ?? (linear && !canNavigateToStep(step))
     const isClickable = !isDisabled && !isActive
@@ -71,11 +72,11 @@ export const MultiStepItem = React.forwardRef<HTMLDivElement, MultiStepItemProps
       }
     }
 
-    // Size classes
+    // Size classes - responsive sizing
     const iconSizeClasses = {
-      sm: "w-6 h-6 text-xs",
-      md: "w-8 h-8 text-sm",
-      lg: "w-10 h-10 text-base"
+      sm: "w-5 h-5 sm:w-6 sm:h-6 text-xs",
+      md: "w-6 h-6 sm:w-8 sm:h-8 text-xs sm:text-sm",
+      lg: "w-8 h-8 sm:w-10 sm:h-10 text-sm sm:text-base"
     }
 
     // Color classes - using standard Tailwind colors
@@ -132,7 +133,7 @@ export const MultiStepItem = React.forwardRef<HTMLDivElement, MultiStepItemProps
         return (
           <div
             className={cn(
-              "w-0.5  flex-1 min-h-10",
+              "w-0.5 flex-1 min-h-8 sm:min-h-10",
               isCompleted ? "bg-primary" : "bg-muted"
             )}
           />
@@ -141,7 +142,7 @@ export const MultiStepItem = React.forwardRef<HTMLDivElement, MultiStepItemProps
       return (
         <div
           className={cn(
-            "h-0.5 flex-1 min-w-8",
+            "h-0.5 flex-1 min-w-4 sm:min-w-8",
             isCompleted ? "bg-primary" : "bg-muted"
           )}
         />
@@ -153,7 +154,7 @@ export const MultiStepItem = React.forwardRef<HTMLDivElement, MultiStepItemProps
       return (
         <div ref={ref} className={cn("flex", className)} {...props}>
           {/* Left side: Icon and connector */}
-          <div className="flex flex-col items-center mr-4">
+          <div className="flex flex-col items-center mr-3 sm:mr-4">
             <div
               className={cn(
                 "flex items-center justify-center border-2 rounded-full transition-all duration-200 shrink-0",
@@ -174,13 +175,13 @@ export const MultiStepItem = React.forwardRef<HTMLDivElement, MultiStepItemProps
           </div>
 
           {/* Right side: Label and content */}
-          <div className="flex-1 pb-8">
+          <div className="flex-1 pb-6 sm:pb-8">
             <div
               className={cn("cursor-pointer", isClickable && "hover:opacity-80")}
               onClick={handleClick}
             >
               <h3 className={cn(
-                "text-base font-medium mb-1",
+                "text-sm sm:text-base font-medium mb-1",
                 isActive && "text-primary",
                 hasError && "text-destructive",
                 isDisabled && "text-muted-foreground"
@@ -188,7 +189,7 @@ export const MultiStepItem = React.forwardRef<HTMLDivElement, MultiStepItemProps
                 {label}
               </h3>
               {description && !isActive && (
-                <p className="text-xs text-muted-foreground">{description}</p>
+                <p className="text-xs text-muted-foreground line-clamp-2">{description}</p>
               )}
               {optional && !isCompleted && !hasError && (
                 <span className="text-xs text-muted-foreground">Optional</span>
@@ -216,7 +217,7 @@ export const MultiStepItem = React.forwardRef<HTMLDivElement, MultiStepItemProps
         {/* Alternative Label Layout */}
         {variant === "alternative-label" ? (
           <>
-            <div className="relative w-full flex items-center justify-center">
+            <div className="relative w-full flex items-center justify-center min-w-[60px] sm:min-w-[80px]">
               {/* Connector line - left side */}
               {step > 0 && (
                 <div
@@ -256,12 +257,12 @@ export const MultiStepItem = React.forwardRef<HTMLDivElement, MultiStepItemProps
               )}
             </div>
 
-            {/* Step Label */}
+            {/* Step Label - responsive text */}
             {label && (
-              <div className="flex flex-col items-center text-center mt-2">
+              <div className="flex flex-col items-center text-center mt-1.5 sm:mt-2 px-1">
                 <span
                   className={cn(
-                    "text-sm transition-colors",
+                    "text-xs sm:text-sm transition-colors line-clamp-2",
                     isActive && "font-semibold",
                     hasError && "text-destructive",
                     isDisabled && "text-muted-foreground"
@@ -270,12 +271,12 @@ export const MultiStepItem = React.forwardRef<HTMLDivElement, MultiStepItemProps
                   {label}
                 </span>
                 {description && (
-                  <span className="text-xs text-muted-foreground mt-0.5">
+                  <span className="hidden sm:block text-xs text-muted-foreground mt-0.5 line-clamp-1">
                     {description}
                   </span>
                 )}
                 {optional && !isCompleted && !hasError && (
-                  <span className="text-xs text-muted-foreground mt-0.5">
+                  <span className="hidden sm:block text-xs text-muted-foreground mt-0.5">
                     Optional
                   </span>
                 )}
@@ -286,7 +287,7 @@ export const MultiStepItem = React.forwardRef<HTMLDivElement, MultiStepItemProps
           /* Default Horizontal Layout */
           <>
             <div
-              className="flex items-center gap-2"
+              className="flex items-center gap-1.5 sm:gap-2 shrink-0"
               onClick={handleClick}
               role="tab"
               aria-selected={isActive}
@@ -306,12 +307,12 @@ export const MultiStepItem = React.forwardRef<HTMLDivElement, MultiStepItemProps
                 {renderIcon()}
               </div>
 
-              {/* Step Label */}
+              {/* Step Label - hide on very small screens if many steps */}
               {label && (
-                <div className="flex flex-col">
+                <div className="flex flex-col max-w-[120px] sm:max-w-none">
                   <span
                     className={cn(
-                      "text-sm transition-colors",
+                      "text-xs sm:text-sm transition-colors truncate",
                       isActive && "font-semibold",
                       hasError && "text-destructive",
                       isDisabled && "text-muted-foreground"
@@ -320,12 +321,12 @@ export const MultiStepItem = React.forwardRef<HTMLDivElement, MultiStepItemProps
                     {label}
                   </span>
                   {description && (
-                    <span className="text-xs text-muted-foreground mt-0.5">
+                    <span className="hidden md:block text-xs text-muted-foreground mt-0.5 truncate">
                       {description}
                     </span>
                   )}
                   {optional && !isCompleted && !hasError && (
-                    <span className="text-xs text-muted-foreground mt-0.5">
+                    <span className="hidden md:block text-xs text-muted-foreground mt-0.5">
                       Optional
                     </span>
                   )}
