@@ -24,10 +24,6 @@ const meta: Meta<typeof Switch> = {
       control: "boolean",
       description: "The controlled checked state of the switch"
     },
-    defaultChecked: {
-      control: "boolean",
-      description: "The default checked state when initially rendered"
-    },
     disabled: {
       control: "boolean",
       description: "When true, prevents the user from interacting with the switch"
@@ -41,6 +37,41 @@ const meta: Meta<typeof Switch> = {
 
 export default meta;
 type Story = StoryObj<typeof Switch>;
+
+// ===== Playground =====
+
+export const Playground: Story = {
+  args: {
+    checked: false,
+    disabled: false,
+  },
+  render: (args) => {
+    const [checked, setChecked] = React.useState(args.checked);
+
+    React.useEffect(() => {
+      setChecked(args.checked);
+    }, [args.checked]);
+
+    return (
+      <div className="flex items-center space-x-2">
+        <Switch
+          id="playground-switch"
+          checked={checked}
+          onCheckedChange={setChecked}
+          disabled={args.disabled}
+        />
+        <Label htmlFor="playground-switch">Toggle me</Label>
+      </div>
+    );
+  },
+  parameters: {
+    docs: {
+      description: {
+        story: "Interactive playground to test switch with different props. Use the controls to change the switch state and behavior."
+      }
+    }
+  }
+};
 
 // ===== Basic Switch =====
 
@@ -2058,6 +2089,77 @@ export default function SwitchCardGitHubDemo() {
           </p>
         </div>
       </div>
+    </div>
+  );
+}`
+      }
+    }
+  }
+};
+
+// ===== Switch Colors =====
+
+export const SwitchColors: Story = {
+  render: () => {
+    return (
+      <div className='flex items-center gap-3'>
+        <Switch
+          className='data-[state=checked]:!bg-destructive focus-visible:!border-destructive focus-visible:!ring-destructive/20 dark:focus-visible:!ring-destructive/40'
+          aria-label='Destructive Switch'
+          defaultChecked
+        />
+        <Switch
+          className='data-[state=checked]:!bg-green-600 dark:data-[state=checked]:!bg-green-400 focus-visible:!border-green-600 dark:focus-visible:!border-green-400 focus-visible:!ring-green-600/20 dark:focus-visible:!ring-green-400/40'
+          aria-label='Success Switch'
+          defaultChecked
+        />
+        <Switch
+          className='data-[state=checked]:!bg-sky-600 dark:data-[state=checked]:!bg-sky-400 focus-visible:!border-sky-600 dark:focus-visible:!border-sky-400 focus-visible:!ring-sky-600/20 dark:focus-visible:!ring-sky-400/40'
+          aria-label='Info Switch'
+          defaultChecked
+        />
+        <Switch
+          className='data-[state=checked]:!bg-amber-600 dark:data-[state=checked]:!bg-amber-400 focus-visible:!border-amber-600 dark:focus-visible:!border-amber-400 focus-visible:!ring-amber-600/20 dark:focus-visible:!ring-amber-400/40'
+          aria-label='Warning Switch'
+          defaultChecked
+        />
+      </div>
+    );
+  },
+  parameters: {
+    docs: {
+      description: {
+        story: "Switch components with different color variants: destructive (red), success (green), info (blue), and warning (amber)."
+      },
+      source: {
+        code: `'use client'
+
+import * as React from "react";
+import { Switch } from "@/components/ui/switch";
+
+export default function SwitchColorsDemo() {
+  return (
+    <div className='flex items-center gap-3'>
+      <Switch
+        className='focus-visible:!border-destructive focus-visible:!ring-destructive/20 data-[state=checked]:!bg-destructive dark:focus-visible:!ring-destructive/40'
+        aria-label='Destructive Switch'
+        defaultChecked
+      />
+      <Switch
+        className='focus-visible:!border-green-600 dark:focus-visible:!border-green-400 focus-visible:!ring-green-600/20 data-[state=checked]:!bg-green-600 dark:focus-visible:!ring-green-400/40 dark:data-[state=checked]:!bg-green-400'
+        aria-label='Success Switch'
+        defaultChecked
+      />
+      <Switch
+        className='focus-visible:!border-sky-600 dark:focus-visible:!border-sky-400 focus-visible:!ring-sky-600/20 data-[state=checked]:!bg-sky-600 dark:focus-visible:!ring-sky-400/40 dark:data-[state=checked]:!bg-sky-400'
+        aria-label='Info Switch'
+        defaultChecked
+      />
+      <Switch
+        className='focus-visible:!border-amber-600 dark:focus-visible:!border-amber-400 focus-visible:!ring-amber-600/20 data-[state=checked]:!bg-amber-600 dark:focus-visible:!ring-amber-400/40 dark:data-[state=checked]:!bg-amber-400'
+        aria-label='Warning Switch'
+        defaultChecked
+      />
     </div>
   );
 }`
