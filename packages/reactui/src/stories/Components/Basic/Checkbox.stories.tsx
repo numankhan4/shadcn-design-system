@@ -586,13 +586,13 @@ export const WithCards: Story = {
     };
 
     return (
-      <div className="space-y-4">
+      <div className="space-y-4 w-full max-w-5xl">
         <h3 className="text-lg font-medium">Select Plans</h3>
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="grid gap-4 grid-cols-1 md:grid-cols-3">
           {plans.map((plan) => (
             <Card 
               key={plan.id} 
-              className={`cursor-pointer transition-colors ${
+              className={`cursor-pointer transition-all ${
                 selectedPlans.includes(plan.id) ? 'ring-2 ring-primary' : ''
               }`}
               onClick={() => handlePlanToggle(plan.id, !selectedPlans.includes(plan.id))}
@@ -636,6 +636,7 @@ export const WithCards: Story = {
     );
   },
   parameters: {
+    layout: 'padded',
     docs: {
       description: {
         story: 'Checkboxes integrated with card components for plan selection.'
@@ -814,6 +815,63 @@ export const FormIntegration: Story = {
     docs: {
       description: {
         story: 'Checkbox integration in forms with validation, required fields, and error handling.'
+      }
+    }
+  }
+};
+
+// Checkbox with card styling
+export const CheckboxCard: Story = {
+  render: () => {
+    const [autoStart, setAutoStart] = React.useState(true);
+    const [autoUpdate, setAutoUpdate] = React.useState(false);
+
+    return (
+      <div className="space-y-2 max-w-md">
+        <Label 
+          htmlFor="auto-start"
+          className={`flex items-start gap-2 rounded-lg border p-3 cursor-pointer transition-colors hover:bg-[color-mix(in_srgb,var(--accent)_50%,transparent)] ${
+            autoStart 
+              ? 'border-blue-500 bg-blue-50 dark:border-blue-600 dark:bg-blue-950' 
+              : ''
+          }`}
+        >
+          <Checkbox
+            id="auto-start"
+            checked={autoStart}
+            onCheckedChange={(checked) => setAutoStart(checked === true)}
+          />
+          <div className="grid gap-1.5 font-normal">
+            <p className="text-sm leading-none font-medium">Auto Start</p>
+            <p className="text-muted-foreground text-sm">Starting with your OS.</p>
+          </div>
+        </Label>
+
+        <Label 
+          htmlFor="auto-update"
+          className={`flex items-start gap-2 rounded-lg border p-3 cursor-pointer transition-colors hover:bg-[color-mix(in_srgb,var(--accent)_50%,transparent)] ${
+            autoUpdate 
+              ? 'border-blue-500 bg-blue-50 dark:border-blue-600 dark:bg-blue-950' 
+              : ''
+          }`}
+        >
+          <Checkbox 
+            id="auto-update"
+            checked={autoUpdate}
+            onCheckedChange={(checked) => setAutoUpdate(checked === true)}
+          />
+          <div className="grid gap-1.5 font-normal">
+            <p className="text-sm leading-none font-medium">Auto update</p>
+            <p className="text-muted-foreground text-sm">Download and install new version</p>
+          </div>
+        </Label>
+      </div>
+    );
+  },
+  parameters: {
+    docs: {
+      description: {
+        story: 'Checkboxes integrated with card-style labels. The label border and background change when the checkbox is checked.'
       }
     }
   }
