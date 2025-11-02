@@ -5,7 +5,7 @@ import type { StorybookConfig } from '@storybook/react-vite';
 const storyOrder = [
   'Introduction',
   'Design Tokens',
-  ['Design Tokens/Getting Started', 'Design Tokens/Brand Themes', 'Design Tokens/Color', 'Design Tokens/Typography', 'Design Tokens/Spacing'],
+  ['Design Tokens/Getting Started', 'Design Tokens/Themes Usage', 'Design Tokens/Color', 'Design Tokens/Typography', 'Design Tokens/Spacing'],
   'Components',
   ['Components/Basic', 'Components/Form', 'Components/Layout', 'Components/Navigation', 'Components/Feedback'],
   'Patterns',
