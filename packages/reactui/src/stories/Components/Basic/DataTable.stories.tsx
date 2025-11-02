@@ -485,13 +485,19 @@ function DataTableDemo({
   hoverable = true,
 }: DataTableDemoProps = {}) {
   const [sorting, setSorting] = React.useState<SortingState>([]);
-  const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>(
-    []
-  );
-  const [columnVisibility, setColumnVisibility] =
-    React.useState<VisibilityState>({});
+  const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>([]);
+  const [columnVisibility, setColumnVisibility] = React.useState<VisibilityState>({});
   const [rowSelection, setRowSelection] = React.useState({});
+  const [pagination, setPagination] = React.useState<PaginationState>({
+    pageIndex: 0,
+    pageSize: 3,
+  });
   const [search, setSearch] = React.useState("");
+  const [pageInput, setPageInput] = React.useState("");
+  const inputRef = React.useRef<HTMLInputElement>(null);
+
+  // Memoize data to prevent table resets
+  const memoizedData = React.useMemo(() => data, []);
 
   // Create column definitions with proper memoization
   const columns = React.useMemo<ColumnDef<Payment>[]>(
@@ -638,10 +644,11 @@ function DataTableDemo({
   );
 
   const table = useReactTable({
-    data,
+    data: memoizedData,
     columns,
     onSortingChange: setSorting,
     onColumnFiltersChange: setColumnFilters,
+    onPaginationChange: setPagination,
     getCoreRowModel: getCoreRowModel(),
     getPaginationRowModel: enablePagination
       ? getPaginationRowModel()
@@ -660,18 +667,15 @@ function DataTableDemo({
     enableSorting: enableSorting, // Global sorting control
     enableFilters: enableFiltering, // Global filtering control
     enableColumnFilters: enableFiltering, // Enable column-level filters
-    initialState: {
-      pagination: {
-        pageSize: 3,
-      },
-    },
+    autoResetPageIndex: false, // Prevent auto-reset of page index
+    autoResetExpanded: false, // Prevent auto-reset of expanded state
     state: {
       sorting,
       columnFilters,
       columnVisibility,
       rowSelection,
+      pagination,
     },
-    debugTable: process.env.NODE_ENV === "development",
   });
 
   // Official TanStack pattern: filter columns that can be hidden
@@ -747,7 +751,7 @@ function DataTableDemo({
         </div>
       )}
 
-      <div className={cn(bordered && "rounded-md border")}>
+      <div className={cn(bordered && "rounded-md border overflow-hidden")}>
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
@@ -812,19 +816,18 @@ function DataTableDemo({
               </span>
             )}
           </div>
-          <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-6 lg:gap-8 w-full sm:w-auto">
-            <div className="flex items-center space-x-2">
-              <p className="text-xs sm:text-sm font-medium whitespace-nowrap">Rows per page</p>
+          <div className="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
+            <div className="flex items-center gap-2">
+              <span className="text-xs sm:text-sm text-muted-foreground whitespace-nowrap">Rows per page</span>
               <Select
                 value={`${table.getState().pagination.pageSize}`}
                 onValueChange={(value) => {
                   table.setPageSize(Number(value));
+                  setPageInput("");
                 }}
               >
                 <SelectTrigger className="h-8 w-[70px]">
-                  <SelectValue
-                    placeholder={table.getState().pagination.pageSize}
-                  />
+                  <SelectValue />
                 </SelectTrigger>
                 <SelectContent side="top">
                   {[3, 5, 10, 15, 20, 30].map((pageSize) => (
@@ -835,117 +838,62 @@ function DataTableDemo({
                 </SelectContent>
               </Select>
             </div>
-            <div className="flex w-[100px] items-center justify-center text-xs sm:text-sm font-medium">
-              Page {table.getState().pagination.pageIndex + 1} of{" "}
-              {table.getPageCount()}
-            </div>
-            <Pagination>
-              <PaginationContent>
-                <PaginationItem>
-                  <Button
-                    variant="outline"
-                    className="h-8 w-8 p-0"
-                    onClick={() => table.setPageIndex(0)}
-                    disabled={!table.getCanPreviousPage()}
-                  >
-                    <span className="sr-only">Go to first page</span>
-                    <ChevronFirstIcon className="h-4 w-4" />
-                  </Button>
-                </PaginationItem>
-                <PaginationItem>
-                  <Button
-                    variant="outline"
-                    className="h-8 w-8 p-0"
-                    onClick={() => table.previousPage()}
-                    disabled={!table.getCanPreviousPage()}
-                  >
-                    <span className="sr-only">Go to previous page</span>
-                    <ChevronLeftIcon className="h-4 w-4" />
-                  </Button>
-                </PaginationItem>
-                
-                {/* Page Numbers */}
-                {(() => {
-                  const currentPage = table.getState().pagination.pageIndex;
-                  const pageCount = table.getPageCount();
-                  const pages: (number | 'ellipsis')[] = [];
-                  
-                  if (pageCount <= 7) {
-                    // Show all pages if 7 or fewer
-                    for (let i = 0; i < pageCount; i++) {
-                      pages.push(i);
+            <div className="flex items-center gap-2">
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => table.previousPage()}
+                disabled={!table.getCanPreviousPage()}
+                className="h-8"
+              >
+                Previous
+              </Button>
+              <Input
+                ref={inputRef}
+                type="number"
+                min="1"
+                max={table.getPageCount()}
+                value={pageInput}
+                onChange={(e) => setPageInput(e.target.value)}
+                onKeyPress={(e) => {
+                  if (e.key === 'Enter') {
+                    const pageNumber = parseInt(pageInput, 10);
+                    if (isNaN(pageNumber) || pageNumber < 1) {
+                      table.setPageIndex(0);
+                    } else if (pageNumber > table.getPageCount()) {
+                      table.setPageIndex(table.getPageCount() - 1);
+                    } else {
+                      table.setPageIndex(pageNumber - 1);
                     }
-                  } else {
-                    // Always show first page
-                    pages.push(0);
-                    
-                    if (currentPage > 3) {
-                      pages.push('ellipsis');
-                    }
-                    
-                    // Show pages around current page
-                    const start = Math.max(1, currentPage - 1);
-                    const end = Math.min(pageCount - 2, currentPage + 1);
-                    
-                    for (let i = start; i <= end; i++) {
-                      pages.push(i);
-                    }
-                    
-                    if (currentPage < pageCount - 4) {
-                      pages.push('ellipsis');
-                    }
-                    
-                    // Always show last page
-                    pages.push(pageCount - 1);
+                    setPageInput("");
                   }
-                  
-                  return pages.map((page, idx) => {
-                    if (page === 'ellipsis') {
-                      return (
-                        <PaginationItem key={`ellipsis-${idx}`}>
-                          <PaginationEllipsis />
-                        </PaginationItem>
-                      );
+                }}
+                onBlur={() => {
+                  if (pageInput) {
+                    const pageNumber = parseInt(pageInput, 10);
+                    if (isNaN(pageNumber) || pageNumber < 1) {
+                      table.setPageIndex(0);
+                    } else if (pageNumber > table.getPageCount()) {
+                      table.setPageIndex(table.getPageCount() - 1);
+                    } else {
+                      table.setPageIndex(pageNumber - 1);
                     }
-                    
-                    return (
-                      <PaginationItem key={page}>
-                        <Button
-                          variant={currentPage === page ? "default" : "outline"}
-                          className="h-8 w-8 p-0"
-                          onClick={() => table.setPageIndex(page)}
-                        >
-                          {page + 1}
-                        </Button>
-                      </PaginationItem>
-                    );
-                  });
-                })()}
-                
-                <PaginationItem>
-                  <Button
-                    variant="outline"
-                    className="h-8 w-8 p-0"
-                    onClick={() => table.nextPage()}
-                    disabled={!table.getCanNextPage()}
-                  >
-                    <span className="sr-only">Go to next page</span>
-                    <ChevronRightIcon className="h-4 w-4" />
-                  </Button>
-                </PaginationItem>
-                <PaginationItem>
-                  <Button
-                    variant="outline"
-                    className="h-8 w-8 p-0"
-                    onClick={() => table.setPageIndex(table.getPageCount() - 1)}
-                    disabled={!table.getCanNextPage()}
-                  >
-                    <span className="sr-only">Go to last page</span>
-                    <ChevronLastIcon className="h-4 w-4" />
-                  </Button>
-                </PaginationItem>
-              </PaginationContent>
-            </Pagination>
+                  }
+                  setPageInput("");
+                }}
+                placeholder={(table.getState().pagination.pageIndex + 1).toString().padStart(2, '0')}
+                className="w-14 h-8 text-center px-2 text-sm font-medium bg-background dark:bg-background [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1"
+              />
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => table.nextPage()}
+                disabled={!table.getCanNextPage()}
+                className="h-8"
+              >
+                Next
+              </Button>
+            </div>
           </div>
         </div>
       )}
@@ -1031,7 +979,18 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-  render: (args) => <DataTableDemo {...args} />,
+  render: (args) => {
+    return <DataTableDemo 
+      enableSorting={args.enableSorting}
+      enableFiltering={args.enableFiltering}
+      enablePagination={args.enablePagination}
+      enableRowSelection={args.enableRowSelection}
+      enableColumnVisibility={args.enableColumnVisibility}
+      bordered={args.bordered}
+      striped={args.striped}
+      hoverable={args.hoverable}
+    />;
+  },
   args: {
     enableSorting: true,
     enableFiltering: true,
@@ -1162,7 +1121,7 @@ export default function DataTableDemo() {
 
   return (
     <div className="w-full">
-      <div className="rounded-md border">
+      <div className="rounded-md border overflow-hidden">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map(headerGroup => (
@@ -2456,7 +2415,7 @@ const ComprehensiveDataTableDemo = () => {
         collisionDetection={closestCenter}
         modifiers={[restrictToHorizontalAxis]}
       >
-        <div className="rounded-md border">
+        <div className="rounded-md border overflow-hidden">
           <Table>
             <TableHeader>
               {table.getHeaderGroups().map((headerGroup) => (
@@ -2530,7 +2489,7 @@ const ComprehensiveDataTableDemo = () => {
                                 <h4 className="font-semibold text-sm mb-3 text-gray-700">
                                   Active Projects
                                 </h4>
-                                <div className="rounded-md border">
+                                <div className="rounded-md border overflow-hidden">
                                   <Table>
                                     <TableHeader>
                                       <TableRow className="border-b">
@@ -2680,7 +2639,7 @@ export const ComprehensiveDataTable: Story = {
     docs: {
       description: {
         story:
-          "🌟 **ULTIMATE DATA TABLE** - A comprehensive showcase of ALL features combined in one powerful table with 25 employee records for proper pagination testing:\n\n**Drag & Drop:** Reorder columns by dragging the grip icon in headers\n\n**Row Separators:** Visual section dividers (Engineering, Product & Design, Business Operations)\n\n**Nested Rows (SubRows):** Hierarchical data with expandable parent-child relationships\n\n**Expandable Rows:** Click chevron to reveal nested project details table\n\n**Rich Cell Content:** Multi-line layouts with primary text and secondary info (email, phone)\n\n**Inline Editing:** Click Employee or Position to edit directly in cells\n\n**Dual Headers:** Organized column grouping (future enhancement ready)\n\n**Sorting:** Click column headers to sort (Employee, Salary)\n\n**Filtering:** Search employees by name + filter by status dropdown (Active/Inactive/On Leave)\n\n**Pagination:** Smart pagination with 25 records and page size selector (5, 10, 20, 30, 50)\n\n**Column Visibility:** Dropdown menu with checkboxes to toggle column visibility\n\n**Performance Indicators:** Visual progress bars showing performance scores\n\n**Status Badges:** Color-coded Active/Inactive/On Leave indicators\n\n**Department Tags:** Color-coded pill badges for Engineering, Product, Design, etc.\n\n**Export:** Export to CSV or Excel format\n\nThis example demonstrates a real-world employee management interface with all advanced table features working together seamlessly.",
+          "A comprehensive showcase of ALL features combined in one powerful table with 25 employee records for proper pagination testing. Features include: Drag & Drop column reordering, Row Separators for visual section dividers, Nested Rows with hierarchical data, Expandable Rows to reveal project details, Rich Cell Content with multi-line layouts, Inline Editing for Employee and Position fields, Sorting on column headers, Filtering by name and status, Smart Pagination with page size selector, Column Visibility toggle, Performance Indicators with progress bars, Color-coded Status Badges, Department Tags, and Export to CSV or Excel format.",
       },
     },
   },
@@ -2748,7 +2707,7 @@ export const Density: Story = {
             </SelectContent>
           </Select>
         </div>
-        <div className="rounded-md border">
+        <div className="rounded-md border overflow-hidden">
           <Table
             className={cn({
               "[&_td]:py-px [&_th]:py-px": density === "compact",
@@ -2956,7 +2915,7 @@ export default function DensityDemo() {
           </SelectContent>
         </Select>
       </div>
-      <div className="rounded-md border">
+      <div className="rounded-md border overflow-hidden">
         <Table
           className={
             density === "compact"
@@ -3035,7 +2994,6 @@ export const ColumnVisibility: Story = {
         columnVisibility,
         rowSelection,
       },
-      debugTable: process.env.NODE_ENV === "development",
     });
 
     // Official TanStack pattern: filter columns that can be hidden
@@ -3087,7 +3045,7 @@ export const ColumnVisibility: Story = {
             </DropdownMenuContent>
           </DropdownMenu>
         </div>
-        <div className="rounded-md border">
+        <div className="rounded-md border overflow-hidden">
           <Table>
             <TableHeader>
               {table.getHeaderGroups().map((headerGroup) => (
@@ -3319,7 +3277,7 @@ export default function ColumnVisibilityDemo() {
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
-      <div className="rounded-md border">
+      <div className="rounded-md border overflow-hidden">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
@@ -3676,7 +3634,7 @@ function ColumnFilterDemo() {
   });
   return (
     <div className="w-full">
-      <div className="rounded-md border">
+      <div className="rounded-md border overflow-hidden">
         <div className="flex flex-wrap gap-3 px-2 py-6">
           <div className="w-44">
             <ColumnFilterComponent column={table.getColumn("product")!} />
@@ -3998,7 +3956,7 @@ export default function ColumnFilterDemo() {
             </div>
           ))}
       </div>
-      <div className="rounded-md border">
+      <div className="rounded-md border overflow-hidden">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map(headerGroup => (
@@ -4185,12 +4143,11 @@ export const SortableColumns: Story = {
       state: {
         sorting,
       },
-      debugTable: process.env.NODE_ENV === "development",
     });
 
     return (
       <div className="w-full">
-        <div className="rounded-md border">
+        <div className="rounded-md border overflow-hidden">
           <Table>
             <TableHeader>
               {table.getHeaderGroups().map((headerGroup) => (
@@ -4360,7 +4317,7 @@ export default function SortableColumnsDemo() {
 
   return (
     <div className="w-full">
-      <div className="rounded-md border">
+      <div className="rounded-md border overflow-hidden">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map(headerGroup => (
@@ -4510,14 +4467,11 @@ function ResizableColumnsDemo() {
       columnFilters,
       rowSelection,
     },
-    debugTable: process.env.NODE_ENV === "development",
-    debugHeaders: process.env.NODE_ENV === "development",
-    debugColumns: process.env.NODE_ENV === "development",
   });
 
   return (
     <div className="max-w-3xl max-md:max-w-full">
-      <div className="rounded-md border">
+      <div className="rounded-md border overflow-hidden">
         <Table
           className="table-fixed"
           style={{
@@ -4693,7 +4647,7 @@ export default function ResizableColumnsDemo() {
 
   return (
     <div className="w-full">
-      <div className="rounded-md border">
+      <div className="rounded-md border overflow-hidden">
         <Table style={{ tableLayout: "fixed", width: "100%" }}>
           <TableHeader>
             {table.getHeaderGroups().map(headerGroup => (
@@ -4886,7 +4840,7 @@ function PinnableColumnsDemo() {
 
   return (
     <div className="w-full">
-      <div className="rounded-md border">
+      <div className="rounded-md border overflow-hidden">
         <Table className="[&_td]:border-border [&_th]:border-border border-separate border-spacing-0 [&_tfoot_td]:border-t [&_th]:border-b [&_tr]:border-none [&_tr:not(:last-child)_td]:border-b">
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
@@ -5163,7 +5117,7 @@ export default function PinnableColumnsDemo() {
 
   return (
     <div className="w-full">
-      <div className="rounded-md border">
+      <div className="rounded-md border overflow-hidden">
         <Table className="[&_td]:border-border [&_th]:border-border border-separate border-spacing-0 [&_tfoot_td]:border-t [&_th]:border-b [&_tr]:border-none [&_tr:not(:last-child)_td]:border-b">
           <TableHeader>
             {table.getHeaderGroups().map(headerGroup => (
@@ -5526,7 +5480,6 @@ export const DraggableColumns: Story = {
         columnOrder, // Official TanStack pattern for column ordering
       },
       enableSortingRemoval: false,
-      debugTable: process.env.NODE_ENV === "development",
     });
 
     function handleDragEnd(event: DragEndEvent) {
@@ -5549,7 +5502,7 @@ export const DraggableColumns: Story = {
 
     return (
       <div className="w-full">
-        <div className="rounded-md border">
+        <div className="rounded-md border overflow-hidden">
           <DndContext
             id={React.useId()}
             collisionDetection={closestCenter}
@@ -5801,7 +5754,7 @@ export default function DraggableColumnsDemo() {
 
   return (
     <div className='w-full'>
-      <div className='rounded-md border'>
+      <div className='rounded-md border overflow-hidden'>
         <DndContext
           collisionDetection={closestCenter}
           modifiers={[restrictToHorizontalAxis]}
@@ -6066,7 +6019,7 @@ function ExpandingSubRowsDemo() {
 
   return (
     <div className="w-full">
-      <div className="rounded-md border">
+      <div className="rounded-md border overflow-hidden">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
@@ -6334,7 +6287,7 @@ export default function ExpandingSubRowsDemo() {
 
   return (
     <div className="w-full">
-      <div className="rounded-md border">
+      <div className="rounded-md border overflow-hidden">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map(headerGroup => (
@@ -6542,7 +6495,7 @@ function PaginatedDataTableDemo() {
 
   return (
     <div className="space-y-4 md:w-full">
-      <div className="rounded-md border">
+      <div className="rounded-md border overflow-hidden">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
@@ -6900,7 +6853,7 @@ export default function PaginatedDataTableDemo() {
 
   return (
     <div className='space-y-4 md:w-full'>
-      <div className='rounded-md border'>
+      <div className='rounded-md border overflow-hidden'>
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map(headerGroup => (
@@ -7194,7 +7147,7 @@ function DataTableWithPaginationDemo() {
 
   return (
     <div className="w-full space-y-4">
-      <div className="rounded-md border">
+      <div className="rounded-md border overflow-hidden">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
@@ -7604,7 +7557,7 @@ export default function DataTableWithPaginationDemo() {
 
   return (
     <div className='w-full space-y-4'>
-      <div className='rounded-md border'>
+      <div className='rounded-md border overflow-hidden'>
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map(headerGroup => (
@@ -8061,7 +8014,7 @@ const DataTableWithExportDemo = () => {
           </DropdownMenu>
         </div>
       </div>
-      <div className="rounded-md border">
+      <div className="rounded-md border overflow-hidden">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
@@ -8378,7 +8331,7 @@ export default function DataTableWithExportDemo() {
           </DropdownMenu>
         </div>
       </div>
-      <div className='rounded-md border'>
+      <div className='rounded-md border overflow-hidden'>
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map(headerGroup => (
@@ -8689,7 +8642,7 @@ const EditableDataTableDemo = () => {
 
   return (
     <div className="w-full space-y-4">
-      <div className="rounded-md border">
+      <div className="rounded-md border overflow-hidden">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
@@ -8957,7 +8910,7 @@ export default function EditableDataTableDemo() {
 
   return (
     <div className='w-full space-y-4'>
-      <div className='rounded-md border'>
+      <div className='rounded-md border overflow-hidden'>
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map(headerGroup => (
@@ -9282,7 +9235,7 @@ export const NestedRows: Story = {
 
     return (
       <div className="w-full space-y-4">
-        <div className="rounded-md border">
+        <div className="rounded-md border overflow-hidden">
           <Table>
             <TableHeader>
               {table.getHeaderGroups().map((headerGroup) => (
@@ -9586,7 +9539,7 @@ export default function NestedRowsDemo() {
 
   return (
     <div className="w-full">
-      <div className="rounded-md border">
+      <div className="rounded-md border overflow-hidden">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map(headerGroup => (
@@ -9794,7 +9747,7 @@ export const NestedRowsExpanded: Story = {
 
     return (
       <div className="w-full space-y-4">
-        <div className="rounded-md border">
+        <div className="rounded-md border overflow-hidden">
           <Table>
             <TableHeader>
               {table.getHeaderGroups().map((headerGroup) => (
@@ -10041,7 +9994,7 @@ export default function NestedRowsExpandedDemo() {
 
   return (
     <div className="w-full">
-      <div className="rounded-md border">
+      <div className="rounded-md border overflow-hidden">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map(headerGroup => (
@@ -10629,7 +10582,7 @@ export default function DataTableWithRowSeparatorsDemo() {
 
   return (
     <div className='w-full'>
-      <div className='rounded-md border'>
+      <div className='rounded-md border overflow-hidden'>
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map(headerGroup => (
@@ -12014,7 +11967,7 @@ const DataTableWithNestedTableDemo = () => {
           </h3>
         </div>
       </div>
-      <div className="rounded-md border">
+      <div className="rounded-md border overflow-hidden">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
@@ -12056,7 +12009,7 @@ const DataTableWithNestedTableDemo = () => {
                         className="p-0 bg-blue-50/50"
                       >
                         <div className="p-4">
-                          <div className="rounded-md border">
+                          <div className="rounded-md border overflow-hidden">
                             <Table>
                               <TableHeader>
                                 <TableRow className="border-b">
@@ -12349,7 +12302,7 @@ export default function DataTableWithNestedTableDemo() {
           Member ID <span className='font-medium text-foreground'>5840001858</span>
         </div>
       </div>
-      <div className='rounded-md border'>
+      <div className='rounded-md border overflow-hidden'>
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map(headerGroup => (
