@@ -6364,13 +6364,13 @@ function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
 // Sidebar 07: Collapses to Icons
 const dataSidebar07 = {
 	user: {
-		name: "shadcn",
-		email: "m@example.com",
-		avatar: "/avatars/shadcn.jpg",
+		name: "Shadcn",
+		email: "shadcn@email.com",
+		avatar: "https://github.com/shadcn.png",
 	},
 	teams: [
 		{
-			name: "Acme Inc",
+			name: "i2c Inc",
 			logo: GalleryVerticalEnd,
 			plan: "Enterprise",
 		},
@@ -6464,7 +6464,6 @@ function TeamSwitcher07({
 					<DropdownMenuTrigger asChild>
 						<SidebarMenuButton
 							size="lg"
-							className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
 						>
 							<div className="bg-sidebar-primary text-sidebar-primary-foreground flex aspect-square size-8 items-center justify-center rounded-lg">
 								<activeTeam.logo className="size-4" />
@@ -6613,11 +6612,12 @@ function NavUser07({
 					<DropdownMenuTrigger asChild>
 						<SidebarMenuButton
 							size="lg"
-							className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
 						>
 							<Avatar className="h-8 w-8 rounded-lg">
 								<AvatarImage src={user.avatar} alt={user.name} />
-								<AvatarFallback className="rounded-lg">CN</AvatarFallback>
+								<AvatarFallback className="rounded-lg">
+									{user.name.substring(0, 2).toUpperCase()}
+								</AvatarFallback>
 							</Avatar>
 							<div className="grid flex-1 text-left text-sm leading-tight">
 								<span className="truncate font-semibold">{user.name}</span>
@@ -6636,7 +6636,9 @@ function NavUser07({
 							<div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
 								<Avatar className="h-8 w-8 rounded-lg">
 									<AvatarImage src={user.avatar} alt={user.name} />
-									<AvatarFallback className="rounded-lg">CN</AvatarFallback>
+									<AvatarFallback className="rounded-lg">
+										{user.name.substring(0, 2).toUpperCase()}
+									</AvatarFallback>
 								</Avatar>
 								<div className="grid flex-1 text-left text-sm leading-tight">
 									<span className="truncate font-semibold">{user.name}</span>
@@ -6678,17 +6680,57 @@ function NavUser07({
 	);
 }
 
+function NavBottom07() {
+	return (
+		<SidebarGroup>
+			<SidebarMenu>
+				<SidebarMenuItem>
+					<SidebarMenuButton>
+						<Settings2 />
+						<span>Settings</span>
+					</SidebarMenuButton>
+				</SidebarMenuItem>
+				<SidebarMenuItem>
+					<SidebarMenuButton>
+						<LifeBuoy />
+						<span>Get Help</span>
+					</SidebarMenuButton>
+				</SidebarMenuItem>
+			</SidebarMenu>
+		</SidebarGroup>
+	);
+}
+
 function AppSidebarIcon07({ ...props }: React.ComponentProps<typeof Sidebar>) {
 	return (
-		<Sidebar collapsible="icon" {...props}>
+		<Sidebar 
+			collapsible="icon"
+			{...props}
+		>
 			<SidebarHeader>
 				<TeamSwitcher07 teams={dataSidebar07.teams} />
+				<form className="group-data-[collapsible=icon]:hidden">
+					<SidebarGroup className="py-0">
+						<SidebarGroupContent className="relative">
+							<label htmlFor="search" className="sr-only">
+								Search
+							</label>
+							<SidebarInput
+								id="search"
+								placeholder="Search here"
+								className="pl-8"
+							/>
+							<Search className="pointer-events-none absolute left-2 top-1/2 size-4 -translate-y-1/2 select-none opacity-50" />
+						</SidebarGroupContent>
+					</SidebarGroup>
+				</form>
 			</SidebarHeader>
 			<SidebarContent>
 				<NavMain07 items={dataSidebar07.navMain} />
 				<NavProjects07 projects={dataSidebar07.projects} />
 			</SidebarContent>
 			<SidebarFooter>
+				<NavBottom07 />
 				<NavUser07 user={dataSidebar07.user} />
 			</SidebarFooter>
 			<SidebarRail />
@@ -6698,7 +6740,22 @@ function AppSidebarIcon07({ ...props }: React.ComponentProps<typeof Sidebar>) {
 
 export const CollapsesToIconsBlock: Story = {
 	render: (args) => (
-		<SidebarProvider>
+		<SidebarProvider
+			style={
+				{
+					"--theme-sidebar": "#F9FAFA",
+					"--theme-sidebar-accent": "#EFEFF1",
+					"--sidebar-background": "180 11% 98%",
+					"--sidebar-foreground": "240 5.3% 26.1%",
+					"--sidebar-primary": "240 5.9% 10%",
+					"--sidebar-primary-foreground": "0 0% 98%",
+					"--sidebar-accent": "240 5% 94%",
+					"--sidebar-accent-foreground": "240 5.9% 10%",
+					"--sidebar-border": "220 13% 91%",
+					"--sidebar-ring": "217.2 91.2% 59.8%",
+				} as React.CSSProperties
+			}
+		>
 			{args.side === "left" && <AppSidebarIcon07 side={args.side} variant={args.variant} />}
 			<SidebarInset>
 				<header className="flex h-16 shrink-0 items-center gap-2 border-b px-4">
