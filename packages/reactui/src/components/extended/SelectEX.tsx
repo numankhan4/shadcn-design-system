@@ -47,7 +47,7 @@ const selectBaseVariants = cva("w-full", {
         },
     },
     defaultVariants: {
-        size: "sm",
+        size: "default",
     },
 });
 
