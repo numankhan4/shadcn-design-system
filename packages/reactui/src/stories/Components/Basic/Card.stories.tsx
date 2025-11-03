@@ -71,6 +71,7 @@ export const CardWithForm: Story = {
                                     type="email"
                                     placeholder="m@example.com"
                                     required
+                                    className="h-9 sm:h-10"
                                 />
                             </div>
                             <div className="grid gap-2">
@@ -83,7 +84,7 @@ export const CardWithForm: Story = {
                                         Forgot your password?
                                     </a>
                                 </div>
-                                <Input id="password" type="password" required />
+                                <Input id="password" type="password" required className="h-9 sm:h-10" />
                             </div>
                         </div>
                     </form>
@@ -165,8 +166,8 @@ export const Product: Story = {
     render: () => (
         <div className="w-full p-4 md:p-6 flex justify-center">
             <Card className="w-full max-w-xs sm:w-72">
-                <CardContent className="p-4">
-                    <div className="aspect-square rounded-md bg-gray-200 mb-3">
+                <CardContent className="px-6 py-0">
+                    <div className="aspect-square rounded-md bg-gray-200 mb-6">
                         <div className="flex items-center justify-center h-full text-muted-foreground text-xs">
                             Product Image
                         </div>
@@ -175,7 +176,7 @@ export const Product: Story = {
                     <CardDescription className="text-xs mb-2 line-clamp-2">
                         High-quality wireless headphones
                     </CardDescription>
-                    <div className="flex items-center space-x-1 mb-3">
+                    <div className="flex items-center space-x-1 mb-6">
                         <div className="flex">
                             {[1, 2, 3, 4].map((star) => (
                                 <StarIcon
