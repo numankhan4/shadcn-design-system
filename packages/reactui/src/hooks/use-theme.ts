@@ -120,7 +120,7 @@ export function useStandaloneTheme() {
             setMounted(true);
 
             // Get stored theme or use default
-            let storedTheme: Theme = "light";
+            let storedTheme: Theme = getSystemTheme() || "light";
             try {
                 const stored = localStorage.getItem(STORAGE_KEY);
                 if (stored && tokens[stored]) {
