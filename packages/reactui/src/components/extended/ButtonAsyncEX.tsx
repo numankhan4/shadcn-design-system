@@ -246,7 +246,7 @@ const ErrorIcon: React.FC = () => (
  *
  * @see {@link ../ui/button.tsx} for base component documentation
  */
-export const ButtonAsync = React.forwardRef<HTMLButtonElement, ButtonAsyncProps>(
+export const ButtonAsyncEX = React.forwardRef<HTMLButtonElement, ButtonAsyncProps>(
     (
         {
             error,
@@ -486,7 +486,7 @@ export const ButtonAsync = React.forwardRef<HTMLButtonElement, ButtonAsyncProps>
 );
 
 // Set display name for debugging
-ButtonAsync.displayName = "ButtonAsync";
+ButtonAsyncEX.displayName = "ButtonAsync";
 
 // ============================================================================
 // Exports

@@ -14,16 +14,16 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import type {Meta, StoryObj} from "@storybook/react";
 import * as React from "react";
-import {ButtonAsync} from "../../../components/extended/button-async";
-import {Input} from "../../../components/ui/Input";
+import {ButtonAsyncEX} from "../../../../components/extended/ButtonAsyncEX";
+import {Input} from "../../../../components/ui/Input";
 
 // ============================================================================
 // Meta Configuration
 // ============================================================================
 
 const meta = {
-    title: "Components/Extended/ButtonAsync",
-    component: ButtonAsync,
+    title: "Components/Extended/Buttons/ButtonAsync",
+    component: ButtonAsyncEX,
     parameters: {
         layout: "centered",
         docs: {
@@ -74,7 +74,7 @@ const meta = {
             description: "External loading state control",
         },
     },
-} satisfies Meta<typeof ButtonAsync>;
+} satisfies Meta<typeof ButtonAsyncEX>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -241,7 +241,7 @@ export const FormSubmission: Story = {
                     placeholder="Enter your email"
                     className="px-3 py-2 border rounded-md"
                 />
-                <ButtonAsync
+                <ButtonAsyncEX
                     onClickAsync={handleSubmit}
                     error={error}
                     loadingText="Subscribing..."
@@ -249,7 +249,7 @@ export const FormSubmission: Story = {
                     variant="default"
                 >
                     Subscribe
-                </ButtonAsync>
+                </ButtonAsyncEX>
             </div>
         );
     },
@@ -307,13 +307,13 @@ export const ExternalLoadingControl: Story = {
 
         return (
             <div className="flex gap-3 items-center">
-                <ButtonAsync
+                <ButtonAsyncEX
                     onClickAsync={handleClick}
                     isLoading={isLoading}
                     loadingText="Please wait..."
                 >
                     External Control
-                </ButtonAsync>
+                </ButtonAsyncEX>
                 <button
                     onClick={() => setIsLoading(!isLoading)}
                     className="px-3 py-2 border rounded-md text-sm"
@@ -352,7 +352,7 @@ export const RetryWithCounter: Story = {
 
         return (
             <div className="flex flex-col gap-3">
-                <ButtonAsync
+                <ButtonAsyncEX
                     onClickAsync={handleRetry}
                     onError={(error: Error) => console.log(error.message)}
                     errorResetDuration={2000}
@@ -360,7 +360,7 @@ export const RetryWithCounter: Story = {
                     loadingText="Attempting..."
                 >
                     Retry Operation (Attempt {attemptCount + 1})
-                </ButtonAsync>
+                </ButtonAsyncEX>
                 <button
                     onClick={() => setAttemptCount(0)}
                     className="px-3 py-2 border rounded-md text-sm"
@@ -395,48 +395,48 @@ export const AllVariants: Story = {
         return (
             <div className="flex flex-col gap-4">
                 <div className="flex gap-2 flex-wrap">
-                    <ButtonAsync
+                    <ButtonAsyncEX
                         onClickAsync={handleClick}
                         variant="default"
                         loadingText="Loading..."
                     >
                         Default
-                    </ButtonAsync>
-                    <ButtonAsync
+                    </ButtonAsyncEX>
+                    <ButtonAsyncEX
                         onClickAsync={handleClick}
                         variant="secondary"
                         loadingText="Loading..."
                     >
                         Secondary
-                    </ButtonAsync>
-                    <ButtonAsync
+                    </ButtonAsyncEX>
+                    <ButtonAsyncEX
                         onClickAsync={handleClick}
                         variant="destructive"
                         loadingText="Loading..."
                     >
                         Destructive
-                    </ButtonAsync>
-                    <ButtonAsync
+                    </ButtonAsyncEX>
+                    <ButtonAsyncEX
                         onClickAsync={handleClick}
                         variant="outline"
                         loadingText="Loading..."
                     >
                         Outline
-                    </ButtonAsync>
-                    <ButtonAsync
+                    </ButtonAsyncEX>
+                    <ButtonAsyncEX
                         onClickAsync={handleClick}
                         variant="ghost"
                         loadingText="Loading..."
                     >
                         Ghost
-                    </ButtonAsync>
-                    <ButtonAsync
+                    </ButtonAsyncEX>
+                    <ButtonAsyncEX
                         onClickAsync={handleClick}
                         variant="link"
                         loadingText="Loading..."
                     >
                         Link
-                    </ButtonAsync>
+                    </ButtonAsyncEX>
                 </div>
             </div>
         );
@@ -461,27 +461,27 @@ export const AllSizes: Story = {
 
         return (
             <div className="flex gap-3 items-center flex-wrap">
-                <ButtonAsync
+                <ButtonAsyncEX
                     onClickAsync={handleClick}
                     size="sm"
                     loadingText="Loading..."
                 >
                     Small
-                </ButtonAsync>
-                <ButtonAsync
+                </ButtonAsyncEX>
+                <ButtonAsyncEX
                     onClickAsync={handleClick}
                     size="default"
                     loadingText="Loading..."
                 >
                     Default
-                </ButtonAsync>
-                <ButtonAsync
+                </ButtonAsyncEX>
+                <ButtonAsyncEX
                     onClickAsync={handleClick}
                     size="lg"
                     loadingText="Loading..."
                 >
                     Large
-                </ButtonAsync>
+                </ButtonAsyncEX>
             </div>
         );
     },
@@ -531,20 +531,20 @@ export const DisableBehavior: Story = {
 
         return (
             <div className="flex gap-3">
-                <ButtonAsync
+                <ButtonAsyncEX
                     onClickAsync={handleClick}
                     disableOnLoading={true}
                     loadingText="Disabled..."
                 >
                     Disabled While Loading
-                </ButtonAsync>
-                <ButtonAsync
+                </ButtonAsyncEX>
+                <ButtonAsyncEX
                     onClickAsync={handleClick}
                     disableOnLoading={false}
                     loadingText="Can click..."
                 >
                     Enabled While Loading
-                </ButtonAsync>
+                </ButtonAsyncEX>
             </div>
         );
     },
@@ -609,13 +609,13 @@ export const CustomErrorMessage: Story = {
         };
 
         return (
-            <ButtonAsync
+            <ButtonAsyncEX
                 onClickAsync={handleClick}
                 error={error}
                 variant="destructive"
             >
                 Trigger Error
-            </ButtonAsync>
+            </ButtonAsyncEX>
         );
     },
     parameters: {

@@ -10,10 +10,9 @@
  * - Composite components (composite/) combine multiple components for complex use cases
  */
 
-export * from "./button-async"
-export * from "./input-password"
-export * from "./avatarextended"
-export * from "./RequiredInput"
-export * from "./sidebar-extended"
+export * from "./ButtonAsyncEX"
+export * from "./input/PasswordEX"
+export * from "./AvatarEX"
 export * from "./radio-group-extended"
 export * from "./pagination-extended"
+export * from "./AvatarEX";

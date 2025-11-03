@@ -20,7 +20,7 @@ Initial beta release of the C4 Design System - a comprehensive, accessible, and 
 
 - Alerts
 - Alert Dialog
-- Input
+- InputEX
 - Avatar, Avatar Group
 - Accordions
 - Dropdown Menu
@@ -36,7 +36,7 @@ Initial beta release of the C4 Design System - a comprehensive, accessible, and 
 - Dialog
 - Sidebar
 - Menubar
-- OTP Input
+- OTP InputEX
 - Pagination
 - Spinner
 - Radio
@@ -50,10 +50,10 @@ Initial beta release of the C4 Design System - a comprehensive, accessible, and 
 **Extended Components**
 - AsyncButton - Async operations with loading states
 - Field  - A composable form field system using Field, FieldGroup, FieldSet, and FieldLabel primitives with different size variations.
-- InputPassword - New password strength component with visibility toggle and strength meter.
+- Password - New password strength component with visibility toggle and strength meter.
 - MultiStep - Multi-step progress indicator for forms and processes.
 - RadioGroup - Extended RadioGroup component with size variants. Built on top of the base RadioGroup with additional customization options
-- RequiredInput - A comprehensive input component that combines Field, FieldLabel, and Input with built-in support for required indicators, descriptions, and error states. Based on shadcn studio patterns
+- RequiredInput - A comprehensive input component that combines Field, FieldLabel, and InputEX with built-in support for required indicators, descriptions, and error states. Based on shadcn studio patterns
 - Upload - File upload component with drag-and-drop support, file previews, and validation.
 - Phone Field - up-coming component.
 
@@ -154,7 +154,7 @@ yarn add @c4/reactui @c4/design-tokens @c4/reactui
 ## Quick Start
 
 ```tsx
-import { Button, Card, Input } from '@c4/reactui';
+import { Button, Card, InputEX } from '@c4/reactui';
 import { ThemeProvider } from '@c4/reactui';
 @import "@c4/design-tokens/tokens.theme.css";
 @source "../node_modules/@c4/reactui";
@@ -164,7 +164,7 @@ function App() {
     <ThemeProvider>
       <Card>
         <h1>Hello C4 Design System!</h1>
-        <Input placeholder="Type something..." />
+        <InputEX placeholder="Type something..." />
         <Button variant="default">Click me</Button>
       </Card>
     </ThemeProvider>

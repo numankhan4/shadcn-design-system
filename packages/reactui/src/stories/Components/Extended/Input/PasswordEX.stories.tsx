@@ -1,39 +1,48 @@
 /**
- * @file InputPassword.stories.tsx
- * @description Storybook stories for the InputPassword component
+ * @file Password.stories.tsx
+ * @description Storybook stories for the Password component
  * @generated 2025-10-24
  */
 
-import type { Meta, StoryObj } from "@storybook/react";
+import type {Meta, StoryObj} from "@storybook/react";
 import * as React from "react";
-import {InputPassword} from "../../../components/extended/input-password";
+import {PasswordEX} from "../../../../components/extended/input/PasswordEX";
 
-const meta: Meta<typeof InputPassword> = {
-    title: "Components/Extended/InputPassword",
-    component: InputPassword,
+const meta: Meta<typeof PasswordEX> = {
+    title: "Components/Extended/Input/Password",
+    component: PasswordEX,
     tags: ["autodocs"],
-    args: {
-        label: "Password",
-        placeholder: "Enter your password",
-    },
-    argTypes: {
-        label: { control: "text" },
-        error: { control: "text" },
-        showStrength: { control: "boolean" },
-    },
     parameters: {
         layout: "centered",
         docs: {
             description: {
                 component:
-                    "An extended password input field with strength indicator, visibility toggle, and error handling.",
+                    "An enhanced `<InputPassword />` component featuring a password strength indicator, visibility toggle, and error message display.",
             },
+        },
+    },
+    args: {
+        label: "Password",
+        placeholder: "Enter your password",
+    },
+    argTypes: {
+        label: {
+            control: "text",
+            description: "Label displayed above the password field.",
+        },
+        error: {
+            control: "text",
+            description: "Optional error message displayed below the field.",
+        },
+        showStrength: {
+            control: "boolean",
+            description: "Displays a strength meter when enabled.",
         },
     },
 };
 
 export default meta;
-type Story = StoryObj<typeof InputPassword>;
+type Story = StoryObj<typeof PasswordEX>;
 
 // ============================================================================
 // Stories
@@ -70,7 +79,7 @@ export const WithRef: Story = {
         const ref = React.useRef<HTMLInputElement>(null);
         return (
             <div className="space-y-4">
-                <InputPassword ref={ref} {...args} />
+                <PasswordEX size={'lg'} ref={ref} {...args} />
                 <button
                     type="button"
                     onClick={() => ref.current?.focus()}
