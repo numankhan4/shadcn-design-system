@@ -11,7 +11,7 @@ import {
   MultiStepFooter,
   MobileStepper,
   useMultiStepContext,
-} from "../../../components/extended/multi-step"
+} from "../../../components/custom"
 import { Button } from "../../../components/ui/Button"
 import { cn } from "../../../utils/cn"
 import { User, CreditCard, CheckCircle, Settings, Mail, Lock } from "lucide-react"
