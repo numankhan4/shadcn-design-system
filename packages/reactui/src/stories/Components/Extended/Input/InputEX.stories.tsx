@@ -23,7 +23,7 @@ const meta: Meta<typeof InputEX> = {
         docs: {
             description: {
                 component:
-                    "An enhanced `<Input />` component that supports variant sizes, optional filled and pill styles, and error message display.",
+                    "An enhanced `<InputEX />` component that supports variant sizes, optional filled and pill styles, and error message display.",
             },
         },
     },
