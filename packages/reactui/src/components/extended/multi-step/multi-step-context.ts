@@ -30,6 +30,7 @@ interface MultiStepContextType {
   linear: boolean
   color: "default" | "primary" | "secondary" | "success" | "destructive"
   size: "sm" | "md" | "lg"
+  activeStyle: "outlined" | "filled"
   
   // Step configuration
   steps: Map<number, StepConfig>

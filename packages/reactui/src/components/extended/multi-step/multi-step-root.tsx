@@ -15,6 +15,7 @@ export interface MultiStepRootProps
   linear?: boolean
   color?: "default" | "primary" | "secondary" | "success" | "destructive"
   size?: "sm" | "md" | "lg"
+  activeStyle?: "outlined" | "filled"
 }
 
 export const MultiStepRoot = React.forwardRef<HTMLDivElement, MultiStepRootProps>(
@@ -29,6 +30,7 @@ export const MultiStepRoot = React.forwardRef<HTMLDivElement, MultiStepRootProps
       linear = true,
       color = "primary",
       size = "md",
+      activeStyle = "filled",
       className,
       children,
       ...props
@@ -43,11 +45,23 @@ export const MultiStepRoot = React.forwardRef<HTMLDivElement, MultiStepRootProps
     const activeStep = isControlled ? controlledStep : internalStep
 
     const handleStepChange = React.useCallback((step: number) => {
+      // When navigating to a previous step, clear completion for current and future steps
+      if (step < activeStep) {
+        setCompletedSteps(prev => {
+          const newSet = new Set(prev)
+          // Remove the target step and all steps after it from completed
+          for (let i = step; i < totalSteps; i++) {
+            newSet.delete(i)
+          }
+          return newSet
+        })
+      }
+      
       if (!isControlled) {
         setInternalStep(step)
       }
       onStepChange?.(step)
-    }, [isControlled, onStepChange])
+    }, [isControlled, onStepChange, activeStep, totalSteps])
 
     const completeStep = React.useCallback((step: number) => {
       setCompletedSteps(prev => new Set(prev).add(step))
@@ -129,6 +143,7 @@ export const MultiStepRoot = React.forwardRef<HTMLDivElement, MultiStepRootProps
         linear,
         color,
         size,
+        activeStyle,
         steps,
         setStepConfig,
         getStepState,
@@ -148,6 +163,7 @@ export const MultiStepRoot = React.forwardRef<HTMLDivElement, MultiStepRootProps
         linear,
         color,
         size,
+        activeStyle,
         steps,
         setStepConfig,
         getStepState,
