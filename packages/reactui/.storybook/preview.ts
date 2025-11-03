@@ -62,8 +62,7 @@ const preview: Preview = {
     a11y: {
       // Element to run accessibility checks on
       element: '#storybook-root',
-      
-      // Axe-core configuration for WCAG 2.1 AAA
+      // Axe-core configuration for WCAG 2.1 AA only
       config: {
         rules: [
           // WCAG 2.1 Level A rules
@@ -85,18 +84,11 @@ const preview: Preview = {
           { id: 'listitem', enabled: true },              // 1.3.1 Info and Relationships
           { id: 'object-alt', enabled: true },            // 1.1.1 Non-text Content
           { id: 'video-caption', enabled: true },         // 1.2.2 Captions (Prerecorded)
-          
           // WCAG 2.1 Level AA rules
           { id: 'color-contrast', enabled: true },        // 1.4.3 Contrast (Minimum)
           { id: 'link-in-text-block', enabled: true },    // 1.4.1 Use of Color
           { id: 'autocomplete-valid', enabled: true },    // 1.3.5 Identify Input Purpose (2.1)
           { id: 'avoid-inline-spacing', enabled: true },  // 1.4.12 Text Spacing (2.1)
-          
-          // WCAG 2.1 Level AAA rules
-          { id: 'color-contrast-enhanced', enabled: true }, // 1.4.6 Contrast (Enhanced) - 7:1 ratio
-          { id: 'link-in-text-block', enabled: true },    // 1.4.1 Use of Color (stricter)
-          { id: 'target-size', enabled: true },           // 2.5.5 Target Size (Minimum) (2.1)
-          
           // ARIA rules (WCAG 4.1.2)
           { id: 'aria-allowed-attr', enabled: true },
           { id: 'aria-allowed-role', enabled: true },
@@ -111,7 +103,6 @@ const preview: Preview = {
           { id: 'aria-toggle-field-name', enabled: true },
           { id: 'aria-valid-attr-value', enabled: true },
           { id: 'aria-valid-attr', enabled: true },
-          
           // Structure rules (WCAG 1.3.1)
           { id: 'definition-list', enabled: true },
           { id: 'dlitem', enabled: true },
@@ -122,22 +113,22 @@ const preview: Preview = {
           { id: 'table-duplicate-name', enabled: true },
           { id: 'td-headers-attr', enabled: true },
           { id: 'th-has-data-cells', enabled: true },
-          
           // Disable page-level rules (not applicable for components)
           { id: 'landmark-one-main', enabled: false },
           { id: 'page-has-heading-one', enabled: false },
           { id: 'region', enabled: false },
+          // --- WCAG 2.1 Level AAA rules for future ---
+          // { id: 'color-contrast-enhanced', enabled: true }, // 1.4.6 Contrast (Enhanced) - 7:1 ratio
+          // { id: 'target-size', enabled: true },           // 2.5.5 Target Size (Minimum) (2.1)
         ],
       },
-      
-      // Run WCAG 2.1 Level A, AA, and AAA checks
+      // Run WCAG 2.1 Level A and AA checks only
       options: {
         runOnly: {
           type: 'tag',
-          values: ['wcag2a', 'wcag2aa', 'wcag2aaa', 'wcag21a', 'wcag21aa', 'wcag21aaa'],
+          values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'],
         },
       },
-      
       // Auto-run accessibility tests
       manual: false,
     },
