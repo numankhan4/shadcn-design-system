@@ -31,7 +31,7 @@ interface ThemeProviderProps {
   storageKey?: string;
   /** Choose switcher type for ThemeSwitcher component */
   switcherVariant?: 'select' | 'button';
-  themeDisplayNames?: Record<ThemeName, string>;
+  themeDisplayNames?: Partial<Record<ThemeName, string>>;
   allowAllThemes?: boolean;
 }
 
@@ -57,7 +57,7 @@ export function ThemeProvider({
   defaultTheme,
   storageKey = 'theme',
   switcherVariant = 'select',
-  themeDisplayNames = defaultThemeDisplayNames,
+  themeDisplayNames,
   allowAllThemes = false
 }: ThemeProviderProps) {
 
@@ -127,12 +127,19 @@ export function ThemeProvider({
   };
 
   let availableThemes: ThemeName[] = defaultTheme?.includes("Contrast") ? ['highContrast', 'highContrastDark', 'system'] : ['light', 'dark', 'system']
+  
+  // Merge default theme display names with user-provided overrides
+  const mergedThemeDisplayNames = {
+    ...defaultThemeDisplayNames,
+    ...themeDisplayNames
+  };
+
   const value: ThemeContextType = {
     currentTheme,
     setTheme,
     availableThemes: allowAllThemes ? ['light', 'dark', 'highContrast', 'highContrastDark', 'system'] : availableThemes,
     switcherVariant,
-    themeDisplayNames,
+    themeDisplayNames: mergedThemeDisplayNames,
   };
 
   if (!hydrated) return null;
