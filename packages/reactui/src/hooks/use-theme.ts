@@ -5,7 +5,7 @@ const tokens = require("@c4/design-tokens/tokens.js");
 export type Theme = "light" | "dark" | "highContrast" | "highContrastDark" | "system" | "systemContrast";
 export type ResolvedTheme = "light" | "dark" | "highContrast" | "highContrastDark";
 
-const STORAGE_KEY = "theme-test";
+const STORAGE_KEY = "theme";
 
 /**
  * Lightweight standalone theme hook
