@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { PaginationWithGoToPage, PaginationCompactWithInput } from "../../../components/extended/pagination-extended";
+import { PaginationWithGoToPage, PaginationCompactWithInput } from "../../../components/extended/PaginationEX";
 
 /**
  * Extended pagination components with additional features like page input and compact layouts.

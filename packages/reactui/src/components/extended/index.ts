@@ -14,5 +14,5 @@ export * from "./ButtonAsyncEX"
 export * from "./input/PasswordEX"
 export * from "./AvatarEX"
 export * from "./radio-group-extended"
-export * from "./pagination-extended"
+export * from "./PaginationEX"
 export * from "./AvatarEX";

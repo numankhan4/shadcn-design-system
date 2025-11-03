@@ -52,7 +52,7 @@ Initial beta release of the C4 Design System - a comprehensive, accessible, and 
 - Field  - A composable form field system using Field, FieldGroup, FieldSet, and FieldLabel primitives with different size variations.
 - Password - New password strength component with visibility toggle and strength meter.
 - MultiStep - Multi-step progress indicator for forms and processes.
-- RadioGroup - Extended RadioGroup component with size variants. Built on top of the base RadioGroup with additional customization options
+- RadioGroupEX - Extended RadioGroupEX component with size variants. Built on top of the base RadioGroupEX with additional customization options
 - RequiredInput - A comprehensive input component that combines Field, FieldLabel, and InputEX with built-in support for required indicators, descriptions, and error states. Based on shadcn studio patterns
 - Upload - File upload component with drag-and-drop support, file previews, and validation.
 - Phone Field - up-coming component.
