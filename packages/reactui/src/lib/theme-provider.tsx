@@ -2,7 +2,7 @@
 
 // Import tokens using require (CommonJS)
 const tokens = require("@c4/design-tokens/tokens.js");
-import React, {  createContext, useContext, useEffect, useState } from 'react';
+import React, { createContext, useContext, useEffect, useState } from 'react';
 import { Button } from '../components/ui/Button';
 import {
   Select,
@@ -11,7 +11,7 @@ import {
   SelectValue,
   SelectItem
 } from '../components/ui/select';
-import { Sun, Moon, Monitor } from '@c4/shad-icons';
+import { Sun, Moon, Monitor, Contrast, MoonStar } from '@c4/shad-icons';
 
 
 type ThemeName = "light" | "dark" | "highContrast" | "highContrastDark" | "system";
@@ -20,6 +20,7 @@ interface ThemeContextType {
   setTheme: (theme: ThemeName) => void;
   availableThemes: ThemeName[];
   switcherVariant: 'select' | 'button';
+  themeDisplayNames: Record<ThemeName, string>;
 }
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
@@ -30,6 +31,8 @@ interface ThemeProviderProps {
   storageKey?: string;
   /** Choose switcher type for ThemeSwitcher component */
   switcherVariant?: 'select' | 'button';
+  themeDisplayNames?: Record<ThemeName, string>;
+  allowAllThemes?: boolean;
 }
 
 /**
@@ -41,18 +44,27 @@ interface ThemeProviderProps {
  *   <App />
  * </ThemeProvider>
  */
+const defaultThemeDisplayNames: Record<ThemeName, string> = {
+  "light": "Light",
+  "dark": "Dark",
+  "highContrast": "High Contrast",
+  "highContrastDark": "High Contrast Dark",
+  "system": "System",
+}
 
 export function ThemeProvider({
   children,
   defaultTheme = 'light',
   storageKey = 'theme',
-  switcherVariant = 'select'
+  switcherVariant = 'select',
+  themeDisplayNames = defaultThemeDisplayNames,
+  allowAllThemes = false
 }: ThemeProviderProps) {
 
   const [currentTheme, setCurrentTheme] = useState<ThemeName>(defaultTheme);
   const [hydrated, setHydrated] = useState(false);
 
-  const getSystemTheme = (): "light" | "dark" => {
+  const getSystemTheme = (): "light" | "dark" | "highContrast" | "highContrastDark" => {
     return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
   };
 
@@ -73,13 +85,6 @@ export function ThemeProvider({
   useEffect(() => {
     if (!hydrated) return;
     if (typeof document !== 'undefined') {
-      const themeVars = tokens[currentTheme];
-      if (themeVars && typeof themeVars === "object") {
-        Object.entries(themeVars).forEach(([key, value]) => {
-          document.documentElement.style.setProperty(key, value as string);
-        });
-      }
-
       const root = document.documentElement;
       root.setAttribute("data-theme", currentTheme);
 
@@ -107,17 +112,23 @@ export function ThemeProvider({
 
   const setTheme = (theme: ThemeName) => {
     if (theme === "system") {
-      setCurrentTheme(getSystemTheme());
+      let systemTheme = getSystemTheme();
+      if (defaultTheme?.includes("Contrast")) {
+        systemTheme = systemTheme === "dark" ? "highContrastDark" : "highContrast";
+      }
+      setCurrentTheme(systemTheme);
     } else {
       setCurrentTheme(theme);
     }
   };
 
+  let availableThemes: ThemeName[] = defaultTheme?.includes("Contrast") ? ['highContrast', 'highContrastDark', 'system'] : ['light', 'dark', 'system']
   const value: ThemeContextType = {
     currentTheme,
     setTheme,
-    availableThemes: ['light', 'dark', 'system'] as ThemeName[],
+    availableThemes: allowAllThemes ? ['light', 'dark', 'highContrast', 'highContrastDark', 'system'] : availableThemes,
     switcherVariant,
+    themeDisplayNames,
   };
 
   if (!hydrated) return null;
@@ -162,26 +173,8 @@ export function useTheme() {
  */
 export function ThemeSelect({ className = "" }: { className?: string }) {
 
-  const { currentTheme, setTheme, availableThemes } = useTheme();
-  const getInitialTheme = (): ThemeName => {
-    if (currentTheme === "highContrast") {
-      return "light";
-    }
-    if (currentTheme === "highContrastDark") {
-      return "dark";
-    }
-    return currentTheme;
-  };
-  const [activeTheme, setActiveTheme] = useState<ThemeName>(getInitialTheme());
-
-  // Theme display name mapping
-  const themeDisplayNames: Record<ThemeName, string> = {
-    "light": "Light",
-    "dark": "Dark",
-    "highContrast": "High Contrast",
-    "highContrastDark": "High Contrast Dark",
-    "system": "System"
-  };
+  const { currentTheme, setTheme, availableThemes, themeDisplayNames } = useTheme();
+  const [activeTheme, setActiveTheme] = useState<ThemeName>(currentTheme);
 
   const handleSelectChange = (value: string) => {
     setTheme(value as ThemeName);
@@ -224,35 +217,15 @@ export function ThemeSelect({ className = "" }: { className?: string }) {
 */
 export function ThemeToggleButton({ className = "" }: { className?: string }) {
   const { currentTheme, setTheme, availableThemes } = useTheme();
-  const getInitialTheme = (): ThemeName => {
-    if (currentTheme === "highContrast") {
-      return "light";
-    }
-    if (currentTheme === "highContrastDark") {
-      return "dark";
-    }
-    return currentTheme;
-  };
-  const [activeTheme, setActiveTheme] = useState<ThemeName>(getInitialTheme());
-  const toggleTheme = React.useCallback(() => {
-    switch (activeTheme) {
-      case "light":
-        setTheme("dark");
-        setActiveTheme("dark");
-        break;
-      case "dark":
-        setTheme("system");
-        setActiveTheme("system");
-        break;
-      case "system":
-        setTheme("light");
-        setActiveTheme("light");
-        break;
-      default:
-        setTheme("light");
-        break;
-    }
-  }, [activeTheme]);
+  const [activeTheme, setActiveTheme] = useState<ThemeName>(currentTheme);
+
+  const handleThemeChange = React.useCallback(
+    () => {
+      const idx = availableThemes.indexOf(activeTheme);
+      const next = availableThemes[(idx + 1) % availableThemes.length];
+      setTheme(next);
+      setActiveTheme(next);
+    }, [activeTheme])
 
   // React.useEffect(() => {
   //   const actualTheme = currentTheme === "system" ? systemTheme() : currentTheme;
@@ -292,6 +265,10 @@ export function ThemeToggleButton({ className = "" }: { className?: string }) {
         return Sun;
       case 'system':
         return Monitor;
+      case 'highContrast':
+        return Contrast;
+      case 'highContrastDark':
+        return MoonStar;
       default:
         return Monitor;
     }
@@ -302,7 +279,7 @@ export function ThemeToggleButton({ className = "" }: { className?: string }) {
   return (
     <Button
       variant="ghost"
-      onClick={toggleTheme}
+      onClick={handleThemeChange}
       className={className + " border border-gray-300 dark:border-gray-600"}
       aria-label="Toggle theme"
     >
