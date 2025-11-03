@@ -91,7 +91,7 @@ import {
   PaginationItem,
   PaginationEllipsis,
 } from "../../../components/ui/pagination";
-import { PaginationCompactWithInput } from "../../../components/extended/pagination-extended";
+import { PaginationCompactWithInput } from "../../../components/extended/PaginationEX";
 import { Button } from "../../../components/ui/Button";
 import { Input } from "../../../components/ui/Input";
 import {

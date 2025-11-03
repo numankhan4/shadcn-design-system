@@ -13,7 +13,7 @@ import { Label } from "../../../components/ui/label";
 import { Button } from "../../../components/ui/Button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../../../components/ui/card";
 import { Badge } from "../../../components/ui/badge";
-import {Select} from "../../../components/extended/select-base";
+import {Select} from "../../../components/ui/select";
 
 interface SelectPlaygroundProps {
   placeholder: string;
@@ -152,7 +152,6 @@ export const Playground: Story = {
             onValueChange={setValue}
             disabled={args.disabled}
             defaultValue={args.defaultValue}
-            size={args.size}
           >
             <SelectTrigger id="playground-select" className="w-full">
               <SelectValue placeholder={args.placeholder} />
@@ -274,7 +273,7 @@ export const Sizes: Story = {
     <div className="space-y-6">
       <div className="space-y-2">
         <Label className="text-sm">Small Size</Label>
-        <Select size="sm">
+        <Select>
           <SelectTrigger className="w-[240px]">
             <SelectValue placeholder="Small select (h-8)" />
           </SelectTrigger>
@@ -291,7 +290,7 @@ export const Sizes: Story = {
 
       <div className="space-y-2">
         <Label className="text-sm">Default Size</Label>
-        <Select size="default">
+        <Select>
           <SelectTrigger className="w-[240px]">
             <SelectValue placeholder="Default select (h-9)" />
           </SelectTrigger>
@@ -308,7 +307,7 @@ export const Sizes: Story = {
 
       <div className="space-y-2">
         <Label className="text-sm">Large Size</Label>
-        <Select size="lg">
+        <Select>
           <SelectTrigger className="w-[240px]">
             <SelectValue placeholder="Large select (h-11)" />
           </SelectTrigger>
