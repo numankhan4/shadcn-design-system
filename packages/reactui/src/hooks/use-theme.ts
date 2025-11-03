@@ -1,4 +1,4 @@
-import { get } from "http";
+"use client";
 import * as React from "react";
 const tokens = require("@c4/design-tokens/tokens.js");
 
