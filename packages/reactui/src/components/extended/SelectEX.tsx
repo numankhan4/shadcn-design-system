@@ -21,7 +21,7 @@ import {cn} from "../../utils/cn";
 /**
  * Extended variants for the SelectBase component
  * Add your custom variants here
- * 
+ *
  * Note: Uses Tailwind 4 auto-generated utilities from design tokens
  * - rounded-sm, rounded-md, rounded-lg (from --radius-sm, --radius-md, --radius-lg)
  * - text-small, text-paragraph (from --font-size-small, --font-size-paragraph)
@@ -133,7 +133,7 @@ const SelectBaseInternal = createExtendedComponent<
         const hasError = Boolean(error);
 
         return (
-            <div className={cn(selectBaseVariants({ size }))}>
+            <div className={cn(selectBaseVariants({size}))}>
                 <BaseSelect
                     data-error={hasError}
                     aria-invalid={hasError ? true : undefined}
@@ -156,12 +156,12 @@ const SelectBaseInternal = createExtendedComponent<
     },
 });
 
-export const Select = SelectBaseInternal as React.ForwardRefExoticComponent<
+export const SelectEX = SelectBaseInternal as React.ForwardRefExoticComponent<
     SelectBaseProps & React.RefAttributes<any>
 >;
 
 // Set display name for debugging
-Select.displayName = "Select";
+SelectEX.displayName = "SelectEX";
 
 // ============================================================================
 // Exports
