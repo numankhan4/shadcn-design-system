@@ -258,6 +258,24 @@
               "value": "#CB143299"
             },
             {
+              "name": "opacity/destructive/70",
+              "type": "color",
+              "isAlias": false,
+              "value": "#9E132EB3"
+            },
+            {
+              "name": "opacity/destructive/80",
+              "type": "color",
+              "isAlias": false,
+              "value": "#9E132ECC"
+            },
+            {
+              "name": "opacity/destructive/90",
+              "type": "color",
+              "isAlias": false,
+              "value": "#9E132EE6"
+            },
+            {
               "name": "opacity/warning/20",
               "type": "color",
               "isAlias": false,
@@ -378,6 +396,15 @@
               }
             },
             {
+              "name": "theme/primary_alt",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "🚀 Theme",
+                "name": "theme/primary_alt"
+              }
+            },
+            {
               "name": "theme/primary-foreground",
               "type": "color",
               "isAlias": true,
@@ -450,12 +477,30 @@
               }
             },
             {
+              "name": "theme/destructive_alt",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "🚀 Theme",
+                "name": "theme/destructive_alt"
+              }
+            },
+            {
               "name": "theme/info",
               "type": "color",
               "isAlias": true,
               "value": {
                 "collection": "🚀 Theme",
                 "name": "theme/info"
+              }
+            },
+            {
+              "name": "theme/info_alt",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "🚀 Theme",
+                "name": "theme/info_alt"
               }
             },
             {
@@ -474,6 +519,15 @@
               "value": {
                 "collection": "🚀 Theme",
                 "name": "theme/success"
+              }
+            },
+            {
+              "name": "theme/success_alt",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "🚀 Theme",
+                "name": "theme/success_alt"
               }
             },
             {
@@ -501,6 +555,24 @@
               "value": {
                 "collection": "🚀 Theme",
                 "name": "theme/warning-foreground"
+              }
+            },
+            {
+              "name": "theme/warning_alt",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "🚀 Theme",
+                "name": "theme/warning_alt"
+              }
+            },
+            {
+              "name": "theme/purple",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "🚀 Theme",
+                "name": "theme/theme-purple"
               }
             },
             {
@@ -665,6 +737,12 @@
               }
             },
             {
+              "name": "shadow/default",
+              "type": "color",
+              "isAlias": false,
+              "value": "#00000033"
+            },
+            {
               "name": "border radius/xs",
               "type": "number",
               "isAlias": true,
@@ -672,12 +750,6 @@
                 "collection": "🚀 Theme",
                 "name": "border radius/xs"
               }
-            },
-            {
-              "name": "shadow/default",
-              "type": "color",
-              "isAlias": false,
-              "value": "#00000033"
             },
             {
               "name": "shadow/primary",
@@ -845,6 +917,24 @@
               }
             },
             {
+              "name": "custom/logo color 1",
+              "type": "color",
+              "isAlias": false,
+              "value": "#F97C00"
+            },
+            {
+              "name": "custom/logo color 2",
+              "type": "color",
+              "isAlias": false,
+              "value": "#000823"
+            },
+            {
+              "name": "custom/logo color 3",
+              "type": "color",
+              "isAlias": false,
+              "value": "#1434CB"
+            },
+            {
               "name": "typography/h1",
               "type": "number",
               "isAlias": true,
@@ -967,7 +1057,7 @@
               "isAlias": true,
               "value": {
                 "collection": "💨 Tailwind",
-                "name": "colors/Exception Colors/Amusement-Entertainment"
+                "name": "colors/Exception Colors/Amusement"
               }
             },
             {
@@ -976,7 +1066,7 @@
               "isAlias": true,
               "value": {
                 "collection": "💨 Tailwind",
-                "name": "colors/Exception Colors/Amusement-Entertainment_alt"
+                "name": "colors/Exception Colors/Amusement_alt"
               }
             },
             {
@@ -985,7 +1075,7 @@
               "isAlias": true,
               "value": {
                 "collection": "💨 Tailwind",
-                "name": "colors/Exception Colors/Amusement-Entertainment light"
+                "name": "colors/Exception Colors/Amusement light"
               }
             },
             {
@@ -994,7 +1084,7 @@
               "isAlias": true,
               "value": {
                 "collection": "💨 Tailwind",
-                "name": "colors/Exception Colors/Amusement-Entertainment light_alt"
+                "name": "colors/Exception Colors/Amusement light_alt"
               }
             },
             {
@@ -2431,6 +2521,24 @@
               "value": "#FA727A99"
             },
             {
+              "name": "opacity/destructive/70",
+              "type": "color",
+              "isAlias": false,
+              "value": "#FDA4A8B3"
+            },
+            {
+              "name": "opacity/destructive/80",
+              "type": "color",
+              "isAlias": false,
+              "value": "#FDA4A8CC"
+            },
+            {
+              "name": "opacity/destructive/90",
+              "type": "color",
+              "isAlias": false,
+              "value": "#FDA4A8E6"
+            },
+            {
               "name": "opacity/warning/20",
               "type": "color",
               "isAlias": false,
@@ -2551,6 +2659,15 @@
               }
             },
             {
+              "name": "theme/primary_alt",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "🚀 Theme",
+                "name": "theme/primary_alt-dark"
+              }
+            },
+            {
               "name": "theme/primary-foreground",
               "type": "color",
               "isAlias": true,
@@ -2623,12 +2740,30 @@
               }
             },
             {
+              "name": "theme/destructive_alt",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "🚀 Theme",
+                "name": "theme/destructive_alt-dark"
+              }
+            },
+            {
               "name": "theme/info",
               "type": "color",
               "isAlias": true,
               "value": {
                 "collection": "🚀 Theme",
                 "name": "theme/info-dark"
+              }
+            },
+            {
+              "name": "theme/info_alt",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "🚀 Theme",
+                "name": "theme/info_alt-dark"
               }
             },
             {
@@ -2647,6 +2782,15 @@
               "value": {
                 "collection": "🚀 Theme",
                 "name": "theme/success-dark"
+              }
+            },
+            {
+              "name": "theme/success_alt",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "🚀 Theme",
+                "name": "theme/success_alt-dark"
               }
             },
             {
@@ -2674,6 +2818,24 @@
               "value": {
                 "collection": "🚀 Theme",
                 "name": "theme/warning-foreground-dark"
+              }
+            },
+            {
+              "name": "theme/warning_alt",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "🚀 Theme",
+                "name": "theme/warning_alt-dark"
+              }
+            },
+            {
+              "name": "theme/purple",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "🚀 Theme",
+                "name": "theme/theme-purple-dark"
               }
             },
             {
@@ -2838,6 +3000,12 @@
               }
             },
             {
+              "name": "shadow/default",
+              "type": "color",
+              "isAlias": false,
+              "value": "#00000033"
+            },
+            {
               "name": "border radius/xs",
               "type": "number",
               "isAlias": true,
@@ -2845,12 +3013,6 @@
                 "collection": "🚀 Theme",
                 "name": "border radius/xs"
               }
-            },
-            {
-              "name": "shadow/default",
-              "type": "color",
-              "isAlias": false,
-              "value": "#00000033"
             },
             {
               "name": "shadow/primary",
@@ -3013,6 +3175,24 @@
                 "collection": "💨 Tailwind",
                 "name": "colors/base/white"
               }
+            },
+            {
+              "name": "custom/logo color 1",
+              "type": "color",
+              "isAlias": false,
+              "value": "#FFFFFF"
+            },
+            {
+              "name": "custom/logo color 2",
+              "type": "color",
+              "isAlias": false,
+              "value": "#FFFFFF"
+            },
+            {
+              "name": "custom/logo color 3",
+              "type": "color",
+              "isAlias": false,
+              "value": "#FFFFFF"
             },
             {
               "name": "typography/h1",
@@ -3955,16 +4135,16 @@
               "value": "#FFFFFF"
             },
             {
-              "name": "colors/base/black",
-              "type": "color",
-              "isAlias": false,
-              "value": "#000000"
-            },
-            {
               "name": "colors/neutral/25",
               "type": "color",
               "isAlias": false,
               "value": "#F4FAFF"
+            },
+            {
+              "name": "colors/base/black",
+              "type": "color",
+              "isAlias": false,
+              "value": "#000000"
             },
             {
               "name": "colors/neutral/50",
@@ -5221,25 +5401,25 @@
               "value": "#F3EDE5"
             },
             {
-              "name": "colors/Exception Colors/Amusement-Entertainment",
+              "name": "colors/Exception Colors/Amusement",
               "type": "color",
               "isAlias": false,
               "value": "#FF69B4"
             },
             {
-              "name": "colors/Exception Colors/Amusement-Entertainment_alt",
+              "name": "colors/Exception Colors/Amusement_alt",
               "type": "color",
               "isAlias": false,
               "value": "#FFE1F0"
             },
             {
-              "name": "colors/Exception Colors/Amusement-Entertainment light",
+              "name": "colors/Exception Colors/Amusement light",
               "type": "color",
               "isAlias": false,
               "value": "#FFA1D3"
             },
             {
-              "name": "colors/Exception Colors/Amusement-Entertainment light_alt",
+              "name": "colors/Exception Colors/Amusement light_alt",
               "type": "color",
               "isAlias": false,
               "value": "#FFECF6"
@@ -8015,6 +8195,24 @@
               }
             },
             {
+              "name": "theme/primary_alt",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "💨 Tailwind",
+                "name": "colors/neutral/25"
+              }
+            },
+            {
+              "name": "theme/primary_alt-dark",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "💨 Tailwind",
+                "name": "colors/neutral/950"
+              }
+            },
+            {
               "name": "theme/primary-foreground",
               "type": "color",
               "isAlias": true,
@@ -8092,7 +8290,7 @@
               "isAlias": true,
               "value": {
                 "collection": "💨 Tailwind",
-                "name": "colors/gray/800"
+                "name": "colors/gray dark mode/600"
               }
             },
             {
@@ -8101,7 +8299,7 @@
               "isAlias": true,
               "value": {
                 "collection": "💨 Tailwind",
-                "name": "colors/gray/300"
+                "name": "colors/gray dark mode/300"
               }
             },
             {
@@ -8159,6 +8357,24 @@
               }
             },
             {
+              "name": "theme/destructive_alt",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "💨 Tailwind",
+                "name": "colors/red/600"
+              }
+            },
+            {
+              "name": "theme/destructive_alt-dark",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "💨 Tailwind",
+                "name": "colors/red/400"
+              }
+            },
+            {
               "name": "theme/destructive-foreground",
               "type": "color",
               "isAlias": true,
@@ -8183,6 +8399,24 @@
               "value": {
                 "collection": "💨 Tailwind",
                 "name": "colors/cyan/700"
+              }
+            },
+            {
+              "name": "theme/info_alt",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "💨 Tailwind",
+                "name": "colors/cyan/700"
+              }
+            },
+            {
+              "name": "theme/info_alt-dark",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "💨 Tailwind",
+                "name": "colors/cyan/500"
               }
             },
             {
@@ -8222,6 +8456,24 @@
               }
             },
             {
+              "name": "theme/success_alt",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "💨 Tailwind",
+                "name": "colors/green/700"
+              }
+            },
+            {
+              "name": "theme/success_alt-dark",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "💨 Tailwind",
+                "name": "colors/green/500"
+              }
+            },
+            {
               "name": "theme/success-foreground",
               "type": "color",
               "isAlias": true,
@@ -8258,6 +8510,24 @@
               }
             },
             {
+              "name": "theme/warning_alt",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "💨 Tailwind",
+                "name": "colors/orange/800"
+              }
+            },
+            {
+              "name": "theme/warning_alt-dark",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "💨 Tailwind",
+                "name": "colors/orange/400"
+              }
+            },
+            {
               "name": "theme/warning-foreground",
               "type": "color",
               "isAlias": true,
@@ -8273,6 +8543,24 @@
               "value": {
                 "collection": "💨 Tailwind",
                 "name": "colors/orange/900"
+              }
+            },
+            {
+              "name": "theme/theme-purple",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "💨 Tailwind",
+                "name": "colors/purple/600"
+              }
+            },
+            {
+              "name": "theme/theme-purple-dark",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "💨 Tailwind",
+                "name": "colors/purple/400"
               }
             },
             {
@@ -8539,7 +8827,7 @@
               "isAlias": true,
               "value": {
                 "collection": "💨 Tailwind",
-                "name": "colors/gray/200"
+                "name": "colors/gray dark mode/750"
               }
             },
             {
@@ -9896,7 +10184,7 @@
               "isAlias": true,
               "value": {
                 "collection": "💨 Tailwind",
-                "name": "colors/gray dark mode/950"
+                "name": "colors/gray dark mode/900"
               }
             },
             {
@@ -9969,6 +10257,24 @@
               "value": {
                 "collection": "💨 Tailwind",
                 "name": "colors/neutral/500"
+              }
+            },
+            {
+              "name": "theme/primary_alt",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "💨 Tailwind",
+                "name": "colors/neutral/50"
+              }
+            },
+            {
+              "name": "theme/primary_alt-dark",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "💨 Tailwind",
+                "name": "colors/neutral/900"
               }
             },
             {
@@ -10049,7 +10355,7 @@
               "isAlias": true,
               "value": {
                 "collection": "💨 Tailwind",
-                "name": "colors/gray/800"
+                "name": "colors/gray dark mode/600"
               }
             },
             {
@@ -10058,7 +10364,7 @@
               "isAlias": true,
               "value": {
                 "collection": "💨 Tailwind",
-                "name": "colors/gray/300"
+                "name": "colors/gray dark mode/300"
               }
             },
             {
@@ -10076,7 +10382,7 @@
               "isAlias": true,
               "value": {
                 "collection": "💨 Tailwind",
-                "name": "colors/neutral/800"
+                "name": "colors/neutral/900"
               }
             },
             {
@@ -10116,6 +10422,24 @@
               }
             },
             {
+              "name": "theme/destructive_alt",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "💨 Tailwind",
+                "name": "colors/red/900"
+              }
+            },
+            {
+              "name": "theme/destructive_alt-dark",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "💨 Tailwind",
+                "name": "colors/red/300"
+              }
+            },
+            {
               "name": "theme/destructive-foreground",
               "type": "color",
               "isAlias": true,
@@ -10140,6 +10464,24 @@
               "value": {
                 "collection": "💨 Tailwind",
                 "name": "colors/cyan/800"
+              }
+            },
+            {
+              "name": "theme/info_alt",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "💨 Tailwind",
+                "name": "colors/cyan/900"
+              }
+            },
+            {
+              "name": "theme/info_alt-dark",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "💨 Tailwind",
+                "name": "colors/cyan/400"
               }
             },
             {
@@ -10179,6 +10521,24 @@
               }
             },
             {
+              "name": "theme/success_alt",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "💨 Tailwind",
+                "name": "colors/green/900"
+              }
+            },
+            {
+              "name": "theme/success_alt-dark",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "💨 Tailwind",
+                "name": "colors/green/400"
+              }
+            },
+            {
               "name": "theme/success-foreground",
               "type": "color",
               "isAlias": true,
@@ -10215,6 +10575,24 @@
               }
             },
             {
+              "name": "theme/warning_alt",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "💨 Tailwind",
+                "name": "colors/orange/900"
+              }
+            },
+            {
+              "name": "theme/warning_alt-dark",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "💨 Tailwind",
+                "name": "colors/orange/300"
+              }
+            },
+            {
               "name": "theme/warning-foreground",
               "type": "color",
               "isAlias": true,
@@ -10233,6 +10611,24 @@
               }
             },
             {
+              "name": "theme/theme-purple",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "💨 Tailwind",
+                "name": "colors/purple/700"
+              }
+            },
+            {
+              "name": "theme/theme-purple-dark",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "💨 Tailwind",
+                "name": "colors/purple/300"
+              }
+            },
+            {
               "name": "theme/border",
               "type": "color",
               "isAlias": true,
@@ -10247,7 +10643,7 @@
               "isAlias": true,
               "value": {
                 "collection": "💨 Tailwind",
-                "name": "colors/gray dark mode/600"
+                "name": "colors/gray dark mode/700"
               }
             },
             {
@@ -10256,14 +10652,14 @@
               "isAlias": true,
               "value": {
                 "collection": "💨 Tailwind",
-                "name": "colors/neutral/100"
+                "name": "colors/neutral/200"
               }
             },
             {
               "name": "theme/input-dark",
               "type": "color",
               "isAlias": false,
-              "value": "#FFFFFF26"
+              "value": "#FFFFFF40"
             },
             {
               "name": "theme/ring",
@@ -10496,7 +10892,7 @@
               "isAlias": true,
               "value": {
                 "collection": "💨 Tailwind",
-                "name": "colors/gray/200"
+                "name": "colors/gray dark mode/700"
               }
             },
             {
@@ -12605,9 +13001,9 @@
                   {
                     "type": "DROP_SHADOW",
                     "color": {
-                      "r": 20,
-                      "g": 52,
-                      "b": 203,
+                      "r": 41,
+                      "g": 79,
+                      "b": 255,
                       "a": 0.2
                     },
                     "offset": {
@@ -14949,6 +15345,358 @@
                     "gutterSize": 40,
                     "offset": 120,
                     "count": 12
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Fluid Grids/1440 Fluid Collapsed",
+              "type": "grid",
+              "isAlias": false,
+              "value": {
+                "layoutGrids": [
+                  {
+                    "pattern": "COLUMNS",
+                    "sectionSize": 88,
+                    "color": {
+                      "r": 255,
+                      "g": 0,
+                      "b": 0,
+                      "a": 0.04
+                    },
+                    "alignment": "MIN",
+                    "gutterSize": 24,
+                    "offset": 96,
+                    "count": 12
+                  },
+                  {
+                    "pattern": "COLUMNS",
+                    "sectionSize": 24,
+                    "color": {
+                      "r": 255,
+                      "g": 0,
+                      "b": 0,
+                      "a": 0.1
+                    },
+                    "alignment": "MIN",
+                    "gutterSize": 1320,
+                    "offset": 72,
+                    "count": 2
+                  },
+                  {
+                    "pattern": "ROWS",
+                    "sectionSize": 64,
+                    "color": {
+                      "r": 255,
+                      "g": 0,
+                      "b": 0,
+                      "a": 0.04
+                    },
+                    "alignment": "MIN",
+                    "gutterSize": 20,
+                    "offset": 0,
+                    "count": 1
+                  },
+                  {
+                    "pattern": "COLUMNS",
+                    "sectionSize": 72,
+                    "color": {
+                      "r": 255,
+                      "g": 0,
+                      "b": 0,
+                      "a": 0.15
+                    },
+                    "alignment": "MIN",
+                    "gutterSize": 20,
+                    "offset": 0,
+                    "count": 1
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Fluid Grids/1440 Product Fluid Expanded",
+              "type": "grid",
+              "isAlias": false,
+              "value": {
+                "layoutGrids": [
+                  {
+                    "pattern": "COLUMNS",
+                    "sectionSize": 75,
+                    "color": {
+                      "r": 255,
+                      "g": 0,
+                      "b": 0,
+                      "a": 0.04
+                    },
+                    "alignment": "MIN",
+                    "gutterSize": 24,
+                    "offset": 251,
+                    "count": 12
+                  },
+                  {
+                    "pattern": "COLUMNS",
+                    "sectionSize": 24,
+                    "color": {
+                      "r": 255,
+                      "g": 0,
+                      "b": 0,
+                      "a": 0.1
+                    },
+                    "alignment": "MIN",
+                    "gutterSize": 1164,
+                    "offset": 227,
+                    "count": 2
+                  },
+                  {
+                    "pattern": "ROWS",
+                    "sectionSize": 72,
+                    "color": {
+                      "r": 255,
+                      "g": 0,
+                      "b": 0,
+                      "a": 0.04
+                    },
+                    "alignment": "MIN",
+                    "gutterSize": 20,
+                    "offset": 0,
+                    "count": 1
+                  },
+                  {
+                    "pattern": "COLUMNS",
+                    "sectionSize": 227,
+                    "color": {
+                      "r": 255,
+                      "g": 0,
+                      "b": 0,
+                      "a": 0.15
+                    },
+                    "alignment": "MIN",
+                    "gutterSize": 20,
+                    "offset": 0,
+                    "count": 1
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Fixed Secure Grids/1366 Collapsed 24px",
+              "type": "grid",
+              "isAlias": false,
+              "value": {
+                "layoutGrids": [
+                  {
+                    "pattern": "COLUMNS",
+                    "sectionSize": 83,
+                    "color": {
+                      "r": 255,
+                      "g": 0,
+                      "b": 0,
+                      "a": 0.1
+                    },
+                    "alignment": "MIN",
+                    "gutterSize": 24,
+                    "offset": 87,
+                    "count": 12
+                  },
+                  {
+                    "pattern": "COLUMNS",
+                    "sectionSize": 65,
+                    "color": {
+                      "r": 255,
+                      "g": 0,
+                      "b": 0,
+                      "a": 0.2
+                    },
+                    "alignment": "MIN",
+                    "gutterSize": 24,
+                    "offset": 0,
+                    "count": 1
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Fixed Secure Grids/1366 Collapsed 32px",
+              "type": "grid",
+              "isAlias": false,
+              "value": {
+                "layoutGrids": [
+                  {
+                    "pattern": "COLUMNS",
+                    "sectionSize": 75,
+                    "color": {
+                      "r": 255,
+                      "g": 0,
+                      "b": 0,
+                      "a": 0.1
+                    },
+                    "alignment": "MIN",
+                    "gutterSize": 32,
+                    "offset": 89,
+                    "count": 12
+                  },
+                  {
+                    "pattern": "COLUMNS",
+                    "sectionSize": 65,
+                    "color": {
+                      "r": 255,
+                      "g": 0,
+                      "b": 0,
+                      "a": 0.2
+                    },
+                    "alignment": "MIN",
+                    "gutterSize": 24,
+                    "offset": 0,
+                    "count": 1
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Fixed Secure Grids/1366 ~1439 Expanded",
+              "type": "grid",
+              "isAlias": false,
+              "value": {
+                "layoutGrids": [
+                  {
+                    "pattern": "COLUMNS",
+                    "sectionSize": 66,
+                    "color": {
+                      "r": 255,
+                      "g": 0,
+                      "b": 0,
+                      "a": 0.1
+                    },
+                    "alignment": "MIN",
+                    "gutterSize": 24,
+                    "offset": 288,
+                    "count": 12
+                  },
+                  {
+                    "pattern": "COLUMNS",
+                    "sectionSize": 266,
+                    "color": {
+                      "r": 255,
+                      "g": 0,
+                      "b": 0,
+                      "a": 0.1
+                    },
+                    "alignment": "MIN",
+                    "gutterSize": 24,
+                    "offset": 0,
+                    "count": 1
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Fixed Secure Grids/1440 ~ Secure Collapsed",
+              "type": "grid",
+              "isAlias": false,
+              "value": {
+                "layoutGrids": [
+                  {
+                    "pattern": "COLUMNS",
+                    "sectionSize": 88,
+                    "color": {
+                      "r": 255,
+                      "g": 0,
+                      "b": 0,
+                      "a": 0.1
+                    },
+                    "alignment": "MIN",
+                    "gutterSize": 24,
+                    "offset": 92,
+                    "count": 12
+                  },
+                  {
+                    "pattern": "COLUMNS",
+                    "sectionSize": 68,
+                    "color": {
+                      "r": 255,
+                      "g": 0,
+                      "b": 0,
+                      "a": 0.2
+                    },
+                    "alignment": "MIN",
+                    "gutterSize": 24,
+                    "offset": 0,
+                    "count": 1
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Fixed Secure Grids/1440 ~ 1919 Expanded",
+              "type": "grid",
+              "isAlias": false,
+              "value": {
+                "layoutGrids": [
+                  {
+                    "pattern": "COLUMNS",
+                    "sectionSize": 71,
+                    "color": {
+                      "r": 255,
+                      "g": 0,
+                      "b": 0,
+                      "a": 0.1
+                    },
+                    "alignment": "MIN",
+                    "gutterSize": 24,
+                    "offset": 303,
+                    "count": 12
+                  },
+                  {
+                    "pattern": "COLUMNS",
+                    "sectionSize": 280,
+                    "color": {
+                      "r": 255,
+                      "g": 0,
+                      "b": 0,
+                      "a": 0.1
+                    },
+                    "alignment": "MIN",
+                    "gutterSize": 20,
+                    "offset": 0,
+                    "count": 1
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Fixed Secure Grids/1920 ~ 2560 Expanded",
+              "type": "grid",
+              "isAlias": false,
+              "value": {
+                "layoutGrids": [
+                  {
+                    "pattern": "COLUMNS",
+                    "sectionSize": 94,
+                    "color": {
+                      "r": 255,
+                      "g": 0,
+                      "b": 0,
+                      "a": 0.1
+                    },
+                    "alignment": "MIN",
+                    "gutterSize": 32,
+                    "offset": 406,
+                    "count": 12
+                  },
+                  {
+                    "pattern": "COLUMNS",
+                    "sectionSize": 375,
+                    "color": {
+                      "r": 255,
+                      "g": 0,
+                      "b": 0,
+                      "a": 0.1
+                    },
+                    "alignment": "MIN",
+                    "gutterSize": 20,
+                    "offset": 0,
+                    "count": 1
                   }
                 ]
               }
