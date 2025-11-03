@@ -159,7 +159,7 @@ export const Controlled: Story = {
 
         return (
             <div className="space-y-2 w-xs">
-                <label className="text-sm font-medium text-foreground">Label</label>
+                <Label className="text-sm font-medium text-foreground">Label</Label>
                 <SelectEX value={value} onValueChange={setValue} {...args}>
                     <SelectTrigger  className="w-full">
                         <SelectValue placeholder={'Placeholder'}/>
