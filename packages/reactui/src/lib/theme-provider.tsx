@@ -54,16 +54,22 @@ const defaultThemeDisplayNames: Record<ThemeName, string> = {
 
 export function ThemeProvider({
   children,
-  defaultTheme = 'light',
+  defaultTheme,
   storageKey = 'theme',
   switcherVariant = 'select',
   themeDisplayNames = defaultThemeDisplayNames,
   allowAllThemes = false
 }: ThemeProviderProps) {
 
-  const [currentTheme, setCurrentTheme] = useState<ThemeName>(defaultTheme);
+  const initializeTheme = (): "light" | "dark" | "highContrast" | "highContrastDark" | "system" => {
+    if (defaultTheme) {
+      return defaultTheme;
+    } else {
+      return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    }
+  }
+  const [currentTheme, setCurrentTheme] = useState<ThemeName>(initializeTheme);
   const [hydrated, setHydrated] = useState(false);
-
   const getSystemTheme = (): "light" | "dark" | "highContrast" | "highContrastDark" => {
     return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
   };
@@ -74,9 +80,7 @@ export function ThemeProvider({
       const savedTheme = localStorage.getItem(storageKey) as ThemeName;
       if (savedTheme && tokens[savedTheme]) {
         setCurrentTheme(savedTheme);
-      } else {
-        setCurrentTheme(defaultTheme);
-      }
+      } 
     } catch (error) {
       console.warn('Theme persistence not available:', error);
     }
@@ -221,11 +225,13 @@ export function ThemeToggleButton({ className = "" }: { className?: string }) {
 
   const handleThemeChange = React.useCallback(
     () => {
-      const idx = availableThemes.indexOf(activeTheme);
-      const next = availableThemes[(idx + 1) % availableThemes.length];
+      const toggleThemes = availableThemes.filter(theme => theme !== 'system');
+      const currentActiveTheme = activeTheme === 'system' ? toggleThemes[0] : activeTheme;
+      const idx = toggleThemes.indexOf(currentActiveTheme);
+      const next = toggleThemes[(idx + 1) % toggleThemes.length];
       setTheme(next);
       setActiveTheme(next);
-    }, [activeTheme])
+    }, [activeTheme, availableThemes])
 
   // React.useEffect(() => {
   //   const actualTheme = currentTheme === "system" ? systemTheme() : currentTheme;
@@ -263,8 +269,8 @@ export function ThemeToggleButton({ className = "" }: { className?: string }) {
         return Moon;
       case 'dark':
         return Sun;
-      case 'system':
-        return Monitor;
+      // case 'system':
+      //   return Monitor;
       case 'highContrast':
         return Contrast;
       case 'highContrastDark':
