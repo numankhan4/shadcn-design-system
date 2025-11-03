@@ -62,8 +62,17 @@ export function ThemeProvider({
 }: ThemeProviderProps) {
 
   const initializeTheme = (): "light" | "dark" | "highContrast" | "highContrastDark" | "system" => {
+    if (typeof window === 'undefined') {
+      // Server-side: return defaultTheme or fallback
+      return defaultTheme || "light";
+    }
+    
     if (defaultTheme) {
-      return localStorage.getItem(storageKey) as ThemeName || defaultTheme;
+      try {
+        return localStorage.getItem(storageKey) as ThemeName || defaultTheme;
+      } catch {
+        return defaultTheme;
+      }
     } else {
       return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
     }
@@ -71,6 +80,9 @@ export function ThemeProvider({
   const [currentTheme, setCurrentTheme] = useState<ThemeName>(initializeTheme);
   const [hydrated, setHydrated] = useState(false);
   const getSystemTheme = (): "light" | "dark" | "highContrast" | "highContrastDark" => {
+    if (typeof window === 'undefined') {
+      return "light"; // Default fallback for SSR
+    }
     return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
   };
 
@@ -185,7 +197,7 @@ export function useTheme() {
 export function ThemeSelect({ className = "" }: { className?: string }) {
   const { currentTheme, setTheme, availableThemes, themeDisplayNames } = useTheme();
   const initialState = ()=>{
-    if(localStorage.getItem('isSystem') === 'true'){
+    if(typeof window !== 'undefined' && localStorage.getItem('isSystem') === 'true'){
       return "system";
     }
     return currentTheme;
@@ -196,18 +208,24 @@ export function ThemeSelect({ className = "" }: { className?: string }) {
     setTheme(value as ThemeName);
     setActiveTheme(value as ThemeName);
     // Update localStorage immediately when user selects
-    if (value === "system") {
-      localStorage.setItem('isSystem', 'true');
-    } else {
-      localStorage.setItem('isSystem', 'false');
+    if (typeof window !== 'undefined') {
+      if (value === "system") {
+        localStorage.setItem('isSystem', 'true');
+      } else {
+        localStorage.setItem('isSystem', 'false');
+      }
     }
   };
 
   // Sync activeTheme with currentTheme only when currentTheme changes
   React.useEffect(() => {
-    const isSystemMode = localStorage.getItem('isSystem') === 'true';
-    if (isSystemMode) {
-      setActiveTheme('system');
+    if (typeof window !== 'undefined') {
+      const isSystemMode = localStorage.getItem('isSystem') === 'true';
+      if (isSystemMode) {
+        setActiveTheme('system');
+      } else {
+        setActiveTheme(currentTheme);
+      }
     } else {
       setActiveTheme(currentTheme);
     }
