@@ -19,7 +19,7 @@ export const MultiStepList = React.forwardRef<HTMLDivElement, MultiStepListProps
           orientation === "horizontal"
             ? cn(
                 // Responsive horizontal layout
-                "flex-row items-center",
+                "flex-row items-start",
                 // On mobile, allow scrolling for many steps with hidden scrollbar
                 "overflow-x-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden",
                 variant === "alternative-label" 
