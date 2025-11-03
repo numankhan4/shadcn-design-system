@@ -15,6 +15,7 @@ import {
     SelectContent,
     SelectItem,
 } from "../../../../components/ui/select";
+import {Label} from "../../../../components";
 
 // ============================================================================
 // Meta
@@ -76,9 +77,9 @@ const OPTIONS = [
 export const Default: Story = {
     render: (args) => (
         <div className="space-y-2 w-64">
-            <label className="text-sm font-medium text-foreground">Label</label>
+            <Label className="text-sm font-medium text-foreground">Label</Label>
             <SelectEX {...args}>
-                <SelectTrigger>
+                <SelectTrigger  className="w-full">
                     <SelectValue placeholder={'Placeholder'}/>
                 </SelectTrigger>
                 <SelectContent>
@@ -102,9 +103,9 @@ export const WithError: Story = {
     },
     render: (args) => (
         <div className="space-y-2 w-64">
-            <label className="text-sm font-medium text-foreground">Label</label>
+            <Label className="text-sm font-medium text-foreground">Label</Label>
             <SelectEX {...args}>
-                <SelectTrigger>
+                <SelectTrigger  className="w-full">
                     <SelectValue placeholder={'Placeholder'}/>
                 </SelectTrigger>
                 <SelectContent>
@@ -157,10 +158,10 @@ export const Controlled: Story = {
         const [value, setValue] = React.useState<string | undefined>(undefined);
 
         return (
-            <div className="space-y-2 w-64">
-                <label className="text-sm font-medium text-foreground">Label</label>
+            <div className="space-y-2 w-xs">
+                <Label className="text-sm font-medium text-foreground">Label</Label>
                 <SelectEX value={value} onValueChange={setValue} {...args}>
-                    <SelectTrigger>
+                    <SelectTrigger  className="w-full">
                         <SelectValue placeholder={'Placeholder'}/>
                     </SelectTrigger>
                     <SelectContent>
