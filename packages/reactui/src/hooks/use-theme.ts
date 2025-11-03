@@ -5,7 +5,7 @@ const tokens = require("@c4/design-tokens/tokens.js");
 export type Theme = "light" | "dark" | "highContrast" | "highContrastDark" | "system" | "systemContrast";
 export type ResolvedTheme = "light" | "dark" | "highContrast" | "highContrastDark";
 
-const STORAGE_KEY = "theme";
+const STORAGE_KEY = "theme-test";
 
 /**
  * Lightweight standalone theme hook
@@ -120,7 +120,7 @@ export function useStandaloneTheme() {
             setMounted(true);
 
             // Get stored theme or use default
-            let storedTheme: Theme = "light";
+            let storedTheme: Theme = getSystemTheme() || "light";
             try {
                 const stored = localStorage.getItem(STORAGE_KEY);
                 if (stored && tokens[stored]) {
