@@ -247,7 +247,7 @@ a:not([class]):hover {
 .welcome-container {
       position: fixed;
     padding: 3rem;
-    background: url("/welcome.png"); 
+    background: url("../welcome.png"); 
     background-size: cover;
     block-size: 100vh;
     inline-size: 100vw;
