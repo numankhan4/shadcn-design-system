@@ -224,7 +224,6 @@ We follow semantic versioning. Breaking changes will result in major version bum
 
 ---
 
-<div className="changelog-note-box">
 
 ### 📝 Note on Versioning
 
