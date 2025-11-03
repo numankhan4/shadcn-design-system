@@ -25,8 +25,6 @@ interface SelectPlaygroundProps {
   position: 'item-aligned' | 'popper';
   align: 'start' | 'center' | 'end';
   size: 'sm' | 'default' | 'lg';
-  state: 'normal' | 'error' | 'success';
-  errorMessage?: string;
 }
 
 const meta: Meta<SelectPlaygroundProps> = {
@@ -105,19 +103,6 @@ const meta: Meta<SelectPlaygroundProps> = {
       name: 'Size',
       defaultValue: 'default',
     },
-    state: {
-      control: { type: 'select' },
-      options: ['normal', 'error', 'success'],
-      description: 'Visual state of the select',
-      name: 'State',
-      defaultValue: 'normal',
-    },
-    errorMessage: {
-      control: 'text',
-      description: 'Error message to display (automatically sets state to error)',
-      name: 'Error Message',
-      defaultValue: '',
-    },
   },
   args: {
     placeholder: 'Select an option...',
@@ -129,8 +114,6 @@ const meta: Meta<SelectPlaygroundProps> = {
     position: 'popper',
     align: 'center',
     size: 'default',
-    state: 'normal',
-    errorMessage: '',
   },
 };
 
@@ -148,8 +131,7 @@ export const Playground: Story = {
     return (
       <div className="w-80 space-y-4">
         <div className="text-sm text-muted-foreground space-y-1">
-          <p>Position: {args.position} | Align: {args.align} | Size: {args.size}</p>
-          <p>State: {args.errorMessage ? 'error' : args.state}</p>
+          <p>Position: {args.position} | Align: {args.align}</p>
           <p>States: {[
             args.disabled && 'disabled',
             args.required && 'required',
@@ -171,8 +153,6 @@ export const Playground: Story = {
             disabled={args.disabled}
             defaultValue={args.defaultValue}
             size={args.size}
-            state={args.state}
-            error={args.errorMessage}
           >
             <SelectTrigger id="playground-select" className="w-full">
               <SelectValue placeholder={args.placeholder} />
@@ -278,38 +258,12 @@ export const States: Story = {
           </SelectContent>
         </Select>
       </div>
-
-      <div className="space-y-2">
-        <Label className="text-sm">Error State</Label>
-        <Select state="error" error="This field is required">
-          <SelectTrigger className="w-[180px]">
-            <SelectValue placeholder="Error state" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="error1">Option 1</SelectItem>
-            <SelectItem value="error2">Option 2</SelectItem>
-          </SelectContent>
-        </Select>
-      </div>
-
-      <div className="space-y-2">
-        <Label className="text-sm">Success State</Label>
-        <Select state="success" defaultValue="success1">
-          <SelectTrigger className="w-[180px]">
-            <SelectValue placeholder="Success state" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="success1">Valid Option</SelectItem>
-            <SelectItem value="success2">Another Option</SelectItem>
-          </SelectContent>
-        </Select>
-      </div>
     </div>
   ),
   parameters: {
     docs: {
       description: {
-        story: 'Select components in different states: normal, disabled, with default value, disabled items, error, and success states.'
+        story: 'Select components in different states: normal, disabled, with default value, and with disabled items.'
       }
     }
   }
