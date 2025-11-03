@@ -36,9 +36,7 @@ const selectBaseVariants = cva("w-full", {
                 "[&_[data-slot=select-trigger]]:rounded-sm",
                 "[&_[data-slot=select-trigger]]:gap-1.5",
             ],
-            default: [
-
-            ],
+            default: [],
             lg: [
                 "[&_[data-slot=select-trigger]]:h-11",
                 "[&_[data-slot=select-trigger]]:px-4",
@@ -47,26 +45,9 @@ const selectBaseVariants = cva("w-full", {
                 "[&_[data-slot=select-trigger]]:gap-2.5",
             ],
         },
-        state: {
-            normal: [
-
-            ],
-            error: [
-                "[&_[data-slot=select-trigger]]:border-destructive",
-                "[&_[data-slot=select-trigger]]:focus-visible:border-destructive",
-                "[&_[data-slot=select-trigger]]:focus-visible:ring-destructive/20",
-                "[&_[data-slot=select-trigger]]:aria-invalid:border-destructive",
-            ],
-            success: [
-                "[&_[data-slot=select-trigger]]:border-success",
-                "[&_[data-slot=select-trigger]]:focus-visible:border-success",
-                "[&_[data-slot=select-trigger]]:focus-visible:ring-success/20",
-            ],
-        }
     },
     defaultVariants: {
-        size: "default",
-        state: "normal",
+        size: "sm",
     },
 });
 
@@ -83,8 +64,6 @@ extractVariants(BaseSelect, selectBaseVariants);
 export interface ExtendedSelectBaseExtraProps extends VariantProps<typeof selectBaseVariants> {
     /** Error message to display below the component */
     error?: string;
-    /** Visual state of the select (overridden by error if present) */
-    state?: "normal" | "error" | "success";
 }
 
 /**
@@ -150,15 +129,13 @@ const SelectBaseInternal = createExtendedComponent<
 >({
     baseComponent: BaseSelect,
     mergedVariants: selectBaseVariants,
-    render: ({error, size, state, ...props}, ref) => {
+    render: ({error, size, ...props}, ref) => {
         const hasError = Boolean(error);
-        const computedState = hasError ? "error" : (state || "normal");
 
         return (
-            <div className={cn(selectBaseVariants({ size, state: computedState }))}>
+            <div className={cn(selectBaseVariants({ size }))}>
                 <BaseSelect
                     data-error={hasError}
-                    data-state={computedState}
                     aria-invalid={hasError ? true : undefined}
                     aria-describedby={hasError ? "selectBase-error" : undefined}
                     {...(props as any)}

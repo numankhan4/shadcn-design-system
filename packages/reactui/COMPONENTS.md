@@ -4,7 +4,7 @@
 
 ### Core UI Components
 - **Button** - Interactive buttons with variants
-- **Input** - Text input fields  
+- **InputEX** - Text input fields  
 - **Textarea** - Multi-line text input
 - **Label** - Form labels
 - **Switch** - Toggle switches

@@ -115,7 +115,7 @@ export type FieldProps = BaseProps & ExtendedFieldExtraProps;
  *
  * @see {@link ../ui/field.tsx} for base component documentation
  */
-export const Field = createExtendedComponent<
+export const FieldEX = createExtendedComponent<
     typeof BaseField,
     FieldProps
 >({
@@ -157,7 +157,7 @@ export const Field = createExtendedComponent<
 });
 
 // Set display name for debugging
-Field.displayName = "Field";
+FieldEX.displayName = "FieldEX";
 
 // ============================================================================
 // Exports

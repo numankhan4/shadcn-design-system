@@ -10,11 +10,11 @@
 import * as React from "react";
 import {cva, type VariantProps} from "class-variance-authority";
 
-import {Input as BaseInput} from "../ui/Input";
-import {createExtendedComponent, extractVariants} from "../../utils/extend-component";
-import {cn} from "../../utils/cn";
-import {Label} from "../ui/label";
-import {Button} from "../ui/Button";
+import {InputEX as BaseInput} from "./InputEX";
+import {createExtendedComponent, extractVariants} from "../../../utils/extend-component";
+import {cn} from "../../../utils/cn";
+import {Label} from "../../ui/label";
+import {Button} from "../../ui/Button";
 import {CheckIcon, EyeIcon, EyeOffIcon, XIcon} from "@c4/shad-icons";
 
 // ============================================================================
@@ -103,7 +103,7 @@ function getText(score: number): string {
  *
  * @see {@link ../ui/input.tsx} for base component documentation
  */
-export const InputPassword = createExtendedComponent<
+export const PasswordEX = createExtendedComponent<
     typeof BaseInput,
     InputPasswordProps
 >({
@@ -163,12 +163,12 @@ export const InputPassword = createExtendedComponent<
                             variant="ghost"
                             size="icon"
                             onClick={toggleVisibility}
-                            className="text-muted-foreground focus-visible:ring-ring/50 absolute inset-y-0 end-0 rounded-s-none hover:bg-transparent"
+                            className="h-full text-muted-foreground focus-visible:ring-ring/50 absolute inset-y-0 end-0 rounded-s-none hover:bg-transparent"
                         >
                             {isVisible ? <EyeOffIcon/> : <EyeIcon/>}
                             <span className="sr-only">
-                {isVisible ? "Hide password" : "Show password"}
-              </span>
+                                {isVisible ? "Hide password" : "Show password"}
+                            </span>
                         </Button>
                     </div>
 
@@ -237,7 +237,7 @@ export const InputPassword = createExtendedComponent<
 });
 
 // Set display name for debugging
-InputPassword.displayName = "InputPassword";
+PasswordEX.displayName = "PasswordEX";
 
 // ============================================================================
 // Exports
