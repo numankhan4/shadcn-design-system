@@ -697,68 +697,6 @@ export default function SwitchWithDescriptionDemo() {
   }
 };
 
-// ===== Switch Sizes =====
-
-export const Sizes: Story = {
-  render: () => {
-    return (
-      <div className="space-y-6">
-        <div className="flex items-center space-x-3">
-          <Switch id="small" className="h-4 w-7 [&>span]:h-3 [&>span]:w-3 [&>span]:data-[state=checked]:translate-x-[0.75rem]" />
-          <Label htmlFor="small">Small switch</Label>
-        </div>
-        <div className="flex items-center space-x-3">
-          <Switch id="medium" />
-          <Label htmlFor="medium">Medium switch (default)</Label>
-        </div>
-        <div className="flex items-center space-x-3">
-          <Switch id="large" className="h-6 w-11 [&>span]:h-5 [&>span]:w-5 [&>span]:data-[state=checked]:translate-x-[1.375rem]" />
-          <Label htmlFor="large">Large switch</Label>
-        </div>
-      </div>
-    );
-  },
-  parameters: {
-    docs: {
-      description: {
-        story: "Switch component in different sizes using custom className. Adjust dimensions and thumb positioning as needed."
-      },
-      source: {
-        code: `'use client'
-
-import * as React from "react";
-import { Switch } from "@/components/ui/switch";
-import { Label } from "@/components/ui/label";
-
-export default function SwitchSizesDemo() {
-  return (
-    <div className="space-y-6">
-      <div className="flex items-center space-x-3">
-        <Switch 
-          id="small" 
-          className="h-4 w-7 [&>span]:h-3 [&>span]:w-3 [&>span]:data-[state=checked]:translate-x-[0.75rem]" 
-        />
-        <Label htmlFor="small">Small switch</Label>
-      </div>
-      <div className="flex items-center space-x-3">
-        <Switch id="medium" />
-        <Label htmlFor="medium">Medium switch (default)</Label>
-      </div>
-      <div className="flex items-center space-x-3">
-        <Switch 
-          id="large" 
-          className="h-6 w-11 [&>span]:h-5 [&>span]:w-5 [&>span]:data-[state=checked]:translate-x-[1.375rem]" 
-        />
-        <Label htmlFor="large">Large switch</Label>
-      </div>
-    </div>
-  );
-}`
-      }
-    }
-  }
-};
-
 // ===== Interactive Example =====
 
 export const Interactive: Story = {
