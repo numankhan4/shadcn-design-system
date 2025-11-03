@@ -45,10 +45,10 @@ export const Default: Story = {
             <DialogTrigger asChild>
                 <Button>Open Default Dialog</Button>
             </DialogTrigger>
-            <DialogContent>
+            <DialogContent showCloseButton={false} className="sm:max-w-md">
                 <DialogHeader>
-                    <DialogTitle>Are you absolutely sure?</DialogTitle>
-                    <DialogDescription>
+                    <DialogTitle className="text-lg">Are you absolutely sure?</DialogTitle>
+                    <DialogDescription className="text-sm">
                         This action cannot be undone. It will permanently delete your data from our servers.
                     </DialogDescription>
                 </DialogHeader>
@@ -74,38 +74,36 @@ export const WithForm: Story = {
             <DialogTrigger asChild>
                 <Button>Open Form Dialog</Button>
             </DialogTrigger>
-            <DialogContent className="sm:max-w-md">
+            <DialogContent 
+                showCloseButton={false} 
+                className="sm:max-w-md"
+                onOpenAutoFocus={(e) => e.preventDefault()}
+            >
                 <DialogHeader>
-                    <DialogTitle>Subscribe to Newsletter</DialogTitle>
-                    <DialogDescription>
+                    <DialogTitle className="text-lg">Subscribe to Newsletter</DialogTitle>
+                    <DialogDescription className="text-sm">
                         Enter your details below to get the latest updates.
                     </DialogDescription>
                 </DialogHeader>
                 <form className="grid gap-4 py-4">
-                    <div className="flex flex-col  gap-3">
-                        <Label htmlFor="name" className="">
+                    <div className="flex flex-col gap-3">
+                        <Label htmlFor="name">
                             Name
                         </Label>
-                        <Input id="name" placeholder="John Doe" className="col-span-3"/>
-                    </div>
-                    <div className="flex flex-col  gap-3">
-                        <Label htmlFor="email" className="">
-                            Email
-                        </Label>
-                        <Input id="email" placeholder="john@example.com" className="col-span-3"/>
-                    </div>
-                    <div className="flex items-center space-x-2">
-                        <Switch id="updates"/>
-                        <Label htmlFor="updates" className="cursor-pointer">
-                            Send me occasional email updates
-                        </Label>
+                        <Input id="name" placeholder="John Doe" />
                     </div>
                     <div className="flex flex-col gap-3">
-                        <Label htmlFor="plan" className="">
+                        <Label htmlFor="email">
+                            Email
+                        </Label>
+                        <Input id="email" placeholder="john@example.com" />
+                    </div>
+                    <div className="flex flex-col gap-3">
+                        <Label htmlFor="plan">
                             Select Plan
                         </Label>
                         <Select defaultValue="basic">
-                            <SelectTrigger className="col-span-3">
+                            <SelectTrigger className="w-full">
                                 <SelectValue placeholder="Select a plan"/>
                             </SelectTrigger>
                             <SelectContent>
@@ -115,8 +113,17 @@ export const WithForm: Story = {
                             </SelectContent>
                         </Select>
                     </div>
+                    <div className="flex items-center space-x-2">
+                        <Switch id="updates"/>
+                        <Label className="text-sm font-normal">
+                            Send me occasional email updates
+                        </Label>
+                    </div>
                 </form>
                 <DialogFooter>
+                    <DialogClose asChild>
+                        <Button variant="outline">Cancel</Button>
+                    </DialogClose>
                     <DialogClose asChild>
                         <Button type="submit">Submit</Button>
                     </DialogClose>
@@ -135,10 +142,10 @@ export const Scrollable: Story = {
             <DialogTrigger asChild>
                 <Button>Open Scrollable Dialog</Button>
             </DialogTrigger>
-            <DialogContent className="max-h-[70vh] flex flex-col sm:max-w-lg">
+            <DialogContent showCloseButton={false} className="max-h-[70vh] flex flex-col sm:max-w-lg">
                 <DialogHeader>
-                    <DialogTitle>Terms and Conditions</DialogTitle>
-                    <DialogDescription>
+                    <DialogTitle className="text-lg">Terms and Conditions</DialogTitle>
+                    <DialogDescription className="text-sm">
                         Please read carefully before proceeding.
                     </DialogDescription>
                 </DialogHeader>
@@ -154,6 +161,9 @@ export const Scrollable: Story = {
                     </div>
                 </div>
                 <DialogFooter>
+                    <DialogClose asChild>
+                        <Button variant="outline">Cancel</Button>
+                    </DialogClose>
                     <DialogClose asChild>
                         <Button>I Agree</Button>
                     </DialogClose>
@@ -173,39 +183,43 @@ export const WithFormattedContent: Story = {
             <DialogTrigger asChild>
                 <Button>Edit Profile</Button>
             </DialogTrigger>
-          <DialogContent className="max-h-full flex flex-col sm:max-w-lg">
+          <DialogContent 
+                showCloseButton={false}
+                className="max-h-full flex flex-col sm:max-w-lg"
+                onOpenAutoFocus={(e) => e.preventDefault()}
+            >
                 <DialogHeader className="flex flex-col items-center justify-center pt-2">
                     <Avatar className="h-16 w-16 mb-2">
                         {/* Using a placeholder image for demonstration */}
                         <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn"/>
                         <AvatarFallback>SC</AvatarFallback>
                     </Avatar>
-                    <DialogTitle>Edit Your Profile</DialogTitle>
-                    <DialogDescription className="text-center">
+                    <DialogTitle className="text-lg">Edit Your Profile</DialogTitle>
+                    <DialogDescription className="text-center text-sm">
                         Update your account details and profile picture.
                     </DialogDescription>
                 </DialogHeader>
                 <div className="flex-1 overflow-y-auto p-6 -mx-6 pt-0">
                     <div className="space-y-3 text-sm text-muted-foreground">
                         <form className="grid gap-4 py-4">
-                            <div className="flex flex-col  gap-3">
-                                <Label htmlFor="username" className="flex items-center gap-2">
-                                    <UserRoundIcon className="h-4 w-4 font-medium"/> Username
+                            <div className="flex flex-col gap-3">
+                                <Label htmlFor="username">
+                                    Username
                                 </Label>
-                                <Input id="username" placeholder="John Doe" className="col-span-3"/>
-                            </div>
-                            <div className="flex flex-col  gap-3">
-                                <Label htmlFor="email" className="flex items-center gap-2">
-                                    <MailIcon className="h-4 w-4 font-medium"/> Email
-                                </Label>
-                                <Input id="email" placeholder="john@example.com" className="col-span-3"/>
+                                <Input id="username" placeholder="John Doe" />
                             </div>
                             <div className="flex flex-col gap-3">
-                                <Label htmlFor="plan" className="flex items-center gap-2">
-                                    <GemIcon className="h-4 w-4 font-medium"/> Select Plan
+                                <Label htmlFor="email">
+                                    Email
+                                </Label>
+                                <Input id="email" placeholder="john@example.com" />
+                            </div>
+                            <div className="flex flex-col gap-3">
+                                <Label htmlFor="plan">
+                                    Select Plan
                                 </Label>
                                 <Select defaultValue="basic">
-                                    <SelectTrigger className="col-span-3">
+                                    <SelectTrigger className="w-full">
                                         <SelectValue placeholder="Select a plan"/>
                                     </SelectTrigger>
                                     <SelectContent>
@@ -217,7 +231,7 @@ export const WithFormattedContent: Story = {
                             </div>
                             <div className="flex items-center space-x-2">
                                 <Switch id="updates"/>
-                                <Label htmlFor="updates" className="cursor-pointer">
+                                <Label className="text-sm font-normal">
                                     Save changes automatically
                                 </Label>
                             </div>
@@ -246,13 +260,13 @@ export const ConfirmationDialog: Story = {
             <DialogTrigger asChild>
                 <Button variant="destructive">Delete Account</Button>
             </DialogTrigger>
-            <DialogContent className="sm:max-w-sm">
-                <DialogHeader className={'text-left'}>
+            <DialogContent showCloseButton={false} className="sm:max-w-sm">
+                <DialogHeader className="text-center items-center">
                     <div className="mb-2 flex h-10 w-10 items-center justify-center rounded-full bg-red-100">
                         <AlertTriangleIcon className="h-5 w-5 text-red-600"/>
                     </div>
-                    <DialogTitle>Delete Account?</DialogTitle>
-                    <DialogDescription>
+                    <DialogTitle className="text-lg">Delete Account?</DialogTitle>
+                    <DialogDescription className="text-sm">
                         This action cannot be undone. Your data will be permanently removed.
                     </DialogDescription>
                 </DialogHeader>
@@ -278,10 +292,14 @@ export const ShareLinkDialog: Story = {
             <DialogTrigger asChild>
                 <Button variant="outline">Share</Button>
             </DialogTrigger>
-            <DialogContent className="sm:max-w-md">
+            <DialogContent 
+                showCloseButton={false}
+                className="sm:max-w-md"
+                onOpenAutoFocus={(e) => e.preventDefault()}
+            >
                 <DialogHeader>
-                    <DialogTitle>Share Link</DialogTitle>
-                    <DialogDescription>
+                    <DialogTitle className="text-lg">Share Link</DialogTitle>
+                    <DialogDescription className="text-sm">
                         Anyone with this link will be able to view this file.
                     </DialogDescription>
                 </DialogHeader>
@@ -302,7 +320,7 @@ export const ShareLinkDialog: Story = {
                     </Button>
                 </div>
 
-                <DialogFooter className="sm:justify-start">
+                <DialogFooter className="sm:justify-end">
                     <DialogClose asChild>
                         <Button type="button" variant="secondary">
                             Close

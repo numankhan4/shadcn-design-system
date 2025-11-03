@@ -75,6 +75,14 @@ const meta: Meta<typeof MultiStepRoot> = {
         defaultValue: { summary: "md" },
       },
     },
+    activeStyle: {
+      control: "select",
+      options: ["outlined", "filled"],
+      description: "Style of active step indicator - outlined (border only) or filled (background color)",
+      table: {
+        defaultValue: { summary: "filled" },
+      },
+    },
   },
   args: {
     totalSteps: 3,
@@ -83,6 +91,7 @@ const meta: Meta<typeof MultiStepRoot> = {
     linear: true,
     color: "primary",
     size: "md",
+    activeStyle: "filled",
   },
 }
 
@@ -1161,7 +1170,7 @@ export const BackwardNavigation: Story = {
 
           <MultiStepPanels>
             <MultiStepPanel step={0}>
-              <div className="p-6 bg-gray-50 rounded-lg">
+              <div className="p-6 bg-gray-50 dark:bg-gray-900 rounded-lg">
                 <h3 className="text-xl font-semibold mb-4">Step 1: Account Setup</h3>
                 <p className="text-muted-foreground mb-4">
                   Current Step: {activeStep + 1}
@@ -1170,19 +1179,19 @@ export const BackwardNavigation: Story = {
                   <input 
                     type="email" 
                     placeholder="Email address" 
-                    className="w-full px-4 py-2 border rounded-md"
+                    className="w-full px-4 py-2 border rounded-md bg-white dark:bg-gray-800 dark:border-gray-700 dark:text-white dark:placeholder-gray-400"
                   />
                   <input 
                     type="password" 
                     placeholder="Password" 
-                    className="w-full px-4 py-2 border rounded-md"
+                    className="w-full px-4 py-2 border rounded-md bg-white dark:bg-gray-800 dark:border-gray-700 dark:text-white dark:placeholder-gray-400"
                   />
                 </div>
               </div>
             </MultiStepPanel>
 
             <MultiStepPanel step={1}>
-              <div className="p-6 bg-gray-50 rounded-lg">
+              <div className="p-6 bg-gray-50 dark:bg-gray-900 rounded-lg">
                 <h3 className="text-xl font-semibold mb-4">Step 2: Personal Information</h3>
                 <p className="text-muted-foreground mb-4">
                   Current Step: {activeStep + 1}
@@ -1191,19 +1200,19 @@ export const BackwardNavigation: Story = {
                   <input 
                     type="text" 
                     placeholder="Full Name" 
-                    className="w-full px-4 py-2 border rounded-md"
+                    className="w-full px-4 py-2 border rounded-md bg-white dark:bg-gray-800 dark:border-gray-700 dark:text-white dark:placeholder-gray-400"
                   />
                   <input 
                     type="tel" 
                     placeholder="Phone Number" 
-                    className="w-full px-4 py-2 border rounded-md"
+                    className="w-full px-4 py-2 border rounded-md bg-white dark:bg-gray-800 dark:border-gray-700 dark:text-white dark:placeholder-gray-400"
                   />
                 </div>
               </div>
             </MultiStepPanel>
 
             <MultiStepPanel step={2}>
-              <div className="p-6 bg-gray-50 rounded-lg">
+              <div className="p-6 bg-gray-50 dark:bg-gray-900 rounded-lg">
                 <h3 className="text-xl font-semibold mb-4">Step 3: Verify Your Email</h3>
                 <p className="text-muted-foreground mb-4">
                   Current Step: {activeStep + 1}
@@ -1215,8 +1224,8 @@ export const BackwardNavigation: Story = {
             </MultiStepPanel>
 
             <MultiStepPanel step={3}>
-              <div className="p-6 bg-green-50 rounded-lg text-center">
-                <CheckCircle className="w-16 h-16 mx-auto text-green-600 mb-4" />
+              <div className="p-6 bg-green-50 dark:bg-green-950 rounded-lg text-center">
+                <CheckCircle className="w-16 h-16 mx-auto text-green-600 dark:text-green-400 mb-4" />
                 <h3 className="text-xl font-semibold mb-2">All Done!</h3>
                 <p className="text-muted-foreground">
                   Your account has been created successfully.
