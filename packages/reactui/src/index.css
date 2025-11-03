@@ -1,7 +1,6 @@
 @import "https://rsms.me/inter/inter.css";
 
 @import "@c4/design-tokens/tokens.theme.css";
-
 @source "@c4/design-tokens/dist/**/*.{js,jsx,ts,tsx}";
 @source "@c4/shad-icons/dist/**/*.{js,jsx,ts,tsx}";
 
