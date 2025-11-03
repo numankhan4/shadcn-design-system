@@ -17,7 +17,7 @@ const meta: Meta<typeof PasswordEX> = {
         docs: {
             description: {
                 component:
-                    "An enhanced `<InputPassword />` component featuring a password strength indicator, visibility toggle, and error message display.",
+                    "An enhanced `<PasswordEX />` component featuring a password strength indicator, visibility toggle, and error message display.",
             },
         },
     },
