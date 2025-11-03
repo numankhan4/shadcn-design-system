@@ -47,6 +47,7 @@ export const MultiStepItem = React.forwardRef<HTMLDivElement, MultiStepItemProps
       variant,
       orientation,
       linear,
+      activeStyle,
       canNavigateToStep,
       setStepConfig,
       getStepState,
@@ -74,9 +75,9 @@ export const MultiStepItem = React.forwardRef<HTMLDivElement, MultiStepItemProps
 
     // Size classes - responsive sizing
     const iconSizeClasses = {
-      sm: "w-5 h-5 sm:w-6 sm:h-6 text-xs",
-      md: "w-6 h-6 sm:w-8 sm:h-8 text-xs sm:text-sm",
-      lg: "w-8 h-8 sm:w-10 sm:h-10 text-sm sm:text-base"
+      sm: "w-7 h-7 sm:w-8 sm:h-8 text-xs",
+      md: "w-9 h-9 sm:w-10 sm:h-10 text-sm sm:text-base",
+      lg: "w-10 h-10 sm:w-12 sm:h-12 text-base sm:text-lg"
     }
 
     // Color classes - using standard Tailwind colors
@@ -95,14 +96,26 @@ export const MultiStepItem = React.forwardRef<HTMLDivElement, MultiStepItemProps
         return colorMap[color]
       }
       if (isActive) {
-        const colorMap = {
-          default: "border-muted-foreground text-muted-foreground",
-          primary: "border-primary text-primary",
-          secondary: "border-secondary text-secondary",
-          success: "border-green-600 text-green-600",
-          destructive: "border-destructive text-destructive"
+        if (activeStyle === "outlined") {
+          const colorMap = {
+            default: "border-muted-foreground text-muted-foreground bg-white dark:bg-gray-950",
+            primary: "border-primary text-primary bg-white dark:bg-gray-950",
+            secondary: "border-secondary text-secondary bg-white dark:bg-gray-950",
+            success: "border-green-600 text-green-600 bg-white dark:bg-gray-950",
+            destructive: "border-destructive text-destructive bg-white dark:bg-gray-950"
+          }
+          return colorMap[color]
+        } else {
+          // filled style
+          const colorMap = {
+            default: "border-muted-foreground bg-muted-foreground text-white",
+            primary: "border-primary bg-primary text-primary-foreground",
+            secondary: "border-secondary bg-secondary text-secondary-foreground",
+            success: "border-green-600 bg-green-600 text-white",
+            destructive: "border-destructive bg-destructive text-destructive-foreground"
+          }
+          return colorMap[color]
         }
-        return colorMap[color]
       }
       return "border-muted text-muted-foreground bg-background"
     }
@@ -133,7 +146,7 @@ export const MultiStepItem = React.forwardRef<HTMLDivElement, MultiStepItemProps
         return (
           <div
             className={cn(
-              "w-0.5 flex-1 min-h-8 sm:min-h-10",
+              "w-1 flex-1 min-h-8 sm:min-h-10",
               isCompleted ? "bg-primary" : "bg-muted"
             )}
           />
@@ -142,7 +155,7 @@ export const MultiStepItem = React.forwardRef<HTMLDivElement, MultiStepItemProps
       return (
         <div
           className={cn(
-            "h-0.5 flex-1 min-w-4 sm:min-w-8",
+            "h-1 flex-1 min-w-4 sm:min-w-8",
             isCompleted ? "bg-primary" : "bg-muted"
           )}
         />
@@ -222,7 +235,7 @@ export const MultiStepItem = React.forwardRef<HTMLDivElement, MultiStepItemProps
               {step > 0 && (
                 <div
                   className={cn(
-                    "absolute right-1/2 left-0 h-0.5 top-1/2 -translate-y-1/2",
+                    "absolute right-1/2 left-0 h-1 top-1/2 -translate-y-1/2",
                     completedSteps.has(step - 1) ? "bg-primary" : "bg-muted"
                   )}
                 />
@@ -250,8 +263,8 @@ export const MultiStepItem = React.forwardRef<HTMLDivElement, MultiStepItemProps
               {!isLast && (
                 <div
                   className={cn(
-                    "absolute left-1/2 right-0 h-0.5 top-1/2 -translate-y-1/2",
-                    isCompleted ? "bg-primary" : "bg-muted"
+                    "absolute left-1/2 right-0 h-1 top-1/2 -translate-y-1/2",
+                    completedSteps.has(step) ? "bg-primary" : "bg-muted"
                   )}
                 />
               )}

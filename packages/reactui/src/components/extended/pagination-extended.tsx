@@ -80,6 +80,13 @@ export const PaginationWithGoToPage = React.forwardRef<
     const currentPage = externalCurrentPage ?? internalCurrentPage;
     const totalPages = externalTotalPages;
 
+    // Update input when current page changes
+    React.useEffect(() => {
+      if (!pageInput) {
+        setPageInput(currentPage.toString());
+      }
+    }, [currentPage]);
+
     const handlePageChange = (page: number) => {
       if (onPageChange) {
         onPageChange(page);
@@ -94,22 +101,23 @@ export const PaginationWithGoToPage = React.forwardRef<
       if (isNaN(pageNumber) || pageNumber < 1) {
         // Invalid input - go to first page
         handlePageChange(1);
+        setPageInput("1");
       } else if (pageNumber > totalPages) {
         // Exceeds total pages - go to last page
         handlePageChange(totalPages);
+        setPageInput(totalPages.toString());
       } else {
         // Valid page number
         handlePageChange(pageNumber);
+        setPageInput(pageNumber.toString());
       }
-
-      setPageInput(""); // Clear input after navigation
     };
 
     const handleBlur = () => {
       if (pageInput.trim()) {
         handleGoToPage();
       } else {
-        setPageInput("");
+        setPageInput(currentPage.toString());
       }
     };
 
