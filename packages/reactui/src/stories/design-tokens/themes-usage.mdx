@@ -22,37 +22,29 @@ This enhanced theme system provides comprehensive theme management with system t
 ### 1. Wrap your app with ThemeProvider
 
 ```tsx
-import { ThemeProvider } from '@c4/reactui';
+import { ThemeProvider,  ThemeSwitcher } from '@c4/reactui';
 
 function App() {
+  // If defaultTheme prop is skipped then system theme will be applied as a default theme
+  // default theme light | dark | highContrast | highContrastDark
+  /** themeDisplayNames = {
+    "light": "Light",
+    "dark": "Dark",
+    "highContrast": "High Contrast",
+    "highContrastDark": "High Contrast Dark",
+    "system": "System",
+  }*/
+  // allowAllThemes
+  // storageKey  
   return (
-    <ThemeProvider defaultTheme="system" enableSystem>
+    <ThemeProvider defaultTheme="light">
+      <ThemeSwitcher />
       <YourAppContent />
     </ThemeProvider>
   );
 }
 ```
 
-### 2. Use theme components
-
-```tsx
-import { ThemeSwitcher, ThemeSelect, ThemeToggleButton } from '@c4/reactui';
-
-function Header() {
-  return (
-    <div>
-      {/* Option 1: Unified switcher (respects provider config) */}
-      <ThemeSwitcher />
-      
-      {/* Option 2: Dropdown select */}
-      <ThemeSelect />
-      
-      {/* Option 3: Toggle button */}
-      <ThemeToggleButton />
-    </div>
-  );
-}
-```
 
 ## Available Hooks
 
@@ -95,7 +87,6 @@ function Component() {
   const isHighContrast = useIsHighContrast(); // boolean
   const systemTheme = useSystemTheme();     // "light" | "dark"
   const themeClass = useThemeClass();       // CSS class name
-  const isMounted = useThemeMounted();      // SSR ready state
   
   return (
     <div className={`theme-${themeClass}`}>
