@@ -544,6 +544,7 @@ function DataTableDemo({
           return (
             <div
               className={cn(
+                "flex items-center gap-1",
                 enableSorting &&
                   column.getCanSort() &&
                   "cursor-pointer select-none"
@@ -565,9 +566,9 @@ function DataTableDemo({
               {enableSorting && (
                 <>
                   {column.getIsSorted() === "asc" ? (
-                    <ChevronUpIcon className="ml-1 h-4 w-4" />
+                    <ChevronUpIcon className="h-4 w-4" />
                   ) : column.getIsSorted() === "desc" ? (
-                    <ChevronDownIcon className="ml-1 h-4 w-4" />
+                    <ChevronDownIcon className="h-4 w-4" />
                   ) : null}
                 </>
               )}
@@ -598,7 +599,7 @@ function DataTableDemo({
           return (
             <div
               className={cn(
-                "text-right",
+                "flex items-center justify-end gap-1",
                 enableSorting &&
                   column.getCanSort() &&
                   "cursor-pointer select-none"
@@ -620,9 +621,9 @@ function DataTableDemo({
               {enableSorting && (
                 <>
                   {column.getIsSorted() === "asc" ? (
-                    <ChevronUpIcon className="ml-1 h-4 w-4" />
+                    <ChevronUpIcon className="h-4 w-4" />
                   ) : column.getIsSorted() === "desc" ? (
-                    <ChevronDownIcon className="ml-1 h-4 w-4" />
+                    <ChevronDownIcon className="h-4 w-4" />
                   ) : null}
                 </>
               )}
@@ -3935,6 +3936,7 @@ export const SortableColumns: Story = {
           header: ({ column }) => (
             <div
               className={cn(
+                "flex items-center gap-1",
                 column.getCanSort() && "cursor-pointer select-none"
               )}
               onClick={column.getToggleSortingHandler()}
@@ -3950,9 +3952,9 @@ export const SortableColumns: Story = {
             >
               Name
               {column.getIsSorted() === "asc" ? (
-                <ChevronUpIcon className="ml-1 h-4 w-4" />
+                <ChevronUpIcon className="h-4 w-4" />
               ) : column.getIsSorted() === "desc" ? (
-                <ChevronDownIcon className="ml-1 h-4 w-4" />
+                <ChevronDownIcon className="h-4 w-4" />
               ) : null}
             </div>
           ),
@@ -3965,6 +3967,7 @@ export const SortableColumns: Story = {
           header: ({ column }) => (
             <div
               className={cn(
+                "flex items-center gap-1",
                 column.getCanSort() && "cursor-pointer select-none"
               )}
               onClick={column.getToggleSortingHandler()}
@@ -3980,9 +3983,9 @@ export const SortableColumns: Story = {
             >
               Status
               {column.getIsSorted() === "asc" ? (
-                <ChevronUpIcon className="ml-1 h-4 w-4" />
+                <ChevronUpIcon className="h-4 w-4" />
               ) : column.getIsSorted() === "desc" ? (
-                <ChevronDownIcon className="ml-1 h-4 w-4" />
+                <ChevronDownIcon className="h-4 w-4" />
               ) : null}
             </div>
           ),
@@ -3995,6 +3998,7 @@ export const SortableColumns: Story = {
           header: ({ column }) => (
             <div
               className={cn(
+                "flex items-center gap-1",
                 column.getCanSort() && "cursor-pointer select-none"
               )}
               onClick={column.getToggleSortingHandler()}
@@ -4010,9 +4014,9 @@ export const SortableColumns: Story = {
             >
               Email
               {column.getIsSorted() === "asc" ? (
-                <ChevronUpIcon className="ml-1 h-4 w-4" />
+                <ChevronUpIcon className="h-4 w-4" />
               ) : column.getIsSorted() === "desc" ? (
-                <ChevronDownIcon className="ml-1 h-4 w-4" />
+                <ChevronDownIcon className="h-4 w-4" />
               ) : null}
             </div>
           ),
@@ -4025,7 +4029,7 @@ export const SortableColumns: Story = {
           header: ({ column }) => (
             <div
               className={cn(
-                "text-right",
+                "flex items-center justify-end gap-1",
                 column.getCanSort() && "cursor-pointer select-none"
               )}
               onClick={column.getToggleSortingHandler()}
@@ -4041,9 +4045,9 @@ export const SortableColumns: Story = {
             >
               Amount
               {column.getIsSorted() === "asc" ? (
-                <ChevronUpIcon className="ml-1 h-4 w-4" />
+                <ChevronUpIcon className="h-4 w-4" />
               ) : column.getIsSorted() === "desc" ? (
-                <ChevronDownIcon className="ml-1 h-4 w-4" />
+                <ChevronDownIcon className="h-4 w-4" />
               ) : null}
             </div>
           ),
