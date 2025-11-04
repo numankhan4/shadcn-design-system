@@ -71,7 +71,7 @@ const BasicCombobox = ({
                            placeholder = 'Select framework...',
                            searchPlaceholder = 'Search framework...',
                            emptyText = 'No framework found.',
-                           width = 'w-[200px]',
+                           width = 'w-full sm:w-[200px]',
                        }: {
     items?: Framework[];
     placeholder?: string;
@@ -93,7 +93,7 @@ const BasicCombobox = ({
                     className={cn(width, 'justify-between')}
                 >
                     {value ? items.find((item) => item.value === value)?.label : placeholder}
-                    <ChevronsUpDownIcon className="ml-2 h-4 w-4 shrink-0 opacity-50"/>
+                    <ChevronsUpDownIcon className="ml-2 size-4 shrink-0 opacity-50"/>
                 </Button>
             </PopoverTrigger>
             <PopoverContent className={cn(width, 'p-0')}>
@@ -114,7 +114,7 @@ const BasicCombobox = ({
                                     {item.label}
                                     <CheckIcon
                                         className={cn(
-                                            'ml-auto h-4 w-4',
+                                            'mr-2 size-4',
                                             value === item.value ? 'opacity-100' : 'opacity-0'
                                         )}
                                     />
@@ -140,15 +140,15 @@ const PopoverCombobox = ({
     const [selectedStatus, setSelectedStatus] = React.useState<Status | null>(null);
 
     return (
-        <div className="flex items-center space-x-4">
-            <p className="text-sm text-muted-foreground">Status</p>
+        <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-4 w-full max-w-md mx-auto">
+            <p className="text-sm text-muted-foreground whitespace-nowrap">Status</p>
             <Popover open={open} onOpenChange={setOpen}>
                 <PopoverTrigger asChild>
-                    <Button variant="outline" className="w-[150px] justify-start">
+                    <Button variant="outline" className="w-full sm:w-[150px] justify-start">
                         {selectedStatus ? <>{selectedStatus.label}</> : <>{placeholder}</>}
                     </Button>
                 </PopoverTrigger>
-                <PopoverContent className="w-[200px] p-0" side="right" align="start">
+                <PopoverContent className="w-full sm:w-[200px] p-0" align="center">
                     <Command>
                         <CommandInput placeholder="Change status..."/>
                         <CommandList>
@@ -192,7 +192,7 @@ const DropdownCombobox = ({
 
     return (
         <div
-            className="flex w-full flex-col items-start justify-between rounded-md border px-4 py-3 sm:flex-row sm:items-center">
+            className="flex w-full flex-col items-start justify-between gap-3 rounded-md border px-4 py-3 sm:flex-row sm:items-center sm:gap-0">
             <p className="text-sm font-medium leading-none">
         <span className="mr-2 rounded-lg bg-primary px-2 py-1 text-xs text-primary-foreground">
           {label}
@@ -201,11 +201,11 @@ const DropdownCombobox = ({
             </p>
             <DropdownMenu open={open} onOpenChange={setOpen}>
                 <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" size="sm">
-                        <MoreHorizontalIcon/>
+                    <Button variant="ghost" size="sm" className="self-end sm:self-auto">
+                        <MoreHorizontalIcon className="size-4"/>
                     </Button>
                 </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" className="w-[200px]">
+                <DropdownMenuContent align="end" className="w-full sm:w-[200px]">
                     <DropdownMenuLabel>Actions</DropdownMenuLabel>
                     <DropdownMenuGroup>
                         <DropdownMenuItem>Assign to...</DropdownMenuItem>
@@ -261,11 +261,11 @@ const ResponsiveCombobox = ({
         return (
             <Popover open={open} onOpenChange={setOpen}>
                 <PopoverTrigger asChild>
-                    <Button variant="outline" className="w-[150px] justify-start">
+                    <Button variant="outline" className="w-full sm:w-[150px] justify-start">
                         {selectedStatus ? <>{selectedStatus.label}</> : <>{placeholder}</>}
                     </Button>
                 </PopoverTrigger>
-                <PopoverContent className="w-[200px] p-0" align="start">
+                <PopoverContent className="w-full sm:w-[200px] p-0" align="start">
                     <StatusList setOpen={setOpen} setSelectedStatus={setSelectedStatus} items={items}/>
                 </PopoverContent>
             </Popover>
@@ -275,7 +275,7 @@ const ResponsiveCombobox = ({
     return (
         <Drawer open={open} onOpenChange={setOpen}>
             <DrawerTrigger asChild>
-                <Button variant="outline" className="w-[150px] justify-start">
+                <Button variant="outline" className="w-full sm:w-[150px] justify-start">
                     {selectedStatus ? <>{selectedStatus.label}</> : <>{placeholder}</>}
                 </Button>
             </DrawerTrigger>
@@ -358,7 +358,7 @@ export const Basic: Story = {
         placeholder: 'Select framework...',
         searchPlaceholder: 'Search framework...',
         emptyText: 'No framework found.',
-        width: 'w-[200px]',
+        width: 'w-full sm:w-[200px]',
     },
     argTypes: {
         items: {
@@ -481,7 +481,7 @@ export const WithCustomWidth: Story = {
         placeholder: 'Select framework...',
         searchPlaceholder: 'Search framework...',
         emptyText: 'No framework found.',
-        width: 'w-[300px]',
+        width: 'w-full sm:w-[300px]',
     },
     parameters: {
         docs: {
@@ -505,7 +505,7 @@ export const WithCustomData: Story = {
         placeholder: 'Select library...',
         searchPlaceholder: 'Search library...',
         emptyText: 'No library found.',
-        width: 'w-[200px]',
+        width: 'w-full sm:w-[200px]',
     },
     parameters: {
         docs: {

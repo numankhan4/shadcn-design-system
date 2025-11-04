@@ -13,7 +13,12 @@ const STORAGE_KEY = "theme";
  */
 export function useStandaloneTheme() {
     const getSystemTheme = React.useCallback((): ResolvedTheme => {
-        if (typeof window === "undefined") return "light";
+        if (typeof window === 'undefined') {
+            return "light";
+        }
+        if (localStorage.getItem(STORAGE_KEY) as ResolvedTheme) {
+            return localStorage.getItem(STORAGE_KEY) as ResolvedTheme;
+        }
         return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
     }, []);
     const [theme, setThemeState] = React.useState<Theme>(getSystemTheme());
