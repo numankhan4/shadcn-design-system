@@ -22,37 +22,29 @@ This enhanced theme system provides comprehensive theme management with system t
 ### 1. Wrap your app with ThemeProvider
 
 ```tsx
-import { ThemeProvider } from '@c4/reactui';
+import { ThemeProvider,  ThemeSwitcher } from '@c4/reactui';
 
 function App() {
+  // If defaultTheme prop is skipped then system theme will be applied as a default theme
+  // default theme light | dark | highContrast | highContrastDark
+  /** themeDisplayNames = {
+    "light": "Light",
+    "dark": "Dark",
+    "highContrast": "High Contrast",
+    "highContrastDark": "High Contrast Dark",
+    "system": "System",
+  }*/
+  // allowAllThemes
+  // storageKey  
   return (
-    <ThemeProvider defaultTheme="system" enableSystem>
+    <ThemeProvider defaultTheme="light">
+      <ThemeSwitcher />
       <YourAppContent />
     </ThemeProvider>
   );
 }
 ```
 
-### 2. Use theme components
-
-```tsx
-import { ThemeSwitcher, ThemeSelect, ThemeToggleButton } from '@c4/reactui';
-
-function Header() {
-  return (
-    <div>
-      {/* Option 1: Unified switcher (respects provider config) */}
-      <ThemeSwitcher />
-      
-      {/* Option 2: Dropdown select */}
-      <ThemeSelect />
-      
-      {/* Option 3: Toggle button */}
-      <ThemeToggleButton />
-    </div>
-  );
-}
-```
 
 ## Available Hooks
 
@@ -95,7 +87,6 @@ function Component() {
   const isHighContrast = useIsHighContrast(); // boolean
   const systemTheme = useSystemTheme();     // "light" | "dark"
   const themeClass = useThemeClass();       // CSS class name
-  const isMounted = useThemeMounted();      // SSR ready state
   
   return (
     <div className={`theme-${themeClass}`}>
@@ -219,3 +210,276 @@ type ResolvedTheme = "light" | "dark" | "highContrast" | "highContrastDark";
    - Use `contrastCycleTheme()` for accessibility-focused interfaces
    - Use `cycleTheme()` for full theme exploration
 6. **Leverage `systemContrast`** for automatic high contrast based on OS preferences
+
+## When to Use: useTheme Hook vs ThemeProvider Component
+
+### Use `ThemeProvider` Component When:
+
+#### ✅ **Building a Complete Application**
+```tsx
+// App.tsx - Root level setup
+import { ThemeProvider, ThemeSwitcher } from '@c4/reactui';
+
+function App() {
+  return (
+    <ThemeProvider defaultTheme="system" allowAllThemes>
+      <Header />
+      <MainContent />
+      <Footer />
+    </ThemeProvider>
+  );
+}
+```
+
+#### ✅ **You Need Centralized Theme Management**
+- Multiple components need access to theme state
+- You want consistent theme behavior across your entire app
+- You need theme persistence across page reloads
+- You're building a design system or component library
+
+#### ✅ **You Want Built-in Theme Components**
+```tsx
+function Layout() {
+  return (
+    <ThemeProvider switcherVariant="select">
+      <nav>
+        <ThemeSwitcher /> {/* Pre-built theme selector */}
+      </nav>
+      <main>{children}</main>
+    </ThemeProvider>
+  );
+}
+```
+
+#### ✅ **You Need Advanced Theme Configuration**
+```tsx
+<ThemeProvider
+  defaultTheme="highContrast"
+  storageKey="myapp-theme"
+  themeDisplayNames={{
+    light: "Day Mode",
+    dark: "Night Mode",
+    highContrast: "Accessibility Mode"
+  }}
+  allowAllThemes={false} // Only show contextual themes
+>
+  <App />
+</ThemeProvider>
+```
+
+### Use `useTheme` Hook When:
+
+#### ✅ **Building Individual Components**
+```tsx
+import { useTheme } from '@c4/reactui';
+
+function CustomButton() {
+  const { resolvedTheme, toggleTheme } = useTheme();
+  
+  return (
+    <button 
+      onClick={toggleTheme}
+      className={`btn ${resolvedTheme === 'dark' ? 'btn-dark' : 'btn-light'}`}
+    >
+      Switch Theme
+    </button>
+  );
+}
+```
+
+#### ✅ **You Need Theme-Aware Logic**
+```tsx
+function ConditionalContent() {
+  const { useIsDarkMode, useIsHighContrast } = useTheme();
+  const isDark = useIsDarkMode();
+  const isHighContrast = useIsHighContrast();
+  
+  if (isHighContrast) {
+    return <HighContrastChart />;
+  }
+  
+  return isDark ? <DarkChart /> : <LightChart />;
+}
+```
+
+#### ✅ **Creating Custom Theme Controls**
+```tsx
+function CustomThemeSelector() {
+  const { theme, setTheme, availableThemes } = useTheme();
+  
+  return (
+    <div className="custom-theme-selector">
+      {availableThemes.map(themeOption => (
+        <button
+          key={themeOption}
+          onClick={() => setTheme(themeOption)}
+          className={theme === themeOption ? 'active' : ''}
+        >
+          {themeOption}
+        </button>
+      ))}
+    </div>
+  );
+}
+```
+
+#### ✅ **Implementing Theme-Based Animations**
+```tsx
+function AnimatedIcon() {
+  const { resolvedTheme } = useTheme();
+  
+  return (
+    <motion.div
+      animate={{
+        rotate: resolvedTheme === 'dark' ? 180 : 0,
+        scale: resolvedTheme.includes('Contrast') ? 1.2 : 1
+      }}
+    >
+      <ThemeIcon />
+    </motion.div>
+  );
+}
+```
+
+### Use `useStandaloneTheme` Hook When:
+
+#### ✅ **Building Standalone Components**
+```tsx
+// Component that works without ThemeProvider
+function StandaloneWidget() {
+  const { theme, toggleTheme, mounted } = useStandaloneTheme();
+  
+  if (!mounted) return <div>Loading...</div>;
+  
+  return (
+    <div className={`widget ${theme}`}>
+      <button onClick={toggleTheme}>Toggle Theme</button>
+      <WidgetContent />
+    </div>
+  );
+}
+```
+
+#### ✅ **Creating Embeddable Components**
+- Components that might be used in apps without ThemeProvider
+- Widgets that need to work independently
+- Library components that should be self-contained
+
+#### ✅ **Quick Prototyping**
+```tsx
+// Quick prototype without app-level setup
+function Prototype() {
+  const { cycleTheme, resolvedTheme } = useStandaloneTheme();
+  
+  return (
+    <div onClick={cycleTheme}>
+      Current theme: {resolvedTheme}
+    </div>
+  );
+}
+```
+
+### Use Utility Hooks When:
+
+#### ✅ **You Only Need Specific Theme Information**
+```tsx
+import { useIsDarkMode, useIsHighContrast, useThemeClass } from '@c4/reactui';
+
+function OptimizedComponent() {
+  // Only subscribes to dark mode changes, not all theme changes
+  const isDark = useIsDarkMode();
+  
+  return (
+    <div className={isDark ? 'dark-styles' : 'light-styles'}>
+      Content
+    </div>
+  );
+}
+
+function AccessibilityAwareComponent() {
+  // Only cares about contrast level
+  const isHighContrast = useIsHighContrast();
+  
+  return (
+    <Chart 
+      showLabels={isHighContrast} 
+      highContrastMode={isHighContrast}
+    />
+  );
+}
+```
+
+## Architecture Patterns
+
+### ✅ **Recommended App Structure**
+```tsx
+// App.tsx (Root)
+<ThemeProvider defaultTheme="system">
+  <Router>
+    <Layout />
+  </Router>
+</ThemeProvider>
+
+// Layout.tsx (Shell)
+function Layout() {
+  return (
+    <div>
+      <Header />
+      <Sidebar />
+      <Main />
+    </div>
+  );
+}
+
+// Header.tsx (Navigation)
+function Header() {
+  return (
+    <header>
+      <Logo />
+      <Nav />
+      <ThemeSwitcher /> {/* Uses theme context */}
+    </header>
+  );
+}
+
+// CustomComponent.tsx (Feature)
+function CustomComponent() {
+  const { resolvedTheme } = useTheme(); // Accesses theme context
+  
+  return <div className={`component ${resolvedTheme}`}>...</div>;
+}
+```
+
+### ❌ **Anti-Patterns to Avoid**
+```tsx
+// ❌ Don't use multiple ThemeProviders
+<ThemeProvider>
+  <ThemeProvider> {/* Nested providers cause conflicts */}
+    <App />
+  </ThemeProvider>
+</ThemeProvider>
+
+// ❌ Don't mix approaches randomly
+function Component() {
+  const providerTheme = useTheme();
+  const standaloneTheme = useStandaloneTheme(); // Confusing!
+  // ...
+}
+
+// ❌ Don't access useTheme outside provider
+function Component() {
+  const { theme } = useTheme(); // Will throw error without ThemeProvider
+  // ...
+}
+```
+
+## Summary
+
+| Use Case | Recommended Approach | Reason |
+|----------|---------------------|---------|
+| App-level theme management | `ThemeProvider` | Centralized state, persistence, built-in components |
+| Component-level theme access | `useTheme` hook | Access to provider context and theme state |
+| Standalone/embeddable components | `useStandaloneTheme` | Works without provider, self-contained |
+| Specific theme checks | Utility hooks (`useIsDarkMode`, etc.) | Performance optimized, minimal re-renders |
+| Custom theme controls | `useTheme` hook | Full access to theme functions and state |
+| Quick prototypes | `useStandaloneTheme` | No setup required |
