@@ -123,15 +123,23 @@ type Story = StoryObj<typeof meta>;
 export const Playground: Story = {
   render: (args) => {
     const [value, setValue] = React.useState(args.defaultValue);
+    const triggerRef = React.useRef<HTMLButtonElement>(null);
 
     React.useEffect(() => {
       setValue(args.defaultValue);
     }, [args.defaultValue]);
 
+    React.useEffect(() => {
+      // Focus on mount
+      if (triggerRef.current) {
+        triggerRef.current.focus();
+      }
+    }, []);
+
     return (
       <div className="w-80 space-y-4">
         <div className="text-sm text-muted-foreground space-y-1">
-          <p>Position: {args.position} | Align: {args.align}</p>
+          <p>Position: {args.position} | Align: {args.align} | Size: {args.size}</p>
           <p>States: {[
             args.disabled && 'disabled',
             args.required && 'required',
@@ -153,7 +161,7 @@ export const Playground: Story = {
             disabled={args.disabled}
             defaultValue={args.defaultValue}
           >
-            <SelectTrigger id="playground-select" className="w-full">
+            <SelectTrigger ref={triggerRef} id="playground-select" className="w-full" size={args.size}>
               <SelectValue placeholder={args.placeholder} />
             </SelectTrigger>
             <SelectContent position={args.position} align={args.align}>
@@ -274,7 +282,7 @@ export const Sizes: Story = {
       <div className="space-y-2">
         <Label className="text-sm">Small Size</Label>
         <Select>
-          <SelectTrigger className="w-[240px]">
+          <SelectTrigger className="w-[240px]" size="sm">
             <SelectValue placeholder="Small select (h-8)" />
           </SelectTrigger>
           <SelectContent>
@@ -291,7 +299,7 @@ export const Sizes: Story = {
       <div className="space-y-2">
         <Label className="text-sm">Default Size</Label>
         <Select>
-          <SelectTrigger className="w-[240px]">
+          <SelectTrigger className="w-[240px]" size="default">
             <SelectValue placeholder="Default select (h-9)" />
           </SelectTrigger>
           <SelectContent>
@@ -308,7 +316,7 @@ export const Sizes: Story = {
       <div className="space-y-2">
         <Label className="text-sm">Large Size</Label>
         <Select>
-          <SelectTrigger className="w-[240px]">
+          <SelectTrigger className="w-[240px]" size="default">
             <SelectValue placeholder="Large select (h-11)" />
           </SelectTrigger>
           <SelectContent>
