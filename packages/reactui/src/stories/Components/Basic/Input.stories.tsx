@@ -150,27 +150,34 @@ export const Playground: Story = {
       minLength: args.minLength || undefined,
       autoComplete: args.autoComplete,
       autoFocus: args.autoFocus,
-      filled: args.filled,
-      pill: args.pill,
+      className: `${args.pill ? 'rounded-full' : ''}`,
     };
 
     return (
-      <div className="w-80 space-y-4">
+      <div className="w-full max-w-sm space-y-4 p-4">
         <div className="text-sm text-muted-foreground space-y-1">
           <p>Type: {args.type}</p>
           <p>States: {[
             args.disabled && 'disabled',
             args.required && 'required',
             args.readOnly && 'readonly',
-            args.autoFocus && 'autofocus'
+            args.autoFocus && 'autofocus',
+            args.pill && 'pill',
+            args.filled && 'filled'
           ].filter(Boolean).join(', ') || 'normal'}</p>
         </div>
 
         <div className="space-y-2">
           {args.withLabel && (
             <Label htmlFor="playground-input" className="text-sm font-medium">
-              {args.labelText}
-              {args.required && <span className="text-destructive ml-1">*</span>}
+              {args.required ? (
+                <>
+                  <span className="mr-1">{args.labelText}</span>
+                  <span className="text-destructive">•</span>
+                </>
+              ) : (
+                args.labelText
+              )}
             </Label>
           )}
 
@@ -193,7 +200,7 @@ export const Playground: Story = {
 
 export const Default: Story = {
   render: () => (
-    <div className="w-80">
+    <div className="w-full max-w-sm p-4">
       <Input placeholder="Enter text..." />
     </div>
   ),
@@ -208,7 +215,7 @@ export const Default: Story = {
 
 export const InputTypes: Story = {
   render: () => (
-    <div className="w-80 space-y-4">
+    <div className="w-full max-w-sm space-y-4 p-4">
       <div className="space-y-2">
         <Label className="text-sm">Text</Label>
         <Input type="text" placeholder="Enter text..." />
@@ -231,7 +238,15 @@ export const InputTypes: Story = {
 
       <div className="space-y-2">
         <Label className="text-sm">Tel</Label>
-        <Input type="tel" placeholder="Enter phone..." />
+        <Input 
+          type="tel" 
+          placeholder="Enter phone..." 
+          onInput={(e) => {
+            const target = e.target as HTMLInputElement;
+            target.value = target.value.replace(/[^0-9()\-. ]/g, '');
+          }}
+          inputMode="numeric"
+        />
       </div>
 
       <div className="space-y-2">
@@ -261,7 +276,7 @@ export const InputTypes: Story = {
 
 export const States: Story = {
   render: () => (
-    <div className="w-80 space-y-4">
+    <div className="w-full max-w-sm space-y-4 p-4">
       <div className="space-y-2">
         <Label className="text-sm">Normal</Label>
         <Input placeholder="Normal state..." />
@@ -278,8 +293,10 @@ export const States: Story = {
       </div>
 
       <div className="space-y-2">
-        <Label className="text-sm">Required</Label>
-        <Input placeholder="Required field..." required />
+        <Label htmlFor="required" className="text-sm mr-0 gap-0">
+          <span className="mr-1">Required</span><span className="text-destructive">•</span>
+        </Label>
+        <Input id="required" placeholder="Required field..." required />
       </div>
     </div>
   ),
@@ -319,22 +336,19 @@ export const WithLabels: Story = {
   render: () => (
     <div className="w-full max-w-md space-y-4 p-4">
       <div className="space-y-2">
-        <Label htmlFor="name" className="flex items-center justify-between">
-          <span>Name</span>
-        </Label>
+        <Label htmlFor="name" className="text-sm">Name</Label>
         <Input id="name" placeholder="Enter your name..." />
       </div>
 
-      <div className="space-y-1.5">
-        <Label htmlFor="email" className="flex items-center justify-between">
-          <span>Email</span>
-          <span className="text-destructive text-sm">*</span>
+      <div className="space-y-2">
+        <Label htmlFor="email" className="text-sm gap-0">
+          <span className="mr-1">Email</span><span className="text-destructive">•</span>
         </Label>
         <Input id="email" type="email" placeholder="Enter your email..." required />
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="bio">Bio</Label>
+        <Label htmlFor="bio" className="text-sm">Bio</Label>
         <Input id="bio" placeholder="Tell us about yourself..." />
         <p className="text-sm text-muted-foreground">
           This will be displayed on your public profile.
@@ -353,7 +367,7 @@ export const WithLabels: Story = {
 
 export const WithButtons: Story = {
   render: () => (
-    <div className="w-96 space-y-6">
+    <div className="w-full max-w-md space-y-6 p-4">
       <Card>
         <CardHeader>
           <CardTitle>Newsletter Subscription</CardTitle>
@@ -458,10 +472,9 @@ export const FormValidation: Story = {
 
     return (
       <div className="w-full max-w-md space-y-2 p-4">
-        <div className="space-y-1.5">
-          <Label htmlFor="username" className="flex items-center justify-between">
-            <span>Username</span>
-            <span className="text-destructive text-sm">*</span>
+        <div className="space-y-2">
+          <Label htmlFor="username" className="text-sm gap-0">
+            <span className="mr-1">Username</span><span className="text-destructive">•</span>
           </Label>
           <Input
             id="username"
@@ -473,10 +486,9 @@ export const FormValidation: Story = {
           {errors.username && <p className="text-xs text-destructive">{errors.username}</p>}
         </div>
 
-        <div className="space-y-1.5">
-          <Label htmlFor="email" className="flex items-center justify-between">
-            <span>Email</span>
-            <span className="text-destructive text-sm">*</span>
+        <div className="space-y-2">
+          <Label htmlFor="email" className="text-sm gap-0">
+            <span className="mr-1">Email</span><span className="text-destructive">•</span>
           </Label>
           <Input
             id="email"
@@ -488,10 +500,9 @@ export const FormValidation: Story = {
           {errors.email && <p className="text-xs text-destructive">{errors.email}</p>}
         </div>
 
-        <div className="space-y-1.5">
-          <Label htmlFor="password" className="flex items-center justify-between">
-            <span>Password</span>
-            <span className="text-destructive text-sm">*</span>
+        <div className="space-y-2">
+          <Label htmlFor="password" className="text-sm gap-0">
+            <span className="mr-1">Password</span><span className="text-destructive">•</span>
           </Label>
           <Input
             id="password"
@@ -504,10 +515,9 @@ export const FormValidation: Story = {
           {errors.password && <p className="text-xs text-destructive">{errors.password}</p>}
         </div>
 
-        <div className="space-y-1.5">
-          <Label htmlFor="confirmPassword" className="flex items-center justify-between">
-            <span>Confirm Password</span>
-            <span className="text-destructive text-sm">*</span>
+        <div className="space-y-2">
+          <Label htmlFor="confirmPassword" className="text-sm gap-0">
+            <span className="mr-1">Confirm Password</span><span className="text-destructive">•</span>
           </Label>
           <Input
             id="confirmPassword"
@@ -544,7 +554,7 @@ export const FormValidation: Story = {
 
 export const FileInput: Story = {
   render: () => (
-    <div className="w-full max-w-md space-y-4 p-4 sm:space-y-8">
+    <div className="w-full max-w-md space-y-2 p-4">
       <div className="space-y-2">
         <Label className="text-sm">Single File</Label>
         <Input type="file" />
@@ -577,7 +587,7 @@ export const FileInput: Story = {
 
 export const AutoComplete: Story = {
   render: () => (
-    <div className="w-80 space-y-4">
+    <div className="w-full max-w-sm space-y-4 p-4">
       <div className="space-y-2">
         <Label className="text-sm">Name (autocomplete)</Label>
         <Input autoComplete="name" placeholder="Enter your name..." />
@@ -600,7 +610,16 @@ export const AutoComplete: Story = {
 
       <div className="space-y-2">
         <Label className="text-sm">Phone (autocomplete)</Label>
-        <Input type="tel" autoComplete="tel" placeholder="Enter phone number..." />
+        <Input 
+          type="tel" 
+          autoComplete="tel" 
+          placeholder="Enter phone number..." 
+          onInput={(e) => {
+            const target = e.target as HTMLInputElement;
+            target.value = target.value.replace(/[^0-9()\-. ]/g, '');
+          }}
+          inputMode="numeric"
+        />
       </div>
     </div>
   ),
@@ -717,7 +736,7 @@ export const PatternValidation: Story = {
     };
 
     return (
-      <div className="w-full max-w-md p-4">
+      <div className="w-96 space-y-4">
         <Card>
           <CardHeader>
             <CardTitle>Pattern Validation</CardTitle>
@@ -760,7 +779,12 @@ export const PatternValidation: Story = {
                 placeholder="(123) 456-7890"
                 value={values.phone}
                 onChange={(e) => handleChange('phone', e.target.value)}
+                onInput={(e) => {
+                  const target = e.target as HTMLInputElement;
+                  target.value = target.value.replace(/[^0-9()\-. ]/g, '');
+                }}
                 pattern="^\(?([0-9]{3})\)?[-. ]?([0-9]{3})[-. ]?([0-9]{4})$"
+                inputMode="numeric"
               />
               <p className="text-xs text-muted-foreground">Format: (123) 456-7890</p>
             </div>
@@ -1007,11 +1031,12 @@ export const InputPasswordStrengthDemoVariant: Story = {
               rounded-md
               border border-[var(--border)]
               bg-white
+              dark:bg-gray-950
               text-[var(--foreground)]
               text-sm
               px-3
               py-2
-              pr-9
+              pr-10
               focus:outline-none
               focus:ring-2
               focus:ring-[var(--ring)]
@@ -1070,11 +1095,11 @@ export const InputPasswordStrengthDemoVariant: Story = {
           {strength.map((req, index) => (
             <li key={index} className="flex items-center gap-2">
               {req.met ? (
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-green-600 dark:text-green-400">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-green-600 dark:text-green-400 flex-shrink-0">
                   <polyline points="20 6 9 17 4 12" />
                 </svg>
               ) : (
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-[var(--muted-foreground)]">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-[var(--muted-foreground)] flex-shrink-0">
                   <line x1="18" y1="6" x2="6" y2="18" />
                   <line x1="6" y1="6" x2="18" y2="18" />
                 </svg>
