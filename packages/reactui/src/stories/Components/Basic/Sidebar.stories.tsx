@@ -6392,9 +6392,34 @@ const dataSidebar07 = {
 			icon: SquareTerminal,
 			isActive: true,
 			items: [
-				{ title: "History", url: "#" },
-				{ title: "Starred", url: "#" },
-				{ title: "Settings", url: "#" },
+				{
+					title: "History",
+					url: "#",
+					items: [
+						{
+							title: "Recent",
+							url: "#",
+						},
+						{
+							title: "Archived",
+							url: "#",
+						},
+					],
+				},
+				{
+					title: "Starred",
+					url: "#",
+					items: [
+						{
+							title: "Favorites",
+							url: "#",
+						},
+						{
+							title: "Important",
+							url: "#",
+						},
+					],
+				},
 			],
 		},
 		{
@@ -6402,9 +6427,34 @@ const dataSidebar07 = {
 			url: "#",
 			icon: Bot,
 			items: [
-				{ title: "Genesis", url: "#" },
-				{ title: "Explorer", url: "#" },
-				{ title: "Quantum", url: "#" },
+				{
+					title: "Genesis",
+					url: "#",
+					items: [
+						{
+							title: "v1.0",
+							url: "#",
+						},
+						{
+							title: "v2.0",
+							url: "#",
+						},
+					],
+				},
+				{
+					title: "Explorer",
+					url: "#",
+					items: [
+						{
+							title: "Beta",
+							url: "#",
+						},
+						{
+							title: "Stable",
+							url: "#",
+						},
+					],
+				},
 			],
 		},
 		{
@@ -6412,10 +6462,34 @@ const dataSidebar07 = {
 			url: "#",
 			icon: BookOpen,
 			items: [
-				{ title: "Introduction", url: "#" },
-				{ title: "Get Started", url: "#" },
-				{ title: "Tutorials", url: "#" },
-				{ title: "Changelog", url: "#" },
+				{
+					title: "Introduction",
+					url: "#",
+					items: [
+						{
+							title: "Getting Started",
+							url: "#",
+						},
+						{
+							title: "Installation",
+							url: "#",
+						},
+					],
+				},
+				{
+					title: "Guides",
+					url: "#",
+					items: [
+						{
+							title: "Tutorials",
+							url: "#",
+						},
+						{
+							title: "Examples",
+							url: "#",
+						},
+					],
+				},
 			],
 		},
 		{
@@ -6423,10 +6497,34 @@ const dataSidebar07 = {
 			url: "#",
 			icon: Settings2,
 			items: [
-				{ title: "General", url: "#" },
-				{ title: "Team", url: "#" },
-				{ title: "Billing", url: "#" },
-				{ title: "Limits", url: "#" },
+				{
+					title: "General",
+					url: "#",
+					items: [
+						{
+							title: "Profile",
+							url: "#",
+						},
+						{
+							title: "Preferences",
+							url: "#",
+						},
+					],
+				},
+				{
+					title: "Team",
+					url: "#",
+					items: [
+						{
+							title: "Members",
+							url: "#",
+						},
+						{
+							title: "Roles",
+							url: "#",
+						},
+					],
+				},
 			],
 		},
 	],
@@ -6464,8 +6562,9 @@ function TeamSwitcher07({
 					<DropdownMenuTrigger asChild>
 						<SidebarMenuButton
 							size="lg"
+							className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
 						>
-							<div className="bg-sidebar-primary text-sidebar-primary-foreground flex aspect-square size-8 items-center justify-center rounded-lg">
+							<div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
 								<activeTeam.logo className="size-4" />
 							</div>
 							<div className="grid flex-1 text-left text-sm leading-tight">
@@ -6481,9 +6580,15 @@ function TeamSwitcher07({
 						side={isMobile ? "bottom" : "right"}
 						sideOffset={4}
 					>
-						<DropdownMenuLabel className="text-xs text-muted-foreground">Teams</DropdownMenuLabel>
+						<DropdownMenuLabel className="text-xs text-muted-foreground">
+							Teams
+						</DropdownMenuLabel>
 						{teams.map((team, index) => (
-							<DropdownMenuItem key={team.name} onClick={() => setActiveTeam(team)} className="gap-2 p-2">
+							<DropdownMenuItem
+								key={team.name}
+								onClick={() => setActiveTeam(team)}
+								className="gap-2 p-2"
+							>
 								<div className="flex size-6 items-center justify-center rounded-sm border">
 									<team.logo className="size-4 shrink-0" />
 								</div>
@@ -6493,10 +6598,10 @@ function TeamSwitcher07({
 						))}
 						<DropdownMenuSeparator />
 						<DropdownMenuItem className="gap-2 p-2">
-							<div className="bg-background flex size-6 items-center justify-center rounded-md border">
+							<div className="flex size-6 items-center justify-center rounded-md border bg-background">
 								<Plus className="size-4" />
 							</div>
-							<div className="text-muted-foreground font-medium">Add team</div>
+							<div className="font-medium text-muted-foreground">Add team</div>
 						</DropdownMenuItem>
 					</DropdownMenuContent>
 				</DropdownMenu>
@@ -6527,13 +6632,42 @@ function NavMain07({
 							<CollapsibleContent>
 								<SidebarMenuSub>
 									{item.items?.map((subItem) => (
-										<SidebarMenuSubItem key={subItem.title}>
-											<SidebarMenuSubButton asChild>
-												<a href={subItem.url}>
-													<span>{subItem.title}</span>
-												</a>
-											</SidebarMenuSubButton>
-										</SidebarMenuSubItem>
+										<Collapsible
+											key={subItem.title}
+											asChild
+											defaultOpen={false}
+											className="group/nested"
+										>
+											<SidebarMenuSubItem>
+												{subItem.items ? (
+													<>
+														<CollapsibleTrigger asChild>
+															<SidebarMenuSubButton>
+																<span>{subItem.title}</span>
+																<ChevronRight className="ml-auto transition-transform duration-200 group-data-[state=open]/nested:rotate-90" />
+															</SidebarMenuSubButton>
+														</CollapsibleTrigger>
+														<CollapsibleContent>
+															<SidebarMenuSub>
+																{subItem.items.map((nestedItem) => (
+																	<SidebarMenuSubItem key={nestedItem.title}>
+																		<SidebarMenuSubButton asChild>
+																			<a href={nestedItem.url}>{nestedItem.title}</a>
+																		</SidebarMenuSubButton>
+																	</SidebarMenuSubItem>
+																))}
+															</SidebarMenuSub>
+														</CollapsibleContent>
+													</>
+												) : (
+													<SidebarMenuSubButton asChild>
+														<a href={subItem.url}>
+															<span>{subItem.title}</span>
+														</a>
+													</SidebarMenuSubButton>
+												)}
+											</SidebarMenuSubItem>
+										</Collapsible>
 									))}
 								</SidebarMenuSub>
 							</CollapsibleContent>
@@ -6571,16 +6705,16 @@ function NavProjects07({
 							</DropdownMenuTrigger>
 							<DropdownMenuContent className="w-48 rounded-lg" side="bottom" align="end">
 								<DropdownMenuItem>
-									<Folder className="text-muted-foreground" />
+									<Folder className="text-muted-foreground size-4" />
 									<span>View Project</span>
 								</DropdownMenuItem>
 								<DropdownMenuItem>
-									<Share className="text-muted-foreground" />
+									<Share className="text-muted-foreground size-4" />
 									<span>Share Project</span>
 								</DropdownMenuItem>
 								<DropdownMenuSeparator />
 								<DropdownMenuItem>
-									<Trash2 className="text-muted-foreground" />
+									<Trash2 className="text-muted-foreground size-4" />
 									<span>Delete Project</span>
 								</DropdownMenuItem>
 							</DropdownMenuContent>
@@ -6612,6 +6746,7 @@ function NavUser07({
 					<DropdownMenuTrigger asChild>
 						<SidebarMenuButton
 							size="lg"
+							className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
 						>
 							<Avatar className="h-8 w-8 rounded-lg">
 								<AvatarImage src={user.avatar} alt={user.name} />
@@ -6718,7 +6853,7 @@ function AppSidebarIcon07({ ...props }: React.ComponentProps<typeof Sidebar>) {
 							<SidebarInput
 								id="search"
 								placeholder="Search here"
-								className="pl-8"
+								className="pl-8 bg-sidebar-accent"
 							/>
 							<Search className="pointer-events-none absolute left-2 top-1/2 size-4 -translate-y-1/2 select-none opacity-50" />
 						</SidebarGroupContent>
@@ -6740,22 +6875,7 @@ function AppSidebarIcon07({ ...props }: React.ComponentProps<typeof Sidebar>) {
 
 export const CollapsesToIconsBlock: Story = {
 	render: (args) => (
-		<SidebarProvider
-			style={
-				{
-					"--theme-sidebar": "#F9FAFA",
-					"--theme-sidebar-accent": "#EFEFF1",
-					"--sidebar-background": "180 11% 98%",
-					"--sidebar-foreground": "240 5.3% 26.1%",
-					"--sidebar-primary": "240 5.9% 10%",
-					"--sidebar-primary-foreground": "0 0% 98%",
-					"--sidebar-accent": "240 5% 94%",
-					"--sidebar-accent-foreground": "240 5.9% 10%",
-					"--sidebar-border": "220 13% 91%",
-					"--sidebar-ring": "217.2 91.2% 59.8%",
-				} as React.CSSProperties
-			}
-		>
+		<SidebarProvider>
 			{args.side === "left" && <AppSidebarIcon07 side={args.side} variant={args.variant} />}
 			<SidebarInset>
 				<header className="flex h-16 shrink-0 items-center gap-2 border-b px-4">
