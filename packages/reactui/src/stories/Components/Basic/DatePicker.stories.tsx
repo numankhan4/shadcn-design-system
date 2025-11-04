@@ -42,7 +42,7 @@ export const Basic: Story = {
 						variant="outline"
 						data-empty={!date}
 						className={cn(
-							"w-[280px] justify-start text-left font-normal",
+							"w-full sm:w-[280px] justify-start text-left font-normal",
 							!date && "text-muted-foreground"
 						)}
 					>
@@ -90,7 +90,7 @@ export function DatePickerDemo() {
           variant="outline"
           data-empty={!date}
           className={cn(
-            "w-[280px] justify-start text-left font-normal",
+            "w-full sm:w-[280px] justify-start text-left font-normal",
             !date && "text-muted-foreground"
           )}
         >
@@ -123,7 +123,7 @@ export const WithIcon: Story = {
 				<PopoverTrigger asChild>
 					<Button
 						variant="outline"
-						className="w-[280px] justify-start text-left font-normal"
+						className="w-full sm:w-[280px] justify-start text-left font-normal"
 					>
 						<CalendarIcon className="mr-2 h-4 w-4" />
 						{date ? format(date, "PPP") : <span className="text-muted-foreground">Pick a date</span>}
@@ -166,7 +166,7 @@ export function DatePickerWithIcon() {
       <PopoverTrigger asChild>
         <Button
           variant="outline"
-          className="w-[280px] justify-start text-left font-normal"
+          className="w-full sm:w-[280px] justify-start text-left font-normal"
         >
           <CalendarIcon className="mr-2 h-4 w-4" />
           {date ? format(date, "PPP") : <span className="text-muted-foreground">Pick a date</span>}
@@ -203,7 +203,7 @@ export const DateOfBirth: Story = {
 						<Button
 							variant="outline"
 							id="date"
-							className="w-48 justify-between font-normal"
+							className="w-full sm:w-48 justify-between font-normal"
 						>
 							{date ? date.toLocaleDateString() : "Select date"}
 							<ChevronDown />
@@ -257,7 +257,7 @@ export function DateOfBirthPicker() {
           <Button
             variant="outline"
             id="date"
-            className="w-48 justify-between font-normal"
+            className="w-full sm:w-48 justify-between font-normal"
           >
             {date ? date.toLocaleDateString() : "Select date"}
             <ChevronDown />
@@ -479,7 +479,7 @@ export const DateAndTime: Story = {
 		const [date, setDate] = React.useState<Date | undefined>(undefined);
 
 		return (
-			<div className="flex gap-4">
+			<div className="flex flex-col sm:flex-row gap-4">
 				<div className="flex flex-col gap-3">
 					<Label htmlFor="date-picker" className="px-1">
 						Date
@@ -489,7 +489,7 @@ export const DateAndTime: Story = {
 							<Button
 								variant="outline"
 								id="date-picker"
-								className="w-32 justify-between font-normal"
+								className="w-full sm:w-48 justify-between font-normal"
 							>
 								{date ? date.toLocaleDateString() : "Select date"}
 								<ChevronDown />
@@ -558,7 +558,7 @@ export function DateAndTimePicker() {
             <Button
               variant="outline"
               id="date-picker"
-              className="w-32 justify-between font-normal"
+              className="w-full sm:w-48 justify-between font-normal"
             >
               {date ? date.toLocaleDateString() : "Select date"}
               <ChevronDown />
@@ -604,7 +604,7 @@ export const WithinInput: Story = {
 		const [open, setOpen] = React.useState(false);
 
 		return (
-			<div className="relative w-[280px]">
+			<div className="relative w-full sm:w-[280px]">
 				<Input
 					value={date ? format(date, "PPP") : ""}
 					readOnly
@@ -661,7 +661,7 @@ export function DatePickerWithinInput() {
   const [open, setOpen] = React.useState(false)
 
   return (
-    <div className="relative w-[280px]">
+    <div className="relative w-full sm:w-[280px]">
       <Input
         value={date ? format(date, "PPP") : ""}
         readOnly
@@ -712,7 +712,7 @@ export const RangePicker: Story = {
 					<Button
 						variant="outline"
 						className={cn(
-							"w-[300px] justify-start text-left font-normal",
+							"w-full sm:w-[300px] justify-start text-left font-normal",
 							!date.from && "text-muted-foreground"
 						)}
 					>
@@ -777,7 +777,7 @@ export function DateRangePicker() {
         <Button
           variant="outline"
           className={cn(
-            "w-[300px] justify-start text-left font-normal",
+            "w-full sm:w-[300px] justify-start text-left font-normal",
             !date.from && "text-muted-foreground"
           )}
         >
@@ -882,7 +882,7 @@ export const RangeWithPresets: Story = {
 					<Button
 						variant="outline"
 						className={cn(
-							"w-[300px] justify-start text-left font-normal",
+							"w-full sm:w-[300px] justify-start text-left font-normal",
 							!date.from && "text-muted-foreground"
 						)}
 					>
@@ -1021,7 +1021,7 @@ export function DateRangeWithPresets() {
         <Button
           variant="outline"
           className={cn(
-            "w-[300px] justify-start text-left font-normal",
+            "w-full sm:w-[300px] justify-start text-left font-normal",
             !date.from && "text-muted-foreground"
           )}
         >
@@ -1088,7 +1088,7 @@ export const DisabledDates: Story = {
 					<Button
 						variant="outline"
 						className={cn(
-							"w-[280px] justify-start text-left font-normal",
+							"w-full sm:w-[280px] justify-start text-left font-normal",
 							!date && "text-muted-foreground"
 						)}
 					>
@@ -1138,7 +1138,7 @@ export function DisabledDatesPicker() {
         <Button
           variant="outline"
           className={cn(
-            "w-[280px] justify-start text-left font-normal",
+            "w-full sm:w-[280px] justify-start text-left font-normal",
             !date && "text-muted-foreground"
           )}
         >
@@ -1175,7 +1175,7 @@ export const WithDefaultMonth: Story = {
 					<Button
 						variant="outline"
 						className={cn(
-							"w-[280px] justify-start text-left font-normal",
+							"w-full sm:w-[280px] justify-start text-left font-normal",
 							!date && "text-muted-foreground"
 						)}
 					>
@@ -1223,7 +1223,7 @@ export function DatePickerWithDefaultMonth() {
         <Button
           variant="outline"
           className={cn(
-            "w-[280px] justify-start text-left font-normal",
+            "w-full sm:w-[280px] justify-start text-left font-normal",
             !date && "text-muted-foreground"
           )}
         >
@@ -1311,7 +1311,7 @@ export const MultiMonth: Story = {
 					<Button
 						variant="outline"
 						className={cn(
-							"w-[280px] justify-start text-left font-normal",
+							"w-full sm:w-[280px] justify-start text-left font-normal",
 							!date && "text-muted-foreground"
 						)}
 					>
