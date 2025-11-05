@@ -134,7 +134,14 @@ export const Default: Story = {
         docs: {
             description: {
                 story: 'The default badge variant with primary styling.'
-            }
+            },
+            source: {
+                code: `import { Badge } from "../../../components/ui/badge";
+
+export default function DefaultBadge() {
+    return <Badge>Default</Badge>;
+}`,
+            },
         }
     }
 };
@@ -203,7 +210,21 @@ export const AllVariants: Story = {
         docs: {
             description: {
                 story: 'All available badge variants displayed together.'
-            }
+            },
+            source: {
+                code: `import { Badge } from "../../../components/ui/badge";
+
+export default function AllBadgeVariants() {
+    return (
+        <div className="flex flex-wrap gap-2">
+            <Badge>Default</Badge>
+            <Badge variant="secondary">Secondary</Badge>
+            <Badge variant="destructive">Destructive</Badge>
+            <Badge variant="outline">Outline</Badge>
+        </div>
+    );
+}`,
+            },
         }
     }
 };
@@ -236,7 +257,34 @@ export const WithIcons: Story = {
         docs: {
             description: {
                 story: 'Badges with outline icons for clearer communication. Icons automatically scale with text and use 2px gap.'
-            }
+            },
+            source: {
+                code: `import { Badge } from "../../../components/ui/badge";
+import { BadgeCheckIcon, InfoIcon, CircleAlertIcon, ArrowRightIcon } from "@c4/shad-icons";
+
+export default function BadgesWithIcons() {
+    return (
+        <div className="flex flex-wrap gap-2">
+            <Badge className="bg-blue-500 hover:bg-blue-500 text-white dark:bg-blue-600 border-transparent">
+                <BadgeCheckIcon className="w-3 h-3" strokeWidth={2} />
+                Verified
+            </Badge>
+            <Badge variant="secondary">
+                <InfoIcon className="w-3 h-3" strokeWidth={2} />
+                Info
+            </Badge>
+            <Badge variant="destructive">
+                <CircleAlertIcon className="w-3 h-3" strokeWidth={2} />
+                Error
+            </Badge>
+            <Badge variant="outline">
+                New
+                <ArrowRightIcon className="w-3 h-3" strokeWidth={2} />
+            </Badge>
+        </div>
+    );
+}`,
+            },
         }
     }
 };
@@ -334,7 +382,48 @@ export const NotificationBadges: Story = {
         docs: {
             description: {
                 story: 'Notification badges and dots for showing counts and alerts on other components. All badges aligned equally from top and right.'
-            }
+            },
+            source: {
+                code: `import { Badge } from "../../../components/ui/badge";
+import { Button } from "../../../components/ui/Button";
+
+export default function NotificationBadgesDemo() {
+    return (
+        <div className="flex items-center gap-6">
+            <div className="relative">
+                <Button variant="outline">Messages</Button>
+                <Badge className="absolute -top-2 -right-2 h-5 min-w-5 rounded-full px-1 flex items-center justify-center text-[10px]">
+                    3
+                </Badge>
+            </div>
+
+            <div className="relative">
+                <Button variant="outline">Notifications</Button>
+                <Badge variant="destructive" className="absolute -top-2 -right-2 h-5 min-w-5 px-1 flex items-center justify-center text-[10px] font-semibold">
+                    99+
+                </Badge>
+            </div>
+
+            <div className="relative">
+                <Button variant="outline">Updates</Button>
+                <span className="absolute -top-2 -right-2 flex h-3 w-3">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                    <span className="relative inline-flex rounded-full h-3 w-3 bg-red-500"></span>
+                </span>
+            </div>
+
+            <div className="relative">
+                <div className="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center text-sm font-semibold text-white">
+                    CN
+                </div>
+                <Badge variant="secondary" className="absolute -top-2 -right-2 h-5 min-w-5 px-1 flex items-center justify-center text-[10px] font-semibold">
+                    5
+                </Badge>
+            </div>
+        </div>
+    );
+}`,
+            },
         }
     }
 };

@@ -1,0 +1,205 @@
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+  
+  /* Apply Inter to all elements */
+  *,
+  *::before,
+  *::after {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  }
+
+  /* Target all headings and text elements */
+  h1, h2, h3, h4, h5, h6,
+  p, span, div, a, button,
+  input, textarea, select,
+  label, li, td, th {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  }
+
+  /* Target Storybook docs elements */
+  .sbdocs,
+  .sbdocs-wrapper,
+  .sbdocs-content,
+  [class*="sbdocs"],
+  [class*="css-"] {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  }
+
+  /* Dark theme backgrounds for preview iframe */
+  [data-theme="dark"] body,
+  [data-theme="dark"] #storybook-root {
+    background-color: hsl(222.2, 84%, 4.9%) !important;
+    color: hsl(210, 40%, 98%) !important;
+  }
+
+  [data-theme="highContrastDark"] body,
+  [data-theme="highContrastDark"] #storybook-root {
+    background-color: hsl(0, 0%, 0%) !important;
+    color: hsl(0, 0%, 100%) !important;
+  }
+
+  /* Override dynamic Storybook CSS classes in preview */
+  [data-theme="dark"] [class*="css-"] {
+    background-color: hsl(222.2, 84%, 4.9%) !important;
+    color: hsl(210, 40%, 98%) !important;
+  }
+
+  /* Apply dark theme to all common HTML elements */
+  [data-theme="dark"] div,
+  [data-theme="dark"] section,
+  [data-theme="dark"] article,
+  [data-theme="dark"] aside,
+  [data-theme="dark"] header,
+  [data-theme="dark"] footer,
+  [data-theme="dark"] main,
+  [data-theme="dark"] td,
+  [data-theme="dark"] th,
+  [data-theme="dark"] table,
+  [data-theme="dark"] pre,
+  [data-theme="dark"] code,
+  [data-theme="dark"] li,
+  [data-theme="dark"] ul,
+  [data-theme="dark"] ol,
+  [data-theme="dark"] p,
+  /* [data-theme="dark"] span, */
+  [data-theme="dark"] h1,
+  [data-theme="dark"] h2, 
+  [data-theme="dark"] h3,
+  [data-theme="dark"] h4,
+  [data-theme="dark"] h5,
+  [data-theme="dark"] h6,
+  [data-theme="dark"] a,
+  [data-theme="dark"] svg{
+    background: hsl(222.2, 84%, 4.9%) !important;
+    color: hsl(210, 40%, 98%) !important;
+  }
+
+  [data-theme="highContrastDark"] [class*="css-"] {
+    background-color: hsl(0, 0%, 0%) !important;
+    color: hsl(0, 0%, 100%) !important;
+  }
+
+  /* Apply high contrast dark theme to all common HTML elements */
+  [data-theme="highContrastDark"] div,
+  [data-theme="highContrastDark"] section,
+  [data-theme="highContrastDark"] article,
+  [data-theme="highContrastDark"] aside,
+  [data-theme="highContrastDark"] header,
+  [data-theme="highContrastDark"] footer,
+  [data-theme="highContrastDark"] main,
+  [data-theme="highContrastDark"] td,
+  [data-theme="highContrastDark"] th,
+  [data-theme="highContrastDark"] table,
+  [data-theme="highContrastDark"] pre,
+  [data-theme="highContrastDark"] code {
+    background: hsl(0, 0%, 0%) !important;
+    color: hsl(0, 0%, 100%) !important;
+  }
+
+  /* Centered layout container */
+  /* [data-theme="dark"] [class*="css-"][style*="justify-content: center"],
+  [data-theme="dark"] [class*="css-"][style*="min-height: 100vh"] {
+    background-color: hsl(222.2, 84%, 4.9%) !important;
+  } */
+
+  /* [data-theme="highContrastDark"] [class*="css-"][style*="justify-content: center"],
+  [data-theme="highContrastDark"] [class*="css-"][style*="min-height: 100vh"] {
+    background-color: hsl(0, 0%, 0%) !important;
+  } */
+
+  /* Story canvas/preview box */
+  /* [data-theme="dark"] [class*="css-"][style*="position: relative"][style*="overflow: hidden"],
+  [data-theme="dark"] [class*="css-"][style*="border-radius"] {
+    background-color: hsl(222.2, 84%, 4.9%) !important;
+    border-color: hsl(217.2, 32.6%, 27.5%) !important;
+    box-shadow: rgba(255, 255, 255, 0.1) 0px 1px 3px 0px !important;
+  } */
+
+  /* [data-theme="highContrastDark"] [class*="css-"][style*="position: relative"][style*="overflow: hidden"],
+  [data-theme="highContrastDark"] [class*="css-"][style*="border-radius"] {
+    background-color: hsl(0, 0%, 0%) !important;
+    border-color: hsl(0, 0%, 100%) !important;
+    box-shadow: rgba(255, 255, 255, 0.2) 0px 1px 3px 0px !important;
+  } */
+
+  /* Docs page specific containers */
+  [data-theme="dark"] .docs-story,
+  [data-theme="dark"] .sbdocs-preview,
+  [data-theme="dark"] .sb-show-main {
+    background-color: hsl(222.2, 84%, 4.9%) !important;
+  }
+
+  [data-theme="highContrastDark"] .docs-story,
+  [data-theme="highContrastDark"] .sbdocs-preview,
+  [data-theme="highContrastDark"] .sb-show-main {
+    background-color: hsl(0, 0%, 0%) !important;
+  }
+</style>
+
+<script>
+  (function() {
+    // Only run in browser environment
+    if (typeof window === 'undefined' || typeof document === 'undefined') return;
+    
+    // Initialize theme immediately when page loads
+    // This ensures docs pages get themed before any story decorator runs
+    function initializeTheme() {
+      try {
+        // Check for stored globals in Storybook
+        const channel = window.__STORYBOOK_ADDONS_CHANNEL__;
+        if (channel) {
+          // Listen for global updates
+          channel.on('globalsUpdated', function(data) {
+            const globals = data.globals;
+            if (globals && globals.theme) {
+              applyTheme(globals.theme, globals.textSize);
+            }
+          });
+          
+          // Try to get current globals
+          channel.emit('getGlobals');
+        }
+      } catch (e) {
+        // Storybook API not ready yet
+      }
+    }
+    
+    function applyTheme(theme, textSize) {
+      document.documentElement.setAttribute('data-theme', theme);
+      if (textSize) {
+        document.documentElement.style.fontSize = textSize + 'px';
+      }
+      
+      if (theme === 'dark' || theme === 'highContrastDark') {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+      
+      // Notify parent frame
+      try {
+        window.parent.postMessage({
+          type: 'STORYBOOK_THEME_CHANGE',
+          theme: theme,
+          textSize: textSize || '16'
+        }, '*');
+      } catch (e) {
+        // Silent fail
+      }
+    }
+    
+    // Start initialization
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initializeTheme);
+    } else {
+      initializeTheme();
+    }
+    
+    // Also listen for messages from parent (in case parent changes first)
+    window.addEventListener('message', function(event) {
+      if (event.data && event.data.type === 'STORYBOOK_THEME_APPLY') {
+        applyTheme(event.data.theme, event.data.textSize);
+      }
+    });
+  })();
+</script>
