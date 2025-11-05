@@ -30,13 +30,26 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 /** The default form of the textarea. */
-export const Default: Story = {};
+export const Default: Story = {
+  render: (args) => (
+    <Textarea 
+      {...args}
+      className="[&::-webkit-resizer]:bg-gray-400 dark:[&::-webkit-resizer]:bg-gray-600"
+    />
+  ),
+};
 
 /** Demonstrates placeholder text functionality. */
 export const WithPlaceholder: Story = {
   args: {
     placeholder: "Share your thoughts...",
   },
+  render: (args) => (
+    <Textarea 
+      {...args}
+      className="[&::-webkit-resizer]:bg-gray-400 dark:[&::-webkit-resizer]:bg-gray-600"
+    />
+  ),
 };
 
 /** Disabled state styling and behavior. */
@@ -44,6 +57,12 @@ export const Disabled: Story = {
   args: {
     disabled: true,
   },
+  render: (args) => (
+    <Textarea 
+      {...args}
+      className="[&::-webkit-resizer]:bg-gray-400 dark:[&::-webkit-resizer]:bg-gray-600"
+    />
+  ),
 };
 
 /** Error state with validation feedback. */
@@ -51,7 +70,11 @@ export const WithError: Story = {
   render: (args) => (
     <div className="grid w-full gap-1.5">
       <Label htmlFor="feedback">Feedback</Label>
-      <Textarea {...args} id="feedback" className="border-red-500 focus-visible:ring-red-500" />
+      <Textarea 
+        {...args}
+        id="feedback" 
+        className="border-red-500 focus-visible:ring-red-500 [&::-webkit-resizer]:bg-gray-400 dark:[&::-webkit-resizer]:bg-gray-600" 
+      />
       <p className="text-sm text-red-500">This field is required.</p>
     </div>
   ),
@@ -73,6 +96,7 @@ export const WithCharacterCount: Story = {
           onChange={(e) => setValue(e.target.value)}
           maxLength={maxChars}
           placeholder="Type something..."
+          className="[&::-webkit-resizer]:bg-gray-400 dark:[&::-webkit-resizer]:bg-gray-600"
         />
         <p className={`text-sm ${value.length === maxChars ? "text-red-500" : "text-slate-500"}`}>
           {value.length}/{maxChars} characters
@@ -98,6 +122,7 @@ export const AutoResize: Story = {
         value={value}
         onChange={handleChange}
         style={{ overflow: "hidden" }}
+        className="[&::-webkit-resizer]:bg-gray-400 dark:[&::-webkit-resizer]:bg-gray-600"
       />
     );
   },
@@ -108,7 +133,12 @@ export const WithLabel: Story = {
   render: (args) => (
     <div className="grid w-full gap-1.5">
       <Label htmlFor="message">Your message</Label>
-      <Textarea {...args} id="message" aria-describedby="message-desc" />
+      <Textarea 
+        {...args}
+        id="message" 
+        aria-describedby="message-desc"
+        className="[&::-webkit-resizer]:bg-gray-400 dark:[&::-webkit-resizer]:bg-gray-600"
+      />
       <p id="message-desc" className="text-sm text-slate-500">
         Please keep your message concise and relevant.
       </p>

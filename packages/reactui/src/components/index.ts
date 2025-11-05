@@ -51,6 +51,4 @@ export * from './ui/tabs';
 
 // Extended Components
 export * from './extended';
-
-// Theme Components
-// (legacy ThemeSwitcher removed - now provided by lib/theme-provider)
+export * from './custom';

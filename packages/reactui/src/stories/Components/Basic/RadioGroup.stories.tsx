@@ -1,6 +1,7 @@
 import * as React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { RadioGroup, RadioGroupItem } from "../../../components/ui/radio-group";
+import { ExtendedRadioGroupItem } from "../../../components/extended/radio-group-extended";
 import { Button } from "../../../components/ui/Button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../../../components/ui/card";
 import { Label } from "../../../components/ui/label";
@@ -985,62 +986,6 @@ export const DisabledStates: Story = {
     docs: {
       description: {
         story: 'Disabled radio groups and individual disabled radio items with proper visual states.'
-      }
-    }
-  }
-};
-
-// Different sizes
-export const Sizes: Story = {
-  render: () => (
-    <div className="space-y-8">
-      <div className="space-y-3">
-        <Label className="text-sm font-medium">Small Size</Label>
-        <RadioGroup defaultValue="small-one">
-          <div className="flex items-center space-x-2">
-            <RadioGroupItem value="small-one" id="small-one" className="size-3" />
-            <Label htmlFor="small-one" className="text-sm">Small Option One</Label>
-          </div>
-          <div className="flex items-center space-x-2">
-            <RadioGroupItem value="small-two" id="small-two" className="size-3" />
-            <Label htmlFor="small-two" className="text-sm">Small Option Two</Label>
-          </div>
-        </RadioGroup>
-      </div>
-
-      <div className="space-y-3">
-        <Label className="text-sm font-medium">Medium Size (Default)</Label>
-        <RadioGroup defaultValue="medium-one">
-          <div className="flex items-center space-x-2">
-            <RadioGroupItem value="medium-one" id="medium-one" />
-            <Label htmlFor="medium-one">Medium Option One</Label>
-          </div>
-          <div className="flex items-center space-x-2">
-            <RadioGroupItem value="medium-two" id="medium-two" />
-            <Label htmlFor="medium-two">Medium Option Two</Label>
-          </div>
-        </RadioGroup>
-      </div>
-
-      <div className="space-y-3">
-        <Label className="text-sm font-medium">Large Size</Label>
-        <RadioGroup defaultValue="large-one">
-          <div className="flex items-center space-x-2">
-            <RadioGroupItem value="large-one" id="large-one" className="size-6" />
-            <Label htmlFor="large-one" className="text-lg">Large Option One</Label>
-          </div>
-          <div className="flex items-center space-x-2">
-            <RadioGroupItem value="large-two" id="large-two" className="size-6" />
-            <Label htmlFor="large-two" className="text-lg">Large Option Two</Label>
-          </div>
-        </RadioGroup>
-      </div>
-    </div>
-  ),
-  parameters: {
-    docs: {
-      description: {
-        story: 'Radio groups in different sizes from small to large with corresponding label sizes.'
       }
     }
   }

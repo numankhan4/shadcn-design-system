@@ -33,7 +33,7 @@
   **30+ UI Components** (shadcn/ui based):
 
   - **Layout**: Card, Separator, Scroll Area, Aspect Ratio
-  - **Forms**: Input, Textarea, Select, Checkbox, Radio Group, Switch, Slider, Form
+  - **Forms**: InputEX, Textarea, Select, Checkbox, Radio Group, Switch, Slider, Form
   - **Buttons**: Button (8 variants), Toggle, Toggle Group
   - **Feedback**: Alert, Alert Dialog, Dialog, Tooltip, Popover, Hover Card
   - **Navigation**: Breadcrumb, Tabs, Menubar, Dropdown Menu, Context Menu
@@ -133,7 +133,7 @@
   ## 🚀 Quick Start
 
   ```tsx
-  import { Button, Card, Input } from "@c4/reactui";
+  import { Button, Card, InputEX } from "@c4/reactui";
   import { ThemeProvider } from "@c4/reactui";
   import "@c4/reactui/dist/index.css";
 
@@ -142,7 +142,7 @@
       <ThemeProvider>
         <Card>
           <h1>Hello C4 Design System!</h1>
-          <Input placeholder="Type something..." />
+          <InputEX placeholder="Type something..." />
           <Button variant="default">Click me</Button>
         </Card>
       </ThemeProvider>

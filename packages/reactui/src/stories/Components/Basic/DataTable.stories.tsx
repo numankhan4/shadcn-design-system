@@ -91,7 +91,7 @@ import {
   PaginationItem,
   PaginationEllipsis,
 } from "../../../components/ui/pagination";
-import { PaginationCompactWithInput } from "../../../components/extended/pagination-extended";
+import { PaginationCompactWithInput } from "../../../components/extended/PaginationEX";
 import { Button } from "../../../components/ui/Button";
 import { Input } from "../../../components/ui/Input";
 import {
@@ -544,6 +544,7 @@ function DataTableDemo({
           return (
             <div
               className={cn(
+                "flex items-center gap-1",
                 enableSorting &&
                   column.getCanSort() &&
                   "cursor-pointer select-none"
@@ -565,9 +566,9 @@ function DataTableDemo({
               {enableSorting && (
                 <>
                   {column.getIsSorted() === "asc" ? (
-                    <ChevronUpIcon className="ml-1 h-4 w-4" />
+                    <ChevronUpIcon className="h-4 w-4" />
                   ) : column.getIsSorted() === "desc" ? (
-                    <ChevronDownIcon className="ml-1 h-4 w-4" />
+                    <ChevronDownIcon className="h-4 w-4" />
                   ) : null}
                 </>
               )}
@@ -598,7 +599,7 @@ function DataTableDemo({
           return (
             <div
               className={cn(
-                "text-right",
+                "flex items-center justify-end gap-1",
                 enableSorting &&
                   column.getCanSort() &&
                   "cursor-pointer select-none"
@@ -620,9 +621,9 @@ function DataTableDemo({
               {enableSorting && (
                 <>
                   {column.getIsSorted() === "asc" ? (
-                    <ChevronUpIcon className="ml-1 h-4 w-4" />
+                    <ChevronUpIcon className="h-4 w-4" />
                   ) : column.getIsSorted() === "desc" ? (
-                    <ChevronDownIcon className="ml-1 h-4 w-4" />
+                    <ChevronDownIcon className="h-4 w-4" />
                   ) : null}
                 </>
               )}
@@ -1054,7 +1055,7 @@ export default function DataTableDemo() {
 
   return (
     <div className="w-full">
-      <div className="rounded-md border overflow-hidden">
+      <div className="rounded-md border overflow-x-auto">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map(headerGroup => (
@@ -2227,9 +2228,9 @@ const ComprehensiveDataTableDemo = () => {
   return (
     <div className="w-full space-y-4">
       {/* Toolbar */}
-      <div className="flex items-center justify-between gap-4">
-        <div className="flex items-center gap-2 flex-1">
-          <div className="relative flex-1 max-w-sm">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2 flex-1 w-full sm:w-auto">
+          <div className="relative w-full sm:flex-1 sm:max-w-sm">
             <SearchIcon className="absolute left-2 top-2.5 h-4 w-4 text-muted-foreground" />
             <input
               placeholder="Search employees..."
@@ -2254,7 +2255,7 @@ const ComprehensiveDataTableDemo = () => {
                 ?.setFilterValue(value === "all" ? [] : [value]);
             }}
           >
-            <SelectTrigger className="w-[150px]">
+            <SelectTrigger className="w-full sm:w-[150px]">
               <SelectValue placeholder="Filter status" />
             </SelectTrigger>
             <SelectContent>
@@ -2269,10 +2270,10 @@ const ComprehensiveDataTableDemo = () => {
             </SelectContent>
           </Select>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 w-full sm:w-auto">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="outline" className="ml-auto">
+              <Button variant="outline" className="flex-1 sm:flex-none">
                 Columns
               </Button>
             </DropdownMenuTrigger>
@@ -2284,17 +2285,6 @@ const ComprehensiveDataTableDemo = () => {
                   onChange={(e) => setSearch(e.target.value)}
                   className="mb-2"
                 />
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  className="w-full mb-2"
-                  onClick={() => {
-                    setColumnVisibility({});
-                    setSearch("");
-                  }}
-                >
-                  Reset
-                </Button>
                 <div className="max-h-40 overflow-y-auto">
                   {filteredColumns.map((col) => (
                     <div key={col.id} className="flex items-center gap-2 py-1">
@@ -2318,20 +2308,20 @@ const ComprehensiveDataTableDemo = () => {
               if (value === "excel") exportToExcel();
             }}
           >
-            <SelectTrigger className="w-[130px]">
+            <SelectTrigger className="w-full sm:w-[130px]">
               <SelectValue placeholder="Export" />
             </SelectTrigger>
             <SelectContent>
               <SelectGroup>
                 <SelectItem value="csv">
                   <div className="flex items-center gap-2">
-                    <FileTextIcon className="h-4 w-4" />
+                    <FileTextIcon className="h-4 w-4 text-current" />
                     Export CSV
                   </div>
                 </SelectItem>
                 <SelectItem value="excel">
                   <div className="flex items-center gap-2">
-                    <FileSpreadsheetIcon className="h-4 w-4" />
+                    <FileSpreadsheetIcon className="h-4 w-4 text-current" />
                     Export Excel
                   </div>
                 </SelectItem>
@@ -2348,7 +2338,7 @@ const ComprehensiveDataTableDemo = () => {
         collisionDetection={closestCenter}
         modifiers={[restrictToHorizontalAxis]}
       >
-        <div className="rounded-md border overflow-hidden">
+        <div className="rounded-md border overflow-x-auto">
           <Table>
             <TableHeader>
               {table.getHeaderGroups().map((headerGroup) => (
@@ -2422,7 +2412,7 @@ const ComprehensiveDataTableDemo = () => {
                                 <h4 className="font-semibold text-sm mb-3 text-gray-700">
                                   Active Projects
                                 </h4>
-                                <div className="rounded-md border overflow-hidden">
+                                <div className="rounded-md border overflow-x-auto">
                                   <Table>
                                     <TableHeader>
                                       <TableRow className="border-b">
@@ -2496,9 +2486,10 @@ const ComprehensiveDataTableDemo = () => {
       </DndContext>
 
       {/* Footer Info */}
-      <div className="flex items-center justify-between text-sm text-muted-foreground">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-sm text-muted-foreground">
         <div className="flex items-center gap-2">
-          <span>Rows per page:</span>
+          <span className="hidden sm:inline">Rows per page:</span>
+          <span className="sm:hidden">Rows:</span>
           <Select
             value={`${table.getState().pagination.pageSize}`}
             onValueChange={(value) => {
@@ -2517,16 +2508,17 @@ const ComprehensiveDataTableDemo = () => {
             </SelectContent>
           </Select>
         </div>
-        <div className="flex items-center gap-2">
-          <div>
+        <div className="flex flex-col xs:flex-row items-start xs:items-center gap-2 w-full sm:w-auto">
+          <div className="text-center w-full xs:w-auto">
             Page {table.getState().pagination.pageIndex + 1} of{" "}
             {table.getPageCount()}
           </div>
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-1 justify-center w-full xs:w-auto">
             <button
               onClick={() => table.setPageIndex(0)}
               disabled={!table.getCanPreviousPage()}
               className="p-1 border rounded hover:bg-muted disabled:opacity-50 disabled:cursor-not-allowed"
+              aria-label="First page"
             >
               <ChevronFirstIcon className="h-4 w-4" />
             </button>
@@ -2534,6 +2526,7 @@ const ComprehensiveDataTableDemo = () => {
               onClick={() => table.previousPage()}
               disabled={!table.getCanPreviousPage()}
               className="p-1 border rounded hover:bg-muted disabled:opacity-50 disabled:cursor-not-allowed"
+              aria-label="Previous page"
             >
               <ChevronLeftIcon className="h-4 w-4" />
             </button>
@@ -2541,6 +2534,7 @@ const ComprehensiveDataTableDemo = () => {
               onClick={() => table.nextPage()}
               disabled={!table.getCanNextPage()}
               className="p-1 border rounded hover:bg-muted disabled:opacity-50 disabled:cursor-not-allowed"
+              aria-label="Next page"
             >
               <ChevronRightIcon className="h-4 w-4" />
             </button>
@@ -2548,6 +2542,7 @@ const ComprehensiveDataTableDemo = () => {
               onClick={() => table.setPageIndex(table.getPageCount() - 1)}
               disabled={!table.getCanNextPage()}
               className="p-1 border rounded hover:bg-muted disabled:opacity-50 disabled:cursor-not-allowed"
+              aria-label="Last page"
             >
               <ChevronLastIcon className="h-4 w-4" />
             </button>
@@ -2640,7 +2635,7 @@ export const Density: Story = {
             </SelectContent>
           </Select>
         </div>
-        <div className="rounded-md border overflow-hidden">
+        <div className="rounded-md border overflow-x-auto">
           <Table
             className={cn({
               "[&_td]:py-px [&_th]:py-px": density === "compact",
@@ -2848,7 +2843,7 @@ export default function DensityDemo() {
           </SelectContent>
         </Select>
       </div>
-      <div className="rounded-md border overflow-hidden">
+      <div className="rounded-md border overflow-x-auto">
         <Table
           className={
             density === "compact"
@@ -2978,7 +2973,7 @@ export const ColumnVisibility: Story = {
             </DropdownMenuContent>
           </DropdownMenu>
         </div>
-        <div className="rounded-md border overflow-hidden">
+        <div className="rounded-md border overflow-x-auto">
           <Table>
             <TableHeader>
               {table.getHeaderGroups().map((headerGroup) => (
@@ -3210,7 +3205,7 @@ export default function ColumnVisibilityDemo() {
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
-      <div className="rounded-md border overflow-hidden">
+      <div className="rounded-md border overflow-x-auto">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
@@ -3567,7 +3562,7 @@ function ColumnFilterDemo() {
   });
   return (
     <div className="w-full">
-      <div className="rounded-md border overflow-hidden">
+      <div className="rounded-md border overflow-x-auto">
         <div className="flex flex-wrap gap-3 px-2 py-6">
           <div className="w-44">
             <ColumnFilterComponent column={table.getColumn("product")!} />
@@ -3889,7 +3884,7 @@ export default function ColumnFilterDemo() {
             </div>
           ))}
       </div>
-      <div className="rounded-md border overflow-hidden">
+      <div className="rounded-md border overflow-x-auto">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map(headerGroup => (
@@ -3941,6 +3936,7 @@ export const SortableColumns: Story = {
           header: ({ column }) => (
             <div
               className={cn(
+                "flex items-center gap-1",
                 column.getCanSort() && "cursor-pointer select-none"
               )}
               onClick={column.getToggleSortingHandler()}
@@ -3956,9 +3952,9 @@ export const SortableColumns: Story = {
             >
               Name
               {column.getIsSorted() === "asc" ? (
-                <ChevronUpIcon className="ml-1 h-4 w-4" />
+                <ChevronUpIcon className="h-4 w-4" />
               ) : column.getIsSorted() === "desc" ? (
-                <ChevronDownIcon className="ml-1 h-4 w-4" />
+                <ChevronDownIcon className="h-4 w-4" />
               ) : null}
             </div>
           ),
@@ -3971,6 +3967,7 @@ export const SortableColumns: Story = {
           header: ({ column }) => (
             <div
               className={cn(
+                "flex items-center gap-1",
                 column.getCanSort() && "cursor-pointer select-none"
               )}
               onClick={column.getToggleSortingHandler()}
@@ -3986,9 +3983,9 @@ export const SortableColumns: Story = {
             >
               Status
               {column.getIsSorted() === "asc" ? (
-                <ChevronUpIcon className="ml-1 h-4 w-4" />
+                <ChevronUpIcon className="h-4 w-4" />
               ) : column.getIsSorted() === "desc" ? (
-                <ChevronDownIcon className="ml-1 h-4 w-4" />
+                <ChevronDownIcon className="h-4 w-4" />
               ) : null}
             </div>
           ),
@@ -4001,6 +3998,7 @@ export const SortableColumns: Story = {
           header: ({ column }) => (
             <div
               className={cn(
+                "flex items-center gap-1",
                 column.getCanSort() && "cursor-pointer select-none"
               )}
               onClick={column.getToggleSortingHandler()}
@@ -4016,9 +4014,9 @@ export const SortableColumns: Story = {
             >
               Email
               {column.getIsSorted() === "asc" ? (
-                <ChevronUpIcon className="ml-1 h-4 w-4" />
+                <ChevronUpIcon className="h-4 w-4" />
               ) : column.getIsSorted() === "desc" ? (
-                <ChevronDownIcon className="ml-1 h-4 w-4" />
+                <ChevronDownIcon className="h-4 w-4" />
               ) : null}
             </div>
           ),
@@ -4031,7 +4029,7 @@ export const SortableColumns: Story = {
           header: ({ column }) => (
             <div
               className={cn(
-                "text-right",
+                "flex items-center justify-end gap-1",
                 column.getCanSort() && "cursor-pointer select-none"
               )}
               onClick={column.getToggleSortingHandler()}
@@ -4047,9 +4045,9 @@ export const SortableColumns: Story = {
             >
               Amount
               {column.getIsSorted() === "asc" ? (
-                <ChevronUpIcon className="ml-1 h-4 w-4" />
+                <ChevronUpIcon className="h-4 w-4" />
               ) : column.getIsSorted() === "desc" ? (
-                <ChevronDownIcon className="ml-1 h-4 w-4" />
+                <ChevronDownIcon className="h-4 w-4" />
               ) : null}
             </div>
           ),
@@ -4080,7 +4078,7 @@ export const SortableColumns: Story = {
 
     return (
       <div className="w-full">
-        <div className="rounded-md border overflow-hidden">
+        <div className="rounded-md border overflow-x-auto">
           <Table>
             <TableHeader>
               {table.getHeaderGroups().map((headerGroup) => (
@@ -4250,7 +4248,7 @@ export default function SortableColumnsDemo() {
 
   return (
     <div className="w-full">
-      <div className="rounded-md border overflow-hidden">
+      <div className="rounded-md border overflow-x-auto">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map(headerGroup => (
@@ -4404,7 +4402,7 @@ function ResizableColumnsDemo() {
 
   return (
     <div className="max-w-3xl max-md:max-w-full">
-      <div className="rounded-md border overflow-hidden">
+      <div className="rounded-md border overflow-x-auto">
         <Table
           className="table-fixed"
           style={{
@@ -4580,7 +4578,7 @@ export default function ResizableColumnsDemo() {
 
   return (
     <div className="w-full">
-      <div className="rounded-md border overflow-hidden">
+      <div className="rounded-md border overflow-x-auto">
         <Table style={{ tableLayout: "fixed", width: "100%" }}>
           <TableHeader>
             {table.getHeaderGroups().map(headerGroup => (
@@ -4773,7 +4771,7 @@ function PinnableColumnsDemo() {
 
   return (
     <div className="w-full">
-      <div className="rounded-md border overflow-hidden">
+      <div className="rounded-md border overflow-x-auto">
         <Table className="[&_td]:border-border [&_th]:border-border border-separate border-spacing-0 [&_tfoot_td]:border-t [&_th]:border-b [&_tr]:border-none [&_tr:not(:last-child)_td]:border-b">
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
@@ -5050,7 +5048,7 @@ export default function PinnableColumnsDemo() {
 
   return (
     <div className="w-full">
-      <div className="rounded-md border overflow-hidden">
+      <div className="rounded-md border overflow-x-auto">
         <Table className="[&_td]:border-border [&_th]:border-border border-separate border-spacing-0 [&_tfoot_td]:border-t [&_th]:border-b [&_tr]:border-none [&_tr:not(:last-child)_td]:border-b">
           <TableHeader>
             {table.getHeaderGroups().map(headerGroup => (
@@ -5435,7 +5433,7 @@ export const DraggableColumns: Story = {
 
     return (
       <div className="w-full">
-        <div className="rounded-md border overflow-hidden">
+        <div className="rounded-md border overflow-x-auto">
           <DndContext
             id={React.useId()}
             collisionDetection={closestCenter}
@@ -5952,7 +5950,7 @@ function ExpandingSubRowsDemo() {
 
   return (
     <div className="w-full">
-      <div className="rounded-md border overflow-hidden">
+      <div className="rounded-md border overflow-x-auto">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
@@ -6220,7 +6218,7 @@ export default function ExpandingSubRowsDemo() {
 
   return (
     <div className="w-full">
-      <div className="rounded-md border overflow-hidden">
+      <div className="rounded-md border overflow-x-auto">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map(headerGroup => (
@@ -6428,7 +6426,7 @@ function PaginatedDataTableDemo() {
 
   return (
     <div className="space-y-4 md:w-full">
-      <div className="rounded-md border overflow-hidden">
+      <div className="rounded-md border overflow-x-auto">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
@@ -6523,18 +6521,18 @@ function PaginatedDataTableDemo() {
         </Table>
       </div>
 
-      <div className="flex items-center justify-between gap-8">
-        <div className="flex items-center gap-3">
-          <Label htmlFor={id} className="max-sm:sr-only">
-            Rows per page
-          </Label>
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4">
+        <div className="flex items-center gap-2">
+          <span className="text-sm text-muted-foreground whitespace-nowrap">
+            Rows
+          </span>
           <Select
             value={table.getState().pagination.pageSize.toString()}
             onValueChange={(value) => {
               table.setPageSize(Number(value));
             }}
           >
-            <SelectTrigger id={id} className="w-fit whitespace-nowrap">
+            <SelectTrigger id={id} className="w-[70px] h-9">
               <SelectValue placeholder="Select number of results" />
             </SelectTrigger>
             <SelectContent className="[&_*[role=option]]:pr-8 [&_*[role=option]]:pl-2 [&_*[role=option]>span]:right-2 [&_*[role=option]>span]:left-auto">
@@ -6547,31 +6545,21 @@ function PaginatedDataTableDemo() {
           </Select>
         </div>
 
-        <div className="text-muted-foreground flex grow justify-end text-sm whitespace-nowrap">
-          <p
-            className="text-muted-foreground text-sm whitespace-nowrap"
-            aria-live="polite"
-          >
-            <span className="text-foreground">
-              {table.getState().pagination.pageIndex *
+        <div className="hidden sm:block text-sm text-muted-foreground whitespace-nowrap">
+          {table.getState().pagination.pageIndex *
+            table.getState().pagination.pageSize +
+            1}
+          -
+          {Math.min(
+            Math.max(
+              table.getState().pagination.pageIndex *
                 table.getState().pagination.pageSize +
-                1}
-              -
-              {Math.min(
-                Math.max(
-                  table.getState().pagination.pageIndex *
-                    table.getState().pagination.pageSize +
-                    table.getState().pagination.pageSize,
-                  0
-                ),
-                table.getRowCount()
-              )}
-            </span>{" "}
-            of{" "}
-            <span className="text-foreground">
-              {table.getRowCount().toString()}
-            </span>
-          </p>
+                table.getState().pagination.pageSize,
+              0
+            ),
+            table.getRowCount()
+          )}{" "}
+          of {table.getRowCount().toString()}
         </div>
 
         <div>
@@ -6581,7 +6569,7 @@ function PaginatedDataTableDemo() {
                 <Button
                   size="icon"
                   variant="outline"
-                  className="disabled:pointer-events-none disabled:opacity-50"
+                  className="disabled:pointer-events-none disabled:opacity-50 h-9 w-9"
                   onClick={() => table.firstPage()}
                   disabled={!table.getCanPreviousPage()}
                   aria-label="Go to first page"
@@ -6594,7 +6582,7 @@ function PaginatedDataTableDemo() {
                 <Button
                   size="icon"
                   variant="outline"
-                  className="disabled:pointer-events-none disabled:opacity-50"
+                  className="disabled:pointer-events-none disabled:opacity-50 h-9 w-9"
                   onClick={() => table.previousPage()}
                   disabled={!table.getCanPreviousPage()}
                   aria-label="Go to previous page"
@@ -6607,7 +6595,7 @@ function PaginatedDataTableDemo() {
                 <Button
                   size="icon"
                   variant="outline"
-                  className="disabled:pointer-events-none disabled:opacity-50"
+                  className="disabled:pointer-events-none disabled:opacity-50 h-9 w-9"
                   onClick={() => table.nextPage()}
                   disabled={!table.getCanNextPage()}
                   aria-label="Go to next page"
@@ -6620,7 +6608,7 @@ function PaginatedDataTableDemo() {
                 <Button
                   size="icon"
                   variant="outline"
-                  className="disabled:pointer-events-none disabled:opacity-50"
+                  className="disabled:pointer-events-none disabled:opacity-50 h-9 w-9"
                   onClick={() => table.lastPage()}
                   disabled={!table.getCanNextPage()}
                   aria-label="Go to last page"
@@ -6844,7 +6832,7 @@ export default function PaginatedDataTableDemo() {
         </Table>
       </div>
 
-      <div className='flex items-center justify-between gap-8'>
+      <div className='flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 sm:gap-8'>
         <div className='flex items-center gap-3'>
           <Label htmlFor={id} className='max-sm:sr-only'>
             Rows per page
@@ -6868,7 +6856,7 @@ export default function PaginatedDataTableDemo() {
           </Select>
         </div>
 
-        <div className='text-muted-foreground flex grow justify-end text-sm whitespace-nowrap'>
+        <div className='text-muted-foreground flex grow justify-end text-sm whitespace-nowrap order-3 sm:order-2'>
           <p className='text-muted-foreground text-sm whitespace-nowrap' aria-live='polite'>
             <span className='text-foreground'>
               {table.getState().pagination.pageIndex * table.getState().pagination.pageSize + 1}-
@@ -6885,7 +6873,7 @@ export default function PaginatedDataTableDemo() {
           </p>
         </div>
 
-        <div>
+        <div className='order-2 sm:order-3'>
           <Pagination>
             <PaginationContent>
               <PaginationItem>
@@ -7080,7 +7068,7 @@ function DataTableWithPaginationDemo() {
 
   return (
     <div className="w-full space-y-4">
-      <div className="rounded-md border overflow-hidden">
+      <div className="rounded-md border overflow-x-auto">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
@@ -7931,23 +7919,23 @@ const DataTableWithExportDemo = () => {
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
               <DropdownMenuItem onClick={exportToCSV}>
-                <FileTextIcon className="mr-2 h-4 w-4" />
+                <FileTextIcon className="mr-2 h-4 w-4 text-current" />
                 Export as CSV
               </DropdownMenuItem>
               <DropdownMenuItem onClick={exportToExcel}>
-                <FileSpreadsheetIcon className="mr-2 h-4 w-4" />
+                <FileSpreadsheetIcon className="mr-2 h-4 w-4 text-current" />
                 Export as Excel
               </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem onClick={exportToJSON}>
-                <FileTextIcon className="mr-2 h-4 w-4" />
+                <FileTextIcon className="mr-2 h-4 w-4 text-current" />
                 Export as JSON
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
         </div>
       </div>
-      <div className="rounded-md border overflow-hidden">
+      <div className="rounded-md border overflow-x-auto">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
@@ -8248,16 +8236,16 @@ export default function DataTableWithExportDemo() {
             </DropdownMenuTrigger>
             <DropdownMenuContent align='end'>
               <DropdownMenuItem onClick={exportToCSV}>
-                <FileTextIcon className='mr-2 h-4 w-4' />
+                <FileTextIcon className='mr-2 h-4 w-4 text-current' />
                 Export as CSV
               </DropdownMenuItem>
               <DropdownMenuItem onClick={exportToExcel}>
-                <FileSpreadsheetIcon className='mr-2 h-4 w-4' />
+                <FileSpreadsheetIcon className='mr-2 h-4 w-4 text-current' />
                 Export as Excel
               </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem onClick={exportToJSON}>
-                <FileTextIcon className='mr-2 h-4 w-4' />
+                <FileTextIcon className='mr-2 h-4 w-4 text-current' />
                 Export as JSON
               </DropdownMenuItem>
             </DropdownMenuContent>
@@ -8575,7 +8563,7 @@ const EditableDataTableDemo = () => {
 
   return (
     <div className="w-full space-y-4">
-      <div className="rounded-md border overflow-hidden">
+      <div className="rounded-md border overflow-x-auto">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
@@ -8907,7 +8895,7 @@ const nestedRowsData: OrganizationAccount[] = [
     id: "1",
     accountInfo: "Community Bank of the Chesapeake",
     cardholderName: "Community Bank of the Chesapeake",
-    cardNumber: "9534 •••• •••• ••84",
+    cardNumber: "9534 •••• •••• 7484",
     assignedLimit: 250000.0,
     availableLimit: 199605.0,
     subRows: [
@@ -8939,7 +8927,7 @@ const nestedRowsData: OrganizationAccount[] = [
                     id: "1-1-1-1-1",
                     accountInfo: "",
                     cardholderName: "Bonita Barrett",
-                    cardNumber: "9534 •••• •••• ••84",
+                    cardNumber: "9534 •••• •••• 7484",
                     assignedLimit: 1000.0,
                     availableLimit: 699.0,
                   },
@@ -8947,7 +8935,7 @@ const nestedRowsData: OrganizationAccount[] = [
                     id: "1-1-1-1-2",
                     accountInfo: "",
                     cardholderName: "David Belman",
-                    cardNumber: "9534 •••• •••• ••84",
+                    cardNumber: "9534 •••• •••• 7484",
                     assignedLimit: 1000.0,
                     availableLimit: 750.0,
                   },
@@ -8955,7 +8943,7 @@ const nestedRowsData: OrganizationAccount[] = [
                     id: "1-1-1-1-3",
                     accountInfo: "",
                     cardholderName: "Donna Bowling-Goldey",
-                    cardNumber: "9534 •••• •••• ••84",
+                    cardNumber: "9534 •••• •••• 7484",
                     assignedLimit: 1000.0,
                     availableLimit: 1000.0,
                   },
@@ -8963,7 +8951,7 @@ const nestedRowsData: OrganizationAccount[] = [
                     id: "1-1-1-1-4",
                     accountInfo: "",
                     cardholderName: "Erin Burch",
-                    cardNumber: "9534 •••• •••• ••84",
+                    cardNumber: "9534 •••• •••• 7484",
                     assignedLimit: 1000.0,
                     availableLimit: 699.0,
                   },
@@ -8971,7 +8959,7 @@ const nestedRowsData: OrganizationAccount[] = [
                     id: "1-1-1-1-5",
                     accountInfo: "",
                     cardholderName: "James Burke",
-                    cardNumber: "9534 •••• •••• ••84",
+                    cardNumber: "9534 •••• •••• 7484",
                     assignedLimit: 1000.0,
                     availableLimit: 750.0,
                   },
@@ -8991,7 +8979,7 @@ const nestedRowsData: OrganizationAccount[] = [
                 id: "1-1-2-1",
                 accountInfo: "",
                 cardholderName: "David Belman",
-                cardNumber: "9534 •••• •••• ••84",
+                cardNumber: "9534 •••• •••• 7484",
                 assignedLimit: 1000.0,
                 availableLimit: 1000.0,
               },
@@ -8999,7 +8987,7 @@ const nestedRowsData: OrganizationAccount[] = [
                 id: "1-1-2-2",
                 accountInfo: "",
                 cardholderName: "Erin Burch",
-                cardNumber: "9534 •••• •••• ••84",
+                cardNumber: "9534 •••• •••• 7484",
                 assignedLimit: 1000.0,
                 availableLimit: 750.0,
               },
@@ -9013,7 +9001,7 @@ const nestedRowsData: OrganizationAccount[] = [
     id: "2",
     accountInfo: "First National Bank",
     cardholderName: "First National Bank",
-    cardNumber: "8765 •••• •••• ••21",
+    cardNumber: "8765 •••• •••• 7421",
     assignedLimit: 150000.0,
     availableLimit: 145000.0,
   },
@@ -9021,7 +9009,7 @@ const nestedRowsData: OrganizationAccount[] = [
     id: "3",
     accountInfo: "Tech Startup Inc",
     cardholderName: "Tech Startup Inc",
-    cardNumber: "4532 •••• •••• ••99",
+    cardNumber: "4532 •••• •••• 7499",
     assignedLimit: 75000.0,
     availableLimit: 68500.0,
     subRows: [
@@ -9037,7 +9025,7 @@ const nestedRowsData: OrganizationAccount[] = [
             id: "3-1-1",
             accountInfo: "",
             cardholderName: "Sarah Johnson",
-            cardNumber: "4532 •••• •••• ••99",
+            cardNumber: "4532 •••• •••• 7499",
             assignedLimit: 2500.0,
             availableLimit: 1800.0,
           },
@@ -9045,7 +9033,7 @@ const nestedRowsData: OrganizationAccount[] = [
             id: "3-1-2",
             accountInfo: "",
             cardholderName: "Michael Chen",
-            cardNumber: "4532 •••• •••• ••99",
+            cardNumber: "4532 •••• •••• 7499",
             assignedLimit: 2500.0,
             availableLimit: 2100.0,
           },
@@ -9057,7 +9045,7 @@ const nestedRowsData: OrganizationAccount[] = [
     id: "4",
     accountInfo: "",
     cardholderName: "John Anderson",
-    cardNumber: "6011 •••• •••• ••43",
+    cardNumber: "6011 •••• •••• 7443",
     assignedLimit: 5000.0,
     availableLimit: 4250.0,
   },
@@ -9065,7 +9053,7 @@ const nestedRowsData: OrganizationAccount[] = [
     id: "5",
     accountInfo: "",
     cardholderName: "Emma Wilson",
-    cardNumber: "3782 •••• •••• ••67",
+    cardNumber: "3782 •••• •••• 7467",
     assignedLimit: 3000.0,
     availableLimit: 2900.0,
   },
@@ -9121,7 +9109,7 @@ const nestedRowsColumns: ColumnDef<OrganizationAccount>[] = [
     cell: ({ row }) => {
       const value = row.getValue("cardNumber") as string;
       if (!value) return null;
-      return <div className="font-mono">{value}</div>;
+      return <div className="font-mono tabular-nums">{value}</div>;
     },
   },
   {
@@ -9168,7 +9156,7 @@ export const NestedRows: Story = {
 
     return (
       <div className="w-full space-y-4">
-        <div className="rounded-md border overflow-hidden">
+        <div className="rounded-md border overflow-x-auto">
           <Table>
             <TableHeader>
               {table.getHeaderGroups().map((headerGroup) => (
@@ -9262,7 +9250,7 @@ const data: OrganizationAccount[] = [
     id: "1",
     accountInfo: "Community Bank of the Chesapeake",
     cardholderName: "Community Bank of the Chesapeake",
-    cardNumber: "9534 •••• •••• ••84",
+    cardNumber: "9534 •••• •••• 7484",
     assignedLimit: 250000.00,
     availableLimit: 199605.00,
     subRows: [
@@ -9294,7 +9282,7 @@ const data: OrganizationAccount[] = [
                     id: "1-1-1-1-1",
                     accountInfo: "",
                     cardholderName: "Bonita Barrett",
-                    cardNumber: "9534 •••• •••• ••84",
+                    cardNumber: "9534 •••• •••• 7484",
                     assignedLimit: 1000.00,
                     availableLimit: 699.00,
                   },
@@ -9302,7 +9290,7 @@ const data: OrganizationAccount[] = [
                     id: "1-1-1-1-2",
                     accountInfo: "",
                     cardholderName: "David Belman",
-                    cardNumber: "9534 •••• •••• ••84",
+                    cardNumber: "9534 •••• •••• 7484",
                     assignedLimit: 1000.00,
                     availableLimit: 750.00,
                   },
@@ -9318,7 +9306,7 @@ const data: OrganizationAccount[] = [
     id: "2",
     accountInfo: "First National Bank",
     cardholderName: "First National Bank",
-    cardNumber: "8765 •••• •••• ••21",
+    cardNumber: "8765 •••• •••• 7421",
     assignedLimit: 150000.00,
     availableLimit: 145000.00,
   },
@@ -9326,7 +9314,7 @@ const data: OrganizationAccount[] = [
     id: "3",
     accountInfo: "Tech Startup Inc",
     cardholderName: "Tech Startup Inc",
-    cardNumber: "4532 •••• •••• ••99",
+    cardNumber: "4532 •••• •••• 7499",
     assignedLimit: 75000.00,
     availableLimit: 68500.00,
     subRows: [
@@ -9342,7 +9330,7 @@ const data: OrganizationAccount[] = [
             id: "3-1-1",
             accountInfo: "",
             cardholderName: "Sarah Johnson",
-            cardNumber: "4532 •••• •••• ••99",
+            cardNumber: "4532 •••• •••• 7499",
             assignedLimit: 2500.00,
             availableLimit: 1800.00,
           },
@@ -9350,7 +9338,7 @@ const data: OrganizationAccount[] = [
             id: "3-1-2",
             accountInfo: "",
             cardholderName: "Michael Chen",
-            cardNumber: "4532 •••• •••• ••99",
+            cardNumber: "4532 •••• •••• 7499",
             assignedLimit: 2500.00,
             availableLimit: 2100.00,
           },
@@ -9362,7 +9350,7 @@ const data: OrganizationAccount[] = [
     id: "4",
     accountInfo: "",
     cardholderName: "John Anderson",
-    cardNumber: "6011 •••• •••• ••43",
+    cardNumber: "6011 •••• •••• 7443",
     assignedLimit: 5000.00,
     availableLimit: 4250.00,
   },
@@ -9370,7 +9358,7 @@ const data: OrganizationAccount[] = [
     id: "5",
     accountInfo: "",
     cardholderName: "Emma Wilson",
-    cardNumber: "3782 •••• •••• ••67",
+    cardNumber: "3782 •••• •••• 7467",
     assignedLimit: 3000.00,
     availableLimit: 2900.00,
   },
@@ -9426,7 +9414,7 @@ const columns: ColumnDef<OrganizationAccount>[] = [
     cell: ({ row }) => {
       const value = row.getValue("cardNumber") as string;
       if (!value) return null;
-      return <div className="font-mono">{value}</div>;
+      return <div className="font-mono tabular-nums">{value}</div>;
     },
   },
   {
@@ -9472,7 +9460,7 @@ export default function NestedRowsDemo() {
 
   return (
     <div className="w-full">
-      <div className="rounded-md border overflow-hidden">
+      <div className="rounded-md border overflow-x-auto">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map(headerGroup => (
@@ -9525,7 +9513,7 @@ const nestedRowsExpandedData: OrganizationAccount[] = [
     id: "1",
     accountInfo: "Community Bank of the Chesapeake",
     cardholderName: "Community Bank of the Chesapeake",
-    cardNumber: "9534 •••• •••• ••84",
+    cardNumber: "9534 •••• •••• 7484",
     assignedLimit: 250000.0,
     availableLimit: 199605.0,
     subRows: [
@@ -9551,7 +9539,7 @@ const nestedRowsExpandedData: OrganizationAccount[] = [
     id: "2",
     accountInfo: "First National Bank",
     cardholderName: "First National Bank",
-    cardNumber: "8765 •••• •••• ••21",
+    cardNumber: "8765 •••• •••• 7421",
     assignedLimit: 150000.0,
     availableLimit: 145000.0,
     subRows: [
@@ -9559,7 +9547,7 @@ const nestedRowsExpandedData: OrganizationAccount[] = [
         id: "2-1",
         accountInfo: "",
         cardholderName: "John Anderson",
-        cardNumber: "8765 •••• •••• ••21",
+        cardNumber: "8765 •••• •••• 7421",
         assignedLimit: 5000.0,
         availableLimit: 4250.0,
       },
@@ -9567,7 +9555,7 @@ const nestedRowsExpandedData: OrganizationAccount[] = [
         id: "2-2",
         accountInfo: "",
         cardholderName: "Emma Wilson",
-        cardNumber: "8765 •••• •••• ••21",
+        cardNumber: "8765 •••• •••• 7421",
         assignedLimit: 3000.0,
         availableLimit: 2900.0,
       },
@@ -9577,7 +9565,7 @@ const nestedRowsExpandedData: OrganizationAccount[] = [
     id: "3",
     accountInfo: "Tech Startup Inc",
     cardholderName: "Tech Startup Inc",
-    cardNumber: "4532 •••• •••• ••99",
+    cardNumber: "4532 •••• •••• 7499",
     assignedLimit: 75000.0,
     availableLimit: 68500.0,
     subRows: [
@@ -9585,7 +9573,7 @@ const nestedRowsExpandedData: OrganizationAccount[] = [
         id: "3-1",
         accountInfo: "",
         cardholderName: "Sarah Johnson",
-        cardNumber: "4532 •••• •••• ••99",
+        cardNumber: "4532 •••• •••• 7499",
         assignedLimit: 2500.0,
         availableLimit: 1800.0,
       },
@@ -9593,7 +9581,7 @@ const nestedRowsExpandedData: OrganizationAccount[] = [
         id: "3-2",
         accountInfo: "",
         cardholderName: "Michael Chen",
-        cardNumber: "4532 •••• •••• ••99",
+        cardNumber: "4532 •••• •••• 7499",
         assignedLimit: 2500.0,
         availableLimit: 2100.0,
       },
@@ -9636,7 +9624,7 @@ const nestedRowsExpandedColumns: ColumnDef<OrganizationAccount>[] = [
     cell: ({ row }) => {
       const value = row.getValue("cardNumber") as string;
       if (!value) return null;
-      return <div className="font-mono">{value}</div>;
+      return <div className="font-mono tabular-nums">{value}</div>;
     },
   },
   {
@@ -9680,7 +9668,7 @@ export const NestedRowsExpanded: Story = {
 
     return (
       <div className="w-full space-y-4">
-        <div className="rounded-md border overflow-hidden">
+        <div className="rounded-md border overflow-x-auto">
           <Table>
             <TableHeader>
               {table.getHeaderGroups().map((headerGroup) => (
@@ -9773,7 +9761,7 @@ const data: OrganizationAccount[] = [
     id: "1",
     accountInfo: "Community Bank of the Chesapeake",
     cardholderName: "Community Bank of the Chesapeake",
-    cardNumber: "9534 •••• •••• ••84",
+    cardNumber: "9534 •••• •••• 7484",
     assignedLimit: 250000.00,
     availableLimit: 199605.00,
     subRows: [
@@ -9799,7 +9787,7 @@ const data: OrganizationAccount[] = [
     id: "2",
     accountInfo: "First National Bank",
     cardholderName: "First National Bank",
-    cardNumber: "8765 •••• •••• ••21",
+    cardNumber: "8765 •••• •••• 7421",
     assignedLimit: 150000.00,
     availableLimit: 145000.00,
     subRows: [
@@ -9807,7 +9795,7 @@ const data: OrganizationAccount[] = [
         id: "2-1",
         accountInfo: "",
         cardholderName: "John Anderson",
-        cardNumber: "8765 •••• •••• ••21",
+        cardNumber: "8765 •••• •••• 7421",
         assignedLimit: 5000.00,
         availableLimit: 4250.00,
       },
@@ -9815,7 +9803,7 @@ const data: OrganizationAccount[] = [
         id: "2-2",
         accountInfo: "",
         cardholderName: "Emma Wilson",
-        cardNumber: "8765 •••• •••• ••21",
+        cardNumber: "8765 •••• •••• 7421",
         assignedLimit: 3000.00,
         availableLimit: 2900.00,
       },
@@ -9825,7 +9813,7 @@ const data: OrganizationAccount[] = [
     id: "3",
     accountInfo: "Tech Startup Inc",
     cardholderName: "Tech Startup Inc",
-    cardNumber: "4532 •••• •••• ••99",
+    cardNumber: "4532 •••• •••• 7499",
     assignedLimit: 75000.00,
     availableLimit: 68500.00,
     subRows: [
@@ -9833,7 +9821,7 @@ const data: OrganizationAccount[] = [
         id: "3-1",
         accountInfo: "",
         cardholderName: "Sarah Johnson",
-        cardNumber: "4532 •••• •••• ••99",
+        cardNumber: "4532 •••• •••• 7499",
         assignedLimit: 2500.00,
         availableLimit: 1800.00,
       },
@@ -9841,7 +9829,7 @@ const data: OrganizationAccount[] = [
         id: "3-2",
         accountInfo: "",
         cardholderName: "Michael Chen",
-        cardNumber: "4532 •••• •••• ••99",
+        cardNumber: "4532 •••• •••• 7499",
         assignedLimit: 2500.00,
         availableLimit: 2100.00,
       },
@@ -9884,7 +9872,7 @@ const columns: ColumnDef<OrganizationAccount>[] = [
     cell: ({ row }) => {
       const value = row.getValue("cardNumber") as string;
       if (!value) return null;
-      return <div className="font-mono">{value}</div>;
+      return <div className="font-mono tabular-nums">{value}</div>;
     },
   },
   {
@@ -9927,7 +9915,7 @@ export default function NestedRowsExpandedDemo() {
 
   return (
     <div className="w-full">
-      <div className="rounded-md border overflow-hidden">
+      <div className="rounded-md border overflow-x-auto">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map(headerGroup => (
@@ -11383,13 +11371,13 @@ const DataTableWithDualHeadersDemo = () => {
             </TableRow>
             {/* Second header row - Individual column headers */}
             <TableRow>
-              <TableHead className="border-b-2">Value</TableHead>
+              <TableHead className="border-b-2 border-r">Value</TableHead>
               <TableHead className="border-b-2 border-r">Unit</TableHead>
-              <TableHead className="border-b-2">Value</TableHead>
-              <TableHead className="border-b-2">Min. Value</TableHead>
-              <TableHead className="border-b-2">Max. Value</TableHead>
+              <TableHead className="border-b-2 border-r">Value</TableHead>
+              <TableHead className="border-b-2 border-r">Min. Value</TableHead>
+              <TableHead className="border-b-2 border-r">Max. Value</TableHead>
               <TableHead className="border-b-2 border-r">% Extra</TableHead>
-              <TableHead className="border-b-2">Alerts</TableHead>
+              <TableHead className="border-b-2 border-r">Alerts</TableHead>
               <TableHead className="border-b-2 border-r">
                 Fraud Center
               </TableHead>
@@ -11406,17 +11394,17 @@ const DataTableWithDualHeadersDemo = () => {
                   <TableCell className="border-r">
                     {row.getValue("services")}
                   </TableCell>
-                  <TableCell>{row.getValue("unitsValue")}</TableCell>
+                  <TableCell className="border-r">{row.getValue("unitsValue")}</TableCell>
                   <TableCell className="border-r">
                     {row.getValue("unitsUnit")}
                   </TableCell>
-                  <TableCell>{row.getValue("valuesValue")}</TableCell>
-                  <TableCell>{row.getValue("valuesMinValue")}</TableCell>
-                  <TableCell>{row.getValue("valuesMaxValue")}</TableCell>
+                  <TableCell className="border-r">{row.getValue("valuesValue")}</TableCell>
+                  <TableCell className="border-r">{row.getValue("valuesMinValue")}</TableCell>
+                  <TableCell className="border-r">{row.getValue("valuesMaxValue")}</TableCell>
                   <TableCell className="border-r">
                     {row.getValue("valuesExtraPercent")}
                   </TableCell>
-                  <TableCell>
+                  <TableCell className="border-r">
                     <span
                       className={
                         row.getValue("alertsAlerts") === "Active"
@@ -11864,7 +11852,7 @@ const nestedTableColumns: ColumnDef<MemberData>[] = [
   {
     accessorKey: "ssn",
     header: "SSN",
-    cell: ({ row }) => <div className="font-mono">{row.getValue("ssn")}</div>,
+    cell: ({ row }) => <div className="font-mono tabular-nums">{row.getValue("ssn")}</div>,
   },
   {
     accessorKey: "numberOfCards",
@@ -11900,7 +11888,7 @@ const DataTableWithNestedTableDemo = () => {
           </h3>
         </div>
       </div>
-      <div className="rounded-md border overflow-hidden">
+      <div className="rounded-md border overflow-x-auto">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
@@ -11942,7 +11930,7 @@ const DataTableWithNestedTableDemo = () => {
                         className="p-0 bg-blue-50/50"
                       >
                         <div className="p-4">
-                          <div className="rounded-md border overflow-hidden">
+                          <div className="rounded-md border overflow-x-auto">
                             <Table>
                               <TableHeader>
                                 <TableRow className="border-b">

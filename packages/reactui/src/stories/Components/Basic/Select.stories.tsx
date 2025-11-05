@@ -13,7 +13,7 @@ import { Label } from "../../../components/ui/label";
 import { Button } from "../../../components/ui/Button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../../../components/ui/card";
 import { Badge } from "../../../components/ui/badge";
-import {Select} from "../../../components/extended/select-base";
+import {Select} from "../../../components/ui/select";
 
 interface SelectPlaygroundProps {
   placeholder: string;
@@ -25,8 +25,6 @@ interface SelectPlaygroundProps {
   position: 'item-aligned' | 'popper';
   align: 'start' | 'center' | 'end';
   size: 'sm' | 'default' | 'lg';
-  state: 'normal' | 'error' | 'success';
-  errorMessage?: string;
 }
 
 const meta: Meta<SelectPlaygroundProps> = {
@@ -105,19 +103,6 @@ const meta: Meta<SelectPlaygroundProps> = {
       name: 'Size',
       defaultValue: 'default',
     },
-    state: {
-      control: { type: 'select' },
-      options: ['normal', 'error', 'success'],
-      description: 'Visual state of the select',
-      name: 'State',
-      defaultValue: 'normal',
-    },
-    errorMessage: {
-      control: 'text',
-      description: 'Error message to display (automatically sets state to error)',
-      name: 'Error Message',
-      defaultValue: '',
-    },
   },
   args: {
     placeholder: 'Select an option...',
@@ -129,8 +114,6 @@ const meta: Meta<SelectPlaygroundProps> = {
     position: 'popper',
     align: 'center',
     size: 'default',
-    state: 'normal',
-    errorMessage: '',
   },
 };
 
@@ -140,16 +123,23 @@ type Story = StoryObj<typeof meta>;
 export const Playground: Story = {
   render: (args) => {
     const [value, setValue] = React.useState(args.defaultValue);
+    const triggerRef = React.useRef<HTMLButtonElement>(null);
 
     React.useEffect(() => {
       setValue(args.defaultValue);
     }, [args.defaultValue]);
 
+    React.useEffect(() => {
+      // Focus on mount
+      if (triggerRef.current) {
+        triggerRef.current.focus();
+      }
+    }, []);
+
     return (
       <div className="w-80 space-y-4">
         <div className="text-sm text-muted-foreground space-y-1">
           <p>Position: {args.position} | Align: {args.align} | Size: {args.size}</p>
-          <p>State: {args.errorMessage ? 'error' : args.state}</p>
           <p>States: {[
             args.disabled && 'disabled',
             args.required && 'required',
@@ -170,11 +160,8 @@ export const Playground: Story = {
             onValueChange={setValue}
             disabled={args.disabled}
             defaultValue={args.defaultValue}
-            size={args.size}
-            state={args.state}
-            error={args.errorMessage}
           >
-            <SelectTrigger id="playground-select" className="w-full">
+            <SelectTrigger ref={triggerRef} id="playground-select" className="w-full" size={args.size}>
               <SelectValue placeholder={args.placeholder} />
             </SelectTrigger>
             <SelectContent position={args.position} align={args.align}>
@@ -278,38 +265,12 @@ export const States: Story = {
           </SelectContent>
         </Select>
       </div>
-
-      <div className="space-y-2">
-        <Label className="text-sm">Error State</Label>
-        <Select state="error" error="This field is required">
-          <SelectTrigger className="w-[180px]">
-            <SelectValue placeholder="Error state" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="error1">Option 1</SelectItem>
-            <SelectItem value="error2">Option 2</SelectItem>
-          </SelectContent>
-        </Select>
-      </div>
-
-      <div className="space-y-2">
-        <Label className="text-sm">Success State</Label>
-        <Select state="success" defaultValue="success1">
-          <SelectTrigger className="w-[180px]">
-            <SelectValue placeholder="Success state" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="success1">Valid Option</SelectItem>
-            <SelectItem value="success2">Another Option</SelectItem>
-          </SelectContent>
-        </Select>
-      </div>
     </div>
   ),
   parameters: {
     docs: {
       description: {
-        story: 'Select components in different states: normal, disabled, with default value, disabled items, error, and success states.'
+        story: 'Select components in different states: normal, disabled, with default value, and with disabled items.'
       }
     }
   }
@@ -320,8 +281,8 @@ export const Sizes: Story = {
     <div className="space-y-6">
       <div className="space-y-2">
         <Label className="text-sm">Small Size</Label>
-        <Select size="sm">
-          <SelectTrigger className="w-[240px]">
+        <Select>
+          <SelectTrigger className="w-[240px]" size="sm">
             <SelectValue placeholder="Small select (h-8)" />
           </SelectTrigger>
           <SelectContent>
@@ -337,8 +298,8 @@ export const Sizes: Story = {
 
       <div className="space-y-2">
         <Label className="text-sm">Default Size</Label>
-        <Select size="default">
-          <SelectTrigger className="w-[240px]">
+        <Select>
+          <SelectTrigger className="w-[240px]" size="default">
             <SelectValue placeholder="Default select (h-9)" />
           </SelectTrigger>
           <SelectContent>
@@ -354,8 +315,8 @@ export const Sizes: Story = {
 
       <div className="space-y-2">
         <Label className="text-sm">Large Size</Label>
-        <Select size="lg">
-          <SelectTrigger className="w-[240px]">
+        <Select>
+          <SelectTrigger className="w-[240px]" size="default">
             <SelectValue placeholder="Large select (h-11)" />
           </SelectTrigger>
           <SelectContent>

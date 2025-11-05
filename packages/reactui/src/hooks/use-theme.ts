@@ -1,3 +1,4 @@
+"use client";
 import * as React from "react";
 const tokens = require("@c4/design-tokens/tokens.js");
 
@@ -11,15 +12,18 @@ const STORAGE_KEY = "theme";
  * For use without ThemeProvider - provides basic theme management
  */
 export function useStandaloneTheme() {
-    const [theme, setThemeState] = React.useState<Theme>("light");
-    const [mounted, setMounted] = React.useState(false);
-    const systemTheme = useSystemTheme();
-
-    // Get system theme with high contrast support
     const getSystemTheme = React.useCallback((): ResolvedTheme => {
-        if (typeof window === "undefined") return "light";
+        if (typeof window === 'undefined') {
+            return "light";
+        }
+        if (localStorage.getItem(STORAGE_KEY) as ResolvedTheme) {
+            return localStorage.getItem(STORAGE_KEY) as ResolvedTheme;
+        }
         return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
     }, []);
+    const [theme, setThemeState] = React.useState<Theme>(getSystemTheme());
+    const [mounted, setMounted] = React.useState(false);
+    const systemTheme = useSystemTheme();
 
     // Resolve theme based on current theme and system preference
     const resolvedTheme: ResolvedTheme = React.useMemo(() => {
@@ -39,6 +43,7 @@ export function useStandaloneTheme() {
 
             const root = document.documentElement;
             root.setAttribute("data-theme", newResolvedTheme);
+            localStorage.setItem(STORAGE_KEY, newResolvedTheme);
 
             // Remove all theme classes
             Object.keys(tokens).forEach((themeKey) => {
@@ -100,7 +105,7 @@ export function useStandaloneTheme() {
 
     // light cycle theme
     const lightCycleTheme = React.useCallback(() => {
-        const availableThemes: Theme[] = ["light", "dark", "system"];
+        const availableThemes: Theme[] = ["light", "dark"];
         const currentIndex = availableThemes.indexOf(theme);
         const nextIndex = (currentIndex + 1) % availableThemes.length;
         setTheme(availableThemes[nextIndex]);
@@ -108,7 +113,7 @@ export function useStandaloneTheme() {
 
     // contrast cycle theme
     const contrastCycleTheme = React.useCallback(() => {
-        const availableThemes: Theme[] = ["highContrast", "highContrastDark", "systemContrast"];
+        const availableThemes: Theme[] = ["highContrast", "highContrastDark"];
         const currentIndex = availableThemes.indexOf(theme);
         const nextIndex = (currentIndex + 1) % availableThemes.length;
         setTheme(availableThemes[nextIndex]);
@@ -120,7 +125,7 @@ export function useStandaloneTheme() {
             setMounted(true);
 
             // Get stored theme or use default
-            let storedTheme: Theme = "light";
+            let storedTheme: Theme = getSystemTheme() || "light";
             try {
                 const stored = localStorage.getItem(STORAGE_KEY);
                 if (stored && tokens[stored]) {

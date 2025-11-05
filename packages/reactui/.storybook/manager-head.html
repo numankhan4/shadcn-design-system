@@ -1,0 +1,482 @@
+<style>
+
+  /* Import Inter font */
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+  /* Override ALL Storybook fonts with maximum specificity */
+  *,
+  *::before,
+  *::after,
+  body,
+  html,
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  p,
+  span,
+  div,
+  [class*="css-"],
+  .sbdocs,
+  .sbdocs *,
+  .sb-show-main,
+  .sb-show-main * {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+  }
+
+  /* Target specific Storybook UI elements */
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    /* font-size: 16px !important; */
+  }
+  /* Hide default component icons */
+  [data-nodetype="component"] svg[type="component"] {
+    display: none !important;
+  }
+
+  /* Add custom icons using emojis - using ::after to place after chevron */
+  [data-nodetype="component"] button {
+    display: flex;
+    align-items: center;
+  }
+
+  [data-nodetype="component"] button > div:first-child::after {
+    content: '📦'; /* Default component icon */
+    font-size: 14px;
+    margin-left: 4px;
+    margin-right: 4px;
+    display: inline-block;
+  }
+
+  /* Specific component icons */
+  [data-item-id*="accordion"] button > div:first-child::after {
+    content: '📂';
+  }
+
+  [data-item-id*="alert"] button > div:first-child::after {
+    content: '🔔';
+  }
+
+  [data-item-id*="avatar"] button > div:first-child::after {
+    content: '🖼️';
+  }
+
+  [data-item-id*="badge"] button > div:first-child::after {
+    content: '🏷️';
+  }
+
+  [data-item-id*="breadcrumb"] button > div:first-child::after {
+    content: '🍞';
+  }
+
+  [data-item-id*="button"] button > div:first-child::after {
+    content: '🔘';
+  }
+
+  [data-item-id*="card"] button > div:first-child::after {
+    content: '🃏';
+  }
+
+  [data-item-id*="checkbox"] button > div:first-child::after {
+    content: '☑️';
+  }
+
+  [data-item-id*="combobox"] button > div:first-child::after {
+    content: '🔍';
+  }
+
+  [data-item-id*="dialog"] button > div:first-child::after {
+    content: '💬';
+  }
+
+  [data-item-id*="input"] button > div:first-child::after {
+    content: '📝';
+  }
+
+  [data-item-id*="form"] button > div:first-child::after {
+    content: '📋';
+  }
+
+  [data-item-id*="hover-card"] button > div:first-child::after {
+    content: '🃏';
+  }
+
+  [data-item-id*="kbd"] button > div:first-child::after {
+    content: '⌨️';
+  }
+
+  [data-item-id*="menubar"] button > div:first-child::after,
+  [data-item-id*="menu"] button > div:first-child::after {
+    content: '🍔';
+  }
+
+  [data-item-id*="navigation"] button > div:first-child::after {
+    content: '🧭';
+  }
+
+  [data-item-id*="pagination"] button > div:first-child::after {
+    content: '⬅️';
+  }
+
+  [data-item-id*="popover"] button > div:first-child::after {
+    content: '🎯';
+  }
+
+  [data-item-id*="progress"] button > div:first-child::after {
+    content: '🔄';
+  }
+
+  [data-item-id*="radiogroup"] button > div:first-child::after,
+  [data-item-id*="radio-group"] button > div:first-child::after {
+    content: '🔘';
+  }
+
+  [data-item-id*="scrollarea"] button > div:first-child::after,
+  [data-item-id*="scroll-area"] button > div:first-child::after {
+    content: '📜';
+  }
+
+  [data-item-id*="select"] button > div:first-child::after {
+    content: '🔽';
+  }
+
+  [data-item-id*="separator"] button > div:first-child::after {
+    content: '🔲';
+  }
+
+  [data-item-id*="sidebar"] button > div:first-child::after {
+    content: '📱';
+  }
+
+  [data-item-id*="skeleton"] button > div:first-child::after {
+    content: '🎭';
+  }
+
+  [data-item-id*="slider"] button > div:first-child::after {
+    content: '🎚️';
+  }
+
+  [data-item-id*="spinner"] button > div:first-child::after {
+    content: '⏳';
+  }
+
+  [data-item-id*="switch"] button > div:first-child::after {
+    content: '🔄';
+  }
+
+  [data-item-id*="table"] button > div:first-child::after {
+    content: '📊';
+  }
+
+  [data-item-id*="datatable"] button > div:first-child::after,
+  [data-item-id*="data-table"] button > div:first-child::after {
+    content: '📊';
+  }
+
+  [data-item-id*="tabs"] button > div:first-child::after {
+    content: '📑';
+  }
+
+  [data-item-id*="textarea"] button > div:first-child::after {
+    content: '📄';
+  }
+
+  [data-item-id*="toast"] button > div:first-child::after {
+    content: '⚠️';
+  }
+
+  [data-item-id*="toggle"] button > div:first-child::after {
+    content: '🔘';
+  }
+
+  [data-item-id*="tooltip"] button > div:first-child::after {
+    content: 'ℹ️';
+  }
+
+  [data-item-id*="calendar"] button > div:first-child::after {
+    content: '📅';
+  }
+
+  [data-item-id*="datepicker"] button > div:first-child::after,
+  [data-item-id*="date-picker"] button > div:first-child::after {
+    content: '📅';
+  }
+
+  [data-item-id*="multistep"] button > div:first-child::after,
+  [data-item-id*="multi-step"] button > div:first-child::after {
+    content: '🪜';
+  }
+
+  [data-item-id*="sheet"] button > div:first-child::after {
+    content: '🪟';
+  }
+
+  [data-item-id*="drawer"] button > div:first-child::after {
+    content: '🎪';
+  }
+
+  [data-item-id*="collapsible"] button > div:first-child::after {
+    content: '📂';
+  }
+
+  [data-item-id*="command"] button > div:first-child::after {
+    content: '⌘';
+  }
+
+  [data-item-id*="context-menu"] button > div:first-child::after {
+    content: '📋';
+  }
+
+  [data-item-id*="dropdown"] button > div:first-child::after {
+    content: '🔽';
+  }
+
+  [data-item-id*="label"] button > div:first-child::after {
+    content: '🏷️';
+  }
+
+  /* Theme-aware background colors for Storybook UI */
+  [data-theme="dark"] .sb-show-main,
+  [data-theme="dark"] body {
+    background-color: hsl(222.2, 84%, 4.9%) !important;
+    color: hsl(210, 40%, 98%) !important;
+  }
+
+  [data-theme="highContrastDark"] .sb-show-main,
+  [data-theme="highContrastDark"] body {
+    background-color: hsl(0, 0%, 0%) !important;
+    color: hsl(0, 0%, 100%) !important;
+  }
+
+  /* Storybook sidebar theme */
+  [data-theme="dark"] nav,
+  [data-theme="dark"] [role="navigation"] {
+    background-color: hsl(222.2, 84%, 4.9%) !important;
+  }
+
+  [data-theme="highContrastDark"] nav,
+  [data-theme="highContrastDark"] [role="navigation"] {
+    background-color: hsl(0, 0%, 0%) !important;
+  }
+
+  /* Storybook toolbar theme */
+  [data-theme="dark"] [role="toolbar"],
+  [data-theme="dark"] header {
+    background-color: hsl(217.2, 32.6%, 17.5%) !important;
+    border-color: hsl(217.2, 32.6%, 27.5%) !important;
+  }
+
+  [data-theme="highContrastDark"] [role="toolbar"],
+  [data-theme="highContrastDark"] header {
+    background-color: hsl(0, 0%, 10%) !important;
+    border-color: hsl(0, 0%, 100%) !important;
+  }
+
+  /* Docs page container background */
+  [data-theme="dark"] .sbdocs,
+  [data-theme="dark"] .docs-story,
+  [data-theme="dark"] .sb-main-padded {
+    background-color: hsl(222.2, 84%, 4.9%) !important;
+    color: hsl(210, 40%, 98%) !important;
+  }
+
+  [data-theme="highContrastDark"] .sbdocs,
+  [data-theme="highContrastDark"] .docs-story,
+  [data-theme="highContrastDark"] .sb-main-padded {
+    background-color: hsl(0, 0%, 0%) !important;
+    color: hsl(0, 0%, 100%) !important;
+  }
+
+  /* Override dynamic Storybook CSS classes for centered layout */
+  [data-theme="dark"] [class*="css-"] {
+    background: hsl(222.2, 84%, 4.9%) !important;
+    color: hsl(210, 40%, 98%) !important;
+  }
+
+  /* Apply dark theme to all common HTML elements */
+  [data-theme="dark"] div,
+  [data-theme="dark"] section,
+  [data-theme="dark"] article,
+  [data-theme="dark"] aside,
+  [data-theme="dark"] header,
+  [data-theme="dark"] footer,
+  [data-theme="dark"] main,
+  [data-theme="dark"] td,
+  [data-theme="dark"] th,
+  [data-theme="dark"] table,
+  [data-theme="dark"] pre,
+  [data-theme="dark"] code {
+    background: hsl(222.2, 84%, 4.9%) !important;
+    color: hsl(210, 40%, 98%) !important;
+  }
+
+  [data-theme="highContrastDark"] [class*="css-"] {
+    background: hsl(0, 0%, 0%) !important;
+    color: hsl(0, 0%, 100%) !important;
+  }
+
+  /* Apply high contrast dark theme to all common HTML elements */
+  [data-theme="highContrastDark"] div,
+  [data-theme="highContrastDark"] section,
+  [data-theme="highContrastDark"] article,
+  [data-theme="highContrastDark"] aside,
+  [data-theme="highContrastDark"] header,
+  [data-theme="highContrastDark"] footer,
+  [data-theme="highContrastDark"] main,
+  [data-theme="highContrastDark"] td,
+  [data-theme="highContrastDark"] th,
+  [data-theme="highContrastDark"] table,
+  [data-theme="highContrastDark"] pre,
+  [data-theme="highContrastDark"] code,
+    [data-theme="dark"] li,
+  [data-theme="dark"] ul,
+  [data-theme="dark"] ol,
+  [data-theme="dark"] p,
+  /* [data-theme="dark"] span, */
+  [data-theme="dark"] h1,
+  [data-theme="dark"] h2, 
+  [data-theme="dark"] h3,
+  [data-theme="dark"] h4,
+  [data-theme="dark"] h5,
+  [data-theme="dark"] h6,
+  [data-theme="dark"] a,
+  [data-theme="dark"] svg {
+    background: hsl(0, 0%, 0%) !important;
+    color: hsl(0, 0%, 100%) !important;
+  }
+
+  /* Specifically target the centered container and story preview boxes */
+  /* [data-theme="dark"] [class*="css-"][style*="justify-content: center"],
+  [data-theme="dark"] [class*="css-"][style*="min-height: 100vh"] {
+    background-color: hsl(222.2, 84%, 4.9%) !important;
+  } */
+
+  [data-theme="highContrastDark"] [class*="css-"][style*="justify-content: center"],
+  [data-theme="highContrastDark"] [class*="css-"][style*="min-height: 100vh"] {
+    background-color: hsl(0, 0%, 0%) !important;
+  }
+
+  /* Story preview container (canvas box) */
+  /* [data-theme="dark"] [class*="css-"][style*="position: relative"][style*="overflow: hidden"] {
+    background-color: hsl(222.2, 84%, 4.9%) !important;
+    border-color: hsl(217.2, 32.6%, 27.5%) !important;
+    box-shadow: rgba(255, 255, 255, 0.1) 0px 1px 3px 0px !important;
+  } */
+
+  [data-theme="highContrastDark"] [class*="css-"][style*="position: relative"][style*="overflow: hidden"] {
+    background-color: hsl(0, 0%, 0%) !important;
+    border-color: hsl(0, 0%, 100%) !important;
+    box-shadow: rgba(255, 255, 255, 0.2) 0px 1px 3px 0px !important;
+  }
+</style>
+
+<script>
+  (function() {
+    // Only run in browser environment
+    if (typeof window === 'undefined' || typeof document === 'undefined') return;
+    
+    // Listen for theme changes from preview iframe
+    window.addEventListener('message', function(event) {
+      if (event.data && event.data.type === 'STORYBOOK_THEME_CHANGE') {
+        const theme = event.data.theme;
+        const textSize = event.data.textSize;
+        
+        // Apply to manager frame
+        document.documentElement.setAttribute('data-theme', theme);
+        if (textSize) {
+          document.documentElement.style.fontSize = textSize + 'px';
+        }
+        
+        if (theme === 'dark' || theme === 'highContrastDark') {
+          document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+        }
+        
+        // Also apply to preview iframe
+        const previewIframe = document.querySelector('#storybook-preview-iframe');
+        if (previewIframe && previewIframe.contentDocument) {
+          try {
+            previewIframe.contentDocument.documentElement.setAttribute('data-theme', theme);
+            if (textSize) {
+              previewIframe.contentDocument.documentElement.style.fontSize = textSize + 'px';
+            }
+            
+            if (theme === 'dark' || theme === 'highContrastDark') {
+              previewIframe.contentDocument.documentElement.classList.add('dark');
+            } else {
+              previewIframe.contentDocument.documentElement.classList.remove('dark');
+            }
+          } catch (e) {
+            // Cross-origin restriction
+          }
+        }
+      }
+    });
+
+    // Monitor Storybook's global state for theme changes
+    // This ensures theme applies even on docs-only pages
+    function monitorThemeChanges() {
+      try {
+        // Wait for Storybook API to be available
+        const checkAPI = setInterval(function() {
+          if (window.__STORYBOOK_ADDONS_CHANNEL__) {
+            const channel = window.__STORYBOOK_ADDONS_CHANNEL__;
+            
+            // Listen for global updates (toolbar changes)
+            channel.on('globalsUpdated', function(data) {
+              const globals = data.globals;
+              if (globals && globals.theme) {
+                const theme = globals.theme;
+                const textSize = globals.textSize || '16';
+                
+                // Apply to manager
+                document.documentElement.setAttribute('data-theme', theme);
+                document.documentElement.style.fontSize = textSize + 'px';
+                
+                if (theme === 'dark' || theme === 'highContrastDark') {
+                  document.documentElement.classList.add('dark');
+                } else {
+                  document.documentElement.classList.remove('dark');
+                }
+                
+                // Apply to preview iframe
+                const previewIframe = document.querySelector('#storybook-preview-iframe');
+                if (previewIframe && previewIframe.contentDocument) {
+                  try {
+                    previewIframe.contentDocument.documentElement.setAttribute('data-theme', theme);
+                    previewIframe.contentDocument.documentElement.style.fontSize = textSize + 'px';
+                    
+                    if (theme === 'dark' || theme === 'highContrastDark') {
+                      previewIframe.contentDocument.documentElement.classList.add('dark');
+                    } else {
+                      previewIframe.contentDocument.documentElement.classList.remove('dark');
+                    }
+                  } catch (e) {
+                    // Cross-origin restriction
+                  }
+                }
+              }
+            });
+            
+            clearInterval(checkAPI);
+          }
+        }, 100);
+        
+        // Stop checking after 10 seconds
+        setTimeout(function() { clearInterval(checkAPI); }, 10000);
+      } catch (e) {
+        // Failed to monitor theme changes
+      }
+    }
+
+    // Start monitoring when page loads
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', monitorThemeChanges);
+    } else {
+      monitorThemeChanges();
+    }
+  })();
+</script>

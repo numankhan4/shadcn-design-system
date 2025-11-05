@@ -164,7 +164,19 @@ export const Default: Story = {
     docs: {
       description: {
         story: 'The default avatar with image and fallback initials.'
-      }
+      },
+      source: {
+        code: `import { Avatar, AvatarFallback, AvatarImage } from "../../../components/ui/avatar";
+
+export default function DefaultAvatar() {
+  return (
+    <Avatar>
+      <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" />
+      <AvatarFallback>CN</AvatarFallback>
+    </Avatar>
+  );
+}`,
+      },
     }
   }
 };
@@ -181,7 +193,19 @@ export const WithFallback: Story = {
     docs: {
       description: {
         story: 'Avatar showing fallback when image fails to load.'
-      }
+      },
+      source: {
+        code: `import { Avatar, AvatarFallback, AvatarImage } from "../../../components/ui/avatar";
+
+export default function AvatarWithFallback() {
+  return (
+    <Avatar>
+      <AvatarImage src="https://broken-link-example.com/avatar.jpg" alt="Broken Image" />
+      <AvatarFallback>AB</AvatarFallback>
+    </Avatar>
+  );
+}`,
+      },
     }
   }
 };
@@ -231,7 +255,52 @@ export const Sizes: Story = {
     docs: {
       description: {
         story: 'Different avatar sizes from extra small to extra large.'
-      }
+      },
+      source: {
+        code: `import { Avatar, AvatarFallback, AvatarImage } from "../../../components/ui/avatar";
+
+export default function AvatarSizes() {
+  return (
+    <div className="flex items-center gap-4">
+      <div className="text-center">
+        <Avatar className="h-5 w-5">
+          <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" />
+          <AvatarFallback className="text-xs">XS</AvatarFallback>
+        </Avatar>
+        <p className="text-xs mt-1">Extra Small</p>
+      </div>
+      <div className="text-center">
+        <Avatar className="h-8 w-8">
+          <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" />
+          <AvatarFallback className="text-xs">S</AvatarFallback>
+        </Avatar>
+        <p className="text-xs mt-1">Small</p>
+      </div>
+      <div className="text-center">
+        <Avatar className="h-10 w-10">
+          <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" />
+          <AvatarFallback>M</AvatarFallback>
+        </Avatar>
+        <p className="text-xs mt-1">Medium</p>
+      </div>
+      <div className="text-center">
+        <Avatar className="h-12 w-12">
+          <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" />
+          <AvatarFallback>L</AvatarFallback>
+        </Avatar>
+        <p className="text-xs mt-1">Large</p>
+      </div>
+      <div className="text-center">
+        <Avatar className="h-20 w-20">
+          <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" />
+          <AvatarFallback className="text-lg">XL</AvatarFallback>
+        </Avatar>
+        <p className="text-xs mt-1">Extra Large</p>
+      </div>
+    </div>
+  );
+}`,
+      },
     }
   }
 };
@@ -297,7 +366,32 @@ export const AvatarGroup: Story = {
     docs: {
       description: {
         story: 'Overlapping avatar group showing multiple users.'
-      }
+      },
+      source: {
+        code: `import { Avatar, AvatarFallback, AvatarImage } from "../../../components/ui/avatar";
+
+export default function AvatarGroupDemo() {
+  return (
+    <div className="flex -space-x-2">
+      <Avatar className="border-2 border-background">
+        <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" />
+        <AvatarFallback>CN</AvatarFallback>
+      </Avatar>
+      <Avatar className="border-2 border-background">
+        <AvatarImage src="https://github.com/vercel.png" alt="@vercel" />
+        <AvatarFallback>VC</AvatarFallback>
+      </Avatar>
+      <Avatar className="border-2 border-background">
+        <AvatarImage src="https://github.com/nextjs.png" alt="@nextjs" />
+        <AvatarFallback>NJ</AvatarFallback>
+      </Avatar>
+      <Avatar className="border-2 border-background">
+        <AvatarFallback>+2</AvatarFallback>
+      </Avatar>
+    </div>
+  );
+}`,
+      },
     }
   }
 };
@@ -351,7 +445,56 @@ export const WithStatusIndicator: Story = {
     docs: {
       description: {
         story: 'Avatars with status indicators showing online, away, busy, and offline states.'
-      }
+      },
+      source: {
+        code: `import { Avatar, AvatarFallback, AvatarImage } from "../../../components/ui/avatar";
+
+export default function AvatarWithStatus() {
+  return (
+    <div className="flex items-start gap-6">
+      <div className="flex flex-col items-center gap-2">
+        <div className="relative">
+          <Avatar>
+            <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" />
+            <AvatarFallback>CN</AvatarFallback>
+          </Avatar>
+          <div className="absolute bottom-0 right-0 h-3 w-3 bg-green-500 rounded-full border-2 border-background" />
+        </div>
+        <p className="text-xs text-center">Online</p>
+      </div>
+      <div className="flex flex-col items-center gap-2">
+        <div className="relative">
+          <Avatar>
+            <AvatarImage src="https://github.com/vercel.png" alt="@vercel" />
+            <AvatarFallback>VC</AvatarFallback>
+          </Avatar>
+          <div className="absolute bottom-0 right-0 h-3 w-3 bg-yellow-500 rounded-full border-2 border-background" />
+        </div>
+        <p className="text-xs text-center">Away</p>
+      </div>
+      <div className="flex flex-col items-center gap-2">
+        <div className="relative">
+          <Avatar>
+            <AvatarImage src="https://github.com/nextjs.png" alt="@nextjs" />
+            <AvatarFallback>NJ</AvatarFallback>
+          </Avatar>
+          <div className="absolute bottom-0 right-0 h-3 w-3 bg-red-500 rounded-full border-2 border-background" />
+        </div>
+        <p className="text-xs text-center">Busy</p>
+      </div>
+      <div className="flex flex-col items-center gap-2">
+        <div className="relative">
+          <Avatar>
+            <AvatarFallback>OF</AvatarFallback>
+          </Avatar>
+          <div className="absolute bottom-0 right-0 h-3 w-3 bg-gray-400 rounded-full border-2 border-background" />
+        </div>
+        <p className="text-xs text-center">Offline</p>
+      </div>
+    </div>
+  );
+}`,
+      },
     }
   }
 };
