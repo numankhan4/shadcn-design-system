@@ -30,3 +30,8 @@ export type {MobileStepperProps} from "./multi-step/mobile-stepper";
 // Context
 export {useMultiStepContext} from "./multi-step/multi-step-context";
 export type {StepConfig, StepState} from "./multi-step/multi-step-context";
+
+export { default as ReactPhoneNumberInput } from "./phone-input/phone-input";
+export type { PhoneNumberInputProps } from "./phone-input/phone-input";
+export { CountrySelect } from "./phone-input/phone-input";
+export { Flag } from "./phone-input/phone-input";
