@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import * as React from "react";
 import { format } from "date-fns";
-import { Calendar as CalendarIcon, ChevronDown } from "@c4/shad-icons";
+import { Calendar as CalendarIcon, ChevronDown, Clock } from "@c4/shad-icons";
 import { cn } from "../../../utils/cn";
 import { Button } from "../../../components/ui/Button";
 import { Calendar } from "../../../components/ui/calendar";
@@ -125,7 +125,7 @@ export const WithIcon: Story = {
 						variant="outline"
 						className="w-full sm:w-[280px] justify-start text-left font-normal"
 					>
-						<CalendarIcon className="mr-2 h-4 w-4" />
+						<CalendarIcon />
 						{date ? format(date, "PPP") : <span className="text-muted-foreground">Pick a date</span>}
 					</Button>
 				</PopoverTrigger>
@@ -1389,58 +1389,77 @@ export const TimePicker: Story = {
 		const [time, setTime] = React.useState("10:30");
 
 		return (
-			<div className="flex flex-col gap-3">
-				<Label htmlFor="time" className="px-1">
-					Select Time
-				</Label>
-				<div className="flex items-center gap-2">
-					<Input
-						type="time"
-						id="time"
-						value={time}
-						onChange={(e) => setTime(e.target.value)}
-						className="w-[180px]"
-					/>
-					<div className="text-sm text-muted-foreground">
-						Selected: {time}
+			<Popover>
+				<PopoverTrigger asChild>
+					<Button
+						variant="outline"
+						className="w-[180px] justify-between text-left font-normal"
+					>
+						<span>{time}</span>
+						<Clock />
+					</Button>
+				</PopoverTrigger>
+				<PopoverContent className="w-auto p-4">
+					<div className="flex flex-col gap-3">
+						<Label htmlFor="time">Select Time</Label>
+						<Input
+							type="time"
+							id="time"
+							value={time}
+							onChange={(e) => setTime(e.target.value)}
+							className="w-[180px]"
+						/>
 					</div>
-				</div>
-			</div>
+				</PopoverContent>
+			</Popover>
 		);
 	},
 	parameters: {
 		docs: {
 			description: {
-				story: "Simple time picker using native HTML time input for hour and minute selection."
+				story: "Time picker with popover trigger button showing selected time."
 			},
 			source: {
 				code: `"use client"
 
 import * as React from "react"
+import { Clock } from "@c4/shad-icons"
+import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover"
 
 export function TimePicker() {
   const [time, setTime] = React.useState("10:30")
 
   return (
-    <div className="flex flex-col gap-3">
-      <Label htmlFor="time" className="px-1">
-        Select Time
-      </Label>
-      <div className="flex items-center gap-2">
-        <Input
-          type="time"
-          id="time"
-          value={time}
-          onChange={(e) => setTime(e.target.value)}
-          className="w-[180px]"
-        />
-        <div className="text-sm text-muted-foreground">
-          Selected: {time}
+    <Popover>
+      <PopoverTrigger asChild>
+        <Button
+          variant="outline"
+          className="w-[180px] justify-between text-left font-normal"
+        >
+          <span>{time}</span>
+          <Clock />
+        </Button>
+      </PopoverTrigger>
+      <PopoverContent className="w-auto p-4">
+        <div className="flex flex-col gap-3">
+          <Label htmlFor="time">Select Time</Label>
+          <Input
+            type="time"
+            id="time"
+            value={time}
+            onChange={(e) => setTime(e.target.value)}
+            className="w-[180px]"
+          />
         </div>
-      </div>
-    </div>
+      </PopoverContent>
+    </Popover>
   )
 }`
 			}
