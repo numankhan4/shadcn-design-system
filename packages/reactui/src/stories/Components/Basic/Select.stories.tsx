@@ -129,12 +129,15 @@ export const Playground: Story = {
       setValue(args.defaultValue);
     }, [args.defaultValue]);
 
-    React.useEffect(() => {
-      // Focus on mount
-      if (triggerRef.current) {
-        triggerRef.current.focus();
-      }
-    }, []);
+    const handleValueChange = (newValue: string) => {
+      setValue(newValue);
+      // Remove focus after selection
+      setTimeout(() => {
+        if (triggerRef.current) {
+          triggerRef.current.blur();
+        }
+      }, 0);
+    };
 
     return (
       <div className="w-80 space-y-4">
@@ -157,7 +160,7 @@ export const Playground: Story = {
 
           <Select
             value={value}
-            onValueChange={setValue}
+            onValueChange={handleValueChange}
             disabled={args.disabled}
             defaultValue={args.defaultValue}
           >
@@ -316,8 +319,8 @@ export const Sizes: Story = {
       <div className="space-y-2">
         <Label className="text-sm">Large Size</Label>
         <Select>
-          <SelectTrigger className="w-[240px]" size="default">
-            <SelectValue placeholder="Large select (h-11)" />
+          <SelectTrigger className="w-[240px] h-10" size="default">
+            <SelectValue placeholder="Large select (h-10)" />
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="lg1">Large Option 1</SelectItem>
@@ -326,7 +329,7 @@ export const Sizes: Story = {
           </SelectContent>
         </Select>
         <p className="text-xs text-muted-foreground">
-          Height: 44px (h-11) | Font: 16px (text-paragraph) | Radius: 10px (rounded-lg)
+          Height: 40px (h-10) | Font: 16px (text-paragraph) | Radius: 10px (rounded-lg)
         </p>
       </div>
     </div>
