@@ -357,12 +357,15 @@ export const PaginationCompactWithInput = React.forwardRef<
         return (
             <div
                 ref={ref}
-                className={`flex items-center justify-between gap-4 w-full ${className || ""}`}
+                className={`flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 w-full ${className || ""}`}
             >
                 {/* Rows per page */}
                 <div className="flex items-center gap-2">
-          <span className="text-sm text-muted-foreground whitespace-nowrap">
+          <span className="text-sm text-muted-foreground whitespace-nowrap hidden sm:inline">
             Rows per page
+          </span>
+                    <span className="text-sm text-muted-foreground whitespace-nowrap sm:hidden">
+            Rows
           </span>
                     <SelectEX
                         value={rowsPerPage.toString()}
@@ -384,17 +387,19 @@ export const PaginationCompactWithInput = React.forwardRef<
 
                 {/* Showing text */}
                 <div className="text-sm text-muted-foreground whitespace-nowrap">
-                    Showing {startItem} to {endItem} of {totalItems} {itemLabel}
+                    <span className="hidden sm:inline">Showing {startItem} to {endItem} of {totalItems} {itemLabel}</span>
+                    <span className="sm:hidden">{startItem}-{endItem} of {totalItems}</span>
                 </div>
 
                 {/* Pagination controls */}
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 w-full sm:w-auto justify-center sm:justify-end">
                     <Button
                         variant="outline"
                         size="sm"
                         onClick={handlePrevious}
                         disabled={currentPage === 1}
                         className="h-8"
+                        aria-label="Previous page"
                     >
                         Previous
                     </Button>
@@ -409,6 +414,7 @@ export const PaginationCompactWithInput = React.forwardRef<
                         onBlur={handleBlur}
                         placeholder={currentPage.toString().padStart(2, "0")}
                         className="w-14 h-8 text-center px-2 text-sm font-medium [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1"
+                        aria-label="Go to page"
                     />
 
                     <Button
@@ -417,6 +423,7 @@ export const PaginationCompactWithInput = React.forwardRef<
                         onClick={handleNext}
                         disabled={currentPage === totalPages}
                         className="h-8"
+                        aria-label="Next page"
                     >
                         Next
                     </Button>
