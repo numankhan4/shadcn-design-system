@@ -1055,7 +1055,7 @@ export default function DataTableDemo() {
 
   return (
     <div className="w-full">
-      <div className="rounded-md border overflow-hidden">
+      <div className="rounded-md border overflow-x-auto">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map(headerGroup => (
@@ -2338,7 +2338,7 @@ const ComprehensiveDataTableDemo = () => {
         collisionDetection={closestCenter}
         modifiers={[restrictToHorizontalAxis]}
       >
-        <div className="rounded-md border overflow-hidden">
+        <div className="rounded-md border overflow-x-auto">
           <Table>
             <TableHeader>
               {table.getHeaderGroups().map((headerGroup) => (
@@ -2412,7 +2412,7 @@ const ComprehensiveDataTableDemo = () => {
                                 <h4 className="font-semibold text-sm mb-3 text-gray-700">
                                   Active Projects
                                 </h4>
-                                <div className="rounded-md border overflow-hidden">
+                                <div className="rounded-md border overflow-x-auto">
                                   <Table>
                                     <TableHeader>
                                       <TableRow className="border-b">
@@ -2635,7 +2635,7 @@ export const Density: Story = {
             </SelectContent>
           </Select>
         </div>
-        <div className="rounded-md border overflow-hidden">
+        <div className="rounded-md border overflow-x-auto">
           <Table
             className={cn({
               "[&_td]:py-px [&_th]:py-px": density === "compact",
@@ -2843,7 +2843,7 @@ export default function DensityDemo() {
           </SelectContent>
         </Select>
       </div>
-      <div className="rounded-md border overflow-hidden">
+      <div className="rounded-md border overflow-x-auto">
         <Table
           className={
             density === "compact"
@@ -2973,7 +2973,7 @@ export const ColumnVisibility: Story = {
             </DropdownMenuContent>
           </DropdownMenu>
         </div>
-        <div className="rounded-md border overflow-hidden">
+        <div className="rounded-md border overflow-x-auto">
           <Table>
             <TableHeader>
               {table.getHeaderGroups().map((headerGroup) => (
@@ -3205,7 +3205,7 @@ export default function ColumnVisibilityDemo() {
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
-      <div className="rounded-md border overflow-hidden">
+      <div className="rounded-md border overflow-x-auto">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
@@ -3562,7 +3562,7 @@ function ColumnFilterDemo() {
   });
   return (
     <div className="w-full">
-      <div className="rounded-md border overflow-hidden">
+      <div className="rounded-md border overflow-x-auto">
         <div className="flex flex-wrap gap-3 px-2 py-6">
           <div className="w-44">
             <ColumnFilterComponent column={table.getColumn("product")!} />
@@ -3884,7 +3884,7 @@ export default function ColumnFilterDemo() {
             </div>
           ))}
       </div>
-      <div className="rounded-md border overflow-hidden">
+      <div className="rounded-md border overflow-x-auto">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map(headerGroup => (
@@ -4078,7 +4078,7 @@ export const SortableColumns: Story = {
 
     return (
       <div className="w-full">
-        <div className="rounded-md border overflow-hidden">
+        <div className="rounded-md border overflow-x-auto">
           <Table>
             <TableHeader>
               {table.getHeaderGroups().map((headerGroup) => (
@@ -4248,7 +4248,7 @@ export default function SortableColumnsDemo() {
 
   return (
     <div className="w-full">
-      <div className="rounded-md border overflow-hidden">
+      <div className="rounded-md border overflow-x-auto">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map(headerGroup => (
@@ -4402,7 +4402,7 @@ function ResizableColumnsDemo() {
 
   return (
     <div className="max-w-3xl max-md:max-w-full">
-      <div className="rounded-md border overflow-hidden">
+      <div className="rounded-md border overflow-x-auto">
         <Table
           className="table-fixed"
           style={{
@@ -4578,7 +4578,7 @@ export default function ResizableColumnsDemo() {
 
   return (
     <div className="w-full">
-      <div className="rounded-md border overflow-hidden">
+      <div className="rounded-md border overflow-x-auto">
         <Table style={{ tableLayout: "fixed", width: "100%" }}>
           <TableHeader>
             {table.getHeaderGroups().map(headerGroup => (
@@ -4771,7 +4771,7 @@ function PinnableColumnsDemo() {
 
   return (
     <div className="w-full">
-      <div className="rounded-md border overflow-hidden">
+      <div className="rounded-md border overflow-x-auto">
         <Table className="[&_td]:border-border [&_th]:border-border border-separate border-spacing-0 [&_tfoot_td]:border-t [&_th]:border-b [&_tr]:border-none [&_tr:not(:last-child)_td]:border-b">
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
@@ -5048,7 +5048,7 @@ export default function PinnableColumnsDemo() {
 
   return (
     <div className="w-full">
-      <div className="rounded-md border overflow-hidden">
+      <div className="rounded-md border overflow-x-auto">
         <Table className="[&_td]:border-border [&_th]:border-border border-separate border-spacing-0 [&_tfoot_td]:border-t [&_th]:border-b [&_tr]:border-none [&_tr:not(:last-child)_td]:border-b">
           <TableHeader>
             {table.getHeaderGroups().map(headerGroup => (
@@ -5433,7 +5433,7 @@ export const DraggableColumns: Story = {
 
     return (
       <div className="w-full">
-        <div className="rounded-md border overflow-hidden">
+        <div className="rounded-md border overflow-x-auto">
           <DndContext
             id={React.useId()}
             collisionDetection={closestCenter}
@@ -5950,7 +5950,7 @@ function ExpandingSubRowsDemo() {
 
   return (
     <div className="w-full">
-      <div className="rounded-md border overflow-hidden">
+      <div className="rounded-md border overflow-x-auto">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
@@ -6218,7 +6218,7 @@ export default function ExpandingSubRowsDemo() {
 
   return (
     <div className="w-full">
-      <div className="rounded-md border overflow-hidden">
+      <div className="rounded-md border overflow-x-auto">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map(headerGroup => (
@@ -6426,7 +6426,7 @@ function PaginatedDataTableDemo() {
 
   return (
     <div className="space-y-4 md:w-full">
-      <div className="rounded-md border overflow-hidden">
+      <div className="rounded-md border overflow-x-auto">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
@@ -6521,18 +6521,18 @@ function PaginatedDataTableDemo() {
         </Table>
       </div>
 
-      <div className="flex items-center justify-between gap-8">
-        <div className="flex items-center gap-3">
-          <Label htmlFor={id} className="max-sm:sr-only">
-            Rows per page
-          </Label>
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4">
+        <div className="flex items-center gap-2">
+          <span className="text-sm text-muted-foreground whitespace-nowrap">
+            Rows
+          </span>
           <Select
             value={table.getState().pagination.pageSize.toString()}
             onValueChange={(value) => {
               table.setPageSize(Number(value));
             }}
           >
-            <SelectTrigger id={id} className="w-fit whitespace-nowrap">
+            <SelectTrigger id={id} className="w-[70px] h-9">
               <SelectValue placeholder="Select number of results" />
             </SelectTrigger>
             <SelectContent className="[&_*[role=option]]:pr-8 [&_*[role=option]]:pl-2 [&_*[role=option]>span]:right-2 [&_*[role=option]>span]:left-auto">
@@ -6545,31 +6545,21 @@ function PaginatedDataTableDemo() {
           </Select>
         </div>
 
-        <div className="text-muted-foreground flex grow justify-end text-sm whitespace-nowrap">
-          <p
-            className="text-muted-foreground text-sm whitespace-nowrap"
-            aria-live="polite"
-          >
-            <span className="text-foreground">
-              {table.getState().pagination.pageIndex *
+        <div className="hidden sm:block text-sm text-muted-foreground whitespace-nowrap">
+          {table.getState().pagination.pageIndex *
+            table.getState().pagination.pageSize +
+            1}
+          -
+          {Math.min(
+            Math.max(
+              table.getState().pagination.pageIndex *
                 table.getState().pagination.pageSize +
-                1}
-              -
-              {Math.min(
-                Math.max(
-                  table.getState().pagination.pageIndex *
-                    table.getState().pagination.pageSize +
-                    table.getState().pagination.pageSize,
-                  0
-                ),
-                table.getRowCount()
-              )}
-            </span>{" "}
-            of{" "}
-            <span className="text-foreground">
-              {table.getRowCount().toString()}
-            </span>
-          </p>
+                table.getState().pagination.pageSize,
+              0
+            ),
+            table.getRowCount()
+          )}{" "}
+          of {table.getRowCount().toString()}
         </div>
 
         <div>
@@ -6579,7 +6569,7 @@ function PaginatedDataTableDemo() {
                 <Button
                   size="icon"
                   variant="outline"
-                  className="disabled:pointer-events-none disabled:opacity-50"
+                  className="disabled:pointer-events-none disabled:opacity-50 h-9 w-9"
                   onClick={() => table.firstPage()}
                   disabled={!table.getCanPreviousPage()}
                   aria-label="Go to first page"
@@ -6592,7 +6582,7 @@ function PaginatedDataTableDemo() {
                 <Button
                   size="icon"
                   variant="outline"
-                  className="disabled:pointer-events-none disabled:opacity-50"
+                  className="disabled:pointer-events-none disabled:opacity-50 h-9 w-9"
                   onClick={() => table.previousPage()}
                   disabled={!table.getCanPreviousPage()}
                   aria-label="Go to previous page"
@@ -6605,7 +6595,7 @@ function PaginatedDataTableDemo() {
                 <Button
                   size="icon"
                   variant="outline"
-                  className="disabled:pointer-events-none disabled:opacity-50"
+                  className="disabled:pointer-events-none disabled:opacity-50 h-9 w-9"
                   onClick={() => table.nextPage()}
                   disabled={!table.getCanNextPage()}
                   aria-label="Go to next page"
@@ -6618,7 +6608,7 @@ function PaginatedDataTableDemo() {
                 <Button
                   size="icon"
                   variant="outline"
-                  className="disabled:pointer-events-none disabled:opacity-50"
+                  className="disabled:pointer-events-none disabled:opacity-50 h-9 w-9"
                   onClick={() => table.lastPage()}
                   disabled={!table.getCanNextPage()}
                   aria-label="Go to last page"
@@ -6842,7 +6832,7 @@ export default function PaginatedDataTableDemo() {
         </Table>
       </div>
 
-      <div className='flex items-center justify-between gap-8'>
+      <div className='flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 sm:gap-8'>
         <div className='flex items-center gap-3'>
           <Label htmlFor={id} className='max-sm:sr-only'>
             Rows per page
@@ -6866,7 +6856,7 @@ export default function PaginatedDataTableDemo() {
           </Select>
         </div>
 
-        <div className='text-muted-foreground flex grow justify-end text-sm whitespace-nowrap'>
+        <div className='text-muted-foreground flex grow justify-end text-sm whitespace-nowrap order-3 sm:order-2'>
           <p className='text-muted-foreground text-sm whitespace-nowrap' aria-live='polite'>
             <span className='text-foreground'>
               {table.getState().pagination.pageIndex * table.getState().pagination.pageSize + 1}-
@@ -6883,7 +6873,7 @@ export default function PaginatedDataTableDemo() {
           </p>
         </div>
 
-        <div>
+        <div className='order-2 sm:order-3'>
           <Pagination>
             <PaginationContent>
               <PaginationItem>
@@ -7078,7 +7068,7 @@ function DataTableWithPaginationDemo() {
 
   return (
     <div className="w-full space-y-4">
-      <div className="rounded-md border overflow-hidden">
+      <div className="rounded-md border overflow-x-auto">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
@@ -7945,7 +7935,7 @@ const DataTableWithExportDemo = () => {
           </DropdownMenu>
         </div>
       </div>
-      <div className="rounded-md border overflow-hidden">
+      <div className="rounded-md border overflow-x-auto">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
@@ -8573,7 +8563,7 @@ const EditableDataTableDemo = () => {
 
   return (
     <div className="w-full space-y-4">
-      <div className="rounded-md border overflow-hidden">
+      <div className="rounded-md border overflow-x-auto">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
@@ -9166,7 +9156,7 @@ export const NestedRows: Story = {
 
     return (
       <div className="w-full space-y-4">
-        <div className="rounded-md border overflow-hidden">
+        <div className="rounded-md border overflow-x-auto">
           <Table>
             <TableHeader>
               {table.getHeaderGroups().map((headerGroup) => (
@@ -9470,7 +9460,7 @@ export default function NestedRowsDemo() {
 
   return (
     <div className="w-full">
-      <div className="rounded-md border overflow-hidden">
+      <div className="rounded-md border overflow-x-auto">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map(headerGroup => (
@@ -9678,7 +9668,7 @@ export const NestedRowsExpanded: Story = {
 
     return (
       <div className="w-full space-y-4">
-        <div className="rounded-md border overflow-hidden">
+        <div className="rounded-md border overflow-x-auto">
           <Table>
             <TableHeader>
               {table.getHeaderGroups().map((headerGroup) => (
@@ -9925,7 +9915,7 @@ export default function NestedRowsExpandedDemo() {
 
   return (
     <div className="w-full">
-      <div className="rounded-md border overflow-hidden">
+      <div className="rounded-md border overflow-x-auto">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map(headerGroup => (
@@ -11898,7 +11888,7 @@ const DataTableWithNestedTableDemo = () => {
           </h3>
         </div>
       </div>
-      <div className="rounded-md border overflow-hidden">
+      <div className="rounded-md border overflow-x-auto">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
@@ -11940,7 +11930,7 @@ const DataTableWithNestedTableDemo = () => {
                         className="p-0 bg-blue-50/50"
                       >
                         <div className="p-4">
-                          <div className="rounded-md border overflow-hidden">
+                          <div className="rounded-md border overflow-x-auto">
                             <Table>
                               <TableHeader>
                                 <TableRow className="border-b">
