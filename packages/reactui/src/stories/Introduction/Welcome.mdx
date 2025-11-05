@@ -1,6 +1,7 @@
 'use client';
 
 import { Meta } from '@storybook/blocks';
+import { linkTo } from '@storybook/addon-links';
 import { Button } from "../../components/ui/Button";
 import { Badge } from "../../components/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "../../components/ui/avatar";
@@ -14,456 +15,405 @@ import { X, CheckCircle2, Star, Zap, Book, Palette, Lock, Zap as Lightning, Book
 
 export const ComponentShowcase = () => {
 	return (
-		<div className="min-h-screen from-primary  relative overflow-hidden p-8">
-			{/* Background decoration */}
-			<div className="absolute inset-0 opacity-10">
-				<div className="absolute top-20 left-20 w-72 h-72 bg-white rounded-full blur-3xl" />
-				<div className="absolute bottom-20 right-20 w-96 h-96 bg-white rounded-full blur-3xl" />
+		<div className="sb-unstyled min-h-screen relative overflow-hidden bg-white">
+			{/* Animated background elements */}
+			<div className="fixed inset-0 overflow-hidden pointer-events-none -z-10">
+				<div className="absolute -top-40 -right-40 w-80 h-80 bg-blue-100/40 rounded-full blur-3xl animate-pulse" />
+				<div className="absolute -bottom-40 -left-40 w-80 h-80 bg-purple-100/40 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1s' }} />
+				<div className="absolute top-1/2 left-1/2 w-96 h-96 bg-cyan-100/30 rounded-full blur-3xl" />
 			</div>
 
 			{/* Main Content */}
-			<div className="relative z-10 container mx-auto max-w-6xl">
-				{/* Header */}
-				<div className="text-center mb-12 text-white">
-					<h1 className="text-4xl font-bold mb-4">🎨 Component4 Design System</h1>
-					<p className="text-xl text-white/80 mb-2">Production-ready React components for modern applications</p>
-					<p className="text-base text-white/60">Built on accessibility standards, design tokens, and developer experience</p>
+			<div className="sb-unstyled relative z-10 container mx-auto max-w-7xl px-6 py-16">
+				{/* Hero Section */}
+				<div className="sb-unstyled text-center mb-16 space-y-6">
+					<div className="sb-unstyled inline-block px-4 py-2 bg-blue-50 border border-blue-200 rounded-full text-blue-700 text-sm font-semibold">
+						✨ Welcome to Component4
+					</div>
+					<h1 className="sb-unstyled text-5xl md:text-6xl font-bold bg-linear-to-r from-slate-900 via-blue-600 to-cyan-600 bg-clip-text text-transparent">
+						Component4 Design System
+					</h1>
+					<p className="sb-unstyled text-xl text-slate-600 max-w-3xl mx-auto">
+						Production-ready React components built with accessibility, consistency, and developer experience at the core.
+					</p>
+					<div className="sb-unstyled flex flex-wrap gap-4 justify-center pt-4">
+						<Badge className="bg-green-50 text-green-700 border-green-300">✓ WCAG AA Accessible</Badge>
+						<Badge className="bg-blue-50 text-blue-700 border-blue-300">✓ TypeScript</Badge>
+						<Badge className="bg-purple-50 text-purple-700 border-purple-300">✓ Themed</Badge>
+					</div>
+				</div>
+				{/* Quick Info Cards */}
+				<div className="sb-unstyled grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+					{/* About Card */}
+					<div className="sb-unstyled group relative bg-white border border-blue-200 rounded-2xl p-8 shadow-md hover:shadow-lg hover:border-blue-400 transition-all duration-300 overflow-hidden">
+						<div className="sb-unstyled absolute inset-0 bg-linear-to-br from-blue-50/50 to-transparent opacity-0 group-hover:opacity-100 rounded-2xl transition-all duration-300" />
+						<div className="sb-unstyled relative space-y-4">
+							<div className="sb-unstyled w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center text-2xl border border-blue-200">📚</div>
+							<h3 className="sb-unstyled text-xl font-bold text-slate-900">What is Component4?</h3>
+							<p className="sb-unstyled text-slate-700 leading-relaxed">
+								A comprehensive React component library and design system designed to accelerate development while maintaining consistency and accessibility standards.
+							</p>
+							<div className="sb-unstyled pt-2 text-sm text-blue-600 font-medium">→ Production-ready & accessible</div>
+						</div>
+					</div>
+
+					{/* Features Card */}
+					<div className="sb-unstyled group relative bg-white border border-purple-200 rounded-2xl p-8 shadow-md hover:shadow-lg hover:border-purple-400 transition-all duration-300 overflow-hidden">
+						<div className="sb-unstyled absolute inset-0 bg-linear-to-br from-purple-50/50 to-transparent opacity-0 group-hover:opacity-100 rounded-2xl transition-all duration-300" />
+						<div className="sb-unstyled relative space-y-4">
+							<div className="sb-unstyled w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center text-2xl border border-purple-200">⚡</div>
+							<h3 className="sb-unstyled text-xl font-bold text-slate-900">Key Features</h3>
+							<ul className="sb-unstyled space-y-3 text-sm text-slate-700">
+								<li className="sb-unstyled flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" /> Automatic theming</li>
+								<li className="sb-unstyled flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" /> WCAG AA accessible</li>
+								<li className="sb-unstyled flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" /> Full TypeScript</li>
+								<li className="sb-unstyled flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" /> Tree-shakable</li>
+							</ul>
+						</div>
+					</div>
+
+					{/* Quick Start Card */}
+					<div className="sb-unstyled group relative bg-white border border-cyan-200 rounded-2xl p-8 shadow-md hover:shadow-lg hover:border-cyan-400 transition-all duration-300 overflow-hidden">
+						<div className="sb-unstyled absolute inset-0 bg-linear-to-br from-cyan-50/50 to-transparent opacity-0 group-hover:opacity-100 rounded-2xl transition-all duration-300" />
+						<div className="sb-unstyled relative space-y-4">
+							<div className="sb-unstyled w-12 h-12 bg-cyan-100 rounded-lg flex items-center justify-center text-2xl border border-cyan-200">🚀</div>
+							<h3 className="sb-unstyled text-xl font-bold text-slate-900">Quick Start</h3>
+							<p className="sb-unstyled text-slate-700 text-sm leading-relaxed">
+								Browse the sidebar to explore all components, see live examples, and copy code snippets.
+							</p>
+							<Button onClick={linkTo('Components/Basic/Accordion', 'Docs')} className="sb-unstyled w-full bg-linear-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600 text-white border-0 font-semibold mt-4 shadow-md hover:shadow-lg">
+								Explore Components →
+							</Button>
+						</div>
+					</div>
 				</div>
 
-				{/* Welcome Section */}
-				<div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-12">
-					{/* About */}
-					<Card className="bg-white/95 backdrop-blur lg:col-span-1">
-						<CardHeader>
-							<CardTitle className="flex items-center gap-2">
-								<BookOpen className="w-5 h-5 text-primary" />
-								What is Component4?
-							</CardTitle>
-						</CardHeader>
-						<CardContent className="space-y-3">
-							<p className="text-sm text-muted-foreground">
-								Component4 is a comprehensive React component library and design system designed to accelerate development while maintaining consistency and accessibility.
-							</p>
-							<p className="text-sm font-semibold">
-								Built on industry-best practices with accessibility and developer experience in mind.
-							</p>
-						</CardContent>
-					</Card>
-
-					{/* Key Features */}
-					<Card className="bg-white/95 backdrop-blur lg:col-span-1">
-						<CardHeader>
-							<CardTitle className="flex items-center gap-2">
-								<Zap className="w-5 h-5 text-primary" />
-								Key Features
-							</CardTitle>
-						</CardHeader>
-						<CardContent className="space-y-2">
-							<div className="flex gap-2 text-sm">
-								<CheckCircle2 className="w-4 h-4 text-success shrink-0 mt-0.5" />
-								<span>Automatic theming support</span>
-							</div>
-							<div className="flex gap-2 text-sm">
-								<CheckCircle2 className="w-4 h-4 text-success shrink-0 mt-0.5" />
-								<span>WCAG AA accessible</span>
-							</div>
-							<div className="flex gap-2 text-sm">
-								<CheckCircle2 className="w-4 h-4 text-success shrink-0 mt-0.5" />
-								<span>Full TypeScript support</span>
-							</div>
-							<div className="flex gap-2 text-sm">
-								<CheckCircle2 className="w-4 h-4 text-success shrink-0 mt-0.5" />
-								<span>Tree-shakable imports</span>
-							</div>
-						</CardContent>
-					</Card>
-
-					{/* Quick Start */}
-					<Card className="bg-white/95 backdrop-blur lg:col-span-1">
-						<CardHeader>
-							<CardTitle className="flex items-center gap-2">
-								<Lightning className="w-5 h-5 text-primary" />
-								Quick Start
-							</CardTitle>
-						</CardHeader>
-						<CardContent className="space-y-3">
-							<div className="space-y-1">
-								<p className="text-xs font-semibold text-muted-foreground">Explore components</p>
-								<p className="text-sm">Browse the sidebar to discover all available components</p>
-							</div>
-							<Button className="w-full" variant="outline">Explore Components →</Button>
-						</CardContent>
-					</Card>
-				</div>
-
-				{/* Divider and spacing */}
-	
-                <section className="mb-12  border-t border-white/20"></section>
 				{/* Component Showcase Section */}
-				<div className="mb-12">
-					<h2 className="text-2xl font-bold text-white mb-6">🔍 Component Showcase</h2>
+				<div className="sb-unstyled mb-12">
+					<h2 className="sb-unstyled text-3xl font-bold text-slate-900 mb-4">🔍 Component Showcase</h2>
+					<p className="sb-unstyled text-slate-600">Explore interactive component examples and variations</p>
 				</div>
 
-				<Tabs defaultValue="showcase" className="w-full">
-					<TabsList className="grid w-full max-w-2xl mx-auto grid-cols-5">
-						<TabsTrigger value="showcase">Showcase</TabsTrigger>
-						<TabsTrigger value="forms">Forms</TabsTrigger>
-						<TabsTrigger value="layouts">Layouts</TabsTrigger>
-						<TabsTrigger value="principles">Principles</TabsTrigger>
-						<TabsTrigger value="resources">Resources</TabsTrigger>
+				<Tabs defaultValue="showcase" className="sb-unstyled w-full">
+					<TabsList className="sb-unstyled grid w-full max-w-3xl grid-cols-5 bg-slate-100 border border-slate-200 backdrop-blur-xl p-1 rounded-xl mb-8">
+						<TabsTrigger value="showcase" className="sb-unstyled data-[state=active]:bg-blue-500 data-[state=active]:text-white data-[state=active]:shadow-md text-slate-700 hover:bg-slate-200 hover:text-slate-900 transition-all duration-200 font-medium">Showcase</TabsTrigger>
+						<TabsTrigger value="forms" className="sb-unstyled data-[state=active]:bg-purple-500 data-[state=active]:text-white data-[state=active]:shadow-md text-slate-700 hover:bg-slate-200 hover:text-slate-900 transition-all duration-200 font-medium">Forms</TabsTrigger>
+						<TabsTrigger value="layouts" className="sb-unstyled data-[state=active]:bg-cyan-500 data-[state=active]:text-white data-[state=active]:shadow-md text-slate-700 hover:bg-slate-200 hover:text-slate-900 transition-all duration-200 font-medium">Layouts</TabsTrigger>
+						<TabsTrigger value="principles" className="sb-unstyled data-[state=active]:bg-emerald-500 data-[state=active]:text-white data-[state=active]:shadow-md text-slate-700 hover:bg-slate-200 hover:text-slate-900 transition-all duration-200 font-medium">Principles</TabsTrigger>
+						<TabsTrigger value="resources" className="sb-unstyled data-[state=active]:bg-amber-500 data-[state=active]:text-white data-[state=active]:shadow-md text-slate-700 hover:bg-slate-200 hover:text-slate-900 transition-all duration-200 font-medium">Resources</TabsTrigger>
 					</TabsList>
 
 					{/* Showcase Tab */}
-					<TabsContent value="showcase" className="mt-8">
-						<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+					<TabsContent value="showcase" className="sb-unstyled mt-8">
+						<div className="sb-unstyled grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 							{/* Buttons */}
-							<Card className="bg-white/95 backdrop-blur">
-								<CardHeader>
-									<CardTitle className="flex items-center gap-2">
-										<Zap className="w-5 h-5 text-primary" />
-										Buttons
-									</CardTitle>
-								</CardHeader>
-								<CardContent className="space-y-3">
-									<Button className="w-full">Primary Button</Button>
-									<Button variant="outline" className="w-full">Outline Button</Button>
-									<Button variant="secondary" className="w-full">Secondary</Button>
-								</CardContent>
-							</Card>
+							<div className="sb-unstyled bg-white border border-blue-200 rounded-2xl p-8 shadow-md hover:shadow-lg transition-all overflow-hidden">
+								<h3 className="sb-unstyled text-lg font-bold text-slate-900 mb-6 flex items-center gap-3">
+									<span className="sb-unstyled w-8 h-8 bg-blue-100 border border-blue-200 rounded-lg flex items-center justify-center">⚡</span>
+									Buttons
+								</h3>
+								<div className="sb-unstyled space-y-3">
+									<Button className="sb-unstyled w-full shadow-md">Primary Button</Button>
+									<Button variant="outline" className="sb-unstyled w-full">Outline Button</Button>
+									<Button className="sb-unstyled w-full bg-slate-200 hover:bg-slate-300 text-slate-900">Secondary</Button>
+								</div>
+							</div>
 
 							{/* Badges */}
-							<Card className="bg-white/95 backdrop-blur">
-								<CardHeader>
-									<CardTitle className="flex items-center gap-2">
-										<Star className="w-5 h-5 text-primary" />
-										Badges
-									</CardTitle>
-								</CardHeader>
-								<CardContent>
-									<div className="flex flex-wrap gap-2">
-										<Badge>Default</Badge>
-										<Badge variant="secondary">Secondary</Badge>
-										<Badge variant="destructive">Destructive</Badge>
-										<Badge variant="outline">Outline</Badge>
-									</div>
-								</CardContent>
-							</Card>
+							<div className="sb-unstyled bg-white border border-purple-200 rounded-2xl p-8 shadow-md hover:shadow-lg transition-all overflow-hidden">
+								<h3 className="sb-unstyled text-lg font-bold text-slate-900 mb-6 flex items-center gap-3">
+									<span className="sb-unstyled w-8 h-8 bg-purple-100 border border-purple-200 rounded-lg flex items-center justify-center">⭐</span>
+									Badges
+								</h3>
+								<div className="sb-unstyled flex flex-wrap gap-3">
+									<Badge className="sb-unstyled bg-blue-100 text-blue-700 border-blue-300 shadow-sm">Default</Badge>
+									<Badge className="sb-unstyled bg-slate-200 text-slate-900 border-slate-300 shadow-sm">Secondary</Badge>
+									<Badge className="sb-unstyled bg-red-100 text-red-700 border-red-300 shadow-sm">Destructive</Badge>
+									<Badge className="sb-unstyled bg-slate-100 border-slate-300 text-slate-700 shadow-sm">Outline</Badge>
+								</div>
+							</div>
 
 							{/* Avatars */}
-							<Card className="bg-white/95 backdrop-blur">
-								<CardHeader>
-									<CardTitle className="flex items-center gap-2">
-										<CheckCircle2 className="w-5 h-5 text-primary" />
-										Avatars
-									</CardTitle>
-								</CardHeader>
-								<CardContent>
-									<div className="flex -space-x-2">
-										<Avatar className="border-2 border-background">
-											<AvatarImage src="https://i.pravatar.cc/150?img=1" />
-											<AvatarFallback>A1</AvatarFallback>
-										</Avatar>
-										<Avatar className="border-2 border-background">
-											<AvatarImage src="https://i.pravatar.cc/150?img=2" />
-											<AvatarFallback>A2</AvatarFallback>
-										</Avatar>
-										<Avatar className="border-2 border-background">
-											<AvatarImage src="https://i.pravatar.cc/150?img=3" />
-											<AvatarFallback>A3</AvatarFallback>
-										</Avatar>
-										<Button size="icon" variant="outline" className="ml-2 rounded-full h-8 w-8">
-											+
-										</Button>
-									</div>
-								</CardContent>
-							</Card>
+							<div className="sb-unstyled bg-white border border-cyan-200 rounded-2xl p-8 shadow-md hover:shadow-lg transition-all overflow-hidden">
+								<h3 className="sb-unstyled text-lg font-bold text-slate-900 mb-6 flex items-center gap-3">
+									<span className="sb-unstyled w-8 h-8 bg-cyan-100 border border-cyan-200 rounded-lg flex items-center justify-center">👥</span>
+									Avatars
+								</h3>
+								<div className="sb-unstyled flex -space-x-2">
+									<Avatar className="sb-unstyled border-2 border-white shadow-md">
+										<AvatarImage src="https://i.pravatar.cc/150?img=1" />
+										<AvatarFallback>A1</AvatarFallback>
+									</Avatar>
+									<Avatar className="sb-unstyled border-2 border-white shadow-md">
+										<AvatarImage src="https://i.pravatar.cc/150?img=2" />
+										<AvatarFallback>A2</AvatarFallback>
+									</Avatar>
+									<Avatar className="sb-unstyled border-2 border-white shadow-md">
+										<AvatarImage src="https://i.pravatar.cc/150?img=3" />
+										<AvatarFallback>A3</AvatarFallback>
+									</Avatar>
+									<Button size="icon" variant="outline" className="sb-unstyled ml-2 rounded-full h-8 w-8 border-slate-300 text-slate-600 hover:bg-slate-100">+</Button>
+								</div>
+							</div>
 
-							{/* Search Filter */}
-							<Card className="bg-white/95 backdrop-blur md:col-span-1">
-								<CardHeader>
-									<CardTitle>Filters</CardTitle>
-								</CardHeader>
-								<CardContent>
-									<div className="flex items-center gap-2">
-										<Badge variant="secondary" className="flex items-center gap-2 pr-1">
-											<span className="text-sm">👤 Scott Bowen</span>
-											<Button size="icon" variant="ghost" className="h-5 w-5">
-												<X className="h-3 w-3" />
-											</Button>
-										</Badge>
-									</div>
-								</CardContent>
-							</Card>
+							{/* Tags */}
+							<div className="sb-unstyled bg-white border border-emerald-200 rounded-2xl p-8 shadow-md hover:shadow-lg transition-all overflow-hidden">
+								<h3 className="sb-unstyled text-lg font-bold text-slate-900 mb-6 flex items-center gap-3">
+									<span className="sb-unstyled w-8 h-8 bg-emerald-100 border border-emerald-200 rounded-lg flex items-center justify-center">🏷️</span>
+									Tags
+								</h3>
+								<div className="sb-unstyled flex flex-wrap gap-3">
+									<Badge className="sb-unstyled bg-blue-100 text-blue-700 border-blue-300 cursor-pointer shadow-sm">Frontend</Badge>
+									<Badge className="sb-unstyled bg-purple-100 text-purple-700 border-purple-300 cursor-pointer shadow-sm">Design</Badge>
+									<Badge className="sb-unstyled bg-amber-100 text-amber-700 border-amber-300 cursor-pointer shadow-sm">Popular</Badge>
+								</div>
+							</div>
 
 							{/* Pagination */}
-							<Card className="bg-white/95 backdrop-blur md:col-span-2">
-								<CardHeader>
-									<CardTitle>Pagination</CardTitle>
-								</CardHeader>
-								<CardContent>
-									<div style={{listStyle: 'none', listStyleType: 'none'}}>
-										<Pagination>
-											<PaginationContent style={{listStyle: 'none', listStyleType: 'none'}}>
-												<PaginationItem>
-													<PaginationPrevious href="#" />
-												</PaginationItem>
-												<PaginationItem>
-													<PaginationLink href="#">
-														1
-													</PaginationLink>
-												</PaginationItem>
-												<PaginationItem>
-													<PaginationLink href="#">
-														2
-													</PaginationLink>
-												</PaginationItem>
-												<PaginationItem>
-													<PaginationNext href="#" />
-												</PaginationItem>
-											</PaginationContent>
-										</Pagination>
-									</div>
-								</CardContent>
-							</Card>
+							<div className="sb-unstyled bg-white border border-amber-200 rounded-2xl p-8 shadow-md hover:shadow-lg transition-all overflow-hidden md:col-span-1">
+								<h3 className="sb-unstyled text-lg font-bold text-slate-900 mb-6 flex items-center gap-3">
+									<span className="sb-unstyled w-8 h-8 bg-amber-100 border border-amber-200 rounded-lg flex items-center justify-center">📄</span>
+									Pagination
+								</h3>
+								<div style={{listStyle: 'none', listStyleType: 'none'}}>
+									<Pagination>
+										<PaginationContent style={{listStyle: 'none', listStyleType: 'none'}}>
+											<PaginationItem>
+												<PaginationPrevious href="#" className="sb-unstyled hover:bg-slate-100 text-slate-900" />
+											</PaginationItem>
+											<PaginationItem>
+												<PaginationLink href="#" className="sb-unstyled hover:bg-slate-100 text-slate-900">1</PaginationLink>
+											</PaginationItem>
+											<PaginationItem>
+												<PaginationLink href="#" className="sb-unstyled hover:bg-slate-100 text-slate-900">2</PaginationLink>
+											</PaginationItem>
+											<PaginationItem>
+												<PaginationNext href="#" className="sb-unstyled hover:bg-slate-100 text-slate-900" />
+											</PaginationItem>
+										</PaginationContent>
+									</Pagination>
+								</div>
+							</div>
 
-							{/* Success Message */}
-							<Card className="bg-white/95 backdrop-blur">
-								<CardHeader>
-									<CardTitle>Status</CardTitle>
-								</CardHeader>
-								<CardContent>
-									<div className="flex items-center gap-2 text-success">
-										<CheckCircle2 className="h-8 w-8" />
-										<span className="font-semibold">Verified</span>
+							{/* Status */}
+							<div className="sb-unstyled bg-white border border-emerald-200 rounded-2xl p-8 shadow-md hover:shadow-lg transition-all overflow-hidden">
+								<h3 className="sb-unstyled text-lg font-bold text-slate-900 mb-6 flex items-center gap-3">
+									<span className="sb-unstyled w-8 h-8 bg-emerald-100 border border-emerald-200 rounded-lg flex items-center justify-center">✓</span>
+									Status
+								</h3>
+								<div className="sb-unstyled space-y-3">
+									<div className="sb-unstyled flex items-center gap-2 text-emerald-700">
+										<CheckCircle2 className="h-6 w-6" />
+										<span className="sb-unstyled font-semibold">Verified</span>
 									</div>
-								</CardContent>
-							</Card>
+									<p className="sb-unstyled text-xs text-slate-500">Status badges for user feedback</p>
+								</div>
+							</div>
 						</div>
 					</TabsContent>
 
 					{/* Forms Tab */}
-					<TabsContent value="forms" className="mt-8">
-						<Card className="bg-white/95 backdrop-blur max-w-md mx-auto">
-							<CardHeader>
-								<CardTitle>Form Example</CardTitle>
-								<CardDescription>Fill out this simple form</CardDescription>
-							</CardHeader>
-							<CardContent className="space-y-4">
-								<div>
-									<label className="text-sm font-medium">Email</label>
-									<Input type="email" placeholder="Enter your email" />
+					<TabsContent value="forms" className="sb-unstyled mt-8">
+						<div className="sb-unstyled bg-white border border-blue-200 rounded-2xl p-8 max-w-2xl mx-auto shadow-md">
+							<div className="sb-unstyled space-y-6">
+								<div className="sb-unstyled">
+									<h3 className="sb-unstyled text-xl font-bold text-slate-900 mb-2">Contact Form</h3>
+									<p className="sb-unstyled text-slate-600 text-sm">Fill out this form with your information</p>
 								</div>
-								<div>
-									<label className="text-sm font-medium">Search</label>
-									<Input type="text" placeholder="Search..." />
+								<div className="sb-unstyled space-y-5">
+									<div className="sb-unstyled space-y-2">
+										<label className="sb-unstyled text-sm font-semibold text-slate-900">Email Address</label>
+										<Input type="email" placeholder="you@example.com" className="sb-unstyled bg-slate-50 border-slate-300 text-slate-900 placeholder:text-slate-400 focus:border-blue-500/50 focus:ring-blue-500/30" />
+									</div>
+									<div className="sb-unstyled space-y-2">
+										<label className="sb-unstyled text-sm font-semibold text-slate-900">Message</label>
+										<Input type="text" placeholder="Type your message..." className="sb-unstyled bg-slate-50 border-slate-300 text-slate-900 placeholder:text-slate-400 focus:border-blue-500/50 focus:ring-blue-500/30" />
+									</div>
+									<Button className="sb-unstyled w-full bg-linear-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white border-0 font-semibold mt-6 shadow-md hover:shadow-lg">
+										Send Message
+									</Button>
 								</div>
-								<Button className="w-full">Submit</Button>
-							</CardContent>
-						</Card>
+							</div>
+						</div>
 					</TabsContent>
 
 					{/* Layouts Tab */}
-					<TabsContent value="layouts" className="mt-8">
-						<div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-							<Card className="bg-white/95 backdrop-blur">
-								<CardHeader>
-									<CardTitle>Card Example 1</CardTitle>
-								</CardHeader>
-								<CardContent>
-									<p className="text-muted-foreground">This is a simple card layout with a header and content area.</p>
-								</CardContent>
-							</Card>
-							<Card className="bg-white/95 backdrop-blur">
-								<CardHeader>
-									<CardTitle>Card Example 2</CardTitle>
-								</CardHeader>
-								<CardContent>
-									<p className="text-muted-foreground">Cards are versatile containers for organizing content.</p>
-								</CardContent>
-							</Card>
+					<TabsContent value="layouts" className="sb-unstyled mt-8">
+						<div className="sb-unstyled grid grid-cols-1 md:grid-cols-2 gap-6">
+							<div className="sb-unstyled bg-white border border-blue-200 rounded-2xl overflow-hidden shadow-md hover:shadow-lg transition-all">
+								<div className="sb-unstyled bg-linear-to-r from-blue-100 to-cyan-100 h-24 flex items-center justify-center text-slate-900 font-bold shadow-sm border-b border-blue-200">
+									Header
+								</div>
+								<div className="sb-unstyled p-8 space-y-4">
+									<h3 className="sb-unstyled text-lg font-bold text-slate-900">Card Example 1</h3>
+									<p className="sb-unstyled text-slate-700 text-sm leading-relaxed">
+										This is a card layout component with a header and content area. Perfect for organizing information.
+									</p>
+									<div className="sb-unstyled pt-4 border-t border-slate-200">
+										<p className="sb-unstyled text-xs text-slate-500">Footer</p>
+									</div>
+								</div>
+							</div>
+
+							<div className="sb-unstyled bg-white border border-purple-200 rounded-2xl overflow-hidden shadow-md hover:shadow-lg transition-all">
+								<div className="sb-unstyled bg-linear-to-r from-purple-100 to-pink-100 h-24 flex items-center justify-center text-slate-900 font-bold shadow-sm border-b border-purple-200">
+									Header
+								</div>
+								<div className="sb-unstyled p-8 space-y-4">
+									<h3 className="sb-unstyled text-lg font-bold text-slate-900">Card Example 2</h3>
+									<p className="sb-unstyled text-slate-700 text-sm leading-relaxed">
+										Cards are versatile containers for organizing content. Use them to group related information together.
+									</p>
+									<div className="sb-unstyled pt-4 border-t border-slate-200">
+										<p className="sb-unstyled text-xs text-slate-500">Footer</p>
+									</div>
+								</div>
+							</div>
 						</div>
 					</TabsContent>
 
 					{/* Principles Tab */}
-					<TabsContent value="principles" className="mt-8">
-						<div className="space-y-8">
-							<div>
-								<h3 className="text-2xl font-bold mb-2">📋 Design Principles</h3>
-								<p className="text-muted-foreground mb-8">Core values that guide Component4's design and development</p>
+					<TabsContent value="principles" className="sb-unstyled mt-8">
+						<div className="sb-unstyled space-y-8">
+							<div className="sb-unstyled">
+								<h3 className="sb-unstyled text-3xl font-bold text-slate-900 mb-3">📋 Design Principles</h3>
+								<p className="sb-unstyled text-slate-600 text-lg">Core values that guide Component4's design and development</p>
 							</div>
 
 							{/* Principles Grid */}
-							<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+							<div className="sb-unstyled grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 								{/* Accessibility */}
-								<Card>
-									<CardHeader>
-										<CardTitle className="flex items-center gap-2">
-											<Lock className="w-5 h-5 text-primary" />
-											Accessibility First
-										</CardTitle>
-									</CardHeader>
-									<CardContent className="space-y-3">
-										<p className="text-sm text-muted-foreground">
-											WCAG AA compliant components with full keyboard navigation, screen reader support, and semantic HTML.
-										</p>
-										<ul className="text-xs space-y-1 text-muted-foreground">
-											<li>✓ Keyboard accessible</li>
-											<li>✓ Screen reader ready</li>
-											<li>✓ Color contrast compliant</li>
-										</ul>
-									</CardContent>
-								</Card>
+								<div className="sb-unstyled bg-white border border-emerald-200 rounded-2xl p-8 shadow-md hover:shadow-lg transition-all overflow-hidden">
+									<div className="sb-unstyled w-12 h-12 bg-emerald-100 border border-emerald-200 rounded-lg flex items-center justify-center text-2xl mb-4">🔐</div>
+									<h4 className="sb-unstyled text-lg font-bold text-slate-900 mb-3">Accessibility First</h4>
+									<p className="sb-unstyled text-slate-700 text-sm leading-relaxed mb-4">
+										WCAG AA compliant components with full keyboard navigation, screen reader support, and semantic HTML.
+									</p>
+									<ul className="sb-unstyled space-y-2 text-xs text-slate-700 border-t border-slate-200 pt-4">
+										<li className="sb-unstyled flex items-center gap-2"><span className="sb-unstyled text-emerald-600 font-bold">✓</span> Keyboard accessible</li>
+										<li className="sb-unstyled flex items-center gap-2"><span className="sb-unstyled text-emerald-600 font-bold">✓</span> Screen reader ready</li>
+										<li className="sb-unstyled flex items-center gap-2"><span className="sb-unstyled text-emerald-600 font-bold">✓</span> Color contrast compliant</li>
+									</ul>
+								</div>
 
 								{/* Consistency */}
-								<Card>
-									<CardHeader>
-										<CardTitle className="flex items-center gap-2">
-											<Palette className="w-5 h-5 text-primary" />
-											Design Tokens
-										</CardTitle>
-									</CardHeader>
-									<CardContent className="space-y-3">
-										<p className="text-sm text-muted-foreground">
-											Single source of truth for colors, typography, spacing, and other design decisions.
-										</p>
-										<ul className="text-xs space-y-1 text-muted-foreground">
-											<li>✓ CSS variables</li>
-											<li>✓ Theme support</li>
-											<li>✓ Auto-updates</li>
-										</ul>
-									</CardContent>
-								</Card>
+								<div className="sb-unstyled bg-white border border-blue-200 rounded-2xl p-8 shadow-md hover:shadow-lg transition-all overflow-hidden">
+									<div className="sb-unstyled w-12 h-12 bg-blue-100 border border-blue-200 rounded-lg flex items-center justify-center text-2xl mb-4">🎨</div>
+									<h4 className="sb-unstyled text-lg font-bold text-slate-900 mb-3">Design Tokens</h4>
+									<p className="sb-unstyled text-slate-700 text-sm leading-relaxed mb-4">
+										Single source of truth for colors, typography, spacing, and other design decisions.
+									</p>
+									<ul className="sb-unstyled space-y-2 text-xs text-slate-700 border-t border-slate-200 pt-4">
+										<li className="sb-unstyled flex items-center gap-2"><span className="sb-unstyled text-blue-600 font-bold">✓</span> CSS variables</li>
+										<li className="sb-unstyled flex items-center gap-2"><span className="sb-unstyled text-blue-600 font-bold">✓</span> Theme support</li>
+										<li className="sb-unstyled flex items-center gap-2"><span className="sb-unstyled text-blue-600 font-bold">✓</span> Auto-updates</li>
+									</ul>
+								</div>
 
 								{/* Developer Experience */}
-								<Card>
-									<CardHeader>
-										<CardTitle className="flex items-center gap-2">
-											<BookOpen className="w-5 h-5 text-primary" />
-											Developer Experience
-										</CardTitle>
-									</CardHeader>
-									<CardContent className="space-y-3">
-										<p className="text-sm text-muted-foreground">
-											TypeScript support, clear documentation, and intuitive APIs for rapid development.
-										</p>
-										<ul className="text-xs space-y-1 text-muted-foreground">
-											<li>✓ TypeScript types</li>
-											<li>✓ Storybook docs</li>
-											<li>✓ Hot reload ready</li>
-										</ul>
-									</CardContent>
-								</Card>
+								<div className="sb-unstyled bg-white border border-purple-200 rounded-2xl p-8 shadow-md hover:shadow-lg transition-all overflow-hidden">
+									<div className="sb-unstyled w-12 h-12 bg-purple-100 border border-purple-200 rounded-lg flex items-center justify-center text-2xl mb-4">👨‍💻</div>
+									<h4 className="sb-unstyled text-lg font-bold text-slate-900 mb-3">Developer Experience</h4>
+									<p className="sb-unstyled text-slate-700 text-sm leading-relaxed mb-4">
+										TypeScript support, clear documentation, and intuitive APIs for rapid development.
+									</p>
+									<ul className="sb-unstyled space-y-2 text-xs text-slate-700 border-t border-slate-200 pt-4">
+										<li className="sb-unstyled flex items-center gap-2"><span className="sb-unstyled text-purple-600 font-bold">✓</span> TypeScript types</li>
+										<li className="sb-unstyled flex items-center gap-2"><span className="sb-unstyled text-purple-600">✓</span> Storybook docs</li>
+										<li className="sb-unstyled flex items-center gap-2"><span className="sb-unstyled text-purple-600">✓</span> Hot reload ready</li>
+									</ul>
+								</div>
 							</div>
 						</div>
 					</TabsContent>
 
 					{/* Resources Tab */}
-					<TabsContent value="resources" className="mt-8">
-						<div className="space-y-8">
-							<div>
-								<h3 className="text-2xl font-bold mb-2">📚 Resources & Documentation</h3>
-								<p className="text-muted-foreground mb-8">Everything you need to get started with Component4</p>
+					<TabsContent value="resources" className="sb-unstyled mt-8">
+						<div className="sb-unstyled space-y-8">
+							<div className="sb-unstyled">
+								<h3 className="sb-unstyled text-3xl font-bold text-slate-900 mb-3">📚 Resources & Documentation</h3>
+								<p className="sb-unstyled text-slate-600 text-lg">Everything you need to get started with Component4</p>
 							</div>
 
 							{/* Resources Grid */}
-							<div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-								{/* Documentation */}
-								<Card>
-									<CardHeader>
-										<CardTitle className="flex items-center gap-2">
-											<Book className="w-5 h-5 text-primary" />
-											Component Library
-										</CardTitle>
-									</CardHeader>
-									<CardContent className="space-y-3">
-										<p className="text-sm text-muted-foreground">Browse all available components with live examples and source code</p>
-										<Button className="w-full gap-2" variant="outline">
-											View Components <ExternalLink className="w-4 h-4" />
-										</Button>
-									</CardContent>
-								</Card>
+							<div className="sb-unstyled grid grid-cols-1 md:grid-cols-2 gap-6">
+								{/* Component Library */}
+								<div className="sb-unstyled bg-white border border-blue-200 rounded-2xl p-8 shadow-md hover:shadow-lg transition-all overflow-hidden">
+									<div className="sb-unstyled w-12 h-12 bg-blue-100 border border-blue-200 rounded-lg flex items-center justify-center text-2xl mb-4">📖</div>
+									<h4 className="sb-unstyled text-lg font-bold text-slate-900 mb-2">Component Library</h4>
+									<p className="sb-unstyled text-slate-700 text-sm mb-6">Browse all available components with live examples and source code</p>
+									<Button className="sb-unstyled w-full gap-2 bg-blue-600 hover:bg-blue-700 text-white border-0 shadow-md">
+										View Components <ExternalLink className="w-4 h-4" />
+									</Button>
+								</div>
 
 								{/* Storybook Controls */}
-								<Card>
-									<CardHeader>
-										<CardTitle className="flex items-center gap-2">
-											<Palette className="w-5 h-5 text-primary" />
-											Interactive Examples
-										</CardTitle>
-									</CardHeader>
-									<CardContent className="space-y-3">
-										<p className="text-sm text-muted-foreground">Control component props in real-time with Storybook's interactive controls</p>
-										<Button className="w-full gap-2" variant="outline">
-											Explore Sidebar →
-										</Button>
-									</CardContent>
-								</Card>
+								<div className="sb-unstyled bg-white border border-purple-200 rounded-2xl p-8 shadow-md hover:shadow-lg transition-all overflow-hidden">
+									<div className="sb-unstyled w-12 h-12 bg-purple-100 border border-purple-200 rounded-lg flex items-center justify-center text-2xl mb-4">🎛️</div>
+									<h4 className="sb-unstyled text-lg font-bold text-slate-900 mb-2">Interactive Examples</h4>
+									<p className="sb-unstyled text-slate-700 text-sm mb-6">Control component props in real-time with Storybook's interactive controls</p>
+									<Button className="sb-unstyled w-full gap-2 bg-purple-600 hover:bg-purple-700 text-white border-0 shadow-md">
+										Explore Sidebar →
+									</Button>
+								</div>
 
 								{/* Design Tokens */}
-								<Card>
-									<CardHeader>
-										<CardTitle className="flex items-center gap-2">
-											<Palette className="w-5 h-5 text-primary" />
-											Design Tokens
-										</CardTitle>
-									</CardHeader>
-									<CardContent className="space-y-3">
-										<p className="text-sm text-muted-foreground">CSS variables and design token documentation</p>
-										<ul className="text-xs space-y-1 text-muted-foreground">
-											<li>• Colors & themes</li>
-											<li>• Typography scales</li>
-											<li>• Spacing system</li>
-											<li>• Shadows & elevation</li>
-										</ul>
-									</CardContent>
-								</Card>
+								<div className="sb-unstyled bg-white border border-cyan-200 rounded-2xl p-8 shadow-md hover:shadow-lg transition-all overflow-hidden">
+									<div className="sb-unstyled w-12 h-12 bg-cyan-100 border border-cyan-200 rounded-lg flex items-center justify-center text-2xl mb-4">🎨</div>
+									<h4 className="sb-unstyled text-lg font-bold text-slate-900 mb-2">Design Tokens</h4>
+									<p className="sb-unstyled text-slate-700 text-sm mb-6">CSS variables and design token documentation</p>
+									<ul className="sb-unstyled space-y-2 text-sm text-slate-700">
+										<li className="sb-unstyled flex items-center gap-2"><span className="sb-unstyled text-cyan-600 font-bold">•</span> Colors & themes</li>
+										<li className="sb-unstyled flex items-center gap-2"><span className="sb-unstyled text-cyan-600 font-bold">•</span> Typography scales</li>
+										<li className="sb-unstyled flex items-center gap-2"><span className="sb-unstyled text-cyan-600 font-bold">•</span> Spacing system</li>
+										<li className="sb-unstyled flex items-center gap-2"><span className="sb-unstyled text-cyan-600 font-bold">•</span> Shadows & elevation</li>
+									</ul>
+								</div>
 
-								{/* Getting Help */}
-								<Card>
-									<CardHeader>
-										<CardTitle className="flex items-center gap-2">
-											<Github className="w-5 h-5 text-primary" />
-											Support & Issues
-										</CardTitle>
-									</CardHeader>
-									<CardContent className="space-y-3">
-										<p className="text-sm text-muted-foreground">Report bugs, request features, or get help from the community</p>
-										<Button className="w-full gap-2" variant="outline">
-											GitHub Repository <ExternalLink className="w-4 h-4" />
-										</Button>
-									</CardContent>
-								</Card>
+								{/* Support */}
+								<div className="sb-unstyled bg-white border border-amber-200 rounded-2xl p-8 shadow-md hover:shadow-lg transition-all overflow-hidden">
+									<div className="sb-unstyled w-12 h-12 bg-amber-100 border border-amber-200 rounded-lg flex items-center justify-center text-2xl mb-4">🔗</div>
+									<h4 className="sb-unstyled text-lg font-bold text-slate-900 mb-2">Support & Issues</h4>
+									<p className="sb-unstyled text-slate-700 text-sm mb-6">Report bugs, request features, or get help from the community</p>
+									<Button className="sb-unstyled w-full gap-2 bg-amber-600 hover:bg-amber-700 text-white border-0 shadow-md">
+										GitHub Repository <ExternalLink className="w-4 h-4" />
+									</Button>
+								</div>
 							</div>
 
-							{/* Help Section */}
-							<Card className="bg-linear-to-r from-primary/10 to-primary/5 border-primary/20">
-								<CardHeader>
-									<CardTitle>🚀 Getting Started</CardTitle>
-								</CardHeader>
-								<CardContent className="space-y-4">
-									<div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-										<div>
-											<h4 className="font-semibold text-sm mb-2">1. Explore</h4>
-											<p className="text-xs text-muted-foreground">Browse components in the sidebar to see all available options</p>
-										</div>
-										<div>
-											<h4 className="font-semibold text-sm mb-2">2. Customize</h4>
-											<p className="text-xs text-muted-foreground">Use Storybook controls to test different component states</p>
-										</div>
-										<div>
-											<h4 className="font-semibold text-sm mb-2">3. Implement</h4>
-											<p className="text-xs text-muted-foreground">Copy component code and integrate into your projects</p>
-										</div>
+							{/* Getting Started Section */}
+							<div className="sb-unstyled bg-linear-to-br from-blue-50 to-cyan-50 border border-blue-200 rounded-2xl p-8 mt-8 shadow-md">
+								<h4 className="sb-unstyled text-2xl font-bold text-slate-900 mb-8">🚀 Getting Started in 3 Steps</h4>
+								<div className="sb-unstyled grid grid-cols-1 md:grid-cols-3 gap-8">
+									<div className="sb-unstyled space-y-3 p-4 bg-blue-100/50 rounded-xl border border-blue-200">
+										<div className="sb-unstyled w-10 h-10 bg-blue-200 border border-blue-300 rounded-lg flex items-center justify-center text-lg font-bold text-blue-700">1</div>
+										<h5 className="sb-unstyled font-semibold text-slate-900">Explore</h5>
+										<p className="sb-unstyled text-sm text-slate-700">Browse components in the sidebar to see all available options</p>
 									</div>
-								</CardContent>
-							</Card>
+									<div className="sb-unstyled space-y-3 p-4 bg-cyan-100/50 rounded-xl border border-cyan-200">
+										<div className="sb-unstyled w-10 h-10 bg-cyan-200 border border-cyan-300 rounded-lg flex items-center justify-center text-lg font-bold text-cyan-700">2</div>
+										<h5 className="sb-unstyled font-semibold text-slate-900">Customize</h5>
+										<p className="sb-unstyled text-sm text-slate-700">Use Storybook controls to test different component states</p>
+									</div>
+									<div className="sb-unstyled space-y-3 p-4 bg-purple-100/50 rounded-xl border border-purple-200">
+										<div className="sb-unstyled w-10 h-10 bg-purple-200 border border-purple-300 rounded-lg flex items-center justify-center text-lg font-bold text-purple-700">3</div>
+										<h5 className="sb-unstyled font-semibold text-slate-900">Implement</h5>
+										<p className="sb-unstyled text-sm text-slate-700">Copy component code and integrate into your projects</p>
+									</div>
+								</div>
+							</div>
 						</div>
 					</TabsContent>
 				</Tabs>
 
 				{/* Footer */}
-				<div className="mt-16 text-center text-white/70">
-					<p>🎨 Explore more components in the Storybook sidebar</p>
+				<div className="sb-unstyled mt-20 text-center">
+					<div className="sb-unstyled inline-block px-8 py-6 bg-white border border-slate-200 rounded-2xl shadow-md">
+						<p className="sb-unstyled text-slate-900 font-semibold">
+							✨ Explore more components in the Storybook sidebar
+						</p>
+						<p className="sb-unstyled text-xs text-slate-500 mt-3">Last updated: Today • Built with ❤️ for developers</p>
+					</div>
 				</div>
 			</div>
 		</div>

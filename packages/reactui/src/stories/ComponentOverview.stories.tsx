@@ -14,6 +14,7 @@ type Story = StoryObj<typeof meta>;
 interface ComponentStats {
   basic: number;
   extended: number;
+  custom: number;
   hooks: number;
   totalComponents: number;
   totalAll: number;
@@ -59,7 +60,7 @@ export const Overview: Story = {
           {/* Component Statistics Cards */}
           <div className="mb-12">
             <h2 className="text-3xl font-bold text-gray-900 mb-8">Component Statistics</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
               <StatCard
                 count={stats.basic}
                 label="Basic Components"
@@ -71,8 +72,15 @@ export const Overview: Story = {
                 count={stats.extended}
                 label="Extended Components"
                 description="Enhanced components with features"
-                bgColor="bg-green-50"
-                textColor="text-green-600"
+                bgColor="bg-emerald-50"
+                textColor="text-emerald-600"
+              />
+              <StatCard
+                count={stats.custom}
+                label="Custom Components"
+                description="Complex custom-built components"
+                bgColor="bg-purple-50"
+                textColor="text-purple-600"
               />
               <StatCard
                 count={stats.hooks}
@@ -82,9 +90,9 @@ export const Overview: Story = {
                 textColor="text-amber-600"
               />
               <StatCard
-                count={stats.totalAll}
-                label="Total Items"
-                description="All components and hooks"
+                count={stats.totalComponents}
+                label="Total Components"
+                description="All UI components (basic + extended + custom)"
                 bgColor="bg-indigo-50"
                 textColor="text-indigo-600"
               />
@@ -92,7 +100,7 @@ export const Overview: Story = {
           </div>
 
           {/* Component Categories */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-12">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 mb-12">
             {/* Basic Components */}
             <div className="bg-white rounded-lg shadow-md p-8">
               <h3 className="text-2xl font-bold text-gray-900 mb-4">🎨 Basic Components</h3>
@@ -128,16 +136,37 @@ export const Overview: Story = {
             <div className="bg-white rounded-lg shadow-md p-8">
               <h3 className="text-2xl font-bold text-gray-900 mb-4">✨ Extended Components</h3>
               <p className="text-gray-700 mb-4">
-                <span className="font-semibold text-green-600">{stats.extended} components</span> - Enhanced with additional features
+                <span className="font-semibold text-emerald-600">{stats.extended} components</span> - Enhanced with additional features
               </p>
               <ul className="space-y-2 text-sm text-gray-700">
                 <li>• <span className="font-semibold">AvatarEX</span> - Extended Avatar component</li>
-                <li>• <span className="font-semibold">ButtonAsyncEX</span> - Async-aware button with loading states</li>
+                <li>• <span className="font-semibold">ButtonAsyncEX</span> - Async-aware button</li>
                 <li>• <span className="font-semibold">FieldEX</span> - Enhanced form field wrapper</li>
-                <li>• <span className="font-semibold">InputEX</span> - Extended input with features</li>
+                <li>• <span className="font-semibold">InputEX</span> - Extended input component</li>
                 <li>• <span className="font-semibold">PaginationEX</span> - Extended pagination</li>
                 <li>• <span className="font-semibold">RadioGroupEX</span> - Enhanced radio group</li>
                 <li>• <span className="font-semibold">SelectEX</span> - Extended select component</li>
+              </ul>
+            </div>
+
+            {/* Custom Components */}
+            <div className="bg-white rounded-lg shadow-md p-8">
+              <h3 className="text-2xl font-bold text-gray-900 mb-4">🚀 Custom Components</h3>
+              <p className="text-gray-700 mb-4">
+                <span className="font-semibold text-purple-600">{stats.custom} components</span> - Complex custom-built components
+              </p>
+              <ul className="space-y-2 text-sm text-gray-700">
+                <li>
+                  • <span className="font-semibold">Multi-Step</span> - Complete multi-step form component with:
+                  <ul className="ml-4 mt-1 space-y-1 text-xs text-gray-600">
+                    <li>• Multi-step context management</li>
+                    <li>• Step routing integration</li>
+                    <li>• Mobile stepper variant</li>
+                  </ul>
+                </li>
+                <li>
+                  • <span className="font-semibold">Phone Input</span> - International phone input component
+                </li>
               </ul>
             </div>
           </div>
@@ -177,10 +206,13 @@ export const Overview: Story = {
 import { Button, Input, Dialog } from '@c4/reactui';
 
 // Extended components
-import { ButtonAsyncEX, SelectEX } from '@c4/reactui';
+import { ButtonAsyncEX, SelectEX, FieldEX } from '@c4/reactui';
+
+// Custom components
+import { MultiStep, PhoneInput } from '@c4/reactui';
 
 // Hooks
-import { useTheme, useMobile } from '@c4/reactui';`}</pre>
+import { useTheme, useMobile, useFileUpload } from '@c4/reactui';`}</pre>
             </div>
           </div>
 
