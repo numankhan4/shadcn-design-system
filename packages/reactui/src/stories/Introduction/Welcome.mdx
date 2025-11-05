@@ -1,11 +1,491 @@
+'use client';
+
 import { Meta } from '@storybook/blocks';
+import { Button } from "../../components/ui/Button";
+import { Badge } from "../../components/ui/badge";
+import { Avatar, AvatarFallback, AvatarImage } from "../../components/ui/avatar";
+import { Card, CardHeader, CardContent, CardTitle, CardDescription } from "../../components/ui/card";
+import { Input } from "../../components/ui/Input";
+import { Pagination, PaginationContent,PaginationEllipsis, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from "../../components/ui/pagination";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "../../components/ui/tabs";
+import { X, CheckCircle2, Star, Zap, Book, Palette, Lock, Zap as Lightning, BookOpen, Github, ExternalLink } from "@c4/shad-icons";
 
 <Meta title="Introduction/Welcome" />
 
-<div class="welcome-container">
+export const ComponentShowcase = () => {
+	return (
+		<div className="min-h-screen from-primary  relative overflow-hidden p-8 mx-auto max-w-6xl">
+			{/* Background decoration */}
+			<div className="absolute inset-0 opacity-10">
+				<div className="absolute top-20 left-20 w-72 h-72 bg-white rounded-full blur-3xl" />
+				<div className="absolute bottom-20 right-20 w-96 h-96 bg-white rounded-full blur-3xl" />
+			</div>
 
-{/* # 👋 Welcome to Component4 Design System
+			{/* Main Content */}
+			<div className="relative z-10">
+				{/* Header */}
+				<div className="text-center mb-12 text-white">
+					<h1 className="text-4xl font-bold mb-4">🎨 Component4 Design System</h1>
+					<p className="text-xl text-white/80 mb-2">Production-ready React components for modern applications</p>
+					<p className="text-base text-white/60">Built on accessibility standards, design tokens, and developer experience</p>
+				</div>
 
-<p class="text-white">A modern, accessible, and themeable React component library built with **Tailwind CSS**, **Radix UI**, and **TypeScript**.</p> */}
+				{/* Welcome Section */}
+				<div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-12">
+					{/* About */}
+					<Card className="bg-white/95 backdrop-blur lg:col-span-1">
+						<CardHeader>
+							<CardTitle className="flex items-center gap-2">
+								<BookOpen className="w-5 h-5 text-primary" />
+								What is Component4?
+							</CardTitle>
+						</CardHeader>
+						<CardContent className="space-y-3">
+							<p className="text-sm text-muted-foreground">
+								Component4 is a comprehensive React component library and design system designed to accelerate development while maintaining consistency and accessibility.
+							</p>
+							<p className="text-sm font-semibold">
+								Built on industry-best practices with accessibility and developer experience in mind.
+							</p>
+						</CardContent>
+					</Card>
 
-</div>
+					{/* Key Features */}
+					<Card className="bg-white/95 backdrop-blur lg:col-span-1">
+						<CardHeader>
+							<CardTitle className="flex items-center gap-2">
+								<Zap className="w-5 h-5 text-primary" />
+								Key Features
+							</CardTitle>
+						</CardHeader>
+						<CardContent className="space-y-2">
+							<div className="flex gap-2 text-sm">
+								<CheckCircle2 className="w-4 h-4 text-success shrink-0 mt-0.5" />
+								<span>Automatic theming support</span>
+							</div>
+							<div className="flex gap-2 text-sm">
+								<CheckCircle2 className="w-4 h-4 text-success shrink-0 mt-0.5" />
+								<span>WCAG AA accessible</span>
+							</div>
+							<div className="flex gap-2 text-sm">
+								<CheckCircle2 className="w-4 h-4 text-success shrink-0 mt-0.5" />
+								<span>Full TypeScript support</span>
+							</div>
+							<div className="flex gap-2 text-sm">
+								<CheckCircle2 className="w-4 h-4 text-success shrink-0 mt-0.5" />
+								<span>Tree-shakable imports</span>
+							</div>
+						</CardContent>
+					</Card>
+
+					{/* Quick Start */}
+					<Card className="bg-white/95 backdrop-blur lg:col-span-1">
+						<CardHeader>
+							<CardTitle className="flex items-center gap-2">
+								<Lightning className="w-5 h-5 text-primary" />
+								Quick Start
+							</CardTitle>
+						</CardHeader>
+						<CardContent className="space-y-3">
+							<div className="space-y-1">
+								<p className="text-xs font-semibold text-muted-foreground">Explore components</p>
+								<p className="text-sm">Browse the sidebar to discover all available components</p>
+							</div>
+							<Button className="w-full" variant="outline">Explore Components →</Button>
+						</CardContent>
+					</Card>
+				</div>
+
+				{/* Divider and spacing */}
+	
+                <section className="mb-12  border-t border-white/20"></section>
+				{/* Component Showcase Section */}
+				<div className="mb-12">
+					<h2 className="text-2xl font-bold text-white mb-6">🔍 Component Showcase</h2>
+				</div>
+
+				<Tabs defaultValue="showcase" className="w-full">
+					<TabsList className="grid w-full max-w-2xl mx-auto grid-cols-5">
+						<TabsTrigger value="showcase">Showcase</TabsTrigger>
+						<TabsTrigger value="forms">Forms</TabsTrigger>
+						<TabsTrigger value="layouts">Layouts</TabsTrigger>
+						<TabsTrigger value="principles">Principles</TabsTrigger>
+						<TabsTrigger value="resources">Resources</TabsTrigger>
+					</TabsList>
+
+					{/* Showcase Tab */}
+					<TabsContent value="showcase" className="mt-8">
+						<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+							{/* Buttons */}
+							<Card className="bg-white/95 backdrop-blur">
+								<CardHeader>
+									<CardTitle className="flex items-center gap-2">
+										<Zap className="w-5 h-5 text-primary" />
+										Buttons
+									</CardTitle>
+								</CardHeader>
+								<CardContent className="space-y-3">
+									<Button className="w-full">Primary Button</Button>
+									<Button variant="outline" className="w-full">Outline Button</Button>
+									<Button variant="secondary" className="w-full">Secondary</Button>
+								</CardContent>
+							</Card>
+
+							{/* Badges */}
+							<Card className="bg-white/95 backdrop-blur">
+								<CardHeader>
+									<CardTitle className="flex items-center gap-2">
+										<Star className="w-5 h-5 text-primary" />
+										Badges
+									</CardTitle>
+								</CardHeader>
+								<CardContent>
+									<div className="flex flex-wrap gap-2">
+										<Badge>Default</Badge>
+										<Badge variant="secondary">Secondary</Badge>
+										<Badge variant="destructive">Destructive</Badge>
+										<Badge variant="outline">Outline</Badge>
+									</div>
+								</CardContent>
+							</Card>
+
+							{/* Avatars */}
+							<Card className="bg-white/95 backdrop-blur">
+								<CardHeader>
+									<CardTitle className="flex items-center gap-2">
+										<CheckCircle2 className="w-5 h-5 text-primary" />
+										Avatars
+									</CardTitle>
+								</CardHeader>
+								<CardContent>
+									<div className="flex -space-x-2">
+										<Avatar className="border-2 border-background">
+											<AvatarImage src="https://i.pravatar.cc/150?img=1" />
+											<AvatarFallback>A1</AvatarFallback>
+										</Avatar>
+										<Avatar className="border-2 border-background">
+											<AvatarImage src="https://i.pravatar.cc/150?img=2" />
+											<AvatarFallback>A2</AvatarFallback>
+										</Avatar>
+										<Avatar className="border-2 border-background">
+											<AvatarImage src="https://i.pravatar.cc/150?img=3" />
+											<AvatarFallback>A3</AvatarFallback>
+										</Avatar>
+										<Button size="icon" variant="outline" className="ml-2 rounded-full h-8 w-8">
+											+
+										</Button>
+									</div>
+								</CardContent>
+							</Card>
+
+							{/* Search Filter */}
+							<Card className="bg-white/95 backdrop-blur md:col-span-1">
+								<CardHeader>
+									<CardTitle>Filters</CardTitle>
+								</CardHeader>
+								<CardContent>
+									<div className="flex items-center gap-2">
+										<Badge variant="secondary" className="flex items-center gap-2 pr-1">
+											<span className="text-sm">👤 Scott Bowen</span>
+											<Button size="icon" variant="ghost" className="h-5 w-5">
+												<X className="h-3 w-3" />
+											</Button>
+										</Badge>
+									</div>
+								</CardContent>
+							</Card>
+
+							{/* Pagination */}
+							<Card className="bg-white/95 backdrop-blur md:col-span-2">
+								<CardHeader>
+									<CardTitle>Pagination</CardTitle>
+								</CardHeader>
+								<CardContent>
+									<div style={{listStyle: 'none', listStyleType: 'none'}}>
+										<Pagination>
+											<PaginationContent style={{listStyle: 'none', listStyleType: 'none'}}>
+												<PaginationItem>
+													<PaginationPrevious href="#" />
+												</PaginationItem>
+												<PaginationItem>
+													<PaginationLink href="#">
+														1
+													</PaginationLink>
+												</PaginationItem>
+												<PaginationItem>
+													<PaginationLink href="#">
+														2
+													</PaginationLink>
+												</PaginationItem>
+												<PaginationItem>
+													<PaginationNext href="#" />
+												</PaginationItem>
+											</PaginationContent>
+										</Pagination>
+									</div>
+								</CardContent>
+							</Card>
+
+							{/* Success Message */}
+							<Card className="bg-white/95 backdrop-blur">
+								<CardHeader>
+									<CardTitle>Status</CardTitle>
+								</CardHeader>
+								<CardContent>
+									<div className="flex items-center gap-2 text-success">
+										<CheckCircle2 className="h-8 w-8" />
+										<span className="font-semibold">Verified</span>
+									</div>
+								</CardContent>
+							</Card>
+						</div>
+					</TabsContent>
+
+					{/* Forms Tab */}
+					<TabsContent value="forms" className="mt-8">
+						<Card className="bg-white/95 backdrop-blur max-w-md mx-auto">
+							<CardHeader>
+								<CardTitle>Form Example</CardTitle>
+								<CardDescription>Fill out this simple form</CardDescription>
+							</CardHeader>
+							<CardContent className="space-y-4">
+								<div>
+									<label className="text-sm font-medium">Email</label>
+									<Input type="email" placeholder="Enter your email" />
+								</div>
+								<div>
+									<label className="text-sm font-medium">Search</label>
+									<Input type="text" placeholder="Search..." />
+								</div>
+								<Button className="w-full">Submit</Button>
+							</CardContent>
+						</Card>
+					</TabsContent>
+
+					{/* Layouts Tab */}
+					<TabsContent value="layouts" className="mt-8">
+						<div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+							<Card className="bg-white/95 backdrop-blur">
+								<CardHeader>
+									<CardTitle>Card Example 1</CardTitle>
+								</CardHeader>
+								<CardContent>
+									<p className="text-muted-foreground">This is a simple card layout with a header and content area.</p>
+								</CardContent>
+							</Card>
+							<Card className="bg-white/95 backdrop-blur">
+								<CardHeader>
+									<CardTitle>Card Example 2</CardTitle>
+								</CardHeader>
+								<CardContent>
+									<p className="text-muted-foreground">Cards are versatile containers for organizing content.</p>
+								</CardContent>
+							</Card>
+						</div>
+					</TabsContent>
+
+					{/* Principles Tab */}
+					<TabsContent value="principles" className="mt-8">
+						<div className="space-y-8">
+							<div>
+								<h3 className="text-2xl font-bold mb-2">📋 Design Principles</h3>
+								<p className="text-muted-foreground mb-8">Core values that guide Component4's design and development</p>
+							</div>
+
+							{/* Principles Grid */}
+							<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+								{/* Accessibility */}
+								<Card>
+									<CardHeader>
+										<CardTitle className="flex items-center gap-2">
+											<Lock className="w-5 h-5 text-primary" />
+											Accessibility First
+										</CardTitle>
+									</CardHeader>
+									<CardContent className="space-y-3">
+										<p className="text-sm text-muted-foreground">
+											WCAG AA compliant components with full keyboard navigation, screen reader support, and semantic HTML.
+										</p>
+										<ul className="text-xs space-y-1 text-muted-foreground">
+											<li>✓ Keyboard accessible</li>
+											<li>✓ Screen reader ready</li>
+											<li>✓ Color contrast compliant</li>
+										</ul>
+									</CardContent>
+								</Card>
+
+								{/* Consistency */}
+								<Card>
+									<CardHeader>
+										<CardTitle className="flex items-center gap-2">
+											<Palette className="w-5 h-5 text-primary" />
+											Design Tokens
+										</CardTitle>
+									</CardHeader>
+									<CardContent className="space-y-3">
+										<p className="text-sm text-muted-foreground">
+											Single source of truth for colors, typography, spacing, and other design decisions.
+										</p>
+										<ul className="text-xs space-y-1 text-muted-foreground">
+											<li>✓ CSS variables</li>
+											<li>✓ Theme support</li>
+											<li>✓ Auto-updates</li>
+										</ul>
+									</CardContent>
+								</Card>
+
+								{/* Developer Experience */}
+								<Card>
+									<CardHeader>
+										<CardTitle className="flex items-center gap-2">
+											<BookOpen className="w-5 h-5 text-primary" />
+											Developer Experience
+										</CardTitle>
+									</CardHeader>
+									<CardContent className="space-y-3">
+										<p className="text-sm text-muted-foreground">
+											TypeScript support, clear documentation, and intuitive APIs for rapid development.
+										</p>
+										<ul className="text-xs space-y-1 text-muted-foreground">
+											<li>✓ TypeScript types</li>
+											<li>✓ Storybook docs</li>
+											<li>✓ Hot reload ready</li>
+										</ul>
+									</CardContent>
+								</Card>
+							</div>
+						</div>
+					</TabsContent>
+
+					{/* Resources Tab */}
+					<TabsContent value="resources" className="mt-8">
+						<div className="space-y-8">
+							<div>
+								<h3 className="text-2xl font-bold mb-2">📚 Resources & Documentation</h3>
+								<p className="text-muted-foreground mb-8">Everything you need to get started with Component4</p>
+							</div>
+
+							{/* Resources Grid */}
+							<div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+								{/* Documentation */}
+								<Card>
+									<CardHeader>
+										<CardTitle className="flex items-center gap-2">
+											<Book className="w-5 h-5 text-primary" />
+											Component Library
+										</CardTitle>
+									</CardHeader>
+									<CardContent className="space-y-3">
+										<p className="text-sm text-muted-foreground">Browse all available components with live examples and source code</p>
+										<Button className="w-full gap-2" variant="outline">
+											View Components <ExternalLink className="w-4 h-4" />
+										</Button>
+									</CardContent>
+								</Card>
+
+								{/* Storybook Controls */}
+								<Card>
+									<CardHeader>
+										<CardTitle className="flex items-center gap-2">
+											<Palette className="w-5 h-5 text-primary" />
+											Interactive Examples
+										</CardTitle>
+									</CardHeader>
+									<CardContent className="space-y-3">
+										<p className="text-sm text-muted-foreground">Control component props in real-time with Storybook's interactive controls</p>
+										<Button className="w-full gap-2" variant="outline">
+											Explore Sidebar →
+										</Button>
+									</CardContent>
+								</Card>
+
+								{/* Design Tokens */}
+								<Card>
+									<CardHeader>
+										<CardTitle className="flex items-center gap-2">
+											<Palette className="w-5 h-5 text-primary" />
+											Design Tokens
+										</CardTitle>
+									</CardHeader>
+									<CardContent className="space-y-3">
+										<p className="text-sm text-muted-foreground">CSS variables and design token documentation</p>
+										<ul className="text-xs space-y-1 text-muted-foreground">
+											<li>• Colors & themes</li>
+											<li>• Typography scales</li>
+											<li>• Spacing system</li>
+											<li>• Shadows & elevation</li>
+										</ul>
+									</CardContent>
+								</Card>
+
+								{/* Getting Help */}
+								<Card>
+									<CardHeader>
+										<CardTitle className="flex items-center gap-2">
+											<Github className="w-5 h-5 text-primary" />
+											Support & Issues
+										</CardTitle>
+									</CardHeader>
+									<CardContent className="space-y-3">
+										<p className="text-sm text-muted-foreground">Report bugs, request features, or get help from the community</p>
+										<Button className="w-full gap-2" variant="outline">
+											GitHub Repository <ExternalLink className="w-4 h-4" />
+										</Button>
+									</CardContent>
+								</Card>
+							</div>
+
+							{/* Help Section */}
+							<Card className="bg-linear-to-r from-primary/10 to-primary/5 border-primary/20">
+								<CardHeader>
+									<CardTitle>🚀 Getting Started</CardTitle>
+								</CardHeader>
+								<CardContent className="space-y-4">
+									<div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+										<div>
+											<h4 className="font-semibold text-sm mb-2">1. Explore</h4>
+											<p className="text-xs text-muted-foreground">Browse components in the sidebar to see all available options</p>
+										</div>
+										<div>
+											<h4 className="font-semibold text-sm mb-2">2. Customize</h4>
+											<p className="text-xs text-muted-foreground">Use Storybook controls to test different component states</p>
+										</div>
+										<div>
+											<h4 className="font-semibold text-sm mb-2">3. Implement</h4>
+											<p className="text-xs text-muted-foreground">Copy component code and integrate into your projects</p>
+										</div>
+									</div>
+								</CardContent>
+							</Card>
+						</div>
+					</TabsContent>
+				</Tabs>
+
+				{/* Footer */}
+				<div className="mt-16 text-center text-white/70">
+					<p>🎨 Explore more components in the Storybook sidebar</p>
+				</div>
+			</div>
+		</div>
+	);
+};
+
+export const DesignPrinciples = () => {
+	return (
+		<div className="min-h-screen p-8">
+			<div className="container mx-auto max-w-6xl">
+				{/* Section Title */}
+				<div className="mb-12">
+					<h2 className="text-3xl font-bold mb-2">📋 Design Principles</h2>
+					<p className="text-muted-foreground">Core values that guide Component4's design and development</p>
+				</div>
+			</div>
+		</div>
+	);
+};
+
+export const BestPractices = () => null;
+
+export const Resources = () => null;
+
+export default ComponentShowcase;

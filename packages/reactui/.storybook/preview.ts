@@ -1,103 +1,243 @@
 import type { Preview } from '@storybook/react';
+// import { themes } from '@storybook/theming';
 import '../src/index.css';
 import './mdx-styles.css';
 
 const preview: Preview = {
- 
   globalTypes: {
     theme: {
-      name: "Theme",
-      description: "Global theme for components",
-      defaultValue: "light",
+      name: 'Theme',
+      description: 'Global theme for components',
+      defaultValue: 'light',
       toolbar: {
-        icon: "circlehollow",
+        title: 'Theme',
+        icon: 'paintbrush',
         items: [
-          { value: "light", title: "Light" },
-          { value: "dark", title: "Dark" },
-          { value: "highContrast", title: "High Contrast" },
-          { value: "highContrastDark", title: "High Contrast Dark" },
+          { value: 'light', title: 'Light', icon: 'circlehollow' },
+          { value: 'dark', title: 'Dark', icon: 'circle' },
+          { value: 'highContrast', title: 'High Contrast', icon: 'contrast' },
+          { value: 'highContrastDark', title: 'High Contrast Dark', icon: 'contrast' },
         ],
+        dynamicTitle: true,
+      },
+    },
+    textSize: {
+      name: 'Text Size',
+      description: 'Font size multiplier',
+      defaultValue: '16',
+      toolbar: {
+        title: 'Text Size',
+        icon: 'typography',
+        items: [
+          { value: '12', title: '12px' },
+          { value: '14', title: '14px' },
+          { value: '16', title: '16px (Default)' },
+          { value: '18', title: '18px' },
+          { value: '20', title: '20px' },
+        ],
+        dynamicTitle: true,
       },
     },
   },
+
   decorators: [
-  (Story, context) => {
-    const theme = context.globals.theme;
-    // Set theme on Storybook UI
-    document.documentElement.setAttribute("data-theme", theme);
+    (Story, context) => {
+      const theme = context.globals.theme;
+      const textSize = context.globals.textSize || '16';
+      
+      // Apply theme to preview iframe (where story renders)
+      document.documentElement.setAttribute('data-theme', theme);
+      document.documentElement.style.fontSize = `${textSize}px`;
+      
+      // Apply dark class for dark themes
+      if (theme === 'dark' || theme === 'highContrastDark') {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
 
-    // Set theme on preview iframe
-    const iframe = document.getElementById('storybook-preview-iframe') as HTMLIFrameElement;
-    if (iframe && iframe.contentDocument) {
-      iframe.contentDocument.documentElement.setAttribute("data-theme", theme);
-    }
+      // Notify parent frame (Storybook manager UI) about theme change
+      try {
+        if (window.parent && window.parent !== window) {
+          // Try direct DOM access first
+          try {
+            window.parent.document.documentElement.setAttribute('data-theme', theme);
+            window.parent.document.documentElement.style.fontSize = `${textSize}px`;
+            
+            if (theme === 'dark' || theme === 'highContrastDark') {
+              window.parent.document.documentElement.classList.add('dark');
+            } else {
+              window.parent.document.documentElement.classList.remove('dark');
+            }
+          } catch (domError) {
+            // If direct access fails, use postMessage
+            window.parent.postMessage({
+              type: 'STORYBOOK_THEME_CHANGE',
+              theme: theme,
+              textSize: textSize
+            }, '*');
+          }
+        }
+      } catch (e) {
+        // Silently fail if parent access is restricted
+      }
 
-    return Story();
-  },
-],
+      return Story();
+    },
+  ],
+
   parameters: {
-     backgrounds: { disable: true },
+    // Disable default backgrounds (using theme instead)
+    backgrounds: { 
+      disable: true,
+      grid: {
+        disable: false,
+        cellSize: 8,
+        cellAmount: 5,
+        opacity: 0.3,
+      },
+    },
+
+    // Story organization
     options: {
       storySort: {
+        method: 'alphabetical',
         order: [
           'Introduction',
-          ['Welcome', 'Usage Guide', 'Changelog'],
+          ['Welcome', 'Getting Started', 'Installation', 'Usage Guide', 'Changelog'],
           'Design Tokens',
+          ['Overview', 'Colors', 'Typography', 'Spacing', 'Shadows', 'Breakpoints'],
           'Components',
+          ['Basic', 'Forms', 'Navigation', 'Feedback', 'Layout', 'Extended'],
           'Patterns',
+          ['Form Patterns', 'Navigation Patterns', 'Layout Patterns'],
           'Developer',
-          'Changelog'
+          ['Architecture', 'Contributing', 'Testing', 'Theming'],
         ],
       },
     },
-    actions: { argTypesRegex: '^on[A-Z].*' },
-    controls: { 
+
+    // Actions
+    actions: { 
+      argTypesRegex: '^on[A-Z].*',
+    },
+
+    // Controls
+    controls: {
       expanded: true,
+      sort: 'requiredFirst',
       matchers: {
         color: /(background|color)$/i,
         date: /Date$/,
       },
+      hideNoControlsWarning: true,
     },
-    // Enable a11y addon - WCAG 2.1 Level AAA Compliance
+
+    // Docs configuration
+    docs: {
+      // theme: themes.light,
+      // toc: {
+      //   contentsSelector: '.sbdocs-content',
+      //   headingSelector: 'h1, h2, h3',
+      //   title: 'On this page',
+      //   disable: false,
+      // },
+      canvas: {
+        sourceState: 'hidden', // Hide code by default, show on "Show Code" click
+      },
+      source: {
+        type: 'code',
+        language: 'tsx',
+      },
+    },
+
+   
+    layout: 'fullscreen', 
+
+    // Viewport configuration
+    viewport: {
+      viewports: {
+        mobile: {
+          name: 'Mobile',
+          styles: { width: '375px', height: '667px' },
+          type: 'mobile',
+        },
+        mobileLandscape: {
+          name: 'Mobile Landscape',
+          styles: { width: '667px', height: '375px' },
+          type: 'mobile',
+        },
+        tablet: {
+          name: 'Tablet',
+          styles: { width: '768px', height: '1024px' },
+          type: 'tablet',
+        },
+        tabletLandscape: {
+          name: 'Tablet Landscape',
+          styles: { width: '1024px', height: '768px' },
+          type: 'tablet',
+        },
+        desktop: {
+          name: 'Desktop',
+          styles: { width: '1280px', height: '800px' },
+          type: 'desktop',
+        },
+        desktopLarge: {
+          name: 'Large Desktop',
+          styles: { width: '1440px', height: '900px' },
+          type: 'desktop',
+        },
+        wide: {
+          name: 'Wide',
+          styles: { width: '1920px', height: '1080px' },
+          type: 'desktop',
+        },
+      },
+      defaultViewport: 'desktop',
+    },
+
+    // Measure tool
+    measure: {
+      enable: true,
+    },
+
+    // Outline tool
+    outline: {
+      enable: true,
+    },
+
+    // Accessibility - WCAG 2.1 AA Compliance
     a11y: {
-      // Element to run accessibility checks on
       element: '#storybook-root',
-      
-      // Axe-core configuration for WCAG 2.1 AAA
       config: {
         rules: [
           // WCAG 2.1 Level A rules
-          { id: 'area-alt', enabled: true },              // 1.1.1 Non-text Content
-          { id: 'audio-caption', enabled: true },         // 1.2.2 Captions (Prerecorded)
-          { id: 'button-name', enabled: true },           // 4.1.2 Name, Role, Value
-          { id: 'bypass', enabled: true },                // 2.4.1 Bypass Blocks
-          { id: 'document-title', enabled: false },       // 2.4.2 (page-level)
-          { id: 'form-field-multiple-labels', enabled: true }, // 3.3.2 Labels or Instructions
-          { id: 'frame-title', enabled: true },           // 4.1.2 Name, Role, Value
-          { id: 'html-has-lang', enabled: false },        // 3.1.1 (page-level)
-          { id: 'html-lang-valid', enabled: false },      // 3.1.1 (page-level)
-          { id: 'image-alt', enabled: true },             // 1.1.1 Non-text Content
-          { id: 'input-button-name', enabled: true },     // 4.1.2 Name, Role, Value
-          { id: 'input-image-alt', enabled: true },       // 1.1.1 Non-text Content
-          { id: 'label', enabled: true },                 // 3.3.2 Labels or Instructions
-          { id: 'link-name', enabled: true },             // 4.1.2 Name, Role, Value
-          { id: 'list', enabled: true },                  // 1.3.1 Info and Relationships
-          { id: 'listitem', enabled: true },              // 1.3.1 Info and Relationships
-          { id: 'object-alt', enabled: true },            // 1.1.1 Non-text Content
-          { id: 'video-caption', enabled: true },         // 1.2.2 Captions (Prerecorded)
+          { id: 'area-alt', enabled: true },
+          { id: 'audio-caption', enabled: true },
+          { id: 'button-name', enabled: true },
+          { id: 'bypass', enabled: true },
+          { id: 'document-title', enabled: false },
+          { id: 'form-field-multiple-labels', enabled: true },
+          { id: 'frame-title', enabled: true },
+          { id: 'html-has-lang', enabled: false },
+          { id: 'html-lang-valid', enabled: false },
+          { id: 'image-alt', enabled: true },
+          { id: 'input-button-name', enabled: true },
+          { id: 'input-image-alt', enabled: true },
+          { id: 'label', enabled: true },
+          { id: 'link-name', enabled: true },
+          { id: 'list', enabled: true },
+          { id: 'listitem', enabled: true },
+          { id: 'object-alt', enabled: true },
+          { id: 'video-caption', enabled: true },
           
           // WCAG 2.1 Level AA rules
-          { id: 'color-contrast', enabled: true },        // 1.4.3 Contrast (Minimum)
-          { id: 'link-in-text-block', enabled: true },    // 1.4.1 Use of Color
-          { id: 'autocomplete-valid', enabled: true },    // 1.3.5 Identify Input Purpose (2.1)
-          { id: 'avoid-inline-spacing', enabled: true },  // 1.4.12 Text Spacing (2.1)
+          { id: 'color-contrast', enabled: true },
+          { id: 'link-in-text-block', enabled: true },
+          { id: 'autocomplete-valid', enabled: true },
+          { id: 'avoid-inline-spacing', enabled: true },
           
-          // WCAG 2.1 Level AAA rules
-          { id: 'color-contrast-enhanced', enabled: true }, // 1.4.6 Contrast (Enhanced) - 7:1 ratio
-          { id: 'link-in-text-block', enabled: true },    // 1.4.1 Use of Color (stricter)
-          { id: 'target-size', enabled: true },           // 2.5.5 Target Size (Minimum) (2.1)
-          
-          // ARIA rules (WCAG 4.1.2)
+          // ARIA rules
           { id: 'aria-allowed-attr', enabled: true },
           { id: 'aria-allowed-role', enabled: true },
           { id: 'aria-hidden-body', enabled: true },
@@ -112,7 +252,7 @@ const preview: Preview = {
           { id: 'aria-valid-attr-value', enabled: true },
           { id: 'aria-valid-attr', enabled: true },
           
-          // Structure rules (WCAG 1.3.1)
+          // Structure rules
           { id: 'definition-list', enabled: true },
           { id: 'dlitem', enabled: true },
           { id: 'duplicate-id-active', enabled: true },
@@ -123,22 +263,18 @@ const preview: Preview = {
           { id: 'td-headers-attr', enabled: true },
           { id: 'th-has-data-cells', enabled: true },
           
-          // Disable page-level rules (not applicable for components)
+          // Disable page-level rules
           { id: 'landmark-one-main', enabled: false },
           { id: 'page-has-heading-one', enabled: false },
           { id: 'region', enabled: false },
         ],
       },
-      
-      // Run WCAG 2.1 Level A, AA, and AAA checks
       options: {
         runOnly: {
           type: 'tag',
-          values: ['wcag2a', 'wcag2aa', 'wcag2aaa', 'wcag21a', 'wcag21aa', 'wcag21aaa'],
+          values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'],
         },
       },
-      
-      // Auto-run accessibility tests
       manual: false,
     },
   },

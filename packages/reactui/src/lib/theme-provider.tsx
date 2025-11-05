@@ -11,7 +11,7 @@ import {
   SelectValue,
   SelectItem
 } from '../components/ui/select';
-import { Sun, Moon, Monitor, Contrast, MoonStar } from '@c4/shad-icons';
+import { Sun, Moon, Monitor } from '@c4/shad-icons';
 
 
 type ThemeName = "light" | "dark" | "highContrast" | "highContrastDark" | "system";
@@ -31,7 +31,7 @@ interface ThemeProviderProps {
   storageKey?: string;
   /** Choose switcher type for ThemeSwitcher component */
   switcherVariant?: 'select' | 'button';
-  themeDisplayNames?: Record<ThemeName, string>;
+  themeDisplayNames?: Partial<Record<ThemeName, string>>;
   allowAllThemes?: boolean;
 }
 
@@ -54,17 +54,35 @@ const defaultThemeDisplayNames: Record<ThemeName, string> = {
 
 export function ThemeProvider({
   children,
-  defaultTheme = 'light',
+  defaultTheme,
   storageKey = 'theme',
   switcherVariant = 'select',
-  themeDisplayNames = defaultThemeDisplayNames,
+  themeDisplayNames,
   allowAllThemes = false
 }: ThemeProviderProps) {
 
-  const [currentTheme, setCurrentTheme] = useState<ThemeName>(defaultTheme);
+  const initializeTheme = (): "light" | "dark" | "highContrast" | "highContrastDark" | "system" => {
+    if (typeof window === 'undefined') {
+      // Server-side: return defaultTheme or fallback
+      return defaultTheme || "light";
+    }
+    
+    if (defaultTheme) {
+      try {
+        return localStorage.getItem(storageKey) as ThemeName || defaultTheme;
+      } catch {
+        return defaultTheme;
+      }
+    } else {
+      return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    }
+  }
+  const [currentTheme, setCurrentTheme] = useState<ThemeName>(initializeTheme);
   const [hydrated, setHydrated] = useState(false);
-
   const getSystemTheme = (): "light" | "dark" | "highContrast" | "highContrastDark" => {
+    if (typeof window === 'undefined') {
+      return "light"; // Default fallback for SSR
+    }
     return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
   };
 
@@ -74,8 +92,6 @@ export function ThemeProvider({
       const savedTheme = localStorage.getItem(storageKey) as ThemeName;
       if (savedTheme && tokens[savedTheme]) {
         setCurrentTheme(savedTheme);
-      } else {
-        setCurrentTheme(defaultTheme);
       }
     } catch (error) {
       console.warn('Theme persistence not available:', error);
@@ -123,12 +139,19 @@ export function ThemeProvider({
   };
 
   let availableThemes: ThemeName[] = defaultTheme?.includes("Contrast") ? ['highContrast', 'highContrastDark', 'system'] : ['light', 'dark', 'system']
+  
+  // Merge default theme display names with user-provided overrides
+  const mergedThemeDisplayNames = {
+    ...defaultThemeDisplayNames,
+    ...themeDisplayNames
+  };
+
   const value: ThemeContextType = {
     currentTheme,
     setTheme,
     availableThemes: allowAllThemes ? ['light', 'dark', 'highContrast', 'highContrastDark', 'system'] : availableThemes,
     switcherVariant,
-    themeDisplayNames,
+    themeDisplayNames: mergedThemeDisplayNames,
   };
 
   if (!hydrated) return null;
@@ -172,14 +195,41 @@ export function useTheme() {
  * Shows a dropdown of available themes. Requires ThemeProvider.
  */
 export function ThemeSelect({ className = "" }: { className?: string }) {
-
   const { currentTheme, setTheme, availableThemes, themeDisplayNames } = useTheme();
-  const [activeTheme, setActiveTheme] = useState<ThemeName>(currentTheme);
+  const initialState = ()=>{
+    if(typeof window !== 'undefined' && localStorage.getItem('isSystem') === 'true'){
+      return "system";
+    }
+    return currentTheme;
+  }
+  const [activeTheme, setActiveTheme] = useState<ThemeName>(initialState);
 
   const handleSelectChange = (value: string) => {
     setTheme(value as ThemeName);
     setActiveTheme(value as ThemeName);
+    // Update localStorage immediately when user selects
+    if (typeof window !== 'undefined') {
+      if (value === "system") {
+        localStorage.setItem('isSystem', 'true');
+      } else {
+        localStorage.setItem('isSystem', 'false');
+      }
+    }
   };
+
+  // Sync activeTheme with currentTheme only when currentTheme changes
+  React.useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const isSystemMode = localStorage.getItem('isSystem') === 'true';
+      if (isSystemMode) {
+        setActiveTheme('system');
+      } else {
+        setActiveTheme(currentTheme);
+      }
+    } else {
+      setActiveTheme(currentTheme);
+    }
+  }, [currentTheme]);
 
   return (
     <Select
@@ -221,11 +271,13 @@ export function ThemeToggleButton({ className = "" }: { className?: string }) {
 
   const handleThemeChange = React.useCallback(
     () => {
-      const idx = availableThemes.indexOf(activeTheme);
-      const next = availableThemes[(idx + 1) % availableThemes.length];
+      const toggleThemes = availableThemes.filter(theme => theme !== 'system');
+      const currentActiveTheme = activeTheme === 'system' ? toggleThemes[0] : activeTheme;
+      const idx = toggleThemes.indexOf(currentActiveTheme);
+      const next = toggleThemes[(idx + 1) % toggleThemes.length];
       setTheme(next);
       setActiveTheme(next);
-    }, [activeTheme])
+    }, [activeTheme, availableThemes])
 
   // React.useEffect(() => {
   //   const actualTheme = currentTheme === "system" ? systemTheme() : currentTheme;
@@ -263,12 +315,12 @@ export function ThemeToggleButton({ className = "" }: { className?: string }) {
         return Moon;
       case 'dark':
         return Sun;
-      case 'system':
-        return Monitor;
+      // case 'system':
+      //   return Monitor;
       case 'highContrast':
-        return Contrast;
+        return Moon;
       case 'highContrastDark':
-        return MoonStar;
+        return Sun;
       default:
         return Monitor;
     }

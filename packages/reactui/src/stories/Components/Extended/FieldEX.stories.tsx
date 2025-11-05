@@ -25,7 +25,7 @@ import {
     SelectTrigger,
     SelectValue, Textarea
 } from "../../../components";
-import {Field} from "../../../components/extended/field-extended";
+import {FieldEX} from "../../../components/extended/FieldEX";
 
 // ============================================================================
 // Meta
@@ -40,7 +40,7 @@ const meta: Meta<typeof FieldGroup> = {
         docs: {
             description: {
                 component:
-                    "A composable form field system using `<Field>`, `<FieldGroup>`, `<FieldSet>`, and `<FieldLabel>` primitives.",
+                    "A composable form field system using `<FieldEX>`, `<FieldGroup>`, `<FieldSet>`, and `<FieldLabel>` primitives.",
             },
         },
     },
@@ -58,27 +58,27 @@ export const Basic: Story = {
         <div className="w-96">
             <form className="space-y-6">
                 <FieldGroup>
-                    <Field size={'lg'}>
+                    <FieldEX size={'lg'}>
                         <FieldLabel htmlFor="name">Full Name</FieldLabel>
                         <Input id="name" placeholder="John Doe" required/>
-                    </Field>
-                    <Field size={'lg'}>
+                    </FieldEX>
+                    <FieldEX size={'lg'}>
                         <FieldLabel htmlFor="email">Email Address</FieldLabel>
                         <Input id="email" type="email" placeholder="john@example.com" required/>
                         <FieldDescription>We’ll never share your email.</FieldDescription>
-                    </Field>
-                    <Field size={'lg'} orientation="horizontal">
+                    </FieldEX>
+                    <FieldEX size={'lg'} orientation="horizontal">
                         <Checkbox id="terms"/>
                         <FieldLabel htmlFor="terms" className="font-normal">
                             I agree to the terms and conditions
                         </FieldLabel>
-                    </Field>
-                    <Field size={'lg'} orientation="horizontal">
+                    </FieldEX>
+                    <FieldEX size={'lg'} orientation="horizontal">
                         <Button type="submit">Submit</Button>
                         <Button variant="outline" type="button">
                             Cancel
                         </Button>
-                    </Field>
+                    </FieldEX>
                 </FieldGroup>
             </form>
         </div>
@@ -96,7 +96,7 @@ export const PaymentForm: Story = {
                             All transactions are secure and encrypted
                         </FieldDescription>
                         <FieldGroup>
-                            <Field>
+                            <FieldEX>
                                 <FieldLabel htmlFor="checkout-7j9-card-name-43j">
                                     Name on Card
                                 </FieldLabel>
@@ -105,8 +105,8 @@ export const PaymentForm: Story = {
                                     placeholder="Evil Rabbit"
                                     required
                                 />
-                            </Field>
-                            <Field>
+                            </FieldEX>
+                            <FieldEX>
                                 <FieldLabel htmlFor="checkout-7j9-card-number-uw1">
                                     Card Number
                                 </FieldLabel>
@@ -118,15 +118,15 @@ export const PaymentForm: Story = {
                                 <FieldDescription>
                                     Enter your 16-digit card number
                                 </FieldDescription>
-                            </Field>
+                            </FieldEX>
                             <div className="grid grid-cols-3 gap-4">
-                                <Field>
+                                <FieldEX>
                                     <FieldLabel htmlFor="checkout-exp-month-ts6">
                                         Month
                                     </FieldLabel>
                                     <Select defaultValue="">
                                         <SelectTrigger id="checkout-exp-month-ts6">
-                                            <SelectValue placeholder="MM" />
+                                            <SelectValue placeholder="MM"/>
                                         </SelectTrigger>
                                         <SelectContent>
                                             <SelectItem value="01">01</SelectItem>
@@ -143,14 +143,14 @@ export const PaymentForm: Story = {
                                             <SelectItem value="12">12</SelectItem>
                                         </SelectContent>
                                     </Select>
-                                </Field>
-                                <Field>
+                                </FieldEX>
+                                <FieldEX>
                                     <FieldLabel htmlFor="checkout-7j9-exp-year-f59">
                                         Year
                                     </FieldLabel>
                                     <Select defaultValue="">
                                         <SelectTrigger id="checkout-7j9-exp-year-f59">
-                                            <SelectValue placeholder="YYYY" />
+                                            <SelectValue placeholder="YYYY"/>
                                         </SelectTrigger>
                                         <SelectContent>
                                             <SelectItem value="2024">2024</SelectItem>
@@ -161,22 +161,22 @@ export const PaymentForm: Story = {
                                             <SelectItem value="2029">2029</SelectItem>
                                         </SelectContent>
                                     </Select>
-                                </Field>
-                                <Field>
+                                </FieldEX>
+                                <FieldEX>
                                     <FieldLabel htmlFor="checkout-7j9-cvv">CVV</FieldLabel>
-                                    <Input id="checkout-7j9-cvv" placeholder="123" required />
-                                </Field>
+                                    <Input id="checkout-7j9-cvv" placeholder="123" required/>
+                                </FieldEX>
                             </div>
                         </FieldGroup>
                     </FieldSet>
-                    <FieldSeparator />
+                    <FieldSeparator/>
                     <FieldSet>
                         <FieldLegend>Billing Address</FieldLegend>
                         <FieldDescription>
                             The billing address associated with your payment method
                         </FieldDescription>
                         <FieldGroup>
-                            <Field orientation="horizontal">
+                            <FieldEX orientation="horizontal">
                                 <Checkbox
                                     id="checkout-7j9-same-as-shipping-wgm"
                                     defaultChecked
@@ -187,12 +187,12 @@ export const PaymentForm: Story = {
                                 >
                                     Same as shipping address
                                 </FieldLabel>
-                            </Field>
+                            </FieldEX>
                         </FieldGroup>
                     </FieldSet>
                     <FieldSet>
                         <FieldGroup>
-                            <Field>
+                            <FieldEX>
                                 <FieldLabel htmlFor="checkout-7j9-optional-comments">
                                     Comments
                                 </FieldLabel>
@@ -201,15 +201,15 @@ export const PaymentForm: Story = {
                                     placeholder="Add any additional comments"
                                     className="resize-none"
                                 />
-                            </Field>
+                            </FieldEX>
                         </FieldGroup>
                     </FieldSet>
-                    <Field orientation="horizontal">
+                    <FieldEX orientation="horizontal">
                         <Button type="submit">Submit</Button>
                         <Button variant="outline" type="button">
                             Cancel
                         </Button>
-                    </Field>
+                    </FieldEX>
                 </FieldGroup>
             </form>
         </div>

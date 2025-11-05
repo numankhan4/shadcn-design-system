@@ -1,261 +1,411 @@
-/* Storybook MDX Global Styles - Replaces inline JSX styles for SB10 compatibility */
+/* Import Inter font*/
+@import url('https://rsms.me/inter/inter.css');
 
-body, .sbdocs-wrapper {
-    background-color: var(--background) !important;
-    color: var(--foreground) !important;
-}
-.sbdocs-preview {
-  background-color: var(--card) !important;
-      border-style: var(--tw-border-style) !important;
-    border-width: 1px;
-        --tw-shadow: var(--shadow-sm);
-    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow) !important;
-}
-.sb-bar{
-  background-color: var(--muted) !important;
-}
-.docblock-argstable thead > tr > *{
-    background-color: var(--muted) !important;
-    color: var(--foreground) !important;
-}
-.docblock-argstable tbody > tr > *{
-    background-color: var(--background) !important;
-    color: var(--foreground) !important;
-}
-.sbdocs-title,
-.css-qa4clq :where(h3:not(.sb-anchor, .sb-unstyled, .sb-unstyled h3)){
-  color: var(--foreground) !important;
-}
-.css-qa4clq :where(p:not(.sb-anchor, .sb-unstyled, .sb-unstyled p)){
-   color: var(--foreground) !important;
+:root {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+  font-feature-settings: 'liga' 1, 'calt' 1; /* Enable ligatures and contextual alternates */
 }
 
-/* Hero Banners */
-.sb-hero-banner {
-  background: linear-gradient(135deg, hsl(var(--destructive)) 0%, hsl(var(--primary)) 100%);
-  color: white;
-  padding: 2rem;
-  border-radius: 1rem;
-  margin: 2rem 0;
-  text-align: center;
+@supports (font-variation-settings: normal) {
+  :root {
+    font-family: 'Inter var', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+  }
 }
 
-.sb-hero-banner h2 {
-  margin: 0;
-  font-size: 1.5rem;
-  font-weight: 600;
+/* ============================================
+   MDX Documentation Styles
+   ============================================ */
+
+/* Import Inter font */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* Root variables */
+:root {
+  --docs-max-width: 1280px;
+  --docs-padding: 3rem;
+  --docs-heading-color: #111827;
+  --docs-text-color: #374151;
+  --docs-muted-color: #6B7280;
+  --docs-border-color: #E5E7EB;
+  --docs-bg-light: #F9FAFB;
+  --docs-primary: #2563EB;
+  --docs-code-bg: #1F2937;
+  --docs-radius: 12px;
 }
 
-.sb-hero-banner p {
-  margin: 0.5rem 0 0;
-  opacity: 0.9;
+/* Dark theme variables */
+[data-theme="dark"] {
+  --docs-heading-color: #F9FAFB;
+  --docs-text-color: #E5E7EB;
+  --docs-muted-color: #9CA3AF;
+  --docs-border-color: #374151;
+  --docs-bg-light: #1F2937;
+  --docs-code-bg: #111827;
 }
 
-/* Content Cards */
-.sb-card {
-  background: hsl(var(--muted));
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* ============================================
+   Docs Wrapper & Layout
+   ============================================ */
+
+.sbdocs-wrapper {
+  padding: var(--docs-padding) !important;
+    max-width: var(--docs-max-width) !important;
+    margin: 0 auto !important;
+  font-family: 'Inter', sans-serif !important;
+}
+
+.sbdocs-content {
+  max-width: 100% !important;
+}
+
+.sbdocs-preview{
+  border: none !important;
+  box-shadow: none !important;
+}
+.sbdocs-preview .sb-bar{
+  box-shadow: none !important;
+  border-bottom: 1px solid var(--border) !important;
+}
+.innerZoomElementWrapper .sb-story{
+  padding: 0 !important;
+}
+
+/* ============================================
+   Typography Hierarchy
+   ============================================ */
+
+.sbdocs-h1 {
+  font-size: 2.75rem !important;
+  font-weight: 800 !important;
+  line-height: 1.2 !important;
+  margin-bottom: 1.5rem !important;
+  margin-top: 0 !important;
+  color: var(--docs-heading-color) !important;
+  letter-spacing: -0.02em !important;
+}
+
+.sbdocs-h2 {
+  font-size: 2rem !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+  margin-top: 3rem !important;
+  margin-bottom: 1.25rem !important;
+  color: var(--docs-heading-color) !important;
+  border-bottom: 2px solid var(--docs-border-color) !important;
+  padding-bottom: 0.75rem !important;
+  letter-spacing: -0.01em !important;
+}
+
+.sbdocs-h3 {
+  font-size: 1.5rem !important;
+  font-weight: 600 !important;
+  line-height: 1.4 !important;
+  margin-top: 2.5rem !important;
+  margin-bottom: 1rem !important;
+  color: var(--docs-heading-color) !important;
+}
+
+.sbdocs-h4 {
+  font-size: 1.25rem !important;
+  font-weight: 600 !important;
+  line-height: 1.5 !important;
+  margin-top: 2rem !important;
+  margin-bottom: 0.75rem !important;
+  color: var(--docs-text-color) !important;
+}
+
+.sbdocs-p {
+  font-size: 1rem !important;
+  line-height: 1.75 !important;
+  color: var(--docs-text-color) !important;
+  margin-bottom: 1.25rem !important;
+}
+
+.sbdocs-ul,
+.sbdocs-ol {
+  margin-bottom: 1.5rem !important;
+  padding-left: 1.5rem !important;
+}
+
+.sbdocs-li {
+  font-size: 1rem !important;
+  line-height: 1.75 !important;
+  color: var(--docs-text-color) !important;
+  margin-bottom: 0.5rem !important;
+}
+
+.sbdocs-a {
+  color: var(--docs-primary) !important;
+  text-decoration: none !important;
+  font-weight: 500 !important;
+  transition: opacity 0.2s ease !important;
+}
+
+.sbdocs-a:hover {
+  opacity: 0.8 !important;
+  text-decoration: underline !important;
+}
+
+/* ============================================
+   Story Blocks & Canvas
+   ============================================ */
+
+.docs-story {
+  border-radius: var(--docs-radius) !important;
+  border: 1px solid var(--border) !important;
+  overflow: hidden !important;
+  margin: 2.5rem 0 !important;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Canvas toolbar */
+[data-canvas-toolbar] {
+  border-radius: var(--docs-radius) !important;
+  margin-bottom: 1rem !important;
+  border: 1px solid var(--docs-border-color) !important;
+  background: var(--docs-bg-light) !important;
+}
+
+/* Story wrapper */
+.sb-story {
+  padding: 2rem !important;
+}
+
+/* ============================================
+   Code Blocks
+   ============================================ */
+
+.sbdocs-pre {
+  border-radius: var(--docs-radius) !important;
+  padding: 1.5rem !important;
+  background: var(--docs-code-bg) !important;
+  margin: 1.5rem 0 !important;
+  overflow-x: auto !important;
+  font-size: 0.875rem !important;
+  line-height: 1.7 !important;
+}
+
+.sbdocs-code {
+  font-family: 'Fira Code', monospace !important;
+  font-size: 0.875rem !important;
+}
+
+/* Inline code */
+code:not([class*="language-"]) {
+  background: var(--docs-bg-light) !important;
+  color: var(--docs-primary) !important;
+  padding: 0.2em 0.4em !important;
+  border-radius: 4px !important;
+  font-size: 0.875em !important;
+  font-weight: 500 !important;
+}
+
+/* ============================================
+   Props Table (ArgTypes)
+   ============================================ */
+
+.docblock-argstable {
+  border-radius: var(--docs-radius) !important;
+  overflow: hidden !important;
+  border: 1px solid var(--docs-border-color) !important;
+  margin: 2rem 0 !important;
+}
+
+.docblock-argstable-head {
+  background: color-mix(in oklab, var(--muted) 50%, transparent) !important;
+  font-weight: 600 !important;
+}
+
+.docblock-argstable-head th {
+  padding: 1rem !important;
+  font-size: 0.875rem !important;
+  color: var(--docs-heading-color) !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+}
+
+.docblock-argstable tbody tr {
+  border-bottom: 1px solid var(--docs-border-color) !important;
+}
+
+.docblock-argstable tbody tr:last-child {
+  border-bottom: none !important;
+}
+
+.docblock-argstable tbody td {
+  padding: 1rem !important;
+  font-size: 0.875rem !important;
+  color: var(--docs-text-color) !important;
+}
+
+/* Required indicator */
+.docblock-argstable-required {
+  color: #DC2626 !important;
+  font-weight: 600 !important;
+}
+
+/* ============================================
+   Callouts & Badges
+   ============================================ */
+
+.sbdocs-badge {
+  display: inline-block !important;
+  padding: 0.25rem 0.75rem !important;
+  border-radius: 9999px !important;
+  font-size: 0.75rem !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+}
+
+.sbdocs-badge--primary {
+  background: #DBEAFE !important;
+  color: #1E40AF !important;
+}
+
+.sbdocs-badge--success {
+  background: #D1FAE5 !important;
+  color: #065F46 !important;
+}
+
+.sbdocs-badge--warning {
+  background: #FEF3C7 !important;
+  color: #92400E !important;
+}
+
+/* ============================================
+   Custom Components
+   ============================================ */
+
+/* Feature cards */
+.feature-card {
   padding: 1.5rem;
-  border-radius: 0.5rem;
-  margin: 1.5rem 0;
+  border-radius: var(--docs-radius);
+  border: 1px solid var(--docs-border-color);
+  background: white;
+  transition: all 0.2s ease;
 }
 
-.sb-card-grid {
+.feature-card:hover {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+}
+
+/* Grid layouts */
+.docs-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 1.5rem;
   margin: 2rem 0;
 }
 
-/* Navigation links in card grid */
-.sb-card-grid > a {
-  background: hsl(var(--primary));
-  color: hsl(var(--primary-foreground));
-  padding: 1rem;
-  border-radius: 0.5rem;
-  text-decoration: none;
-  text-align: center;
-  font-weight: 500;
-  transition: all 0.2s;
-  display: block;
+/* ============================================
+   Table of Contents
+   ============================================ */
+
+.sbdocs-toc {
+  position: sticky !important;
+  top: 2rem !important;
+  padding: 1.5rem !important;
+  background: var(--docs-bg-light) !important;
+  border-radius: var(--docs-radius) !important;
+  border: 1px solid var(--docs-border-color) !important;
 }
 
-.sb-card-grid > a:hover {
-  opacity: 0.9;
-  transform: translateY(-2px);
+.sbdocs-toc h3 {
+  font-size: 0.875rem !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  color: var(--docs-muted-color) !important;
+  margin-bottom: 1rem !important;
 }
 
-.sb-card-grid > a:nth-child(2) {
-  background: hsl(var(--secondary));
-  color: hsl(var(--secondary-foreground));
+.sbdocs-toc-list {
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
 }
 
-.sb-card-grid > a:nth-child(3) {
-  background: hsl(var(--accent));
-  color: hsl(var(--accent-foreground));
+.sbdocs-toc-list a {
+  display: block !important;
+  padding: 0.5rem 0 !important;
+  font-size: 0.875rem !important;
+  color: var(--docs-text-color) !important;
+  transition: color 0.2s ease !important;
 }
 
-.sb-card-grid > a:nth-child(4) {
-  background: hsl(var(--muted));
-  color: hsl(var(--muted-foreground));
+.sbdocs-toc-list a:hover {
+  color: var(--docs-primary) !important;
 }
 
-.sb-card-item {
-  background: hsl(var(--card));
-  border: 1px solid hsl(var(--border));
-  padding: 1.5rem;
-  border-radius: 0.5rem;
-  transition: all 0.2s;
+/* ============================================
+   Responsive Design
+   ============================================ */
+
+@media (max-width: 768px) {
+  .sbdocs-wrapper {
+    padding: 2rem 1.5rem !important;
+  }
+
+  .sbdocs-h1 {
+    font-size: 2rem !important;
+  }
+
+  .sbdocs-h2 {
+    font-size: 1.5rem !important;
+  }
+
+  .sbdocs-h3 {
+    font-size: 1.25rem !important;
+  }
+
+  .docs-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
-.sb-card-item:hover {
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  transform: translateY(-2px);
+/* ============================================
+   Animations
+   ============================================ */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.sb-card-item h3 {
-  margin: 0 0 0.75rem;
-  color: hsl(var(--primary));
+.sbdocs-wrapper > * {
+  animation: fadeIn 0.4s ease-out;
 }
 
-.sb-card-item p {
-  margin: 0;
-  color: hsl(var(--muted-foreground));
-  font-size: 0.9rem;
+/* ============================================
+   Custom Scrollbar
+   ============================================ */
+
+.sbdocs-wrapper::-webkit-scrollbar {
+  width: 8px;
 }
 
-/* Token Display */
-.sb-token-display {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  margin-bottom: 0.5rem;
+.sbdocs-wrapper::-webkit-scrollbar-track {
+  background: var(--docs-bg-light);
 }
 
-/* Utility Classes */
-.sb-text-center {
-  text-align: center;
+.sbdocs-wrapper::-webkit-scrollbar-thumb {
+  background: var(--docs-border-color);
+  border-radius: 4px;
 }
 
-.sb-mt-2 {
-  margin-top: 2rem;
-}
-
-.sb-mb-2 {
-  margin-bottom: 2rem;
-}
-
-.sb-p-1 {
-  padding: 1rem;
-}
-
-.sb-rounded {
-  border-radius: 0.5rem;
-}
-
-.sb-bg-muted {
-  background: hsl(var(--muted));
-}
-
-.sb-border {
-  border: 1px solid hsl(var(--border));
-}
-
-/* Responsive Grid */
-.sb-grid-2 {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 1.5rem;
-}
-
-.sb-grid-3 {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 1rem;
-}
-
-/* Callout Boxes */
-.sb-callout {
-  background: hsl(var(--muted) / 0.5);
-  border-left: 4px solid hsl(var(--primary));
-  padding: 1rem 1.5rem;
-  margin: 1.5rem 0;
-  border-radius: 0 0.5rem 0.5rem 0;
-}
-
-.sb-callout-warning {
-  border-left-color: hsl(var(--destructive));
-}
-
-.sb-callout-success {
-  border-left-color: hsl(142 76% 36%);
-}
-
-.sb-callout-info {
-  border-left-color: hsl(var(--primary));
-}
-
-/* Color swatches and token displays */
-.sb-card-grid > div {
-  background: hsl(var(--card));
-  border: 1px solid hsl(var(--border));
-  padding: 1rem;
-  border-radius: 0.5rem;
-  text-align: center;
-}
-
-/* MDX divs with children */
-div[class="sb-card"] > ul,
-div[class="sb-card-grid"] > div > ul {
-  margin: 0;
-  padding-left: 1rem;
-}
-
-/* Ensure proper spacing for generic divs in MDX */
-.sb-docs-story > div,
-.sbdocs > div {
-  margin: 1rem 0;
-}
-
-/* Links with no class should have basic styling */
-a:not([class]) {
-  color: hsl(var(--primary));
-  text-decoration: underline;
-}
-
-a:not([class]):hover {
-  color: hsl(var(--primary));
-  opacity: 0.8;
-}
-
-/* Changelog specific styles */
-.changelog-info-box {
-  padding: 1.5rem;
-  margin-bottom: 2rem;
-  background: hsl(var(--muted) / 0.5);
-  border-radius: 0.5rem;
-  border-left: 4px solid hsl(var(--primary));
-}
-
-.changelog-note-box {
-  padding: 1.5rem;
-  margin-top: 2rem;
-  background: hsl(var(--muted) / 0.5);
-  border-radius: 0.5rem;
-  border-left: 4px solid hsl(var(--primary));
-}
-
-.welcome-container {
-      position: fixed;
-    padding: 3rem;
-    background: url("/welcome.png"); 
-    background-size: cover;
-    block-size: 100vh;
-    inline-size: 100vw;
-    inset-block-start: 0;
-    inset-inline-start: 0;
-    margin: 0 !important;
-}
-
-.welcome-container p, .welcome-container h1 {
-  color: #fff;
+.sbdocs-wrapper::-webkit-scrollbar-thumb:hover {
+  background: var(--docs-muted-color);
 }
