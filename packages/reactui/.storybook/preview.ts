@@ -44,6 +44,7 @@ const preview: Preview = {
           ['Welcome', 'Usage Guide', 'Changelog'],
           'Design Tokens',
           'Components',
+          ['Components/Overview', 'Components/Basic', 'Components/Form', 'Components/Layout', 'Components/Navigation', 'Components/Feedback'],
           'Patterns',
           'Developer',
           'Changelog'
