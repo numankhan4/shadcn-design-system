@@ -16,7 +16,7 @@ import {Button} from "../../../components/ui/Button"
 import {User, CreditCard, CheckCircle, Settings, Mail, Lock} from "lucide-react"
 
 const meta: Meta<typeof MultiStepRoot> = {
-    title: "Components/Extended/MultiStep",
+    title: "Components/Custom/MultiStep",
     component: MultiStepRoot,
     tags: ["autodocs"],
     parameters: {
