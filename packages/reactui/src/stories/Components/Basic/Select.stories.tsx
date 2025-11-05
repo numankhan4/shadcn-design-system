@@ -190,7 +190,7 @@ export const Playground: Story = {
 export const Default: Story = {
   render: () => (
     <Select>
-      <SelectTrigger className="w-[180px]">
+      <SelectTrigger className="w-full max-w-xs">
         <SelectValue placeholder="Select a fruit" />
       </SelectTrigger>
       <SelectContent>
@@ -217,7 +217,7 @@ export const States: Story = {
       <div className="space-y-2">
         <Label className="text-sm">Normal</Label>
         <Select>
-          <SelectTrigger className="w-[180px]">
+          <SelectTrigger className="w-full max-w-xs">
             <SelectValue placeholder="Normal state" />
           </SelectTrigger>
           <SelectContent>
@@ -231,7 +231,7 @@ export const States: Story = {
       <div className="space-y-2">
         <Label className="text-sm">Disabled</Label>
         <Select disabled>
-          <SelectTrigger className="w-[180px]">
+          <SelectTrigger className="w-full max-w-xs">
             <SelectValue placeholder="Disabled state" />
           </SelectTrigger>
           <SelectContent>
@@ -244,7 +244,7 @@ export const States: Story = {
       <div className="space-y-2">
         <Label className="text-sm">With Default Value</Label>
         <Select defaultValue="pre-selected">
-          <SelectTrigger className="w-[180px]">
+          <SelectTrigger className="w-full max-w-xs">
             <SelectValue placeholder="Select..." />
           </SelectTrigger>
           <SelectContent>
@@ -258,7 +258,7 @@ export const States: Story = {
       <div className="space-y-2">
         <Label className="text-sm">With Disabled Items</Label>
         <Select>
-          <SelectTrigger className="w-[180px]">
+          <SelectTrigger className="w-full max-w-xs">
             <SelectValue placeholder="Some disabled items" />
           </SelectTrigger>
           <SelectContent>
@@ -285,7 +285,7 @@ export const Sizes: Story = {
       <div className="space-y-2">
         <Label className="text-sm">Small Size</Label>
         <Select>
-          <SelectTrigger className="w-[240px]" size="sm">
+          <SelectTrigger className="w-full max-w-xs" size="sm">
             <SelectValue placeholder="Small select (h-8)" />
           </SelectTrigger>
           <SelectContent>
@@ -302,7 +302,7 @@ export const Sizes: Story = {
       <div className="space-y-2">
         <Label className="text-sm">Default Size</Label>
         <Select>
-          <SelectTrigger className="w-[240px]" size="default">
+          <SelectTrigger className="w-full max-w-xs" size="default">
             <SelectValue placeholder="Default select (h-9)" />
           </SelectTrigger>
           <SelectContent>
@@ -319,7 +319,7 @@ export const Sizes: Story = {
       <div className="space-y-2">
         <Label className="text-sm">Large Size</Label>
         <Select>
-          <SelectTrigger className="w-[240px] h-10" size="default">
+          <SelectTrigger className="w-full max-w-xs !h-10" size="default">
             <SelectValue placeholder="Large select (h-10)" />
           </SelectTrigger>
           <SelectContent>
@@ -346,7 +346,7 @@ export const Sizes: Story = {
 export const WithGroups: Story = {
   render: () => (
     <Select>
-      <SelectTrigger className="w-[280px]">
+      <SelectTrigger className="w-full max-w-xs">
         <SelectValue placeholder="Select a timezone" />
       </SelectTrigger>
       <SelectContent>
@@ -386,10 +386,10 @@ export const WithGroups: Story = {
 export const Scrollable: Story = {
   render: () => (
     <Select>
-      <SelectTrigger className="w-[280px]">
+      <SelectTrigger className="w-full max-w-xs">
         <SelectValue placeholder="Select a country" />
       </SelectTrigger>
-      <SelectContent>
+      <SelectContent className="!max-h-[300px]">
         <SelectItem value="us">United States</SelectItem>
         <SelectItem value="uk">United Kingdom</SelectItem>
         <SelectItem value="ca">Canada</SelectItem>
@@ -441,7 +441,12 @@ export const WithLabels: Story = {
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="language">Language <span className="text-destructive">*</span></Label>
+          <Label htmlFor="role" className="flex items-start gap-0.5">
+              <span>Language</span>
+              <span className="text-destructive" style={{ lineHeight: "0.5" }}>
+                •
+              </span>
+            </Label>
         <Select>
           <SelectTrigger id="language">
             <SelectValue placeholder="Select a language" />
@@ -484,9 +489,14 @@ export const InForms: Story = {
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="space-y-2">
-            <Label htmlFor="role">Role <span className="text-destructive">*</span></Label>
+            <Label htmlFor="role" className="flex items-start gap-0.5">
+              <span>Role</span>
+              <span className="text-destructive" style={{ lineHeight: "0.5" }}>
+                •
+              </span>
+            </Label>
             <Select value={formData.role} onValueChange={(value) => setFormData(prev => ({ ...prev, role: value }))}>
-              <SelectTrigger id="role">
+              <SelectTrigger id="role" className="w-full">
                 <SelectValue placeholder="Select a role" />
               </SelectTrigger>
               <SelectContent>
@@ -501,7 +511,7 @@ export const InForms: Story = {
           <div className="space-y-2">
             <Label htmlFor="department">Department</Label>
             <Select value={formData.department} onValueChange={(value) => setFormData(prev => ({ ...prev, department: value }))}>
-              <SelectTrigger id="department">
+              <SelectTrigger id="department" className="w-full">
                 <SelectValue placeholder="Select department" />
               </SelectTrigger>
               <SelectContent>
@@ -525,7 +535,7 @@ export const InForms: Story = {
           <div className="space-y-2">
             <Label htmlFor="status">Status</Label>
             <Select value={formData.status} onValueChange={(value) => setFormData(prev => ({ ...prev, status: value }))}>
-              <SelectTrigger id="status">
+              <SelectTrigger id="status" className="w-full">
                 <SelectValue placeholder="Select status" />
               </SelectTrigger>
               <SelectContent>
@@ -620,7 +630,7 @@ export const Positioning: Story = {
       <div className="space-y-2">
         <Label className="text-sm">Popper Positioning (Default)</Label>
         <Select>
-          <SelectTrigger className="w-[240px]">
+          <SelectTrigger className="w-full max-w-xs">
             <SelectValue placeholder="Popper position" />
           </SelectTrigger>
           <SelectContent position="popper">
@@ -637,7 +647,7 @@ export const Positioning: Story = {
       <div className="space-y-2">
         <Label className="text-sm">Item Aligned Positioning</Label>
         <Select>
-          <SelectTrigger className="w-[240px]">
+          <SelectTrigger className="w-full max-w-xs">
             <SelectValue placeholder="Item aligned" />
           </SelectTrigger>
           <SelectContent position="item-aligned">
@@ -654,7 +664,7 @@ export const Positioning: Story = {
       <div className="space-y-2">
         <Label className="text-sm">Align Start</Label>
         <Select>
-          <SelectTrigger className="w-[240px]">
+          <SelectTrigger className="w-full max-w-xs">
             <SelectValue placeholder="Align start" />
           </SelectTrigger>
           <SelectContent align="start">
@@ -668,7 +678,7 @@ export const Positioning: Story = {
       <div className="space-y-2">
         <Label className="text-sm">Align End</Label>
         <Select>
-          <SelectTrigger className="w-[240px]">
+          <SelectTrigger className="w-full max-w-xs">
             <SelectValue placeholder="Align end" />
           </SelectTrigger>
           <SelectContent align="end">
