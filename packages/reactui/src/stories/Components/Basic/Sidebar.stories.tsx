@@ -6817,7 +6817,7 @@ function NavUser07({
 
 function NavBottom07() {
 	return (
-		<SidebarGroup>
+		<SidebarGroup className="p-0">
 			<SidebarMenu>
 				<SidebarMenuItem>
 					<SidebarMenuButton>
@@ -6853,7 +6853,7 @@ function AppSidebarIcon07({ ...props }: React.ComponentProps<typeof Sidebar>) {
 							<SidebarInput
 								id="search"
 								placeholder="Search here"
-								className="pl-8 bg-sidebar-accent"
+								className="pl-8"
 							/>
 							<Search className="pointer-events-none absolute left-2 top-1/2 size-4 -translate-y-1/2 select-none opacity-50" />
 						</SidebarGroupContent>
