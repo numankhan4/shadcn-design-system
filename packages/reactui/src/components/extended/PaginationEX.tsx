@@ -357,21 +357,18 @@ export const PaginationCompactWithInput = React.forwardRef<
         return (
             <div
                 ref={ref}
-                className={`flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 w-full ${className || ""}`}
+                className={`flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 w-full ${className || ""}`}
             >
                 {/* Rows per page */}
                 <div className="flex items-center gap-2">
-          <span className="text-sm text-muted-foreground whitespace-nowrap hidden sm:inline">
-            Rows per page
-          </span>
-                    <span className="text-sm text-muted-foreground whitespace-nowrap sm:hidden">
-            Rows
-          </span>
+                    <span className="text-sm text-muted-foreground whitespace-nowrap">
+                        Rows
+                    </span>
                     <SelectEX
                         value={rowsPerPage.toString()}
                         onValueChange={handleRowsPerPageChange}
                     >
-                        <SelectTrigger className="w-[70px] h-8">
+                        <SelectTrigger className="w-[70px] h-9">
                             <SelectValue placeholder={rowsPerPage.toString()}/>
                         </SelectTrigger>
                         <SelectContent>
@@ -385,20 +382,19 @@ export const PaginationCompactWithInput = React.forwardRef<
                     </SelectEX>
                 </div>
 
-                {/* Showing text */}
-                <div className="text-sm text-muted-foreground whitespace-nowrap">
-                    <span className="hidden sm:inline">Showing {startItem} to {endItem} of {totalItems} {itemLabel}</span>
-                    <span className="sm:hidden">{startItem}-{endItem} of {totalItems}</span>
+                {/* Showing text - Hidden on mobile, shown on sm+ */}
+                <div className="hidden sm:block text-sm text-muted-foreground whitespace-nowrap">
+                    {startItem}-{endItem} of {totalItems}
                 </div>
 
                 {/* Pagination controls */}
-                <div className="flex items-center gap-2 w-full sm:w-auto justify-center sm:justify-end">
+                <div className="flex items-center gap-2">
                     <Button
                         variant="outline"
                         size="sm"
                         onClick={handlePrevious}
                         disabled={currentPage === 1}
-                        className="h-8"
+                        className="h-9 px-3"
                         aria-label="Previous page"
                     >
                         Previous
@@ -413,7 +409,7 @@ export const PaginationCompactWithInput = React.forwardRef<
                         onKeyPress={handleKeyPress}
                         onBlur={handleBlur}
                         placeholder={currentPage.toString().padStart(2, "0")}
-                        className="w-14 h-8 text-center px-2 text-sm font-medium [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1"
+                        className="w-14 h-9 text-center px-2 text-sm font-medium [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1"
                         aria-label="Go to page"
                     />
 
@@ -422,7 +418,7 @@ export const PaginationCompactWithInput = React.forwardRef<
                         size="sm"
                         onClick={handleNext}
                         disabled={currentPage === totalPages}
-                        className="h-8"
+                        className="h-9 px-3"
                         aria-label="Next page"
                     >
                         Next
