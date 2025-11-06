@@ -261,7 +261,7 @@ export const ConfirmationDialog: Story = {
                 <Button variant="destructive">Delete Account</Button>
             </DialogTrigger>
             <DialogContent showCloseButton={false} className="sm:max-w-sm">
-                <DialogHeader>
+                <DialogHeader className="text-left">
                     <div className="mb-2 flex h-10 w-10 items-center justify-center rounded-full bg-red-100">
                         <AlertTriangleIcon className="h-5 w-5 text-red-600"/>
                     </div>
@@ -314,7 +314,7 @@ export const ShareLinkDialog: Story = {
                             readOnly
                         />
                     </div>
-                    <Button type="submit" size="sm" className="px-3">
+                    <Button type="submit" size="default" className="px-3">
                         <span className="sr-only">Copy</span>
                         <CopyIcon className="h-4 w-4"/>
                     </Button>
