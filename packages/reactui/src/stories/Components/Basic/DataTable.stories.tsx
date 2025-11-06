@@ -687,7 +687,7 @@ function DataTableDemo({
     : columnList;
 
   return (
-    <div className="w-full max-w-5xl mx-auto px-4 space-y-4">
+    <div className="w-full max-w-6xl mx-auto px-4 space-y-4">
       {(enableFiltering || enableColumnVisibility) && (
         <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3">
           {enableFiltering && table.getColumn("name")?.getCanFilter() && (
@@ -807,28 +807,30 @@ function DataTableDemo({
       </div>
 
       {enablePagination && (
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex-1 text-xs sm:text-sm text-muted-foreground text-center sm:text-left">
-            {enableRowSelection && (
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          {enableRowSelection && (
+            <div className="text-xs sm:text-sm text-muted-foreground text-center sm:text-left order-2 sm:order-1">
               <span>
                 {table.getFilteredSelectedRowModel().rows.length} of{" "}
                 {table.getFilteredRowModel().rows.length} row(s) selected.
               </span>
-            )}
+            </div>
+          )}
+          <div className="order-1 sm:order-2">
+            <PaginationCompactWithInput
+              currentPage={table.getState().pagination.pageIndex + 1}
+              rowsPerPage={table.getState().pagination.pageSize}
+              totalItems={table.getFilteredRowModel().rows.length}
+              onPageChange={(page) => {
+                table.setPageIndex(page - 1);
+              }}
+              onRowsPerPageChange={(rowsPerPage) => {
+                table.setPageSize(rowsPerPage);
+              }}
+              itemLabel="rows"
+              className="max-w-none"
+            />
           </div>
-          <PaginationCompactWithInput
-            currentPage={table.getState().pagination.pageIndex + 1}
-            rowsPerPage={table.getState().pagination.pageSize}
-            totalItems={table.getFilteredRowModel().rows.length}
-            onPageChange={(page) => {
-              table.setPageIndex(page - 1);
-            }}
-            onRowsPerPageChange={(rowsPerPage) => {
-              table.setPageSize(rowsPerPage);
-            }}
-            itemLabel="rows"
-            className="max-w-none"
-          />
         </div>
       )}
 
