@@ -1,31 +1,34 @@
 'use client';
 
-import {useState} from 'react';
+import { useState } from 'react';
 import Link from 'next/link';
-import {Badge, ThemeSwitcher} from '@c4/reactui';
-import {NavigationLink} from './Layout';
-import {mainNavigation, type NavItem} from '@/app/utils/navigation';
+import { Badge, ThemeSwitcher } from '@c4/reactui';
+import { NavigationLink } from './Layout';
+import { mainNavigation, type NavItem } from '@/app/utils/navigation';
+import { ThemeCustomizer } from '@/app/componentss/customizer'
 
-import {NavigationLoader} from './Loading';
-import {useNavigation} from "@/app/hooks";
+
+import { NavigationLoader } from './Loading';
+import { useNavigation } from "@/app/hooks";
 
 export function MainNavigation() {
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-    const {isNavigating, startNavigation} = useNavigation();
+    const { isNavigating, startNavigation } = useNavigation();
+    
 
     return (
         <nav className="bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/60 shadow-sm border-b">
-            {isNavigating && <NavigationLoader isLoading={isNavigating}/>}
+            {isNavigating && <NavigationLoader isLoading={isNavigating} />}
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="flex justify-between h-16">
                     <div className="flex items-center">
-                        <Link href="/apps/demo/public" className="shrink-0 flex items-center">
+                        <Link href="/" className="shrink-0 flex items-center">
                             <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
                                 <span className="text-primary-foreground font-bold text-lg">C4</span>
                             </div>
                             <span className="ml-3 text-xl font-semibold text-foreground">
-                Design System
-              </span>
+                                Design System
+                            </span>
                         </Link>
                     </div>
 
@@ -53,7 +56,10 @@ export function MainNavigation() {
 
                     {/* Theme Switcher & Mobile Menu Button */}
                     <div className="flex items-center gap-2">
-                        <ThemeSwitcher/>
+                        <ThemeSwitcher />
+
+                            <ThemeCustomizer />
+
 
                         <button
                             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -62,7 +68,7 @@ export function MainNavigation() {
                         >
                             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
-                                      d="M4 6h16M4 12h16M4 18h16"/>
+                                    d="M4 6h16M4 12h16M4 18h16" />
                             </svg>
                         </button>
                     </div>
