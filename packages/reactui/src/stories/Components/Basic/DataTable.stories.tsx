@@ -687,9 +687,9 @@ function DataTableDemo({
     : columnList;
 
   return (
-    <div className="w-full space-y-4">
+    <div className="w-full max-w-6xl mx-auto px-4 space-y-4">
       {(enableFiltering || enableColumnVisibility) && (
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 sm:gap-2">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3">
           {enableFiltering && table.getColumn("name")?.getCanFilter() && (
             <DebouncedInput
               placeholder="Filter by name..."
@@ -699,13 +699,13 @@ function DataTableDemo({
               onChange={(value) =>
                 table.getColumn("name")?.setFilterValue(value)
               }
-              className="max-w-sm w-full sm:w-auto h-9"
+              className="w-full sm:w-64 h-9"
             />
           )}
           {enableColumnVisibility && (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="outline" className="ml-auto h-9">
+                <Button variant="outline" className="w-full sm:w-auto h-9">
                   Columns <ChevronDownIcon className="ml-2 h-4 w-4" />
                 </Button>
               </DropdownMenuTrigger>
@@ -751,7 +751,7 @@ function DataTableDemo({
         </div>
       )}
 
-      <div className={cn(bordered && "rounded-md border overflow-hidden")}>
+      <div className={cn(bordered && "rounded-md border overflow-x-auto")}>
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
@@ -807,28 +807,30 @@ function DataTableDemo({
       </div>
 
       {enablePagination && (
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 px-2">
-          <div className="flex-1 text-xs sm:text-sm text-muted-foreground">
-            {enableRowSelection && (
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          {enableRowSelection && (
+            <div className="text-xs sm:text-sm text-muted-foreground text-center sm:text-left order-2 sm:order-1">
               <span>
                 {table.getFilteredSelectedRowModel().rows.length} of{" "}
                 {table.getFilteredRowModel().rows.length} row(s) selected.
               </span>
-            )}
+            </div>
+          )}
+          <div className="order-1 sm:order-2">
+            <PaginationCompactWithInput
+              currentPage={table.getState().pagination.pageIndex + 1}
+              rowsPerPage={table.getState().pagination.pageSize}
+              totalItems={table.getFilteredRowModel().rows.length}
+              onPageChange={(page) => {
+                table.setPageIndex(page - 1);
+              }}
+              onRowsPerPageChange={(rowsPerPage) => {
+                table.setPageSize(rowsPerPage);
+              }}
+              itemLabel="rows"
+              className="max-w-none"
+            />
           </div>
-          <PaginationCompactWithInput
-            currentPage={table.getState().pagination.pageIndex + 1}
-            rowsPerPage={table.getState().pagination.pageSize}
-            totalItems={table.getFilteredRowModel().rows.length}
-            onPageChange={(page) => {
-              table.setPageIndex(page - 1);
-            }}
-            onRowsPerPageChange={(rowsPerPage) => {
-              table.setPageSize(rowsPerPage);
-            }}
-            itemLabel="rows"
-            className="max-w-none"
-          />
         </div>
       )}
 
@@ -843,6 +845,7 @@ const meta: Meta = {
   title: "Components/Basic/DataTable",
   tags: ["autodocs"],
   parameters: {
+    layout: "centered",
     docs: {
       description: {
         component:
@@ -2226,7 +2229,7 @@ const ComprehensiveDataTableDemo = () => {
     : columnList;
 
   return (
-    <div className="w-full space-y-4">
+    <div className="w-full max-w-5xl mx-auto px-4 space-y-4">
       {/* Toolbar */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2 flex-1 w-full sm:w-auto">
@@ -3874,7 +3877,7 @@ export default function ColumnFilterDemo() {
   });
 
   return (
-    <div className="w-full space-y-4">
+    <div className="w-full max-w-5xl mx-auto px-4 space-y-4">
       <div className="flex flex-wrap gap-4">
         {table.getAllColumns()
           .filter(column => column.getCanFilter() && column.columnDef.meta?.filterVariant)
@@ -7067,7 +7070,7 @@ function DataTableWithPaginationDemo() {
   });
 
   return (
-    <div className="w-full space-y-4">
+    <div className="w-full max-w-5xl mx-auto px-4 space-y-4">
       <div className="rounded-md border overflow-x-auto">
         <Table>
           <TableHeader>
@@ -8562,7 +8565,7 @@ const EditableDataTableDemo = () => {
   });
 
   return (
-    <div className="w-full space-y-4">
+    <div className="w-full max-w-5xl mx-auto px-4 space-y-4">
       <div className="rounded-md border overflow-x-auto">
         <Table>
           <TableHeader>
@@ -9155,7 +9158,7 @@ export const NestedRows: Story = {
     });
 
     return (
-      <div className="w-full space-y-4">
+      <div className="w-full max-w-5xl mx-auto px-4 space-y-4">
         <div className="rounded-md border overflow-x-auto">
           <Table>
             <TableHeader>
@@ -9667,7 +9670,7 @@ export const NestedRowsExpanded: Story = {
     });
 
     return (
-      <div className="w-full space-y-4">
+      <div className="w-full max-w-5xl mx-auto px-4 space-y-4">
         <div className="rounded-md border overflow-x-auto">
           <Table>
             <TableHeader>
@@ -10218,7 +10221,7 @@ const DataTableWithRowSeparatorsDemo = () => {
   });
 
   return (
-    <div className="w-full space-y-4">
+    <div className="w-full max-w-5xl mx-auto px-4 space-y-4">
       <div className="rounded-md border overflow-x-auto">
         <Table>
           <TableHeader>
@@ -10855,7 +10858,7 @@ const DataTableWithRichCellsDemo = () => {
   });
 
   return (
-    <div className="w-full space-y-4">
+    <div className="w-full max-w-5xl mx-auto px-4 space-y-4">
       <div className="rounded-md border overflow-x-auto">
         <Table>
           <TableHeader>
@@ -11335,7 +11338,7 @@ const DataTableWithDualHeadersDemo = () => {
   });
 
   return (
-    <div className="w-full space-y-4">
+    <div className="w-full max-w-5xl mx-auto px-4 space-y-4">
       <div className="rounded-md border overflow-x-auto">
         <Table>
           <TableHeader>
@@ -11704,7 +11707,7 @@ const nestedTableData: MemberData[] = [
   {
     id: "1",
     fullName: "Jason Lee",
-    ssn: "****•8374",
+    ssn: "••••8374",
     numberOfCards: 4,
     memberId: "5840001858",
     cards: [
@@ -11741,7 +11744,7 @@ const nestedTableData: MemberData[] = [
   {
     id: "2",
     fullName: "Sophia Martinez",
-    ssn: "****•3214",
+    ssn: "••••3214",
     numberOfCards: 1,
     memberId: "5840001859",
     cards: [
@@ -11757,7 +11760,7 @@ const nestedTableData: MemberData[] = [
   {
     id: "3",
     fullName: "Oliver Thompson",
-    ssn: "****•5843",
+    ssn: "••••5843",
     numberOfCards: 1,
     memberId: "5840001860",
     cards: [
@@ -11773,7 +11776,7 @@ const nestedTableData: MemberData[] = [
   {
     id: "4",
     fullName: "Emma Wilson",
-    ssn: "****•7865",
+    ssn: "••••7865",
     numberOfCards: 3,
     memberId: "5840001861",
     cards: [
@@ -11803,7 +11806,7 @@ const nestedTableData: MemberData[] = [
   {
     id: "5",
     fullName: "Noah Brown",
-    ssn: "****•9012",
+    ssn: "••••9012",
     numberOfCards: 2,
     memberId: "5840001862",
     cards: [
@@ -11880,7 +11883,7 @@ const DataTableWithNestedTableDemo = () => {
   });
 
   return (
-    <div className="w-full space-y-4">
+    <div className="w-full max-w-5xl mx-auto px-4 space-y-4">
       <div className="mb-4 flex items-center justify-between">
         <div>
           <h3 className="text-lg font-semibold flex items-center gap-2">
@@ -12107,7 +12110,7 @@ const data: MemberData[] = [
   {
     id: '1',
     fullName: 'Jason Lee',
-    ssn: '****•8374',
+    ssn: '••••8374',
     numberOfCards: 4,
     memberId: '5840001858',
     cards: [
@@ -12144,7 +12147,7 @@ const data: MemberData[] = [
   {
     id: '2',
     fullName: 'Sophia Martinez',
-    ssn: '****•3214',
+    ssn: '••••3214',
     numberOfCards: 1,
     memberId: '5840001859',
     cards: [
