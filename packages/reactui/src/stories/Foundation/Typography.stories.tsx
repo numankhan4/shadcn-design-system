@@ -267,7 +267,7 @@ export const Default: Story = {
         ];
 
         const CodeBlock: React.FC<{ code: string }> = ({ code }) => (
-            <pre className="bg-muted/70 rounded-md p-3 text-[11px] font-mono overflow-auto whitespace-pre-wrap leading-relaxed">
+            <pre className="bg-muted/70 rounded-md p-3 text-[12px] font-mono overflow-auto whitespace-pre-wrap leading-relaxed">
                 {code}
             </pre>
         );
@@ -288,8 +288,8 @@ export const Default: Story = {
                             const fontClass = k === '--font-sans' ? 'font-sans' : k === '--font-serif' ? 'font-serif' : k === '--font-mono' ? 'font-mono' : 'font-sans';
                             return (
                                 <div key={k} className="rounded-md border border-muted/60 bg-card p-4 shadow-sm flex flex-col gap-2">
-                                    <code className="text-[11px] bg-muted px-1 py-0.5 rounded font-mono break-all">{k}</code>
-                                    <div className="text-[11px] font-mono text-muted-foreground break-all">{v}</div>
+                                    <code className="text-[12px] bg-muted px-1 py-0.5 rounded font-mono break-all">{k}</code>
+                                    <div className="text-[12px] font-mono text-muted-foreground break-all">{v}</div>
                                     <p className={`mt-1 text-sm leading-relaxed ${fontClass}`}>The quick brown fox jumps over the lazy dog. 0123456789.</p>
                                 </div>
                             );
@@ -316,9 +316,9 @@ export const Default: Story = {
                             <tbody>
                                 {fontSizeTokens.map(fs => (
                                     <tr key={fs.token} className="border-t border-muted/40">
-                                        <td className="p-2 font-mono text-[11px]">{fs.token}</td>
-                                        <td className="p-2 text-[11px] font-mono">{fs.px}px</td>
-                                        <td className="p-2 text-[11px] font-mono"><code>{fs.tailwind}</code></td>
+                                        <td className="p-2 font-mono text-[12px]">{fs.token}</td>
+                                        <td className="p-2 text-[12px] font-mono">{fs.px}px</td>
+                                        <td className="p-2 text-[12px] font-mono"><code>{fs.tailwind}</code></td>
                                         <td className="p-2">{fs.semantic}</td>
                                         <td className="p-2"><span className={`${fs.tailwind} leading-snug inline-block`}>Aa</span></td>
                                     </tr>
@@ -343,7 +343,7 @@ export const Default: Story = {
                     <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                         {fontWeights.map(fw => (
                             <div key={fw.token} className="rounded border border-muted/50 p-3 bg-card flex flex-col gap-1">
-                                <code className="text-[11px] font-mono bg-muted px-1 py-0.5 rounded self-start">{fw.token}</code>
+                                <code className="text-[12px] font-mono bg-muted px-1 py-0.5 rounded self-start">{fw.token}</code>
                                 <span className="text-sm" style={{ fontWeight: fw.value }}>The quick brown fox ({fw.value})</span>
                                 <span className="text-xs text-muted-foreground">Utility: <code>font-{String(fw.value).charAt(0) === '1' ? 'thin' : fw.value === 200 ? 'extralight' : fw.value === 300 ? 'light' : fw.value === 400 ? 'normal' : fw.value === 500 ? 'medium' : fw.value === 600 ? 'semibold' : fw.value === 700 ? 'bold' : fw.value === 800 ? 'extrabold' : 'black'}</code></span>
                             </div>
@@ -359,7 +359,7 @@ export const Default: Story = {
                     <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                         {radiusTokens.map(r => (
                             <div key={r.token} className="rounded-md border border-muted/50 p-4 bg-card flex flex-col gap-1 items-start">
-                                <code className="text-[11px] font-mono bg-muted px-1 py-0.5 rounded">{r.token}</code>
+                                <code className="text-[12px] font-mono bg-muted px-1 py-0.5 rounded">{r.token}</code>
                                 <div className="px-3 py-2 text-xs bg-muted/40" style={{ borderRadius: r.value }}>Badge / Code</div>
                                 <p className="text-xs text-muted-foreground">{r.value} – {r.usage}</p>
                             </div>
@@ -393,7 +393,7 @@ export const FontFamily: Story = {
         ];
 
         const CodeBlock: React.FC<{ code: string }> = ({ code }) => (
-            <pre className="bg-muted rounded-md p-3 text-[11px] font-mono overflow-auto whitespace-pre-wrap">{code}</pre>
+            <pre className="bg-muted rounded-md p-3 text-[12px] font-mono overflow-auto whitespace-pre-wrap">{code}</pre>
         );
 
         return (
@@ -412,7 +412,7 @@ export const FontFamily: Story = {
                                     <span className="text-sm font-medium">{fp.label}</span>
                                     <code className="text-[10px] px-1 py-0.5 bg-muted rounded font-mono">{fp.className}</code>
                                 </div>
-                                <p className="text-[11px] text-muted-foreground">token: <code>{fp.token}</code></p>
+                                <p className="text-[12px] text-muted-foreground">token: <code>{fp.token}</code></p>
                                 <p className="text-sm leading-relaxed">The quick brown fox jumps over the lazy dog. 0123456789 & symbols !?@#$</p>
                                 <div className="flex flex-wrap gap-2 mt-2">
                                     <span className="text-xs font-light">Light</span>
