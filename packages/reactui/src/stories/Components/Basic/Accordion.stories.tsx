@@ -19,7 +19,7 @@ const meta: Meta<AccordionStoryProps> = {
     title: 'Components/Basic/Accordion',
     component: Accordion,
     parameters: {
-        layout: 'padded',
+        layout: 'centered',
         docs: {
             description: {
                 component: 'Displays a callout for user attention.'
