@@ -506,35 +506,44 @@ function DataTableDemo({
             {
               id: "select",
               header: ({ table }) => (
-                <Checkbox
-                  checked={
-                    table.getIsAllPageRowsSelected()
-                      ? true
-                      : table.getIsSomePageRowsSelected()
-                      ? "indeterminate"
-                      : false
-                  }
-                  onCheckedChange={(value) =>
-                    table.toggleAllPageRowsSelected(!!value)
-                  }
-                  aria-label="Select all"
-                />
+                <div className="flex items-center">
+                  <Checkbox
+                    checked={
+                      table.getIsAllPageRowsSelected()
+                        ? true
+                        : table.getIsSomePageRowsSelected()
+                        ? "indeterminate"
+                        : false
+                    }
+                    onCheckedChange={(value) =>
+                      table.toggleAllPageRowsSelected(!!value)
+                    }
+                    aria-label="Select all"
+                    className="w-4 h-4"
+                  />
+                </div>
               ),
               cell: ({ row }) => (
-                <Checkbox
-                  checked={
-                    row.getIsSelected()
-                      ? true
-                      : row.getIsSomeSelected()
-                      ? "indeterminate"
-                      : false
-                  }
-                  onCheckedChange={(value) => row.toggleSelected(!!value)}
-                  aria-label="Select row"
-                />
+                <div className="flex items-center">
+                  <Checkbox
+                    checked={
+                      row.getIsSelected()
+                        ? true
+                        : row.getIsSomeSelected()
+                        ? "indeterminate"
+                        : false
+                    }
+                    onCheckedChange={(value) => row.toggleSelected(!!value)}
+                    aria-label="Select row"
+                    className="w-4 h-4"
+                  />
+                </div>
               ),
               enableSorting: false,
               enableHiding: false,
+              size: 40,
+              minSize: 40,
+              maxSize: 40,
             },
           ]
         : []),
@@ -751,13 +760,20 @@ function DataTableDemo({
         </div>
       )}
 
-      <div className={cn(bordered && "rounded-md border")}>
+      <div className={cn(bordered && "rounded-md border overflow-hidden")}>
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
               <TableRow key={headerGroup.id}>
-                {headerGroup.headers.map((header) => (
-                  <TableHead key={header.id} className="bg-muted/50 text-xs sm:text-sm font-medium">
+                {headerGroup.headers.map((header, index) => (
+                  <TableHead 
+                    key={header.id} 
+                    className={cn(
+                      "bg-muted/50 text-xs sm:text-sm font-medium",
+                      index === 0 && "first:rounded-tl-md",
+                      index === headerGroup.headers.length - 1 && "last:rounded-tr-md"
+                    )}
+                  >
                     {header.isPlaceholder
                       ? null
                       : flexRender(
@@ -1053,7 +1069,7 @@ export default function DataTableDemo() {
 
   return (
     <div className="w-full">
-      <div className="rounded-md border overflow-x-auto">
+      <div className="rounded-md border overflow-hidden">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map(headerGroup => (
@@ -2346,7 +2362,7 @@ const ComprehensiveDataTableDemo = () => {
         collisionDetection={closestCenter}
         modifiers={[restrictToHorizontalAxis]}
       >
-        <div className="rounded-md border overflow-x-auto">
+        <div className="rounded-md border overflow-hidden">
           <Table>
             <TableHeader>
               {table.getHeaderGroups().map((headerGroup) => (
@@ -2420,7 +2436,7 @@ const ComprehensiveDataTableDemo = () => {
                                 <h4 className="font-semibold text-sm mb-3 text-gray-700">
                                   Active Projects
                                 </h4>
-                                <div className="rounded-md border overflow-x-auto">
+                                <div className="rounded-md border overflow-hidden">
                                   <Table>
                                     <TableHeader>
                                       <TableRow className="border-b">
@@ -2604,7 +2620,7 @@ export const Density: Story = {
             </SelectContent>
           </Select>
         </div>
-        <div className="rounded-md border overflow-x-auto">
+        <div className="rounded-md border overflow-hidden">
           <Table
             className={cn({
               "[&_td]:py-px [&_th]:py-px": density === "compact",
@@ -2812,7 +2828,7 @@ export default function DensityDemo() {
           </SelectContent>
         </Select>
       </div>
-      <div className="rounded-md border overflow-x-auto">
+      <div className="rounded-md border overflow-hidden">
         <Table
           className={
             density === "compact"
@@ -2942,7 +2958,7 @@ export const ColumnVisibility: Story = {
             </DropdownMenuContent>
           </DropdownMenu>
         </div>
-        <div className="rounded-md border overflow-x-auto">
+        <div className="rounded-md border overflow-hidden">
           <Table>
             <TableHeader>
               {table.getHeaderGroups().map((headerGroup) => (
@@ -3174,7 +3190,7 @@ export default function ColumnVisibilityDemo() {
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
-      <div className="rounded-md border overflow-x-auto">
+      <div className="rounded-md border overflow-hidden">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
@@ -3531,7 +3547,7 @@ function ColumnFilterDemo() {
   });
   return (
     <div className="w-full">
-      <div className="rounded-md border overflow-x-auto">
+      <div className="rounded-md border overflow-hidden">
         <div className="flex flex-wrap gap-3 px-2 py-6">
           <div className="w-44">
             <ColumnFilterComponent column={table.getColumn("product")!} />
@@ -3853,7 +3869,7 @@ export default function ColumnFilterDemo() {
             </div>
           ))}
       </div>
-      <div className="rounded-md border overflow-x-auto">
+      <div className="rounded-md border overflow-hidden">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map(headerGroup => (
@@ -4047,7 +4063,7 @@ export const SortableColumns: Story = {
 
     return (
       <div className="w-full">
-        <div className="rounded-md border overflow-x-auto">
+        <div className="rounded-md border overflow-hidden">
           <Table>
             <TableHeader>
               {table.getHeaderGroups().map((headerGroup) => (
@@ -4217,7 +4233,7 @@ export default function SortableColumnsDemo() {
 
   return (
     <div className="w-full">
-      <div className="rounded-md border overflow-x-auto">
+      <div className="rounded-md border overflow-hidden">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map(headerGroup => (
@@ -4370,8 +4386,8 @@ function ResizableColumnsDemo() {
   });
 
   return (
-    <div className="max-w-3xl max-md:max-w-full">
-      <div className="rounded-md border overflow-x-auto">
+    <div className="w-full max-w-3xl mx-auto space-y-4">
+      <div className="rounded-md border overflow-hidden">
         <Table
           className="table-fixed"
           style={{
@@ -4547,7 +4563,7 @@ export default function ResizableColumnsDemo() {
 
   return (
     <div className="w-full">
-      <div className="rounded-md border overflow-x-auto">
+      <div className="rounded-md border overflow-hidden">
         <Table style={{ tableLayout: "fixed", width: "100%" }}>
           <TableHeader>
             {table.getHeaderGroups().map(headerGroup => (
@@ -4740,7 +4756,7 @@ function PinnableColumnsDemo() {
 
   return (
     <div className="w-full">
-      <div className="rounded-md border overflow-x-auto">
+      <div className="rounded-md border overflow-hidden">
         <Table className="[&_td]:border-border [&_th]:border-border border-separate border-spacing-0 [&_tfoot_td]:border-t [&_th]:border-b [&_tr]:border-none [&_tr:not(:last-child)_td]:border-b">
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
@@ -5017,7 +5033,7 @@ export default function PinnableColumnsDemo() {
 
   return (
     <div className="w-full">
-      <div className="rounded-md border overflow-x-auto">
+      <div className="rounded-md border overflow-hidden">
         <Table className="[&_td]:border-border [&_th]:border-border border-separate border-spacing-0 [&_tfoot_td]:border-t [&_th]:border-b [&_tr]:border-none [&_tr:not(:last-child)_td]:border-b">
           <TableHeader>
             {table.getHeaderGroups().map(headerGroup => (
@@ -5402,7 +5418,7 @@ export const DraggableColumns: Story = {
 
     return (
       <div className="w-full">
-        <div className="rounded-md border overflow-x-auto">
+        <div className="rounded-md border overflow-hidden">
           <DndContext
             id={React.useId()}
             collisionDetection={closestCenter}
@@ -5919,7 +5935,7 @@ function ExpandingSubRowsDemo() {
 
   return (
     <div className="w-full">
-      <div className="rounded-md border overflow-x-auto">
+      <div className="rounded-md border overflow-hidden">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
@@ -6187,7 +6203,7 @@ export default function ExpandingSubRowsDemo() {
 
   return (
     <div className="w-full">
-      <div className="rounded-md border overflow-x-auto">
+      <div className="rounded-md border overflow-hidden">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map(headerGroup => (
@@ -6395,7 +6411,7 @@ function PaginatedDataTableDemo() {
 
   return (
     <div className="space-y-4 md:w-full">
-      <div className="rounded-md border overflow-x-auto">
+      <div className="rounded-md border overflow-hidden">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
@@ -7037,7 +7053,7 @@ function DataTableWithPaginationDemo() {
 
   return (
     <div className="w-full max-w-5xl mx-auto px-4 space-y-4">
-      <div className="rounded-md border overflow-x-auto">
+      <div className="rounded-md border overflow-hidden">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
@@ -7904,7 +7920,7 @@ const DataTableWithExportDemo = () => {
           </DropdownMenu>
         </div>
       </div>
-      <div className="rounded-md border overflow-x-auto">
+      <div className="rounded-md border overflow-hidden">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
@@ -8532,7 +8548,7 @@ const EditableDataTableDemo = () => {
 
   return (
     <div className="w-full max-w-5xl mx-auto px-4 space-y-4">
-      <div className="rounded-md border overflow-x-auto">
+      <div className="rounded-md border overflow-hidden">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
@@ -9125,7 +9141,7 @@ export const NestedRows: Story = {
 
     return (
       <div className="w-full max-w-5xl mx-auto px-4 space-y-4">
-        <div className="rounded-md border overflow-x-auto">
+        <div className="rounded-md border overflow-hidden">
           <Table>
             <TableHeader>
               {table.getHeaderGroups().map((headerGroup) => (
@@ -9429,7 +9445,7 @@ export default function NestedRowsDemo() {
 
   return (
     <div className="w-full">
-      <div className="rounded-md border overflow-x-auto">
+      <div className="rounded-md border overflow-hidden">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map(headerGroup => (
@@ -9637,7 +9653,7 @@ export const NestedRowsExpanded: Story = {
 
     return (
       <div className="w-full max-w-5xl mx-auto px-4 space-y-4">
-        <div className="rounded-md border overflow-x-auto">
+        <div className="rounded-md border overflow-hidden">
           <Table>
             <TableHeader>
               {table.getHeaderGroups().map((headerGroup) => (
@@ -9884,7 +9900,7 @@ export default function NestedRowsExpandedDemo() {
 
   return (
     <div className="w-full">
-      <div className="rounded-md border overflow-x-auto">
+      <div className="rounded-md border overflow-hidden">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map(headerGroup => (
@@ -10188,7 +10204,7 @@ const DataTableWithRowSeparatorsDemo = () => {
 
   return (
     <div className="w-full max-w-5xl mx-auto px-4 space-y-4">
-      <div className="rounded-md border overflow-x-auto">
+      <div className="rounded-md border overflow-hidden">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
@@ -10825,7 +10841,7 @@ const DataTableWithRichCellsDemo = () => {
 
   return (
     <div className="w-full max-w-5xl mx-auto px-4 space-y-4">
-      <div className="rounded-md border overflow-x-auto">
+      <div className="rounded-md border overflow-hidden">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
@@ -11108,7 +11124,7 @@ export default function DataTableWithRichCellsDemo() {
 
   return (
     <div className='w-full'>
-      <div className='rounded-md border overflow-x-auto'>
+      <div className='rounded-md border overflow-hidden'>
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map(headerGroup => (
@@ -11305,14 +11321,14 @@ const DataTableWithDualHeadersDemo = () => {
 
   return (
     <div className="w-full max-w-5xl mx-auto px-4 space-y-4">
-      <div className="rounded-md border overflow-x-auto">
+      <div className="rounded-md border overflow-hidden">
         <Table>
           <TableHeader>
             {/* First header row - Group headers */}
             <TableRow>
               <TableHead
                 rowSpan={2}
-                className="border-b-2 border-r align-middle"
+                className="border-b border-r align-middle"
               >
                 Services
               </TableHead>
@@ -11334,20 +11350,20 @@ const DataTableWithDualHeadersDemo = () => {
               >
                 Alerts
               </TableHead>
-              <TableHead rowSpan={2} className="border-b-2 align-middle">
+              <TableHead rowSpan={2} className="border-b align-middle">
                 Card Limit
               </TableHead>
             </TableRow>
             {/* Second header row - Individual column headers */}
             <TableRow>
-              <TableHead className="border-b-2 border-r">Value</TableHead>
-              <TableHead className="border-b-2 border-r">Unit</TableHead>
-              <TableHead className="border-b-2 border-r">Value</TableHead>
-              <TableHead className="border-b-2 border-r">Min. Value</TableHead>
-              <TableHead className="border-b-2 border-r">Max. Value</TableHead>
-              <TableHead className="border-b-2 border-r">% Extra</TableHead>
-              <TableHead className="border-b-2 border-r">Alerts</TableHead>
-              <TableHead className="border-b-2 border-r">
+              <TableHead className="border-b border-r">Value</TableHead>
+              <TableHead className="border-b border-r">Unit</TableHead>
+              <TableHead className="border-b border-r">Value</TableHead>
+              <TableHead className="border-b border-r">Min. Value</TableHead>
+              <TableHead className="border-b border-r">Max. Value</TableHead>
+              <TableHead className="border-b border-r">% Extra</TableHead>
+              <TableHead className="border-b border-r">Alerts</TableHead>
+              <TableHead className="border-b border-r">
                 Fraud Center
               </TableHead>
             </TableRow>
@@ -11579,7 +11595,7 @@ export default function DataTableWithDualHeadersDemo() {
 
   return (
     <div className='w-full'>
-      <div className='rounded-md border overflow-x-auto'>
+      <div className='rounded-md border overflow-hidden'>
         <Table>
           <TableHeader>
             {/* First header row - Group headers */}
@@ -11825,7 +11841,7 @@ const nestedTableColumns: ColumnDef<MemberData>[] = [
   },
   {
     accessorKey: "numberOfCards",
-    header: "Number Of Cards",
+    header: () => <div className="text-center">Number Of Cards</div>,
     cell: ({ row }) => (
       <div className="text-center">{row.getValue("numberOfCards")}</div>
     ),
@@ -11857,7 +11873,7 @@ const DataTableWithNestedTableDemo = () => {
           </h3>
         </div>
       </div>
-      <div className="rounded-md border overflow-x-auto">
+      <div className="rounded-md border overflow-hidden">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
@@ -11899,7 +11915,7 @@ const DataTableWithNestedTableDemo = () => {
                         className="p-0 bg-blue-50/50"
                       >
                         <div className="p-4">
-                          <div className="rounded-md border overflow-x-auto">
+                          <div className="rounded-md border overflow-hidden">
                             <Table>
                               <TableHeader>
                                 <TableRow className="border-b">
