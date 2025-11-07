@@ -10,14 +10,42 @@ import en from "react-phone-number-input/locale/en";
 import type {Labels} from "react-phone-number-input";
 import {Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList} from "../../ui/command";
 import {ScrollArea} from "../../ui/scroll-area";
-import * as RPNInput from "react-phone-number-input";
+import type * as RPNInput from "react-phone-number-input";
 import flags from "react-phone-number-input/flags";
 import {CircleAlertIcon, CheckIcon, ChevronsUpDownIcon} from "@c4/shad-icons";
+import {cva, type VariantProps} from "class-variance-authority";
+
+/************************************
+ * CVA - Size Variants
+ ************************************/
+const inputVariants = cva(
+    "",
+    {
+        variants: {
+            size: {
+                sm: "h-8 text-sm px-2",
+                md: "h-9 text-base px-3",
+                lg: "h-11 text-lg px-4",
+            },
+            filled: {
+                true: "bg-input/80 hover:bg-input/90 dark:bg-input/20 dark:hover:bg-input/30",
+            },
+            pill: {
+                true: "rounded-full",
+            }
+        },
+        defaultVariants: {
+            size: "md",
+        },
+    }
+);
+
+type InputVariants = VariantProps<typeof inputVariants>;
 
 /************************************
  * Public Props (unchanged API)
  ************************************/
-export interface PhoneNumberInputProps {
+export interface PhoneNumberInputProps extends InputVariants {
     value?: Value;
     onChange?: (value?: E164Number | undefined) => void;
     onCountryChange?: (country?: CountryCode) => void;
@@ -45,6 +73,8 @@ export interface PhoneNumberInputProps {
     countrySelectProps?: {
         unicodeFlags?: boolean;
     };
+    containerComponent?: React.ElementType;
+    containerComponentProps?: object;
 }
 
 /************************************
@@ -64,6 +94,9 @@ interface CountrySelectProps {
     onChange: (country: CountryCode) => void;
     labels?: Record<string, string>;
     unicodeFlags?: boolean;
+    size?: "sm" | "md" | "lg";
+    filled?: boolean;
+    pill?: boolean;
 }
 
 /************************************
@@ -84,7 +117,10 @@ export const Flag = React.memo(({country, countryName, unicodeFlags = false}: Fl
         return country
             .toUpperCase()
             .split("")
-            .map((char) => String.fromCodePoint(127397 + char.codePointAt(0)))
+            .map((char) => {
+                const codePoint = char.codePointAt(0);
+                return codePoint ? String.fromCodePoint(127397 + codePoint) : "";
+            })
             .join("");
     }, [country, unicodeFlags]);
 
@@ -101,7 +137,8 @@ export const Flag = React.memo(({country, countryName, unicodeFlags = false}: Fl
     }
 
     return (
-        <span className="flex h-4 w-6 overflow-hidden rounded-sm bg-foreground/20 [&_svg:not([class*='size-'])]:size-full">
+        <span
+            className="flex h-4 w-6 overflow-hidden rounded-sm bg-foreground/20 [&_svg:not([class*='size-'])]:size-full">
             {FlagSvg ? (
                 <span className={'[&_svg]:h-full [&_svg]:w-full'}>
                     <FlagSvg
@@ -140,7 +177,7 @@ const CountrySelectOption = React.memo(
      }: CountrySelectOptionProps) => {
         const handleSelect = useCallback(() => {
             onChange(country);
-            onSelectComplete();
+            onSelectComplete?.();
         }, [country, onChange, onSelectComplete]);
 
         const callingCode = useMemo(() => getCountryCallingCode(country), [country]);
@@ -166,13 +203,12 @@ export const CountrySelect: React.FC<CountrySelectProps> = ({
                                                                 onChange,
                                                                 labels = en,
                                                                 unicodeFlags = false,
+                                                                size = "md",
+                                                                filled, pill,
                                                             }) => {
     const [isOpen, setIsOpen] = useState(false);
     const [searchValue, setSearchValue] = useState("");
     const scrollAreaRef = useRef<HTMLDivElement>(null);
-    const triggerRef = useRef<HTMLButtonElement>(null);
-    const [popoverWidth, setPopoverWidth] = useState<number>(0);
-    const resizeObserverRef = useRef<ResizeObserver | null>(null);
 
     const countries = useMemo(() => getCountries(), []);
 
@@ -184,34 +220,14 @@ export const CountrySelect: React.FC<CountrySelectProps> = ({
 
     const handleSearch = useCallback((value: string) => setSearchValue(value), []);
 
+    const handleSelectComplete = useCallback(() => setIsOpen(false), []);
+
     useEffect(() => {
         const viewport = scrollAreaRef.current?.querySelector(
             "[data-radix-scroll-area-viewport]"
         ) as HTMLElement | null;
         if (viewport) viewport.scrollTop = 0;
     }, [searchValue]);
-
-    useEffect(() => {
-        if (!isOpen || !triggerRef.current) return;
-
-        const updateWidth = () => {
-            const parent = triggerRef.current?.closest(".PhoneInput");
-            if (parent instanceof HTMLElement) {
-                setPopoverWidth(parent.offsetWidth);
-            }
-        };
-
-        updateWidth();
-
-        resizeObserverRef.current ??= new ResizeObserver(updateWidth);
-
-        const parent = triggerRef.current.closest(".PhoneInput");
-        if (parent instanceof HTMLElement) {
-            resizeObserverRef.current.observe(parent);
-        }
-
-        return () => resizeObserverRef.current?.disconnect();
-    }, [isOpen]);
 
     return (
         <Popover
@@ -224,12 +240,13 @@ export const CountrySelect: React.FC<CountrySelectProps> = ({
         >
             <PopoverTrigger asChild>
                 <Button
-                    ref={triggerRef}
                     type="button"
                     variant="outline"
                     disabled={disabled}
                     className={cn(
-                        "flex items-center gap-1 rounded-e-none rounded-s-md border-r-0 px-3 focus:z-10",
+                        inputVariants({size, filled, pill}),
+                        "flex items-center gap-1 rounded-e-none rounded-s-md border-r-0 focus:z-10",
+                        pill ? "rounded-full rounded-r-none" : "rounded-s-md rounded-e-none",
                         "focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
                         disabled && "opacity-70 cursor-not-allowed"
                     )}
@@ -248,10 +265,8 @@ export const CountrySelect: React.FC<CountrySelectProps> = ({
             </PopoverTrigger>
 
             <PopoverContent
-                className="p-0"
-                sideOffset={4}
+                className="w-[300px] p-0"
                 align="start"
-                style={{width: popoverWidth || 320}}
             >
                 <Command>
                     <CommandInput value={searchValue} onValueChange={handleSearch} placeholder="Search country..."/>
@@ -266,7 +281,7 @@ export const CountrySelect: React.FC<CountrySelectProps> = ({
                                         countryName={labels[country] || country}
                                         selectedCountry={selectedCountry}
                                         onChange={onChange}
-                                        onSelectComplete={() => setIsOpen(false)}
+                                        onSelectComplete={handleSelectComplete}
                                         unicodeFlags={unicodeFlags}
                                     />
                                 ))}
@@ -282,17 +297,18 @@ export const CountrySelect: React.FC<CountrySelectProps> = ({
 /************************************
  * CustomPhoneInput (Input wrapper)
  ************************************/
-const CustomPhoneInput = forwardRef<HTMLInputElement, CustomInputProps>(
-    ({value, onChange, placeholder, showError, ...rest}, ref) => {
+const CustomPhoneInput = forwardRef<HTMLInputElement, CustomInputProps & { size?: "sm" | "md" | "lg" }>(
+    ({value, onChange, placeholder, showError, size = "md", ...rest}, ref) => {
         return (
             <InputEX
                 {...rest}
                 ref={ref}
-                value={value ?? ""}
+                value={String(value ?? "")}
                 onChange={(e: { target: { value: string; }; }) => onChange?.(e.target.value)}
                 placeholder={placeholder}
                 aria-invalid={!!showError}
                 className={cn(
+                    inputVariants({size: (size as "sm" | "md" | "lg")}),
                     "pr-10 rounded-l-none",
                     showError && "border-destructive focus-visible:ring-destructive/40"
                 )}
@@ -328,11 +344,14 @@ const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(
             smartCaret = true,
             addInternationalOption,
             focusInputOnCountrySelection = true,
-            countrySelectProps,
+            countrySelectProps = {},
             inputProps = {},
             className,
             label,
             required,
+            size = "md",
+            filled,
+            pill,
         },
         _ref
     ) => {
@@ -344,7 +363,7 @@ const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(
         }, [value, showError]);
 
         return (
-            <div className={cn("w-full relative flex flex-col gap-1", className)}>
+            <div className={cn("relative flex flex-col gap-1 w-full", className)}>
                 {label ? (
                     <label htmlFor={id}
                            className={cn("text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70")}
@@ -376,8 +395,8 @@ const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(
                         focusInputOnCountrySelection={focusInputOnCountrySelection}
                         inputComponent={CustomPhoneInput}
                         countrySelectComponent={CountrySelect}
-                        countrySelectProps={countrySelectProps}
-                        numberInputProps={{showError}}
+                        countrySelectProps={{...countrySelectProps, size: size as "sm" | "md" | "lg", filled, pill}}
+                        numberInputProps={{showError, size, filled, pill}}
                         {...inputProps}
                     />
 
