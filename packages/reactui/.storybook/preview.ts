@@ -89,7 +89,27 @@ const preview: Preview = {
   parameters: {
     // Disable default backgrounds (using theme instead)
     backgrounds: { 
-      disable: true,
+           default: 'light',
+
+      values: [
+
+        { name: 'light', value: '#FFFFFF' },
+
+        { name: 'gray-50', value: '#F9FAFB' },
+
+        { name: 'gray-100', value: '#F3F4F6' },
+
+        { name: 'gray-200', value: '#E5E7EB' },
+
+        { name: 'dark', value: '#1F2937' },
+
+        { name: 'black', value: '#000000' },
+
+        { name: 'blue-50', value: '#EFF6FF' },
+
+        { name: 'blue-100', value: '#DBEAFE' },
+
+      ],
       grid: {
         disable: false,
         cellSize: 8,
@@ -104,9 +124,10 @@ const preview: Preview = {
         method: 'alphabetical',
         order: [
           'Introduction',
-          ['Welcome', 'Getting Started', 'Installation', 'Usage Guide', 'Changelog'],
+          ['Welcome', 'Installation', 'Usage Guide', 'Changelog'],
           'Design Tokens',
           ['Overview', 'Colors', 'Typography', 'Spacing', 'Shadows', 'Breakpoints'],
+          'Foundation',
           'Components',
           ['Basic', 'Forms', 'Navigation', 'Feedback', 'Layout', 'Extended'],
           'Patterns',
@@ -152,7 +173,7 @@ const preview: Preview = {
     },
 
    
-    layout: 'fullscreen', 
+    layout: 'centered', 
 
     // Viewport configuration
     viewport: {
