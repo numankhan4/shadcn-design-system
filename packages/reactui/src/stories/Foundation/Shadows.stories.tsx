@@ -198,25 +198,39 @@ type Story = StoryObj;
 
 const TokenCard: React.FC<{ token: ShadowTokenInfo }> = ({ token }) => (
     <div
-        className="rounded-lg border border-gray-200 bg-white p-3 flex flex-col gap-2 text-xs"
-        style={{ boxShadow: token.name.startsWith("--shadow-") ? `var(${token.name})` : undefined }}
+        className="rounded-lg p-3 flex flex-col gap-2 text-xs border"
+        style={{
+            boxShadow: token.name.startsWith("--shadow-") ? `var(${token.name})` : undefined,
+            background: 'var(--primary-alt)',
+            borderColor: 'var(--primary)',
+            color: 'var(--popover-foreground)'
+        }}
     >
-        <div className="font-medium text-gray-900">{token.name}</div>
-        <div className="font-mono text-[10px] text-gray-600 break-all">{token.value}</div>
-        <div className="text-gray-700">{token.usage}</div>
-        {token.layer && <span className="inline-block text-[10px] px-1 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 w-max">Layer {token.layer}</span>}
+        <div className="font-medium">{token.name}</div>
+        <div className="font-mono text-[10px] break-all" style={{ opacity: 0.85 }}>{token.value}</div>
+        <div style={{ opacity: 0.9 }}>{token.usage}</div>
+        {token.layer && <span className="inline-block text-[10px] px-1 py-0.5 rounded w-max font-mono" style={{
+            background: 'var(--primary)',
+            color: 'var(--primary-foreground)',
+            border: '1px solid var(--primary-alt)'
+        }}>Layer {token.layer}</span>}
     </div>
 );
 
 const CompositeCard: React.FC<{ group: { id: string; label: string; layers: string[]; usage: string } }> = ({ group }) => (
     <div
-        className="rounded-lg border border-blue-200 bg-white p-4 flex flex-col gap-2 text-xs"
-        style={{ boxShadow: group.layers.join(", ") }}
+        className="rounded-lg p-4 flex flex-col gap-2 text-xs border"
+        style={{
+            boxShadow: group.layers.join(", "),
+            background: 'var(--primary-alt)',
+            borderColor: 'var(--primary)',
+            color: 'var(--popover-foreground)'
+        }}
     >
-        <div className="font-medium text-blue-900">{group.label}</div>
-        <div className="font-mono text-[10px] text-blue-600 break-all">{group.layers.join(", ")}</div>
-        <div className="text-blue-700">{group.usage}</div>
-        <div className="text-[10px] text-gray-500">Elevation layers: {group.layers.length}</div>
+        <div className="font-medium">{group.label}</div>
+        <div className="font-mono text-[10px] break-all" style={{ opacity: 0.85 }}>{group.layers.join(", ")}</div>
+        <div style={{ opacity: 0.9 }}>{group.usage}</div>
+        <div className="text-[10px]" style={{ opacity: 0.7 }}>Elevation layers: {group.layers.length}</div>
     </div>
 );
 
@@ -241,7 +255,7 @@ export const ShadowShowcase: Story = {
             {/* Visual comparison strip */}
             <section className="space-y-4 mb-4" aria-labelledby="comparison-heading">
                 <h3 id="comparison-heading" className="text-base font-semibold">Relative Elevation Strip</h3>
-                    <p className="text-xs text-gray-600">Each elevation tile flexes equally to occupy the full row. On very small screens tiles will wrap while still distributing space evenly.</p>
+                    <p className="text-xs" style={{ color: 'var(--primary)' }}>Each elevation tile flexes equally to occupy the full row. On very small screens tiles will wrap while still distributing space evenly.</p>
                     <div className="flex flex-wrap gap-4">
                         {[
                             { label: "2xs", value: "var(--shadow-2xs)" },
@@ -254,11 +268,16 @@ export const ShadowShowcase: Story = {
                         ].map(item => (
                             <div
                                 key={item.label}
-                                className="flex-1 min-w-[120px] h-24 rounded-md border border-gray-200 bg-white flex flex-col items-center justify-center text-xs"
-                                style={{ boxShadow: item.value }}
+                                className="flex-1 min-w-[120px] h-24 rounded-md border flex flex-col items-center justify-center text-xs"
+                                style={{
+                                    boxShadow: item.value,
+                                    background: 'var(--primary-alt)',
+                                    borderColor: 'var(--primary)',
+                                    color: 'var(--popover-foreground)'
+                                }}
                             >
                                 <span className="font-medium">{item.label}</span>
-                                <span className="text-[10px] text-gray-500">{item.value.replace(/var\(|\)/g, "")}</span>
+                                <span className="text-[10px] font-mono" style={{ opacity: 0.7 }}>{item.value.replace(/var\(|\)/g, "")}</span>
                             </div>
                         ))}
                     </div>
@@ -266,7 +285,12 @@ export const ShadowShowcase: Story = {
             {/* Implementation guidance code samples */}
             <section className="space-y-3" aria-labelledby="code-heading">
                 <h3 id="code-heading" className="text-base font-semibold">Implementation Examples</h3>
-                <pre className="bg-gray-100 text-gray-100 p-4 rounded-md text-[11px] overflow-auto"><code>{`/* Composite medium elevation */
+                <pre className="p-4 rounded-md text-[12px] overflow-auto font-mono" style={{
+                    background: 'var(--primary-alt)',
+                    color: 'var(--popover-foreground)',
+                    border: '1px solid var(--primary)',
+                    boxShadow: 'var(--shadow-sm-1), var(--shadow-sm-2)'
+                }}><code>{`/* Composite medium elevation */
 .card-medium {
     box-shadow: var(--shadow-md-1), var(--shadow-md-2);
 }
