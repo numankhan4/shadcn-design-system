@@ -372,28 +372,6 @@ export const Disabled: Story = {
     },
 };
 
-/**
- * Error state with validation message
- */
-export const WithError: Story = {
-    render: () => {
-        const [value, setValue] = useState<E164Number | undefined>();
-        return (
-            <Field>
-                <FieldLabel>With Error</FieldLabel>
-                <PhoneNumberInput
-                    value={value}
-                    onChange={setValue}
-                    defaultCountry="US"
-                    placeholder="Enter phone number"
-                    error={value && !isValidPhoneNumber(value) ? "Invalid phone number" : undefined}
-                />
-                <FieldDescription>Shows error for invalid numbers</FieldDescription>
-            </Field>
-        );
-    },
-};
-
 /* -------------------------------------------------------------------------- */
 /*                          Basic Examples                                    */
 /* -------------------------------------------------------------------------- */
