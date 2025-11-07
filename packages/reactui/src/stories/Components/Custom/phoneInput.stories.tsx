@@ -1,7 +1,6 @@
-// phoneInput.stories.tsx
-import React, { useState } from "react";
-import type { Meta, StoryObj } from "@storybook/react";
-import { Button } from "../../../components/ui/Button";
+import React, {useState} from "react";
+import type {Meta, StoryObj} from "@storybook/react";
+import {Button} from "../../../components/ui/Button";
 import {
     Field,
     FieldDescription,
@@ -12,7 +11,7 @@ import {
     FieldSet,
 } from "../../../components/ui/field";
 import PhoneNumberInput from "../../../components/custom/phone-input/phone-input";
-import type { E164Number } from "libphonenumber-js";
+import type {E164Number} from "libphonenumber-js";
 import {
     formatPhoneNumber,
     formatPhoneNumberIntl,
@@ -24,15 +23,379 @@ import ru from "react-phone-number-input/locale/ru";
 const meta: Meta<typeof PhoneNumberInput> = {
     title: "Components/Custom/Phone Input",
     component: PhoneNumberInput,
+    tags: ["autodocs"],
     parameters: {
         layout: "centered",
+        docs: {
+            description: {
+                component: "A comprehensive phone number input component with country selection, validation, formatting, and customizable variants including size, filled, and pill styles.",
+            },
+        },
+    },
+    argTypes: {
+        size: {
+            control: "select",
+            options: ["sm", "md", "lg"],
+            description: "Size of the input field and country selector button",
+            table: {
+                defaultValue: {summary: "md"},
+            },
+        },
+        filled: {
+            control: "boolean",
+            description: "Apply filled background styling to input and button",
+            table: {
+                defaultValue: {summary: "false"},
+            },
+        },
+        pill: {
+            control: "boolean",
+            description: "Apply fully rounded (pill) styling",
+            table: {
+                defaultValue: {summary: "false"},
+            },
+        },
+        disabled: {
+            control: "boolean",
+            description: "Disable the input field and country selector",
+            table: {
+                defaultValue: {summary: "false"},
+            },
+        },
+        error: {
+            control: "text",
+            description: "Error message to display below the input",
+        },
+        label: {
+            control: "text",
+            description: "Label text displayed above the input",
+        },
+        required: {
+            control: "boolean",
+            description: "Show required asterisk in label",
+            table: {
+                defaultValue: {summary: "false"},
+            },
+        },
+        placeholder: {
+            control: "text",
+            description: "Placeholder text for the input field",
+        },
+        defaultCountry: {
+            control: "text",
+            description: "Initial country code (e.g., 'US', 'PK', 'RU')",
+        },
+        international: {
+            control: "boolean",
+            description: "Show country calling code in format",
+            table: {
+                defaultValue: {summary: "true"},
+            },
+        },
+        countryCallingCodeEditable: {
+            control: "boolean",
+            description: "Allow editing the country calling code",
+            table: {
+                defaultValue: {summary: "true"},
+            },
+        },
+    },
+    args: {
+        size: "md",
+        filled: false,
+        pill: false,
+        disabled: false,
+        international: true,
+        countryCallingCodeEditable: true,
     },
 };
+
 export default meta;
 type Story = StoryObj<typeof PhoneNumberInput>;
 
 /* -------------------------------------------------------------------------- */
-/*                               Basic Examples                               */
+/*                              Playground                                    */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * Interactive playground to test all phone input configurations and variants
+ */
+export const Playground: Story = {
+    render: (args) => {
+        const [value, setValue] = useState<E164Number | undefined>();
+        return (
+            <Field className="w-xs">
+                <FieldLabel>Phone Number Input</FieldLabel>
+                <PhoneNumberInput
+                    {...args}
+                    value={value}
+                    onChange={setValue}
+                    placeholder="Enter phone number"
+                />
+                <FieldDescription>
+                    {value ? (
+                        <div className="mt-2 grid gap-1 text-sm">
+                            <div>
+                                <strong>Value:</strong> {value}
+                            </div>
+                            <div>
+                                <strong>Formatted:</strong> {formatPhoneNumberIntl(value)}
+                            </div>
+                            <div>
+                                <strong>Valid:</strong> {String(isValidPhoneNumber(value))}
+                            </div>
+                        </div>
+                    ) : (
+                        "Enter a phone number to see details"
+                    )}
+                </FieldDescription>
+            </Field>
+        );
+    },
+};
+
+/* -------------------------------------------------------------------------- */
+/*                              Size Variants                                 */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * Small size variant - compact phone input
+ */
+export const SizeSmall: Story = {
+    render: () => {
+        const [value, setValue] = useState<E164Number | undefined>();
+        return (
+            <Field>
+                <FieldLabel>Small Size</FieldLabel>
+                <PhoneNumberInput
+                    size="sm"
+                    value={value}
+                    onChange={setValue}
+                    defaultCountry="US"
+                    placeholder="Enter phone number"
+                />
+                <FieldDescription>Compact size variant</FieldDescription>
+            </Field>
+        );
+    },
+};
+
+/**
+ * Medium size variant (default) - standard phone input
+ */
+export const SizeMedium: Story = {
+    render: () => {
+        const [value, setValue] = useState<E164Number | undefined>();
+        return (
+            <Field>
+                <FieldLabel>Medium Size (Default)</FieldLabel>
+                <PhoneNumberInput
+                    size="md"
+                    value={value}
+                    onChange={setValue}
+                    defaultCountry="US"
+                    placeholder="Enter phone number"
+                />
+                <FieldDescription>Standard size variant</FieldDescription>
+            </Field>
+        );
+    },
+};
+
+/**
+ * Large size variant - spacious phone input
+ */
+export const SizeLarge: Story = {
+    render: () => {
+        const [value, setValue] = useState<E164Number | undefined>();
+        return (
+            <Field>
+                <FieldLabel>Large Size</FieldLabel>
+                <PhoneNumberInput
+                    size="lg"
+                    value={value}
+                    onChange={setValue}
+                    defaultCountry="US"
+                    placeholder="Enter phone number"
+                />
+                <FieldDescription>Spacious size variant</FieldDescription>
+            </Field>
+        );
+    },
+};
+
+/* -------------------------------------------------------------------------- */
+/*                           Filled Variant                                   */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * Filled variant with background styling
+ */
+export const Filled: Story = {
+    render: () => {
+        const [value, setValue] = useState<E164Number | undefined>();
+        return (
+            <Field>
+                <FieldLabel>Filled Style</FieldLabel>
+                <PhoneNumberInput
+                    filled
+                    value={value}
+                    onChange={setValue}
+                    defaultCountry="US"
+                    placeholder="Enter phone number"
+                />
+                <FieldDescription>Input with filled background</FieldDescription>
+            </Field>
+        );
+    },
+};
+
+/**
+ * Filled variant with large size
+ */
+export const FilledLarge: Story = {
+    render: () => {
+        const [value, setValue] = useState<E164Number | undefined>();
+        return (
+            <Field>
+                <FieldLabel>Filled - Large</FieldLabel>
+                <PhoneNumberInput
+                    filled
+                    size="lg"
+                    value={value}
+                    onChange={setValue}
+                    defaultCountry="US"
+                    placeholder="Enter phone number"
+                />
+                <FieldDescription>Filled background with large size</FieldDescription>
+            </Field>
+        );
+    },
+};
+
+/* -------------------------------------------------------------------------- */
+/*                            Pill Variant                                    */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * Pill variant with fully rounded corners
+ */
+export const Pill: Story = {
+    render: () => {
+        const [value, setValue] = useState<E164Number | undefined>();
+        return (
+            <Field>
+                <FieldLabel>Pill Shape</FieldLabel>
+                <PhoneNumberInput
+                    pill
+                    value={value}
+                    onChange={setValue}
+                    defaultCountry="US"
+                    placeholder="Enter phone number"
+                />
+                <FieldDescription>Input with rounded pill shape</FieldDescription>
+            </Field>
+        );
+    },
+};
+
+/**
+ * Pill variant with filled background
+ */
+export const PillFilled: Story = {
+    render: () => {
+        const [value, setValue] = useState<E164Number | undefined>();
+        return (
+            <Field>
+                <FieldLabel>Pill - Filled</FieldLabel>
+                <PhoneNumberInput
+                    pill
+                    filled
+                    value={value}
+                    onChange={setValue}
+                    defaultCountry="US"
+                    placeholder="Enter phone number"
+                />
+                <FieldDescription>Pill shape with filled background</FieldDescription>
+            </Field>
+        );
+    },
+};
+
+/**
+ * Pill variant with large size and filled background
+ */
+export const PillFilledLarge: Story = {
+    render: () => {
+        const [value, setValue] = useState<E164Number | undefined>();
+        return (
+            <Field>
+                <FieldLabel>Pill - Filled - Large</FieldLabel>
+                <PhoneNumberInput
+                    pill
+                    filled
+                    size="lg"
+                    value={value}
+                    onChange={setValue}
+                    defaultCountry="US"
+                    placeholder="Enter phone number"
+                />
+                <FieldDescription>All variants combined</FieldDescription>
+            </Field>
+        );
+    },
+};
+
+/* -------------------------------------------------------------------------- */
+/*                          State Variants                                    */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * Disabled state
+ */
+export const Disabled: Story = {
+    render: () => {
+        const [value, setValue] = useState<E164Number | undefined>("+12015550123" as E164Number);
+        return (
+            <Field>
+                <FieldLabel>Disabled State</FieldLabel>
+                <PhoneNumberInput
+                    disabled
+                    value={value}
+                    onChange={setValue}
+                    defaultCountry="US"
+                    placeholder="Enter phone number"
+                />
+                <FieldDescription>Input is disabled</FieldDescription>
+            </Field>
+        );
+    },
+};
+
+/**
+ * Error state with validation message
+ */
+export const WithError: Story = {
+    render: () => {
+        const [value, setValue] = useState<E164Number | undefined>();
+        return (
+            <Field>
+                <FieldLabel>With Error</FieldLabel>
+                <PhoneNumberInput
+                    value={value}
+                    onChange={setValue}
+                    defaultCountry="US"
+                    placeholder="Enter phone number"
+                    error={value && !isValidPhoneNumber(value) ? "Invalid phone number" : undefined}
+                />
+                <FieldDescription>Shows error for invalid numbers</FieldDescription>
+            </Field>
+        );
+    },
+};
+
+/* -------------------------------------------------------------------------- */
+/*                          Basic Examples                                    */
 /* -------------------------------------------------------------------------- */
 
 export const Default: Story = {
@@ -44,7 +407,6 @@ export const Default: Story = {
                 <PhoneNumberInput
                     value={value}
                     onChange={setValue}
-                    defaultCountry="US"
                     placeholder="Enter mobile number"
                 />
                 <FieldDescription>Basic phone input with default country (US)</FieldDescription>
@@ -252,7 +614,7 @@ export const UnicodeFlags: Story = {
                     value={value}
                     onChange={setValue}
                     placeholder="Enter phone number"
-                    countrySelectProps={{ unicodeFlags: true }}
+                    countrySelectProps={{unicodeFlags: true}}
                     defaultCountry="AD"
                 />
                 <FieldDescription>
@@ -316,7 +678,7 @@ export const FullFormDemo: Story = {
                             />
                         </Field>
                     </FieldSet>
-                    <FieldSeparator />
+                    <FieldSeparator/>
                     <Field orientation="horizontal">
                         <Button type="submit">Submit</Button>
                         <Button
