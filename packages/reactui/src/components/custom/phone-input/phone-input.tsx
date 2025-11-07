@@ -5,7 +5,6 @@ import {InputEX} from "../../extended/input/InputEX";
 import {Popover, PopoverContent, PopoverTrigger} from "../../ui/popover";
 import {Button} from "../../ui/Button";
 import {cn} from "../../../utils/cn";
-import {AlertTriangle, CheckIcon, ChevronsUpDown} from "lucide-react";
 import {CountryCode, E164Number, getCountries, getCountryCallingCode} from "libphonenumber-js";
 import en from "react-phone-number-input/locale/en";
 import type {Labels} from "react-phone-number-input";
@@ -13,7 +12,11 @@ import {Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandL
 import {ScrollArea} from "../../ui/scroll-area";
 import * as RPNInput from "react-phone-number-input";
 import flags from "react-phone-number-input/flags";
+import {CircleAlertIcon, CheckIcon, ChevronsUpDownIcon} from "@c4/shad-icons";
 
+/************************************
+ * Public Props (unchanged API)
+ ************************************/
 export interface PhoneNumberInputProps {
     value?: Value;
     onChange?: (value?: E164Number | undefined) => void;
@@ -44,6 +47,9 @@ export interface PhoneNumberInputProps {
     };
 }
 
+/************************************
+ * Internal Types
+ ************************************/
 interface CustomInputProps
     extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "onChange"> {
     value?: string | number | readonly string[];
@@ -60,6 +66,100 @@ interface CountrySelectProps {
     unicodeFlags?: boolean;
 }
 
+/************************************
+ * Flag (memoized, accessible)
+ ************************************/
+interface FlagProps extends RPNInput.FlagProps {
+    unicodeFlags?: boolean;
+}
+
+export const Flag = React.memo(({country, countryName, unicodeFlags = false}: FlagProps) => {
+
+    const FlagSvg = useMemo(() => {
+        return country in flags ? flags[country] : undefined;
+    }, [country]);
+
+    const unicodeFlag = useMemo(() => {
+        if (!unicodeFlags || !country) return null;
+        return country
+            .toUpperCase()
+            .split("")
+            .map((char) => String.fromCodePoint(127397 + char.codePointAt(0)))
+            .join("");
+    }, [country, unicodeFlags]);
+
+    if (unicodeFlags && unicodeFlag) {
+        return (
+            <span
+                className="text-lg leading-none contents"
+                title={countryName}
+                aria-label={countryName}
+            >
+        {unicodeFlag}
+      </span>
+        );
+    }
+
+    return (
+        <span className="flex h-4 w-6 overflow-hidden rounded-sm bg-foreground/20 [&_svg:not([class*='size-'])]:size-full">
+            {FlagSvg ? (
+                <span className={'[&_svg]:h-full [&_svg]:w-full'}>
+                    <FlagSvg
+                        title={countryName}
+                        aria-label={countryName}
+                    />
+                </span>
+            ) : null}
+        </span>
+    );
+});
+
+
+Flag.displayName = "Flag";
+
+/************************************
+ * Country Option (memoized)
+ ************************************/
+interface CountrySelectOptionProps {
+    country: CountryCode;
+    countryName: string;
+    selectedCountry?: CountryCode;
+    onChange: (country: CountryCode) => void;
+    onSelectComplete: () => void;
+    unicodeFlags?: boolean;
+}
+
+const CountrySelectOption = React.memo(
+    ({
+         country,
+         countryName,
+         selectedCountry,
+         onChange,
+         onSelectComplete,
+         unicodeFlags = false,
+     }: CountrySelectOptionProps) => {
+        const handleSelect = useCallback(() => {
+            onChange(country);
+            onSelectComplete();
+        }, [country, onChange, onSelectComplete]);
+
+        const callingCode = useMemo(() => getCountryCallingCode(country), [country]);
+
+        return (
+            <CommandItem className="gap-2" onSelect={handleSelect} value={`${countryName} ${country}`}>
+                <Flag country={country} countryName={countryName} unicodeFlags={unicodeFlags}/>
+                <span className="flex-1 text-sm">{countryName}</span>
+                <span className="text-sm text-muted-foreground/70">+{callingCode}</span>
+                <CheckIcon className={cn("ml-auto size-4", country === selectedCountry ? "opacity-100" : "opacity-0")}/>
+            </CommandItem>
+        );
+    }
+);
+CountrySelectOption.displayName = "CountrySelectOption";
+
+/************************************
+ * CountrySelect (refactored for stability and no leaks)
+ ************************************/
 export const CountrySelect: React.FC<CountrySelectProps> = ({
                                                                 disabled,
                                                                 value: selectedCountry,
@@ -72,35 +172,25 @@ export const CountrySelect: React.FC<CountrySelectProps> = ({
     const scrollAreaRef = useRef<HTMLDivElement>(null);
     const triggerRef = useRef<HTMLButtonElement>(null);
     const [popoverWidth, setPopoverWidth] = useState<number>(0);
+    const resizeObserverRef = useRef<ResizeObserver | null>(null);
 
-    // 🔥 Memoize countries list - no need to call getCountries() on every render
     const countries = useMemo(() => getCountries(), []);
 
-    // 🔥 Memoize filtered countries - performance optimization
     const filteredCountries = useMemo(() => {
         if (!searchValue) return countries;
-        const lowerSearch = searchValue.toLowerCase();
-        return countries.filter((c) => {
-            const label = labels[c] || c;
-            return label.toLowerCase().includes(lowerSearch);
-        });
-    }, [countries, searchValue, labels]);
+        const lower = searchValue.toLowerCase();
+        return countries.filter((c) => (labels[c] || c).toLowerCase().includes(lower));
+    }, [countries, labels, searchValue]);
 
-    // 🔥 Cleanup setTimeout to prevent memory leak
-    const handleSearch = useCallback((value: string) => {
-        setSearchValue(value);
-        const timeoutId = setTimeout(() => {
-            const viewport = scrollAreaRef.current?.querySelector(
-                "[data-radix-scroll-area-viewport]"
-            );
-            if (viewport) viewport.scrollTop = 0;
-        }, 0);
+    const handleSearch = useCallback((value: string) => setSearchValue(value), []);
 
-        // Cleanup on unmount or re-run
-        return () => clearTimeout(timeoutId);
-    }, []);
+    useEffect(() => {
+        const viewport = scrollAreaRef.current?.querySelector(
+            "[data-radix-scroll-area-viewport]"
+        ) as HTMLElement | null;
+        if (viewport) viewport.scrollTop = 0;
+    }, [searchValue]);
 
-    // 🔥 Use ResizeObserver for better width tracking (no DOM queries)
     useEffect(() => {
         if (!isOpen || !triggerRef.current) return;
 
@@ -113,12 +203,14 @@ export const CountrySelect: React.FC<CountrySelectProps> = ({
 
         updateWidth();
 
-        const resizeObserver = new ResizeObserver(updateWidth);
-        const parent = triggerRef.current.closest(".PhoneInput");
-        if (parent) resizeObserver.observe(parent);
+        resizeObserverRef.current ??= new ResizeObserver(updateWidth);
 
-        // 🔥 Cleanup observer to prevent memory leak
-        return () => resizeObserver.disconnect();
+        const parent = triggerRef.current.closest(".PhoneInput");
+        if (parent instanceof HTMLElement) {
+            resizeObserverRef.current.observe(parent);
+        }
+
+        return () => resizeObserverRef.current?.disconnect();
     }, [isOpen]);
 
     return (
@@ -137,7 +229,8 @@ export const CountrySelect: React.FC<CountrySelectProps> = ({
                     variant="outline"
                     disabled={disabled}
                     className={cn(
-                        "flex items-center gap-1 rounded-e-none rounded-s-md border-r-0 px-3 focus:z-10 ",
+                        "flex items-center gap-1 rounded-e-none rounded-s-md border-r-0 px-3 focus:z-10",
+                        "focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
                         disabled && "opacity-70 cursor-not-allowed"
                     )}
                 >
@@ -145,39 +238,30 @@ export const CountrySelect: React.FC<CountrySelectProps> = ({
                         <Flag country={selectedCountry} countryName={selectedCountry} unicodeFlags={unicodeFlags}/>
                     ) : (
                         <span
-                            className="flex h-4 w-6 overflow-hidden rounded-sm bg-foreground/20 [&_svg:not([class*='size-'])]:size-full"/>
+                            className="flex h-4 w-6 overflow-hidden rounded-sm bg-foreground/20 [&_svg]:h-full [&_svg]:w-full"/>
                     )}
-                    <ChevronsUpDown
-                        className={cn(
-                            "-mr-1 size-3.5 otext-primary",
-                            disabled ? "hidden" : "opacity-100"
-                        )}
+                    <ChevronsUpDownIcon
+                        className={cn("-mr-1 size-3.5", disabled ? "hidden" : "opacity-100")}
+                        aria-hidden
                     />
                 </Button>
             </PopoverTrigger>
 
-            {/* 🔹 PopoverContent width dynamically synced with .PhoneInput container */}
             <PopoverContent
                 className="p-0"
                 sideOffset={4}
                 align="start"
-                style={{
-                    width: popoverWidth || 320,
-                }}
+                style={{width: popoverWidth || 320}}
             >
                 <Command>
-                    <CommandInput
-                        value={searchValue}
-                        onValueChange={handleSearch}
-                        placeholder="Search country..."
-                    />
+                    <CommandInput value={searchValue} onValueChange={handleSearch} placeholder="Search country..."/>
                     <CommandList>
                         <ScrollArea ref={scrollAreaRef} className="h-72">
                             <CommandEmpty>No country found.</CommandEmpty>
                             <CommandGroup>
                                 {filteredCountries.map((country) => (
                                     <CountrySelectOption
-                                        key={country}
+                                        key={`cc-${country}`}
                                         country={country}
                                         countryName={labels[country] || country}
                                         selectedCountry={selectedCountry}
@@ -195,87 +279,9 @@ export const CountrySelect: React.FC<CountrySelectProps> = ({
     );
 };
 
-
-interface CountrySelectOptionProps {
-    country: CountryCode;
-    countryName: string;
-    selectedCountry?: CountryCode;
-    onChange: (country: CountryCode) => void;
-    onSelectComplete: () => void;
-    unicodeFlags?: boolean;
-}
-
-// 🔥 Memoized to prevent unnecessary re-renders
-const CountrySelectOption = React.memo(({
-                                            country,
-                                            countryName,
-                                            selectedCountry,
-                                            onChange,
-                                            onSelectComplete,
-                                            unicodeFlags = false,
-                                        }: CountrySelectOptionProps) => {
-    const handleSelect = useCallback(() => {
-        onChange(country);
-        onSelectComplete();
-    }, [country, onChange, onSelectComplete]);
-
-    const callingCode = useMemo(() => getCountryCallingCode(country), [country]);
-
-    return (
-        <CommandItem className="gap-2" onSelect={handleSelect}>
-            <Flag country={country} countryName={country} unicodeFlags={unicodeFlags}/>
-            <span className="flex-1 text-sm">{countryName}</span>
-            <span className="text-sm text-muted-foreground/70">
-        +{callingCode}
-      </span>
-            <CheckIcon
-                className={cn(
-                    "ml-auto size-4",
-                    country === selectedCountry ? "opacity-100" : "opacity-0"
-                )}
-            />
-        </CommandItem>
-    );
-});
-
-CountrySelectOption.displayName = "CountrySelectOption";
-
-
-interface FlagProps extends RPNInput.FlagProps {
-    unicodeFlags?: boolean;
-}
-
-export const Flag = React.memo(({country, countryName, unicodeFlags = false}: FlagProps) => {
-    const unicodeFlag = useMemo(() => {
-        if (!unicodeFlags || !country) return null;
-        return country
-            .toUpperCase()
-            .split('')
-            .map(char => String.fromCodePoint(127397 + char.charCodeAt(0)))
-            .join('');
-    }, [country, unicodeFlags]);
-
-    if (unicodeFlags && unicodeFlag) {
-        return (
-            <span className="text-lg leading-none contents" title={countryName}>
-                {unicodeFlag}
-            </span>
-        );
-    }
-
-    const FlagSvg = flags[country];
-    return (
-        <span className="flex h-4 w-6 overflow-hidden rounded-sm bg-foreground/20 [&_svg:not([class*='size-'])]:size-full">
-            {FlagSvg && <FlagSvg title={countryName}/>}
-        </span>
-    );
-});
-
-Flag.displayName = "Flag";
-
-/**
- * CustomPhoneInput is a controlled Input styled for react-phone-number-input
- */
+/************************************
+ * CustomPhoneInput (Input wrapper)
+ ************************************/
 const CustomPhoneInput = forwardRef<HTMLInputElement, CustomInputProps>(
     ({value, onChange, placeholder, showError, ...rest}, ref) => {
         return (
@@ -283,16 +289,22 @@ const CustomPhoneInput = forwardRef<HTMLInputElement, CustomInputProps>(
                 {...rest}
                 ref={ref}
                 value={value ?? ""}
-                onChange={(e) => onChange?.(e.target.value)}
+                onChange={(e: { target: { value: string; }; }) => onChange?.(e.target.value)}
                 placeholder={placeholder}
-                className={cn("pr-10 rounded-l-none", showError && "border-destructive")}
+                aria-invalid={!!showError}
+                className={cn(
+                    "pr-10 rounded-l-none",
+                    showError && "border-destructive focus-visible:ring-destructive/40"
+                )}
             />
         );
     }
 );
-
 CustomPhoneInput.displayName = "CustomPhoneInput";
 
+/************************************
+ * Main Component
+ ************************************/
 const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(
     (
         {
@@ -318,19 +330,29 @@ const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(
             focusInputOnCountrySelection = true,
             countrySelectProps,
             inputProps = {},
+            className,
+            label,
+            required,
         },
         _ref
     ) => {
         const showError = Boolean(error);
         const errorMessage = typeof error === "string" ? error : "";
 
-        // 🔥 Memoize validation - only check when needed
         const isInvalidNumber = useMemo(() => {
-            return value && !showError && !isValidPhoneNumber(value);
+            return Boolean(value && !showError && !isValidPhoneNumber(value));
         }, [value, showError]);
 
         return (
-            <div className={cn("w-full relative flex flex-col gap-1")}>
+            <div className={cn("w-full relative flex flex-col gap-1", className)}>
+                {label ? (
+                    <label htmlFor={id}
+                           className={cn("text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70")}
+                    >
+                        {label}{required ? <span className="text-destructive">*</span> : null}
+                    </label>
+                ) : null}
+
                 <div className="relative">
                     <PhoneInput
                         international={international}
@@ -341,7 +363,7 @@ const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(
                         value={value}
                         onChange={onChange as (value: E164Number | undefined) => void}
                         onCountryChange={onCountryChange}
-                        initialValueFormat={initialValueFormat as "national" | undefined}
+                        initialValueFormat={initialValueFormat}
                         id={id}
                         name={name}
                         disabled={disabled}
@@ -360,20 +382,20 @@ const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(
                     />
 
                     {showError && (
-                        <div className="absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none">
-                            <AlertTriangle className="h-4 w-4 text-destructive"/>
+                        <div className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2">
+                            <CircleAlertIcon className="h-4 w-4 text-destructive"/>
                         </div>
                     )}
                 </div>
 
                 {showError && errorMessage && (
-                    <p className="text-sm text-destructive">{errorMessage}</p>
+                    <p className="text-sm text-destructive" role="alert">
+                        {errorMessage}
+                    </p>
                 )}
 
                 {isInvalidNumber && (
-                    <p className="mt-1 text-sm text-amber-600">
-                        Looks like this number could be invalid.
-                    </p>
+                    <p className="mt-1 text-sm text-amber-600">Looks like this number could be invalid.</p>
                 )}
             </div>
         );
@@ -382,4 +404,4 @@ const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(
 
 PhoneNumberInput.displayName = "PhoneNumberInput";
 
-export default PhoneNumberInput;
+export default React.memo(PhoneNumberInput);
