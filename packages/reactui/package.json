@@ -1,6 +1,6 @@
 {
   "name": "@c4/reactui",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "React UI Components for C4 design system (beta release)",
   "main": "dist/index.js",
   "types": "dist/src/index.d.ts",
@@ -32,6 +32,7 @@
     "fix:lucide-imports:all": "npm run fix:lucide-imports && npm run fix:lucide-imports:extended && npm run fix:lucide-imports:stories",
     "create:extended": "node scripts/create-extended-component.mjs",
     "generate:component-stats": "node scripts/generate-component-stats.js",
+    "generate:changelog-mdx": "node scripts/convert-changelog-to-mdx-multi.js",
     "storybook": "npm run generate:component-stats && storybook dev -p 6006 --no-open --ci",
     "storybook:build": "npm run generate:component-stats && storybook build",
     "test:stories": "jest --config jest.config.js",

@@ -1,21 +1,42 @@
 # @c4/reactui
 
-## 0.1.0
+## 0.2.0
 
 ### Minor Changes
 
+- Added PhoneNumberInput component with international phone number support
+  - Searchable country selector with flag icons and E.164 validation
+  - Real-time error handling with support for multiple phone formats
+  - Full TypeScript support with type-safe definitions
+  - WCAG 2.1 AA accessibility with keyboard navigation and screen reader support
+  - Form validation system integration
+  - Design token updates for component styling
+
+- Enhanced Storybook with component refinements, Welcome page redesign, and design foundation documentation
+  - Fixed component story variations and visual inconsistencies across interactive states
+  - Redesigned Welcome page with improved navigation, tabs, and button styling for better UX
+  - Added comprehensive design foundation documentation including typography, grid systems, shadows, and font specifications
+  - Improved component story layouts for consistency and clarity
+  - Updated design review documentation with detailed variation guides for each component
+  - Enhanced Storybook UI with improved color palette and visual hierarchy
+
+## 0.1.0
+
+### Major Changes
+
 - 7c4fdc4: # 🎉 First Beta Release - C4 Design System v0.1.0
+
 ### 🎉 First Beta Release
 
 Initial beta release of the C4 Design System - a comprehensive, accessible, and themeable component library built with React, TypeScript, and Tailwind CSS. Built on top of shadcn/ui components with extensive customizations and enhancements.
+
 ### Added
 
 #### 📦 Core Packages
 
 - **@c4/reactui** - Complete React component library with 30+ production-ready components
 - **@c4/design-tokens** - Design tokens system with multi-platform support (CSS, SCSS, JS, TypeScript)
-- **@c4/shad-icons** - Icon library forked from lucide with 380+ custom icons  and 5000+ lucide icons
-
+- **@c4/shad-icons** - Icon library forked from lucide with 380+ custom icons and 5000+ lucide icons
 
 #### 🎨 Component Library
 
@@ -47,38 +68,26 @@ Initial beta release of the C4 Design System - a comprehensive, accessible, and 
 - Textarea
 - Table
 - Data table
-- Tabs 
+- Tabs
 - Switch
 - Tooltips
 - multi-step-form
 
 **Extended Components**
+
 - AsyncButton - Async operations with loading states
-- Field  - A composable form field system using Field, FieldGroup, FieldSet, and FieldLabel primitives with different size variations.
+- Field - A composable form field system using Field, FieldGroup, FieldSet, and FieldLabel primitives with different size variations.
 - Password - New password strength component with visibility toggle and strength meter.
 - MultiStep - Multi-step progress indicator for forms and processes.
 - RadioGroupEX - Extended RadioGroupEX component with size variants. Built on top of the base RadioGroupEX with additional customization options
 - Upload - File upload component with drag-and-drop support, file previews, and validation.
 - Phone Field - up-coming component.
 
-#### 🎯 Design System Features
-
-**Design Tokens System**
-- Tailwind CSS v4 integration
-- Theme tokens that are align with Figma exported json and tailwind variables. 
-- Multiple brand theme support
-- Type-safe with full TypeScript definitions
-
-**Theming System**
-- Multi-theme support with system, light, dark, high contrast, high-contrast dark variants
-- CSS Custom Properties for runtime theme switching
-- Theme components: ThemeProvider, ThemeSwitcher, ThemeSelect, ThemeToggleButton
-- React hook:  useIsDarkMode, useIsLightMode, useIsHighContrast, useSystemTheme, useThemeClass, useThemeMounted
-- Automatic localStorage persistence
 
 #### ♿ Accessibility Features
 
 **WCAG 2.1 Level AAA Compliance**
+
 - 50+ automated accessibility rules via axe-core
 - Level A (18 rules) - Basic accessibility
 - Level AA (22 rules) - Industry standard compliance
@@ -90,6 +99,7 @@ Initial beta release of the C4 Design System - a comprehensive, accessible, and 
 #### 🧪 Testing Infrastructure
 
 **Visual Regression Testing**
+
 - Playwright integration for automated visual testing
 - 46 baseline snapshots covering all component variants
 - Automatic diff generation with side-by-side comparison
@@ -97,6 +107,7 @@ Initial beta release of the C4 Design System - a comprehensive, accessible, and 
 - CI/CD ready with automated workflow
 
 **Accessibility Testing**
+
 - Automated WCAG checking in Storybook
 - Real-time violation reporting
 - Fix suggestions with code examples
@@ -104,6 +115,7 @@ Initial beta release of the C4 Design System - a comprehensive, accessible, and 
 #### 📚 Documentation
 
 **Storybook 8.6.14**
+
 - Complete component documentation with interactive examples
 - Live code editing with Controls addon
 - Props documentation with TypeScript types
@@ -112,12 +124,14 @@ Initial beta release of the C4 Design System - a comprehensive, accessible, and 
 - Responsive viewport testing
 
 **Developer Guides**
+
 - Testing Guide - Comprehensive testing workflow documentation
 - Theming Guide - Theme customization and creation
 - Maintenance Guide - Component maintenance best practices
 - Getting Started Guide - Quick setup and usage
 
 **Testing Documentation**
+
 - Accessibility testing guide with common violation fixes
 - Visual regression testing workflow
 - Code review checklist for authors and reviewers
@@ -126,6 +140,7 @@ Initial beta release of the C4 Design System - a comprehensive, accessible, and 
 #### 🏗️ Infrastructure
 
 **Monorepo Architecture**
+
 - Turborepo for build orchestration
 - PNPM workspaces for dependency management
 - TypeScript across all packages
@@ -133,6 +148,7 @@ Initial beta release of the C4 Design System - a comprehensive, accessible, and 
 - Linked packages with automatic version coordination
 
 **Developer Experience**
+
 - Full TypeScript support
 - Tree-shakeable ESM exports
 - CSS-in-JS free (Tailwind CSS utility-first)
@@ -175,6 +191,7 @@ function App() {
   );
 }
 ```
+
 ### Configure PostCSS
 
 Create or update `postcss.config.js` in your project root:
@@ -182,12 +199,13 @@ Create or update `postcss.config.js` in your project root:
 ```javascript
 const config = {
   plugins: {
-    '@tailwindcss/postcss': {}
+    "@tailwindcss/postcss": {},
   },
 };
 
 export default config;
 ```
+
 ---
 
 ## Beta Release Notes
@@ -195,6 +213,7 @@ export default config;
 This is a **beta release (v0.1.0)**. While all components are production-ready and thoroughly tested, the API may still evolve based on feedback.
 
 ### What's Stable
+
 - ✅ Core component APIs
 - ✅ Design token structure
 - ✅ Theme system
@@ -202,6 +221,7 @@ This is a **beta release (v0.1.0)**. While all components are production-ready a
 - ✅ Visual regression testing
 
 ### What May Change
+
 - ⚠️ Additional component variants may be added
 - ⚠️ Token naming conventions may be refined
 - ⚠️ Extended component APIs may evolve
@@ -221,12 +241,11 @@ We follow semantic versioning. Breaking changes will result in major version bum
 
 ## Version History
 
-| Version | Date | Description |
-|---------|------|-------------|
-| 0.1.0 | 2025-10-11 | 🎉 First Beta Release |
+| Version | Date       | Description           |
+| ------- | ---------- | --------------------- |
+| 0.1.0   | 2025-10-11 | 🎉 First Beta Release |
 
 ---
-
 
 ### 📝 Note on Versioning
 
