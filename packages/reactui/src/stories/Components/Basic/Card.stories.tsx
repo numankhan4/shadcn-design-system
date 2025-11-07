@@ -18,7 +18,7 @@ const meta: Meta<typeof Card> = {
     component: Card,
     tags: ["autodocs"],
     parameters: {
-        layout: 'padded',
+        layout: 'centered',
         docs: {
             description: {
                 component: 'Displays a card with header, content, and footer.'
