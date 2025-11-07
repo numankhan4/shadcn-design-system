@@ -1,288 +1,1170 @@
+'use client';
+
 import { Meta } from '@storybook/blocks';
+import { Badge } from '../../components/ui/badge';
 
 <Meta title="Introduction/Changelog" />
 
-# 📝 Changelog
-
-All notable changes to the C4 Design System are automatically documented here from our package CHANGELOGs.
-
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
-and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
-
----
-
-## Quick Links
-
-- 📦 [NPM Package - @c4/reactui](https://artifacts-local.i2cinc.com/repository/dd-npm-private/%40c4/reactui)
-- 📦 [NPM Package - @c4/design-tokens](https://artifacts-local.i2cinc.com/repository/dd-npm-private/%40c4/design-tokens)
-- 📦 [NPM Package - @c4/shad-icons](https://artifacts-local.i2cinc.com/repository/dd-npm-private/%40c4/shad-icons)
-
----
-
-<div className="changelog-info-box">
-
-### 📝 About This Changelog
-
-This changelog is **automatically generated** from our changesets. When we release a new version:
-
-1. Run `pnpm changeset` to create a new changeset
-2. Run `pnpm changeset:version` to generate CHANGELOG.md files
-3. The changelog below reflects the actual package CHANGELOG.md
-
-**Note**: After running `changeset:version`, the package-specific CHANGELOG.md files are created in:
-- `packages/reactui/CHANGELOG.md`
-- `packages/design-tokens/CHANGELOG.md`  
-- `packages/icons/CHANGELOG.md`
-
-</div>
-
----
-
-## [Unreleased]
-
-### Coming Soon
-- Additional component variants
-- Enhanced animation system
-- Mobile-first responsive components
-- Additional icon sets
-
----
-
-## [0.1.0] - 2025-11-03 (Beta)
-
-### 🎉 First Beta Release
-
-Initial beta release of the C4 Design System - a comprehensive, accessible, and themeable component library built with React, TypeScript, and Tailwind CSS. Built on top of shadcn/ui components with extensive customizations and enhancements.
-### Added
-
-#### 📦 Core Packages
-
-- **@c4/reactui** - Complete React component library with 30+ production-ready components
-- **@c4/design-tokens** - Design tokens system with multi-platform support (CSS, SCSS, JS, TypeScript)
-- **@c4/shad-icons** - Icon library forked from lucide with 1000+ icons in multiple variants
-
-
-#### 🎨 Component Library
-
-- Typography
-- Colors
-- icons
-- Alerts
-- Alert Dialog
-- Input
-- Avatar, Avatar Group
-- Accordions
-- Dropdown Menu
-- Checkboxes
-- Context menu
-- Badges
-- Buttons
-- Card
-- DatePicker
-- Calendar
-- Select
-- combo box
-- Dialog
-- Sidebar
-- Menubar
-- OTP Input
-- Pagination
-- spinner
-- Radio
-- Textarea
-- Table
-- Data table
-- Tabs 
-- Switch
-- Tooltips
-- multi-step-form
-
-**Extended Components**
-- AsyncButton - Async operations with loading states
-- Field  - A composable form field system using Field, FieldGroup, FieldSet, and FieldLabel primitives with different size variations.
-- Password - New password strength component with visibility toggle and strength meter.
-- MultiStep - Multi-step progress indicator for forms and processes.
-- RadioGroupEX - Extended RadioGroupEX component with size variants. Built on top of the base RadioGroupEX with additional customization options
-- RequiredInput - A comprehensive input component that combines Field, FieldLabel, and InputEX with built-in support for required indicators, descriptions, and error states. Based on shadcn studio patterns
-- Upload - File upload component with drag-and-drop support, file previews, and validation.
-- Phone Field - up-coming component.
-
-#### 🎯 Design System Features
-
-**Design Tokens System**
-- Tailwind CSS v4 integration
-- Theme tokens that are align with Figma exported json and tailwind variables. 
-- Multiple brand theme support
-- Type-safe with full TypeScript definitions
-
-**Theming System**
-- Multi-theme support with system, light, dark, high contrast, high-contrast dark variants
-- CSS Custom Properties for runtime theme switching
-- Theme components: ThemeProvider, ThemeSwitcher, ThemeSelect, ThemeToggleButton
-- React hook:  useIsDarkMode, useIsLightMode, useIsHighContrast, useSystemTheme, useThemeClass, useThemeMounted
-- Automatic localStorage persistence
-
-#### ♿ Accessibility Features
-
-**WCAG 2.1 Level AAA Compliance**
-- 50+ automated accessibility rules via axe-core
-- Level A (18 rules) - Basic accessibility
-- Level AA (22 rules) - Industry standard compliance
-- Level AAA (25 rules) - Enhanced accessibility
-- Automatic checking in Storybook with real-time feedback
-- Enhanced contrast: 7:1 ratio for text
-- Target size compliance: 24x24px minimum for interactive elements
-
-#### 🧪 Testing Infrastructure
-
-**Visual Regression Testing**
-- Playwright integration for automated visual testing
-- 46 baseline snapshots covering all component variants
-- Automatic diff generation with side-by-side comparison
-- Customizable thresholds (0.01% default)
-- CI/CD ready with automated workflow
-
-**Accessibility Testing**
-- Automated WCAG checking in Storybook
-- Real-time violation reporting
-- Fix suggestions with code examples
-
-#### 📚 Documentation
-
-**Storybook 8.6.14**
-- Complete component documentation with interactive examples
-- Live code editing with Controls addon
-- Props documentation with TypeScript types
-- Usage guidelines and best practices
-- Accessibility tab with real-time checking
-- Responsive viewport testing
-
-**Developer Guides**
-- Testing Guide - Comprehensive testing workflow documentation
-- Theming Guide - Theme customization and creation
-- Maintenance Guide - Component maintenance best practices
-- Getting Started Guide - Quick setup and usage
-
-**Testing Documentation**
-- Accessibility testing guide with common violation fixes
-- Visual regression testing workflow
-- Code review checklist for authors and reviewers
-- Troubleshooting guides and FAQs
-
-#### 🏗️ Infrastructure
-
-**Monorepo Architecture**
-- Turborepo for build orchestration
-- PNPM workspaces for dependency management
-- TypeScript across all packages
-- Changesets for version management
-- Linked packages with automatic version coordination
-
-**Developer Experience**
-- Full TypeScript support
-- Tree-shakeable ESM exports
-- CSS-in-JS free (Tailwind CSS utility-first)
-- SSR compatible (Next.js and other SSR frameworks)
-- Hot reload with watch mode
-- ESLint and Prettier for code quality
-
----
-
-## Installation
-
-```bash
-# Install all packages
-npm install @c4/reactui @c4/design-tokens @c4/reactui
-
-# Or with pnpm
-pnpm add @c4/reactui @c4/design-tokens @c4/reactui
-
-# Or with yarn
-yarn add @c4/reactui @c4/design-tokens @c4/reactui
-```
-
-## Quick Start
-
-```tsx
-import { Button, Card, InputEX } from '@c4/reactui';
-import { ThemeProvider } from '@c4/reactui';
-@import "@c4/design-tokens/tokens.theme.css";
-@source "../node_modules/@c4/reactui";
-
-function App() {
+export const ChangelogViewer = () => {
   return (
-    <ThemeProvider>
-      <Card>
-        <h1>Hello C4 Design System!</h1>
-        <InputEX placeholder="Type something..." />
-        <Button variant="default">Click me</Button>
-      </Card>
-    </ThemeProvider>
+    <div className="sb-unstyled min-h-screen bg-slate-50 py-12 px-4">
+      {/* Header */}
+      <div className="sb-unstyled max-w-full mx-auto mb-12">
+        <div className="sb-unstyled space-y-4">
+          <div className="sb-unstyled inline-block px-4 py-2 bg-blue-100 border border-blue-300 rounded-full text-blue-700 text-sm font-semibold">
+            📋 Version History
+          </div>
+          <h1 className="sb-unstyled text-5xl font-bold text-slate-900">C4 Design System Changelog</h1>
+          <p className="sb-unstyled text-lg text-slate-600">Track all updates, features, and improvements across all packages</p>
+          <div className="sb-unstyled flex flex-wrap gap-2 pt-2">
+            <span className="sb-unstyled px-3 py-1 bg-slate-200 text-slate-700 text-xs font-semibold rounded-full">🎨 design-tokens</span>
+            <span className="sb-unstyled px-3 py-1 bg-slate-200 text-slate-700 text-xs font-semibold rounded-full">📦 reactui</span>
+            <span className="sb-unstyled px-3 py-1 bg-slate-200 text-slate-700 text-xs font-semibold rounded-full">✨ shad-icons</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Changelog Content */}
+      <div className="sb-unstyled max-w-6xl mx-auto space-y-8">
+
+        {/* reactui Version 0.2.0 */}
+        <div className="sb-unstyled bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all">
+          {/* Version Header - Using Primary Color */}
+          <div className="sb-unstyled bg-linear-to-r from-blue-600 to-blue-700 px-8 py-6 border-b border-blue-800">
+            <div className="sb-unstyled flex items-center justify-between gap-4 flex-wrap">
+              <div className="sb-unstyled space-y-2">
+                <div className="sb-unstyled flex items-center gap-3">
+                  <h2 className="sb-unstyled text-3xl font-bold text-white">📦 reactui</h2>
+                  <span className="sb-unstyled text-white text-2xl font-semibold">v0.2.0</span>
+                </div>
+                <p className="sb-unstyled text-blue-100 text-sm">Release updates and improvements</p>
+              </div>
+              <Badge className="sb-unstyled bg-white text-blue-700 border-white px-4 py-2 text-sm font-semibold">
+                Latest Release
+              </Badge>
+            </div>
+          </div>
+
+          {/* Content */}
+          <div className="sb-unstyled px-6 py-8 space-y-8">
+            {/* Section Cards Grid - Optimized for 1280px container */}
+            <div className="sb-unstyled grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+              {/* Minor Changes Section Card */}
+              <div className="sb-unstyled bg-blue-50 border-blue-200 border rounded-xl p-6 hover:shadow-md transition-all">
+                <div className="sb-unstyled space-y-4">
+                  <div className="sb-unstyled flex items-center justify-between gap-3">
+                    <h3 className="sb-unstyled text-base font-bold text-blue-700">Minor Changes</h3>
+                    <span className="sb-unstyled text-xs bg-blue-100 text-blue-700 px-3 py-1 rounded-full font-semibold shrink-0">14</span>
+                  </div>
+                  <ul className="sb-unstyled space-y-2">
+
+                    <li className="sb-unstyled flex items-start gap-2 text-sm text-blue-700">
+                      <span className="sb-unstyled font-bold">•</span>
+                      <span className="sb-unstyled line-clamp-2">Added PhoneNumberInput component with international phone number support</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-sm text-blue-700">
+                      <span className="sb-unstyled font-bold">•</span>
+                      <span className="sb-unstyled line-clamp-2">Searchable country selector with flag icons and E.164 validation</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-sm text-blue-700">
+                      <span className="sb-unstyled font-bold">•</span>
+                      <span className="sb-unstyled line-clamp-2">Real-time error handling with support for multiple phone formats</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-sm text-blue-700">
+                      <span className="sb-unstyled font-bold">•</span>
+                      <span className="sb-unstyled line-clamp-2">Full TypeScript support with type-safe definitions</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-sm text-blue-700">
+                      <span className="sb-unstyled font-bold">•</span>
+                      <span className="sb-unstyled line-clamp-2">WCAG 2.1 AA accessibility with keyboard navigation and screen reader support</span>
+                    </li>
+
+                    <li className="sb-unstyled text-xs text-slate-500 italic pt-2 font-medium">+9 more items...</li>
+
+                  </ul>
+                </div>
+              </div>
+
+            </div>
+
+            {/* Detailed List */}
+            <div className="sb-unstyled border-t border-slate-200 pt-8">
+              <h3 className="sb-unstyled text-lg font-bold text-slate-900 mb-4">All Changes</h3>
+              <div className="sb-unstyled grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+                <div className="sb-unstyled">
+                  <h4 className="sb-unstyled text-sm font-semibold text-blue-700 mb-3">Minor Changes</h4>
+                  <ul className="sb-unstyled space-y-2">
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Added PhoneNumberInput component with international phone number support</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Searchable country selector with flag icons and E.164 validation</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Real-time error handling with support for multiple phone formats</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Full TypeScript support with type-safe definitions</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>WCAG 2.1 AA accessibility with keyboard navigation and screen reader support</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Form validation system integration</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Design token updates for component styling</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Enhanced Storybook with component refinements, Welcome page redesign, and design foundation documentation</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Fixed component story variations and visual inconsistencies across interactive states</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Redesigned Welcome page with improved navigation, tabs, and button styling for better UX</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Added comprehensive design foundation documentation including typography, grid systems, shadows, and font specifications</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Improved component story layouts for consistency and clarity</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Updated design review documentation with detailed variation guides for each component</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Enhanced Storybook UI with improved color palette and visual hierarchy</span>
+                    </li>
+
+                  </ul>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* design-tokens Version 0.1.0 */}
+        <div className="sb-unstyled bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all">
+          {/* Version Header - Using Primary Color */}
+          <div className="sb-unstyled bg-linear-to-r from-blue-600 to-blue-700 px-8 py-6 border-b border-blue-800">
+            <div className="sb-unstyled flex items-center justify-between gap-4 flex-wrap">
+              <div className="sb-unstyled space-y-2">
+                <div className="sb-unstyled flex items-center gap-3">
+                  <h2 className="sb-unstyled text-3xl font-bold text-white">🎨 design-tokens</h2>
+                  <span className="sb-unstyled text-white text-2xl font-semibold">v0.1.0</span>
+                </div>
+                <p className="sb-unstyled text-blue-100 text-sm">Release updates and improvements</p>
+              </div>
+              
+            </div>
+          </div>
+
+          {/* Content */}
+          <div className="sb-unstyled px-6 py-8 space-y-8">
+            {/* Section Cards Grid - Optimized for 1280px container */}
+            <div className="sb-unstyled grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+              {/* 🎯 Design System Features Section Card */}
+              <div className="sb-unstyled bg-emerald-50 border-emerald-200 border rounded-xl p-6 hover:shadow-md transition-all">
+                <div className="sb-unstyled space-y-4">
+                  <div className="sb-unstyled flex items-center justify-between gap-3">
+                    <h3 className="sb-unstyled text-base font-bold text-emerald-700">🎯 Design System Features</h3>
+                    <span className="sb-unstyled text-xs bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full font-semibold shrink-0">9</span>
+                  </div>
+                  <ul className="sb-unstyled space-y-2">
+
+                    <li className="sb-unstyled flex items-start gap-2 text-sm text-emerald-700">
+                      <span className="sb-unstyled font-bold">•</span>
+                      <span className="sb-unstyled line-clamp-2">Tailwind CSS v4 integration</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-sm text-emerald-700">
+                      <span className="sb-unstyled font-bold">•</span>
+                      <span className="sb-unstyled line-clamp-2">Theme tokens that are align with Figma exported json and tailwind variables.</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-sm text-emerald-700">
+                      <span className="sb-unstyled font-bold">•</span>
+                      <span className="sb-unstyled line-clamp-2">Multiple brand theme support</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-sm text-emerald-700">
+                      <span className="sb-unstyled font-bold">•</span>
+                      <span className="sb-unstyled line-clamp-2">Type-safe with full TypeScript definitions</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-sm text-emerald-700">
+                      <span className="sb-unstyled font-bold">•</span>
+                      <span className="sb-unstyled line-clamp-2">Multi-theme support with system, light, dark, high contrast, high-contrast dark varia...</span>
+                    </li>
+
+                    <li className="sb-unstyled text-xs text-slate-500 italic pt-2 font-medium">+4 more items...</li>
+
+                  </ul>
+                </div>
+              </div>
+
+            </div>
+
+            {/* Detailed List */}
+            <div className="sb-unstyled border-t border-slate-200 pt-8">
+              <h3 className="sb-unstyled text-lg font-bold text-slate-900 mb-4">All Changes</h3>
+              <div className="sb-unstyled grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+                <div className="sb-unstyled">
+                  <h4 className="sb-unstyled text-sm font-semibold text-emerald-700 mb-3">🎯 Design System Features</h4>
+                  <ul className="sb-unstyled space-y-2">
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Tailwind CSS v4 integration</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Theme tokens that are align with Figma exported json and tailwind variables.</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Multiple brand theme support</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Type-safe with full TypeScript definitions</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Multi-theme support with system, light, dark, high contrast, high-contrast dark variants</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>CSS Custom Properties for runtime theme switching</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Theme components: ThemeProvider, ThemeSwitcher, ThemeSelect, ThemeToggleButton</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>React hook:  useIsDarkMode, useIsLightMode, useIsHighContrast, useSystemTheme, useThemeClass, useThemeMounted</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Automatic localStorage persistence</span>
+                    </li>
+
+                  </ul>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* reactui Version 0.1.0 */}
+        <div className="sb-unstyled bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all">
+          {/* Version Header - Using Primary Color */}
+          <div className="sb-unstyled bg-linear-to-r from-blue-600 to-blue-700 px-8 py-6 border-b border-blue-800">
+            <div className="sb-unstyled flex items-center justify-between gap-4 flex-wrap">
+              <div className="sb-unstyled space-y-2">
+                <div className="sb-unstyled flex items-center gap-3">
+                  <h2 className="sb-unstyled text-3xl font-bold text-white">📦 reactui</h2>
+                  <span className="sb-unstyled text-white text-2xl font-semibold">v0.1.0</span>
+                </div>
+                <p className="sb-unstyled text-blue-100 text-sm">Release updates and improvements</p>
+              </div>
+              
+            </div>
+          </div>
+
+          {/* Content */}
+          <div className="sb-unstyled px-6 py-8 space-y-8">
+            {/* Section Cards Grid - Optimized for 1280px container */}
+            <div className="sb-unstyled grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+              {/* Major Changes Section Card */}
+              <div className="sb-unstyled bg-blue-50 border-blue-200 border rounded-xl p-6 hover:shadow-md transition-all">
+                <div className="sb-unstyled space-y-4">
+                  <div className="sb-unstyled flex items-center justify-between gap-3">
+                    <h3 className="sb-unstyled text-base font-bold text-blue-700">Major Changes</h3>
+                    <span className="sb-unstyled text-xs bg-blue-100 text-blue-700 px-3 py-1 rounded-full font-semibold shrink-0">1</span>
+                  </div>
+                  <ul className="sb-unstyled space-y-2">
+
+                    <li className="sb-unstyled flex items-start gap-2 text-sm text-blue-700">
+                      <span className="sb-unstyled font-bold">•</span>
+                      <span className="sb-unstyled line-clamp-2">7c4fdc4: # 🎉 First Beta Release - C4 Design System v0.1.0</span>
+                    </li>
+
+                  </ul>
+                </div>
+              </div>
+
+              {/* 📦 Core Packages Section Card */}
+              <div className="sb-unstyled bg-blue-50 border-blue-200 border rounded-xl p-6 hover:shadow-md transition-all">
+                <div className="sb-unstyled space-y-4">
+                  <div className="sb-unstyled flex items-center justify-between gap-3">
+                    <h3 className="sb-unstyled text-base font-bold text-blue-700">📦 Core Packages</h3>
+                    <span className="sb-unstyled text-xs bg-blue-100 text-blue-700 px-3 py-1 rounded-full font-semibold shrink-0">3</span>
+                  </div>
+                  <ul className="sb-unstyled space-y-2">
+
+                    <li className="sb-unstyled flex items-start gap-2 text-sm text-blue-700">
+                      <span className="sb-unstyled font-bold">•</span>
+                      <span className="sb-unstyled line-clamp-2">**@c4/reactui** - Complete React component library with 30+ production-ready componen...</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-sm text-blue-700">
+                      <span className="sb-unstyled font-bold">•</span>
+                      <span className="sb-unstyled line-clamp-2">**@c4/design-tokens** - Design tokens system with multi-platform support (CSS, SCSS, ...</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-sm text-blue-700">
+                      <span className="sb-unstyled font-bold">•</span>
+                      <span className="sb-unstyled line-clamp-2">**@c4/shad-icons** - Icon library forked from lucide with 380+ custom icons and 5000+...</span>
+                    </li>
+
+                  </ul>
+                </div>
+              </div>
+
+              {/* 🎨 Component Library Section Card */}
+              <div className="sb-unstyled bg-blue-50 border-blue-200 border rounded-xl p-6 hover:shadow-md transition-all">
+                <div className="sb-unstyled space-y-4">
+                  <div className="sb-unstyled flex items-center justify-between gap-3">
+                    <h3 className="sb-unstyled text-base font-bold text-blue-700">🎨 Component Library</h3>
+                    <span className="sb-unstyled text-xs bg-blue-100 text-blue-700 px-3 py-1 rounded-full font-semibold shrink-0">39</span>
+                  </div>
+                  <ul className="sb-unstyled space-y-2">
+
+                    <li className="sb-unstyled flex items-start gap-2 text-sm text-blue-700">
+                      <span className="sb-unstyled font-bold">•</span>
+                      <span className="sb-unstyled line-clamp-2">Typography</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-sm text-blue-700">
+                      <span className="sb-unstyled font-bold">•</span>
+                      <span className="sb-unstyled line-clamp-2">Colors</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-sm text-blue-700">
+                      <span className="sb-unstyled font-bold">•</span>
+                      <span className="sb-unstyled line-clamp-2">icons</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-sm text-blue-700">
+                      <span className="sb-unstyled font-bold">•</span>
+                      <span className="sb-unstyled line-clamp-2">Alerts</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-sm text-blue-700">
+                      <span className="sb-unstyled font-bold">•</span>
+                      <span className="sb-unstyled line-clamp-2">Alert Dialog</span>
+                    </li>
+
+                    <li className="sb-unstyled text-xs text-slate-500 italic pt-2 font-medium">+34 more items...</li>
+
+                  </ul>
+                </div>
+              </div>
+
+              {/* ♿ Accessibility Features Section Card */}
+              <div className="sb-unstyled bg-emerald-50 border-emerald-200 border rounded-xl p-6 hover:shadow-md transition-all">
+                <div className="sb-unstyled space-y-4">
+                  <div className="sb-unstyled flex items-center justify-between gap-3">
+                    <h3 className="sb-unstyled text-base font-bold text-emerald-700">♿ Accessibility Features</h3>
+                    <span className="sb-unstyled text-xs bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full font-semibold shrink-0">7</span>
+                  </div>
+                  <ul className="sb-unstyled space-y-2">
+
+                    <li className="sb-unstyled flex items-start gap-2 text-sm text-emerald-700">
+                      <span className="sb-unstyled font-bold">•</span>
+                      <span className="sb-unstyled line-clamp-2">50+ automated accessibility rules via axe-core</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-sm text-emerald-700">
+                      <span className="sb-unstyled font-bold">•</span>
+                      <span className="sb-unstyled line-clamp-2">Level A (18 rules) - Basic accessibility</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-sm text-emerald-700">
+                      <span className="sb-unstyled font-bold">•</span>
+                      <span className="sb-unstyled line-clamp-2">Level AA (22 rules) - Industry standard compliance</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-sm text-emerald-700">
+                      <span className="sb-unstyled font-bold">•</span>
+                      <span className="sb-unstyled line-clamp-2">Level AAA (25 rules) - Enhanced accessibility</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-sm text-emerald-700">
+                      <span className="sb-unstyled font-bold">•</span>
+                      <span className="sb-unstyled line-clamp-2">Automatic checking in Storybook with real-time feedback</span>
+                    </li>
+
+                    <li className="sb-unstyled text-xs text-slate-500 italic pt-2 font-medium">+2 more items...</li>
+
+                  </ul>
+                </div>
+              </div>
+
+              {/* 🧪 Testing Infrastructure Section Card */}
+              <div className="sb-unstyled bg-blue-50 border-blue-200 border rounded-xl p-6 hover:shadow-md transition-all">
+                <div className="sb-unstyled space-y-4">
+                  <div className="sb-unstyled flex items-center justify-between gap-3">
+                    <h3 className="sb-unstyled text-base font-bold text-blue-700">🧪 Testing Infrastructure</h3>
+                    <span className="sb-unstyled text-xs bg-blue-100 text-blue-700 px-3 py-1 rounded-full font-semibold shrink-0">8</span>
+                  </div>
+                  <ul className="sb-unstyled space-y-2">
+
+                    <li className="sb-unstyled flex items-start gap-2 text-sm text-blue-700">
+                      <span className="sb-unstyled font-bold">•</span>
+                      <span className="sb-unstyled line-clamp-2">Playwright integration for automated visual testing</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-sm text-blue-700">
+                      <span className="sb-unstyled font-bold">•</span>
+                      <span className="sb-unstyled line-clamp-2">46 baseline snapshots covering all component variants</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-sm text-blue-700">
+                      <span className="sb-unstyled font-bold">•</span>
+                      <span className="sb-unstyled line-clamp-2">Automatic diff generation with side-by-side comparison</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-sm text-blue-700">
+                      <span className="sb-unstyled font-bold">•</span>
+                      <span className="sb-unstyled line-clamp-2">Customizable thresholds (0.01% default)</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-sm text-blue-700">
+                      <span className="sb-unstyled font-bold">•</span>
+                      <span className="sb-unstyled line-clamp-2">CI/CD ready with automated workflow</span>
+                    </li>
+
+                    <li className="sb-unstyled text-xs text-slate-500 italic pt-2 font-medium">+3 more items...</li>
+
+                  </ul>
+                </div>
+              </div>
+
+              {/* 📚 Documentation Section Card */}
+              <div className="sb-unstyled bg-blue-50 border-blue-200 border rounded-xl p-6 hover:shadow-md transition-all">
+                <div className="sb-unstyled space-y-4">
+                  <div className="sb-unstyled flex items-center justify-between gap-3">
+                    <h3 className="sb-unstyled text-base font-bold text-blue-700">📚 Documentation</h3>
+                    <span className="sb-unstyled text-xs bg-blue-100 text-blue-700 px-3 py-1 rounded-full font-semibold shrink-0">14</span>
+                  </div>
+                  <ul className="sb-unstyled space-y-2">
+
+                    <li className="sb-unstyled flex items-start gap-2 text-sm text-blue-700">
+                      <span className="sb-unstyled font-bold">•</span>
+                      <span className="sb-unstyled line-clamp-2">Complete component documentation with interactive examples</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-sm text-blue-700">
+                      <span className="sb-unstyled font-bold">•</span>
+                      <span className="sb-unstyled line-clamp-2">Live code editing with Controls addon</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-sm text-blue-700">
+                      <span className="sb-unstyled font-bold">•</span>
+                      <span className="sb-unstyled line-clamp-2">Props documentation with TypeScript types</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-sm text-blue-700">
+                      <span className="sb-unstyled font-bold">•</span>
+                      <span className="sb-unstyled line-clamp-2">Usage guidelines and best practices</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-sm text-blue-700">
+                      <span className="sb-unstyled font-bold">•</span>
+                      <span className="sb-unstyled line-clamp-2">Accessibility tab with real-time checking</span>
+                    </li>
+
+                    <li className="sb-unstyled text-xs text-slate-500 italic pt-2 font-medium">+9 more items...</li>
+
+                  </ul>
+                </div>
+              </div>
+
+              {/* 🏗️ Infrastructure Section Card */}
+              <div className="sb-unstyled bg-blue-50 border-blue-200 border rounded-xl p-6 hover:shadow-md transition-all">
+                <div className="sb-unstyled space-y-4">
+                  <div className="sb-unstyled flex items-center justify-between gap-3">
+                    <h3 className="sb-unstyled text-base font-bold text-blue-700">🏗️ Infrastructure</h3>
+                    <span className="sb-unstyled text-xs bg-blue-100 text-blue-700 px-3 py-1 rounded-full font-semibold shrink-0">11</span>
+                  </div>
+                  <ul className="sb-unstyled space-y-2">
+
+                    <li className="sb-unstyled flex items-start gap-2 text-sm text-blue-700">
+                      <span className="sb-unstyled font-bold">•</span>
+                      <span className="sb-unstyled line-clamp-2">Turborepo for build orchestration</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-sm text-blue-700">
+                      <span className="sb-unstyled font-bold">•</span>
+                      <span className="sb-unstyled line-clamp-2">PNPM workspaces for dependency management</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-sm text-blue-700">
+                      <span className="sb-unstyled font-bold">•</span>
+                      <span className="sb-unstyled line-clamp-2">TypeScript across all packages</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-sm text-blue-700">
+                      <span className="sb-unstyled font-bold">•</span>
+                      <span className="sb-unstyled line-clamp-2">Changesets for version management</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-sm text-blue-700">
+                      <span className="sb-unstyled font-bold">•</span>
+                      <span className="sb-unstyled line-clamp-2">Linked packages with automatic version coordination</span>
+                    </li>
+
+                    <li className="sb-unstyled text-xs text-slate-500 italic pt-2 font-medium">+6 more items...</li>
+
+                  </ul>
+                </div>
+              </div>
+
+            </div>
+
+            {/* Detailed List */}
+            <div className="sb-unstyled border-t border-slate-200 pt-8">
+              <h3 className="sb-unstyled text-lg font-bold text-slate-900 mb-4">All Changes</h3>
+              <div className="sb-unstyled grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+                <div className="sb-unstyled">
+                  <h4 className="sb-unstyled text-sm font-semibold text-blue-700 mb-3">Major Changes</h4>
+                  <ul className="sb-unstyled space-y-2">
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>7c4fdc4: # 🎉 First Beta Release - C4 Design System v0.1.0</span>
+                    </li>
+
+                  </ul>
+                </div>
+
+                <div className="sb-unstyled">
+                  <h4 className="sb-unstyled text-sm font-semibold text-blue-700 mb-3">📦 Core Packages</h4>
+                  <ul className="sb-unstyled space-y-2">
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>**@c4/reactui** - Complete React component library with 30+ production-ready components</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>**@c4/design-tokens** - Design tokens system with multi-platform support (CSS, SCSS, JS, TypeScript)</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>**@c4/shad-icons** - Icon library forked from lucide with 380+ custom icons and 5000+ lucide icons</span>
+                    </li>
+
+                  </ul>
+                </div>
+
+                <div className="sb-unstyled">
+                  <h4 className="sb-unstyled text-sm font-semibold text-blue-700 mb-3">🎨 Component Library</h4>
+                  <ul className="sb-unstyled space-y-2">
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Typography</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Colors</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>icons</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Alerts</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Alert Dialog</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Input</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Avatar, Avatar Group</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Accordions</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Dropdown Menu</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Checkboxes</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Context menu</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Badges</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Buttons</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Card</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>DatePicker</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Calendar</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Select</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>combo box</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Dialog</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Sidebar</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Menubar</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>OTP Input</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Pagination</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>spinner</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Radio</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Textarea</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Table</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Data table</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Tabs</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Switch</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Tooltips</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>multi-step-form</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>AsyncButton - Async operations with loading states</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Field - A composable form field system using Field, FieldGroup, FieldSet, and FieldLabel primitives with different size variations.</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Password - New password strength component with visibility toggle and strength meter.</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>MultiStep - Multi-step progress indicator for forms and processes.</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>RadioGroupEX - Extended RadioGroupEX component with size variants. Built on top of the base RadioGroupEX with additional customization options</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Upload - File upload component with drag-and-drop support, file previews, and validation.</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Phone Field - up-coming component.</span>
+                    </li>
+
+                  </ul>
+                </div>
+
+                <div className="sb-unstyled">
+                  <h4 className="sb-unstyled text-sm font-semibold text-emerald-700 mb-3">♿ Accessibility Features</h4>
+                  <ul className="sb-unstyled space-y-2">
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>50+ automated accessibility rules via axe-core</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Level A (18 rules) - Basic accessibility</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Level AA (22 rules) - Industry standard compliance</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Level AAA (25 rules) - Enhanced accessibility</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Automatic checking in Storybook with real-time feedback</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Enhanced contrast: 7:1 ratio for text</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Target size compliance: 24x24px minimum for interactive elements</span>
+                    </li>
+
+                  </ul>
+                </div>
+
+                <div className="sb-unstyled">
+                  <h4 className="sb-unstyled text-sm font-semibold text-blue-700 mb-3">🧪 Testing Infrastructure</h4>
+                  <ul className="sb-unstyled space-y-2">
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Playwright integration for automated visual testing</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>46 baseline snapshots covering all component variants</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Automatic diff generation with side-by-side comparison</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Customizable thresholds (0.01% default)</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>CI/CD ready with automated workflow</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Automated WCAG checking in Storybook</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Real-time violation reporting</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Fix suggestions with code examples</span>
+                    </li>
+
+                  </ul>
+                </div>
+
+                <div className="sb-unstyled">
+                  <h4 className="sb-unstyled text-sm font-semibold text-blue-700 mb-3">📚 Documentation</h4>
+                  <ul className="sb-unstyled space-y-2">
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Complete component documentation with interactive examples</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Live code editing with Controls addon</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Props documentation with TypeScript types</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Usage guidelines and best practices</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Accessibility tab with real-time checking</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Responsive viewport testing</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Testing Guide - Comprehensive testing workflow documentation</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Theming Guide - Theme customization and creation</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Maintenance Guide - Component maintenance best practices</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Getting Started Guide - Quick setup and usage</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Accessibility testing guide with common violation fixes</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Visual regression testing workflow</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Code review checklist for authors and reviewers</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Troubleshooting guides and FAQs</span>
+                    </li>
+
+                  </ul>
+                </div>
+
+                <div className="sb-unstyled">
+                  <h4 className="sb-unstyled text-sm font-semibold text-blue-700 mb-3">🏗️ Infrastructure</h4>
+                  <ul className="sb-unstyled space-y-2">
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Turborepo for build orchestration</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>PNPM workspaces for dependency management</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>TypeScript across all packages</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Changesets for version management</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Linked packages with automatic version coordination</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Full TypeScript support</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Tree-shakeable ESM exports</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>CSS-in-JS free (Tailwind CSS utility-first)</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>SSR compatible (Next.js and other SSR frameworks)</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Hot reload with watch mode</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>ESLint and Prettier for code quality</span>
+                    </li>
+
+                  </ul>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* shad-icons Version 0.1.0 */}
+        <div className="sb-unstyled bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all">
+          {/* Version Header - Using Primary Color */}
+          <div className="sb-unstyled bg-linear-to-r from-blue-600 to-blue-700 px-8 py-6 border-b border-blue-800">
+            <div className="sb-unstyled flex items-center justify-between gap-4 flex-wrap">
+              <div className="sb-unstyled space-y-2">
+                <div className="sb-unstyled flex items-center gap-3">
+                  <h2 className="sb-unstyled text-3xl font-bold text-white">✨ shad-icons</h2>
+                  <span className="sb-unstyled text-white text-2xl font-semibold">v0.1.0</span>
+                </div>
+                <p className="sb-unstyled text-blue-100 text-sm">Release updates and improvements</p>
+              </div>
+              
+            </div>
+          </div>
+
+          {/* Content */}
+          <div className="sb-unstyled px-6 py-8 space-y-8">
+            {/* Section Cards Grid - Optimized for 1280px container */}
+            <div className="sb-unstyled grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+              {/* 🎯 Shad icons Section Card */}
+              <div className="sb-unstyled bg-blue-50 border-blue-200 border rounded-xl p-6 hover:shadow-md transition-all">
+                <div className="sb-unstyled space-y-4">
+                  <div className="sb-unstyled flex items-center justify-between gap-3">
+                    <h3 className="sb-unstyled text-base font-bold text-blue-700">🎯 Shad icons</h3>
+                    <span className="sb-unstyled text-xs bg-blue-100 text-blue-700 px-3 py-1 rounded-full font-semibold shrink-0">6</span>
+                  </div>
+                  <ul className="sb-unstyled space-y-2">
+
+                    <li className="sb-unstyled flex items-start gap-2 text-sm text-blue-700">
+                      <span className="sb-unstyled font-bold">•</span>
+                      <span className="sb-unstyled line-clamp-2">Integrated Lucide icon set for full shadcn/ui component compatibility</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-sm text-blue-700">
+                      <span className="sb-unstyled font-bold">•</span>
+                      <span className="sb-unstyled line-clamp-2">Extended with 380+ custom SVG icons for C4 brand and product needs</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-sm text-blue-700">
+                      <span className="sb-unstyled font-bold">•</span>
+                      <span className="sb-unstyled line-clamp-2">Automatic fallback to Lucide icons when custom SVG is not provided</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-sm text-blue-700">
+                      <span className="sb-unstyled font-bold">•</span>
+                      <span className="sb-unstyled line-clamp-2">Unified icon API for React components and Figma exports</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-sm text-blue-700">
+                      <span className="sb-unstyled font-bold">•</span>
+                      <span className="sb-unstyled line-clamp-2">Optimized for tree-shaking and minimal bundle size</span>
+                    </li>
+
+                    <li className="sb-unstyled text-xs text-slate-500 italic pt-2 font-medium">+1 more items...</li>
+
+                  </ul>
+                </div>
+              </div>
+
+            </div>
+
+            {/* Detailed List */}
+            <div className="sb-unstyled border-t border-slate-200 pt-8">
+              <h3 className="sb-unstyled text-lg font-bold text-slate-900 mb-4">All Changes</h3>
+              <div className="sb-unstyled grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+                <div className="sb-unstyled">
+                  <h4 className="sb-unstyled text-sm font-semibold text-blue-700 mb-3">🎯 Shad icons</h4>
+                  <ul className="sb-unstyled space-y-2">
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Integrated Lucide icon set for full shadcn/ui component compatibility</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Extended with 380+ custom SVG icons for C4 brand and product needs</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Automatic fallback to Lucide icons when custom SVG is not provided</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Unified icon API for React components and Figma exports</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Optimized for tree-shaking and minimal bundle size</span>
+                    </li>
+
+                    <li className="sb-unstyled flex items-start gap-2 text-xs text-slate-600">
+                      <span className="sb-unstyled text-slate-400">▸</span>
+                      <span>Supports theming, color inheritance, and accessibility best practices</span>
+                    </li>
+
+                  </ul>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      {/* Footer */}
+      <div className="sb-unstyled max-w-6xl mx-auto mt-16 text-center text-slate-600">
+        <p className="sb-unstyled text-sm">For more information, visit <a href="https://bitbucket.i2cinc.com/projects/GRAP/repos/c4-design-system/browse" className="sb-unstyled text-blue-600 hover:underline">Bitbucket</a></p>
+      </div>
+    </div>
   );
-}
-```
-### Configure PostCSS
-
-Create or update `postcss.config.js` in your project root:
-
-```javascript
-const config = {
-  plugins: {
-    '@tailwindcss/postcss': {}
-  },
 };
 
-export default config;
-```
----
-
-## Beta Release Notes
-
-This is a **beta release (v0.1.0)**. While all components are production-ready and thoroughly tested, the API may still evolve based on feedback.
-
-### What's Stable
-- ✅ Core component APIs
-- ✅ Design token structure
-- ✅ Theme system
-- ✅ Accessibility compliance
-- ✅ Visual regression testing
-
-### What May Change
-- ⚠️ Additional component variants may be added
-- ⚠️ Token naming conventions may be refined
-- ⚠️ Extended component APIs may evolve
-
-We follow semantic versioning. Breaking changes will result in major version bumps.
-
----
-
-## Acknowledgments
-
-- Built on [shadcn/ui](https://ui.shadcn.com/) components
-- Icons forked from [Lucide](https://lucide.dev/icons/)
-- Accessibility powered by [axe-core](https://github.com/dequelabs/axe-core)
-- Visual testing with [Playwright](https://playwright.dev/)
-
----
-
-## Version History
-
-| Version | Date | Description |
-|---------|------|-------------|
-| 0.1.0 | 2025-10-11 | 🎉 First Beta Release |
-
----
-
-<div className="changelog-note-box">
-
-### 📝 Note on Versioning
-
-The C4 Design System follows [Semantic Versioning](https://semver.org/):
-
-- **Major (1.0.0)** - Breaking changes
-- **Minor (0.1.0)** - New features, backwards compatible
-- **Patch (0.1.1)** - Bug fixes, backwards compatible
-
-During beta (0.x.x), minor breaking changes may occur but will be clearly documented.
-
-</div>
+export default ChangelogViewer;
