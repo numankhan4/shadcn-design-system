@@ -19,9 +19,12 @@ Initial beta release of the C4 Design System - a comprehensive, accessible, and 
 
 #### 🎨 Component Library
 
+- Typography
+- Colors
+- icons
 - Alerts
 - Alert Dialog
-- InputEX
+- Input
 - Avatar, Avatar Group
 - Accordions
 - Dropdown Menu
@@ -33,20 +36,21 @@ Initial beta release of the C4 Design System - a comprehensive, accessible, and 
 - DatePicker
 - Calendar
 - Select
-- Combo box
+- combo box
 - Dialog
 - Sidebar
 - Menubar
-- OTP InputEX
+- OTP Input
 - Pagination
-- Spinner
+- spinner
 - Radio
 - Textarea
 - Table
 - Data table
-- Tabs
+- Tabs 
 - Switch
 - Tooltips
+- multi-step-form
 
 **Extended Components**
 - AsyncButton - Async operations with loading states
@@ -54,7 +58,6 @@ Initial beta release of the C4 Design System - a comprehensive, accessible, and 
 - Password - New password strength component with visibility toggle and strength meter.
 - MultiStep - Multi-step progress indicator for forms and processes.
 - RadioGroupEX - Extended RadioGroupEX component with size variants. Built on top of the base RadioGroupEX with additional customization options
-- RequiredInput - A comprehensive input component that combines Field, FieldLabel, and InputEX with built-in support for required indicators, descriptions, and error states. Based on shadcn studio patterns
 - Upload - File upload component with drag-and-drop support, file previews, and validation.
 - Phone Field - up-coming component.
 
