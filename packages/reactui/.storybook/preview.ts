@@ -129,7 +129,7 @@ const preview: Preview = {
           ['Overview', 'Colors', 'Typography', 'Spacing', 'Shadows', 'Breakpoints'],
           'Foundation',
           'Components',
-          ['Basic', 'Forms', 'Navigation', 'Feedback', 'Layout', 'Extended'],
+          ['Components/Overview', 'Components/Basic', 'Components/Form', 'Components/Layout', 'Components/Navigation', 'Components/Feedback'],
           'Patterns',
           ['Form Patterns', 'Navigation Patterns', 'Layout Patterns'],
           'Developer',

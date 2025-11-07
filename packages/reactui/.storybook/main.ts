@@ -1,4 +1,19 @@
 import type { StorybookConfig } from '@storybook/react-vite';
+// Simplified: use literal addon names
+
+// Official Storybook story ordering configuration
+const storyOrder = [
+  'Introduction',
+  'Design Tokens',
+  ['Design Tokens/Getting Started', 'Design Tokens/Themes Usage', 'Design Tokens/Color', 'Design Tokens/Typography', 'Design Tokens/Spacing'],
+  'Components',
+  ['Components/Overview', 'Components/Basic', 'Components/Form', 'Components/Layout', 'Components/Navigation', 'Components/Feedback'],
+  'Patterns',
+  'Developer',
+  ['Developer/Getting Started', 'Developer/Architecture', 'Developer/Component Development', 'Developer/Theming', 'Developer/Maintenance'],
+  'Changelog'
+];
+
 
 const config: StorybookConfig = {
   stories: [
