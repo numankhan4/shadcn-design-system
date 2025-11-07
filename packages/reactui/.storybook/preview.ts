@@ -108,7 +108,7 @@ const preview: Preview = {
           'Design Tokens',
           ['Overview', 'Colors', 'Typography', 'Spacing', 'Shadows', 'Breakpoints'],
           'Components',
-          ['Basic', 'Forms', 'Navigation', 'Feedback', 'Layout', 'Extended'],
+          ['Components/Overview', 'Components/Basic', 'Components/Form', 'Components/Layout', 'Components/Navigation', 'Components/Feedback'],
           'Patterns',
           ['Form Patterns', 'Navigation Patterns', 'Layout Patterns'],
           'Developer',

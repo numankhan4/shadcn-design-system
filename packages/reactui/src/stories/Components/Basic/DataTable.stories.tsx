@@ -687,19 +687,19 @@ function DataTableDemo({
     : columnList;
 
   return (
-    <div className="w-full max-w-6xl mx-auto px-4 space-y-4">
+    <div className="w-full space-y-4">
       {(enableFiltering || enableColumnVisibility) && (
-        <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           {enableFiltering && table.getColumn("name")?.getCanFilter() && (
-            <DebouncedInput
+            <Input
               placeholder="Filter by name..."
               value={
                 (table.getColumn("name")?.getFilterValue() as string) ?? ""
               }
-              onChange={(value) =>
-                table.getColumn("name")?.setFilterValue(value)
+              onChange={(e) =>
+                table.getColumn("name")?.setFilterValue(e.target.value)
               }
-              className="w-full sm:w-64 h-9"
+              className="w-full sm:w-48 h-9"
             />
           )}
           {enableColumnVisibility && (
@@ -715,7 +715,7 @@ function DataTableDemo({
                     placeholder="Search columns..."
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
-                    className="mb-2 h-8 text-sm bg-background dark:bg-background"
+                    className="mb-2 h-8 text-sm"
                   />
                   <div className="flex items-center gap-2 mb-2">
                     <Checkbox
@@ -751,13 +751,13 @@ function DataTableDemo({
         </div>
       )}
 
-      <div className={cn(bordered && "rounded-md border overflow-x-auto")}>
+      <div className={cn(bordered && "rounded-md border")}>
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
               <TableRow key={headerGroup.id}>
                 {headerGroup.headers.map((header) => (
-                  <TableHead key={header.id} className="bg-muted/50 dark:bg-muted/50 text-sm font-medium">
+                  <TableHead key={header.id} className="bg-muted/50 text-xs sm:text-sm font-medium">
                     {header.isPlaceholder
                       ? null
                       : flexRender(
@@ -776,14 +776,12 @@ function DataTableDemo({
                   key={row.id}
                   data-state={row.getIsSelected() && "selected"}
                   className={cn(
-                    // Override base hover behavior
                     !hoverable && "hover:bg-transparent",
-                    // Add striped styling
                     striped && index % 2 === 0 && "bg-muted/30"
                   )}
                 >
                   {row.getVisibleCells().map((cell) => (
-                    <TableCell key={cell.id} className="bg-background dark:bg-background text-xs">
+                    <TableCell key={cell.id} className="text-xs sm:text-sm">
                       {flexRender(
                         cell.column.columnDef.cell,
                         cell.getContext()
@@ -796,7 +794,7 @@ function DataTableDemo({
               <TableRow>
                 <TableCell
                   colSpan={columns.length}
-                  className="h-24 text-center bg-background dark:bg-background"
+                  className="h-24 text-center text-xs sm:text-sm"
                 >
                   No results.
                 </TableCell>
@@ -807,13 +805,11 @@ function DataTableDemo({
       </div>
 
       {enablePagination && (
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center justify-between">
           {enableRowSelection && (
             <div className="text-xs sm:text-sm text-muted-foreground text-center sm:text-left order-2 sm:order-1">
-              <span>
-                {table.getFilteredSelectedRowModel().rows.length} of{" "}
-                {table.getFilteredRowModel().rows.length} row(s) selected.
-              </span>
+              {table.getFilteredSelectedRowModel().rows.length} of{" "}
+              {table.getFilteredRowModel().rows.length} row(s) selected.
             </div>
           )}
           <div className="order-1 sm:order-2">
@@ -828,7 +824,6 @@ function DataTableDemo({
                 table.setPageSize(rowsPerPage);
               }}
               itemLabel="rows"
-              className="max-w-none"
             />
           </div>
         </div>
@@ -845,7 +840,7 @@ const meta: Meta = {
   title: "Components/Basic/DataTable",
   tags: ["autodocs"],
   parameters: {
-    layout: "centered",
+    layout: "padded",
     docs: {
       description: {
         component:
@@ -1755,7 +1750,7 @@ const DraggableTableHead = ({ header, table }: { header: any; table: any }) => {
       ref={setNodeRef}
       colSpan={header.colSpan}
       style={style}
-      className="relative"
+      className="relative bg-muted/50 text-xs sm:text-sm font-medium"
     >
       <div className="flex items-center gap-2">
         <button
@@ -2229,13 +2224,13 @@ const ComprehensiveDataTableDemo = () => {
     : columnList;
 
   return (
-    <div className="w-full max-w-5xl mx-auto px-4 space-y-4">
+    <div className="w-full space-y-4">
       {/* Toolbar */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-        <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2 flex-1 w-full sm:w-auto">
-          <div className="relative w-full sm:flex-1 sm:max-w-sm">
-            <SearchIcon className="absolute left-2 top-2.5 h-4 w-4 text-muted-foreground" />
-            <input
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 flex-1 w-full sm:w-auto">
+          <div className="relative w-full sm:w-64">
+            <SearchIcon className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+            <Input
               placeholder="Search employees..."
               value={
                 (table.getColumn("employee")?.getFilterValue() as string) ?? ""
@@ -2243,7 +2238,7 @@ const ComprehensiveDataTableDemo = () => {
               onChange={(event) =>
                 table.getColumn("employee")?.setFilterValue(event.target.value)
               }
-              className="pl-8 pr-4 py-2 border rounded-md w-full text-sm"
+              className="pl-9 pr-3 h-9 w-full"
             />
           </div>
           <Select
@@ -2258,7 +2253,7 @@ const ComprehensiveDataTableDemo = () => {
                 ?.setFilterValue(value === "all" ? [] : [value]);
             }}
           >
-            <SelectTrigger className="w-full sm:w-[150px]">
+            <SelectTrigger className="w-full sm:w-[160px] h-9">
               <SelectValue placeholder="Filter status" />
             </SelectTrigger>
             <SelectContent>
@@ -2273,10 +2268,10 @@ const ComprehensiveDataTableDemo = () => {
             </SelectContent>
           </Select>
         </div>
-        <div className="flex items-center gap-2 w-full sm:w-auto">
+        <div className="flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="outline" className="flex-1 sm:flex-none">
+              <Button variant="outline" className="w-full sm:w-auto h-9">
                 Columns
               </Button>
             </DropdownMenuTrigger>
@@ -2286,11 +2281,21 @@ const ComprehensiveDataTableDemo = () => {
                   placeholder="Search columns..."
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  className="mb-2"
+                  className="mb-2 h-8 text-sm"
                 />
+                <div className="flex items-center gap-2 mb-2">
+                  <Checkbox
+                    checked={table.getIsAllColumnsVisible()}
+                    onCheckedChange={(value) =>
+                      table.toggleAllColumnsVisible(!!value)
+                    }
+                    aria-label="Toggle all columns"
+                  />
+                  <span className="text-sm font-medium">Select All</span>
+                </div>
                 <div className="max-h-40 overflow-y-auto">
                   {filteredColumns.map((col) => (
-                    <div key={col.id} className="flex items-center gap-2 py-1">
+                    <div key={col.id} className="flex items-center gap-2 py-1.5">
                       <Checkbox
                         checked={table.getColumn(col.id)?.getIsVisible()}
                         onCheckedChange={(value) =>
@@ -2311,7 +2316,7 @@ const ComprehensiveDataTableDemo = () => {
               if (value === "excel") exportToExcel();
             }}
           >
-            <SelectTrigger className="w-full sm:w-[130px]">
+            <SelectTrigger className="w-full sm:w-auto h-9">
               <SelectValue placeholder="Export" />
             </SelectTrigger>
             <SelectContent>
@@ -2395,7 +2400,7 @@ const ComprehensiveDataTableDemo = () => {
                         }}
                       >
                         {row.getVisibleCells().map((cell) => (
-                          <TableCell key={cell.id}>
+                          <TableCell key={cell.id} className="text-xs sm:text-sm">
                             {flexRender(
                               cell.column.columnDef.cell,
                               cell.getContext()
@@ -2477,7 +2482,7 @@ const ComprehensiveDataTableDemo = () => {
                 <TableRow>
                   <TableCell
                     colSpan={comprehensiveColumns.length}
-                    className="h-24 text-center"
+                    className="h-24 text-center text-xs sm:text-sm"
                   >
                     No results.
                   </TableCell>
@@ -2488,68 +2493,29 @@ const ComprehensiveDataTableDemo = () => {
         </div>
       </DndContext>
 
-      {/* Footer Info */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-sm text-muted-foreground">
-        <div className="flex items-center gap-2">
-          <span className="hidden sm:inline">Rows per page:</span>
-          <span className="sm:hidden">Rows:</span>
-          <Select
-            value={`${table.getState().pagination.pageSize}`}
-            onValueChange={(value) => {
-              table.setPageSize(Number(value));
-            }}
-          >
-            <SelectTrigger className="h-8 w-[70px]">
-              <SelectValue placeholder={table.getState().pagination.pageSize} />
-            </SelectTrigger>
-            <SelectContent side="top">
-              {[5, 10, 20, 30, 50].map((pageSize) => (
-                <SelectItem key={pageSize} value={`${pageSize}`}>
-                  {pageSize}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+      {/* Pagination */}
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center justify-between">
+        <div className="text-xs sm:text-sm text-muted-foreground text-center sm:text-left order-2 sm:order-1">
+          Showing {table.getState().pagination.pageIndex * table.getState().pagination.pageSize + 1} to{" "}
+          {Math.min(
+            (table.getState().pagination.pageIndex + 1) * table.getState().pagination.pageSize,
+            table.getFilteredRowModel().rows.length
+          )}{" "}
+          of {table.getFilteredRowModel().rows.length} results
         </div>
-        <div className="flex flex-col xs:flex-row items-start xs:items-center gap-2 w-full sm:w-auto">
-          <div className="text-center w-full xs:w-auto">
-            Page {table.getState().pagination.pageIndex + 1} of{" "}
-            {table.getPageCount()}
-          </div>
-          <div className="flex items-center gap-1 justify-center w-full xs:w-auto">
-            <button
-              onClick={() => table.setPageIndex(0)}
-              disabled={!table.getCanPreviousPage()}
-              className="p-1 border rounded hover:bg-muted disabled:opacity-50 disabled:cursor-not-allowed"
-              aria-label="First page"
-            >
-              <ChevronFirstIcon className="h-4 w-4" />
-            </button>
-            <button
-              onClick={() => table.previousPage()}
-              disabled={!table.getCanPreviousPage()}
-              className="p-1 border rounded hover:bg-muted disabled:opacity-50 disabled:cursor-not-allowed"
-              aria-label="Previous page"
-            >
-              <ChevronLeftIcon className="h-4 w-4" />
-            </button>
-            <button
-              onClick={() => table.nextPage()}
-              disabled={!table.getCanNextPage()}
-              className="p-1 border rounded hover:bg-muted disabled:opacity-50 disabled:cursor-not-allowed"
-              aria-label="Next page"
-            >
-              <ChevronRightIcon className="h-4 w-4" />
-            </button>
-            <button
-              onClick={() => table.setPageIndex(table.getPageCount() - 1)}
-              disabled={!table.getCanNextPage()}
-              className="p-1 border rounded hover:bg-muted disabled:opacity-50 disabled:cursor-not-allowed"
-              aria-label="Last page"
-            >
-              <ChevronLastIcon className="h-4 w-4" />
-            </button>
-          </div>
+        <div className="order-1 sm:order-2">
+          <PaginationCompactWithInput
+            currentPage={table.getState().pagination.pageIndex + 1}
+            rowsPerPage={table.getState().pagination.pageSize}
+            totalItems={table.getFilteredRowModel().rows.length}
+            onPageChange={(page) => {
+              table.setPageIndex(page - 1);
+            }}
+            onRowsPerPageChange={(rowsPerPage) => {
+              table.setPageSize(rowsPerPage);
+            }}
+            itemLabel="rows"
+          />
         </div>
       </div>
 
