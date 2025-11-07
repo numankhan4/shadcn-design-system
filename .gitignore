@@ -61,3 +61,5 @@ packages/icons/src/categories.json
 packages/reactui/vite.config.mjs.timestamp-*.mjs
 
 packages/icons-lib
+packages/reactui/src/stories/component-stats.json
+.npmrc
