@@ -136,14 +136,14 @@ const preview: Preview = {
     // Docs configuration
     docs: {
       // theme: themes.light,
-      // toc: {
-      //   contentsSelector: '.sbdocs-content',
-      //   headingSelector: 'h1, h2, h3',
-      //   title: 'On this page',
-      //   disable: false,
-      // },
+      toc: {
+        contentsSelector: '.sbdocs-content',
+        headingSelector: 'h1, h2, h3',
+        title: 'On this page',
+        disable: false,
+      },
       canvas: {
-        sourceState: 'hidden', // Hide code by default, show on "Show Code" click
+        sourceState: 'hidden', 
       },
       source: {
         type: 'code',
