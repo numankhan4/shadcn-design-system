@@ -18,7 +18,7 @@ interface BadgePlaygroundProps {
 const meta: Meta<BadgePlaygroundProps> = {
     title: 'Components/Basic/Badge',
     parameters: {
-        layout: 'padded',
+        layout: 'centered',
         docs: {
             description: {
                 component: 'Displays a badge or a component that looks like a badge. Built with class-variance-authority (CVA) for type-safe variants and TypeScript autocompletion.'
@@ -53,7 +53,7 @@ const meta: Meta<BadgePlaygroundProps> = {
             description: 'Notification count for demonstration',
             name: 'Notification Count',
         },
-        
+
     },
     args: {
         children: 'Badge',
@@ -123,7 +123,7 @@ export const Playground: Story = {
     },
 };
 
-// Default badge
+// // Default badge
 export const Default: Story = {
     render: () => (
         <div className="flex justify-center">
@@ -146,94 +146,51 @@ export default function DefaultBadge() {
     }
 };
 
-// Secondary badge - FIXED: Changed background to match design
-export const Secondary: Story = {
-    render: () => (
-        <div className="flex justify-center">
-            <Badge variant="secondary">Secondary</Badge>
-        </div>
-    ),
-    parameters: {
-        docs: {
-            description: {
-                story: 'Secondary badge variant with muted styling for neutral information.'
-            }
-        }
-    }
-};
 
-// Destructive badge - FIXED: Same size as other variants
-export const Destructive: Story = {
-    render: () => (
-        <div className="flex justify-center">
-            <Badge variant="destructive">Destructive</Badge>
-        </div>
-    ),
-    parameters: {
-        docs: {
-            description: {
-                story: 'Destructive badge variant for errors, warnings, and urgent states.'
-            }
-        }
-    }
-};
 
-// Outline badge
-export const Outline: Story = {
-    render: () => (
-        <div className="flex justify-center">
-            <Badge variant="outline">Outline</Badge>
-        </div>
-    ),
-    parameters: {
-        docs: {
-            description: {
-                story: 'Outline badge variant with border only styling for subtle tags and filters.'
-            }
-        }
-    }
-};
+// // Destructive badge - FIXED: Same size as other variants
+// export const Destructive: Story = {
+//     render: () => (
+//         <div className="flex justify-center">
+//             <Badge variant="destructive">Destructive</Badge>
+//         </div>
+//     ),
+//     parameters: {
+//         docs: {
+//             description: {
+//                 story: 'Destructive badge variant for errors, warnings, and urgent states.'
+//             }
+//         }
+//     }
+// };
+
+// // Outline badge
+// export const Outline: Story = {
+//     render: () => (
+//         <div className="flex justify-center">
+//             <Badge variant="outline">Outline</Badge>
+//         </div>
+//     ),
+//     parameters: {
+//         docs: {
+//             description: {
+//                 story: 'Outline badge variant with border only styling for subtle tags and filters.'
+//             }
+//         }
+//     }
+// };
 
 // All variants showcase
 export const AllVariants: Story = {
     render: () => (
-        <div className="flex justify-center">
-            <div className="flex flex-wrap gap-2">
+        <div className="flex flex-col gap-4">
+            <div className="flex flex-wrap gap-4">
                 <Badge>Default</Badge>
                 <Badge variant="secondary">Secondary</Badge>
                 <Badge variant="destructive">Destructive</Badge>
                 <Badge variant="outline">Outline</Badge>
             </div>
-        </div>
-    ),
-    parameters: {
-        docs: {
-            description: {
-                story: 'All available badge variants displayed together.'
-            },
-            source: {
-                code: `import { Badge } from "../../../components/ui/badge";
-
-export default function AllBadgeVariants() {
-    return (
-        <div className="flex flex-wrap gap-2">
-            <Badge>Default</Badge>
-            <Badge variant="secondary">Secondary</Badge>
-            <Badge variant="destructive">Destructive</Badge>
-            <Badge variant="outline">Outline</Badge>
-        </div>
-    );
-}`,
-            },
-        }
-    }
-};
-
-// Badge with icons - FIXED: Using outline icons with 2px gap
-export const WithIcons: Story = {
-    render: () => (
-        <div className="flex justify-center">
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-4">
                 <Badge className="bg-blue-500 hover:bg-blue-500 text-white dark:bg-blue-600 border-transparent">
                     <BadgeCheckIcon className="w-3 h-3" strokeWidth={2} />
                     Verified
@@ -251,99 +208,6 @@ export const WithIcons: Story = {
                     <ArrowRightIcon className="w-3 h-3" strokeWidth={2} />
                 </Badge>
             </div>
-        </div>
-    ),
-    parameters: {
-        docs: {
-            description: {
-                story: 'Badges with outline icons for clearer communication. Icons automatically scale with text and use 2px gap.'
-            },
-            source: {
-                code: `import { Badge } from "../../../components/ui/badge";
-import { BadgeCheckIcon, InfoIcon, CircleAlertIcon, ArrowRightIcon } from "@c4/shad-icons";
-
-export default function BadgesWithIcons() {
-    return (
-        <div className="flex flex-wrap gap-2">
-            <Badge className="bg-blue-500 hover:bg-blue-500 text-white dark:bg-blue-600 border-transparent">
-                <BadgeCheckIcon className="w-3 h-3" strokeWidth={2} />
-                Verified
-            </Badge>
-            <Badge variant="secondary">
-                <InfoIcon className="w-3 h-3" strokeWidth={2} />
-                Info
-            </Badge>
-            <Badge variant="destructive">
-                <CircleAlertIcon className="w-3 h-3" strokeWidth={2} />
-                Error
-            </Badge>
-            <Badge variant="outline">
-                New
-                <ArrowRightIcon className="w-3 h-3" strokeWidth={2} />
-            </Badge>
-        </div>
-    );
-}`,
-            },
-        }
-    }
-};
-
-// Interactive badges
-export const Interactive: Story = {
-    render: () => (
-        <div className="flex justify-center">
-            <div className="flex flex-wrap gap-2">
-                <Badge
-                    className="cursor-pointer hover:opacity-80 transition-opacity"
-                    onClick={() => alert('Clickable badge clicked!')}
-                    role="button"
-                    tabIndex={0}
-                >
-                    Clickable
-                </Badge>
-                <Badge
-                    variant="secondary"
-                    className="cursor-pointer hover:opacity-80 transition-opacity"
-                    onClick={() => alert('Filter clicked!')}
-                    role="button"
-                    tabIndex={0}
-                >
-                    Filter
-                </Badge>
-                <Badge
-                    variant="outline"
-                    className="cursor-pointer hover:bg-accent hover:text-accent-foreground transition-colors"
-                    onClick={() => alert('Tag clicked!')}
-                    role="button"
-                    tabIndex={0}
-                >
-                    Tag
-                </Badge>
-                <Button
-                    variant="outline"
-                    size="sm"
-                    className="h-auto px-2.5 py-0.5 text-xs rounded-full border-transparent bg-primary text-primary-foreground hover:bg-primary/80"
-                    onClick={() => alert('Button badge clicked!')}
-                >
-                    Button Badge
-                </Button>
-            </div>
-        </div>
-    ),
-    parameters: {
-        docs: {
-            description: {
-                story: 'Interactive badges for filters, actions, and clickable elements.'
-            }
-        }
-    }
-};
-
-// Notification badges - FIXED: Aligned badges equal size from top and right
-export const NotificationBadges: Story = {
-    render: () => (
-        <div className="flex justify-center">
             <div className="flex items-center gap-6">
                 <div className="relative">
                     <Button variant="outline">Messages</Button>
@@ -376,57 +240,329 @@ export const NotificationBadges: Story = {
                     </Badge>
                 </div>
             </div>
+            <div className="flex flex-wrap gap-2">
+                <Badge className="border-transparent bg-green-500 text-white hover:bg-green-600">Active</Badge>
+                <Badge className="border-transparent bg-yellow-500 text-white hover:bg-yellow-600">Pending</Badge>
+                <Badge variant="destructive">Inactive</Badge>
+                <Badge variant="secondary">Draft</Badge>
+            </div>
+
+            <div className="flex flex-wrap gap-2">
+                <Badge variant="outline" className="border-green-200 text-green-800 bg-green-50">
+                    <div className="w-2 h-2 rounded-full bg-green-500 mr-1"></div>
+                    Online
+                </Badge>
+                <Badge variant="outline" className="border-yellow-200 text-yellow-800 bg-yellow-50">
+                    <div className="w-2 h-2 rounded-full bg-yellow-500 mr-1"></div>
+                    Away
+                </Badge>
+                <Badge variant="outline" className="border-red-200 text-red-800 bg-red-50">
+                    <div className="w-2 h-2 rounded-full bg-red-500 mr-2"></div>
+                    Busy
+                </Badge>
+                <Badge variant="outline" className="border-gray-200 text-gray-800 bg-gray-50">
+                    <div className="w-2 h-2 rounded-full bg-gray-400 mr-1"></div>
+                    Offline
+                </Badge>
+            </div>
         </div>
     ),
     parameters: {
         docs: {
             description: {
-                story: 'Notification badges and dots for showing counts and alerts on other components. All badges aligned equally from top and right.'
+                story: 'All available badge variants displayed together.'
             },
             source: {
                 code: `import { Badge } from "../../../components/ui/badge";
-import { Button } from "../../../components/ui/Button";
 
-export default function NotificationBadgesDemo() {
+export default function AllBadgeVariants() {
     return (
-        <div className="flex items-center gap-6">
-            <div className="relative">
-                <Button variant="outline">Messages</Button>
-                <Badge className="absolute -top-2 -right-2 h-5 min-w-5 rounded-full px-1 flex items-center justify-center text-[10px]">
-                    3
-                </Badge>
-            </div>
-
-            <div className="relative">
-                <Button variant="outline">Notifications</Button>
-                <Badge variant="destructive" className="absolute -top-2 -right-2 h-5 min-w-5 px-1 flex items-center justify-center text-[10px] font-semibold">
-                    99+
-                </Badge>
-            </div>
-
-            <div className="relative">
-                <Button variant="outline">Updates</Button>
-                <span className="absolute -top-2 -right-2 flex h-3 w-3">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
-                    <span className="relative inline-flex rounded-full h-3 w-3 bg-red-500"></span>
-                </span>
-            </div>
-
-            <div className="relative">
-                <div className="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center text-sm font-semibold text-white">
-                    CN
-                </div>
-                <Badge variant="secondary" className="absolute -top-2 -right-2 h-5 min-w-5 px-1 flex items-center justify-center text-[10px] font-semibold">
-                    5
-                </Badge>
-            </div>
+        <div className="flex flex-wrap gap-2">
+            <Badge>Default</Badge>
+            <Badge variant="secondary">Secondary</Badge>
+            <Badge variant="destructive">Destructive</Badge>
+            <Badge variant="outline">Outline</Badge>
         </div>
+        <div className="flex flex-wrap gap-4">
+                <Badge className="bg-blue-500 hover:bg-blue-500 text-white dark:bg-blue-600 border-transparent">
+                    <BadgeCheckIcon className="w-3 h-3" strokeWidth={2} />
+                    Verified
+                </Badge>
+                <Badge variant="secondary">
+                    <InfoIcon className="w-3 h-3" strokeWidth={2} />
+                    Info
+                </Badge>
+                <Badge variant="destructive">
+                    <CircleAlertIcon className="w-3 h-3" strokeWidth={2} />
+                    Error
+                </Badge>
+                <Badge variant="outline">
+                    New
+                    <ArrowRightIcon className="w-3 h-3" strokeWidth={2} />
+                </Badge>
+            </div>
+                  <div className="flex items-center gap-6">
+                <div className="relative">
+                    <Button variant="outline">Messages</Button>
+                    <Badge className="absolute -top-2 -right-2 h-5 min-w-5 rounded-full px-1 flex items-center justify-center text-[10px]">
+                        3
+                    </Badge>
+                </div>
+
+                <div className="relative">
+                    <Button variant="outline">Notifications</Button>
+                    <Badge variant="destructive" className="absolute -top-2 -right-2 h-5 min-w-5 px-1 flex items-center justify-center text-[10px] font-semibold">
+                        99+
+                    </Badge>
+                </div>
+
+                <div className="relative">
+                    <Button variant="outline">Updates</Button>
+                    <span className="absolute -top-2 -right-2 flex h-3 w-3">
+                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                        <span className="relative inline-flex rounded-full h-3 w-3 bg-red-500"></span>
+                    </span>
+                </div>
+
+                <div className="relative">
+                    <div className="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center text-sm font-semibold text-white">
+                        CN
+                    </div>
+                    <Badge variant="secondary" className="absolute -top-2 -right-2 h-5 min-w-5 px-1 flex items-center justify-center text-[10px] font-semibold">
+                        5
+                    </Badge>
+                </div>
+            </div>
+            <div className="flex flex-wrap gap-2">
+                <Badge className="border-transparent bg-green-500 text-white hover:bg-green-600">Active</Badge>
+                <Badge className="border-transparent bg-yellow-500 text-white hover:bg-yellow-600">Pending</Badge>
+                <Badge variant="destructive">Inactive</Badge>
+                <Badge variant="secondary">Draft</Badge>
+            </div>
+
+            <div className="flex flex-wrap gap-2">
+                <Badge variant="outline" className="border-green-200 text-green-800 bg-green-50">
+                    <div className="w-2 h-2 rounded-full bg-green-500 mr-1"></div>
+                    Online
+                </Badge>
+                <Badge variant="outline" className="border-yellow-200 text-yellow-800 bg-yellow-50">
+                    <div className="w-2 h-2 rounded-full bg-yellow-500 mr-1"></div>
+                    Away
+                </Badge>
+                <Badge variant="outline" className="border-red-200 text-red-800 bg-red-50">
+                    <div className="w-2 h-2 rounded-full bg-red-500 mr-2"></div>
+                    Busy
+                </Badge>
+                <Badge variant="outline" className="border-gray-200 text-gray-800 bg-gray-50">
+                    <div className="w-2 h-2 rounded-full bg-gray-400 mr-1"></div>
+                    Offline
+                </Badge>
+            </div>
     );
 }`,
             },
         }
     }
 };
+
+// Badge with icons - FIXED: Using outline icons with 2px gap
+// export const WithIcons: Story = {
+//     render: () => (
+//         <div className="flex justify-center">
+//             <div className="flex flex-wrap gap-2">
+//                 <Badge className="bg-blue-500 hover:bg-blue-500 text-white dark:bg-blue-600 border-transparent">
+//                     <BadgeCheckIcon className="w-3 h-3" strokeWidth={2} />
+//                     Verified
+//                 </Badge>
+//                 <Badge variant="secondary">
+//                     <InfoIcon className="w-3 h-3" strokeWidth={2} />
+//                     Info
+//                 </Badge>
+//                 <Badge variant="destructive">
+//                     <CircleAlertIcon className="w-3 h-3" strokeWidth={2} />
+//                     Error
+//                 </Badge>
+//                 <Badge variant="outline">
+//                     New
+//                     <ArrowRightIcon className="w-3 h-3" strokeWidth={2} />
+//                 </Badge>
+//             </div>
+//         </div>
+//     ),
+//     parameters: {
+//         docs: {
+//             description: {
+//                 story: 'Badges with outline icons for clearer communication. Icons automatically scale with text and use 2px gap.'
+//             },
+//             source: {
+//                 code: `import { Badge } from "../../../components/ui/badge";
+// import { BadgeCheckIcon, InfoIcon, CircleAlertIcon, ArrowRightIcon } from "@c4/shad-icons";
+
+// export default function BadgesWithIcons() {
+//     return (
+//         <div className="flex flex-wrap gap-2">
+//             <Badge className="bg-blue-500 hover:bg-blue-500 text-white dark:bg-blue-600 border-transparent">
+//                 <BadgeCheckIcon className="w-3 h-3" strokeWidth={2} />
+//                 Verified
+//             </Badge>
+//             <Badge variant="secondary">
+//                 <InfoIcon className="w-3 h-3" strokeWidth={2} />
+//                 Info
+//             </Badge>
+//             <Badge variant="destructive">
+//                 <CircleAlertIcon className="w-3 h-3" strokeWidth={2} />
+//                 Error
+//             </Badge>
+//             <Badge variant="outline">
+//                 New
+//                 <ArrowRightIcon className="w-3 h-3" strokeWidth={2} />
+//             </Badge>
+//         </div>
+//     );
+// }`,
+//             },
+//         }
+//     }
+// };
+
+// Interactive badges
+export const Interactive: Story = {
+    render: () => (
+        <div className="flex justify-center">
+            <div className="flex flex-wrap gap-4">
+                <Badge
+                    className="cursor-pointer  transition-opacity"
+                    onClick={() => alert('Clickable badge clicked!')}
+                    role="button"
+                    tabIndex={0}
+                >
+                    Clickable
+                </Badge>
+                <Badge
+                    variant="secondary"
+                    className="cursor-pointer  transition-opacity"
+                    onClick={() => alert('Filter clicked!')}
+                    role="button"
+                    tabIndex={0}
+                >
+                    Filter
+                </Badge>
+                <Badge
+                    variant="outline"
+                    className="cursor-pointer hover:text-accent-foreground transition-colors"
+                    onClick={() => alert('Tag clicked!')}
+                    role="button"
+                    tabIndex={0}
+                >
+                    Tag
+                </Badge>
+                <Button
+                    variant="outline"
+                    size="sm"
+                    className="h-auto px-2.5 py-0.5 text-xs rounded-full border-transparent bg-primary text-primary-foreground hover:bg-primary hover:text-[white] cursor-pointer"
+                    onClick={() => alert('Button badge clicked!')}
+                >
+                    Button Badge
+                </Button>
+            </div>
+        </div>
+    ),
+    parameters: {
+        docs: {
+            description: {
+                story: 'Interactive badges for filters, actions, and clickable elements.'
+            }
+        }
+    }
+};
+
+// Notification badges - FIXED: Aligned badges equal size from top and right
+// export const NotificationBadges: Story = {
+//     render: () => (
+//         <div className="flex justify-center">
+//             <div className="flex items-center gap-6">
+//                 <div className="relative">
+//                     <Button variant="outline">Messages</Button>
+//                     <Badge className="absolute -top-2 -right-2 h-5 min-w-5 rounded-full px-1 flex items-center justify-center text-[10px]">
+//                         3
+//                     </Badge>
+//                 </div>
+
+//                 <div className="relative">
+//                     <Button variant="outline">Notifications</Button>
+//                     <Badge variant="destructive" className="absolute -top-2 -right-2 h-5 min-w-5 px-1 flex items-center justify-center text-[10px] font-semibold">
+//                         99+
+//                     </Badge>
+//                 </div>
+
+//                 <div className="relative">
+//                     <Button variant="outline">Updates</Button>
+//                     <span className="absolute -top-2 -right-2 flex h-3 w-3">
+//                         <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+//                         <span className="relative inline-flex rounded-full h-3 w-3 bg-red-500"></span>
+//                     </span>
+//                 </div>
+
+//                 <div className="relative">
+//                     <div className="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center text-sm font-semibold text-white">
+//                         CN
+//                     </div>
+//                     <Badge variant="secondary" className="absolute -top-2 -right-2 h-5 min-w-5 px-1 flex items-center justify-center text-[10px] font-semibold">
+//                         5
+//                     </Badge>
+//                 </div>
+//             </div>
+//         </div>
+//     ),
+//     parameters: {
+//         docs: {
+//             description: {
+//                 story: 'Notification badges and dots for showing counts and alerts on other components. All badges aligned equally from top and right.'
+//             },
+//             source: {
+//                 code: `import { Badge } from "../../../components/ui/badge";
+// import { Button } from "../../../components/ui/Button";
+
+// export default function NotificationBadgesDemo() {
+//     return (
+//         <div className="flex items-center gap-6">
+//             <div className="relative">
+//                 <Button variant="outline">Messages</Button>
+//                 <Badge className="absolute -top-2 -right-2 h-5 min-w-5 rounded-full px-1 flex items-center justify-center text-[10px]">
+//                     3
+//                 </Badge>
+//             </div>
+
+//             <div className="relative">
+//                 <Button variant="outline">Notifications</Button>
+//                 <Badge variant="destructive" className="absolute -top-2 -right-2 h-5 min-w-5 px-1 flex items-center justify-center text-[10px] font-semibold">
+//                     99+
+//                 </Badge>
+//             </div>
+
+//             <div className="relative">
+//                 <Button variant="outline">Updates</Button>
+//                 <span className="absolute -top-2 -right-2 flex h-3 w-3">
+//                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+//                     <span className="relative inline-flex rounded-full h-3 w-3 bg-red-500"></span>
+//                 </span>
+//             </div>
+
+//             <div className="relative">
+//                 <div className="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center text-sm font-semibold text-white">
+//                     CN
+//                 </div>
+//                 <Badge variant="secondary" className="absolute -top-2 -right-2 h-5 min-w-5 px-1 flex items-center justify-center text-[10px] font-semibold">
+//                     5
+//                 </Badge>
+//             </div>
+//         </div>
+//     );
+// }`,
+//             },
+//         }
+//     }
+// };
 
 // Badge shapes and sizes - FIXED: Small 20px, Large 26px with 12px font, centered notification dots
 export const ShapesAndSizes: Story = {
@@ -479,46 +615,22 @@ export const ShapesAndSizes: Story = {
 };
 
 // Status badges
-export const StatusBadges: Story = {
-    render: () => (
-        <div className="flex justify-center">
-        <div className="space-y-4">
-            <div className="flex flex-wrap gap-2">
-                <Badge className="border-transparent bg-green-500 text-white hover:bg-green-600">Active</Badge>
-                <Badge className="border-transparent bg-yellow-500 text-white hover:bg-yellow-600">Pending</Badge>
-                <Badge variant="destructive">Inactive</Badge>
-                <Badge variant="secondary">Draft</Badge>
-            </div>
+// export const StatusBadges: Story = {
+//     render: () => (
+//         <div className="flex justify-center">
+//         <div className="space-y-4">
 
-            <div className="flex flex-wrap gap-2">
-                <Badge variant="outline" className="border-green-200 text-green-800 bg-green-50">
-                    <div className="w-2 h-2 rounded-full bg-green-500 mr-1"></div>
-                    Online
-                </Badge>
-                <Badge variant="outline" className="border-yellow-200 text-yellow-800 bg-yellow-50">
-                    <div className="w-2 h-2 rounded-full bg-yellow-500 mr-1"></div>
-                    Away
-                </Badge>
-                <Badge variant="outline" className="border-red-200 text-red-800 bg-red-50">
-                    <div className="w-2 h-2 rounded-full bg-red-500 mr-2"></div>
-                    Busy
-                </Badge>
-                <Badge variant="outline" className="border-gray-200 text-gray-800 bg-gray-50">
-                    <div className="w-2 h-2 rounded-full bg-gray-400 mr-1"></div>
-                    Offline
-                </Badge>
-            </div>
-        </div>
-        </div>
-    ),
-    parameters: {
-        docs: {
-            description: {
-                story: 'Status badges with custom colors and status indicators. All colors meet WCAG 2 AAA contrast ratio requirements for accessibility.'
-            }
-        }
-    }
-};
+//         </div>
+//         </div>
+//     ),
+//     parameters: {
+//         docs: {
+//             description: {
+//                 story: 'Status badges with custom colors and status indicators. All colors meet WCAG 2 AAA contrast ratio requirements for accessibility.'
+//             }
+//         }
+//     }
+// };
 
 // Badge combinations - FIXED: Brand color for CN badge
 export const BadgeCombinations: Story = {

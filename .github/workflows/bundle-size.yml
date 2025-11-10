@@ -1,0 +1,211 @@
+name: Bundle Size Check
+
+on:
+  pull_request:
+    branches:
+      - main
+      - develop
+      - DEV
+    paths:
+      - 'packages/reactui/src/**'
+      - 'packages/reactui/package.json'
+      - 'packages/reactui/.bundlebudgetrc.json'
+  push:
+    branches:
+      - main
+      - develop
+      - DEV
+    paths:
+      - 'packages/reactui/src/**'
+
+jobs:
+  bundle-size:
+    name: Check Bundle Size
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v2
+        with:
+          version: 8
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'pnpm'
+      
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      
+      - name: Build packages
+        run: |
+          pnpm --filter @c4/design-tokens run build
+          pnpm --filter @c4/reactui run build
+      
+      - name: Install bundle analysis dependencies
+        working-directory: packages/reactui
+        run: |
+          pnpm add -D webpack webpack-cli webpack-bundle-analyzer ts-loader style-loader css-loader postcss-loader size-limit @size-limit/preset-small-lib
+      
+      - name: Generate bundle size report
+        id: bundle-report
+        working-directory: packages/reactui
+        run: |
+          pnpm bundle:report:json
+          echo "report_generated=true" >> $GITHUB_OUTPUT
+        continue-on-error: true
+      
+      - name: Check bundle budgets (Enforce)
+        id: budget-check
+        working-directory: packages/reactui
+        run: |
+          pnpm bundle:check
+          echo "budget_check_passed=true" >> $GITHUB_OUTPUT
+        continue-on-error: false
+      
+      - name: Run size-limit
+        if: steps.budget-check.outcome == 'success'
+        working-directory: packages/reactui
+        run: pnpm size
+        continue-on-error: true
+      
+      - name: Upload bundle report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bundle-reports
+          path: packages/reactui/bundle-reports/
+          retention-days: 30
+      
+      - name: Upload bundle stats
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bundle-stats
+          path: packages/reactui/bundle-stats/
+          retention-days: 30
+      
+      - name: Comment PR with bundle size
+        if: github.event_name == 'pull_request' && steps.report-generated.outputs.report_generated == 'true'
+        uses: actions/github-script@v7
+        with:
+          github-token: ${{secrets.GITHUB_TOKEN}}
+          script: |
+            const fs = require('fs');
+            const path = require('path');
+            
+            // Read the bundle report
+            const reportPath = path.join(process.env.GITHUB_WORKSPACE, 'packages/reactui/bundle-reports');
+            const files = fs.readdirSync(reportPath).filter(f => f.startsWith('bundle-report-') && f.endsWith('.json'));
+            
+            if (files.length === 0) {
+              console.log('No bundle report found');
+              return;
+            }
+            
+            const latestReport = files.sort().reverse()[0];
+            const reportData = JSON.parse(fs.readFileSync(path.join(reportPath, latestReport), 'utf8'));
+            
+            // Format comment
+            let comment = '## 📦 Bundle Size Report\n\n';
+            comment += `**Generated**: ${new Date(reportData.timestamp).toLocaleString()}\n\n`;
+            comment += '### Summary\n\n';
+            comment += `- **Total Components**: ${reportData.summary.totalComponents}\n`;
+            comment += `- **Total Size**: ${formatBytes(reportData.summary.totalRawSize)} (raw) / ${formatBytes(reportData.summary.totalGzippedSize)} (gzipped)\n`;
+            comment += `- **Budget Status**: ${reportData.summary.budgetStatus.passing} passing, ${reportData.summary.budgetStatus.failing} failing\n\n`;
+            
+            // Add violations if any
+            const violations = reportData.components.filter(c => !c.budgetCheck.passes);
+            if (violations.length > 0) {
+              comment += '### ⚠️ Budget Violations\n\n';
+              comment += '| Component | Size (gzipped) | Budget | Exceeded By |\n';
+              comment += '|-----------|----------------|--------|-------------|\n';
+              violations.forEach(v => {
+                const violation = v.budgetCheck.violations[0];
+                comment += `| ${v.name} | ${v.size.gzippedFormatted} | ${violation.limit} | ${formatBytes(violation.exceeded)} |\n`;
+              });
+              comment += '\n';
+              comment += '> ⚠️ **Action Required**: Components above exceed their budget limits. Please optimize before merging.\n\n';
+            } else {
+              comment += '✅ All components are within budget limits!\n\n';
+            }
+            
+            // Top 5 largest components
+            const largest = reportData.components
+              .sort((a, b) => b.size.gzipped - a.size.gzipped)
+              .slice(0, 5);
+            
+            comment += '### 📊 Largest Components (Gzipped)\n\n';
+            comment += '| Component | Size | Tree-Shaking Score |\n';
+            comment += '|-----------|------|-------------------|\n';
+            largest.forEach(c => {
+              comment += `| ${c.name} | ${c.size.gzippedFormatted} | ${c.treeShaking.optimizationScore}% |\n`;
+            });
+            
+            comment += '\n---\n';
+            comment += '*View detailed reports in the workflow artifacts*';
+            
+            // Helper function
+            function formatBytes(bytes) {
+              if (bytes === 0) return '0 B';
+              const k = 1024;
+              const sizes = ['B', 'KB', 'MB'];
+              const i = Math.floor(Math.log(bytes) / Math.log(k));
+              return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+            }
+            
+            // Post comment
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: comment
+            });
+      
+      - name: Fail if budget exceeded
+        if: steps.budget-check.outcome == 'failure'
+        run: |
+          echo "❌ Bundle size budget exceeded!"
+          echo "Please optimize components or update budgets in .bundlebudgetrc.json"
+          exit 1
+
+  size-limit:
+    name: Size Limit Check
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v2
+        with:
+          version: 8
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'pnpm'
+      
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      
+      - name: Build packages
+        run: |
+          pnpm --filter @c4/design-tokens run build
+          pnpm --filter @c4/reactui run build
+      
+      - name: Install size-limit
+        working-directory: packages/reactui
+        run: pnpm add -D size-limit @size-limit/preset-small-lib
+      
+      - name: Run size-limit
+        working-directory: packages/reactui
+        run: pnpm size

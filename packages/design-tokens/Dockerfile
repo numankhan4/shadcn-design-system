@@ -2,23 +2,19 @@
 # 1️⃣ Builder Stage
 # ============================
 FROM node:20-alpine AS builder
-
-# Install pnpm & typescript globally
 RUN npm install -g pnpm typescript
 
-# Working directory
-WORKDIR /app
+# Use consistent path like your host
+WORKDIR /u/c4-design-system
 
-# Copy Turborepo root files for dependency resolution
-COPY ../../package.json ../../pnpm-lock.yaml ../../pnpm-workspace.yaml ../../turbo.json ./
+# Copy monorepo root files
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json ./
 
-# Copy only the design-tokens package
-COPY ./packages/design-tokens ./packages/design-tokens
+# Copy only design-tokens package
+COPY packages/design-tokens packages/design-tokens
 
-# Install dependencies only for this package
+# Build design tokens
 RUN pnpm install --filter @c4/design-tokens --no-frozen-lockfile
-
-# Build TypeScript + generate tokens
 RUN pnpm --filter @c4/design-tokens build
 
 # ============================
@@ -26,16 +22,16 @@ RUN pnpm --filter @c4/design-tokens build
 # ============================
 FROM node:20-alpine AS runner
 
-WORKDIR /app/packages/design-tokens
+WORKDIR /u/c4-design-system/packages/design-tokens
 
-# Copy built design-tokens package (including explorer, scripts, src)
-COPY --from=builder /app/packages/design-tokens ./
+# Copy built package from builder
+COPY --from=builder /u/c4-design-system/packages/design-tokens ./
 
-# Install only production dependencies for running explorer
+# Install production deps (optional safety)
 RUN npm install --omit=dev || true
 
-# Expose explorer port
 EXPOSE 3001
 
-# Default command — run the Explorer server
+# ✅ Run from your actual path
 CMD ["node", "explorer/server.js"]
+
