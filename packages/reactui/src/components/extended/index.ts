@@ -15,3 +15,8 @@ export * from "./input/PasswordEX"
 export * from "./AvatarEX"
 export * from "./RadioGroupEX"
 export * from "./PaginationEX"
+
+export * from "./input/InputEX"
+export * from "./FieldEX"
+export * from "./radio-group-extended"
+export * from "./SelectEX"
