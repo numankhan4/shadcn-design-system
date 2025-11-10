@@ -23,4 +23,18 @@ body {
     scrollbar-width: thin;
     scrollbar-color: var(--border) transparent;
   }
+  
 }
+/* Sidebar component Style */
+[data-slot='sidebar-container'] {
+  border-color: var(--sidebar-border);
+}
+[data-slot='sidebar-menu-sub'] {
+  border-color: var(--border);
+}
+[data-slot="dropdown-menu-item"]{
+  background-color: var( --sidebar-accent);
+}
+/* End of Sidebar component Style */
+
+

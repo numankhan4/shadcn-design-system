@@ -49,6 +49,12 @@ temp/
 packages/reactui/src/tokens-generated/
 **/tokens-generated/
 
+# Bundle Analysis (keep reports, ignore temp builds)
+packages/reactui/dist-analysis/
+packages/reactui/bundle-stats/bundle-stats.json
+packages/reactui/bundle-reports/bundle-report-*.md
+packages/reactui/bundle-reports/bundle-report-*.json
+
 # Generated icon files (built from source SVGs)
 packages/icons/src/icons/
 packages/icons/src/lucide-icon/customLucidIcons/
