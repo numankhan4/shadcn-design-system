@@ -1,0 +1,160 @@
+[
+  {
+    "name": "Full Bundle (All Components)",
+    "path": "dist/src/index.js",
+    "limit": "150 KB",
+    "gzip": true
+  },
+  {
+    "name": "Button Component",
+    "path": "dist/src/components/ui/Button.js",
+    "limit": "2 KB",
+    "gzip": true,
+    "import": "{ Button }"
+  },
+  {
+    "name": "Input Component",
+    "path": "dist/src/components/ui/Input.js",
+    "limit": "1.5 KB",
+    "gzip": true,
+    "import": "{ Input }"
+  },
+  {
+    "name": "Dialog Component",
+    "path": "dist/src/components/ui/dialog.js",
+    "limit": "4 KB",
+    "gzip": true
+  },
+  {
+    "name": "Select Component",
+    "path": "dist/src/components/ui/select.js",
+    "limit": "3 KB",
+    "gzip": true
+  },
+  {
+    "name": "Card Component",
+    "path": "dist/src/components/ui/card.js",
+    "limit": "2 KB",
+    "gzip": true
+  },
+  {
+    "name": "Badge Component",
+    "path": "dist/src/components/ui/badge.js",
+    "limit": "1 KB",
+    "gzip": true,
+    "import": "{ Badge }"
+  },
+  {
+    "name": "Avatar Component",
+    "path": "dist/src/components/ui/avatar.js",
+    "limit": "1.5 KB",
+    "gzip": true
+  },
+  {
+    "name": "Table Component",
+    "path": "dist/src/components/ui/table.js",
+    "limit": "3 KB",
+    "gzip": true
+  },
+  {
+    "name": "Tabs Component",
+    "path": "dist/src/components/ui/tabs.js",
+    "limit": "3 KB",
+    "gzip": true
+  },
+  {
+    "name": "Accordion Component",
+    "path": "dist/src/components/ui/accordion.js",
+    "limit": "3 KB",
+    "gzip": true
+  },
+  {
+    "name": "DropdownMenu Component",
+    "path": "dist/src/components/ui/dropdown-menu.js",
+    "limit": "3.5 KB",
+    "gzip": true
+  },
+  {
+    "name": "Popover Component",
+    "path": "dist/src/components/ui/popover.js",
+    "limit": "3 KB",
+    "gzip": true
+  },
+  {
+    "name": "Tooltip Component",
+    "path": "dist/src/components/ui/tooltip.js",
+    "limit": "2 KB",
+    "gzip": true
+  },
+  {
+    "name": "Progress Component",
+    "path": "dist/src/components/ui/progress.js",
+    "limit": "1.5 KB",
+    "gzip": true,
+    "import": "{ Progress }"
+  },
+  {
+    "name": "Slider Component",
+    "path": "dist/src/components/ui/slider.js",
+    "limit": "2 KB",
+    "gzip": true
+  },
+  {
+    "name": "Switch Component",
+    "path": "dist/src/components/ui/switch.js",
+    "limit": "1 KB",
+    "gzip": true,
+    "import": "{ Switch }"
+  },
+  {
+    "name": "Checkbox Component",
+    "path": "dist/src/components/ui/checkbox.js",
+    "limit": "1 KB",
+    "gzip": true,
+    "import": "{ Checkbox }"
+  },
+  {
+    "name": "Form Component",
+    "path": "dist/src/components/ui/form.js",
+    "limit": "5 KB",
+    "gzip": true
+  },
+  {
+    "name": "Calendar Component",
+    "path": "dist/src/components/ui/calendar.js",
+    "limit": "7 KB",
+    "gzip": true
+  },
+  {
+    "name": "Command Component",
+    "path": "dist/src/components/ui/command.js",
+    "limit": "5 KB",
+    "gzip": true
+  },
+  {
+    "name": "Sheet Component",
+    "path": "dist/src/components/ui/sheet.js",
+    "limit": "3.5 KB",
+    "gzip": true
+  },
+  {
+    "name": "ScrollArea Component",
+    "path": "dist/src/components/ui/scroll-area.js",
+    "limit": "3 KB",
+    "gzip": true
+  },
+  {
+    "name": "Separator Component",
+    "path": "dist/src/components/ui/separator.js",
+    "limit": "0.5 KB",
+    "gzip": true,
+    "import": "{ Separator }"
+  },
+  {
+    "name": "Skeleton Component",
+    "path": "dist/src/components/ui/skeleton.js",
+    "limit": "0.5 KB",
+    "gzip": true,
+    "import": "{ Skeleton }"
+  }
+]
