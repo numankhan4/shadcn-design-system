@@ -19,6 +19,9 @@
   - Improved component story layouts for consistency and clarity
   - Updated design review documentation with detailed variation guides for each component
   - Enhanced Storybook UI with improved color palette and visual hierarchy
+  - color explorer added in storybook for easy token browsing.
+  - Sidebar border color align with design tokens.
+- Import issues resolved of sidebar component. 
 
 ## 0.1.0
 
