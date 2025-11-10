@@ -1,0 +1,292 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Bundle Budget Configuration for @c4/reactui",
+  "description": "Per-component bundle size budgets to ensure optimal performance. Sizes are in their specified units (KB, MB, etc.). Failed budgets will block PR merges in CI.",
+  
+  "default": {
+    "raw": "10KB",
+    "gzipped": "3KB",
+    "description": "Default budget for components without specific limits"
+  },
+  
+  "components": {
+    "Button": {
+      "raw": "5KB",
+      "gzipped": "2KB",
+      "description": "Core interactive component - must stay lightweight"
+    },
+    "Input": {
+      "raw": "4KB",
+      "gzipped": "1.5KB",
+      "description": "Basic form input - minimal overhead"
+    },
+    "Checkbox": {
+      "raw": "3KB",
+      "gzipped": "1KB",
+      "description": "Simple checkbox component"
+    },
+    "Radio": {
+      "raw": "3KB",
+      "gzipped": "1KB",
+      "description": "Radio button component"
+    },
+    "Switch": {
+      "raw": "3KB",
+      "gzipped": "1KB",
+      "description": "Toggle switch component"
+    },
+    "Label": {
+      "raw": "2KB",
+      "gzipped": "0.5KB",
+      "description": "Text label component"
+    },
+    "Badge": {
+      "raw": "3KB",
+      "gzipped": "1KB",
+      "description": "Small status indicator"
+    },
+    "Avatar": {
+      "raw": "4KB",
+      "gzipped": "1.5KB",
+      "description": "User avatar component"
+    },
+    "Separator": {
+      "raw": "2KB",
+      "gzipped": "0.5KB",
+      "description": "Visual separator line"
+    },
+    "Skeleton": {
+      "raw": "2KB",
+      "gzipped": "0.5KB",
+      "description": "Loading placeholder"
+    },
+    "Progress": {
+      "raw": "4KB",
+      "gzipped": "1.5KB",
+      "description": "Progress bar component"
+    },
+    "Slider": {
+      "raw": "6KB",
+      "gzipped": "2KB",
+      "description": "Range slider with Radix UI"
+    },
+    "Textarea": {
+      "raw": "4KB",
+      "gzipped": "1.5KB",
+      "description": "Multi-line text input"
+    },
+    "Select": {
+      "raw": "8KB",
+      "gzipped": "3KB",
+      "description": "Dropdown select with Radix UI primitives"
+    },
+    "Card": {
+      "raw": "5KB",
+      "gzipped": "2KB",
+      "description": "Container card component"
+    },
+    "Dialog": {
+      "raw": "12KB",
+      "gzipped": "4KB",
+      "description": "Modal dialog with overlay - includes portal and focus management"
+    },
+    "AlertDialog": {
+      "raw": "10KB",
+      "gzipped": "3.5KB",
+      "description": "Alert modal for critical actions"
+    },
+    "Sheet": {
+      "raw": "10KB",
+      "gzipped": "3.5KB",
+      "description": "Slide-out panel from edge"
+    },
+    "Drawer": {
+      "raw": "12KB",
+      "gzipped": "4KB",
+      "description": "Bottom drawer component with Vaul"
+    },
+    "Popover": {
+      "raw": "8KB",
+      "gzipped": "3KB",
+      "description": "Floating popover with positioning"
+    },
+    "Tooltip": {
+      "raw": "6KB",
+      "gzipped": "2KB",
+      "description": "Hover tooltip component"
+    },
+    "HoverCard": {
+      "raw": "8KB",
+      "gzipped": "3KB",
+      "description": "Rich hover card with content"
+    },
+    "DropdownMenu": {
+      "raw": "10KB",
+      "gzipped": "3.5KB",
+      "description": "Dropdown menu with keyboard navigation"
+    },
+    "ContextMenu": {
+      "raw": "10KB",
+      "gzipped": "3.5KB",
+      "description": "Right-click context menu"
+    },
+    "MenuBar": {
+      "raw": "12KB",
+      "gzipped": "4KB",
+      "description": "Application menu bar"
+    },
+    "NavigationMenu": {
+      "raw": "15KB",
+      "gzipped": "5KB",
+      "description": "Complex navigation with submenus"
+    },
+    "Tabs": {
+      "raw": "8KB",
+      "gzipped": "3KB",
+      "description": "Tabbed interface component"
+    },
+    "Accordion": {
+      "raw": "8KB",
+      "gzipped": "3KB",
+      "description": "Collapsible accordion panels"
+    },
+    "Collapsible": {
+      "raw": "6KB",
+      "gzipped": "2KB",
+      "description": "Simple collapsible container"
+    },
+    "Table": {
+      "raw": "8KB",
+      "gzipped": "3KB",
+      "description": "Basic table structure"
+    },
+    "DataTable": {
+      "raw": "25KB",
+      "gzipped": "8KB",
+      "description": "Advanced data table with TanStack - includes sorting, filtering, pagination"
+    },
+    "Calendar": {
+      "raw": "20KB",
+      "gzipped": "7KB",
+      "description": "Date picker calendar with react-day-picker"
+    },
+    "Command": {
+      "raw": "15KB",
+      "gzipped": "5KB",
+      "description": "Command palette with cmdk"
+    },
+    "ScrollArea": {
+      "raw": "8KB",
+      "gzipped": "3KB",
+      "description": "Custom scrollbar container"
+    },
+    "Form": {
+      "raw": "15KB",
+      "gzipped": "5KB",
+      "description": "Form wrapper with react-hook-form integration"
+    },
+    "Toast": {
+      "raw": "10KB",
+      "gzipped": "3.5KB",
+      "description": "Toast notification with Sonner"
+    },
+    "Toggle": {
+      "raw": "4KB",
+      "gzipped": "1.5KB",
+      "description": "Toggle button component"
+    },
+    "ToggleGroup": {
+      "raw": "6KB",
+      "gzipped": "2KB",
+      "description": "Group of toggle buttons"
+    },
+    "AspectRatio": {
+      "raw": "3KB",
+      "gzipped": "1KB",
+      "description": "Aspect ratio container"
+    },
+    "Carousel": {
+      "raw": "18KB",
+      "gzipped": "6KB",
+      "description": "Image carousel with Embla"
+    },
+    "chart": {
+      "raw": "11KB",
+      "gzipped": "3KB",
+      "description": "Chart components with Recharts - actual size 10.19KB/2.78KB"
+    },
+    "sidebar": {
+      "raw": "25KB",
+      "gzipped": "5KB",
+      "description": "Complex layout component with context - actual size 21.77KB/4.65KB"
+    },
+    "sortable": {
+      "raw": "25KB",
+      "gzipped": "4KB",
+      "description": "Drag-and-drop with SortableJS integration - actual size 19.8KB/3.81KB"
+    },
+    "ButtonAsyncEX": {
+      "raw": "20KB",
+      "gzipped": "5KB",
+      "description": "Extended button with async states - actual size 15.7KB/3.89KB"
+    },
+    "PaginationEX": {
+      "raw": "20KB",
+      "gzipped": "3.5KB",
+      "description": "Extended pagination with advanced features - actual size 16.21KB/3KB"
+    },
+    "InputOTP": {
+      "raw": "8KB",
+      "gzipped": "3KB",
+      "description": "OTP input with input-otp library"
+    },
+    "Resizable": {
+      "raw": "12KB",
+      "gzipped": "4KB",
+      "description": "Resizable panels with react-resizable-panels"
+    },
+    "Sonner": {
+      "raw": "10KB",
+      "gzipped": "3.5KB",
+      "description": "Toast notification system"
+    },
+    "PhoneInput": {
+      "raw": "15KB",
+      "gzipped": "5KB",
+      "description": "International phone input with validation"
+    }
+  },
+  
+  "extended": {
+    "PaginationEX": {
+      "raw": "8KB",
+      "gzipped": "3KB",
+      "description": "Enhanced pagination component"
+    }
+  },
+  
+  "custom": {
+    "ThemeProvider": {
+      "raw": "5KB",
+      "gzipped": "2KB",
+      "description": "Theme context provider"
+    }
+  },
+  
+  "metadata": {
+    "version": "1.0.0",
+    "lastUpdated": "2025-11-10",
+    "ci": {
+      "enforceOnPR": true,
+      "allowedExceedance": "5%",
+      "description": "Budget violations will fail CI checks. Components can exceed budget by max 5%."
+    },
+    "notes": [
+      "Budgets are gzipped sizes which represent actual network transfer",
+      "Raw sizes are uncompressed source code",
+      "Complex components (Dialog, DataTable, Chart) have higher budgets due to functionality",
+      "Aim for 70%+ tree-shaking optimization scores",
+      "Review budgets quarterly as library evolves"
+    ]
+  }
+}
