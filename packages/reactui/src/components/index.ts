@@ -1,13 +1,13 @@
 // Core UI Components
-export { Calendar, CalendarDayButton } from './ui/calendar';
-export { Button} from './ui/Button';
+export * from './ui/calendar';
+export * from './ui/Button';
 export * from './ui/Dialog';
-export { Input } from './ui/Input';
+export * from './ui/Input';
 export * from './ui/label';
 export * from './ui/select';
-export { Switch } from './ui/switch';
+export * from './ui/switch';
 export * from './ui/textarea';
-export {InputOTP, InputOTPGroup, InputOTPSlot, InputOTPSeparator} from './ui/input-otp';
+export * from './ui/input-otp';
 
 // Layout & Display
 export * from './ui/accordion';
