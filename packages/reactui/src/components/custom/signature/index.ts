@@ -1,6 +1,6 @@
 // Main components
 export { SignatureRoot } from "./signature-root"
-export type { SignatureRootProps } from "./signature-root"
+export type { SignatureRootProps, SignatureRootRef } from "./signature-root"
 
 export { SignatureTabs } from "./signature-tabs"
 export type { SignatureTabsProps } from "./signature-tabs"

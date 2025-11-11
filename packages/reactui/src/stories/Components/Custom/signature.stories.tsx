@@ -320,7 +320,7 @@ export const RestrictedUpload: Story = {
 }
 
 /**
- * Form integration example
+ * Form integration example with Accept button
  */
 export const FormIntegration: Story = {
   render: () => {
@@ -333,7 +333,7 @@ export const FormIntegration: Story = {
     const handleSubmit = (e: React.FormEvent) => {
       e.preventDefault()
       console.log("Form submitted:", formData)
-      alert("Check console for form data")
+      alert(`Form submitted successfully!\n\nName: ${formData.name}\nEmail: ${formData.email}\nSignature: ${formData.signature ? 'Provided' : 'Missing'}`)
     }
 
     return (
@@ -365,6 +365,57 @@ export const FormIntegration: Story = {
           <SignatureRoot
             value={formData.signature}
             onChange={(value) => setFormData({ ...formData, signature: value })}
+            showAcceptButton={true}
+            acceptButtonLabel="Accept"
+            onAccept={(dataUrl) => {
+              console.log("Signature accepted:", dataUrl.substring(0, 50) + "...")
+              setFormData({ ...formData, signature: dataUrl })
+            }}
+          >
+            <SignatureTabs />
+            <SignatureCanvas />
+            <SignatureUpload />
+            <SignatureToolbar />
+          </SignatureRoot>
+          <p className="text-xs text-gray-500 mt-2">
+            Draw your signature and click "Accept" to confirm before submitting
+          </p>
+        </div>
+
+        <button
+          type="submit"
+          disabled={!formData.signature}
+          className="px-6 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed"
+        >
+          Submit Form
+        </button>
+      </form>
+    )
+  },
+}
+
+/**
+ * With Accept Button - for explicit signature confirmation
+ */
+export const WithAcceptButton: Story = {
+  render: () => {
+    const [status, setStatus] = React.useState<string>("Draw or upload your signature")
+
+    return (
+      <div className="space-y-4">
+        <div className="w-full max-w-2xl">
+          <SignatureRoot
+            showAcceptButton={true}
+            acceptButtonLabel="Accept Signature"
+            onAccept={(dataUrl) => {
+              setStatus(`✅ Signature accepted! Data URL length: ${dataUrl.length} characters`)
+              console.log("Signature accepted:", dataUrl)
+            }}
+            onChange={(value) => {
+              if (!value) {
+                setStatus("Draw or upload your signature")
+              }
+            }}
           >
             <SignatureTabs />
             <SignatureCanvas />
@@ -373,13 +424,16 @@ export const FormIntegration: Story = {
           </SignatureRoot>
         </div>
 
-        <button
-          type="submit"
-          className="px-6 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700"
-        >
-          Submit Form
-        </button>
-      </form>
+        <div className="w-full max-w-2xl p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border border-blue-200 dark:border-blue-800">
+          <p className="text-sm">
+            <strong>Status:</strong> {status}
+          </p>
+          <p className="text-xs text-gray-600 dark:text-gray-400 mt-2">
+            The "Accept" button explicitly saves and confirms the signature. 
+            Use this for forms where users must consciously confirm their signature.
+          </p>
+        </div>
+      </div>
     )
   },
 }
@@ -394,6 +448,7 @@ export const CompactSize: Story = {
         <SignatureRoot defaultMode="draw">
           <SignatureTabs />
           <SignatureCanvas width={400} height={200} />
+          <SignatureUpload />
           <SignatureToolbar strokeWidths={[1, 2, 3]} />
         </SignatureRoot>
       </div>
@@ -458,3 +513,80 @@ export const WithCallbacks: Story = {
     )
   },
 }
+
+/**
+ * Upload Mode with Ref - Clear files programmatically after accepting
+ */
+export const UploadWithRefControl: Story = {
+  render: () => {
+    const signatureRef = React.useRef<any>(null)
+    const [status, setStatus] = React.useState<string>("Upload a signature image")
+    const [submittedSignatures, setSubmittedSignatures] = React.useState<string[]>([])
+
+    const handleAccept = async (dataUrl: string) => {
+      setStatus("✅ Signature accepted! Processing...")
+      
+      // Simulate API submission
+      setTimeout(() => {
+        setSubmittedSignatures(prev => [...prev, dataUrl])
+        setStatus("✅ Signature submitted successfully! Upload another if needed.")
+        
+        // Clear the component for next signature
+        if (signatureRef.current) {
+          signatureRef.current.clear()
+        }
+      }, 1000)
+    }
+
+    return (
+      <div className="space-y-4">
+        <div className="w-full max-w-2xl">
+          <SignatureRoot
+            ref={signatureRef}
+            defaultMode="upload"
+            showAcceptButton={true}
+            acceptButtonLabel="Accept & Submit"
+            onAccept={handleAccept}
+            onChange={(value) => {
+              if (!value) {
+                setStatus("Upload a signature image")
+              } else {
+                setStatus("Ready to accept signature")
+              }
+            }}
+          >
+            <SignatureTabs />
+            <SignatureCanvas />
+            <SignatureUpload />
+            <SignatureToolbar />
+          </SignatureRoot>
+        </div>
+
+        <div className="w-full max-w-2xl p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border border-blue-200 dark:border-blue-800">
+          <p className="text-sm">
+            <strong>Status:</strong> {status}
+          </p>
+          <p className="text-xs text-gray-600 dark:text-gray-400 mt-2">
+            This example uses <code className="bg-white dark:bg-gray-800 px-1 rounded">ref.current.clear()</code> to 
+            automatically clear uploaded files after accepting, allowing multiple sequential submissions.
+          </p>
+        </div>
+
+        {submittedSignatures.length > 0 && (
+          <div className="w-full max-w-2xl p-4 bg-green-50 dark:bg-green-900/20 rounded-lg border border-green-200 dark:border-green-800">
+            <h3 className="text-sm font-semibold mb-2">Submitted Signatures ({submittedSignatures.length}):</h3>
+            <div className="grid grid-cols-3 gap-2">
+              {submittedSignatures.map((sig, index) => (
+                <div key={index} className="border rounded p-2 bg-white dark:bg-gray-800">
+                  <img src={sig} alt={`Signature ${index + 1}`} className="w-full h-auto" />
+                  <p className="text-xs text-center mt-1">#{index + 1}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+    )
+  },
+}
+
