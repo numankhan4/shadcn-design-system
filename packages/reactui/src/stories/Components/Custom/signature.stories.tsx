@@ -339,44 +339,56 @@ export const FormIntegration: Story = {
     return (
       <form onSubmit={handleSubmit} className="space-y-6 w-full max-w-2xl">
         <div>
-          <label className="block text-sm font-medium mb-2">Name</label>
+          <label htmlFor="form-name" className="block text-sm font-medium mb-2">
+            Name
+          </label>
           <input
+            id="form-name"
             type="text"
             value={formData.name}
             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
             className="w-full px-3 py-2 border rounded-md"
             required
+            aria-required="true"
           />
         </div>
 
         <div>
-          <label className="block text-sm font-medium mb-2">Email</label>
+          <label htmlFor="form-email" className="block text-sm font-medium mb-2">
+            Email
+          </label>
           <input
+            id="form-email"
             type="email"
             value={formData.email}
             onChange={(e) => setFormData({ ...formData, email: e.target.value })}
             className="w-full px-3 py-2 border rounded-md"
             required
+            aria-required="true"
           />
         </div>
 
         <div>
-          <label className="block text-sm font-medium mb-2">Signature *</label>
-          <SignatureRoot
-            value={formData.signature}
-            onChange={(value) => setFormData({ ...formData, signature: value })}
-            showAcceptButton={true}
-            acceptButtonLabel="Accept"
-            onAccept={(dataUrl) => {
-              console.log("Signature accepted:", dataUrl.substring(0, 50) + "...")
-              setFormData({ ...formData, signature: dataUrl })
-            }}
-          >
-            <SignatureTabs />
-            <SignatureCanvas />
-            <SignatureUpload />
-            <SignatureToolbar />
-          </SignatureRoot>
+          <label htmlFor="form-signature" className="block text-sm font-medium mb-2">
+            Signature *
+          </label>
+          <div id="form-signature" role="group" aria-label="Signature input">
+            <SignatureRoot
+              value={formData.signature}
+              onChange={(value) => setFormData({ ...formData, signature: value })}
+              showAcceptButton={true}
+              acceptButtonLabel="Accept"
+              onAccept={(dataUrl) => {
+                console.log("Signature accepted:", dataUrl.substring(0, 50) + "...")
+                setFormData({ ...formData, signature: dataUrl })
+              }}
+            >
+              <SignatureTabs />
+              <SignatureCanvas />
+              <SignatureUpload />
+              <SignatureToolbar />
+            </SignatureRoot>
+          </div>
           <p className="text-xs text-gray-500 mt-2">
             Draw your signature and click "Accept" to confirm before submitting
           </p>
@@ -386,6 +398,7 @@ export const FormIntegration: Story = {
           type="submit"
           disabled={!formData.signature}
           className="px-6 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed"
+          aria-disabled={!formData.signature}
         >
           Submit Form
         </button>
