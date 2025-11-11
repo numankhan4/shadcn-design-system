@@ -21,3 +21,4 @@
 - Theme components: ThemeProvider, ThemeSwitcher, ThemeSelect, ThemeToggleButton
 - React hook:  useIsDarkMode, useIsLightMode, useIsHighContrast, useSystemTheme, useThemeClass, useThemeMounted
 - Automatic localStorage persistence
+- Figma exported colors tokens updated.
