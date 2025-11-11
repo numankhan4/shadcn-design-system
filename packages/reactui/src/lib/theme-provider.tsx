@@ -330,7 +330,7 @@ export function ThemeToggleButton({ className = "" }: { className?: string }) {
 
   return (
     <Button
-      variant="ghost"
+      variant="outline"
       onClick={handleThemeChange}
       className={className}
       aria-label="Toggle theme"
