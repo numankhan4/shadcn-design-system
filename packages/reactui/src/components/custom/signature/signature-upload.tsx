@@ -142,7 +142,7 @@ export const SignatureUpload = React.forwardRef<HTMLDivElement, SignatureUploadP
         aria-labelledby="signature-upload-tab"
         ref={ref}
         className={cn(
-          "p-6 space-y-4",
+          "p-6 space-y-4 bg-secondary",
           mode !== "upload" && "hidden",
           className
         )}
@@ -156,7 +156,7 @@ export const SignatureUpload = React.forwardRef<HTMLDivElement, SignatureUploadP
             onDragOver={handleDrag}
             onDrop={handleDrop}
             className={cn(
-              "relative border-2 border-dashed rounded-lg p-8 text-center transition-colors",
+              "relative  rounded-lg p-8 text-center transition-colors bg-white",
               dragActive
                 ? "border-primary bg-primary/5"
                 : "border-border hover:border-primary/50",

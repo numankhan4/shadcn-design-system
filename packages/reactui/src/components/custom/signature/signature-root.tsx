@@ -9,6 +9,21 @@ import {
   SignatureFile 
 } from "./signature-context"
 
+export interface SignatureRootRef {
+  /** Clear the signature (canvas or uploaded files) */
+  clear: () => void
+  /** Save and get the signature data URL */
+  save: () => Promise<string | null>
+  /** Accept the signature (calls save and marks as accepted) */
+  accept: () => Promise<string | null>
+  /** Check if signature is empty */
+  isEmpty: () => boolean
+  /** Undo last action (draw mode only) */
+  undo: () => void
+  /** Redo last action (draw mode only) */
+  redo: () => void
+}
+
 export interface SignatureRootProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'defaultValue' | 'onChange'> {
   /** Default mode (draw or upload) */
   defaultMode?: SignatureMode
@@ -56,9 +71,15 @@ export interface SignatureRootProps extends Omit<React.HTMLAttributes<HTMLDivEle
   onEmpty?: () => void
   /** Callback when canvas has content */
   onNotEmpty?: () => void
+  /** Callback when signature is accepted/confirmed */
+  onAccept?: (dataUrl: string) => void
+  /** Show accept button in toolbar */
+  showAcceptButton?: boolean
+  /** Label for accept button */
+  acceptButtonLabel?: string
 }
 
-export const SignatureRoot = React.forwardRef<HTMLDivElement, SignatureRootProps>(
+export const SignatureRoot = React.forwardRef<SignatureRootRef, SignatureRootProps>(
   (
     {
       defaultMode = "draw",
@@ -84,6 +105,9 @@ export const SignatureRoot = React.forwardRef<HTMLDivElement, SignatureRootProps
       onRedo,
       onEmpty,
       onNotEmpty,
+      onAccept,
+      showAcceptButton = false,
+      acceptButtonLabel = "Accept Signature",
       className,
       children,
       ...props
@@ -114,6 +138,9 @@ export const SignatureRoot = React.forwardRef<HTMLDivElement, SignatureRootProps
     const [drawingHistory, setDrawingHistory] = React.useState<ImageData[]>([])
     const [redoHistory, setRedoHistory] = React.useState<ImageData[]>([])
     const maxHistorySize = 50 // Prevent memory leaks with large histories
+
+    // Acceptance state
+    const [isAccepted, setIsAccepted] = React.useState(false)
 
     const handleModeChange = React.useCallback((newMode: SignatureMode) => {
       if (!isControlledMode) {
@@ -168,6 +195,9 @@ export const SignatureRoot = React.forwardRef<HTMLDivElement, SignatureRootProps
           if (!wasEmpty) {
             onEmpty?.()
           }
+          
+          // Reset accepted state
+          setIsAccepted(false)
         }
       } else if (mode === "upload") {
         const wasEmpty = isEmpty()
@@ -179,6 +209,9 @@ export const SignatureRoot = React.forwardRef<HTMLDivElement, SignatureRootProps
         if (!wasEmpty) {
           onEmpty?.()
         }
+        
+        // Reset accepted state
+        setIsAccepted(false)
       }
     }, [mode, handleSignatureChange, onBeforeClear, onClear, onEmpty, isEmpty])
 
@@ -286,6 +319,33 @@ export const SignatureRoot = React.forwardRef<HTMLDivElement, SignatureRootProps
       return null
     }, [mode, uploadedFiles, handleSignatureChange, onBeforeSave, onSave])
 
+    const accept = React.useCallback(async (): Promise<string | null> => {
+      // First save the signature
+      const dataUrl = await save()
+      
+      if (dataUrl) {
+        // Mark as accepted
+        setIsAccepted(true)
+        
+        // Call onAccept callback
+        onAccept?.(dataUrl)
+        
+        return dataUrl
+      }
+      
+      return null
+    }, [save, onAccept])
+
+    // Expose methods via ref
+    React.useImperativeHandle(ref, () => ({
+      clear,
+      save,
+      accept,
+      isEmpty,
+      undo,
+      redo,
+    }), [clear, save, accept, isEmpty, undo, redo])
+
     const contextValue = React.useMemo(
       () => ({
         mode,
@@ -306,9 +366,13 @@ export const SignatureRoot = React.forwardRef<HTMLDivElement, SignatureRootProps
         undo,
         redo,
         save,
+        accept,
         isEmpty,
         canUndo,
         canRedo,
+        isAccepted,
+        showAcceptButton,
+        acceptButtonLabel,
         maxFiles,
         maxFileSize,
         acceptedFormats,
@@ -331,13 +395,13 @@ export const SignatureRoot = React.forwardRef<HTMLDivElement, SignatureRootProps
         undo,
         redo,
         save,
+        accept,
         isEmpty,
         canUndo,
         canRedo,
-        clear,
-        undo,
-        save,
-        isEmpty,
+        isAccepted,
+        showAcceptButton,
+        acceptButtonLabel,
         maxFiles,
         maxFileSize,
         acceptedFormats,
@@ -351,7 +415,6 @@ export const SignatureRoot = React.forwardRef<HTMLDivElement, SignatureRootProps
     return (
       <SignatureContextProvider value={contextValue}>
         <div
-          ref={ref}
           className={cn(
             "flex flex-col w-full rounded-lg border border-border bg-background",
             disabled && "opacity-50 pointer-events-none",

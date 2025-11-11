@@ -3,7 +3,7 @@
 import * as React from "react"
 import { cn } from "../../../utils/cn"
 import { useSignatureContext } from "./signature-context"
-import { Trash2, Undo2, Download, Palette, Redo2 } from "lucide-react"
+import { Trash2, Undo2, Download, Palette, Redo2, Check } from "lucide-react"
 import { Button } from "../../ui/Button"
 import { Input } from "../../ui/Input"
 import {
@@ -96,9 +96,13 @@ export const SignatureToolbar = React.forwardRef<HTMLDivElement, SignatureToolba
       undo,
       redo,
       save,
+      accept,
       isEmpty,
       canUndo,
       canRedo,
+      isAccepted,
+      showAcceptButton,
+      acceptButtonLabel,
       disabled,
     } = useSignatureContext()
 
@@ -157,11 +161,6 @@ export const SignatureToolbar = React.forwardRef<HTMLDivElement, SignatureToolba
       if (format === 'svg') {
         URL.revokeObjectURL(downloadUrl)
       }
-    }
-
-    // Don't render toolbar in upload mode
-    if (mode === "upload") {
-      return null
     }
 
     return (
@@ -316,7 +315,7 @@ export const SignatureToolbar = React.forwardRef<HTMLDivElement, SignatureToolba
             </>
           )}
 
-          {showClear && (
+          {mode === "draw" && showClear && (
             <Button
               type="button"
               variant="outline"
@@ -330,7 +329,23 @@ export const SignatureToolbar = React.forwardRef<HTMLDivElement, SignatureToolba
             </Button>
           )}
 
-          {showDownload && (
+          {showAcceptButton && (
+            <Button
+              type="button"
+              variant={isAccepted ? "default" : "outline"}
+              size="sm"
+              onClick={accept}
+              disabled={disabled || isEmpty() || isAccepted}
+              aria-label="Accept signature"
+              title={isAccepted ? "Signature accepted" : acceptButtonLabel}
+              className={isAccepted ? "bg-green-600 hover:bg-green-700" : ""}
+            >
+              <Check className="w-4 h-4 mr-1" />
+              {isAccepted ? "Accepted" : acceptButtonLabel}
+            </Button>
+          )}
+
+          {mode === "draw" && showDownload && (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button

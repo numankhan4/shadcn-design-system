@@ -41,9 +41,13 @@ interface SignatureContextType {
   undo: () => void
   redo: () => void
   save: () => Promise<string | null>
+  accept: () => Promise<string | null>
   isEmpty: () => boolean
   canUndo: () => boolean
   canRedo: () => boolean
+  isAccepted: boolean
+  showAcceptButton: boolean
+  acceptButtonLabel: string
   
   // Configuration
   maxFiles: number
