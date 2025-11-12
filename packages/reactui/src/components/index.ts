@@ -1,13 +1,13 @@
 // Core UI Components
-export { Calendar, CalendarDayButton } from './ui/calendar';
-export { Button} from './ui/Button';
+export * from './ui/calendar';
+export * from './ui/Button';
 export * from './ui/Dialog';
-export { Input } from './ui/Input';
+export * from './ui/Input';
 export * from './ui/label';
 export * from './ui/select';
-export { Switch } from './ui/switch';
+export * from './ui/switch';
 export * from './ui/textarea';
-export {InputOTP, InputOTPGroup, InputOTPSlot, InputOTPSeparator} from './ui/input-otp';
+export * from './ui/input-otp';
 
 // Layout & Display
 export * from './ui/accordion';
@@ -37,7 +37,6 @@ export * from './ui/radio-group';
 export * from './ui/slider';
 export * from './ui/toggle';
 export * from './ui/toggle-group';
-export * from './ui/radio-group';
 
 // Navigation & Interaction
 export * from './ui/breadcrumb';
@@ -47,8 +46,27 @@ export * from './ui/dropdown-menu';
 export * from './ui/menubar';
 export * from './ui/popover';
 export * from './ui/pagination';
-export * from './ui/tabs';
+export * from './ui/sidebar';
+
+// Additional UI Components
+export * from './ui/button-group';
+export * from './ui/carousel';
+export * from './ui/chart';
+export * from './ui/drawer';
+export * from './ui/empty';
+export * from './ui/input-group';
+export * from './ui/item';
+export * from './ui/kbd';
+export * from './ui/navigation-menu';
+export * from './ui/resizable';
+export * from './ui/sheet';
+export * from './ui/sortable';
+export * from './ui/sonner';
+
+// Theme Components
+export * from './theme/ThemeSwitcher';
 
 // Extended Components
 export * from './extended';
+// Custom Components
 export * from './custom';
