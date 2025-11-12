@@ -37,6 +37,7 @@ const badgeColors = {
 
 const meta: Meta<AvatarPlaygroundProps> = {
   title: 'Components/Basic/Avatar',
+  component: Avatar,
   parameters: {
     layout: 'centered',
     docs: {
@@ -119,10 +120,10 @@ const meta: Meta<AvatarPlaygroundProps> = {
 };
 
 export default meta;
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<AvatarPlaygroundProps>;
 
 export const Playground: Story = {
-  render: (args) => {
+  render: (args: AvatarPlaygroundProps) => {
     const [loadingStatus, setLoadingStatus] = useState<'idle' | 'loading' | 'loaded' | 'error'>('idle');
     
     return (
