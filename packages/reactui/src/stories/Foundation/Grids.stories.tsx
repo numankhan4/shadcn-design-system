@@ -98,6 +98,10 @@ const specs: BreakpointSpec[] = [
 const meta: Meta = {
     title: "Foundation/Grids",
     parameters: {
+        layout: 'fullscreen',
+        viewport: {
+            defaultViewport: 'responsive'
+        },
         docs: {
             description: {
                 component: `
@@ -150,6 +154,12 @@ Each live example below shows:
 
 Below are interactive visual examples for each breakpoint spec.
                 `
+            },
+            canvas: {
+                style: {
+                    width: '100%',
+                    maxWidth: '100%'
+                }
             }
         }
     }
