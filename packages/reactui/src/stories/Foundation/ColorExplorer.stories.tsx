@@ -498,7 +498,8 @@ const ColorExplorer: React.FC = () => {
                             >
                                 <option value="light">Light</option>
                                 <option value="dark">Dark</option>
-                                <option value="high-contrast">High Contrast</option>
+                                <option value="highContrast">High Contrast</option>
+                                <option value="highContrastDark">High Contrast Dark</option>
                             </select>
                         </div>
                     )}
@@ -658,7 +659,23 @@ const ColorExplorer: React.FC = () => {
                                                     color: '#64748b',
                                                     wordBreak: 'break-all'
                                                 }}>
-                                                    {value}
+                                                    {(() => {
+                                                        switch (copyFormat) {
+                                                            case 'var':
+                                                                return `var(${name})`;
+                                                            case 'className':
+                                                                return getClassName(name);
+                                                            case 'hex':
+                                                                return convertColor(String(value), 'hex');
+                                                            case 'rgb':
+                                                                return convertColor(String(value), 'rgb');
+                                                            case 'hsl':
+                                                                return convertColor(String(value), 'hsl');
+                                                            case 'oklch':
+                                                            default:
+                                                                return value;
+                                                        }
+                                                    })()}
                                                 </div>
                                             </div>
                                         </div>
