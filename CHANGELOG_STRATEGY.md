@@ -30,10 +30,11 @@ i2c-dsm-monorepo/
 ```
 
 ### Linked Packages
-⚠️ **Important**: `@c4/design-tokens` and `@c4/reactui` are **linked** in changesets config:
-- They must be versioned together
-- A change in one triggers a release of both
-- This ensures compatibility
+⚠️ **UPDATED (Nov 7, 2025)**: `@c4/design-tokens` and `@c4/reactui` are **NO LONGER LINKED**:
+- They are now versioned **independently**
+- Each can have its own release cycle
+- Changes in one don't automatically bump the other
+- This allows for more flexible release management
 
 ---
 
@@ -68,22 +69,25 @@ pnpm changeset
      ◯ demo
    ```
    - ✅ Select the packages that changed
-   - Since `design-tokens` and `reactui` are linked, changing one auto-selects both
+   - Packages are now **independent** (no auto-selection)
 
-2. **Choose the bump type:**
+2. **Choose the bump type (New Format - Independent Packages):**
    ```
-   ? What kind of change is this for @c4/design-tokens? (Use arrow keys)
-   ❯ patch (0.1.1)
-     minor (0.2.0)
-     major (1.0.0)
+   ? Which packages should have a major bump? (Press <space> to select)
+   ❯ ◯ @c4/reactui
+
+   ? Which packages should have a minor bump? (Press <space> to select)
+   ❯ ◯ @c4/reactui
+   
+   ? Which packages should have a patch bump? (Press <space> to select)
+   ❯ ◯ @c4/reactui
    ```
-   - **patch**: Bug fixes, internal changes (0.1.1)
-   - **minor**: New features, backwards compatible (0.2.0)
-   - **major**: Breaking changes (1.0.0)
+   - Select packages for **MAJOR** bump (breaking changes only)
+   - Select packages for **MINOR** bump (new features)
+   - Select packages for **PATCH** bump (bug fixes)
+   - Select only ONE bump type per package
 
-3. **Repeat for each linked package**
-
-4. **Write the change summary:**
+3. **Write the change summary:**
    ```
    ? Write a summary for this change (this will be in the changelogs)
    ✔ Added new Button component with icon support
@@ -644,18 +648,18 @@ pnpm changeset:publish
 
 ## 📊 Part 10: Current Package Status
 
-### Linked Packages (Always Release Together)
-
-```
-@c4/design-tokens v0.1.0 ✅
-@c4/reactui v0.1.0 ✅
-```
-
-- **Why linked?** ReactUI depends on design tokens
-- **Implication:** Any change bumps both versions
-- **Next release:** Both will be v0.2.0
-
 ### Independent Packages (Release Separately)
+
+```
+@c4/design-tokens v0.1.0 ✅ (Independent)
+@c4/reactui v0.1.0 ✅ (Independent)
+```
+
+- **Status**: Both packages now have **independent versioning**
+- **Implication**: Each can be released on its own schedule
+- **Next release**: Can be different versions for each package
+
+### Other Packages (Release Separately)
 
 ```
 @c4/icons - Ready when needed
