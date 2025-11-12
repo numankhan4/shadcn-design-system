@@ -70,7 +70,8 @@
     "explorer:lucide": "npx http-server -p 5501 -o src/lucide-icon/explorer/lucide-explorer.html",
     "test": "vitest",
     "lint": "eslint \"src/**/*.{js,ts,tsx}\"",
-    "type-check": "tsc --noEmit"
+    "type-check": "tsc --noEmit",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@c4/design-tokens": "workspace:*",
