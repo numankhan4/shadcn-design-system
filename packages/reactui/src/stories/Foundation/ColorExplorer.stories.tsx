@@ -1,5 +1,7 @@
-import React, { useState, useEffect, useMemo } from "react";
-import type { Meta, StoryObj } from "@storybook/react";
+import React, { useState, useEffect, useMemo } from 'react';
+import type { Meta, StoryObj } from '@storybook/react';
+import themeVariables from '@c4/design-tokens/theme-variables.json';
+import primitives from '@c4/design-tokens/primitives.json';
 
 // -----------------------------------------------------------------------------
 // Color Conversion Utilities
@@ -152,30 +154,10 @@ const ColorExplorer: React.FC = () => {
 
     // Load color data
     useEffect(() => {
-        const loadColors = async () => {
-            try {
-                // Load theme colors
-                const themeResponse = await fetch('/node_modules/@c4/design-tokens/dist/theme-variables.json');
-                if (themeResponse.ok) {
-                    const themeData = await themeResponse.json();
-                    setThemeColors(themeData);
-                }
-
-                // Load primitive colors
-                const primitiveResponse = await fetch('/node_modules/@c4/design-tokens/dist/primitives.json');
-                if (primitiveResponse.ok) {
-                    const primitiveData = await primitiveResponse.json();
-                    setPrimitiveColors(primitiveData);
-                }
-
-                setLoading(false);
-            } catch (error) {
-                console.error('Error loading colors:', error);
-                setLoading(false);
-            }
-        };
-
-        loadColors();
+        // Load from imported JSON modules directly
+        setThemeColors(themeVariables);
+        setPrimitiveColors(primitives);
+        setLoading(false);
     }, []);
 
     // Extract group key from variable name
