@@ -130,6 +130,12 @@ import {
   TableRow,
   TableCell,
   TableCaption,
+  FABRoot,
+  FABTrigger,
+  FABMenu,
+  FABItem,
+  FABLabel,
+  FABBadge,
 } from '@c4/reactui';
 
 
@@ -2315,6 +2321,132 @@ const componentData: ComponentInfo[] = [
       }
     ]
   },
+  // {
+  //   name: 'FAB',
+  //   category: 'Navigation',
+  //   description: 'Floating Action Button with menu, badges, and animations',
+  //   component: FABRoot,
+  //   examples: [
+  //     {
+  //       name: 'Basic FAB',
+  //       props: {},
+  //       children: (
+  //         <FABRoot position="bottom-right">
+  //           <FABTrigger icon="Plus" ariaLabel="Actions" />
+  //         </FABRoot>
+  //       )
+  //     },
+  //     {
+  //       name: 'FAB with Badge',
+  //       props: {},
+  //       children: (
+  //         <FABRoot position="bottom-right">
+  //           <FABTrigger icon="MessageSquare" ariaLabel="Messages">
+  //             <FABBadge count={5} />
+  //           </FABTrigger>
+  //         </FABRoot>
+  //       )
+  //     },
+  //     {
+  //       name: 'FAB with Menu',
+  //       props: {},
+  //       children: (
+  //         <FABRoot position="bottom-right">
+  //           <FABTrigger icon="Plus" ariaLabel="Actions" />
+  //           <FABMenu>
+  //             <FABItem id="edit" label="Edit" icon="Edit">
+  //               <FABLabel>Edit</FABLabel>
+  //             </FABItem>
+  //             <FABItem id="share" label="Share" icon="Share2">
+  //               <FABLabel>Share</FABLabel>
+  //             </FABItem>
+  //             <FABItem id="delete" label="Delete" icon="Trash2" variant="destructive">
+  //               <FABLabel>Delete</FABLabel>
+  //             </FABItem>
+  //           </FABMenu>
+  //         </FABRoot>
+  //       )
+  //     },
+  //     {
+  //       name: 'Different Variants',
+  //       props: {},
+  //       children: (
+  //         <div className="flex gap-4 flex-wrap">
+  //           <FABRoot position="bottom-right" variant="primary">
+  //             <FABTrigger icon="Plus" />
+  //           </FABRoot>
+  //           <FABRoot position="bottom-right" variant="secondary">
+  //             <FABTrigger icon="Plus" />
+  //           </FABRoot>
+  //           <FABRoot position="bottom-right" variant="success">
+  //             <FABTrigger icon="Check" />
+  //           </FABRoot>
+  //           <FABRoot position="bottom-right" variant="destructive">
+  //             <FABTrigger icon="Trash2" />
+  //           </FABRoot>
+  //         </div>
+  //       )
+  //     },
+  //     {
+  //       name: 'Different Sizes',
+  //       props: {},
+  //       children: (
+  //         <div className="flex gap-4 items-center">
+  //           <FABRoot position="bottom-right" size="sm">
+  //             <FABTrigger icon="Plus" />
+  //           </FABRoot>
+  //           <FABRoot position="bottom-right" size="md">
+  //             <FABTrigger icon="Plus" />
+  //           </FABRoot>
+  //           <FABRoot position="bottom-right" size="lg">
+  //             <FABTrigger icon="Plus" />
+  //           </FABRoot>
+  //           <FABRoot position="bottom-right" size="xl">
+  //             <FABTrigger icon="Plus" />
+  //           </FABRoot>
+  //         </div>
+  //       )
+  //     },
+  //     {
+  //       name: 'Menu Directions',
+  //       props: {},
+  //       children: (
+  //         <div className="grid grid-cols-2 gap-8 w-full max-w-2xl">
+  //           <FABRoot position="bottom-right" menuDirection="up">
+  //             <FABTrigger icon="ChevronUp" ariaLabel="Up" />
+  //             <FABMenu>
+  //               <FABItem id="1" label="Edit" icon="Edit"><FABLabel>Edit</FABLabel></FABItem>
+  //               <FABItem id="2" label="Share" icon="Share2"><FABLabel>Share</FABLabel></FABItem>
+  //               <FABItem id="3" label="Archive" icon="Archive"><FABLabel>Archive</FABLabel></FABItem>
+  //             </FABMenu>
+  //           </FABRoot>
+  //           <FABRoot position="bottom-left" menuDirection="right">
+  //             <FABTrigger icon="ChevronRight" ariaLabel="Right" />
+  //             <FABMenu>
+  //               <FABItem id="1" label="Edit" icon="Edit"><FABLabel>Edit</FABLabel></FABItem>
+  //               <FABItem id="2" label="Share" icon="Share2"><FABLabel>Share</FABLabel></FABItem>
+  //               <FABItem id="3" label="Archive" icon="Archive"><FABLabel>Archive</FABLabel></FABItem>
+  //             </FABMenu>
+  //           </FABRoot>
+  //         </div>
+  //       )
+  //     },
+  //     {
+  //       name: 'With Animation',
+  //       props: {},
+  //       children: (
+  //         <FABRoot position="bottom-right">
+  //           <FABTrigger icon="Sparkles" ariaLabel="Animated menu" />
+  //           <FABMenu animation="scale" staggerDelay={50}>
+  //             <FABItem id="1" label="New Post" icon="FileText"><FABLabel>New Post</FABLabel></FABItem>
+  //             <FABItem id="2" label="Upload" icon="Upload"><FABLabel>Upload</FABLabel></FABItem>
+  //             <FABItem id="3" label="Settings" icon="Settings"><FABLabel>Settings</FABLabel></FABItem>
+  //           </FABMenu>
+  //         </FABRoot>
+  //       )
+  //     }
+  //   ]
+  // },
 ];
 
 export function ComponentBrowser() {
