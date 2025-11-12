@@ -109,7 +109,12 @@ export const PasswordEX = createExtendedComponent<
 >({
     baseComponent: BaseInput,
     mergedVariants: inputPasswordVariants,
-    render: ({label, showStrength = true, error, className, ...props}, ref) => {
+    render: (
+        componentProps: React.ComponentPropsWithoutRef<typeof BaseInput> & InputPasswordProps,
+        ref
+    ) => {
+    const {label, showStrength = true, error, className: classNameProp, ...props} = componentProps;
+    const normalizedClassName = typeof classNameProp === "string" ? classNameProp : undefined;
         const Inner = React.forwardRef<HTMLInputElement>((_, innerRef) => {
             const id = React.useId();
             const [password, setPassword] = React.useState("");
@@ -146,12 +151,14 @@ export const PasswordEX = createExtendedComponent<
                             ref={innerRef}
                             type={isVisible ? "text" : "password"}
                             value={password}
-                            onChange={(e) => setPassword(e.target.value)}
+                            onChange={(event: React.ChangeEvent<HTMLInputElement>) =>
+                                setPassword(event.target.value)
+                            }
                             className={cn(
                                 "pe-9",
                                 inputPasswordVariants(),
                                 hasError && "border-destructive",
-                                className
+                                normalizedClassName
                             )}
                             data-error={hasError}
                             aria-invalid={hasError || undefined}

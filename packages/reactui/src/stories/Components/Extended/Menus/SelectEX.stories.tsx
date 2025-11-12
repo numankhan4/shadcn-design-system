@@ -15,7 +15,7 @@ import {
     SelectContent,
     SelectItem,
 } from "../../../../components/ui/select";
-import {Label} from "../../../../components";
+import {Label} from "../../../../components/ui/label";
 
 // ============================================================================
 // Meta

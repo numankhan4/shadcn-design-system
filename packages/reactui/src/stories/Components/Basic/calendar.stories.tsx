@@ -46,18 +46,25 @@ const createActionLogger = (actionName: string) => {
         }
 
         // Also log to Actions panel if available (for Storybook addon-actions)
-        if (typeof window !== 'undefined' && (window as StorybookWindow).__STORYBOOK_ADDON_ACTIONS_RECEIVED__) {
-            (window as StorybookWindow).__STORYBOOK_ADDON_ACTIONS_RECEIVED__({
-                id: actionName,
-                count: 1,
-                data: {name: actionName, args}
-            });
+        if (typeof window !== 'undefined') {
+            const storybookWindow = window as StorybookWindow;
+            const storybookAction = storybookWindow.__STORYBOOK_ADDON_ACTIONS_RECEIVED__;
+
+            if (storybookAction) {
+                storybookAction({
+                    id: actionName,
+                    count: 1,
+                    data: {name: actionName, args}
+                });
+            }
         }
     };
 };
 import {Label} from "../../../components/ui/label";
 import {Select, SelectContent, SelectItem, SelectTrigger, SelectValue} from "../../../components/ui/select";
-import {Button, Input, Popover, PopoverContent, PopoverTrigger} from "../../../components";
+import {Button} from "../../../components/ui/Button";
+import {Input} from "../../../components/ui/Input";
+import {Popover, PopoverContent, PopoverTrigger} from "../../../components/ui/popover";
 import {buttonVariants} from "../../../components/ui/Button";
 import {
     Form,
@@ -860,7 +867,7 @@ export const CaptionLayoutVariations: Story = {
                     buttonVariant={args.buttonVariant}
                     defaultMonth={date}
                     selected={date}
-                    onSelect={(value) => {
+                    onSelect={(value: Date | undefined) => {
                         args.onSelect?.(value);
                         setDate(value);
                     }}
@@ -1026,7 +1033,7 @@ export const MonthAndYearSelector: Story = {
                     buttonVariant={args.buttonVariant}
                     defaultMonth={date}
                     selected={date}
-                    onSelect={(value) => {
+                    onSelect={(value: Date | undefined) => {
                         args.onSelect?.(value);
                         setDate(value);
                     }}
@@ -1103,7 +1110,7 @@ export const DateOfBirthPicker: Story = {
                             buttonVariant={args.buttonVariant}
                             selected={date}
                             captionLayout={args.captionLayout}
-                            onSelect={(value) => {
+                            onSelect={(value: Date | undefined) => {
                                 args.onSelect?.(value);
                                 setDate(value);
                                 setOpen(false);
@@ -1245,7 +1252,7 @@ export const NaturalLanguagePicker: Story = {
                                 captionLayout={args.captionLayout}
                                 month={month}
                                 onMonthChange={setMonth}
-                                onSelect={(value) => {
+                                onSelect={(value: Date | undefined) => {
                                     args.onSelect?.(value);
                                     setDate(value);
                                     setValue(formatDate(value));
