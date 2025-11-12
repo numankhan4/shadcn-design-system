@@ -62,8 +62,8 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 
-function AccordionNested({ args }) {
-    const [openSections, setOpenSections] = useState<{ [key: string]: boolean }>({})
+function AccordionNested({ args }: { args?: Partial<AccordionStoryProps> }) {
+    const [openSections, setOpenSections] = useState<Record<string, boolean>>({})
     const toggleSection = (section: string) => {
         setOpenSections(prev => ({ ...prev, [section]: !prev[section] }))
     }
