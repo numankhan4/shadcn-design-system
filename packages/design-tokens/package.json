@@ -38,6 +38,7 @@
     "watch:enhanced": "chokidar \"src/**/*\" -c \"npm run build\"",
     "dev": "npm run watch:enhanced",
     "clean": "rm -rf dist",
+    "typecheck": "tsc --noEmit",
     "colors-explorer": "node explorer/server.js"
   },
   "devDependencies": {

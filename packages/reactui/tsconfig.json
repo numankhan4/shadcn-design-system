@@ -1,16 +1,18 @@
 {
   "compilerOptions": {
-  "target": "ES2017",
-  "module": "esnext",
+    "target": "ES2017",
+    "module": "esnext",
     "lib": ["DOM", "DOM.Iterable", "ESNext"],
     "allowJs": false,
     "skipLibCheck": true,
     "esModuleInterop": true,
     "allowSyntheticDefaultImports": true,
-    "strict": false,
-    "noImplicitAny": false,
+    "strict": true,
+    "noImplicitAny": true,
+    "strictNullChecks": true,
+    "strictBindCallApply": true,
     "forceConsistentCasingInFileNames": true,
-  "moduleResolution": "bundler",
+    "moduleResolution": "bundler",
     "resolveJsonModule": true,
     "isolatedModules": true,
     "noEmit": false,
@@ -19,7 +21,7 @@
     "declaration": true,
     "baseUrl": ".",
     "typeRoots": ["./node_modules/@types", "../../node_modules/@types"],
-  "types": ["react", "react-dom", "node"]
+    "types": ["react", "react-dom", "node"]
   },
   "include": ["src/**/*", "src/types/react.d.ts"],
   "exclude": ["node_modules", "dist"]

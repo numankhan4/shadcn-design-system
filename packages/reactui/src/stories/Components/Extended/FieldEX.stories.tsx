@@ -15,16 +15,11 @@ import {
     FieldSeparator,
     FieldSet
 } from "../../../components/ui/field";
-import {
-    Button,
-    Checkbox,
-    Input,
-    Select,
-    SelectContent,
-    SelectItem,
-    SelectTrigger,
-    SelectValue, Textarea
-} from "../../../components";
+import {Button} from "../../../components/ui/Button";
+import {Checkbox} from "../../../components/ui/checkbox";
+import {Input} from "../../../components/ui/Input";
+import {Select, SelectContent, SelectItem, SelectTrigger, SelectValue} from "../../../components/ui/select";
+import {Textarea} from "../../../components/ui/textarea";
 import {FieldEX} from "../../../components/extended/FieldEX";
 
 // ============================================================================
