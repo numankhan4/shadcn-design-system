@@ -364,7 +364,7 @@ const ColorExplorer: React.FC = () => {
                     }
                 }
             `}</style>
-            <div style={{ minHeight: '100vh', backgroundColor: '#f8fafc' }}>
+            <div style={{ minHeight: '100vh', width: '100vw', backgroundColor: '#f8fafc' }}>
                 {/* Header */}
                 {/*<header style={{
                     background: 'linear-gradient(135deg, #1434cb 0%, #0d24a3 100%)',
@@ -717,6 +717,9 @@ const meta: Meta = {
     title: "Foundation/Color Explorer",
     parameters: {
         layout: 'fullscreen',
+        viewport: {
+            defaultViewport: 'responsive'
+        },
         docs: {
             description: {
                 component: `
@@ -729,6 +732,12 @@ Interactive exploration of the design system color palette with support for:
 - Multiple copy formats (CSS Variable, Class Name, HEX, RGB, HSL, OKLCH)
 - Color grouping and organization
                 `
+            },
+            canvas: {
+                style: {
+                    width: '100%',
+                    maxWidth: '100%'
+                }
             }
         }
     }
@@ -741,4 +750,3 @@ type Story = StoryObj;
 export const Default: Story = {
     render: () => <ColorExplorer />,
 };
-

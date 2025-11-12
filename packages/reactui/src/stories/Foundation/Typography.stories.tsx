@@ -4,6 +4,10 @@ import type { Meta, StoryObj } from "@storybook/react";
 const meta: Meta = {
         title: "Foundation/Typography",
         parameters: {
+                layout: 'fullscreen',
+                viewport: {
+                        defaultViewport: 'responsive'
+                },
                 docs: {
                         description: {
                                 component: `
@@ -124,6 +128,12 @@ Existing components using \`font-sans\` will automatically adopt new overrides s
 This ensures Storybook and your application remain aligned while giving maximum flexibility for brand customization.
                                 `,
                         },
+                        canvas: {
+                                style: {
+                                        width: '100%',
+                                        maxWidth: '100%'
+                                }
+                        }
                 },
         },
 };
