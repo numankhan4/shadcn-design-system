@@ -21,6 +21,7 @@
     "dev:ts": "tsc --watch",
     "dev:css": "npx postcss ./src/index.css -o ./dist/index.css --watch",
     "dev:css-only": "npx postcss ./src/index.css -o ./dist/index.css --watch",
+    "typecheck": "tsc --noEmit",
     "dev:tokens": "cd ../design-tokens && npm run watch:enhanced",
     "dev:storybook": "concurrently \"npm run dev:tokens\" \"npm run dev\" \"npm run storybook\" --names \"🎨,📦,📚\" --prefix-colors \"magenta,blue,cyan\"",
     "lint": "eslint src --ext .ts,.tsx",
