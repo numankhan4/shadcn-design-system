@@ -830,6 +830,39 @@
             }
         }
 
+        // Update all color values based on current format
+        function updateAllColorValues() {
+            const allColorCards = document.querySelectorAll('.color-card');
+            allColorCards.forEach(card => {
+                const colorValueEl = card.querySelector('.color-value');
+                const originalValue = card.dataset.originalValue;
+                const varName = card.dataset.varName;
+                
+                if (!colorValueEl || !originalValue) return;
+                
+                // Update the displayed value based on format
+                let displayValue;
+                switch(copyFormat) {
+                    case 'var':
+                        displayValue = varName;
+                        break;
+                    case 'className':
+                        displayValue = getClassName(varName);
+                        break;
+                    case 'hex':
+                    case 'rgb':
+                    case 'hsl':
+                    case 'oklch':
+                        displayValue = convertColor(originalValue, copyFormat);
+                        break;
+                    default:
+                        displayValue = originalValue;
+                }
+                
+                colorValueEl.textContent = displayValue;
+            });
+        }
+
         // Create group separator
         function createGroupSeparator(title, groupName, isSpacing) {
             const separator = document.createElement('div');
@@ -875,6 +908,8 @@
             select.value = copyFormat;
             select.addEventListener('change', (e) => {
                 copyFormat = e.target.value;
+                // Update all color values in the current view
+                updateAllColorValues();
             });
 
             formatSelector.appendChild(label);
@@ -961,6 +996,10 @@
         function createColorCard(name, value, isSpacing = false) {
             const card = document.createElement('div');
             card.className = 'color-card';
+            // Store original value and variable name as data attributes
+            card.dataset.originalValue = value;
+            card.dataset.varName = name;
+            
             card.onclick = () => {
                 let textToCopy;
                 switch(copyFormat) {
@@ -1015,7 +1054,26 @@
 
             const colorValue = document.createElement('div');
             colorValue.className = 'color-value';
-            colorValue.textContent = value;
+            
+            // Display value based on current format
+            let displayValue;
+            switch(copyFormat) {
+                case 'var':
+                    displayValue = name;
+                    break;
+                case 'className':
+                    displayValue = getClassName(name);
+                    break;
+                case 'hex':
+                case 'rgb':
+                case 'hsl':
+                case 'oklch':
+                    displayValue = convertColor(value, copyFormat);
+                    break;
+                default:
+                    displayValue = value;
+            }
+            colorValue.textContent = displayValue;
 
             info.appendChild(colorName);
             info.appendChild(colorValue);
