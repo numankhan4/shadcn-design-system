@@ -1,0 +1,288 @@
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "style": "new-york",
+  "rsc": true,
+  "tsx": true,
+  "tailwind": {
+    "config": "",
+    "css": "",
+    "baseColor": "zinc",
+    "cssVariables": true,
+    "prefix": ""
+  },
+  "aliases": {
+    "components": "@/components",
+    "lib": "@/lib",
+    "utils": "@/lib/utils"
+  },
+  "components": {
+    "avatar-extended": {
+      "name": "avatar-extended",
+      "description": "Enhanced avatar with labels, info, size/shape variants",
+      "type": "components:ui",
+      "dependencies": [
+        "@c4/reactui"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "name": "avatar-extended.tsx",
+          "content": "import * as React from 'react';\r\nimport { Avatar, AvatarImage, AvatarFallback } from '@c4/reactui';\r\n\r\n// Simple class name utility for self-contained component\r\nfunction cn(...classes: (string | boolean | null | undefined)[]): string {\r\n  return classes.filter(Boolean).join(' ');\r\n}\r\n\r\nexport interface AvatarExtendedProps {\r\n  /** Image source URL */\r\n  src?: string;\r\n  /** Alt text for the image */\r\n  alt?: string;\r\n  /** Fallback text (usually initials) */\r\n  fallback?: string;\r\n  /** Label text displayed next to avatar (usually name) */\r\n  label?: string;\r\n  /** Info text displayed below label (usually email or subtitle) */\r\n  info?: string;\r\n  /** Size variant */\r\n  size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl';\r\n  /** Shape variant */\r\n  variant?: 'default' | 'square' | 'rounded';\r\n  /** Error message to display below the component */\r\n  error?: string;\r\n  className?: string;\r\n}\r\n\r\nconst sizeClasses = {\r\n  xs: 'size-6',\r\n  sm: 'size-8', \r\n  md: 'size-10',\r\n  lg: 'size-12',\r\n  xl: 'size-16',\r\n  '2xl': 'size-20',\r\n};\r\n\r\nconst shapeClasses = {\r\n  default: 'rounded-full',\r\n  square: 'rounded-none',\r\n  rounded: 'rounded-lg',\r\n};\r\n\r\nconst labelSizeClasses = {\r\n  xs: 'text-xs',\r\n  sm: 'text-sm',\r\n  md: 'text-base',\r\n  lg: 'text-lg',\r\n  xl: 'text-xl',\r\n  '2xl': 'text-2xl',\r\n};\r\n\r\nconst infoSizeClasses = {\r\n  xs: 'text-[0.65rem]',\r\n  sm: 'text-xs',\r\n  md: 'text-sm',\r\n  lg: 'text-base',\r\n  xl: 'text-lg',\r\n  '2xl': 'text-xl',\r\n};\r\n\r\nconst fallbackSizeClasses = {\r\n  xs: 'text-[0.65rem]',\r\n  sm: 'text-xs',\r\n  md: 'text-sm',\r\n  lg: 'text-base',\r\n  xl: 'text-lg',\r\n  '2xl': 'text-xl',\r\n};\r\n\r\nexport const AvatarExtended: React.FC<AvatarExtendedProps> = (props) => {\r\n  const {\r\n    src,\r\n    alt,\r\n    fallback,\r\n    label,\r\n    info,\r\n    size = 'md',\r\n    variant = 'default',\r\n    error,\r\n    className,\r\n  } = props;\r\n  const hasError = Boolean(error);\r\n  const hasText = Boolean(label || info);\r\n\r\n  const getFallback = () => {\r\n    if (fallback) return fallback;\r\n\r\n    if (label) {\r\n      const words = label.trim().split(' ');\r\n      const initials = words\r\n        .slice(0, 2)\r\n        .map(word => word.charAt(0).toUpperCase())\r\n        .join('');\r\n      return initials || '?';\r\n    }\r\n\r\n    return 'CN';\r\n  };\r\n\r\n  return (\r\n    <div className=\"flex w-full gap-3 items-center min-w-0\">\r\n      <Avatar\r\n        data-error={hasError}\r\n        aria-invalid={hasError ? true : undefined}\r\n        aria-describedby={hasError ? 'avatar-error' : undefined}\r\n        className={cn(\r\n          sizeClasses[size],\r\n          shapeClasses[variant],\r\n          hasError && 'border border-destructive',\r\n          className\r\n        )}\r\n      >\r\n        {src ? (\r\n          <AvatarImage src={src} alt={alt} />\r\n        ) : (\r\n          <AvatarFallback className={cn(fallbackSizeClasses[size])}>\r\n            {getFallback()}\r\n          </AvatarFallback>\r\n        )}\r\n      </Avatar>\r\n\r\n      {hasText && (\r\n        <div className=\"flex flex-col gap-0.5 min-w-0\">\r\n          {label && (\r\n            <div\r\n              data-slot=\"avatar-label\"\r\n              className={cn('font-medium leading-tight truncate', labelSizeClasses[size])}\r\n            >\r\n              {label}\r\n            </div>\r\n          )}\r\n          {info && (\r\n            <div\r\n              data-slot=\"avatar-info\"\r\n              className={cn('text-muted-foreground leading-tight truncate', infoSizeClasses[size])}\r\n            >\r\n              {info}\r\n            </div>\r\n          )}\r\n        </div>\r\n      )}\r\n\r\n      {hasError && (\r\n        <p\r\n          id=\"avatar-error\"\r\n          className=\"text-destructive text-sm mt-1\"\r\n          data-slot=\"avatar-error\"\r\n          role=\"alert\"\r\n          aria-live=\"polite\"\r\n        >\r\n          {error}\r\n        </p>\r\n      )}\r\n    </div>\r\n  );\r\n};\r\n\r\n// Usage Examples:\r\n// <AvatarExtended src=\"https://github.com/shadcn.png\" alt=\"@shadcn\" />\r\n// <AvatarExtended fallback=\"CN\" label=\"Connor Name\" info=\"connor@example.com\" />\r\n// <AvatarExtended label=\"John Doe\" info=\"john@example.com\" size=\"lg\" variant=\"rounded\" />"
+        }
+      ],
+      "tailwind": {
+        "config": {
+          "theme": {
+            "extend": {}
+          }
+        }
+      },
+      "cssVars": {},
+      "meta": {
+        "importMap": {
+          "@c4/reactui": [
+            "Avatar",
+            "AvatarImage",
+            "AvatarFallback"
+          ]
+        }
+      }
+    },
+    "button-async": {
+      "name": "button-async",
+      "description": "Async button with loading, success, error states",
+      "type": "components:ui",
+      "dependencies": [
+        "@c4/reactui",
+        "@c4/shad-icons"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "name": "button-async.tsx",
+          "content": "import * as React from 'react';\r\nimport { useState, useCallback } from 'react';\r\nimport { Button } from '@c4/reactui';\r\nimport { Loader2, Check, X } from '@c4/shad-icons';\r\n\r\n// Simple class name utility for self-contained component\r\nfunction cn(...classes: (string | boolean | null | undefined)[]): string {\r\n  return classes.filter(Boolean).join(' ');\r\n}\r\n\r\nexport type ButtonState = \"idle\" | \"loading\" | \"success\" | \"error\";\r\n\r\nexport interface ButtonAsyncProps \r\n  extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'onError'> {\r\n  /** Async onClick handler - returns Promise */\r\n  onClickAsync?: (event: React.MouseEvent<HTMLButtonElement>) => Promise<void>;\r\n  /** Callback when async operation succeeds */\r\n  onSuccess?: (data?: unknown) => void;\r\n  /** Callback when async operation fails */\r\n  onError?: (error: Error) => void;\r\n  /** Loading state text (default: \"Loading...\") */\r\n  loadingText?: React.ReactNode;\r\n  /** Success state text */\r\n  successText?: React.ReactNode;\r\n  /** Error message to display below the button */\r\n  error?: string;\r\n  /** Show success state after completion (duration in ms, default: 2000) */\r\n  successDuration?: number;\r\n  /** Reset to idle state after error (duration in ms) */\r\n  errorResetDuration?: number;\r\n  /** Button variant */\r\n  variant?: 'default' | 'destructive' | 'outline' | 'secondary' | 'ghost' | 'link';\r\n  /** Button size */\r\n  size?: 'default' | 'sm' | 'lg' | 'icon';\r\n  children?: React.ReactNode;\r\n}\r\n\r\nexport const ButtonAsync: React.FC<ButtonAsyncProps> = (props) => {\r\n  const {\r\n    onClickAsync,\r\n    onSuccess,\r\n    onError,\r\n    loadingText = \"Loading...\",\r\n    successText,\r\n    error,\r\n    successDuration = 2000,\r\n    errorResetDuration = 3000,\r\n    variant = 'default',\r\n    size = 'default',\r\n    disabled,\r\n    children,\r\n    className,\r\n    ...restProps\r\n  } = props;\r\n  const [state, setState] = useState<ButtonState>(\"idle\");\r\n  const [localError, setLocalError] = useState<string | null>(null);\r\n\r\n  const handleClick = useCallback(async (event: React.MouseEvent<HTMLButtonElement>) => {\r\n    if (!onClickAsync || state === \"loading\") return;\r\n\r\n    try {\r\n      setState(\"loading\");\r\n      setLocalError(null);\r\n      \r\n      await onClickAsync(event);\r\n      \r\n      setState(\"success\");\r\n      onSuccess?.();\r\n      \r\n      if (successDuration > 0) {\r\n        setTimeout(() => setState(\"idle\"), successDuration);\r\n      }\r\n    } catch (err) {\r\n      const errorObj = err instanceof Error ? err : new Error(String(err));\r\n      setState(\"error\");\r\n      setLocalError(errorObj.message);\r\n      onError?.(errorObj);\r\n      \r\n      if (errorResetDuration > 0) {\r\n        setTimeout(() => {\r\n          setState(\"idle\");\r\n          setLocalError(null);\r\n        }, errorResetDuration);\r\n      }\r\n    }\r\n  }, [onClickAsync, state, onSuccess, onError, successDuration, errorResetDuration]);\r\n\r\n  const getContent = () => {\r\n    switch (state) {\r\n      case \"loading\":\r\n        return (\r\n          <>\r\n            <Loader2 className=\"mr-2 h-4 w-4 animate-spin\" />\r\n            {loadingText}\r\n          </>\r\n        );\r\n      case \"success\":\r\n        return (\r\n          <>\r\n            <Check className=\"mr-2 h-4 w-4\" />\r\n            {successText || children}\r\n          </>\r\n        );\r\n      case \"error\":\r\n        return (\r\n          <>\r\n            <X className=\"mr-2 h-4 w-4\" />\r\n            {children}\r\n          </>\r\n        );\r\n      default:\r\n        return children;\r\n    }\r\n  };\r\n\r\n  const currentError = error || localError;\r\n  const hasError = Boolean(currentError);\r\n\r\n  return (\r\n    <div className=\"space-y-2\">\r\n      <Button\r\n        variant={state === \"error\" ? \"destructive\" : variant}\r\n        size={size}\r\n        disabled={disabled || state === \"loading\"}\r\n        onClick={handleClick}\r\n        data-state={state}\r\n        aria-invalid={hasError}\r\n        aria-describedby={hasError ? \"button-async-error\" : undefined}\r\n        className={cn(\r\n          state === \"success\" && \"bg-green-600 hover:bg-green-700 border-green-600\",\r\n          className\r\n        )}\r\n        {...restProps}\r\n      >\r\n        {getContent()}\r\n      </Button>\r\n      \r\n      {hasError && (\r\n        <p\r\n          id=\"button-async-error\"\r\n          className=\"text-destructive text-sm\"\r\n          role=\"alert\"\r\n          aria-live=\"polite\"\r\n        >\r\n          {currentError}\r\n        </p>\r\n      )}\r\n    </div>\r\n  );\r\n};\r\n\r\n// Usage Examples:\r\n// <ButtonAsync \r\n//   onClickAsync={async () => { await saveData(); }}\r\n//   loadingText=\"Saving...\"\r\n//   successText=\"Saved!\"\r\n// >\r\n//   Save Changes\r\n// </ButtonAsync>"
+        }
+      ],
+      "tailwind": {
+        "config": {
+          "theme": {
+            "extend": {}
+          }
+        }
+      },
+      "cssVars": {},
+      "meta": {
+        "importMap": {
+          "@c4/reactui": [
+            "Button"
+          ],
+          "@c4/shad-icons": [
+            "Loader2",
+            "Check",
+            "X"
+          ]
+        }
+      }
+    },
+    "field-extended": {
+      "name": "field-extended",
+      "description": "Password input with strength meter and toggle visibility",
+      "type": "components:ui",
+      "dependencies": [
+        "@c4/reactui"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "name": "field-extended.tsx",
+          "content": "import * as React from 'react';\r\nimport { Label } from '@c4/reactui';\r\n\r\n// Simple class name utility for self-contained component\r\nfunction cn(...classes: (string | boolean | null | undefined)[]): string {\r\n  return classes.filter(Boolean).join(' ');\r\n}\r\n\r\nexport interface FieldExtendedProps {\r\n  /** Label text */\r\n  label?: string;\r\n  /** Description text shown below the label */\r\n  description?: string;\r\n  /** Error message */\r\n  error?: string;\r\n  /** Help text */\r\n  hint?: string;\r\n  /** Required field indicator */\r\n  required?: boolean;\r\n  /** Size variant */\r\n  size?: 'sm' | 'md' | 'lg';\r\n  /** Child components (input, select, etc.) */\r\n  children: React.ReactNode;\r\n  className?: string;\r\n}\r\n\r\nconst sizeClasses = {\r\n  sm: {\r\n    container: 'gap-1.5',\r\n    label: 'text-xs font-medium',\r\n    description: 'text-xs',\r\n    error: 'text-xs',\r\n    hint: 'text-xs',\r\n  },\r\n  md: {\r\n    container: 'gap-2',\r\n    label: 'text-sm font-medium',\r\n    description: 'text-sm',\r\n    error: 'text-sm',\r\n    hint: 'text-sm',\r\n  },\r\n  lg: {\r\n    container: 'gap-3',\r\n    label: 'text-base font-medium',\r\n    description: 'text-sm',\r\n    error: 'text-sm',\r\n    hint: 'text-sm',\r\n  },\r\n};\r\n\r\nexport const FieldExtended: React.FC<FieldExtendedProps> = (props) => {\r\n  const {\r\n    label,\r\n    description,\r\n    error,\r\n    hint,\r\n    required,\r\n    size = 'md',\r\n    children,\r\n    className,\r\n  } = props;\r\n  const hasError = Boolean(error);\r\n  const sizeStyles = sizeClasses[size];\r\n\r\n  return (\r\n    <div className={cn('flex flex-col', sizeStyles.container, className)}>\r\n      {label && (\r\n        <div className=\"flex flex-col gap-1\">\r\n          <Label className={cn(sizeStyles.label)}>\r\n            {label}\r\n            {required && <span className=\"text-destructive ml-1\">*</span>}\r\n          </Label>\r\n          {description && (\r\n            <p className={cn('text-muted-foreground', sizeStyles.description)}>\r\n              {description}\r\n            </p>\r\n          )}\r\n        </div>\r\n      )}\r\n      \r\n      <div className=\"relative\">\r\n        {children}\r\n      </div>\r\n      \r\n      {(error || hint) && (\r\n        <div className=\"space-y-1\">\r\n          {error && (\r\n            <p \r\n              className={cn('text-destructive', sizeStyles.error)}\r\n              role=\"alert\"\r\n              aria-live=\"polite\"\r\n            >\r\n              {error}\r\n            </p>\r\n          )}\r\n          {hint && !error && (\r\n            <p className={cn('text-muted-foreground', sizeStyles.hint)}>\r\n              {hint}\r\n            </p>\r\n          )}\r\n        </div>\r\n      )}\r\n    </div>\r\n  );\r\n};\r\n\r\n// Usage Examples:\r\n// <FieldExtended label=\"Email\" required>\r\n//   <Input type=\"email\" placeholder=\"Enter your email\" />\r\n// </FieldExtended>\r\n// \r\n// <FieldExtended \r\n//   label=\"Password\" \r\n//   description=\"Must be at least 8 characters\"\r\n//   error=\"Password is too short\"\r\n//   required\r\n// >\r\n//   <Input type=\"password\" />\r\n// </FieldExtended>"
+        }
+      ],
+      "tailwind": {
+        "config": {
+          "theme": {
+            "extend": {}
+          }
+        }
+      },
+      "cssVars": {},
+      "meta": {
+        "importMap": {
+          "@c4/reactui": [
+            "Label"
+          ]
+        }
+      }
+    },
+    "input-extended": {
+      "name": "input-extended",
+      "description": "Form field wrapper with labels, descriptions, validation",
+      "type": "components:ui",
+      "dependencies": [
+        "@c4/reactui"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "name": "input-extended.tsx",
+          "content": "import * as React from 'react';\r\nimport { Input } from '@c4/reactui';\r\n\r\n// Simple class name utility for self-contained component\r\nfunction cn(...classes: (string | boolean | null | undefined)[]): string {\r\n  return classes.filter(Boolean).join(' ');\r\n}\r\n\r\nexport interface InputExtendedProps \r\n  extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'size'> {\r\n  /** Error message to display below the input */\r\n  error?: string;\r\n  /** Size variant */\r\n  size?: 'sm' | 'md' | 'lg';\r\n  /** Filled variant */\r\n  filled?: boolean;\r\n  /** Pill (rounded) variant */\r\n  pill?: boolean;\r\n}\r\n\r\nconst sizeClasses = {\r\n  sm: 'h-8 text-sm px-2',\r\n  md: 'h-9 text-base px-3', \r\n  lg: 'h-11 text-lg px-4',\r\n};\r\n\r\nexport const InputExtended = React.forwardRef<HTMLInputElement, InputExtendedProps>(\r\n  (props, ref) => {\r\n    const { error, className, size = 'md', filled, pill, ...restProps } = props;\r\n    const hasError = Boolean(error);\r\n\r\n    return (\r\n      <div className=\"w-full\">\r\n        <Input\r\n          ref={ref}\r\n          aria-invalid={hasError}\r\n          aria-describedby={hasError ? 'input-error' : undefined}\r\n          className={cn(\r\n            sizeClasses[size],\r\n            filled && 'bg-input/80 hover:bg-input/90 dark:bg-input/20 dark:hover:bg-input/30',\r\n            pill && 'rounded-full',\r\n            hasError && 'border-destructive',\r\n            className\r\n          )}\r\n          {...restProps}\r\n        />\r\n        {hasError && (\r\n          <p \r\n            id=\"input-error\" \r\n            className=\"text-destructive text-sm mt-1\"\r\n            role=\"alert\"\r\n            aria-live=\"polite\"\r\n          >\r\n            {error}\r\n          </p>\r\n        )}\r\n      </div>\r\n    );\r\n  }\r\n);\r\n\r\nInputExtended.displayName = 'InputExtended';\r\n\r\n// Usage Examples:\r\n// <InputExtended placeholder=\"Enter your name\" />\r\n// <InputExtended size=\"lg\" filled placeholder=\"Large filled input\" />\r\n// <InputExtended pill placeholder=\"Rounded input\" />\r\n// <InputExtended error=\"This field is required\" />"
+        }
+      ],
+      "tailwind": {
+        "config": {
+          "theme": {
+            "extend": {}
+          }
+        }
+      },
+      "cssVars": {},
+      "meta": {
+        "importMap": {
+          "@c4/reactui": [
+            "Input"
+          ]
+        }
+      }
+    },
+    "password-extended": {
+      "name": "password-extended",
+      "description": "Password input with strength meter and toggle visibility",
+      "type": "components:ui",
+      "dependencies": [
+        "@c4/reactui",
+        "@c4/shad-icons"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "name": "password-extended.tsx",
+          "content": "import * as React from 'react';\r\nimport { useState } from 'react';\r\nimport { Input } from '@c4/reactui';\r\nimport { Button } from '@c4/reactui';\r\nimport { Label } from '@c4/reactui';\r\nimport { Eye, EyeOff, Check, X } from '@c4/shad-icons';\r\n\r\n// Simple class name utility for self-contained component\r\nfunction cn(...classes: (string | boolean | null | undefined)[]): string {\r\n  return classes.filter(Boolean).join(' ');\r\n}\r\n\r\nexport interface PasswordExtendedProps \r\n  extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'type' | 'size'> {\r\n  /** Label text */\r\n  label?: string;\r\n  /** Show password strength meter */\r\n  showStrength?: boolean;\r\n  /** Error message to display below the input */\r\n  error?: string;\r\n  /** Size variant */\r\n  size?: 'sm' | 'md' | 'lg';\r\n  /** Filled variant */\r\n  filled?: boolean;\r\n  /** Pill (rounded) variant */\r\n  pill?: boolean;\r\n  /** Default value for uncontrolled mode */\r\n  defaultValue?: string;\r\n}\r\n\r\nconst sizeClasses = {\r\n  sm: 'h-8 text-sm px-2',\r\n  md: 'h-9 text-base px-3', \r\n  lg: 'h-11 text-lg px-4',\r\n};\r\n\r\nconst getPasswordStrength = (password: string) => {\r\n  let score = 0;\r\n  const checks = {\r\n    length: password.length >= 8,\r\n    uppercase: /[A-Z]/.test(password),\r\n    lowercase: /[a-z]/.test(password),\r\n    numbers: /\\d/.test(password),\r\n    special: /[!@#$%^&*(),.?\":{}|<>]/.test(password),\r\n  };\r\n\r\n  Object.values(checks).forEach(check => {\r\n    if (check) score++;\r\n  });\r\n\r\n  return { score, checks };\r\n};\r\n\r\nconst getStrengthLabel = (score: number) => {\r\n  if (score < 2) return { label: 'Weak', color: 'text-red-500' };\r\n  if (score < 4) return { label: 'Medium', color: 'text-yellow-500' };\r\n  return { label: 'Strong', color: 'text-green-500' };\r\n};\r\n\r\nexport const PasswordExtended = React.forwardRef<HTMLInputElement, PasswordExtendedProps>(\r\n  (props, ref) => {\r\n    const { \r\n      label,\r\n      showStrength,\r\n      error, \r\n      className, \r\n      size = 'md', \r\n      filled, \r\n      pill, \r\n      value,\r\n      defaultValue = '',\r\n      onChange,\r\n      ...restProps \r\n    } = props;\r\n    const [showPassword, setShowPassword] = useState(false);\r\n    const [internalValue, setInternalValue] = useState(defaultValue);\r\n    \r\n    // Determine if this is controlled or uncontrolled\r\n    const isControlled = value !== undefined;\r\n    const currentValue = isControlled ? value : internalValue;\r\n    \r\n    const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {\r\n      const newValue = e.target.value;\r\n      \r\n      // Update internal state if uncontrolled\r\n      if (!isControlled) {\r\n        setInternalValue(newValue);\r\n      }\r\n      \r\n      // Call external onChange if provided\r\n      if (onChange) {\r\n        onChange(e);\r\n      }\r\n    };\r\n    \r\n    const hasError = Boolean(error);\r\n    const password = String(currentValue || '');\r\n    const { score, checks } = getPasswordStrength(password);\r\n    const strength = getStrengthLabel(score);\r\n\r\n    return (\r\n      <div className=\"w-full space-y-2\">\r\n        {label && <Label>{label}</Label>}\r\n        \r\n        <div className=\"relative\">\r\n          <Input\r\n            ref={ref}\r\n            type={showPassword ? 'text' : 'password'}\r\n            value={currentValue}\r\n            onChange={handleChange}\r\n            aria-invalid={hasError}\r\n            aria-describedby={hasError ? 'password-error' : undefined}\r\n            className={cn(\r\n              sizeClasses[size],\r\n              filled && 'bg-input/80 hover:bg-input/90 dark:bg-input/20 dark:hover:bg-input/30',\r\n              pill && 'rounded-full',\r\n              hasError && 'border-destructive',\r\n              'pr-10',\r\n              className\r\n            )}\r\n            {...restProps}\r\n          />\r\n          <Button\r\n            type=\"button\"\r\n            variant=\"ghost\"\r\n            size=\"sm\"\r\n            className=\"absolute right-0 top-0 h-full px-3 py-2 hover:bg-transparent\"\r\n            onClick={() => setShowPassword(!showPassword)}\r\n            aria-label={showPassword ? 'Hide password' : 'Show password'}\r\n          >\r\n            {showPassword ? (\r\n              <EyeOff className=\"h-4 w-4\" />\r\n            ) : (\r\n              <Eye className=\"h-4 w-4\" />\r\n            )}\r\n          </Button>\r\n        </div>\r\n\r\n        {showStrength && password && (\r\n          <div className=\"space-y-2\">\r\n            <div className=\"flex items-center gap-2\">\r\n              <div className=\"flex-1 bg-gray-200 rounded-full h-2\">\r\n                <div \r\n                  className={cn(\r\n                    \"h-2 rounded-full transition-all\",\r\n                    score < 2 && \"bg-red-500 w-1/3\",\r\n                    score >= 2 && score < 4 && \"bg-yellow-500 w-2/3\",\r\n                    score >= 4 && \"bg-green-500 w-full\"\r\n                  )}\r\n                />\r\n              </div>\r\n              <span className={cn(\"text-sm font-medium\", strength.color)}>\r\n                {strength.label}\r\n              </span>\r\n            </div>\r\n            \r\n            <div className=\"grid grid-cols-2 gap-2 text-xs\">\r\n              {Object.entries(checks).map(([key, passed]) => (\r\n                <div key={key} className=\"flex items-center gap-1\">\r\n                  {passed ? (\r\n                    <Check className=\"h-3 w-3 text-green-500\" />\r\n                  ) : (\r\n                    <X className=\"h-3 w-3 text-gray-400\" />\r\n                  )}\r\n                  <span className={passed ? 'text-green-600' : 'text-gray-500'}>\r\n                    {key === 'length' && '8+ characters'}\r\n                    {key === 'uppercase' && 'Uppercase'}\r\n                    {key === 'lowercase' && 'Lowercase'}\r\n                    {key === 'numbers' && 'Numbers'}\r\n                    {key === 'special' && 'Special chars'}\r\n                  </span>\r\n                </div>\r\n              ))}\r\n            </div>\r\n          </div>\r\n        )}\r\n\r\n        {hasError && (\r\n          <p \r\n            id=\"password-error\" \r\n            className=\"text-destructive text-sm\"\r\n            role=\"alert\"\r\n            aria-live=\"polite\"\r\n          >\r\n            {error}\r\n          </p>\r\n        )}\r\n      </div>\r\n    );\r\n  }\r\n);\r\n\r\nPasswordExtended.displayName = 'PasswordExtended';\r\n\r\n// Usage Examples:\r\n// Uncontrolled (manages its own state):\r\n// <PasswordExtended placeholder=\"Enter your password\" />\r\n// <PasswordExtended label=\"Password\" showStrength />\r\n// <PasswordExtended size=\"lg\" filled showStrength defaultValue=\"initial\" />\r\n//\r\n// Controlled (parent manages state):\r\n// const [password, setPassword] = useState('');\r\n// <PasswordExtended value={password} onChange={(e) => setPassword(e.target.value)} showStrength />\r\n// <PasswordExtended error=\"Password is required\" value={password} onChange={handleChange} />"
+        }
+      ],
+      "tailwind": {
+        "config": {
+          "theme": {
+            "extend": {}
+          }
+        }
+      },
+      "cssVars": {},
+      "meta": {
+        "importMap": {
+          "@c4/reactui": [
+            "Label"
+          ],
+          "@c4/shad-icons": [
+            "Eye",
+            "EyeOff",
+            "Check",
+            "X"
+          ]
+        }
+      }
+    },
+    "pagination-extended": {
+      "name": "pagination-extended",
+      "description": "Enhanced input with size variants and error handling",
+      "type": "components:ui",
+      "dependencies": [
+        "@c4/reactui",
+        "@c4/shad-icons"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "name": "pagination-extended.tsx",
+          "content": "import * as React from 'react';\r\nimport { useState } from 'react';\r\nimport { \r\n  Pagination, \r\n  PaginationContent, \r\n  PaginationEllipsis, \r\n  PaginationItem, \r\n  PaginationLink, \r\n  PaginationNext, \r\n  PaginationPrevious \r\n} from '@c4/reactui';\r\nimport { Button } from '@c4/reactui';\r\nimport { Input } from '@c4/reactui';\r\nimport { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@c4/reactui';\r\nimport { ChevronLeft, ChevronRight } from '@c4/shad-icons';\r\n\r\n// Simple class name utility for self-contained component\r\nfunction cn(...classes: (string | boolean | null | undefined)[]): string {\r\n  return classes.filter(Boolean).join(' ');\r\n}\r\n\r\nexport interface PaginationExtendedProps {\r\n  /** Current active page */\r\n  currentPage: number;\r\n  /** Total number of pages */\r\n  totalPages: number;\r\n  /** Callback when page changes */\r\n  onPageChange: (page: number) => void;\r\n  /** Show page size selector */\r\n  showPageSize?: boolean;\r\n  /** Available page sizes */\r\n  pageSizes?: number[];\r\n  /** Current page size */\r\n  pageSize?: number;\r\n  /** Callback when page size changes */\r\n  onPageSizeChange?: (pageSize: number) => void;\r\n  /** Show go-to-page input */\r\n  showGoToPage?: boolean;\r\n  /** Number of page links to show around current page */\r\n  siblingCount?: number;\r\n  /** Show total count */\r\n  totalItems?: number;\r\n  /** Compact layout */\r\n  compact?: boolean;\r\n  className?: string;\r\n}\r\n\r\nexport const PaginationExtended: React.FC<PaginationExtendedProps> = (props) => {\r\n  const {\r\n    currentPage,\r\n    totalPages,\r\n    onPageChange,\r\n    showPageSize = false,\r\n    pageSizes = [10, 20, 50, 100],\r\n    pageSize = 10,\r\n    onPageSizeChange,\r\n    showGoToPage = false,\r\n    siblingCount = 1,\r\n    totalItems,\r\n    compact = false,\r\n    className,\r\n  } = props;\r\n  const [goToPage, setGoToPage] = useState('');\r\n\r\n  const handleGoToPage = () => {\r\n    const page = parseInt(goToPage);\r\n    if (page >= 1 && page <= totalPages) {\r\n      onPageChange(page);\r\n      setGoToPage('');\r\n    }\r\n  };\r\n\r\n  const getPageNumbers = () => {\r\n    const pages = [];\r\n    const leftSiblingIndex = Math.max(currentPage - siblingCount, 1);\r\n    const rightSiblingIndex = Math.min(currentPage + siblingCount, totalPages);\r\n\r\n    const shouldShowLeftDots = leftSiblingIndex > 2;\r\n    const shouldShowRightDots = rightSiblingIndex < totalPages - 2;\r\n\r\n    // Always show first page\r\n    if (leftSiblingIndex > 1) {\r\n      pages.push(1);\r\n      if (shouldShowLeftDots) pages.push('left-ellipsis');\r\n    }\r\n\r\n    // Show pages around current page\r\n    for (let i = leftSiblingIndex; i <= rightSiblingIndex; i++) {\r\n      pages.push(i);\r\n    }\r\n\r\n    // Always show last page\r\n    if (rightSiblingIndex < totalPages) {\r\n      if (shouldShowRightDots) pages.push('right-ellipsis');\r\n      pages.push(totalPages);\r\n    }\r\n\r\n    return pages;\r\n  };\r\n\r\n  if (compact) {\r\n    return (\r\n      <div className={cn('flex items-center justify-between', className)}>\r\n        <div className=\"flex items-center space-x-2\">\r\n          <Button\r\n            variant=\"outline\"\r\n            size=\"sm\"\r\n            onClick={() => onPageChange(currentPage - 1)}\r\n            disabled={currentPage <= 1}\r\n          >\r\n            <ChevronLeft className=\"h-4 w-4\" />\r\n          </Button>\r\n          <span className=\"text-sm\">\r\n            Page {currentPage} of {totalPages}\r\n          </span>\r\n          <Button\r\n            variant=\"outline\"\r\n            size=\"sm\"\r\n            onClick={() => onPageChange(currentPage + 1)}\r\n            disabled={currentPage >= totalPages}\r\n          >\r\n            <ChevronRight className=\"h-4 w-4\" />\r\n          </Button>\r\n        </div>\r\n        \r\n        {totalItems && (\r\n          <div className=\"text-sm text-muted-foreground\">\r\n            {totalItems} total items\r\n          </div>\r\n        )}\r\n      </div>\r\n    );\r\n  }\r\n\r\n  return (\r\n    <div className={cn('space-y-4', className)}>\r\n      <Pagination>\r\n        <PaginationContent>\r\n          <PaginationItem>\r\n            <PaginationPrevious \r\n              onClick={currentPage <= 1 ? undefined : () => onPageChange(currentPage - 1)}\r\n              className={currentPage <= 1 ? 'opacity-50 cursor-not-allowed' : ''}\r\n            />\r\n          </PaginationItem>\r\n          \r\n          {getPageNumbers().map((page, index) => (\r\n            <PaginationItem key={index}>\r\n              {page === 'left-ellipsis' || page === 'right-ellipsis' ? (\r\n                <PaginationEllipsis />\r\n              ) : (\r\n                <PaginationLink\r\n                  onClick={() => onPageChange(page as number)}\r\n                  isActive={page === currentPage}\r\n                >\r\n                  {page}\r\n                </PaginationLink>\r\n              )}\r\n            </PaginationItem>\r\n          ))}\r\n          \r\n          <PaginationItem>\r\n            <PaginationNext \r\n              onClick={currentPage >= totalPages ? undefined : () => onPageChange(currentPage + 1)}\r\n              className={currentPage >= totalPages ? 'opacity-50 cursor-not-allowed' : ''}\r\n            />\r\n          </PaginationItem>\r\n        </PaginationContent>\r\n      </Pagination>\r\n\r\n      <div className=\"flex items-center justify-between gap-4\">\r\n        {showPageSize && (\r\n          <div className=\"flex items-center space-x-2\">\r\n            <span className=\"text-sm\">Show:</span>\r\n            <Select\r\n              value={pageSize.toString()}\r\n              onValueChange={(value) => onPageSizeChange?.(parseInt(value))}\r\n            >\r\n              <SelectTrigger className=\"w-20\">\r\n                <SelectValue />\r\n              </SelectTrigger>\r\n              <SelectContent>\r\n                {pageSizes.map((size) => (\r\n                  <SelectItem key={size} value={size.toString()}>\r\n                    {size}\r\n                  </SelectItem>\r\n                ))}\r\n              </SelectContent>\r\n            </Select>\r\n          </div>\r\n        )}\r\n\r\n        {showGoToPage && (\r\n          <div className=\"flex items-center space-x-2\">\r\n            <span className=\"text-sm\">Go to page:</span>\r\n            <Input\r\n              type=\"number\"\r\n              min={1}\r\n              max={totalPages}\r\n              value={goToPage}\r\n              onChange={(e) => setGoToPage(e.target.value)}\r\n              className=\"w-16\"\r\n              onKeyPress={(e) => e.key === 'Enter' && handleGoToPage()}\r\n            />\r\n            <Button size=\"sm\" onClick={handleGoToPage}>\r\n              Go\r\n            </Button>\r\n          </div>\r\n        )}\r\n\r\n        {totalItems && (\r\n          <div className=\"text-sm text-muted-foreground\">\r\n            Showing {((currentPage - 1) * pageSize) + 1} to {Math.min(currentPage * pageSize, totalItems)} of {totalItems} entries\r\n          </div>\r\n        )}\r\n      </div>\r\n    </div>\r\n  );\r\n};\r\n\r\n// Usage Examples:\r\n// <PaginationExtended \r\n//   currentPage={1} \r\n//   totalPages={10} \r\n//   onPageChange={setPage}\r\n// />\r\n// \r\n// <PaginationExtended \r\n//   currentPage={page}\r\n//   totalPages={totalPages}\r\n//   onPageChange={setPage}\r\n//   showPageSize\r\n//   pageSize={pageSize}\r\n//   onPageSizeChange={setPageSize}\r\n//   showGoToPage\r\n//   totalItems={1000}\r\n// />"
+        }
+      ],
+      "tailwind": {
+        "config": {
+          "theme": {
+            "extend": {}
+          }
+        }
+      },
+      "cssVars": {},
+      "meta": {
+        "importMap": {
+          "@c4/reactui": [
+            "Select",
+            "SelectContent",
+            "SelectItem",
+            "SelectTrigger",
+            "SelectValue"
+          ],
+          "@c4/shad-icons": [
+            "ChevronLeft",
+            "ChevronRight"
+          ]
+        }
+      }
+    },
+    "radio-group-extended": {
+      "name": "radio-group-extended",
+      "description": "Form field wrapper with labels, descriptions, validation",
+      "type": "components:ui",
+      "dependencies": [
+        "@c4/reactui"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "name": "radio-group-extended.tsx",
+          "content": "import * as React from 'react';\r\nimport { RadioGroup, RadioGroupItem } from '@c4/reactui';\r\nimport { Label } from '@c4/reactui';\r\n\r\n// Simple class name utility for self-contained component\r\nfunction cn(...classes: (string | boolean | null | undefined)[]): string {\r\n  return classes.filter(Boolean).join(' ');\r\n}\r\n\r\nexport interface RadioOption {\r\n  value: string;\r\n  label: string;\r\n  description?: string;\r\n  disabled?: boolean;\r\n}\r\n\r\nexport interface RadioGroupExtendedProps {\r\n  /** Radio options */\r\n  options: RadioOption[];\r\n  /** Current selected value */\r\n  value?: string;\r\n  /** Callback when value changes */\r\n  onValueChange?: (value: string) => void;\r\n  /** Error message */\r\n  error?: string;\r\n  /** Layout orientation */\r\n  orientation?: 'horizontal' | 'vertical';\r\n  /** Size variant */\r\n  size?: 'sm' | 'md' | 'lg';\r\n  /** Disabled state */\r\n  disabled?: boolean;\r\n  /** Required field */\r\n  required?: boolean;\r\n  className?: string;\r\n}\r\n\r\nconst sizeClasses = {\r\n  sm: {\r\n    container: 'gap-2',\r\n    item: 'gap-2',\r\n    label: 'text-sm',\r\n    description: 'text-xs',\r\n  },\r\n  md: {\r\n    container: 'gap-3',\r\n    item: 'gap-2',\r\n    label: 'text-sm',\r\n    description: 'text-sm',\r\n  },\r\n  lg: {\r\n    container: 'gap-4',\r\n    item: 'gap-3',\r\n    label: 'text-base',\r\n    description: 'text-sm',\r\n  },\r\n};\r\n\r\nexport const RadioGroupExtended: React.FC<RadioGroupExtendedProps> = (props) => {\r\n  const {\r\n    options,\r\n    value,\r\n    onValueChange,\r\n    error,\r\n    orientation = 'vertical',\r\n    size = 'md',\r\n    disabled,\r\n    required,\r\n    className,\r\n  } = props;\r\n  const hasError = Boolean(error);\r\n  const sizeStyles = sizeClasses[size];\r\n\r\n  return (\r\n    <div className={cn('space-y-2', className)}>\r\n      <RadioGroup\r\n        value={value}\r\n        onValueChange={onValueChange}\r\n        disabled={disabled}\r\n        required={required}\r\n        aria-invalid={hasError}\r\n        aria-describedby={hasError ? 'radio-group-error' : undefined}\r\n        className={cn(\r\n          orientation === 'horizontal' ? 'flex flex-wrap gap-4' : 'flex flex-col',\r\n          sizeStyles.container\r\n        )}\r\n      >\r\n        {options.map((option) => (\r\n          <div \r\n            key={option.value} \r\n            className={cn('flex items-start', sizeStyles.item)}\r\n          >\r\n            <RadioGroupItem \r\n              value={option.value} \r\n              id={option.value}\r\n              disabled={option.disabled || disabled}\r\n              className=\"mt-1\"\r\n            />\r\n            <div className=\"grid gap-1.5 leading-none\">\r\n              <Label \r\n                htmlFor={option.value}\r\n                className={cn(\r\n                  sizeStyles.label,\r\n                  (option.disabled || disabled) && 'opacity-70 cursor-not-allowed'\r\n                )}\r\n              >\r\n                {option.label}\r\n                {required && <span className=\"text-destructive ml-1\">*</span>}\r\n              </Label>\r\n              {option.description && (\r\n                <p className={cn(\r\n                  'text-muted-foreground', \r\n                  sizeStyles.description,\r\n                  (option.disabled || disabled) && 'opacity-70'\r\n                )}>\r\n                  {option.description}\r\n                </p>\r\n              )}\r\n            </div>\r\n          </div>\r\n        ))}\r\n      </RadioGroup>\r\n\r\n      {hasError && (\r\n        <p \r\n          id=\"radio-group-error\"\r\n          className=\"text-destructive text-sm\"\r\n          role=\"alert\"\r\n          aria-live=\"polite\"\r\n        >\r\n          {error}\r\n        </p>\r\n      )}\r\n    </div>\r\n  );\r\n};\r\n\r\n// Usage Examples:\r\n// <RadioGroupExtended\r\n//   options={[\r\n//     { value: 'option1', label: 'Option 1', description: 'First option' },\r\n//     { value: 'option2', label: 'Option 2', description: 'Second option' },\r\n//   ]}\r\n//   value={selectedValue}\r\n//   onValueChange={setSelectedValue}\r\n// />\r\n//\r\n// <RadioGroupExtended\r\n//   options={radioOptions}\r\n//   value={value}\r\n//   onValueChange={setValue}\r\n//   orientation=\"horizontal\"\r\n//   size=\"lg\"\r\n//   required\r\n//   error=\"Please select an option\"\r\n// />"
+        }
+      ],
+      "tailwind": {
+        "config": {
+          "theme": {
+            "extend": {}
+          }
+        }
+      },
+      "cssVars": {},
+      "meta": {
+        "importMap": {
+          "@c4/reactui": [
+            "Label"
+          ]
+        }
+      }
+    },
+    "select-extended": {
+      "name": "select-extended",
+      "description": "Form field wrapper with labels, descriptions, validation",
+      "type": "components:ui",
+      "dependencies": [
+        "@c4/reactui"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "name": "select-extended.tsx",
+          "content": "import * as React from 'react';\r\nimport { \r\n  Select, \r\n  SelectContent, \r\n  SelectItem, \r\n  SelectTrigger, \r\n  SelectValue \r\n} from '@c4/reactui';\r\n\r\n// Simple class name utility for self-contained component\r\nfunction cn(...classes: (string | boolean | null | undefined)[]): string {\r\n  return classes.filter(Boolean).join(' ');\r\n}\r\n\r\nexport interface SelectOption {\r\n  value: string;\r\n  label: string;\r\n  description?: string;\r\n  disabled?: boolean;\r\n}\r\n\r\nexport interface SelectExtendedProps {\r\n  /** Select options */\r\n  options: SelectOption[];\r\n  /** Current selected value */\r\n  value?: string;\r\n  /** Callback when value changes */\r\n  onValueChange?: (value: string) => void;\r\n  /** Placeholder text */\r\n  placeholder?: string;\r\n  /** Error message */\r\n  error?: string;\r\n  /** Size variant */\r\n  size?: 'sm' | 'md' | 'lg';\r\n  /** Disabled state */\r\n  disabled?: boolean;\r\n  /** Required field */\r\n  required?: boolean;\r\n  /** Multiple selection */\r\n  multiple?: boolean;\r\n  /** Search/filter functionality */\r\n  searchable?: boolean;\r\n  className?: string;\r\n}\r\n\r\nconst sizeClasses = {\r\n  sm: 'h-8 text-sm px-2',\r\n  md: 'h-9 text-base px-3',\r\n  lg: 'h-11 text-lg px-4',\r\n};\r\n\r\nexport const SelectExtended: React.FC<SelectExtendedProps> = (props) => {\r\n  const {\r\n    options,\r\n    value,\r\n    onValueChange,\r\n    placeholder = \"Select an option...\",\r\n    error,\r\n    size = 'md',\r\n    disabled,\r\n    required,\r\n    className,\r\n  } = props;\r\n  const hasError = Boolean(error);\r\n\r\n  return (\r\n    <div className=\"w-full space-y-2\">\r\n      <Select\r\n        value={value}\r\n        onValueChange={onValueChange}\r\n        disabled={disabled}\r\n        required={required}\r\n      >\r\n        <SelectTrigger \r\n          className={cn(\r\n            sizeClasses[size],\r\n            hasError && 'border-destructive',\r\n            className\r\n          )}\r\n          aria-invalid={hasError}\r\n          aria-describedby={hasError ? 'select-error' : undefined}\r\n        >\r\n          <SelectValue placeholder={placeholder} />\r\n        </SelectTrigger>\r\n        <SelectContent>\r\n          {options.map((option) => (\r\n            <SelectItem \r\n              key={option.value} \r\n              value={option.value}\r\n              disabled={option.disabled}\r\n              className=\"flex flex-col items-start\"\r\n            >\r\n              <div>\r\n                <div className=\"font-medium\">{option.label}</div>\r\n                {option.description && (\r\n                  <div className=\"text-sm text-muted-foreground\">\r\n                    {option.description}\r\n                  </div>\r\n                )}\r\n              </div>\r\n            </SelectItem>\r\n          ))}\r\n        </SelectContent>\r\n      </Select>\r\n\r\n      {hasError && (\r\n        <p \r\n          id=\"select-error\"\r\n          className=\"text-destructive text-sm\"\r\n          role=\"alert\"\r\n          aria-live=\"polite\"\r\n        >\r\n          {error}\r\n        </p>\r\n      )}\r\n    </div>\r\n  );\r\n};\r\n\r\n// Usage Examples:\r\n// <SelectExtended\r\n//   options={[\r\n//     { value: 'option1', label: 'Option 1', description: 'First option' },\r\n//     { value: 'option2', label: 'Option 2', description: 'Second option' },\r\n//   ]}\r\n//   value={selectedValue}\r\n//   onValueChange={setSelectedValue}\r\n//   placeholder=\"Choose an option\"\r\n// />\r\n//\r\n// <SelectExtended\r\n//   options={selectOptions}\r\n//   value={value}\r\n//   onValueChange={setValue}\r\n//   size=\"lg\"\r\n//   required\r\n//   error=\"Please select an option\"\r\n// />"
+        }
+      ],
+      "tailwind": {
+        "config": {
+          "theme": {
+            "extend": {}
+          }
+        }
+      },
+      "cssVars": {},
+      "meta": {
+        "importMap": {
+          "@c4/reactui": [
+            "Select",
+            "SelectContent",
+            "SelectItem",
+            "SelectTrigger",
+            "SelectValue"
+          ]
+        }
+      }
+    }
+  }
+}

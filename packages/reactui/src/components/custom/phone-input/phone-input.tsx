@@ -1,8 +1,8 @@
 import React, {forwardRef, useMemo, useCallback, useRef, useState, useEffect} from "react";
-import PhoneInput, {isValidPhoneNumber, Value} from "react-phone-number-input";
+import PhoneInput, { isValidPhoneNumber, Value } from "react-phone-number-input";
 import "react-phone-number-input/style.css";
-import {InputEX} from "../../extended/input/InputEX";
-import {Popover, PopoverContent, PopoverTrigger} from "../../ui/popover";
+import { Input } from "../../ui/Input";
+import { Popover, PopoverContent, PopoverTrigger } from "../../ui/popover";
 import {Button} from "../../ui/Button";
 import {cn} from "../../../utils/cn";
 import {CountryCode, E164Number, getCountries, getCountryCallingCode} from "libphonenumber-js";
@@ -300,7 +300,7 @@ export const CountrySelect: React.FC<CountrySelectProps> = ({
 const CustomPhoneInput = forwardRef<HTMLInputElement, CustomInputProps & { size?: "sm" | "md" | "lg" }>(
     ({value, onChange, placeholder, showError, size = "md", ...rest}, ref) => {
         return (
-            <InputEX
+            <Input
                 {...rest}
                 ref={ref}
                 value={String(value ?? "")}

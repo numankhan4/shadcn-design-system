@@ -69,3 +69,4 @@ packages/reactui/vite.config.mjs.timestamp-*.mjs
 packages/icons-lib
 packages/reactui/src/stories/component-stats.json
 .npmrc
+i2c-dsm-monorepo-withshad.code-workspace
