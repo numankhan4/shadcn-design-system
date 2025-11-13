@@ -12,7 +12,8 @@ import {
     XIcon
 } from '@c4/shad-icons';
 import {FileMetadata, FileWithPreview, formatBytes, useFileUpload} from "../../../hooks/use-file-upload";
-import {Alert, AlertDescription, AlertTitle, Button} from "../../../components";
+import {Alert, AlertDescription, AlertTitle} from "../../../components/ui/alert";
+import {Button} from "../../../components/ui/Button";
 import {cn} from "../../../utils/cn";
 import ProgressUpload from "./ui/ProgressUpload";
 import GalleryUploadStory from "./ui/GalleryUploadStory";
