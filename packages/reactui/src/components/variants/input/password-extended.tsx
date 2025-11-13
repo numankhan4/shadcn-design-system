@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { useState } from 'react';
-import { Input } from '../../ui/input';
-import { Button } from '../../ui/button';
+import { Input } from '../../ui/Input';
+import { Button } from '../../ui/Button';
 import { Label } from '../../ui/label';
 import { Eye, EyeOff, Check, X } from '@c4/shad-icons';
 

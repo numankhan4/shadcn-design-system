@@ -1,8 +1,8 @@
 import * as React from 'react';
 import { useState } from 'react';
 import { Pagination, PaginationContent, PaginationEllipsis, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from '../../ui/pagination';
-import { Button } from '../../ui/button';
-import { Input } from '../../ui/input';
+import { Button } from '../../ui/Button';
+import { Input } from '../../ui/Input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../../ui/select';
 import { ChevronLeft, ChevronRight } from '@c4/shad-icons';
 
