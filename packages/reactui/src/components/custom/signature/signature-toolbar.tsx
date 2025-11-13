@@ -68,6 +68,20 @@ export interface SignatureToolbarProps extends React.HTMLAttributes<HTMLDivEleme
   colors?: string[]
   /** Available stroke widths */
   strokeWidths?: number[]
+  /** Container background className */
+  containerClassName?: string
+  /** Button variant */
+  buttonVariant?: "default" | "outline" | "ghost" | "secondary" | "destructive" | "link"
+  /** Button size */
+  buttonSize?: "default" | "sm" | "lg" | "icon"
+  /** Button className */
+  buttonClassName?: string
+  /** Icon className */
+  iconClassName?: string
+  /** Accept button variant */
+  acceptButtonVariant?: "default" | "outline" | "ghost" | "secondary" | "destructive" | "link"
+  /** Accept button className */
+  acceptButtonClassName?: string
 }
 
 export const SignatureToolbar = React.forwardRef<HTMLDivElement, SignatureToolbarProps>(
@@ -82,6 +96,13 @@ export const SignatureToolbar = React.forwardRef<HTMLDivElement, SignatureToolba
       colors = ["#000000", "#1F2937", "#3B82F6", "#EF4444", "#10B981"],
       strokeWidths = [1, 2, 3, 4, 6],
       className,
+      containerClassName,
+      buttonVariant = "outline",
+      buttonSize = "sm",
+      buttonClassName,
+      iconClassName,
+      acceptButtonVariant = "default",
+      acceptButtonClassName,
       ...props
     },
     ref
@@ -168,6 +189,7 @@ export const SignatureToolbar = React.forwardRef<HTMLDivElement, SignatureToolba
         ref={ref}
         className={cn(
           "flex items-center justify-between gap-2 px-4 py-3 border-t border-border",
+          containerClassName,
           className
         )}
         {...props}
@@ -182,10 +204,10 @@ export const SignatureToolbar = React.forwardRef<HTMLDivElement, SignatureToolba
                   <PopoverTrigger asChild>
                     <Button
                       type="button"
-                      variant="outline"
-                      size="sm"
+                      variant={buttonVariant}
+                      size={buttonSize}
                       disabled={disabled}
-                      className="gap-2"
+                      className={cn("gap-2", buttonClassName)}
                       aria-label="Select color"
                     >
                       <div
@@ -193,7 +215,7 @@ export const SignatureToolbar = React.forwardRef<HTMLDivElement, SignatureToolba
                         style={{ backgroundColor: strokeColor }}
                         aria-hidden="true"
                       />
-                      <Palette className="w-4 h-4" />
+                      <Palette className={cn("w-4 h-4", iconClassName)} />
                     </Button>
                   </PopoverTrigger>
                   <PopoverContent className="w-64" align="start">
@@ -264,7 +286,7 @@ export const SignatureToolbar = React.forwardRef<HTMLDivElement, SignatureToolba
                     onValueChange={(value) => setStrokeWidth(Number(value))}
                     disabled={disabled}
                   >
-                    <SelectTrigger className="w-20" aria-label="Select stroke width">
+                    <SelectTrigger className="w-20 bg-white" aria-label="Select stroke width">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -288,28 +310,30 @@ export const SignatureToolbar = React.forwardRef<HTMLDivElement, SignatureToolba
               {showUndo && (
                 <Button
                   type="button"
-                  variant="outline"
-                  size="sm"
+                  variant={buttonVariant}
+                  size={buttonSize}
                   onClick={undo}
                   disabled={disabled || !canUndo()}
                   aria-label="Undo last stroke"
                   title="Undo (Ctrl+Z)"
+                  className={buttonClassName}
                 >
-                  <Undo2 className="w-4 h-4" />
+                  <Undo2 className={cn("w-4 h-4", iconClassName)} />
                 </Button>
               )}
               
               {showRedo && (
                 <Button
                   type="button"
-                  variant="outline"
-                  size="sm"
+                  variant={buttonVariant}
+                  size={buttonSize}
                   onClick={redo}
                   disabled={disabled || !canRedo()}
                   aria-label="Redo last stroke"
                   title="Redo (Ctrl+Y)"
+                  className={buttonClassName}
                 >
-                  <Redo2 className="w-4 h-4" />
+                  <Redo2 className={cn("w-4 h-4", iconClassName)} />
                 </Button>
               )}
             </>
@@ -318,29 +342,33 @@ export const SignatureToolbar = React.forwardRef<HTMLDivElement, SignatureToolba
           {mode === "draw" && showClear && (
             <Button
               type="button"
-              variant="outline"
-              size="sm"
+              variant={buttonVariant}
+              size={buttonSize}
               onClick={clear}
               disabled={disabled || isEmpty()}
               aria-label={mode === "draw" ? "Clear canvas" : "Clear uploads"}
               title="Clear"
+              className={buttonClassName}
             >
-              <Trash2 className="w-4 h-4" />
+              <Trash2 className={cn("w-4 h-4", iconClassName)} />
             </Button>
           )}
 
           {showAcceptButton && (
             <Button
               type="button"
-              variant={isAccepted ? "default" : "outline"}
-              size="sm"
+              variant={isAccepted ? acceptButtonVariant : "outline"}
+              size={buttonSize}
               onClick={accept}
               disabled={disabled || isEmpty() || isAccepted}
               aria-label="Accept signature"
               title={isAccepted ? "Signature accepted" : acceptButtonLabel}
-              className={isAccepted ? "bg-green-600 hover:bg-green-700" : ""}
+              className={cn(
+                isAccepted && "bg-green-600 hover:bg-green-700",
+                acceptButtonClassName
+              )}
             >
-              <Check className="w-4 h-4 mr-1" />
+              <Check className={cn("w-4 h-4 mr-1", iconClassName)} />
               {isAccepted ? "Accepted" : acceptButtonLabel}
             </Button>
           )}
@@ -350,13 +378,14 @@ export const SignatureToolbar = React.forwardRef<HTMLDivElement, SignatureToolba
               <DropdownMenuTrigger asChild>
                 <Button
                   type="button"
-                  variant="outline"
-                  size="sm"
+                  variant={buttonVariant}
+                  size={buttonSize}
                   disabled={disabled || isEmpty()}
                   aria-label="Download signature"
                   title="Download"
+                  className={buttonClassName}
                 >
-                  <Download className="w-4 h-4" />
+                  <Download className={cn("w-4 h-4", iconClassName)} />
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
