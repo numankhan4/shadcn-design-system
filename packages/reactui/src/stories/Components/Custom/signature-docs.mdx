@@ -111,18 +111,6 @@ Control how users interact with the signature component.
 </SignatureRoot>
 ```
 
-**Example - Controlled Mode:**
-```tsx
-const [mode, setMode] = useState<"draw" | "upload">("draw")
-
-<SignatureRoot mode={mode} onModeChange={setMode}>
-  <SignatureTabs />
-  <SignatureCanvas />
-  <SignatureUpload />
-  <SignatureToolbar />
-</SignatureRoot>
-```
-
 **Example - Locked Mode:**
 ```tsx
 <SignatureRoot defaultMode="draw" showTabs={false}>
@@ -158,8 +146,6 @@ const [formData, setFormData] = useState({ signature: null })
   <SignatureToolbar />
 </SignatureRoot>
 ```
-
-<Canvas of={SignatureStories.Controlled} />
 
 ---
 
@@ -455,8 +441,6 @@ Drag-and-drop file upload area.
 </SignatureRoot>
 ```
 
-<Canvas of={SignatureStories.UploadModeOnly} />
-
 ---
 
 ## SignatureToolbar
@@ -479,18 +463,6 @@ Action toolbar with configurable buttons.
 **Draw Mode:** Shows all drawing tools (color, width, undo, redo, clear, download)
 
 **Upload Mode:** Shows only Accept button (if enabled)
-
-**Example - Minimal Toolbar:**
-```tsx
-<SignatureToolbar 
-  showColorPicker={false}
-  showStrokeWidth={false}
-  showUndo={false}
-  showRedo={false}
-/>
-```
-
-<Canvas of={SignatureStories.MinimalToolbar} />
 
 **Example - Custom Colors:**
 ```tsx
@@ -666,12 +638,6 @@ interface SignatureRootRef {
       <td style={{textAlign: 'center'}}>❌</td>
       <td style={{textAlign: 'center'}}>❌</td>
     </tr>
-    <tr>
-      <td><strong>Bundle Size</strong></td>
-      <td style={{textAlign: 'center'}}>~15KB</td>
-      <td style={{textAlign: 'center'}}>~8KB</td>
-      <td style={{textAlign: 'center'}}>~12KB</td>
-    </tr>
   </tbody>
 </table>
 
@@ -683,6 +649,7 @@ interface SignatureRootRef {
 A: Yes, but you'll need equivalent styles. The component uses design tokens.
 
 **Q: How do I submit signature to API?**  
+
 A: Use `onAccept` callback to get the base64 data URL:
 ```tsx
 onAccept={(dataUrl) => {

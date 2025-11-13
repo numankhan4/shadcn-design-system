@@ -11,10 +11,29 @@ export interface SignatureTabsProps extends React.HTMLAttributes<HTMLDivElement>
     draw?: string
     upload?: string
   }
+  /** Container background className */
+  containerClassName?: string
+  /** Tab button variant */
+  tabVariant?: "default" | "ghost" | "outline"
+  /** Tab button className */
+  tabClassName?: string
+  /** Active tab className */
+  activeTabClassName?: string
+  /** Active tab indicator className */
+  indicatorClassName?: string
 }
 
 export const SignatureTabs = React.forwardRef<HTMLDivElement, SignatureTabsProps>(
-  ({ labels = { draw: "Draw", upload: "Upload" }, className, ...props }, ref) => {
+  ({ 
+    labels = { draw: "Draw", upload: "Upload" }, 
+    className,
+    containerClassName,
+    tabVariant = "ghost",
+    tabClassName,
+    activeTabClassName,
+    indicatorClassName,
+    ...props 
+  }, ref) => {
     const { mode, setMode, disabled } = useSignatureContext()
 
     const tabs: { mode: SignatureMode; label: string }[] = [
@@ -29,6 +48,7 @@ export const SignatureTabs = React.forwardRef<HTMLDivElement, SignatureTabsProps
         aria-label="Signature input mode"
         className={cn(
           "flex items-center border-b border-border justify-center py-3 px-4",
+          containerClassName,
           className
         )}
         {...props}
@@ -37,7 +57,7 @@ export const SignatureTabs = React.forwardRef<HTMLDivElement, SignatureTabsProps
           <Button
             key={tab.mode}
             type="button"
-            variant="ghost"
+            variant={tabVariant}
             role="tab"
             aria-selected={mode === tab.mode}
             aria-controls={`signature-${tab.mode}-panel`}
@@ -56,13 +76,18 @@ export const SignatureTabs = React.forwardRef<HTMLDivElement, SignatureTabsProps
             }}
             className={cn(
               "relative px-6 py-3",
-              mode === tab.mode && "text-foreground"
+              mode === tab.mode && "text-foreground",
+              tabClassName,
+              mode === tab.mode && activeTabClassName
             )}
           >
             {tab.label}
             {mode === tab.mode && (
               <span
-                className="absolute bottom-0 left-0 right-0 h-0.5 bg-primary"
+                className={cn(
+                  "absolute bottom-0 left-0 right-0 h-0.5 bg-primary",
+                  indicatorClassName
+                )}
                 aria-hidden="true"
               />
             )}

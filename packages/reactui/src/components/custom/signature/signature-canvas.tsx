@@ -37,6 +37,10 @@ export interface SignatureCanvasProps extends Omit<React.CanvasHTMLAttributes<HT
   minVelocity?: number
   /** Maximum velocity multiplier */
   maxVelocity?: number
+  /** Container wrapper className */
+  containerClassName?: string
+  /** Canvas border className */
+  borderClassName?: string
 }
 
 export const SignatureCanvas = React.forwardRef<HTMLCanvasElement, SignatureCanvasProps>(
@@ -50,6 +54,8 @@ export const SignatureCanvas = React.forwardRef<HTMLCanvasElement, SignatureCanv
       minVelocity = 0.5, // Minimum width multiplier for fast strokes
       maxVelocity = 1.5, // Maximum width multiplier for slow strokes
       className,
+      containerClassName,
+      borderClassName,
       ...props
     },
     forwardedRef
@@ -83,6 +89,9 @@ export const SignatureCanvas = React.forwardRef<HTMLCanvasElement, SignatureCanv
     // Velocity tracking for variable stroke width
     const lastTimeRef = React.useRef<number>(0)
     const velocityRef = React.useRef<number>(0)
+    
+    // Track if this is the first point to avoid initial dot
+    const isFirstPointRef = React.useRef<boolean>(false)
 
     // Initialize canvas context and dimensions (only once)
     React.useEffect(() => {
@@ -154,7 +163,10 @@ export const SignatureCanvas = React.forwardRef<HTMLCanvasElement, SignatureCanv
       setLastPosition(coords)
       lastTimeRef.current = Date.now()
       velocityRef.current = 0
+      isFirstPointRef.current = true // Mark this as the first point
       
+      // Start a new path but don't draw anything yet
+      // This prevents the initial dot issue
       context.beginPath()
       context.moveTo(coords.x, coords.y)
       
@@ -196,6 +208,15 @@ export const SignatureCanvas = React.forwardRef<HTMLCanvasElement, SignatureCanv
         rafIdRef.current = requestAnimationFrame(() => {
           const pending = pendingDrawRef.current
           if (pending && lastPosition && context) {
+            // Skip drawing on the first point to avoid initial dot
+            if (isFirstPointRef.current) {
+              isFirstPointRef.current = false
+              setLastPosition(pending)
+              lastTimeRef.current = Date.now()
+              rafIdRef.current = null
+              return
+            }
+            
             // Apply velocity-based width if enabled
             if (velocityBased) {
               // Slower = thicker, faster = thinner
@@ -206,8 +227,26 @@ export const SignatureCanvas = React.forwardRef<HTMLCanvasElement, SignatureCanv
               context.lineWidth = strokeWidth * velocityMultiplier
             }
             
-            context.lineTo(pending.x, pending.y)
+            // Use quadratic curve for smooth lines instead of straight lineTo
+            // Calculate midpoint between last position and current position
+            const midPoint = {
+              x: (lastPosition.x + pending.x) / 2,
+              y: (lastPosition.y + pending.y) / 2
+            }
+            
+            // Draw smooth quadratic curve
+            context.quadraticCurveTo(
+              lastPosition.x,
+              lastPosition.y,
+              midPoint.x,
+              midPoint.y
+            )
             context.stroke()
+            
+            // Start new path from midpoint for continuous smooth drawing
+            context.beginPath()
+            context.moveTo(midPoint.x, midPoint.y)
+            
             setLastPosition(pending)
             lastTimeRef.current = Date.now()
           }
@@ -296,36 +335,40 @@ export const SignatureCanvas = React.forwardRef<HTMLCanvasElement, SignatureCanv
         role="tabpanel"
         aria-labelledby="signature-draw-tab"
         className={cn(
-          "p-6 flex items-center justify-center",
-          mode !== "draw" && "hidden"
+          "p-6",
+          mode !== "draw" && "hidden",
+          containerClassName
         )}
       >
-        <canvas
-          ref={canvasRef}
-          width={width}
-          height={height}
-          onMouseDown={startDrawing}
-          onMouseMove={draw}
-          onMouseUp={stopDrawing}
-          onMouseLeave={stopDrawing}
-          onTouchStart={startDrawing}
-          onTouchMove={draw}
-          onTouchEnd={stopDrawing}
-          className={cn(
-            "touch-none cursor-crosshair",
-            "border border-border rounded-md",
-            "bg-white dark:bg-gray-900",
-            disabled && "cursor-not-allowed",
-            className
-          )}
-          style={{ 
-            backgroundColor,
-            touchAction: 'none', // Prevent scrolling/zooming during drawing
-            WebkitUserSelect: 'none', // Prevent text selection on iOS
-            userSelect: 'none'
-          }}
-          {...props}
-        />
+        <div className="flex items-center justify-center">
+          <canvas
+            ref={canvasRef}
+            width={width}
+            height={height}
+            onMouseDown={startDrawing}
+            onMouseMove={draw}
+            onMouseUp={stopDrawing}
+            onMouseLeave={stopDrawing}
+            onTouchStart={startDrawing}
+            onTouchMove={draw}
+            onTouchEnd={stopDrawing}
+            className={cn(
+              "touch-none cursor-crosshair",
+              "border border-border rounded-md",
+              "bg-white dark:bg-gray-900",
+              disabled && "cursor-not-allowed",
+              borderClassName,
+              className
+            )}
+            style={{ 
+              backgroundColor,
+              touchAction: 'none', // Prevent scrolling/zooming during drawing
+              WebkitUserSelect: 'none', // Prevent text selection on iOS
+              userSelect: 'none'
+            }}
+            {...props}
+          />
+        </div>
       </div>
     )
   }

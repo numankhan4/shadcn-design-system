@@ -103,90 +103,65 @@ export const DrawModeOnly: Story = {
 }
 
 /**
- * Upload mode only - no tabs, just upload area
- */
-export const UploadModeOnly: Story = {
-  render: () => {
-    return (
-      <div className="w-full max-w-2xl">
-        <SignatureRoot defaultMode="upload" showTabs={false}>
-          <SignatureUpload />
-          <SignatureToolbar showColorPicker={false} showStrokeWidth={false} />
-        </SignatureRoot>
-      </div>
-    )
-  },
-}
-
-/**
- * Controlled component with external state management
- */
-export const Controlled: Story = {
-  render: () => {
-    const [mode, setMode] = React.useState<"draw" | "upload">("draw")
-    const [signature, setSignature] = React.useState<string | File | null>(null)
-
-    return (
-      <div className="space-y-4">
-        <div className="flex gap-2">
-          <button
-            onClick={() => setMode("draw")}
-            className="px-4 py-2 rounded bg-blue-600 text-white"
-          >
-            Switch to Draw
-          </button>
-          <button
-            onClick={() => setMode("upload")}
-            className="px-4 py-2 rounded bg-blue-600 text-white"
-          >
-            Switch to Upload
-          </button>
-          <button
-            onClick={() => setSignature(null)}
-            className="px-4 py-2 rounded bg-gray-600 text-white"
-          >
-            Clear
-          </button>
-        </div>
-
-        <div className="w-full max-w-2xl">
-          <SignatureRoot
-            mode={mode}
-            onModeChange={setMode}
-            value={signature}
-            onChange={setSignature}
-          >
-            <SignatureTabs />
-            <SignatureCanvas />
-            <SignatureUpload />
-            <SignatureToolbar />
-          </SignatureRoot>
-        </div>
-
-        <div className="text-sm text-gray-600">
-          <strong>Current Mode:</strong> {mode}
-          <br />
-          <strong>Has Signature:</strong> {signature ? "Yes" : "No"}
-        </div>
-      </div>
-    )
-  },
-}
-
-/**
- * Custom canvas size and colors
+ * Custom styling - Complete showcase of all styling possibilities
  */
 export const CustomStyling: Story = {
   render: () => {
     return (
-      <div className="w-full max-w-3xl">
-        <SignatureRoot defaultMode="draw" defaultStrokeColor="#EF4444" defaultStrokeWidth={4}>
-          <SignatureTabs labels={{ draw: "Draw Signature", upload: "Upload Image" }} />
-          <SignatureCanvas width={800} height={400} backgroundColor="#F9FAFB" />
-          <SignatureUpload />
+      <div className="w-full max-w-4xl space-y-8">
+        <div className="space-y-2">
+          <h2 className="text-2xl font-bold">Complete Styling Showcase</h2>
+          <p className="text-sm text-muted-foreground">
+            Demonstrates all available styling props for tabs, canvas, toolbar, and upload areas
+          </p>
+        </div>
+
+        <SignatureRoot 
+          defaultMode="draw" 
+          defaultStrokeColor="#8B5CF6" 
+          defaultStrokeWidth={5}
+        >
+          {/* Styled Tabs Container */}
+          <SignatureTabs 
+            labels={{ draw: "Draw Signature", upload: "Upload Image" }}
+            containerClassName="bg-purple-50 dark:bg-purple-900/20 rounded-t-lg"
+            tabVariant="ghost"
+            tabClassName="text-base font-semibold hover:bg-purple-100 dark:hover:bg-purple-900/30 rounded-lg transition-all duration-200"
+            activeTabClassName="text-purple-700 dark:text-purple-300 bg-white dark:bg-purple-900/50 shadow-md"
+            indicatorClassName="h-1 bg-gradient-to-r from-purple-500 to-pink-500 rounded-t-lg"
+          />
+
+          {/* Styled Canvas Container */}
+          <SignatureCanvas 
+            width={800} 
+            height={450} 
+            backgroundColor="#FEFCE8"
+            containerClassName="bg-gradient-to-b from-blue-50 to-indigo-50 dark:from-blue-950/20 dark:to-indigo-950/20 p-8"
+            borderClassName="border-4 border-dashed border-purple-300 dark:border-purple-700 rounded-2xl  hover:border-purple-400 transition-colors duration-200"
+          />
+
+          {/* Styled Upload Area */}
+          <SignatureUpload 
+            width={900}
+            height={450}
+            containerClassName="bg-gradient-to-b from-blue-50 to-indigo-50 dark:from-blue-950/20 dark:to-indigo-950/20 p-8"
+            dropzoneClassName="border-4 border-dashed border-blue-400 dark:border-blue-600 rounded-2xl hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-all duration-200 shadow-xl"
+            dropzoneText="Drop your signature image here or click the button below"
+            uploadButtonVariant="default"
+            uploadButtonClassName="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-semibold px-8 py-3 rounded-xl shadow-lg transform hover:scale-105 transition-all duration-200"
+          />
+
+          {/* Styled Toolbar */}
           <SignatureToolbar
-            colors={["#000000", "#EF4444", "#3B82F6", "#10B981", "#F59E0B"]}
-            strokeWidths={[2, 4, 6, 8, 10]}
+            colors={["#000000", "#8B5CF6", "#EC4899", "#10B981", "#F59E0B", "#EF4444", "#3B82F6"]}
+            strokeWidths={[2, 3, 4, 5, 6, 8, 10, 12]}
+            containerClassName="bg-purple-50 dark:bg-purple-900/20 border-t border-purple-200 rounded-b-lg py-3 px-4  flex justify-center gap-4 shadow-inner"
+            buttonVariant="outline"
+            buttonSize="default"
+            buttonClassName=""
+            acceptButtonVariant="default"
+            acceptButtonClassName=""
+            iconClassName="text-red-500 dark:text-ring-400"
           />
         </SignatureRoot>
       </div>
@@ -206,30 +181,6 @@ export const Disabled: Story = {
           <SignatureCanvas />
           <SignatureUpload />
           <SignatureToolbar />
-        </SignatureRoot>
-      </div>
-    )
-  },
-}
-
-/**
- * Minimal toolbar with limited options
- */
-/**
- * Minimal toolbar - only essential actions
- */
-export const MinimalToolbar: Story = {
-  render: () => {
-    return (
-      <div className="w-full max-w-2xl">
-        <SignatureRoot defaultMode="draw">
-          <SignatureCanvas />
-          <SignatureToolbar 
-            showColorPicker={false} 
-            showStrokeWidth={false}
-            showUndo={false}
-            showRedo={false}
-          />
         </SignatureRoot>
       </div>
     )
@@ -311,9 +262,55 @@ export const RestrictedUpload: Story = {
           maxFileSize={1 * 1024 * 1024} // 1MB
           acceptedFormats={["image/png", "image/jpeg"]}
         >
+          <SignatureTabs />
+          <SignatureCanvas />
           <SignatureUpload />
           <SignatureToolbar showColorPicker={false} showStrokeWidth={false} />
         </SignatureRoot>
+      </div>
+    )
+  },
+}
+
+/**
+ * With Accept Button - for explicit signature confirmation
+ */
+export const WithAcceptButton: Story = {
+  render: () => {
+    const [status, setStatus] = React.useState<string>("Draw or upload your signature")
+
+    return (
+      <div className="space-y-4">
+        <div className="w-full max-w-2xl">
+          <SignatureRoot
+            showAcceptButton={true}
+            acceptButtonLabel="Accept Signature"
+            onAccept={(dataUrl) => {
+              setStatus(`✅ Signature accepted! Data URL length: ${dataUrl.length} characters`)
+              console.log("Signature accepted:", dataUrl)
+            }}
+            onChange={(value) => {
+              if (!value) {
+                setStatus("Draw or upload your signature")
+              }
+            }}
+          >
+            <SignatureTabs />
+            <SignatureCanvas />
+            <SignatureUpload />
+            <SignatureToolbar />
+          </SignatureRoot>
+        </div>
+
+        <div className="w-full max-w-2xl p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border border-blue-200 dark:border-blue-800">
+          <p className="text-sm">
+            <strong>Status:</strong> {status}
+          </p>
+          <p className="text-xs text-gray-600 dark:text-gray-400 mt-2">
+            The "Accept" button explicitly saves and confirms the signature. 
+            Use this for forms where users must consciously confirm their signature.
+          </p>
+        </div>
       </div>
     )
   },
@@ -407,49 +404,7 @@ export const FormIntegration: Story = {
   },
 }
 
-/**
- * With Accept Button - for explicit signature confirmation
- */
-export const WithAcceptButton: Story = {
-  render: () => {
-    const [status, setStatus] = React.useState<string>("Draw or upload your signature")
 
-    return (
-      <div className="space-y-4">
-        <div className="w-full max-w-2xl">
-          <SignatureRoot
-            showAcceptButton={true}
-            acceptButtonLabel="Accept Signature"
-            onAccept={(dataUrl) => {
-              setStatus(`✅ Signature accepted! Data URL length: ${dataUrl.length} characters`)
-              console.log("Signature accepted:", dataUrl)
-            }}
-            onChange={(value) => {
-              if (!value) {
-                setStatus("Draw or upload your signature")
-              }
-            }}
-          >
-            <SignatureTabs />
-            <SignatureCanvas />
-            <SignatureUpload />
-            <SignatureToolbar />
-          </SignatureRoot>
-        </div>
-
-        <div className="w-full max-w-2xl p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border border-blue-200 dark:border-blue-800">
-          <p className="text-sm">
-            <strong>Status:</strong> {status}
-          </p>
-          <p className="text-xs text-gray-600 dark:text-gray-400 mt-2">
-            The "Accept" button explicitly saves and confirms the signature. 
-            Use this for forms where users must consciously confirm their signature.
-          </p>
-        </div>
-      </div>
-    )
-  },
-}
 
 /**
  * Compact size for mobile or small spaces

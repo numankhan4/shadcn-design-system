@@ -11,10 +11,30 @@ export interface SignatureUploadProps extends React.HTMLAttributes<HTMLDivElemen
   width?: number
   /** Upload area height */
   height?: number
+  /** Container background className */
+  containerClassName?: string
+  /** Dropzone border className */
+  dropzoneClassName?: string
+  /** Dropzone text */
+  dropzoneText?: string
+  /** Upload button variant */
+  uploadButtonVariant?: "default" | "outline" | "ghost"
+  /** Upload button className */
+  uploadButtonClassName?: string
 }
 
 export const SignatureUpload = React.forwardRef<HTMLDivElement, SignatureUploadProps>(
-  ({ width = 560, height = 300, className, ...props }, ref) => {
+  ({ 
+    width = 560, 
+    height = 300, 
+    className,
+    containerClassName,
+    dropzoneClassName,
+    dropzoneText = "Drag and drop your signature image here, or click to browse",
+    uploadButtonVariant = "outline",
+    uploadButtonClassName,
+    ...props 
+  }, ref) => {
     const {
       mode,
       uploadedFiles,
@@ -144,6 +164,7 @@ export const SignatureUpload = React.forwardRef<HTMLDivElement, SignatureUploadP
         className={cn(
           "p-6 space-y-4 bg-secondary",
           mode !== "upload" && "hidden",
+          containerClassName,
           className
         )}
         {...props}
@@ -156,11 +177,12 @@ export const SignatureUpload = React.forwardRef<HTMLDivElement, SignatureUploadP
             onDragOver={handleDrag}
             onDrop={handleDrop}
             className={cn(
-              "relative  rounded-lg p-8 text-center transition-colors bg-white",
+              "relative rounded-lg p-8 text-center transition-colors bg-white",
               dragActive
                 ? "border-primary bg-primary/5"
                 : "border-border hover:border-primary/50",
-              disabled && "opacity-50 cursor-not-allowed"
+              disabled && "opacity-50 cursor-not-allowed",
+              dropzoneClassName
             )}
             style={{ width, height, display: 'flex', alignItems: 'center', justifyContent: 'center' }}
           >
@@ -183,7 +205,7 @@ export const SignatureUpload = React.forwardRef<HTMLDivElement, SignatureUploadP
             <div className="space-y-2">
               <h3 className="text-base font-semibold">Upload signature</h3>
               <p className="text-sm text-muted-foreground">
-                Drag and drop images here or click to browse
+                {dropzoneText}
               </p>
               <p className="text-xs text-muted-foreground">
                 {acceptedFormats.map(f => f.split("/")[1].toUpperCase()).join(", ")} up to{" "}
@@ -193,9 +215,10 @@ export const SignatureUpload = React.forwardRef<HTMLDivElement, SignatureUploadP
 
             <Button
               type="button"
+              variant={uploadButtonVariant}
               onClick={() => fileInputRef.current?.click()}
               disabled={disabled}
-              className="mt-2"
+              className={cn("mt-2", uploadButtonClassName)}
             >
               <Upload className="w-4 h-4 mr-2" />
               Select Images
