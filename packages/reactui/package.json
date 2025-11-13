@@ -10,7 +10,11 @@
       "import": "./dist/src/index.js",
       "require": "./dist/src/index.js"
     },
-    "./index.css": "./dist/src/index.css"
+    "./index.css": "./dist/src/index.css",
+    "./lib/utils": {
+      "import": "./dist/src/lib/utils.js",
+      "require": "./dist/src/lib/utils.js"
+    }
   },
   "files": [
     "dist"

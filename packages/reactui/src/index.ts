@@ -4,8 +4,7 @@ export * from './hooks';
 export { ThemeProvider } from "./lib/theme-provider";
 export { cn } from "./utils/cn";
 
-// Extended Components
-export * from './components/extended';
+
 
 // Types
 export * from './types';
