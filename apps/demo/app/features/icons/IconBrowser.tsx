@@ -2,14 +2,34 @@
 
 import React, { useState, useMemo } from 'react';
 import * as LucideIcons from "@c4/shad-icons";
+import type {ShanIconProps} from "@c4/shad-icons";
 import { useClipboard, useSearch } from "@/app/hooks";
 import { SearchBar } from "@/app/ui";
 import { Copy, Check } from "@c4/shad-icons";   
 
+type IconComponentType = React.ComponentType<ShanIconProps>;
+
 interface IconInfo {
     name: string;
-    component: React.ComponentType<any>;
+    component: IconComponentType;
 }
+
+const isRenderableIcon = (maybeIcon: unknown): maybeIcon is IconComponentType => {
+    if (!maybeIcon) {
+        return false;
+    }
+
+    if (typeof maybeIcon === "function") {
+        return true;
+    }
+
+    if (typeof maybeIcon === "object") {
+        const forwardRefLike = maybeIcon as { $$typeof?: symbol };
+        return typeof forwardRefLike.$$typeof === "symbol";
+    }
+
+    return false;
+};
 
 // Create icon data from all available Lucide icons
 const createIconData = (): IconInfo[] => {
@@ -24,11 +44,13 @@ const createIconData = (): IconInfo[] => {
                 name !== 'default' &&
                 name !== 'createLucideIcon' &&
                 name !== 'Icon' &&
-                !name.startsWith('_') && name?.includes("Icon")
+                !name.startsWith('_') &&
+                name?.includes("Icon") &&
+                isRenderableIcon(component)
             ) {
                 icons.push({
                     name,
-                    component: component as React.ComponentType<any>
+                    component
                 });
             }
         });
@@ -38,18 +60,20 @@ const createIconData = (): IconInfo[] => {
     } catch (error) {
         console.error('Error creating icon data:', error);
         // Return a minimal fallback set
+        const fallback = (() => null) as IconComponentType;
+
         return [
             {
                 name: 'Search',
-                component: LucideIcons.Search || (() => null)
+                component: (LucideIcons.Search as IconComponentType) ?? fallback
             },
             {
                 name: 'Copy',
-                component: LucideIcons.Copy || (() => null)
+                component: (LucideIcons.Copy as IconComponentType) ?? fallback
             },
             {
                 name: 'Check',
-                component: LucideIcons.Check || (() => null)
+                component: (LucideIcons.Check as IconComponentType) ?? fallback
             }
         ];
     }
@@ -220,10 +244,19 @@ function IconCard({ icon }: Readonly<IconCardProps>) {
 
 // Safe wrapper to prevent icon rendering crashes
 function SafeIcon({ IconComponent, onError, className = "w-8 h-8" }: Readonly<{
-    IconComponent: React.ComponentType<any>;
+    IconComponent: IconComponentType;
     onError?: () => void;
     className?: string;
 }>) {
+    if (!isRenderableIcon(IconComponent)) {
+        onError?.();
+        return (
+            <div className={`${className} bg-gray-200 dark:bg-gray-700 rounded flex items-center justify-center`}>
+                <span className="text-xs text-gray-500">?</span>
+            </div>
+        );
+    }
+
     try {
         return <IconComponent className={className} />;
     } catch (error) {
