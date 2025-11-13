@@ -21,7 +21,7 @@ const config: StorybookConfig = {
     '../src/**/*.stories.@(js|jsx|ts|tsx)',
     '../src/**/*.stories.*',
     // Include variant stories but they won't be built into the main package
-    '../src/components/variants/**/*.stories.@(js|jsx|ts|tsx)',
+    '../src/stories/Components/Variants/**/*.stories.@(js|jsx|ts|tsx)',
   ],
 
   addons: [

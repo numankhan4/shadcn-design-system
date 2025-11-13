@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { FieldExtended } from './../../../../components/variants/field/field-extended';
+import { FieldExtended } from '../../../../components/variants/field/field-extended';
 import { Input } from '../../../../components/ui/Input';
 
 const meta: Meta<typeof FieldExtended> = {

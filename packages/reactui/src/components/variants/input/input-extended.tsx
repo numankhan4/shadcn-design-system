@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { Input } from '../../ui/input';
+import { Input } from '../../ui/Input';
 
 // Simple class name utility for self-contained component
 function cn(...classes: (string | boolean | null | undefined)[]): string {

@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { useState, useCallback } from 'react';
-import { Button } from '../../ui/button';
+import { Button } from '../../ui/Button';
 import { Loader2, Check, X } from '@c4/shad-icons';
 
 // Simple class name utility for self-contained component
