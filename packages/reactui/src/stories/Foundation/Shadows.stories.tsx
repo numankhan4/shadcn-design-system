@@ -140,6 +140,10 @@ const compositeGroups = [
 const meta: Meta = {
     title: "Foundation/Shadows",
     parameters: {
+        layout: 'fullscreen',
+        viewport: {
+            defaultViewport: 'responsive'
+        },
         docs: {
             description: {
                 component: `
@@ -187,6 +191,12 @@ Tailwind arbitrary value example:
 
 Visual examples below show each composite and primitive token.
                 `
+            },
+            canvas: {
+                style: {
+                    width: '100%',
+                    maxWidth: '100%'
+                }
             }
         }
     }
