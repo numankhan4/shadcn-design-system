@@ -49,15 +49,10 @@ html {
    Docs Wrapper & Layout
    ============================================ */
 
-.sbdocs-wrapper {
+.sbdocs-wrapper .sbdocs-content{
   padding: var(--docs-padding) !important;
-    max-width: var(--docs-max-width) !important;
-    margin: 0 auto !important;
+  max-width: var(--docs-max-width) !important;
   font-family: 'Inter', sans-serif !important;
-}
-
-.sbdocs-content {
-  max-width: 100% !important;
 }
 
 .sbdocs-preview{
@@ -339,6 +334,118 @@ code:not([class*="language-"]) {
 
 .sbdocs-toc-list a:hover {
   color: var(--docs-primary) !important;
+}
+
+/* ============================================
+   TOC Container Width Override (Dynamic Classes)
+   ============================================ */
+
+/* Target dynamic Storybook TOC wrapper classes - Increased width */
+[class*="css-"][class*="wizkyk"],
+[class^="css-1wizkyk"],
+div[class*="css-"][class*="khkg"] {
+  width: 18rem !important; /* Increased from 10rem to 18rem */
+  min-width: 18rem !important;
+}
+
+/* TOC links - truncate with ellipsis and show tooltip on hover */
+.toc-wrapper .toc-link {
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  padding-right: 0.5rem !important;
+  padding-left: 0.75rem !important;
+  display: block !important;
+  position: relative !important;
+  transition: all 0.2s ease !important;
+}
+
+/* Tooltip on hover for truncated text */
+.toc-wrapper .toc-link[title]:hover::after {
+  content: attr(title) !important;
+  position: absolute !important;
+  left: 100% !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  background: hsl(222.2, 47.4%, 11.2%) !important;
+  color: hsl(210, 40%, 98%) !important;
+  padding: 0.5rem 0.75rem !important;
+  border-radius: 6px !important;
+  font-size: 0.875rem !important;
+  white-space: nowrap !important;
+  z-index: 1000 !important;
+  margin-left: 0.5rem !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06) !important;
+  pointer-events: none !important;
+}
+
+.toc-wrapper .toc-list{
+   border-left: 0 !important;
+}
+
+/* Style TOC list items */
+.toc-list-item {
+  margin: 0.25rem 0 !important;
+  position: relative !important;
+}
+
+/* TOC tracking lines (vertical lines) */
+.toc-list-item::before {
+  content: '' !important;
+  position: absolute !important;
+  left: 0 !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  width: 2px !important;
+  background-color: #C7E2FF !important;
+  transition: background-color 0.2s ease !important;
+  border-color: #C7E2FF !important;
+}
+
+/* Active TOC item tracking line */
+.toc-list-item.is-active-li::before {
+  background-color: #1434CB !important;
+  border-color: #1434CB !important;
+}
+
+/* Active TOC link styling */
+.toc-link.is-active-link {
+  color: #1434CB !important;
+  font-weight: 600 !important;
+}
+
+/* Regular TOC link color */
+.toc-wrapper .toc-link {
+  color: var(--docs-text-color) !important;
+  text-decoration: none !important;
+}
+
+.toc-wrapper .toc-link:hover {
+  color: #1434CB !important;
+  background-color: rgba(20, 52, 203, 0.05) !important;
+}
+
+/* Nested TOC lists indentation */
+.toc-list .toc-list {
+  padding-left: 1rem !important;
+  margin-left: 0.5rem !important;
+}
+
+/* Adjust nested list items with border */
+.toc-list .toc-list .toc-list-item::before {
+  left: -0.5rem !important;
+}
+
+/* TOC title styling */
+.toc-wrapper + p,
+[class*="css-ghy3je"] {
+  font-size: 0.875rem !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  color: var(--docs-muted-color) !important;
+  margin-bottom: 0.75rem !important;
+  padding-left: 0.75rem !important;
 }
 
 /* ============================================
