@@ -121,14 +121,11 @@ export const CustomStyling: Story = {
           defaultStrokeColor="#8B5CF6" 
           defaultStrokeWidth={5}
         >
-          {/* Styled Tabs Container */}
+          {/* Styled Tabs Container - Custom Underline Colors */}
           <SignatureTabs 
-            labels={{ draw: "Draw Signature", upload: "Upload Image" }}
-            containerClassName="bg-purple-50 dark:bg-purple-900/20 rounded-t-lg"
-            tabVariant="ghost"
-            tabClassName="text-base font-semibold hover:bg-purple-100 dark:hover:bg-purple-900/30 rounded-lg transition-all duration-200"
-            activeTabClassName="text-purple-700 dark:text-purple-300 bg-white dark:bg-purple-900/50 shadow-md"
-            indicatorClassName="h-1 bg-gradient-to-r from-purple-500 to-pink-500 rounded-t-lg"
+            labels={{ draw: "✍️ Draw Signature", upload: "📤 Upload Image" }}
+            containerClassName="bg-gradient-to-r from-purple-50 to-pink-50 dark:from-purple-950/30 dark:to-pink-950/30"
+            tabClassName="text-base font-semibold data-[state=active]:border-purple-500 data-[state=active]:text-purple-700 dark:data-[state=active]:border-purple-400 dark:data-[state=active]:text-purple-300"
           />
 
           {/* Styled Canvas Container */}
