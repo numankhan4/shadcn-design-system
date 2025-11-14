@@ -1,7 +1,19 @@
 import type { Meta, StoryObj } from "@storybook/react"
 import * as React from "react"
 import { InlineEdit } from "../../../components/custom/inline-edit/inline-edit"
-import { User, Mail, Phone, MapPin } from "lucide-react"
+import { Input } from "../../../components/ui/Input"
+import { Textarea } from "../../../components/ui/textarea"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../../../components/ui/select"
+import { Badge } from "../../../components/ui/badge"
+import { cn } from "../../../utils/cn"
+
+// Helper component for InlineEditableTextfield (without action buttons)
+const InlineEditableTextfield = ({
+  testId,
+  ...props
+}: React.ComponentProps<typeof InlineEdit> & { testId?: string }) => {
+  return <InlineEdit hideActionButtons {...props} />
+}
 
 const meta: Meta<typeof InlineEdit> = {
   title: "Components/Custom/InlineEdit",
@@ -14,9 +26,9 @@ const meta: Meta<typeof InlineEdit> = {
         component: `A versatile inline edit component that allows users to edit text directly in place with a seamless user experience. Supports multiple interaction modes, validation, and comprehensive customization options.
 
 ## Features
-- 🎨 Multiple variants (primary, secondary, destructive, outline, ghost)
-- 📏 Five size options (xs, sm, base, lg, xl)
-- 🎯 Two edit modes: Button labels (Cancel/Save) or Icon buttons (✕/✓)
+- 🎨 Custom render props for read and edit views
+- 📏 Flexible layout with full container width support
+- 🎯 Multiple input types: text field, text area, select, and more
 - ⌨️ Keyboard navigation (Enter to save, Escape to cancel)
 - ✅ Built-in validation and required field support
 - 🔒 Disabled and loading states
@@ -28,33 +40,35 @@ const meta: Meta<typeof InlineEdit> = {
 \`\`\`tsx
 import { InlineEdit } from "@c4/reactui"
 
-// Basic usage (uncontrolled)
-<InlineEdit 
-  defaultValue="Team Member"
-  placeholder="Enter team member name"
-/>
-
-// Controlled usage
-const [value, setValue] = React.useState("Team Member")
-<InlineEdit 
-  value={value}
-  onChange={setValue}
-  onSave={(newValue) => console.log("Saved:", newValue)}
-/>
-
-// With validation
+// Text field with custom views
 <InlineEdit
-  required
-  validate={(value) => {
-    if (value.length < 3) return "Must be at least 3 characters"
-    return true
-  }}
+  defaultValue="Team name"
+  label="Team name"
+  editButtonLabel="Team name"
+  editView={({ errorMessage, ...fieldProps }) => (
+    <Input {...fieldProps} autoFocus />
+  )}
+  readView={() => <div>Team name</div>}
+  onConfirm={(value) => console.log("Saved:", value)}
 />
 
-// Icon mode
+// Text area
 <InlineEdit
-  iconMode
+  defaultValue="Description"
+  editView={({ errorMessage, ...fieldProps }, ref) => (
+    <Textarea {...fieldProps} ref={ref} />
+  )}
+  readView={() => <div>Description</div>}
+  onConfirm={(value) => console.log("Saved:", value)}
+  keepEditViewOpenOnBlur
+  readViewFitContainerWidth
+/>
+
+// Without action buttons
+<InlineEdit
   defaultValue="Quick edit"
+  hideActionButtons
+  onConfirm={(value) => console.log("Saved:", value)}
 />
 \`\`\`
 
@@ -66,170 +80,41 @@ const [value, setValue] = React.useState("Team Member")
       },
     },
   },
-  argTypes: {
-    value: {
-      control: "text",
-      description: "Controlled value",
-      table: {
-        type: { summary: "string" },
-      },
-    },
-    defaultValue: {
-      control: "text",
-      description: "Initial value for uncontrolled component",
-      table: {
-        type: { summary: "string" },
-        defaultValue: { summary: '""' },
-      },
-    },
-    placeholder: {
-      control: "text",
-      description: "Placeholder text when value is empty",
-      table: {
-        type: { summary: "string" },
-        defaultValue: { summary: '"Click to edit"' },
-      },
-    },
-    size: {
-      control: "select",
-      options: ["xs", "sm", "base", "lg", "xl"],
-      description: "Size of the component",
-      table: {
-        type: { summary: "xs | sm | base | lg | xl" },
-        defaultValue: { summary: "base" },
-      },
-    },
-    variant: {
-      control: "select",
-      options: ["primary", "secondary", "destructive", "outline", "ghost"],
-      description: "Visual style variant",
-      table: {
-        type: { summary: "primary | secondary | destructive | outline | ghost" },
-        defaultValue: { summary: "primary" },
-      },
-    },
-    disabled: {
-      control: "boolean",
-      description: "Whether the component is disabled",
-      table: {
-        type: { summary: "boolean" },
-        defaultValue: { summary: "false" },
-      },
-    },
-    loading: {
-      control: "boolean",
-      description: "Whether the component is in loading state",
-      table: {
-        type: { summary: "boolean" },
-        defaultValue: { summary: "false" },
-      },
-    },
-    iconMode: {
-      control: "boolean",
-      description: "Use icon buttons (✕/✓) instead of text buttons",
-      table: {
-        type: { summary: "boolean" },
-        defaultValue: { summary: "false" },
-      },
-    },
-    required: {
-      control: "boolean",
-      description: "Whether the field is required",
-      table: {
-        type: { summary: "boolean" },
-        defaultValue: { summary: "false" },
-      },
-    },
-    maxLength: {
-      control: "number",
-      description: "Maximum character length",
-      table: {
-        type: { summary: "number" },
-      },
-    },
-    onChange: {
-      action: "changed",
-      description: "Callback when value changes",
-      table: {
-        type: { summary: "(value: string) => void" },
-      },
-    },
-    onSave: {
-      action: "saved",
-      description: "Callback when value is saved",
-      table: {
-        type: { summary: "(value: string) => void" },
-      },
-    },
-    onCancel: {
-      action: "cancelled",
-      description: "Callback when edit is cancelled",
-      table: {
-        type: { summary: "() => void" },
-      },
-    },
-    onEditStart: {
-      action: "edit-started",
-      description: "Callback when edit mode is activated",
-      table: {
-        type: { summary: "() => void" },
-      },
-    },
-  },
-  args: {
-    defaultValue: "Team Member",
-    placeholder: "Click to edit",
-    size: "base",
-    variant: "primary",
-    disabled: false,
-    loading: false,
-    iconMode: false,
-    required: false,
-  },
 }
 
 export default meta
 type Story = StoryObj<typeof meta>
 
 /**
- * Interactive playground to test all inline edit configurations
+ * Basic text field inline edit - the default and most common use case.
+ * Uses custom editView and readView for complete control over rendering.
  */
-export const Playground: Story = {
-  render: (args) => {
-    const [value, setValue] = React.useState(args.defaultValue || "Team Member")
-
-    return (
-      <div className="w-full max-w-md">
-        <InlineEdit
-          {...args}
-          value={value}
-          onChange={setValue}
-        />
-      </div>
-    )
-  },
-}
-
-/**
- * Basic inline edit with default settings - the most common use case
- */
-export const Default: Story = {
+export const TextField: Story = {
   render: () => {
-    const [value, setValue] = React.useState("Team Member")
+    const initialValue = "Team name"
+    const [editValue, setEditValue] = React.useState(initialValue)
 
     return (
-      <div className="space-y-4">
+      <div className="space-y-4 max-w-md">
         <div>
-          <label className="text-sm font-medium mb-2 block">Edit Team Member Name</label>
+          <label className="text-sm font-medium mb-2 block">Team name</label>
           <InlineEdit
-            value={value}
-            onChange={setValue}
-            onSave={(newValue) => console.log("Saved:", newValue)}
-            placeholder="Enter name"
+            defaultValue={editValue}
+            label="Team name"
+            editButtonLabel={editValue || initialValue}
+            editView={({ errorMessage, ...fieldProps }) => (
+              <Input {...fieldProps} autoFocus className="w-full" />
+            )}
+            readView={() => (
+              <div className="px-3 py-2 min-h-9 flex items-center">
+                {editValue || initialValue}
+              </div>
+            )}
+            onConfirm={(value) => setEditValue(value)}
           />
         </div>
         <div className="text-sm text-muted-foreground">
-          Current value: <strong>{value}</strong>
+          Current value: <strong>{editValue}</strong>
         </div>
       </div>
     )
@@ -237,25 +122,41 @@ export const Default: Story = {
 }
 
 /**
- * Icon mode uses check and cross icons instead of Cancel/Save buttons
+ * Text area for multi-line input. Uses keepEditViewOpenOnBlur to prevent
+ * accidental closure when clicking inside the textarea.
  */
-export const IconMode: Story = {
+export const TextArea: Story = {
   render: () => {
-    const [value, setValue] = React.useState("Team Member")
+    const initialValue = "Enter your feedback here..."
+    const [editValue, setEditValue] = React.useState(initialValue)
 
     return (
-      <div className="space-y-4">
+      <div className="space-y-4 max-w-2xl">
         <div>
-          <label className="text-sm font-medium mb-2 block">Icon Mode</label>
+          <label className="text-sm font-medium mb-2 block">Send feedback</label>
           <InlineEdit
-            value={value}
-            onChange={setValue}
-            iconMode
-            placeholder="Click to edit"
+            defaultValue={editValue}
+            label="Send feedback"
+            editButtonLabel={editValue || initialValue}
+            editView={({ errorMessage, ...fieldProps }, ref) => (
+              <Textarea
+                {...fieldProps}
+                ref={ref as React.Ref<HTMLTextAreaElement>}
+                className="min-h-32"
+              />
+            )}
+            readView={() => (
+              <div className="px-3 py-2 min-h-32 whitespace-pre-wrap">
+                {editValue || initialValue}
+              </div>
+            )}
+            onConfirm={setEditValue}
+            keepEditViewOpenOnBlur
+            readViewFitContainerWidth
           />
         </div>
         <div className="text-sm text-muted-foreground">
-          Hover over the text and click to see icon-based editing
+          Click inside the textarea - it won't close on blur
         </div>
       </div>
     )
@@ -263,576 +164,479 @@ export const IconMode: Story = {
 }
 
 /**
- * All available size variants from extra small to extra large
+ * Select dropdown with multiple selection. Shows how to use custom components
+ * in editView and display selected values as badges in readView.
  */
-export const Sizes: Story = {
+export const SelectDropdown: Story = {
   render: () => {
-    return (
-      <div className="space-y-6">
-        <div>
-          <label className="text-xs font-medium mb-2 block">Extra Small (xs)</label>
-          <InlineEdit
-            defaultValue="Team Member"
-            size="xs"
-          />
-        </div>
-        <div>
-          <label className="text-sm font-medium mb-2 block">Small (sm)</label>
-          <InlineEdit
-            defaultValue="Team Member"
-            size="sm"
-          />
-        </div>
-        <div>
-          <label className="text-base font-medium mb-2 block">Base (default)</label>
-          <InlineEdit
-            defaultValue="Team Member"
-            size="base"
-          />
-        </div>
-        <div>
-          <label className="text-lg font-medium mb-2 block">Large (lg)</label>
-          <InlineEdit
-            defaultValue="Team Member"
-            size="lg"
-          />
-        </div>
-        <div>
-          <label className="text-xl font-medium mb-2 block">Extra Large (xl)</label>
-          <InlineEdit
-            defaultValue="Team Member"
-            size="xl"
-          />
-        </div>
-      </div>
-    )
-  },
-}
+    const selectOptions = ["JavaScript", "TypeScript", "Python", "Rust", "Go"]
+    const [editValue, setEditValue] = React.useState<string[]>(["TypeScript"])
 
-/**
- * Different visual style variants for various contexts
- */
-export const Variants: Story = {
-  render: () => {
-    return (
-      <div className="space-y-6">
-        <div>
-          <label className="text-sm font-medium mb-2 block">Primary (default)</label>
-          <InlineEdit
-            defaultValue="Team Member"
-            variant="primary"
-          />
-        </div>
-        <div>
-          <label className="text-sm font-medium mb-2 block">Secondary</label>
-          <InlineEdit
-            defaultValue="Team Member"
-            variant="secondary"
-          />
-        </div>
-        <div>
-          <label className="text-sm font-medium mb-2 block">Destructive</label>
-          <InlineEdit
-            defaultValue="Delete this item"
-            variant="destructive"
-          />
-        </div>
-        <div>
-          <label className="text-sm font-medium mb-2 block">Outline</label>
-          <InlineEdit
-            defaultValue="Team Member"
-            variant="outline"
-          />
-        </div>
-        <div>
-          <label className="text-sm font-medium mb-2 block">Ghost</label>
-          <InlineEdit
-            defaultValue="Team Member"
-            variant="ghost"
-          />
-        </div>
-      </div>
-    )
-  },
-}
+    const inlineEditLabel = `${editValue.length} skill${editValue.length !== 1 ? 's' : ''} selected`
+    const selectLabel = "Select skills"
 
-/**
- * Validation examples including required fields and custom validation
- */
-export const WithValidation: Story = {
-  render: () => {
-    const [email, setEmail] = React.useState("user@example.com")
-    const [username, setUsername] = React.useState("johndoe")
-
-    return (
-      <div className="space-y-6">
-        <div>
-          <label className="text-sm font-medium mb-2 block">Required Field</label>
-          <InlineEdit
-            value={username}
-            onChange={setUsername}
-            required
-            placeholder="Username is required"
-          />
-          <p className="text-xs text-muted-foreground mt-1">
-            This field cannot be empty
-          </p>
-        </div>
-
-        <div>
-          <label className="text-sm font-medium mb-2 block">Email Validation</label>
-          <InlineEdit
-            value={email}
-            onChange={setEmail}
-            validate={(value) => {
-              if (!value.includes("@")) return "Please enter a valid email"
-              return true
-            }}
-            placeholder="Enter email"
-          />
-          <p className="text-xs text-muted-foreground mt-1">
-            Must contain @ symbol
-          </p>
-        </div>
-
-        <div>
-          <label className="text-sm font-medium mb-2 block">Min Length Validation</label>
-          <InlineEdit
-            defaultValue="Hi"
-            validate={(value) => {
-              if (value.length < 3) return "Must be at least 3 characters"
-              return true
-            }}
-            placeholder="Min 3 characters"
-          />
-          <p className="text-xs text-muted-foreground mt-1">
-            Minimum 3 characters required
-          </p>
-        </div>
-      </div>
-    )
-  },
-}
-
-/**
- * Maximum character length with counter display
- */
-export const WithMaxLength: Story = {
-  render: () => {
-    const [value, setValue] = React.useState("Team Member")
-
-    return (
-      <div className="space-y-4">
-        <div>
-          <label className="text-sm font-medium mb-2 block">Bio (max 50 characters)</label>
-          <InlineEdit
-            value={value}
-            onChange={setValue}
-            maxLength={50}
-            placeholder="Enter your bio"
-          />
-        </div>
-        <p className="text-xs text-muted-foreground">
-          Character counter appears when editing
-        </p>
-      </div>
-    )
-  },
-}
-
-/**
- * Disabled state prevents any interaction
- */
-export const Disabled: Story = {
-  render: () => {
-    return (
-      <div className="space-y-4">
-        <div>
-          <label className="text-sm font-medium mb-2 block">Disabled State</label>
-          <InlineEdit
-            defaultValue="Cannot edit this"
-            disabled
-          />
-        </div>
-        <p className="text-xs text-muted-foreground">
-          Hover and click interactions are disabled
-        </p>
-      </div>
-    )
-  },
-}
-
-/**
- * Loading state for async operations
- */
-export const Loading: Story = {
-  render: () => {
-    const [value, setValue] = React.useState("Team Member")
-    const [loading, setLoading] = React.useState(false)
-
-    const handleSave = async (newValue: string) => {
-      setLoading(true)
-      // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 2000))
-      setValue(newValue)
-      setLoading(false)
+    const onConfirm = (value: string) => {
+      // Toggle selection
+      if (editValue.includes(value)) {
+        setEditValue(editValue.filter(v => v !== value))
+      } else {
+        setEditValue([...editValue, value])
+      }
     }
 
     return (
-      <div className="space-y-4">
+      <div className="space-y-4 max-w-md">
         <div>
-          <label className="text-sm font-medium mb-2 block">Async Save</label>
+          <label className="text-sm font-medium mb-2 block">Skills</label>
           <InlineEdit
-            value={value}
-            onChange={setValue}
-            onSave={handleSave}
-            loading={loading}
+            defaultValue={editValue.join(",")}
+            label={inlineEditLabel}
+            editButtonLabel={editValue.length > 0 ? inlineEditLabel : selectLabel}
+            editView={(fieldProps) => (
+              <div className="w-full">
+                <Select
+                  value={fieldProps.value}
+                  onValueChange={(value) => {
+                    onConfirm(value)
+                  }}
+                >
+                  <SelectTrigger className="w-full">
+                    <SelectValue placeholder={selectLabel} />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {selectOptions.map((option) => (
+                      <SelectItem key={option} value={option}>
+                        {option}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+            )}
+            readView={() =>
+              editValue && editValue.length === 0 ? (
+                <div className="px-3 py-2 text-muted-foreground">{selectLabel}</div>
+              ) : (
+                <div className="flex flex-wrap gap-2 px-3 py-2">
+                  {editValue &&
+                    editValue.map((skill) => (
+                      <Badge key={skill} variant="secondary">
+                        {skill}
+                      </Badge>
+                    ))}
+                </div>
+              )
+            }
+            onConfirm={(value) => {
+              // This is called when clicking outside
+              // Selection is already handled in the Select component
+            }}
+            keepEditViewOpenOnBlur
           />
         </div>
-        <p className="text-xs text-muted-foreground">
-          {loading ? "Saving..." : "Try editing and saving to see loading state"}
-        </p>
+        <div className="text-sm text-muted-foreground">
+          Selected skills: <strong>{editValue.join(", ") || "None"}</strong>
+        </div>
       </div>
     )
   },
 }
 
 /**
- * Empty state with placeholder text
+ * Custom styled text field with enhanced visual design.
+ * Demonstrates using custom CSS and styling in editView.
  */
-export const EmptyState: Story = {
+export const CustomText: Story = {
   render: () => {
+    const initialValue = "Custom styled text"
+    const [editValue, setEditValue] = React.useState(initialValue)
+
     return (
-      <div className="space-y-4">
+      <div className="space-y-4 max-w-md">
         <div>
-          <label className="text-sm font-medium mb-2 block">Empty Field</label>
+          <label className="text-sm font-medium mb-2 block">Custom Text</label>
           <InlineEdit
-            defaultValue=""
-            placeholder="Click to add a name"
+            defaultValue={editValue}
+            editButtonLabel={editValue || initialValue}
+            editView={({ errorMessage, ...fieldProps }) => (
+              <Input
+                {...fieldProps}
+                autoFocus
+                className={cn(
+                  "w-full font-semibold text-lg",
+                  "border-2 border-primary/50 focus-visible:border-primary"
+                )}
+              />
+            )}
+            readView={() => (
+              <div
+                data-testid="read-view"
+                className="px-3 py-2 font-semibold text-lg text-primary"
+              >
+                {editValue || initialValue}
+              </div>
+            )}
+            onConfirm={(value) => {
+              setEditValue(value)
+            }}
           />
         </div>
-        <p className="text-xs text-muted-foreground">
-          Placeholder is shown when value is empty
-        </p>
       </div>
     )
   },
 }
 
 /**
- * Profile form demonstrating multiple inline edit fields
+ * Without action buttons - auto-saves on Enter or blur.
+ * Perfect for quick inline editing without confirmation.
  */
-export const ProfileForm: Story = {
+export const NoActionButtons: Story = {
   render: () => {
-    const [profile, setProfile] = React.useState({
-      name: "John Doe",
-      email: "john.doe@example.com",
-      phone: "+1 234 567 8900",
-      location: "San Francisco, CA",
-      bio: "Product designer passionate about creating delightful user experiences.",
+    const placeholderLabel = "Enter postcode"
+    const [editValue, setEditValue] = React.useState("")
+
+    return (
+      <div className="space-y-4 max-w-md">
+        <div>
+          <label className="text-sm font-medium mb-2 block">Postcode</label>
+          <InlineEditableTextfield
+            testId="editable-text-field"
+            defaultValue={editValue}
+            label="Postcode"
+            editButtonLabel={editValue || placeholderLabel}
+            onConfirm={(value) => setEditValue(value)}
+            placeholder={placeholderLabel}
+            hideActionButtons
+            editView={({ errorMessage, ...fieldProps }) => (
+              <Input {...fieldProps} autoFocus className="w-full" />
+            )}
+            readView={() => (
+              <div className="px-3 py-2 min-h-9 text-muted-foreground">
+                {editValue || placeholderLabel}
+              </div>
+            )}
+          />
+        </div>
+        <div className="text-sm text-muted-foreground">
+          Press Enter or click outside to save automatically
+        </div>
+      </div>
+    )
+  },
+}
+
+/**
+ * With validation - validates email format before saving.
+ * Shows error message for invalid input.
+ */
+export const Validation: Story = {
+  render: () => {
+    const placeholderLabel = "Enter email"
+    const [editValue, setEditValue] = React.useState("user@example.com")
+
+    return (
+      <div className="space-y-4 max-w-md">
+        <div>
+          <label className="text-sm font-medium mb-2 block">Email</label>
+          <InlineEdit
+            defaultValue={editValue}
+            label="Email"
+            editButtonLabel={editValue || placeholderLabel}
+            editView={({ errorMessage, ...fieldProps }) => (
+              <div className="w-full">
+                <Input
+                  {...fieldProps}
+                  autoFocus
+                  className={cn(
+                    "w-full",
+                    fieldProps.isInvalid && "border-destructive"
+                  )}
+                />
+                {fieldProps.isInvalid && (
+                  <p className="text-xs text-destructive mt-1">
+                    {errorMessage}
+                  </p>
+                )}
+              </div>
+            )}
+            readView={() => (
+              <div className="px-3 py-2 min-h-9 flex items-center">
+                {editValue || placeholderLabel}
+              </div>
+            )}
+            onConfirm={(value) => setEditValue(value)}
+            validate={(value) => {
+              if (!value.includes("@")) {
+                return "Please enter a valid email address"
+              }
+              return true
+            }}
+            placeholder={placeholderLabel}
+          />
+        </div>
+      </div>
+    )
+  },
+}
+
+/**
+ * Opens with edit view by default - useful for forms or new entries.
+ * Uses startWithEditViewOpen prop.
+ */
+export const StartWithEditView: Story = {
+  render: () => {
+    const placeholderLabel = "Enter team name"
+    const [editValue, setEditValue] = React.useState("")
+
+    return (
+      <div className="space-y-4 max-w-md">
+        <div>
+          <label className="text-sm font-medium mb-2 block">Team name</label>
+          <InlineEditableTextfield
+            testId="editable-text-field"
+            defaultValue={editValue}
+            label="Team name"
+            editButtonLabel={editValue || placeholderLabel}
+            onConfirm={(value) => setEditValue(value)}
+            placeholder={placeholderLabel}
+            startWithEditViewOpen
+            editView={({ errorMessage, ...fieldProps }) => (
+              <Input {...fieldProps} autoFocus className="w-full" />
+            )}
+            readView={() => (
+              <div className="px-3 py-2 min-h-9">
+                {editValue || placeholderLabel}
+              </div>
+            )}
+          />
+        </div>
+        <div className="text-sm text-muted-foreground">
+          This field starts in edit mode
+        </div>
+      </div>
+    )
+  },
+}
+
+/**
+ * Required field with validation - shows error if field is empty.
+ * Demonstrates required prop with custom error display and inline error popup.
+ */
+export const RequiredField: Story = {
+  render: () => {
+    const initialValue = "Required description"
+    const [editValue, setEditValue] = React.useState(initialValue)
+
+    const validate = (value: string) => {
+      if (!value || value.trim() === "") {
+        return "This field is required"
+      }
+      return true
+    }
+
+    return (
+      <div className="space-y-4 max-w-md">
+        <div>
+          <label className="text-sm font-medium mb-2 block">
+            Description <span className="text-destructive">*</span>
+          </label>
+          <InlineEdit
+            defaultValue={editValue}
+            label="Description"
+            editButtonLabel={editValue || initialValue}
+            editView={({ errorMessage, ...fieldProps }) => (
+              <div className="relative w-full">
+                <Input
+                  {...fieldProps}
+                  data-testid="edit-view"
+                  autoFocus
+                  className={cn(
+                    "w-full",
+                    fieldProps.isInvalid && "border-destructive pr-10"
+                  )}
+                />
+                {fieldProps.isInvalid && (
+                  <div className="absolute right-3 top-1/2 -translate-y-1/2">
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      className="text-destructive"
+                      aria-label="error"
+                    >
+                      <path
+                        fillRule="evenodd"
+                        clipRule="evenodd"
+                        d="M8 14A6 6 0 108 2a6 6 0 000 12zm0-1.5A4.5 4.5 0 118 3.5a4.5 4.5 0 010 9zM8 4.75a.75.75 0 01.75.75v3a.75.75 0 01-1.5 0v-3A.75.75 0 018 4.75zM8 11a.75.75 0 100-1.5.75.75 0 000 1.5z"
+                        fill="currentColor"
+                      />
+                    </svg>
+                  </div>
+                )}
+                {fieldProps.isInvalid && errorMessage && (
+                  <div
+                    id="error-message"
+                    className="absolute top-full left-0 mt-1 p-2 bg-destructive/10 border border-destructive/20 rounded-md text-xs text-destructive z-10 min-w-[200px]"
+                  >
+                    {errorMessage}
+                  </div>
+                )}
+              </div>
+            )}
+            readView={() => (
+              <div data-testid="read-view" className="px-3 py-2 min-h-9">
+                {editValue}
+              </div>
+            )}
+            onConfirm={(value) => setEditValue(value)}
+            validate={validate}
+            required
+          />
+        </div>
+        <div className="text-sm text-muted-foreground">
+          Try clearing the field to see validation error
+        </div>
+      </div>
+    )
+  },
+}
+
+/**
+ * Complete example showing all variations together in a form context
+ */
+export const CompleteExample: Story = {
+  render: () => {
+    const [formData, setFormData] = React.useState({
+      teamName: "Engineering Team",
+      description: "A team focused on building great products",
+      email: "team@example.com",
+      postcode: "12345",
+      skills: ["TypeScript", "React"],
     })
 
     return (
       <div className="max-w-2xl space-y-6 p-6 border rounded-lg">
-        <h2 className="text-2xl font-bold mb-6">User Profile</h2>
+        <h2 className="text-2xl font-bold mb-6">Team Profile</h2>
 
-        <div className="space-y-4">
-          <div className="flex items-start gap-4">
-            <User className="size-5 text-muted-foreground mt-1" />
-            <div className="flex-1">
-              <label className="text-sm font-medium mb-2 block">Full Name</label>
-              <InlineEdit
-                value={profile.name}
-                onChange={(value) => setProfile({ ...profile, name: value })}
-                required
-                placeholder="Enter your name"
-              />
-            </div>
-          </div>
+        {/* Text Field */}
+        <div>
+          <label className="text-sm font-medium mb-2 block">Team Name</label>
+          <InlineEdit
+            defaultValue={formData.teamName}
+            label="Team name"
+            editButtonLabel={formData.teamName}
+            editView={({ errorMessage, ...fieldProps }) => (
+              <Input {...fieldProps} autoFocus className="w-full" />
+            )}
+            readView={() => (
+              <div className="px-3 py-2 min-h-9">{formData.teamName}</div>
+            )}
+            onConfirm={(value) =>
+              setFormData({ ...formData, teamName: value })
+            }
+          />
+        </div>
 
-          <div className="flex items-start gap-4">
-            <Mail className="size-5 text-muted-foreground mt-1" />
-            <div className="flex-1">
-              <label className="text-sm font-medium mb-2 block">Email</label>
-              <InlineEdit
-                value={profile.email}
-                onChange={(value) => setProfile({ ...profile, email: value })}
-                validate={(value) => {
-                  if (!value.includes("@")) return "Invalid email address"
-                  return true
-                }}
-                placeholder="Enter your email"
+        {/* Text Area */}
+        <div>
+          <label className="text-sm font-medium mb-2 block">Description</label>
+          <InlineEdit
+            defaultValue={formData.description}
+            label="Description"
+            editButtonLabel={formData.description}
+            editView={({ errorMessage, ...fieldProps }, ref) => (
+              <Textarea
+                {...fieldProps}
+                ref={ref as React.Ref<HTMLTextAreaElement>}
+                className="min-h-24"
               />
-            </div>
-          </div>
+            )}
+            readView={() => (
+              <div className="px-3 py-2 min-h-24 whitespace-pre-wrap">
+                {formData.description}
+              </div>
+            )}
+            onConfirm={(value) =>
+              setFormData({ ...formData, description: value })
+            }
+            keepEditViewOpenOnBlur
+            readViewFitContainerWidth
+          />
+        </div>
 
-          <div className="flex items-start gap-4">
-            <Phone className="size-5 text-muted-foreground mt-1" />
-            <div className="flex-1">
-              <label className="text-sm font-medium mb-2 block">Phone</label>
-              <InlineEdit
-                value={profile.phone}
-                onChange={(value) => setProfile({ ...profile, phone: value })}
-                iconMode
-                placeholder="Enter your phone"
-              />
-            </div>
-          </div>
+        {/* Email with Validation */}
+        <div>
+          <label className="text-sm font-medium mb-2 block">Email</label>
+          <InlineEdit
+            defaultValue={formData.email}
+            label="Email"
+            editButtonLabel={formData.email}
+            editView={({ errorMessage, ...fieldProps }) => (
+              <div className="w-full">
+                <Input
+                  {...fieldProps}
+                  autoFocus
+                  className={cn(
+                    "w-full",
+                    fieldProps.isInvalid && "border-destructive"
+                  )}
+                />
+                {fieldProps.isInvalid && (
+                  <p className="text-xs text-destructive mt-1">
+                    {errorMessage}
+                  </p>
+                )}
+              </div>
+            )}
+            readView={() => (
+              <div className="px-3 py-2 min-h-9">{formData.email}</div>
+            )}
+            onConfirm={(value) => setFormData({ ...formData, email: value })}
+            validate={(value) => {
+              if (!value.includes("@")) return "Invalid email address"
+              return true
+            }}
+          />
+        </div>
 
-          <div className="flex items-start gap-4">
-            <MapPin className="size-5 text-muted-foreground mt-1" />
-            <div className="flex-1">
-              <label className="text-sm font-medium mb-2 block">Location</label>
-              <InlineEdit
-                value={profile.location}
-                onChange={(value) => setProfile({ ...profile, location: value })}
-                iconMode
-                placeholder="Enter your location"
-              />
-            </div>
-          </div>
+        {/* No Action Buttons */}
+        <div>
+          <label className="text-sm font-medium mb-2 block">Postcode</label>
+          <InlineEdit
+            defaultValue={formData.postcode}
+            label="Postcode"
+            editButtonLabel={formData.postcode}
+            hideActionButtons
+            editView={({ errorMessage, ...fieldProps }) => (
+              <Input {...fieldProps} autoFocus className="w-full" />
+            )}
+            readView={() => (
+              <div className="px-3 py-2 min-h-9">{formData.postcode}</div>
+            )}
+            onConfirm={(value) =>
+              setFormData({ ...formData, postcode: value })
+            }
+          />
+        </div>
 
-          <div className="flex items-start gap-4">
-            <div className="size-5" />
-            <div className="flex-1">
-              <label className="text-sm font-medium mb-2 block">Bio</label>
-              <InlineEdit
-                value={profile.bio}
-                onChange={(value) => setProfile({ ...profile, bio: value })}
-                maxLength={200}
-                placeholder="Tell us about yourself"
-              />
-            </div>
+        {/* Skills Display (Read-only for demo) */}
+        <div>
+          <label className="text-sm font-medium mb-2 block">Skills</label>
+          <div className="flex flex-wrap gap-2 px-3 py-2 border rounded-lg">
+            {formData.skills.map((skill) => (
+              <Badge key={skill} variant="secondary">
+                {skill}
+              </Badge>
+            ))}
           </div>
         </div>
 
         <div className="pt-4 border-t">
-          <h3 className="text-sm font-medium mb-2">Profile Data</h3>
+          <h3 className="text-sm font-medium mb-2">Form Data</h3>
           <pre className="text-xs bg-muted p-4 rounded-md overflow-auto">
-            {JSON.stringify(profile, null, 2)}
+            {JSON.stringify(formData, null, 2)}
           </pre>
-        </div>
-      </div>
-    )
-  },
-}
-
-/**
- * Task list with inline editing capabilities
- */
-export const TaskList: Story = {
-  render: () => {
-    const [tasks, setTasks] = React.useState([
-      { id: 1, title: "Design new landing page", completed: false },
-      { id: 2, title: "Update documentation", completed: true },
-      { id: 3, title: "Review pull requests", completed: false },
-    ])
-
-    const updateTask = (id: number, title: string) => {
-      setTasks(tasks.map(task => 
-        task.id === id ? { ...task, title } : task
-      ))
-    }
-
-    return (
-      <div className="max-w-2xl space-y-4 p-6 border rounded-lg">
-        <h2 className="text-xl font-bold mb-4">Task List</h2>
-        <div className="space-y-3">
-          {tasks.map((task) => (
-            <div
-              key={task.id}
-              className="flex items-center gap-3 p-3 rounded-lg border"
-            >
-              <input
-                type="checkbox"
-                checked={task.completed}
-                onChange={(e) => {
-                  setTasks(tasks.map(t => 
-                    t.id === task.id ? { ...t, completed: e.target.checked } : t
-                  ))
-                }}
-                className="size-4"
-              />
-              <div className="flex-1">
-                <InlineEdit
-                  value={task.title}
-                  onChange={(value) => updateTask(task.id, value)}
-                  iconMode
-                  size="sm"
-                  required
-                />
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    )
-  },
-}
-
-/**
- * Table with inline editable cells
- */
-export const EditableTable: Story = {
-  render: () => {
-    const [users, setUsers] = React.useState([
-      { id: 1, name: "Alice Johnson", role: "Designer", email: "alice@example.com" },
-      { id: 2, name: "Bob Smith", role: "Developer", email: "bob@example.com" },
-      { id: 3, name: "Carol White", role: "Manager", email: "carol@example.com" },
-    ])
-
-    const updateUser = (id: number, field: keyof typeof users[0], value: string) => {
-      setUsers(users.map(user => 
-        user.id === id ? { ...user, [field]: value } : user
-      ))
-    }
-
-    return (
-      <div className="w-full overflow-auto">
-        <table className="w-full border-collapse">
-          <thead>
-            <tr className="border-b">
-              <th className="text-left p-4 font-medium">Name</th>
-              <th className="text-left p-4 font-medium">Role</th>
-              <th className="text-left p-4 font-medium">Email</th>
-            </tr>
-          </thead>
-          <tbody>
-            {users.map((user) => (
-              <tr key={user.id} className="border-b hover:bg-muted/50">
-                <td className="p-4">
-                  <InlineEdit
-                    value={user.name}
-                    onChange={(value) => updateUser(user.id, "name", value)}
-                    size="sm"
-                    iconMode
-                  />
-                </td>
-                <td className="p-4">
-                  <InlineEdit
-                    value={user.role}
-                    onChange={(value) => updateUser(user.id, "role", value)}
-                    size="sm"
-                    iconMode
-                  />
-                </td>
-                <td className="p-4">
-                  <InlineEdit
-                    value={user.email}
-                    onChange={(value) => updateUser(user.id, "email", value)}
-                    size="sm"
-                    iconMode
-                    validate={(value) => {
-                      if (!value.includes("@")) return "Invalid email"
-                      return true
-                    }}
-                  />
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    )
-  },
-}
-
-/**
- * Demonstrates all callback events
- */
-export const WithCallbacks: Story = {
-  render: () => {
-    const [value, setValue] = React.useState("Team Member")
-    const [logs, setLogs] = React.useState<string[]>([])
-
-    const addLog = (message: string) => {
-      setLogs(prev => [...prev, `${new Date().toLocaleTimeString()}: ${message}`])
-    }
-
-    return (
-      <div className="space-y-4">
-        <div>
-          <label className="text-sm font-medium mb-2 block">Interactive Example</label>
-          <InlineEdit
-            value={value}
-            onChange={(newValue) => {
-              setValue(newValue)
-              addLog(`Changed to: "${newValue}"`)
-            }}
-            onEditStart={() => addLog("Edit started")}
-            onSave={(newValue) => addLog(`Saved: "${newValue}"`)}
-            onCancel={() => addLog("Edit cancelled")}
-          />
-        </div>
-
-        <div className="p-4 bg-muted rounded-lg">
-          <h3 className="text-sm font-medium mb-2">Event Log</h3>
-          <div className="text-xs space-y-1 max-h-40 overflow-auto font-mono">
-            {logs.length === 0 ? (
-              <p className="text-muted-foreground">No events yet...</p>
-            ) : (
-              logs.map((log, i) => (
-                <div key={i}>{log}</div>
-              ))
-            )}
-          </div>
-        </div>
-      </div>
-    )
-  },
-}
-
-/**
- * Uncontrolled component usage
- */
-export const Uncontrolled: Story = {
-  render: () => {
-    return (
-      <div className="space-y-4">
-        <div>
-          <label className="text-sm font-medium mb-2 block">Uncontrolled Component</label>
-          <InlineEdit
-            defaultValue="Initial Value"
-            onSave={(value) => console.log("Saved:", value)}
-          />
-        </div>
-        <p className="text-xs text-muted-foreground">
-          This component manages its own state. Check the console for save events.
-        </p>
-      </div>
-    )
-  },
-}
-
-/**
- * Accessibility demonstration with ARIA labels
- */
-export const Accessibility: Story = {
-  render: () => {
-    return (
-      <div className="space-y-6">
-        <div className="p-4 bg-blue-50 dark:bg-blue-950 rounded-lg">
-          <h3 className="text-sm font-medium mb-2">♿ Accessibility Features</h3>
-          <ul className="text-sm space-y-1 list-disc list-inside text-muted-foreground">
-            <li>Full keyboard navigation support</li>
-            <li>ARIA labels for screen readers</li>
-            <li>Focus management</li>
-            <li>Error announcements with role="alert"</li>
-            <li>Proper button labels</li>
-          </ul>
-        </div>
-
-        <div>
-          <label className="text-sm font-medium mb-2 block">Try Keyboard Navigation</label>
-          <InlineEdit
-            defaultValue="Use Tab, Enter, Escape keys"
-            aria-label="User name field"
-          />
-          <p className="text-xs text-muted-foreground mt-2">
-            Press <kbd className="px-1 py-0.5 bg-muted rounded">Tab</kbd> to focus,{" "}
-            <kbd className="px-1 py-0.5 bg-muted rounded">Enter</kbd> to edit,{" "}
-            <kbd className="px-1 py-0.5 bg-muted rounded">Escape</kbd> to cancel
-          </p>
         </div>
       </div>
     )

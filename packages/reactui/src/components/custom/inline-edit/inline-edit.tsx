@@ -94,6 +94,37 @@ export interface InlineEditProps
   validate?: (value: string) => boolean | string
   /** Maximum length of the input */
   maxLength?: number
+  /** Accessible label for the field (advanced API) */
+  label?: string
+  /** Label shown in read view trigger (advanced API) */
+  editButtonLabel?: React.ReactNode
+  /** Render prop for custom edit view (receives field props & ref) */
+  editView?: (
+    fieldProps: {
+      value: string
+      onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void
+      onBlur?: (e: React.FocusEvent<any>) => void
+      onKeyDown: (e: React.KeyboardEvent<any>) => void
+      disabled: boolean
+      isInvalid?: boolean
+      placeholder?: string
+      autoFocus?: boolean
+      errorMessage?: string | null
+    },
+    ref: React.Ref<any>
+  ) => React.ReactNode
+  /** Render prop for custom read view */
+  readView?: () => React.ReactNode
+  /** Callback when value confirmed (advanced API) */
+  onConfirm?: (value: string) => void
+  /** Keep edit view open on blur (advanced API) */
+  keepEditViewOpenOnBlur?: boolean
+  /** Make read view fit container width (advanced API) */
+  readViewFitContainerWidth?: boolean
+  /** Hide action buttons (advanced API) */
+  hideActionButtons?: boolean
+  /** Start with edit view open (advanced API) */
+  startWithEditViewOpen?: boolean
 }
 
 export const InlineEdit = React.forwardRef<HTMLDivElement, InlineEditProps>(
@@ -117,6 +148,15 @@ export const InlineEdit = React.forwardRef<HTMLDivElement, InlineEditProps>(
       maxLength,
       inputProps,
       "aria-label": ariaLabel,
+      label,
+      editButtonLabel,
+      editView,
+      readView,
+      onConfirm,
+      keepEditViewOpenOnBlur,
+      readViewFitContainerWidth,
+      hideActionButtons,
+      startWithEditViewOpen,
       ...props
     },
     ref
@@ -124,10 +164,10 @@ export const InlineEdit = React.forwardRef<HTMLDivElement, InlineEditProps>(
     const isControlled = controlledValue !== undefined
     const [internalValue, setInternalValue] = React.useState(defaultValue)
     const [editValue, setEditValue] = React.useState("")
-    const [isEditing, setIsEditing] = React.useState(false)
+    const [isEditing, setIsEditing] = React.useState(startWithEditViewOpen || false)
     const [isHovered, setIsHovered] = React.useState(false)
     const [error, setError] = React.useState<string | null>(null)
-    const inputRef = React.useRef<HTMLInputElement>(null)
+    const inputRef = React.useRef<any>(null)
 
     const value = isControlled ? controlledValue : internalValue
 
@@ -167,10 +207,11 @@ export const InlineEdit = React.forwardRef<HTMLDivElement, InlineEditProps>(
         setInternalValue(editValue)
       }
       onChange?.(editValue)
-      onSave?.(editValue)
+      onSave?.(editValue) // Legacy API
+      onConfirm?.(editValue) // Advanced API
       setIsEditing(false)
       setError(null)
-    }, [editValue, required, validate, isControlled, onChange, onSave])
+    }, [editValue, required, validate, isControlled, onChange, onSave, onConfirm])
 
     const handleCancel = React.useCallback(() => {
       setEditValue(value || "")
@@ -193,7 +234,7 @@ export const InlineEdit = React.forwardRef<HTMLDivElement, InlineEditProps>(
     )
 
     const handleInputChange = React.useCallback(
-      (e: React.ChangeEvent<HTMLInputElement>) => {
+      (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         const newValue = e.target.value
         if (maxLength && newValue.length > maxLength) return
         setEditValue(newValue)
@@ -205,15 +246,27 @@ export const InlineEdit = React.forwardRef<HTMLDivElement, InlineEditProps>(
   const displayValue = value || placeholder
   const isEmpty = !value
 
-    // Preview mode (not editing)
+    // READ VIEW (not editing) – advanced render prop support
     if (!isEditing) {
+      const readContent = readView
+        ? readView()
+        : (
+            <span
+              className={cn(
+                "flex-1 px-3 py-1.5",
+                isEmpty && "text-muted-foreground"
+              )}
+            >
+              {editButtonLabel || displayValue}
+            </span>
+          )
       return (
         <div
           ref={ref}
           className={cn(
             inlineEditVariants({ size, variant }),
-            // Hover border with rounded-xl, pencil inline (no absolute)
-            "group cursor-pointer border border-transparent hover:border-input rounded-xl transition-colors pr-2",
+            "group cursor-pointer border border-transparent hover:border-input rounded-xl transition-colors",
+            readViewFitContainerWidth && "w-full",
             disabled && "opacity-50 cursor-not-allowed",
             className
           )}
@@ -222,7 +275,7 @@ export const InlineEdit = React.forwardRef<HTMLDivElement, InlineEditProps>(
           onMouseLeave={() => setIsHovered(false)}
           role="button"
           tabIndex={disabled ? -1 : 0}
-          aria-label={ariaLabel || "Edit value"}
+          aria-label={ariaLabel || label || "Edit value"}
           onKeyDown={(e) => {
             if ((e.key === "Enter" || e.key === " ") && !disabled) {
               e.preventDefault()
@@ -231,18 +284,11 @@ export const InlineEdit = React.forwardRef<HTMLDivElement, InlineEditProps>(
           }}
           {...props}
         >
-          <span
-            className={cn(
-              "flex-1 px-3 py-1.5",
-              isEmpty && "text-muted-foreground"
-            )}
-          >
-            {displayValue}
-          </span>
+          {readContent}
           {isHovered && !disabled && (
             <Pencil
               className={cn(
-                "text-muted-foreground/80 group-hover:text-foreground transition-colors",
+                "ml-2 text-muted-foreground/80 group-hover:text-foreground transition-colors",
                 size === "xs" && "size-3",
                 size === "sm" && "size-3.5",
                 size === "base" && "size-4",
@@ -255,7 +301,48 @@ export const InlineEdit = React.forwardRef<HTMLDivElement, InlineEditProps>(
       )
     }
 
-    // Tailwind v4 compliant editing layout (no absolute positioning for action bar)
+    // EDIT VIEW – advanced render prop support with fieldProps
+    const fieldProps = {
+      value: editValue,
+      onChange: handleInputChange,
+      onBlur: keepEditViewOpenOnBlur 
+        ? undefined 
+        : hideActionButtons 
+          ? (e: React.FocusEvent<any>) => handleSave()
+          : (e: React.FocusEvent<any>) => handleCancel(),
+      onKeyDown: handleKeyDown,
+      disabled: disabled || loading,
+      placeholder,
+      autoFocus: true,
+      isInvalid: !!error,
+      errorMessage: error || undefined,
+    }
+
+    const editContent = editView
+      ? editView(fieldProps, inputRef)
+      : (
+          <input
+            ref={inputRef}
+            {...fieldProps}
+            aria-label={ariaLabel || label || "Edit value"}
+            aria-invalid={!!error}
+            maxLength={maxLength}
+            {...inputProps}
+            className={cn(
+              "file:text-foreground placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground dark:bg-input/30 border-input w-full min-w-0 border bg-transparent shadow-xs transition-[color,box-shadow] outline-none file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive flex-1 focus-visible:ring-[2px]",
+              hideActionButtons ? "rounded-lg" : "rounded-tl-lg rounded-tr-lg rounded-bl-lg relative z-[3]",
+              size === "xs" && "h-6 px-2 py-0.5 text-xs",
+              size === "sm" && "h-8 px-2.5 py-1 text-sm",
+              size === "base" && "h-9 px-3 py-2 text-base md:text-sm",
+              size === "lg" && "h-10 px-3.5 py-2 text-lg",
+              size === "xl" && "h-12 px-4 py-2.5 text-xl",
+              error && "border-destructive",
+              className
+            )}
+          />
+        )
+
+    // Tailwind v4 compliant action bar styles
     const buttonBase = "inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive rounded-xl"
     const cancelClasses = cn(
       buttonBase,
@@ -286,32 +373,11 @@ export const InlineEdit = React.forwardRef<HTMLDivElement, InlineEditProps>(
         className={cn("inline-flex flex-col items-end w-full", className)}
         {...props}
       >
-        {/* Input field (top section) */}
-        <input
-          ref={inputRef}
-          value={editValue}
-          onChange={handleInputChange}
-          onKeyDown={handleKeyDown}
-          disabled={disabled || loading}
-          placeholder={placeholder}
-          aria-label={ariaLabel || "Edit value"}
-          aria-invalid={!!error}
-          maxLength={maxLength}
-          {...inputProps}
-          className={cn(
-            // Reference classes from Tailwind v4 snippet
-            "file:text-foreground placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground dark:bg-input/30 border-input w-full min-w-0 border bg-transparent shadow-xs transition-[color,box-shadow] outline-none file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive flex-1 focus-visible:ring-[2px] rounded-tl-lg rounded-tr-lg rounded-bl-lg relative z-[3]",
-            // Size adjustments mapped from existing variant system
-            size === "xs" && "h-6 px-2 py-0.5 text-xs",
-            size === "sm" && "h-8 px-2.5 py-1 text-sm",
-            size === "base" && "h-9 px-3 py-2 text-base md:text-sm",
-            size === "lg" && "h-10 px-3.5 py-2 text-lg",
-            size === "xl" && "h-12 px-4 py-2.5 text-xl",
-            error && "border-destructive",
-            className
-          )}
-        />
-        {/* Action bar (bottom section) */}
+        {/* Edit field */}
+        {editContent}
+        
+        {/* Action bar (conditionally shown) */}
+        {!hideActionButtons && (
         <div
           className={cn(
             "inline-flex items-center gap-2 border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80 px-2 py-1 shadow-sm ring-1 ring-border/50 -mt-px rounded-bl-lg rounded-br-lg text-right justify-end",
@@ -361,7 +427,9 @@ export const InlineEdit = React.forwardRef<HTMLDivElement, InlineEditProps>(
               </button>
             </>
           )}
-        </div>
+          </div>
+        )}
+        
         {error && (
           <p className="mt-2 text-sm text-destructive" role="alert">
             {error}
