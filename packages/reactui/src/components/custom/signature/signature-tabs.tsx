@@ -2,8 +2,8 @@
 
 import * as React from "react"
 import { cn } from "../../../utils/cn"
-import { useSignatureContext, SignatureMode } from "./signature-context"
-import { Button } from "../../ui/Button"
+import { useSignatureContext } from "./signature-context"
+import { Tabs, TabsList, TabsTrigger } from "../../ui/tabs"
 
 export interface SignatureTabsProps extends React.HTMLAttributes<HTMLDivElement> {
   /** Custom labels for tabs */
@@ -11,16 +11,22 @@ export interface SignatureTabsProps extends React.HTMLAttributes<HTMLDivElement>
     draw?: string
     upload?: string
   }
-  /** Container background className */
+  /** Tabs list container className */
   containerClassName?: string
-  /** Tab button variant */
-  tabVariant?: "default" | "ghost" | "outline"
-  /** Tab button className */
+  /** Tab trigger className */
   tabClassName?: string
-  /** Active tab className */
-  activeTabClassName?: string
-  /** Active tab indicator className */
-  indicatorClassName?: string
+  /** Tabs root className */
+  tabsClassName?: string
+  /** Orientation of tabs - "horizontal" (default) or "vertical" */
+  orientation?: "horizontal" | "vertical"
+  /** Direction of tabs - "ltr" (default) or "rtl" */
+  dir?: "ltr" | "rtl"
+  /** Enable keyboard activation on focus */
+  activationMode?: "automatic" | "manual"
+  /** Callback fired before tab change (can prevent change by returning false) */
+  onBeforeChange?: (newMode: "draw" | "upload") => boolean | void
+  /** Callback fired after tab change */
+  onAfterChange?: (newMode: "draw" | "upload") => void
 }
 
 export const SignatureTabs = React.forwardRef<HTMLDivElement, SignatureTabsProps>(
@@ -28,71 +34,81 @@ export const SignatureTabs = React.forwardRef<HTMLDivElement, SignatureTabsProps
     labels = { draw: "Draw", upload: "Upload" }, 
     className,
     containerClassName,
-    tabVariant = "ghost",
     tabClassName,
-    activeTabClassName,
-    indicatorClassName,
+    tabsClassName,
+    orientation = "horizontal",
+    dir = "ltr",
+    activationMode = "automatic",
+    onBeforeChange,
+    onAfterChange,
     ...props 
   }, ref) => {
     const { mode, setMode, disabled } = useSignatureContext()
 
-    const tabs: { mode: SignatureMode; label: string }[] = [
-      { mode: "draw", label: labels.draw || "Draw" },
-      { mode: "upload", label: labels.upload || "Upload" },
-    ]
+    const handleValueChange = (value: string) => {
+      const newMode = value as "draw" | "upload"
+      
+      // Call onBeforeChange callback and check if change should be prevented
+      if (onBeforeChange) {
+        const result = onBeforeChange(newMode)
+        if (result === false) return // Prevent change
+      }
+
+      // Update mode
+      setMode(newMode)
+
+      // Call onAfterChange callback
+      if (onAfterChange) {
+        onAfterChange(newMode)
+      }
+    }
 
     return (
       <div
         ref={ref}
-        role="tablist"
-        aria-label="Signature input mode"
-        className={cn(
-          "flex items-center border-b border-border justify-center py-3 px-4",
-          containerClassName,
-          className
-        )}
+        className={cn("flex items-center justify-center border-b border-border", className)}
         {...props}
       >
-        {tabs.map((tab) => (
-          <Button
-            key={tab.mode}
-            type="button"
-            variant={tabVariant}
-            role="tab"
-            aria-selected={mode === tab.mode}
-            aria-controls={`signature-${tab.mode}-panel`}
-            tabIndex={mode === tab.mode ? 0 : -1}
-            disabled={disabled}
-            onClick={() => setMode(tab.mode)}
-            onKeyDown={(e) => {
-              if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
-                e.preventDefault()
-                const currentIndex = tabs.findIndex((t) => t.mode === mode)
-                const nextIndex = e.key === "ArrowRight" 
-                  ? (currentIndex + 1) % tabs.length
-                  : (currentIndex - 1 + tabs.length) % tabs.length
-                setMode(tabs[nextIndex].mode)
-              }
-            }}
-            className={cn(
-              "relative px-6 py-3",
-              mode === tab.mode && "text-foreground",
-              tabClassName,
-              mode === tab.mode && activeTabClassName
-            )}
-          >
-            {tab.label}
-            {mode === tab.mode && (
-              <span
-                className={cn(
-                  "absolute bottom-0 left-0 right-0 h-0.5 bg-primary",
-                  indicatorClassName
-                )}
-                aria-hidden="true"
-              />
-            )}
-          </Button>
-        ))}
+        <Tabs 
+          value={mode} 
+          onValueChange={handleValueChange}
+          orientation={orientation}
+          dir={dir}
+          activationMode={activationMode}
+          className={cn("w-auto", tabsClassName)}
+        >
+          <TabsList className={cn(
+            "bg-transparent rounded-none p-0 h-auto w-auto justify-center gap-2",
+            containerClassName
+          )}>
+            <TabsTrigger 
+              value="draw" 
+              disabled={disabled}
+              className={cn(
+                "bg-transparent rounded-none border-0 border-b-2 border-transparent",
+                "data-[state=active]:border-primary data-[state=active]:text-primary data-[state=active]:shadow-none",
+                "px-4 py-2.5 font-medium text-sm text-muted-foreground hover:text-foreground",
+                "transition-colors whitespace-nowrap",
+                tabClassName
+              )}
+            >
+              {labels.draw || "Draw"}
+            </TabsTrigger>
+            <TabsTrigger 
+              value="upload" 
+              disabled={disabled}
+              className={cn(
+                "bg-transparent rounded-none border-0 border-b-2 border-transparent",
+                "data-[state=active]:border-primary data-[state=active]:text-primary data-[state=active]:shadow-none",
+                "px-4 py-2.5 font-medium text-sm text-muted-foreground hover:text-foreground",
+                "transition-colors whitespace-nowrap",
+                tabClassName
+              )}
+            >
+              {labels.upload || "Upload"}
+            </TabsTrigger>
+          </TabsList>
+        </Tabs>
       </div>
     )
   }
