@@ -3,7 +3,7 @@
 import * as React from "react"
 import { cn } from "../../../utils/cn"
 import { useSignatureContext } from "./signature-context"
-import { Trash2, Undo2, Download, Palette, Redo2, Check } from "lucide-react"
+import { Trash2, Undo2, Download, Palette, Redo2, Check } from "@c4/shad-icons"
 import { Button } from "../../ui/Button"
 import { Input } from "../../ui/Input"
 import {
