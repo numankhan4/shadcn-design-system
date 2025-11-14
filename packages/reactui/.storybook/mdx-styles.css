@@ -415,10 +415,10 @@ div[class*="css-"][class*="khkg"] {
 }
 
 /* Regular TOC link color */
-.toc-wrapper .toc-link {
+/* .toc-wrapper .toc-link {
   color: var(--docs-text-color) !important;
   text-decoration: none !important;
-}
+} */
 
 .toc-wrapper .toc-link:hover {
   color: #1434CB !important;
