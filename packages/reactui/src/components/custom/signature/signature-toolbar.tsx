@@ -1,0 +1,410 @@
+"use client"
+
+import * as React from "react"
+import { cn } from "../../../utils/cn"
+import { useSignatureContext } from "./signature-context"
+import { Trash2, Undo2, Download, Palette, Redo2, Check } from "lucide-react"
+import { Button } from "../../ui/Button"
+import { Input } from "../../ui/Input"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "../../ui/select"
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "../../ui/popover"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "../../ui/dropdown-menu"
+
+/**
+ * SignatureToolbar component provides configurable action buttons for the signature component.
+ * 
+ * @example
+ * // Full toolbar (default)
+ * <SignatureToolbar />
+ * 
+ * @example
+ * // Minimal toolbar - only clear and download
+ * <SignatureToolbar 
+ *   showColorPicker={false}
+ *   showStrokeWidth={false}
+ *   showUndo={false}
+ *   showRedo={false}
+ * />
+ * 
+ * @example
+ * // Read-only mode - download only
+ * <SignatureToolbar 
+ *   showColorPicker={false}
+ *   showStrokeWidth={false}
+ *   showUndo={false}
+ *   showRedo={false}
+ *   showClear={false}
+ * />
+ */
+export interface SignatureToolbarProps extends React.HTMLAttributes<HTMLDivElement> {
+  /** Show color picker */
+  showColorPicker?: boolean
+  /** Show stroke width selector */
+  showStrokeWidth?: boolean
+  /** Show undo button */
+  showUndo?: boolean
+  /** Show redo button */
+  showRedo?: boolean
+  /** Show clear button */
+  showClear?: boolean
+  /** Show download button */
+  showDownload?: boolean
+  /** Available colors */
+  colors?: string[]
+  /** Available stroke widths */
+  strokeWidths?: number[]
+  /** Container background className */
+  containerClassName?: string
+  /** Button variant */
+  buttonVariant?: "default" | "outline" | "ghost" | "secondary" | "destructive" | "link"
+  /** Button size */
+  buttonSize?: "default" | "sm" | "lg" | "icon"
+  /** Button className */
+  buttonClassName?: string
+  /** Icon className */
+  iconClassName?: string
+  /** Accept button variant */
+  acceptButtonVariant?: "default" | "outline" | "ghost" | "secondary" | "destructive" | "link"
+  /** Accept button className */
+  acceptButtonClassName?: string
+}
+
+export const SignatureToolbar = React.forwardRef<HTMLDivElement, SignatureToolbarProps>(
+  (
+    {
+      showColorPicker = true,
+      showStrokeWidth = true,
+      showUndo = true,
+      showRedo = true,
+      showClear = true,
+      showDownload = true,
+      colors = ["#000000", "#1F2937", "#3B82F6", "#EF4444", "#10B981"],
+      strokeWidths = [1, 2, 3, 4, 6],
+      className,
+      containerClassName,
+      buttonVariant = "outline",
+      buttonSize = "sm",
+      buttonClassName,
+      iconClassName,
+      acceptButtonVariant = "default",
+      acceptButtonClassName,
+      ...props
+    },
+    ref
+  ) => {
+    const {
+      mode,
+      strokeColor,
+      setStrokeColor,
+      strokeWidth,
+      setStrokeWidth,
+      clear,
+      undo,
+      redo,
+      save,
+      accept,
+      isEmpty,
+      canUndo,
+      canRedo,
+      isAccepted,
+      showAcceptButton,
+      acceptButtonLabel,
+      disabled,
+    } = useSignatureContext()
+
+    const handleDownload = async (format: 'png' | 'jpg' | 'svg') => {
+      const dataUrl = await save()
+      if (!dataUrl) return
+
+      let downloadUrl = dataUrl
+      let extension = format
+
+      // Convert to JPEG if requested
+      if (format === 'jpg') {
+        // Create a temporary canvas to convert PNG to JPEG
+        const img = new Image()
+        img.src = dataUrl
+        await new Promise((resolve) => {
+          img.onload = resolve
+        })
+
+        const canvas = document.createElement('canvas')
+        canvas.width = img.width
+        canvas.height = img.height
+        const ctx = canvas.getContext('2d')
+        
+        if (ctx) {
+          // Fill white background for JPEG (since JPEG doesn't support transparency)
+          ctx.fillStyle = '#FFFFFF'
+          ctx.fillRect(0, 0, canvas.width, canvas.height)
+          ctx.drawImage(img, 0, 0)
+          downloadUrl = canvas.toDataURL('image/jpeg', 0.95)
+        }
+      } else if (format === 'svg') {
+        // For SVG, we need to convert the canvas to SVG
+        // This is a basic implementation - for production, consider using a library
+        const img = new Image()
+        img.src = dataUrl
+        await new Promise((resolve) => {
+          img.onload = resolve
+        })
+
+        const svgContent = `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${img.width}" height="${img.height}">
+  <image width="${img.width}" height="${img.height}" xlink:href="${dataUrl}"/>
+</svg>`
+        
+        const blob = new Blob([svgContent], { type: 'image/svg+xml' })
+        downloadUrl = URL.createObjectURL(blob)
+      }
+
+      const link = document.createElement('a')
+      link.href = downloadUrl
+      link.download = `signature-${Date.now()}.${extension}`
+      link.click()
+
+      // Clean up blob URL if created
+      if (format === 'svg') {
+        URL.revokeObjectURL(downloadUrl)
+      }
+    }
+
+    return (
+      <div
+        ref={ref}
+        className={cn(
+          "flex items-center justify-between gap-2 px-4 py-3 border-t border-border",
+          containerClassName,
+          className
+        )}
+        {...props}
+      >
+        {/* Left side - Drawing tools (only for draw mode) */}
+        <div className="flex items-center gap-2">
+          {mode === "draw" && (
+            <>
+              {/* Color Picker */}
+              {showColorPicker && (
+                <Popover>
+                  <PopoverTrigger asChild>
+                    <Button
+                      type="button"
+                      variant={buttonVariant}
+                      size={buttonSize}
+                      disabled={disabled}
+                      className={cn("gap-2", buttonClassName)}
+                      aria-label="Select color"
+                    >
+                      <div
+                        className="w-5 h-5 rounded border border-border"
+                        style={{ backgroundColor: strokeColor }}
+                        aria-hidden="true"
+                      />
+                      <Palette className={cn("w-4 h-4", iconClassName)} />
+                    </Button>
+                  </PopoverTrigger>
+                  <PopoverContent className="w-64" align="start">
+                    <div className="space-y-3">
+                      <div>
+                        <label className="text-sm font-medium mb-2 block">
+                          Pick a color
+                        </label>
+                        <Input
+                          type="color"
+                          value={strokeColor}
+                          onChange={(e) => setStrokeColor(e.target.value)}
+                          className="h-12 cursor-pointer"
+                          disabled={disabled}
+                        />
+                      </div>
+                      <div>
+                        <label className="text-sm font-medium mb-2 block">
+                          Quick colors
+                        </label>
+                        <div className="grid grid-cols-6 gap-2">
+                          {colors.map((color) => (
+                            <Button
+                              key={color}
+                              type="button"
+                              variant="outline"
+                              size="icon"
+                              onClick={() => setStrokeColor(color)}
+                              disabled={disabled}
+                              aria-label={`Select color ${color}`}
+                              className={cn(
+                                "w-full h-8 p-0",
+                                strokeColor === color && "ring-2 ring-primary ring-offset-1"
+                              )}
+                              style={{ backgroundColor: color }}
+                            />
+                          ))}
+                        </div>
+                      </div>
+                      <div>
+                        <label className="text-sm font-medium mb-2 block">
+                          Hex color
+                        </label>
+                        <Input
+                          type="text"
+                          value={strokeColor}
+                          onChange={(e) => {
+                            const value = e.target.value
+                            if (/^#[0-9A-Fa-f]{0,6}$/.test(value) || value === '') {
+                              setStrokeColor(value)
+                            }
+                          }}
+                          placeholder="#000000"
+                          disabled={disabled}
+                          className="font-mono"
+                        />
+                      </div>
+                    </div>
+                  </PopoverContent>
+                </Popover>
+              )}
+
+              {/* Stroke Width */}
+              {showStrokeWidth && (
+                <div className="flex items-center gap-2 ml-4" role="group" aria-label="Stroke width selection">
+                  <Select
+                    value={strokeWidth.toString()}
+                    onValueChange={(value) => setStrokeWidth(Number(value))}
+                    disabled={disabled}
+                  >
+                    <SelectTrigger className="w-20 bg-white" aria-label="Select stroke width">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {strokeWidths.map((width) => (
+                        <SelectItem key={width} value={width.toString()}>
+                          {width}px
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+              )}
+            </>
+          )}
+        </div>
+
+        {/* Right side - Actions */}
+        <div className="flex items-center gap-2">
+          {mode === "draw" && (
+            <>
+              {showUndo && (
+                <Button
+                  type="button"
+                  variant={buttonVariant}
+                  size={buttonSize}
+                  onClick={undo}
+                  disabled={disabled || !canUndo()}
+                  aria-label="Undo last stroke"
+                  title="Undo (Ctrl+Z)"
+                  className={buttonClassName}
+                >
+                  <Undo2 className={cn("w-4 h-4", iconClassName)} />
+                </Button>
+              )}
+              
+              {showRedo && (
+                <Button
+                  type="button"
+                  variant={buttonVariant}
+                  size={buttonSize}
+                  onClick={redo}
+                  disabled={disabled || !canRedo()}
+                  aria-label="Redo last stroke"
+                  title="Redo (Ctrl+Y)"
+                  className={buttonClassName}
+                >
+                  <Redo2 className={cn("w-4 h-4", iconClassName)} />
+                </Button>
+              )}
+            </>
+          )}
+
+          {mode === "draw" && showClear && (
+            <Button
+              type="button"
+              variant={buttonVariant}
+              size={buttonSize}
+              onClick={clear}
+              disabled={disabled || isEmpty()}
+              aria-label={mode === "draw" ? "Clear canvas" : "Clear uploads"}
+              title="Clear"
+              className={buttonClassName}
+            >
+              <Trash2 className={cn("w-4 h-4", iconClassName)} />
+            </Button>
+          )}
+
+          {showAcceptButton && (
+            <Button
+              type="button"
+              variant={isAccepted ? acceptButtonVariant : "outline"}
+              size={buttonSize}
+              onClick={accept}
+              disabled={disabled || isEmpty() || isAccepted}
+              aria-label="Accept signature"
+              title={isAccepted ? "Signature accepted" : acceptButtonLabel}
+              className={cn(
+                isAccepted && "bg-green-600 hover:bg-green-700",
+                acceptButtonClassName
+              )}
+            >
+              <Check className={cn("w-4 h-4 mr-1", iconClassName)} />
+              {isAccepted ? "Accepted" : acceptButtonLabel}
+            </Button>
+          )}
+
+          {mode === "draw" && showDownload && (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button
+                  type="button"
+                  variant={buttonVariant}
+                  size={buttonSize}
+                  disabled={disabled || isEmpty()}
+                  aria-label="Download signature"
+                  title="Download"
+                  className={buttonClassName}
+                >
+                  <Download className={cn("w-4 h-4", iconClassName)} />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                <DropdownMenuItem onClick={() => handleDownload('png')}>
+                  Download as PNG
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={() => handleDownload('jpg')}>
+                  Download as JPG
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={() => handleDownload('svg')}>
+                  Download as SVG
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          )}
+        </div>
+      </div>
+    )
+  }
+)
+
+SignatureToolbar.displayName = "SignatureToolbar"
