@@ -72,4 +72,17 @@ export type {
     HSLA,
     ColorFormat,
     ColorValue,
-} from "./color-picker";    
+} from "./color-picker";
+
+// Confetti
+export {
+    Confetti,
+    useConfetti,
+    ConfettiButton,
+} from "./confetti";
+export type {
+    ConfettiProps,
+    ConfettiOptions,
+    UseConfettiOptions,
+    ConfettiButtonProps,
+} from "./confetti";    
