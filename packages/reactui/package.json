@@ -16,7 +16,7 @@
     "dist"
   ],
   "scripts": {
-    "build": "tsc && npx postcss ./src/index.css -o ./dist/src/index.css --env production && npm run storybook:build",
+    "build": "npm run typecheck && tsc && npx postcss ./src/index.css -o ./dist/src/index.css --env production && npm run storybook:build",
     "dev": "concurrently \"npm run dev:ts\" \"npm run dev:css\"",
     "dev:ts": "tsc --watch",
     "dev:css": "npx postcss ./src/index.css -o ./dist/index.css --watch",
@@ -95,6 +95,7 @@
     "@storybook/test": "^8.6.14",
     "@tanstack/react-table": "^8.21.3",
     "@types/node": "^20.19.11",
+    "canvas-confetti": "^1.9.4",
     "chrono-node": "^2.9.0",
     "class-variance-authority": "^0.7.1",
     "cmdk": "^1.1.1",
@@ -132,6 +133,7 @@
     "@tailwindcss/vite": "^4.1.14",
     "@testing-library/jest-dom": "^6.0.0",
     "@testing-library/react": "^14.0.0",
+    "@types/canvas-confetti": "^1.9.0",
     "@types/color": "^4.2.0",
     "@types/jest-image-snapshot": "^6.4.0",
     "@types/papaparse": "^5.3.16",
