@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { InputExtended } from '././../../../../components/variants/input/input-extended';
+import { InputPro } from './../../../../components/variants/input/input-pro';
 
-const meta: Meta<typeof InputExtended> = {
-  title: 'Variants/InputExtended',
-  component: InputExtended,
+const meta: Meta<typeof InputPro> = {
+  title: 'Variants/InputPro',
+  component: InputPro,
   decorators: [
     (Story) => (
       <div style={{ padding: '2rem' }}>
@@ -84,9 +84,9 @@ export const FilledVariant: Story = {
 export const Sizes: Story = {
   render: () => (
     <div className="space-y-4">
-      <InputExtended placeholder="Small input" size="sm" />
-      <InputExtended placeholder="Medium input" size="md" />
-      <InputExtended placeholder="Large input" size="lg" />
+      <InputPro placeholder="Small input" size="sm" />
+      <InputPro placeholder="Medium input" size="md" />
+      <InputPro placeholder="Large input" size="lg" />
     </div>
   ),
   parameters: {

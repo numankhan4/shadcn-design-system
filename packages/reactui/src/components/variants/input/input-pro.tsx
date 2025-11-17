@@ -1,12 +1,12 @@
 import * as React from 'react';
-import { Input } from '@c4/reactui';
+import { Input } from '../../ui/Input';
 
 // Simple class name utility for self-contained component
 function cn(...classes: (string | boolean | null | undefined)[]): string {
   return classes.filter(Boolean).join(' ');
 }
 
-export interface InputExtendedProps 
+export interface InputProProps 
   extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'size'> {
   /** Error message to display below the input */
   error?: string;
@@ -24,7 +24,7 @@ const sizeClasses = {
   lg: 'h-11 text-lg px-4',
 };
 
-export const InputExtended = React.forwardRef<HTMLInputElement, InputExtendedProps>(
+export const InputPro = React.forwardRef<HTMLInputElement, InputProProps>(
   (props, ref) => {
     const { error, className, size = 'md', filled, pill, ...restProps } = props;
     const hasError = Boolean(error);
@@ -59,10 +59,10 @@ export const InputExtended = React.forwardRef<HTMLInputElement, InputExtendedPro
   }
 );
 
-InputExtended.displayName = 'InputExtended';
+InputPro.displayName = 'InputPro';
 
 // Usage Examples:
-// <InputExtended placeholder="Enter your name" />
-// <InputExtended size="lg" filled placeholder="Large filled input" />
-// <InputExtended pill placeholder="Rounded input" />
-// <InputExtended error="This field is required" />
+// <InputPro placeholder="Enter your name" />
+// <InputPro size="lg" filled placeholder="Large filled input" />
+// <InputPro pill placeholder="Rounded input" />
+// <InputPro error="This field is required" />
