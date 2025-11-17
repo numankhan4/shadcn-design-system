@@ -269,7 +269,7 @@ export const BadgeAndPosition: Story = {
                 
               </div>
 
-              <div>
+              {/* <div>
                 <FABRoot position="bottom-center">
                   <p className="text-xs text-gray-600">maxCount=99 (shows 99+) and <br /> position="bottom-center"</p>
                   <FABTrigger icon="MessageCircle" size="lg" variant="secondary">
@@ -281,7 +281,7 @@ export const BadgeAndPosition: Story = {
                   </FABTrigger>
                 </FABRoot>
                 
-              </div>
+              </div> */}
 
               <div>
                 <FABRoot position="bottom-right">
@@ -289,15 +289,16 @@ export const BadgeAndPosition: Story = {
                   <FABTrigger icon="Heart" size="lg" variant="destructive">
                     <FABBadge 
                       dot 
-                      className="animate-pulse"
+                      className="animate-ping"
                     />
                   </FABTrigger>
                 </FABRoot>
                 
               </div>
 
-              {/* <div>
-                <FABRoot position="bottom-center" offset={700}>
+              <div>
+                <FABRoot position="bottom-center">
+                   <p className="text-xs text-gray-600 mt-2">Custom offset position of badge and <br /> position bottom-center</p>
                   <FABTrigger icon="ShoppingCart" size="lg" variant="warning">
                     <FABBadge 
                       count={25}
@@ -305,8 +306,8 @@ export const BadgeAndPosition: Story = {
                     />
                   </FABTrigger>
                 </FABRoot>
-                <p className="text-xs text-gray-600 mt-2">Custom offset position</p>
-              </div> */}
+               
+              </div>
             </div>
             
           </div>
