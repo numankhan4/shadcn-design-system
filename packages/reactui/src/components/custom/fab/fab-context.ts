@@ -31,10 +31,6 @@ interface FABContextType {
   menuDirection: FABMenuDirection
   disabled: boolean
   
-  // Badge
-  badgeCount: number | null
-  showBadge: boolean
-  
   // Actions menu items
   items: FABItemConfig[]
   registerItem: (item: FABItemConfig) => void

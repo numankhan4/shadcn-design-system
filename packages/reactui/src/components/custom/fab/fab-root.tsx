@@ -36,10 +36,6 @@ export interface FABRootProps extends React.HTMLAttributes<HTMLDivElement> {
   menuDirection?: FABMenuDirection
   /** Disable the FAB */
   disabled?: boolean
-  /** Badge count */
-  badgeCount?: number | null
-  /** Show badge even when count is 0 */
-  showBadge?: boolean
   /** Controlled open state */
   open?: boolean
   /** Default open state (uncontrolled) */
@@ -85,8 +81,6 @@ export const FABRoot = React.forwardRef<FABRootRef, FABRootProps>(
       shape = "circle",
       menuDirection = "up",
       disabled = false,
-      badgeCount = null,
-      showBadge = false,
       open: controlledOpen,
       defaultOpen = false,
       onOpenChange,
@@ -265,8 +259,6 @@ export const FABRoot = React.forwardRef<FABRootRef, FABRootProps>(
         shape,
         menuDirection,
         disabled,
-        badgeCount,
-        showBadge,
         items,
         registerItem,
         unregisterItem,
@@ -285,8 +277,6 @@ export const FABRoot = React.forwardRef<FABRootRef, FABRootProps>(
         shape,
         menuDirection,
         disabled,
-        badgeCount,
-        showBadge,
         items,
         registerItem,
         unregisterItem,

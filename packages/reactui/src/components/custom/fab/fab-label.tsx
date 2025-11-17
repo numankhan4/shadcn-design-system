@@ -23,8 +23,8 @@ export const FABLabel = React.forwardRef<HTMLSpanElement, FABLabelProps>(
   ) => {
     const { isOpen, menuDirection } = useFABContext()
 
-    // Auto-show on hover for left/right menu directions
-    const showOnHover = menuDirection === "left" || menuDirection === "right"
+    // Auto-show on hover for left/right menu directions, but only when menu is open
+    const showOnHover = isOpen && (menuDirection === "left" || menuDirection === "right")
 
     const positionClasses = {
       left: "right-full mr-3",

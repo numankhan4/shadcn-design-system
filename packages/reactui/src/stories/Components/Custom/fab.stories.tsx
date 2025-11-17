@@ -53,11 +53,65 @@ const meta: Meta<typeof FABRoot> = {
       description: "Direction menu items appear",
       table: { defaultValue: { summary: "up" } },
     },
-    badgeCount: {
-      control: { type: "number", min: 0, max: 999 },
-      description: "Notification count",
+    // FABMenu props for Playground
+    animation: {
+      control: "select",
+      options: ["scale", "slide", "fade", "spring", "bounce"],
+      description: "Animation effect type: 'scale' grows from center, 'slide' moves directionally, 'fade' opacity only, 'spring' combines slide+scale, 'bounce' exaggerated slide+scale. Works independently from timingFunction.",
+      table: { defaultValue: { summary: "scale" } },
     },
-  },
+    duration: {
+      control: { type: "number", min: 100, max: 1000, step: 50 },
+      description: "Animation duration in milliseconds. Try 200ms for snappy, 500ms for smooth.",
+      table: { defaultValue: { summary: "300" } },
+    },
+    staggerDelay: {
+      control: { type: "number", min: 0, max: 200, step: 10 },
+      description: "Delay between each menu item animation (ms). Higher values create cascading effect.",
+      table: { defaultValue: { summary: "50" } },
+    },
+    gap: {
+      control: "text",
+      description: "Gap between menu items (CSS value like '0.5rem', '8px', '1rem')",
+      table: { defaultValue: { summary: "0.5rem" } },
+    },
+    showBackdrop: {
+      control: "boolean",
+      description: "Show full-screen backdrop overlay when menu is open. Creates a darker background behind the FAB.",
+      table: { defaultValue: { summary: "false" } },
+    },
+    backdropOpacity: {
+      control: { type: "number", min: 0, max: 1, step: 0.1 },
+      description: "Backdrop overlay opacity (0-1). Only visible when showBackdrop=true. Try 0.5 for subtle, 0.8 for strong.",
+      table: { defaultValue: { summary: "0.3" } },
+    },
+    timingFunction: {
+      control: "select",
+      options: ["ease", "ease-in", "ease-out", "ease-in-out", "linear", "spring", "bounce"],
+      description: "Animation easing curve. 'spring' and 'bounce' use cubic-bezier for elastic effect. Try 'spring' with any animation type for bouncy feel.",
+      table: { defaultValue: { summary: "ease-out" } },
+    },
+    closeOnClickOutside: {
+      control: "boolean",
+      description: "Close menu when clicking outside",
+      table: { defaultValue: { summary: "true" } },
+    },
+    closeOnEscape: {
+      control: "boolean",
+      description: "Close menu when pressing Escape",
+      table: { defaultValue: { summary: "true" } },
+    },
+    loop: {
+      control: "boolean",
+      description: "Loop keyboard navigation",
+      table: { defaultValue: { summary: "true" } },
+    },
+    autoFocus: {
+      control: "boolean",
+      description: "Auto-focus first item when menu opens",
+      table: { defaultValue: { summary: "true" } },
+    },
+  } as any, 
 }
 
 export default meta
@@ -68,21 +122,57 @@ type Story = StoryObj<typeof meta>
  */
 export const Playground: Story = {
   render: (args) => {
+    const {
+      // FABMenu props
+      animation = "scale",
+      duration = 300,
+      staggerDelay = 50,
+      gap,
+      timingFunction = "ease-out",
+      closeOnClickOutside = true,
+      closeOnEscape = true,
+      loop = true,
+      autoFocus = true,
+      // FABRoot props
+      ...rootProps
+    } = args
+
     return (
       <div className="min-h-[500px] bg-gray-50 p-8">
         <div className="max-w-4xl mx-auto">
           <h1 className="text-3xl font-bold mb-4">FAB Playground</h1>
-          <p className="text-gray-600 mb-8">
-            The FAB is positioned using the controls below. Try different positions, sizes, and variants.
+          <p className="text-gray-600 mb-4">
+            The FAB is positioned using the controls below. Try different positions, sizes, variants, and animations.
           </p>
+          <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-4">
+            <h3 className="font-semibold text-sm text-blue-900 mb-2">Interactive Controls - Try These Combinations!</h3>
+            <ul className="text-xs text-blue-800 space-y-1">
+              <li><strong>Animation vs Timing:</strong> These work independently! Try "scale" animation with "spring" timing for bouncy scaling.</li>
+              <li><strong>Quick & Snappy:</strong> animation="fade", duration=200, timingFunction="ease-in"</li>
+              <li><strong>Smooth & Elastic:</strong> animation="spring", duration=500, timingFunction="spring"</li>
+              <li><strong>Dramatic:</strong> animation="bounce", duration=600, staggerDelay=100</li>
+              <li><strong>Backdrop:</strong> Toggle showBackdrop=true with backdropOpacity=0.5+ to darken the background</li>
+              <li><strong>Keyboard Nav:</strong> Open menu and use arrow keys. Try loop=false to stop at ends.</li>
+            </ul>
+          </div>
         </div>
 
-        <FABRoot {...args}>
+        <FABRoot {...rootProps}>
           <FABTrigger icon="Plus">
             <FABBadge />
           </FABTrigger>
 
-          <FABMenu>
+          <FABMenu
+            animation={animation}
+            duration={duration}
+            staggerDelay={staggerDelay}
+            gap={gap}
+            timingFunction={timingFunction}
+            closeOnClickOutside={closeOnClickOutside}
+            closeOnEscape={closeOnEscape}
+            loop={loop}
+            autoFocus={autoFocus}
+          >
             <FABItem id="message" label="Message" icon="MessageCircle">
               <FABLabel>Send Message</FABLabel>
             </FABItem>
@@ -100,70 +190,127 @@ export const Playground: Story = {
     )
   },
   args: {
+    // FABRoot props
     position: "bottom-right",
     size: "md",
     variant: "primary",
     shape: "circle",
     menuDirection: "up",
-    badgeCount: 3,
-    showBadge: true,
+    showBackdrop: false,
+    backdropOpacity: 0.3,
+    // FABMenu props
+    animation: "scale",
+    duration: 300,
+    staggerDelay: 50,
+    timingFunction: "ease-out",
+    closeOnClickOutside: true,
+    closeOnEscape: true,
+    loop: true,
+    autoFocus: true,
   },
 }
 
 /**
- * Basic FAB with simple click action
+ * FAB with notification badge and different positions. You can fully customise badge by passing Shadcn default variants and also custom styles.
  */
-export const Basic: Story = {
+export const BadgeAndPosition: Story = {
   render: () => {
     return (
-      <div className="min-h-[500px] bg-gray-50 relative">
-        <FABRoot onClick={() => alert("FAB clicked!")}>
-          <FABTrigger icon="Plus" />
-        </FABRoot>
-      </div>
-    )
-  },
-}
+      <div className="min-h-[500px] bg-gray-50 relative p-8">
+        <div className="max-w-4xl mx-auto">
 
-/**
- * FAB with notification badge
- */
-export const WithBadge: Story = {
-  render: () => {
-    const [count, setCount] = React.useState(5)
+          <div className="">
+            {/* Default Shadcn variants */}
+            <div className="space-y-4">
+              <div>
+                <FABRoot position="top-left">
+                  <p className="text-xs text-gray-600">Badge variant="destructive" and <br /> position="top-left"</p>
+                  <FABTrigger icon="Bell" size="lg">
+                    <FABBadge count={5} variant="destructive" />
+                  </FABTrigger>
+                </FABRoot>
+                
+              </div>
 
-    return (
-      <div className=" bg-gray-50 relative p-8">
-        <div className="max-w-2xl mx-auto">
-          <h2 className="text-2xl font-bold mb-4">Notification Counter</h2>
-          <p className="text-gray-600 mb-4">Badge count: {count}</p>
-          <div className="flex gap-2">
-            <button
-              onClick={() => setCount(c => c + 1)}
-              className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700"
-            >
-              Increment
-            </button>
-            <button
-              onClick={() => setCount(c => Math.max(0, c - 1))}
-              className="px-4 py-2 bg-gray-600 text-white rounded-md hover:bg-gray-700"
-            >
-              Decrement
-            </button>
-            <button
-              onClick={() => setCount(0)}
-              className="px-4 py-2 bg-red-600 text-white rounded-md hover:bg-red-700"
-            >
-              Reset
-            </button>
+              <div>
+                <FABRoot position="top-center">
+                   <p className="text-xs text-gray-600">Badge variant="default" and <br /> position="top-center"</p>
+                  <FABTrigger icon="Bell" size="lg" variant="secondary">
+                    <FABBadge count={3} variant="default" />
+                  </FABTrigger>
+                </FABRoot>
+               
+              </div>
+
+              <div>
+                <FABRoot position="top-right">
+                  <p className="text-xs text-gray-600">Badge variant="secondary" and <br /> position="top-right"</p>
+                  <FABTrigger icon="Bell" size="lg" variant="success">
+                    <FABBadge count={12} variant="secondary" />
+                  </FABTrigger>
+                </FABRoot>
+                
+              </div>
+            </div>
+
+            {/* Custom styling */}
+            <div className="space-y-4">              
+              <div>
+                <FABRoot position="bottom-left">
+                  <p className="text-xs text-gray-600">Custom color + pulse animation and <br /> position="bottom-left"</p>
+                  <FABTrigger icon="Mail" size="lg">
+                    <FABBadge 
+                      count={7}
+                      color="#10b981"
+                      className="animate-pulse"
+                    />
+                  </FABTrigger>
+                </FABRoot>
+                
+              </div>
+
+              <div>
+                <FABRoot position="bottom-center">
+                  <p className="text-xs text-gray-600">maxCount=99 (shows 99+) and <br /> position="bottom-center"</p>
+                  <FABTrigger icon="MessageCircle" size="lg" variant="secondary">
+                    <FABBadge 
+                      count={150}
+                      maxCount={99}
+                      className="scale-110"
+                    />
+                  </FABTrigger>
+                </FABRoot>
+                
+              </div>
+
+              <div>
+                <FABRoot position="bottom-right">
+                  <p className="text-xs text-gray-600">Dot badge + ping animation and <br /> position="bottom-right"</p>
+                  <FABTrigger icon="Heart" size="lg" variant="destructive">
+                    <FABBadge 
+                      dot 
+                      className="animate-pulse"
+                    />
+                  </FABTrigger>
+                </FABRoot>
+                
+              </div>
+
+              {/* <div>
+                <FABRoot position="bottom-center" offset={700}>
+                  <FABTrigger icon="ShoppingCart" size="lg" variant="warning">
+                    <FABBadge 
+                      count={25}
+                      offset={{ x: -8, y: -8 }}
+                    />
+                  </FABTrigger>
+                </FABRoot>
+                <p className="text-xs text-gray-600 mt-2">Custom offset position</p>
+              </div> */}
+            </div>
+            
           </div>
         </div>
-
-        <FABRoot badgeCount={count} showBadge={true}>
-          <FABTrigger icon="Bell">
-            <FABBadge />
-          </FABTrigger>
-        </FABRoot>
       </div>
     )
   },
@@ -192,52 +339,6 @@ export const WithMenu: Story = {
               <FABLabel>Like</FABLabel>
             </FABItem>
           </FABMenu>
-        </FABRoot>
-      </div>
-    )
-  },
-}
-
-/**
- * All position variants
- */
-export const AllPositions: Story = {
-  render: () => {
-    return (
-      <div className="min-h-[500px] bg-gray-50 relative p-8">
-        <div className="text-center mt-16">
-          <h2 className="text-2xl font-bold">All Positions</h2>
-          <p className="text-gray-600">FABs positioned at all corners and centers</p>
-        </div>
-
-        {/* Bottom Right */}
-        <FABRoot position="bottom-right">
-          <FABTrigger icon="Plus" size="sm" />
-        </FABRoot>
-
-        {/* Bottom Left */}
-        <FABRoot position="bottom-left">
-          <FABTrigger icon="Mail" size="sm" variant="secondary" />
-        </FABRoot>
-
-        {/* Top Right */}
-        <FABRoot position="top-right">
-          <FABTrigger icon="Bell" size="sm" variant="success" />
-        </FABRoot>
-
-        {/* Top Left */}
-        <FABRoot position="top-left">
-          <FABTrigger icon="Heart" size="sm" variant="destructive" />
-        </FABRoot>
-
-        {/* Bottom Center */}
-        <FABRoot position="bottom-center">
-          <FABTrigger icon="MessageCircle" size="sm" variant="warning" />
-        </FABRoot>
-
-        {/* Top Center */}
-        <FABRoot position="top-center">
-          <FABTrigger icon="Share2" size="sm" variant="outline" />
         </FABRoot>
       </div>
     )
@@ -324,7 +425,9 @@ export const MenuDirections: Story = {
       <div className="min-h-[500px] bg-gray-50 grid grid-cols-2 grid-rows-2 gap-8 p-8">
         {/* Up */}
         <div className="flex flex-col items-center justify-end pb-16">
+          
           <FABRoot position="bottom-center" menuDirection="up" offset={50}>
+            <span>Up</span>
             <FABTrigger icon="Plus" rotateOnOpen />
             <FABMenu>
               <FABItem id="1" label="Action 1" icon="Edit" />
@@ -336,7 +439,9 @@ export const MenuDirections: Story = {
 
         {/* Down */}
         <div className="flex flex-col items-center justify-start pt-16">
+          
           <FABRoot position="top-center" menuDirection="down" offset={50}>
+            <span>Down</span>
             <FABTrigger icon="Plus" rotateOnOpen />
             <FABMenu>
               <FABItem id="1" label="Action 1" icon="Edit" />
@@ -348,7 +453,9 @@ export const MenuDirections: Story = {
 
         {/* Left */}
         <div className="flex items-center justify-end pr-16">
+          
           <FABRoot position="bottom-right" menuDirection="left" offset={50}>
+            <span>Left</span> 
             <FABTrigger icon="Plus" rotateOnOpen />
             <FABMenu>
               <FABItem id="1" label="Action 1" icon="Edit" />
@@ -360,7 +467,9 @@ export const MenuDirections: Story = {
 
         {/* Right */}
         <div className="flex items-center justify-start pl-16">
+          
           <FABRoot position="bottom-left" menuDirection="right" offset={50}>
+            <span>Right</span>
             <FABTrigger icon="Plus" rotateOnOpen />
             <FABMenu>
               <FABItem id="1" label="Action 1" icon="Edit" />
@@ -369,84 +478,6 @@ export const MenuDirections: Story = {
             </FABMenu>
           </FABRoot>
         </div>
-      </div>
-    )
-  },
-}
-
-/**
- * Controlled state example
- */
-export const Controlled: Story = {
-  render: () => {
-    const [isOpen, setIsOpen] = React.useState(false)
-    const [notifications, setNotifications] = React.useState(5)
-
-    return (
-      <div className=" bg-gray-50 relative p-8">
-        <div className="max-w-2xl mx-auto">
-          <h2 className="text-2xl font-bold mb-4">Controlled FAB</h2>
-          
-          <div className="space-y-4 mb-8">
-            <div>
-              <p className="text-sm font-medium mb-2">Menu State: {isOpen ? "Open" : "Closed"}</p>
-              <div className="flex gap-2">
-                <button
-                  onClick={() => setIsOpen(true)}
-                  className="px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700"
-                >
-                  Open Menu
-                </button>
-                <button
-                  onClick={() => setIsOpen(false)}
-                  className="px-4 py-2 bg-red-600 text-white rounded-md hover:bg-red-700"
-                >
-                  Close Menu
-                </button>
-              </div>
-            </div>
-
-            <div>
-              <p className="text-sm font-medium mb-2">Notifications: {notifications}</p>
-              <div className="flex gap-2">
-                <button
-                  onClick={() => setNotifications(n => n + 1)}
-                  className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700"
-                >
-                  Add Notification
-                </button>
-                <button
-                  onClick={() => setNotifications(0)}
-                  className="px-4 py-2 bg-gray-600 text-white rounded-md hover:bg-gray-700"
-                >
-                  Clear All
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <FABRoot 
-          open={isOpen} 
-          onOpenChange={setIsOpen}
-          badgeCount={notifications}
-          showBadge={true}
-        >
-          <FABTrigger icon="Plus">
-            <FABBadge />
-          </FABTrigger>
-
-          <FABMenu>
-            <FABItem 
-              id="message" 
-              label="Message" 
-              icon="MessageCircle"
-              onClick={() => setNotifications(n => Math.max(0, n - 1))}
-            />
-            <FABItem id="call" label="Call" icon="Phone" />
-            <FABItem id="email" label="Email" icon="Mail" />
-          </FABMenu>
-        </FABRoot>
       </div>
     )
   },
@@ -506,178 +537,3 @@ export const WithRef: Story = {
   },
 }
 
-/**
- * Lifecycle events demonstration
- */
-export const LifecycleEvents: Story = {
-  render: () => {
-    const [events, setEvents] = React.useState<string[]>([])
-    const [preventClose, setPreventClose] = React.useState(false)
-
-    const addEvent = (event: string) => {
-      setEvents(prev => [...prev.slice(-9), `[${new Date().toLocaleTimeString()}] ${event}`])
-    }
-
-    return (
-      <div className="min-h-[500px] bg-gray-50 relative p-8">
-        <div className="max-w-2xl mx-auto">
-          <h2 className="text-2xl font-bold mb-4">Lifecycle Events</h2>
-          <p className="text-gray-600 mb-4">
-            Monitor all FAB lifecycle events. Try preventing close actions!
-          </p>
-
-          <div className="mb-4">
-            <label className="flex items-center gap-2 cursor-pointer">
-              <input 
-                type="checkbox" 
-                checked={preventClose}
-                onChange={(e) => setPreventClose(e.target.checked)}
-                className="w-4 h-4"
-              />
-              <span className="text-sm font-medium">
-                Prevent closing (onBeforeClose returns false)
-              </span>
-            </label>
-          </div>
-
-          <div className="bg-white rounded-lg border p-4 max-h-[300px] overflow-auto">
-            <h3 className="text-sm font-semibold mb-2">Event Log:</h3>
-            {events.length === 0 ? (
-              <p className="text-sm text-gray-400">No events yet. Click the FAB to start.</p>
-            ) : (
-              <div className="space-y-1">
-                {events.map((event, i) => (
-                  <div key={i} className="text-xs font-mono text-gray-700 py-1 px-2 bg-gray-50 rounded">
-                    {event}
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-        </div>
-
-        <FABRoot 
-          showBackdrop
-          onOpen={() => addEvent("✅ onOpen() - Menu opened")}
-          onClose={() => addEvent("❌ onClose() - Menu closed")}
-          onBeforeOpen={() => {
-            addEvent("⏳ onBeforeOpen() - About to open")
-            return true
-          }}
-          onBeforeClose={() => {
-            addEvent(`⏳ onBeforeClose() - About to close ${preventClose ? "(CANCELLED)" : ""}`)
-            return !preventClose
-          }}
-          onBackdropClick={() => addEvent("🖱️ onBackdropClick() - Backdrop clicked")}
-          onItemClick={(item) => addEvent(`🎯 onItemClick() - "${item.label}" clicked`)}
-        >
-          <FABTrigger 
-            icon="Settings" 
-            onClick={() => addEvent("👆 onClick() - Trigger clicked")}
-          />
-
-          <FABMenu>
-            <FABItem id="profile" label="Profile" icon="User">
-              <FABLabel>Profile</FABLabel>
-            </FABItem>
-
-            <FABItem id="settings" label="Settings" icon="Settings">
-              <FABLabel>Settings</FABLabel>
-            </FABItem>
-
-            <FABItem id="logout" label="Logout" icon="LogOut">
-              <FABLabel>Logout</FABLabel>
-            </FABItem>
-          </FABMenu>
-        </FABRoot>
-      </div>
-    )
-  },
-}
-
-/**
- * Async lifecycle events with loading state
- */
-export const AsyncLifecycle: Story = {
-  render: () => {
-    const [isLoading, setIsLoading] = React.useState(false)
-    const [message, setMessage] = React.useState("")
-
-    const simulateAsyncCheck = () => {
-      return new Promise<boolean>((resolve) => {
-        setIsLoading(true)
-        setMessage("Checking permissions...")
-        setTimeout(() => {
-          const canOpen = Math.random() > 0.3 // 70% success rate
-          setIsLoading(false)
-          setMessage(canOpen ? "✅ Access granted!" : "❌ Access denied!")
-          setTimeout(() => setMessage(""), 2000)
-          resolve(canOpen)
-        }, 1500)
-      })
-    }
-
-    return (
-      <div className="min-h-[500px] bg-gray-50 relative p-8">
-        <div className="max-w-2xl mx-auto">
-          <h2 className="text-2xl font-bold mb-4">Async Lifecycle Events</h2>
-          <p className="text-gray-600 mb-4">
-            Demonstrates async validation before opening. The FAB checks permissions asynchronously.
-          </p>
-
-          {message && (
-            <div className={cn(
-              "mb-4 p-4 rounded-lg border text-sm font-medium",
-              message.includes("✅") ? "bg-green-50 border-green-200 text-green-800" :
-              message.includes("❌") ? "bg-red-50 border-red-200 text-red-800" :
-              "bg-blue-50 border-blue-200 text-blue-800"
-            )}>
-              {isLoading && (
-                <div className="inline-block w-4 h-4 border-2 border-blue-600 border-t-transparent rounded-full animate-spin mr-2" />
-              )}
-              {message}
-            </div>
-          )}
-
-          <div className="bg-blue-50 p-4 rounded-lg border border-blue-200">
-            <p className="text-sm text-blue-900">
-              <strong>Try clicking the FAB:</strong> It will simulate an async permission check (70% chance of success).
-              If denied, the menu won't open!
-            </p>
-          </div>
-        </div>
-
-        <FABRoot 
-          onBeforeOpen={simulateAsyncCheck}
-          onOpen={() => console.log("Menu opened successfully")}
-        >
-          <FABTrigger 
-            icon="Lock" 
-            ariaLabel="Secure actions"
-            disabled={isLoading}
-          >
-            {isLoading && (
-              <div className="absolute inset-0 flex items-center justify-center bg-black/20 rounded-full">
-                <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
-              </div>
-            )}
-          </FABTrigger>
-
-          <FABMenu>
-            <FABItem id="admin" label="Admin Panel" icon="Shield">
-              <FABLabel>Admin</FABLabel>
-            </FABItem>
-
-            <FABItem id="database" label="Database" icon="Database">
-              <FABLabel>Database</FABLabel>
-            </FABItem>
-
-            <FABItem id="logs" label="View Logs" icon="FileText">
-              <FABLabel>Logs</FABLabel>
-            </FABItem>
-          </FABMenu>
-        </FABRoot>
-      </div>
-    )
-  },
-}

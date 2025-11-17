@@ -219,21 +219,19 @@ Control menu behavior and appearance.
 
 ---
 
-### Badge Configuration
+### Badge Notifications
 
-Show notification counts.
+Show notification counts using the `FABBadge` component.
 
-**Props:**
-- `badgeCount`: `number | null` - Badge count
-- `showBadge`: `boolean` - Show badge even when count is 0
+**Note:** Badge props are now passed directly to `FABBadge` component, not to `FABRoot`. This provides better developer experience and clearer prop organization.
 
 **Example:**
 ```tsx
 const [notifications, setNotifications] = useState(5)
 
-<FABRoot badgeCount={notifications} showBadge={true}>
+<FABRoot>
   <FABTrigger icon="Bell">
-    <FABBadge />
+    <FABBadge count={notifications} />
   </FABTrigger>
 </FABRoot>
 
@@ -241,6 +239,8 @@ const [notifications, setNotifications] = useState(5)
   Add Notification
 </button>
 ```
+
+**All badge props are documented in the FABBadge section below.**
 
 <Canvas of={FABStories.WithBadge} />
 
@@ -519,34 +519,72 @@ import { CustomIcon } from "./icons"
 
 ## FABBadge
 
-Notification badge for the trigger button.
+Notification badge for the trigger button. **All badge props are now passed directly to FABBadge** for better developer experience.
 
 **Props:**
-- `count`: `number | null` - Badge count (inherited from root if not provided)
-- `max`: `number` - Maximum count before showing "+" (default: 99)
-- `variant`: `"default" | "destructive"` (default: "destructive")
+- `count`: `number | null` - Badge number to display (required)
+- `showBadge`: `boolean` - Show/hide badge even when count is 0 or null (default: `true`)
+- `maxCount`: `number` - Maximum count before showing "+" (default: 99)
+- `dot`: `boolean` - Show dot indicator instead of count (default: `false`)
+- `variant`: `"default" | "secondary" | "destructive" | "outline"` - Shadcn badge variant (default: "destructive")
+- `color`: `string` - Custom badge color (hex/rgb/hsl) - overrides variant
+- `offset`: `{x?: number, y?: number}` - Position adjustment in pixels (default: `{x: 0, y: 0}`)
 - `className`: Additional CSS classes
+- Plus all HTML span attributes
 
 **Features:**
-- ✅ Auto-displays "99+" for counts > 99
+- ✅ Auto-displays "99+" for counts > maxCount
 - ✅ Customizable max threshold
-- ✅ Hidden when count is 0 or null
-- ✅ Positioned absolutely on trigger
+- ✅ Supports all Shadcn Badge variants
+- ✅ Custom colors with `color` prop
+- ✅ Dot indicator mode for simple notifications
+- ✅ Precise positioning control with offset
+- ✅ Full Tailwind CSS class support
+- ✅ ARIA labels for accessibility
 
-**Example:**
+**Example - Basic:**
 ```tsx
-<FABRoot badgeCount={5} showBadge={true}>
+<FABRoot>
   <FABTrigger icon="Bell">
-    <FABBadge />
+    <FABBadge count={5} />
   </FABTrigger>
 </FABRoot>
+```
 
-// Custom max
-<FABRoot badgeCount={150}>
+**Example - Custom max count:**
+```tsx
+<FABRoot>
   <FABTrigger icon="Bell">
-    <FABBadge max={999} />
+    <FABBadge count={150} maxCount={999} />
   </FABTrigger>
 </FABRoot>
+```
+
+**Example - Different variants:**
+```tsx
+// Destructive (default)
+<FABBadge count={5} variant="destructive" />
+
+// Default
+<FABBadge count={3} variant="default" />
+
+// Outline
+<FABBadge count={10} variant="outline" />
+```
+
+**Example - Custom color:**
+```tsx
+<FABBadge count={7} color="#10b981" className="animate-pulse" />
+```
+
+**Example - Dot indicator:**
+```tsx
+<FABBadge dot className="animate-ping" />
+```
+
+**Example - Custom position:**
+```tsx
+<FABBadge count={25} offset={{ x: -8, y: -8 }} />
 ```
 
 ---
@@ -1026,6 +1064,20 @@ const [icon, setIcon] = useState("Plus")
 <button onClick={() => setIcon("X")}>Change Icon</button>
 ```
 
+**Q: How do I update the badge count dynamically?**  
+A: Pass count directly to FABBadge:
+```tsx
+const [count, setCount] = useState(5)
+
+<FABRoot>
+  <FABTrigger icon="Bell">
+    <FABBadge count={count} />
+  </FABTrigger>
+</FABRoot>
+
+<button onClick={() => setCount(c => c + 1)}>Increment</button>
+```
+
 **Q: Can I add custom menu items dynamically?**  
 A: Yes, render FABItem components conditionally:
 ```tsx
@@ -1121,13 +1173,11 @@ Try all features in the interactive playground:
 ```tsx
 <FABRoot 
   variant="success"
-  badgeCount={cartItems.length}
-  showBadge={true}
   showBackdrop={true}
   onItemClick={handleQuickAction}
 >
   <FABTrigger icon="ShoppingCart">
-    <FABBadge />
+    <FABBadge count={cartItems.length} />
   </FABTrigger>
 
   <FABMenu animation="slide" stagger={true}>
@@ -1252,12 +1302,10 @@ Try all features in the interactive playground:
 <FABRoot 
   position="bottom-right"
   variant="primary"
-  badgeCount={unreadMessages}
-  showBadge={true}
   onClick={() => openQuickReply()}
 >
   <FABTrigger icon="MessageCircle">
-    <FABBadge max={9} />
+    <FABBadge count={unreadMessages} maxCount={9} />
   </FABTrigger>
 </FABRoot>
 ```
