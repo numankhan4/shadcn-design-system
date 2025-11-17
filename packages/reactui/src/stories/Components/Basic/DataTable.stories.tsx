@@ -90,7 +90,7 @@ import {
   PaginationItem,
   PaginationEllipsis,
 } from "../../../components/ui/pagination";
-import { PaginationExtended } from '../../../components/variants/pagination/pagination-extended';
+import { PaginationPro } from '../../../components/variants/pagination/pagination-pro';
 import { Button } from "../../../components/ui/Button";
 import { Input } from "../../../components/ui/Input";
 import {
@@ -840,7 +840,7 @@ function DataTableDemo({
               }}
               itemLabel="rows"
             /> */}
-            <PaginationExtended
+            <PaginationPro
                 currentPage={table.getState().pagination.pageIndex + 1}
                 totalPages={20}
                 onPageChange={(page) => {
@@ -2546,7 +2546,7 @@ const ComprehensiveDataTableDemo = () => {
             }}
             itemLabel="rows"
           /> */}
-          <PaginationExtended
+          <PaginationPro
                 currentPage={table.getState().pagination.pageIndex + 1}
                 totalPages={20}
                 onPageChange={(page) => {

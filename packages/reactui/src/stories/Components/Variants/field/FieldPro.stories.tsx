@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { FieldExtended } from '../../../../components/variants/field/field-extended';
+import { FieldPro } from '../../../../components/variants/field/field-pro';
 import { Input } from '../../../../components/ui/Input';
 
-const meta: Meta<typeof FieldExtended> = {
-  title: 'Variants/FieldExtended',
-  component: FieldExtended,
+const meta: Meta<typeof FieldPro> = {
+  title: 'Variants/FieldPro',
+  component: FieldPro,
   decorators: [
     (Story) => (
       <div style={{ padding: '2rem' }}>
@@ -74,15 +74,15 @@ export const WithError: Story = {
 export const Sizes: Story = {
   render: () => (
     <div className="space-y-6">
-      <FieldExtended label="Small Field" description="Small size description" size="sm">
+      <FieldPro label="Small Field" description="Small size description" size="sm">
         <Input placeholder="Small input" />
-      </FieldExtended>
-      <FieldExtended label="Medium Field" description="Medium size description" size="md">
+      </FieldPro>
+      <FieldPro label="Medium Field" description="Medium size description" size="md">
         <Input placeholder="Medium input" />
-      </FieldExtended>
-      <FieldExtended label="Large Field" description="Large size description" size="lg">
+      </FieldPro>
+      <FieldPro label="Large Field" description="Large size description" size="lg">
         <Input placeholder="Large input" />
-      </FieldExtended>
+      </FieldPro>
     </div>
   ),
   parameters: {

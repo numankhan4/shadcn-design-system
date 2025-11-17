@@ -1,8 +1,8 @@
 import * as React from 'react';
 import { useState } from 'react';
-import { Input } from '@c4/reactui';
-import { Button } from '@c4/reactui';
-import { Label } from '@c4/reactui';
+import { Input } from '../../ui/Input';
+import { Button } from '../../ui/Button';
+import { Label } from '../../ui/label';
 import { Eye, EyeOff, Check, X } from '@c4/shad-icons';
 
 // Simple class name utility for self-contained component
@@ -10,7 +10,7 @@ function cn(...classes: (string | boolean | null | undefined)[]): string {
   return classes.filter(Boolean).join(' ');
 }
 
-export interface PasswordExtendedProps 
+export interface PasswordProProps 
   extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'type' | 'size'> {
   /** Label text */
   label?: string;
@@ -57,7 +57,7 @@ const getStrengthLabel = (score: number) => {
   return { label: 'Strong', color: 'text-green-500' };
 };
 
-export const PasswordExtended = React.forwardRef<HTMLInputElement, PasswordExtendedProps>(
+export const PasswordPro = React.forwardRef<HTMLInputElement, PasswordProProps>(
   (props, ref) => {
     const { 
       label,
@@ -190,15 +190,15 @@ export const PasswordExtended = React.forwardRef<HTMLInputElement, PasswordExten
   }
 );
 
-PasswordExtended.displayName = 'PasswordExtended';
+PasswordPro.displayName = 'PasswordPro';
 
 // Usage Examples:
 // Uncontrolled (manages its own state):
-// <PasswordExtended placeholder="Enter your password" />
-// <PasswordExtended label="Password" showStrength />
-// <PasswordExtended size="lg" filled showStrength defaultValue="initial" />
+// <PasswordPro placeholder="Enter your password" />
+// <PasswordPro label="Password" showStrength />
+// <PasswordPro size="lg" filled showStrength defaultValue="initial" />
 //
 // Controlled (parent manages state):
 // const [password, setPassword] = useState('');
-// <PasswordExtended value={password} onChange={(e) => setPassword(e.target.value)} showStrength />
-// <PasswordExtended error="Password is required" value={password} onChange={handleChange} />
+// <PasswordPro value={password} onChange={(e) => setPassword(e.target.value)} showStrength />
+// <PasswordPro error="Password is required" value={password} onChange={handleChange} />

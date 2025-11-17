@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { PasswordExtended } from './../../../../components/variants/input/password-extended';
+import { PasswordPro } from './../../../../components/variants/input/password-pro';
 
-const meta: Meta<typeof PasswordExtended> = {
-  title: 'Variants/PasswordExtended',
-  component: PasswordExtended,
+const meta: Meta<typeof PasswordPro> = {
+  title: 'Variants/PasswordPro',
+  component: PasswordPro,
   decorators: [
     (Story) => (
       <div style={{ padding: '2rem' }}>
@@ -79,9 +79,9 @@ export const WithError: Story = {
 export const Sizes: Story = {
   render: () => (
     <div className="space-y-4">
-      <PasswordExtended label="Small" placeholder="Small password field" size="sm" />
-      <PasswordExtended label="Medium" placeholder="Medium password field" size="md" />
-      <PasswordExtended label="Large" placeholder="Large password field" size="lg" />
+      <PasswordPro label="Small" placeholder="Small password field" size="sm" />
+      <PasswordPro label="Medium" placeholder="Medium password field" size="md" />
+      <PasswordPro label="Large" placeholder="Large password field" size="lg" />
     </div>
   ),
   parameters: {
