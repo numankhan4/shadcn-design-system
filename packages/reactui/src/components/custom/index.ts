@@ -39,50 +39,12 @@ export * from "./signature";
 
 
 // Color Picker
-export {
-    ColorPicker,
-} from "./color-picker";
-export type {
-    ColorPickerProps,
-} from "./color-picker";
-export {
-    ColorPickerField,
-} from "./color-picker/color-picker-field";
-export type {
-    ColorPickerFieldProps,
-} from "./color-picker/color-picker-field";
-export {
-    hexToRgb,
-    rgbToHex,
-    rgbToHsl,
-    rgbToHsv,
-    hslToRgb,
-    hsvToRgb,
-    parseColor,
-    parseColorString,
-    getContrastColor,
-    rgbToString,
-    hslToString,
-} from "./color-picker";
-export type {
-    RGB,
-    HSL,
-    HSV,
-    RGBA,
-    HSLA,
-    ColorFormat,
-    ColorValue,
-} from "./color-picker";
+export * from "./color-picker";
+export * from "./color-picker/color-picker-field";
+export * from "./color-picker";
+export * from "./confetti";
 
-// Confetti
-export {
-    Confetti,
-    useConfetti,
-    ConfettiButton,
-} from "./confetti";
-export type {
-    ConfettiProps,
-    ConfettiOptions,
-    UseConfettiOptions,
-    ConfettiButtonProps,
-} from "./confetti";    
+export type* from "./color-picker";
+export type * from "./color-picker/color-picker-field";
+export type * from "./color-picker";
+export type * from "./confetti";    
