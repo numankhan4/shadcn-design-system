@@ -74,6 +74,8 @@ import {InteractiveRadioGroup} from "@/app/features/components/InteractiveRadioG
 import {InteractivePagination} from "@/app/features/components/InteractivePagination/InteractivePagination";
 import {InteractiveTable} from "@/app/features/components/InteractiveTable/InteractiveTable";
 import {generateTableCode} from "@/app/features/components/InteractiveTable/generateTableCode";
+import {InteractiveSignature} from "@/app/features/components/InteractiveSignature/InteractiveSignature";
+import {generateSignatureCode} from "@/app/features/components/InteractiveSignature/generateSignatureCode";
 import {InteractiveFAB} from "@/app/features/components/InteractiveFAB/InteractiveFAB";
 import {generateFABCode} from "@/app/features/components/InteractiveFAB/generateFABCode";
 
@@ -950,6 +952,92 @@ const playgroundConfigs: PlaygroundConfig[] = [
         ]
     },
     {
+        name: 'Signature',
+        component: InteractiveSignature,
+        children: false,
+        props: [
+            {
+                name: 'disabled',
+                type: 'boolean',
+                defaultValue: false,
+                description: 'Disable the entire component'
+            },
+            // {
+            //     name: 'defaultMode',
+            //     type: 'select',
+            //     defaultValue: 'draw',
+            //     options: ['draw', 'upload'],
+            //     description: 'Default signature input mode'
+            // },
+            {
+                name: 'showTabs',
+                type: 'boolean',
+                defaultValue: true,
+                description: 'Show mode switcher tabs'
+            },
+            {
+                name: 'showColorPicker',
+                type: 'boolean',
+                defaultValue: true,
+                description: 'Show color picker in toolbar'
+            },
+            {
+                name: 'showStrokeWidth',
+                type: 'boolean',
+                defaultValue: true,
+                description: 'Show stroke width selector in toolbar'
+            },
+            {
+                name: 'showUndo',
+                type: 'boolean',
+                defaultValue: true,
+                description: 'Show undo button in toolbar'
+            },
+            {
+                name: 'showRedo',
+                type: 'boolean',
+                defaultValue: true,
+                description: 'Show redo button in toolbar'
+            },
+            {
+                name: 'showClear',
+                type: 'boolean',
+                defaultValue: true,
+                description: 'Show clear button in toolbar'
+            },
+            {
+                name: 'showDownload',
+                type: 'boolean',
+                defaultValue: true,
+                description: 'Show download button in toolbar'
+            },
+            {
+                name: 'width',
+                type: 'number',
+                defaultValue: 460,
+                description: 'Canvas width in pixels'
+            },
+            {
+                name: 'height',
+                type: 'number',
+                defaultValue: 300,
+                description: 'Canvas height in pixels'
+            },
+            // {
+            //     name: 'defaultStrokeColor',
+            //     type: 'string',
+            //     defaultValue: '#1F2937',
+            //     description: 'Default stroke color'
+            // },
+            // {
+            //     name: 'defaultStrokeWidth',
+            //     type: 'number',
+            //     defaultValue: 2,
+            //     description: 'Default stroke width'
+            // }
+        ]
+    },
+    {
         name: 'FAB',
         component: FABRoot,
         children: false,
@@ -1198,7 +1286,7 @@ export function ComponentPlayground() {
                             className="border border-gray-200 dark:border-gray-700 rounded-lg p-8 bg-white dark:bg-gray-800">
                             <div className="flex items-center justify-center">
                                 {
-                                    selectedConfig?.name !== "InputOTP" && selectedConfig?.name !== "AlertDialog" && selectedConfig?.name !== "Avatar" && selectedConfig?.name !== "AvatarGroup" && selectedConfig?.name !== "Accordion" && selectedConfig?.name !== "DropdownMenu" && selectedConfig?.name !== "Checkbox" && selectedConfig?.name !== "ContextMenu" && selectedConfig?.name !== "Badge" && selectedConfig?.name !== "Card" && selectedConfig?.name !== "Select" && selectedConfig?.name !== "Dialog" && selectedConfig?.name !== "Calendar" && selectedConfig?.name !== "Textarea" && selectedConfig?.name !== "Combobox" && selectedConfig?.name !== "Menubar" && selectedConfig?.name !== "Pagination" && selectedConfig?.name !== "Spinner" && selectedConfig?.name !== "RadioGroup" && selectedConfig?.name !== "Tabs" && 
+                                    selectedConfig?.name !== "InputOTP" && selectedConfig?.name !== "AlertDialog" && selectedConfig?.name !== "Avatar" && selectedConfig?.name !== "AvatarGroup" && selectedConfig?.name !== "Accordion" && selectedConfig?.name !== "DropdownMenu" && selectedConfig?.name !== "Checkbox" && selectedConfig?.name !== "ContextMenu" && selectedConfig?.name !== "Badge" && selectedConfig?.name !== "Card" && selectedConfig?.name !== "Select" && selectedConfig?.name !== "Dialog" && selectedConfig?.name !== "Calendar" && selectedConfig?.name !== "Textarea" && selectedConfig?.name !== "Combobox" && selectedConfig?.name !== "Menubar" && selectedConfig?.name !== "Pagination" && selectedConfig?.name !== "Spinner" && selectedConfig?.name !== "RadioGroup" && selectedConfig?.name !== "Tabs" && selectedConfig?.name !== "Table" && selectedConfig?.name !== "Signature" && 
                                     <Component {...propValues}>
                                         {selectedConfig.children && childrenText}
                                     </Component>
@@ -1359,6 +1447,11 @@ export function ComponentPlayground() {
                                     <InteractiveTable
                                         className={propValues.className}
                                         variant={propValues.variant}
+                                    />
+                                }
+                                {selectedConfig?.name === "Signature" &&
+                                    <InteractiveSignature
+                                        propValues={propValues}
                                     />
                                 }
                                 {selectedConfig?.name === "FAB" &&
@@ -1599,6 +1692,27 @@ export function ComponentPlayground() {
                             />
                         }
                         {
+                            selectedConfig.name === "Signature" && <CodeBlock
+                                code={generateSignatureCode({
+                                    disabled: propValues.disabled,
+                                    defaultMode: propValues.defaultMode,
+                                    showTabs: propValues.showTabs,
+                                    showColorPicker: propValues.showColorPicker,
+                                    showStrokeWidth: propValues.showStrokeWidth,
+                                    showUndo: propValues.showUndo,
+                                    showRedo: propValues.showRedo,
+                                    showClear: propValues.showClear,
+                                    showDownload: propValues.showDownload,
+                                    width: propValues.width,
+                                    height: propValues.height,
+                                    defaultStrokeColor: propValues.defaultStrokeColor,
+                                    defaultStrokeWidth: propValues.defaultStrokeWidth
+                                })}
+                                title={`${selectedConfig.name} Component`}
+                                showCopy={true}
+                            />
+                        }
+                        {
                             selectedConfig.name === "FAB" && <CodeBlock
                                 code={generateFABCode(propValues)}
                                 title={`${selectedConfig.name} Component`}
@@ -1606,7 +1720,7 @@ export function ComponentPlayground() {
                             />
                         }
                         {
-                            selectedConfig.name !== "InputOTP" && selectedConfig.name !== "AlertDialog" && selectedConfig.name !== "Avatar" && selectedConfig.name !== "AvatarGroup" && selectedConfig.name !== "Accordion" && selectedConfig.name !== "DropdownMenu" && selectedConfig.name !== "Checkbox" && selectedConfig.name !== "ContextMenu" && selectedConfig.name !== "Badge" && selectedConfig.name !== "Card" && selectedConfig.name !== "Select" && selectedConfig.name !== "Textarea" && selectedConfig.name !== "Dialog" && selectedConfig.name !== "Calendar" && selectedConfig.name !== "Combobox" && selectedConfig.name !== "Menubar" && selectedConfig.name !== "Pagination" && selectedConfig.name !== "Spinner" && selectedConfig.name !== "RadioGroup" && selectedConfig.name !== "Tabs" && selectedConfig.name !== "FAB" && selectedConfig.name !== "Table" &&
+                            selectedConfig.name !== "InputOTP" && selectedConfig.name !== "AlertDialog" && selectedConfig.name !== "Avatar" && selectedConfig.name !== "AvatarGroup" && selectedConfig.name !== "Accordion" && selectedConfig.name !== "DropdownMenu" && selectedConfig.name !== "Checkbox" && selectedConfig.name !== "ContextMenu" && selectedConfig.name !== "Badge" && selectedConfig.name !== "Card" && selectedConfig.name !== "Select" && selectedConfig.name !== "Textarea" && selectedConfig.name !== "Dialog" && selectedConfig.name !== "Calendar" && selectedConfig.name !== "Combobox" && selectedConfig.name !== "Menubar" && selectedConfig.name !== "Pagination" && selectedConfig.name !== "Spinner" && selectedConfig.name !== "RadioGroup" && selectedConfig.name !== "Tabs" && selectedConfig.name !== "Table" && selectedConfig.name !== "Signature" && selectedConfig.name !== "FAB" && selectedConfig.name !== "Table" &&
                             <CodeBlock
                                 code={selectedConfig.children && childrenText ?
                                     `<${selectedConfig.name}${Object.entries(propValues).filter(([_, value]) => value !== undefined && value !== '').map(([key, value]) =>
