@@ -166,6 +166,7 @@ export default function SmallColorPicker() {
   render: () => {
     return (
       <ColorPickerForSmall
+        size="sm"
         defaultValue="#522424"
         showAlpha={false}
         showCopyButton={false}
