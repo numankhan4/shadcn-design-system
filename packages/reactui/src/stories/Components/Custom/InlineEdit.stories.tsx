@@ -99,7 +99,8 @@ export const TextField: Story = {
         <div>
           <label className="text-sm font-medium mb-2 block">Team name</label>
           <InlineEdit
-            defaultValue={editValue}
+            value={editValue}
+            onChange={setEditValue}
             label="Team name"
             editButtonLabel={editValue || initialValue}
             editView={({ errorMessage, ...fieldProps }) => (
@@ -135,7 +136,8 @@ export const TextArea: Story = {
         <div>
           <label className="text-sm font-medium mb-2 block">Send feedback</label>
           <InlineEdit
-            defaultValue={editValue}
+            value={editValue}
+            onChange={setEditValue}
             label="Send feedback"
             editButtonLabel={editValue || initialValue}
             editView={({ errorMessage, ...fieldProps }, ref) => (
@@ -169,19 +171,26 @@ export const TextArea: Story = {
  */
 export const SelectDropdown: Story = {
   render: () => {
+    // Committed skills list (read view value)
+    const [skills, setSkills] = React.useState<string[]>(["TypeScript"])
+    // Temporary editing selection (only applied on Save)
+    const [tempSkills, setTempSkills] = React.useState<string[]>(skills)
+    const [filterText, setFilterText] = React.useState("")
     const selectOptions = ["JavaScript", "TypeScript", "Python", "Rust", "Go"]
-    const [editValue, setEditValue] = React.useState<string[]>(["TypeScript"])
 
-    const inlineEditLabel = `${editValue.length} skill${editValue.length !== 1 ? 's' : ''} selected`
-    const selectLabel = "Select skills"
+    const labelBase = "Select skills"
+    const committedLabel = skills.length
+      ? `${skills.length} skill${skills.length !== 1 ? "s" : ""} selected`
+      : labelBase
+    const editingLabel = tempSkills.length
+      ? `${tempSkills.length} selected (editing)`
+      : `${labelBase} (editing)`
 
-    const onConfirm = (value: string) => {
-      // Toggle selection
-      if (editValue.includes(value)) {
-        setEditValue(editValue.filter(v => v !== value))
-      } else {
-        setEditValue([...editValue, value])
-      }
+    // Toggle a skill in the temp editing selection
+    const toggleTempSkill = (skill: string) => {
+      setTempSkills((prev) =>
+        prev.includes(skill) ? prev.filter((s) => s !== skill) : [...prev, skill]
+      )
     }
 
     return (
@@ -189,53 +198,187 @@ export const SelectDropdown: Story = {
         <div>
           <label className="text-sm font-medium mb-2 block">Skills</label>
           <InlineEdit
-            defaultValue={editValue.join(",")}
-            label={inlineEditLabel}
-            editButtonLabel={editValue.length > 0 ? inlineEditLabel : selectLabel}
-            editView={(fieldProps) => (
-              <div className="w-full">
-                <Select
-                  value={fieldProps.value}
-                  onValueChange={(value) => {
-                    onConfirm(value)
-                  }}
-                >
-                  <SelectTrigger className="w-full">
-                    <SelectValue placeholder={selectLabel} />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {selectOptions.map((option) => (
-                      <SelectItem key={option} value={option}>
-                        {option}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
-            )}
-            readView={() =>
-              editValue && editValue.length === 0 ? (
-                <div className="px-3 py-2 text-muted-foreground">{selectLabel}</div>
-              ) : (
-                <div className="flex flex-wrap gap-2 px-3 py-2">
-                  {editValue &&
-                    editValue.map((skill) => (
+            value={tempSkills.join(",")}
+            onChange={() => { /* changes happen via toggleTempSkill */ }}
+            label={committedLabel}
+            editButtonLabel={committedLabel}
+            onEditStart={() => {
+              // Initialize temp state from committed selection when entering edit mode
+              setTempSkills(skills)
+            }}
+            editView={() => (
+              <div className="w-full p-3 border rounded-lg bg-background">
+                {/* Filter input */}
+                <div className="mb-3">
+                  <Input
+                    value={filterText}
+                    onChange={(e) => setFilterText(e.target.value)}
+                    placeholder="Type to filter skills"
+                    autoFocus
+                    className="w-full"
+                  />
+                </div>
+                <div className="flex flex-wrap gap-2 mb-3 min-h-8">
+                  {tempSkills.length ? (
+                    tempSkills.map((skill) => (
                       <Badge key={skill} variant="secondary">
                         {skill}
                       </Badge>
-                    ))}
+                    ))
+                  ) : (
+                    <span className="text-muted-foreground text-sm">
+                      No skills selected
+                    </span>
+                  )}
+                </div>
+                <div className="grid gap-1">
+                  {selectOptions
+                    .filter((opt) =>
+                      opt.toLowerCase().includes(filterText.toLowerCase())
+                    )
+                    .map((option) => {
+                    const isActive = tempSkills.includes(option)
+                    return (
+                      <button
+                        type="button"
+                        key={option}
+                        onClick={() => toggleTempSkill(option)}
+                        className={cn(
+                          "flex items-center justify-between px-3 py-2 rounded-md text-sm border transition-colors",
+                          isActive
+                            ? "bg-primary text-primary-foreground border-primary"
+                            : "bg-background hover:bg-accent hover:text-accent-foreground"
+                        )}
+                        aria-pressed={isActive}
+                      >
+                        <span>{option}</span>
+                        {isActive && <span className="text-xs font-medium">Selected</span>}
+                      </button>
+                    )
+                  })}
+                </div>
+                <p className="mt-3 text-xs text-muted-foreground">{editingLabel}</p>
+              </div>
+            )}
+            readView={() => (
+              skills.length === 0 ? (
+                <div className="px-3 py-2 text-muted-foreground">{labelBase}</div>
+              ) : (
+                <div className="flex flex-wrap gap-2 px-3 py-2">
+                  {skills.map((skill) => (
+                    <Badge key={skill} variant="secondary">
+                      {skill}
+                    </Badge>
+                  ))}
                 </div>
               )
-            }
-            onConfirm={(value) => {
-              // This is called when clicking outside
-              // Selection is already handled in the Select component
+            )}
+            onConfirm={() => {
+              // Commit edited selection
+              setSkills(tempSkills)
+              setFilterText("")
+            }}
+            onCancel={() => {
+              // Revert temp selection
+              setTempSkills(skills)
+              setFilterText("")
             }}
             keepEditViewOpenOnBlur
           />
         </div>
         <div className="text-sm text-muted-foreground">
-          Selected skills: <strong>{editValue.join(", ") || "None"}</strong>
+          Selected skills: <strong>{skills.join(", ") || "None"}</strong>
+        </div>
+      </div>
+    )
+  },
+}
+
+/**
+ * Single select dropdown variant with type-to-filter capability.
+ * Selecting an option updates the temporary value; Save commits; Cancel reverts.
+ */
+export const SelectDropdownSingle: Story = {
+  render: () => {
+    const selectOptions = ["JavaScript", "TypeScript", "Python", "Rust", "Go"]
+    const [selected, setSelected] = React.useState<string>("TypeScript")
+    const [tempSelected, setTempSelected] = React.useState<string>(selected)
+    const [filterText, setFilterText] = React.useState("")
+
+    const committedLabel = selected ? selected : "Select a skill"
+    const editingLabel = tempSelected ? `Editing: ${tempSelected}` : "Select a skill (editing)"
+
+    return (
+      <div className="space-y-4 max-w-md">
+        <div>
+          <label className="text-sm font-medium mb-2 block">Primary Skill</label>
+          <InlineEdit
+            value={tempSelected}
+            label={committedLabel}
+            editButtonLabel={committedLabel}
+            onEditStart={() => {
+              setTempSelected(selected)
+              setFilterText("")
+            }}
+            editView={() => (
+              <div className="w-full p-3 border rounded-lg bg-background">
+                <div className="mb-3">
+                  <Input
+                    value={filterText}
+                    onChange={(e) => setFilterText(e.target.value)}
+                    placeholder="Type to filter"
+                    autoFocus
+                    className="w-full"
+                  />
+                </div>
+                <div className="grid gap-1">
+                  {selectOptions
+                    .filter((opt) => opt.toLowerCase().includes(filterText.toLowerCase()))
+                    .map((option) => {
+                      const isActive = tempSelected === option
+                      return (
+                        <button
+                          type="button"
+                          key={option}
+                          onClick={() => {
+                            setTempSelected(option)
+                            setFilterText("")
+                          }}
+                          className={cn(
+                            "flex items-center justify-between px-3 py-2 rounded-md text-sm border transition-colors",
+                            isActive
+                              ? "bg-primary text-primary-foreground border-primary"
+                              : "bg-background hover:bg-accent hover:text-accent-foreground"
+                          )}
+                          aria-pressed={isActive}
+                        >
+                          <span>{option}</span>
+                          {isActive && <span className="text-xs font-medium">Selected</span>}
+                        </button>
+                      )
+                    })}
+                </div>
+                <p className="mt-3 text-xs text-muted-foreground">{editingLabel}</p>
+              </div>
+            )}
+            readView={() => (
+              <div className="px-3 py-2 min-h-9 flex items-center">
+                {selected || "Select a skill"}
+              </div>
+            )}
+            onConfirm={() => {
+              setSelected(tempSelected)
+              setFilterText("")
+            }}
+            onCancel={() => {
+              setTempSelected(selected)
+              setFilterText("")
+            }}
+            keepEditViewOpenOnBlur
+          />
+        </div>
+        <div className="text-sm text-muted-foreground">
+          Selected skill: <strong>{selected || "None"}</strong>
         </div>
       </div>
     )
@@ -256,7 +399,8 @@ export const CustomText: Story = {
         <div>
           <label className="text-sm font-medium mb-2 block">Custom Text</label>
           <InlineEdit
-            defaultValue={editValue}
+            value={editValue}
+            onChange={setEditValue}
             editButtonLabel={editValue || initialValue}
             editView={({ errorMessage, ...fieldProps }) => (
               <Input
@@ -301,7 +445,8 @@ export const NoActionButtons: Story = {
           <label className="text-sm font-medium mb-2 block">Postcode</label>
           <InlineEditableTextfield
             testId="editable-text-field"
-            defaultValue={editValue}
+            value={editValue}
+            onChange={setEditValue}
             label="Postcode"
             editButtonLabel={editValue || placeholderLabel}
             onConfirm={(value) => setEditValue(value)}
@@ -339,7 +484,8 @@ export const Validation: Story = {
         <div>
           <label className="text-sm font-medium mb-2 block">Email</label>
           <InlineEdit
-            defaultValue={editValue}
+            value={editValue}
+            onChange={setEditValue}
             label="Email"
             editButtonLabel={editValue || placeholderLabel}
             editView={({ errorMessage, ...fieldProps }) => (
@@ -394,7 +540,8 @@ export const StartWithEditView: Story = {
           <label className="text-sm font-medium mb-2 block">Team name</label>
           <InlineEditableTextfield
             testId="editable-text-field"
-            defaultValue={editValue}
+            value={editValue}
+            onChange={setEditValue}
             label="Team name"
             editButtonLabel={editValue || placeholderLabel}
             onConfirm={(value) => setEditValue(value)}
@@ -441,7 +588,8 @@ export const RequiredField: Story = {
             Description <span className="text-destructive">*</span>
           </label>
           <InlineEdit
-            defaultValue={editValue}
+            value={editValue}
+            onChange={setEditValue}
             label="Description"
             editButtonLabel={editValue || initialValue}
             editView={({ errorMessage, ...fieldProps }) => (
@@ -515,6 +663,26 @@ export const CompleteExample: Story = {
       skills: ["TypeScript", "React"],
     })
 
+    // Multi-select dropdown state
+    const [tempSkills, setTempSkills] = React.useState<string[]>(formData.skills)
+    const [filterText, setFilterText] = React.useState("")
+    const selectOptions = ["JavaScript", "TypeScript", "Python", "Rust", "Go", "React", "Node.js"]
+
+    const labelBase = "Select skills"
+    const committedLabel = formData.skills.length
+      ? `${formData.skills.length} skill${formData.skills.length !== 1 ? "s" : ""} selected`
+      : labelBase
+    const editingLabel = tempSkills.length
+      ? `${tempSkills.length} selected (editing)`
+      : `${labelBase} (editing)`
+
+    // Toggle a skill in the temp editing selection
+    const toggleTempSkill = (skill: string) => {
+      setTempSkills((prev) =>
+        prev.includes(skill) ? prev.filter((s) => s !== skill) : [...prev, skill]
+      )
+    }
+
     return (
       <div className="max-w-2xl space-y-6 p-6 border rounded-lg">
         <h2 className="text-2xl font-bold mb-6">Team Profile</h2>
@@ -523,7 +691,8 @@ export const CompleteExample: Story = {
         <div>
           <label className="text-sm font-medium mb-2 block">Team Name</label>
           <InlineEdit
-            defaultValue={formData.teamName}
+            value={formData.teamName}
+            onChange={(value) => setFormData({ ...formData, teamName: value })}
             label="Team name"
             editButtonLabel={formData.teamName}
             editView={({ errorMessage, ...fieldProps }) => (
@@ -542,7 +711,8 @@ export const CompleteExample: Story = {
         <div>
           <label className="text-sm font-medium mb-2 block">Description</label>
           <InlineEdit
-            defaultValue={formData.description}
+            value={formData.description}
+            onChange={(value) => setFormData({ ...formData, description: value })}
             label="Description"
             editButtonLabel={formData.description}
             editView={({ errorMessage, ...fieldProps }, ref) => (
@@ -569,7 +739,8 @@ export const CompleteExample: Story = {
         <div>
           <label className="text-sm font-medium mb-2 block">Email</label>
           <InlineEdit
-            defaultValue={formData.email}
+            value={formData.email}
+            onChange={(value) => setFormData({ ...formData, email: value })}
             label="Email"
             editButtonLabel={formData.email}
             editView={({ errorMessage, ...fieldProps }) => (
@@ -604,7 +775,8 @@ export const CompleteExample: Story = {
         <div>
           <label className="text-sm font-medium mb-2 block">Postcode</label>
           <InlineEdit
-            defaultValue={formData.postcode}
+            value={formData.postcode}
+            onChange={(value) => setFormData({ ...formData, postcode: value })}
             label="Postcode"
             editButtonLabel={formData.postcode}
             hideActionButtons
@@ -620,16 +792,105 @@ export const CompleteExample: Story = {
           />
         </div>
 
-        {/* Skills Display (Read-only for demo) */}
+        {/* Multi-select Skills Dropdown */}
         <div>
           <label className="text-sm font-medium mb-2 block">Skills</label>
-          <div className="flex flex-wrap gap-2 px-3 py-2 border rounded-lg">
-            {formData.skills.map((skill) => (
-              <Badge key={skill} variant="secondary">
-                {skill}
-              </Badge>
-            ))}
-          </div>
+          <InlineEdit
+            value={tempSkills.join(",")}
+            onChange={() => { /* changes happen via toggleTempSkill */ }}
+            label={committedLabel}
+            editButtonLabel={committedLabel}
+            onEditStart={() => {
+              // Initialize temp state from committed selection when entering edit mode
+              setTempSkills(formData.skills)
+              setFilterText("")
+            }}
+            editView={() => (
+              <div className="w-full p-3 border rounded-lg bg-background">
+                {/* Filter input */}
+                <Input
+                  value={filterText}
+                  onChange={(e) => setFilterText(e.target.value)}
+                  placeholder="Type to filter skills"
+                  autoFocus
+                  className="mb-3"
+                />
+
+                {/* Selected skills badges display */}
+                <div className="flex flex-wrap gap-2 mb-3 min-h-8">
+                  {tempSkills.length > 0 ? (
+                    tempSkills.map((skill) => (
+                      <Badge key={skill} variant="secondary">
+                        {skill}
+                      </Badge>
+                    ))
+                  ) : (
+                    <span className="text-muted-foreground text-sm">No skills selected</span>
+                  )}
+                </div>
+
+                {/* Skill options list */}
+                <div className="grid gap-1 max-h-48 overflow-auto">
+                  {selectOptions
+                    .filter((option) =>
+                      option.toLowerCase().includes(filterText.toLowerCase())
+                    )
+                    .map((option) => {
+                      const isSelected = tempSkills.includes(option)
+                      return (
+                        <button
+                          key={option}
+                          type="button"
+                          onClick={() => {
+                            toggleTempSkill(option)
+                            // Reset filter after selection for better UX
+                            setFilterText("")
+                          }}
+                          className={cn(
+                            "flex items-center justify-between px-3 py-2 rounded-md text-sm border transition-colors",
+                            isSelected
+                              ? "bg-primary text-primary-foreground border-primary"
+                              : "bg-background hover:bg-accent hover:text-accent-foreground"
+                          )}
+                          aria-pressed={isSelected}
+                        >
+                          <span>{option}</span>
+                          {isSelected && (
+                            <span className="text-xs font-medium">Selected</span>
+                          )}
+                        </button>
+                      )
+                    })}
+                </div>
+
+                <p className="mt-3 text-xs text-muted-foreground">{editingLabel}</p>
+              </div>
+            )}
+            readView={() =>
+              formData.skills.length === 0 ? (
+                <div className="px-3 py-2 text-muted-foreground">{labelBase}</div>
+              ) : (
+                <div className="flex flex-wrap gap-2 px-3 py-2">
+                  {formData.skills.map((skill) => (
+                    <Badge key={skill} variant="secondary">
+                      {skill}
+                    </Badge>
+                  ))}
+                </div>
+              )
+            }
+            onConfirm={() => {
+              // Commit edited selection
+              setFormData({ ...formData, skills: tempSkills })
+              setFilterText("")
+            }}
+            onCancel={() => {
+              // Revert temp selection
+              setTempSkills(formData.skills)
+              setFilterText("")
+            }}
+            keepEditViewOpenOnBlur
+          />
         </div>
 
         <div className="pt-4 border-t">

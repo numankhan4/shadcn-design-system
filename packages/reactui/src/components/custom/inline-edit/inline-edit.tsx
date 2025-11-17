@@ -203,12 +203,17 @@ export const InlineEdit = React.forwardRef<HTMLDivElement, InlineEditProps>(
         }
       }
 
+      // Update internal value for uncontrolled mode
       if (!isControlled) {
         setInternalValue(editValue)
       }
+      
+      // Call callbacks
       onChange?.(editValue)
       onSave?.(editValue) // Legacy API
       onConfirm?.(editValue) // Advanced API
+      
+      // Exit edit mode
       setIsEditing(false)
       setError(null)
     }, [editValue, required, validate, isControlled, onChange, onSave, onConfirm])
@@ -265,7 +270,8 @@ export const InlineEdit = React.forwardRef<HTMLDivElement, InlineEditProps>(
           ref={ref}
           className={cn(
             inlineEditVariants({ size, variant }),
-            "group cursor-pointer border border-transparent hover:border-input rounded-xl transition-colors",
+            // ensure vertical centering even if some global style injects flex-start
+            "group cursor-pointer border border-transparent hover:border-input rounded-xl transition-colors items-center",
             readViewFitContainerWidth && "w-full",
             disabled && "opacity-50 cursor-not-allowed",
             className
@@ -288,7 +294,7 @@ export const InlineEdit = React.forwardRef<HTMLDivElement, InlineEditProps>(
           {isHovered && !disabled && (
             <Pencil
               className={cn(
-                "ml-2 text-muted-foreground/80 group-hover:text-foreground transition-colors",
+                "ml-2 text-muted-foreground/80 group-hover:text-foreground transition-colors pointer-events-none shrink-0",
                 size === "xs" && "size-3",
                 size === "sm" && "size-3.5",
                 size === "base" && "size-4",
@@ -305,11 +311,13 @@ export const InlineEdit = React.forwardRef<HTMLDivElement, InlineEditProps>(
     const fieldProps = {
       value: editValue,
       onChange: handleInputChange,
-      onBlur: keepEditViewOpenOnBlur 
-        ? undefined 
-        : hideActionButtons 
+      // Only auto-save on blur when action buttons are hidden.
+      // When action buttons are visible we avoid cancelling on blur so the click on Save works after focus leaves the input.
+      onBlur: keepEditViewOpenOnBlur
+        ? undefined
+        : hideActionButtons
           ? (e: React.FocusEvent<any>) => handleSave()
-          : (e: React.FocusEvent<any>) => handleCancel(),
+          : undefined,
       onKeyDown: handleKeyDown,
       disabled: disabled || loading,
       placeholder,
