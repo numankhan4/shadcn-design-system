@@ -135,6 +135,7 @@ import {
   SignatureUpload,
   SignatureToolbar,
   SignatureTabs,
+  ConfettiButton,
 } from '@c4/reactui';
 
 
@@ -2402,6 +2403,48 @@ const componentData: ComponentInfo[] = [
             </SignatureRoot>
           </div>
         )
+      }
+    ]
+  },
+  {
+    name: 'ConfettiButton',
+    category: 'Feedback',
+    description: 'Animated confetti button for celebrations and achievements with customizable effects',
+    component: ConfettiButton,
+    examples: [
+      {
+        name: 'Basic Celebration',
+        props: {},
+        children: '🎉 Celebrate!'
+      },
+      {
+        name: 'Custom Colors',
+        props: {
+          options: {
+            colors: ['#4C7BFF', '#337FC2', '#FF69B4', '#71B771', '#D5AE08', '#F5B749', '#B964D1']
+          }
+        },
+        children: 'C4 Colors 🎨'
+      },
+      {
+        name: 'Star Shapes',
+        props: {
+          options: {
+            shapes: ['star'],
+            particleCount: 50
+          }
+        },
+        children: 'Stars ⭐'
+      },
+      {
+        name: 'Emoji Party',
+        props: {
+          options: {
+            shapes: ['🎉', '🎊', '✨', '💫'],
+            scalar: 2
+          }
+        },
+        children: 'Emoji Party 🎊'
       }
     ]
   },
