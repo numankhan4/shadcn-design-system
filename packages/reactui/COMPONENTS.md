@@ -1,6 +1,6 @@
 # Comprehensive shadcn/ui Components in DSM
 
-## ✅ Currently Available Components (36+ components):
+## ✅ Currently Available Components (70+ components):
 
 ### Core UI Components
 - **Button** - Interactive buttons with variants
@@ -27,6 +27,7 @@
 - **Context Menu** - Right-click menus
 - **Menubar** - Application menus
 - **Breadcrumb** - Navigation paths
+- **FileTree** - Hierarchical file tree with expandable folders and selection
 - **Popover** - Floating content
 - **Hover Card** - Hover tooltips
 - **Tooltip** - Simple tooltips

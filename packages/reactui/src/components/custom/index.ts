@@ -37,12 +37,8 @@ export { CountrySelect } from "./phone-input/phone-input";
 export { Flag } from "./phone-input/phone-input";
 export * from "./signature";
 
-
 // Color Picker
 export * from "./color-picker";
 export * from "./color-picker/color-picker-field";
 export * from "./confetti";
-
-export type * from "./color-picker";
-export type * from "./color-picker/color-picker-field";
-export type * from "./confetti";    
+export * from "./file-tree";
