@@ -1,6 +1,6 @@
 # Comprehensive shadcn/ui Components in DSM
 
-## ✅ Currently Available Components (35+ components):
+## ✅ Currently Available Components (36+ components):
 
 ### Core UI Components
 - **Button** - Interactive buttons with variants
@@ -45,6 +45,7 @@
 - **Badge** - Status indicators
 - **Avatar** - User avatars
 - **Progress** - Progress indicators
+- **Confetti** - Animated celebration effects
 
 ### Theme Components
 - **Theme Switcher** - Theme toggle
