@@ -35,6 +35,9 @@ export { default as ReactPhoneNumberInput } from "./phone-input/phone-input";
 export type { PhoneNumberInputProps } from "./phone-input/phone-input";
 export { CountrySelect } from "./phone-input/phone-input";
 export { Flag } from "./phone-input/phone-input";
+export * from "./signature";
+
+
 
 // FAB (Floating Action Button)
 export { FABRoot, FABTrigger, FABMenu, FABItem, FABLabel, FABBadge, MemoizedFABItem } from "./fab";

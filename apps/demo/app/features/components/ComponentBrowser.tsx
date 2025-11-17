@@ -130,6 +130,11 @@ import {
   TableRow,
   TableCell,
   TableCaption,
+  SignatureRoot,
+  SignatureCanvas,
+  SignatureUpload,
+  SignatureToolbar,
+  SignatureTabs,
   FABRoot,
   FABTrigger,
   FABMenu,
@@ -2317,6 +2322,91 @@ const componentData: ComponentInfo[] = [
               </TableRow>
             </TableBody>
           </Table>
+        )
+      }
+    ]
+  },
+  {
+    name: 'Signature',
+    category: 'Input',
+    description: 'A signature component with drawing and upload modes for capturing user signatures.',
+    component: SignatureRoot,
+    examples: [
+      {
+        name: 'Draw Mode',
+        props: {},
+        children: (
+          <div className="w-full max-w-2xl mx-auto">
+            <SignatureRoot defaultMode="draw">
+              <SignatureTabs />
+              <SignatureCanvas width={560} height={300} />
+              <SignatureUpload width={560} height={300} />
+              <SignatureToolbar />
+            </SignatureRoot>
+          </div>
+        )
+      },
+      {
+        name: 'Upload Mode',
+        props: {},
+        children: (
+          <div className="w-full max-w-2xl mx-auto">
+            <SignatureRoot defaultMode="upload">
+              <SignatureTabs />
+              <SignatureCanvas width={560} height={300} />
+              <SignatureUpload width={560} height={300} />
+              <SignatureToolbar />
+            </SignatureRoot>
+          </div>
+        )
+      },
+      {
+        name: 'Draw Only',
+        props: {},
+        children: (
+          <div className="w-full max-w-2xl mx-auto">
+            <SignatureRoot defaultMode="draw" showTabs={false}>
+              <SignatureCanvas width={560} height={300} />
+              <SignatureToolbar />
+            </SignatureRoot>
+          </div>
+        )
+      },
+      {
+        name: 'Minimal Toolbar',
+        props: {},
+        children: (
+          <div className="w-full max-w-2xl mx-auto">
+            <SignatureRoot defaultMode="draw" showTabs={false}>
+              <SignatureCanvas width={560} height={300} />
+              <SignatureToolbar 
+                showColorPicker={false}
+                showStrokeWidth={false}
+                showUndo={false}
+                showRedo={false}
+              />
+            </SignatureRoot>
+          </div>
+        )
+      },
+      {
+        name: 'Custom Styling',
+        props: {},
+        children: (
+          <div className="w-full max-w-2xl mx-auto">
+            <SignatureRoot 
+              defaultMode="draw" 
+              showTabs={false}
+              defaultStrokeColor="#EF4444"
+              defaultStrokeWidth={4}
+            >
+              <SignatureCanvas width={560} height={300} backgroundColor="#F9FAFB" />
+              <SignatureToolbar 
+                colors={["#000000", "#EF4444", "#3B82F6", "#10B981", "#F59E0B"]}
+                strokeWidths={[2, 4, 6, 8, 10]}
+              />
+            </SignatureRoot>
+          </div>
         )
       }
     ]
