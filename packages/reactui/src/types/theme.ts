@@ -6,6 +6,7 @@ export type ThemeStyleProps = {
   popover: string
   'popover-foreground': string
   primary: string
+  'primary-alt'?: string
   'primary-foreground': string
   secondary: string
   'secondary-foreground': string
@@ -14,6 +15,18 @@ export type ThemeStyleProps = {
   accent: string
   'accent-foreground': string
   destructive: string
+  'destructive-alt'?: string
+  'destructive-foreground'?: string
+  'info'?: string
+  'info-alt'?: string
+  'info-foreground'?: string
+  'success'?: string
+  'success-alt'?: string
+  'success-foreground'?: string
+  'warning'?: string
+  'warning-alt'?: string
+  'warning-foreground'?: string
+  'theme-purple'?: string
   border: string
   input: string
   ring: string
@@ -42,6 +55,26 @@ export type ThemeStyleProps = {
   'shadow-offset-y'?: string
   'letter-spacing'?: string
   spacing?: string
+  'custom-input'?: string
+  'custom-border-alt'?: string
+  'custom-primary-light-gradient'?: string
+  'custom-transparent'?: string
+  'custom-backdrop-overlay'?: string
+  'custom-shadow'?: string
+  'custom-background-input-30'?: string
+  'custom-alpha-50'?: string
+  'font-size-h1'?: string
+  'font-size-h2'?: string
+  'font-size-h3'?: string
+  'font-size-h4'?: string
+  'font-size-paragraph'?: string
+  'font-size-blockquote'?: string
+  'font-size-list'?: string
+  'font-size-inline-code'?: string
+  'font-size-lead'?: string
+  'font-size-large'?: string
+  'font-size-small'?: string
+  'font-size-muted'?: string
 }
 
 export type ThemeMetadata = {

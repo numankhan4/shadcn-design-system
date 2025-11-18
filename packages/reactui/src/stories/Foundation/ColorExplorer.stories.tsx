@@ -1,5 +1,7 @@
-import React, { useState, useEffect, useMemo } from "react";
-import type { Meta, StoryObj } from "@storybook/react";
+import React, { useState, useEffect, useMemo } from 'react';
+import type { Meta, StoryObj } from '@storybook/react';
+import themeVariables from '@c4/design-tokens/theme-variables.json';
+import primitives from '@c4/design-tokens/primitives.json';
 
 // -----------------------------------------------------------------------------
 // Color Conversion Utilities
@@ -152,30 +154,10 @@ const ColorExplorer: React.FC = () => {
 
     // Load color data
     useEffect(() => {
-        const loadColors = async () => {
-            try {
-                // Load theme colors
-                const themeResponse = await fetch('/node_modules/@c4/design-tokens/dist/theme-variables.json');
-                if (themeResponse.ok) {
-                    const themeData = await themeResponse.json();
-                    setThemeColors(themeData);
-                }
-
-                // Load primitive colors
-                const primitiveResponse = await fetch('/node_modules/@c4/design-tokens/dist/primitives.json');
-                if (primitiveResponse.ok) {
-                    const primitiveData = await primitiveResponse.json();
-                    setPrimitiveColors(primitiveData);
-                }
-
-                setLoading(false);
-            } catch (error) {
-                console.error('Error loading colors:', error);
-                setLoading(false);
-            }
-        };
-
-        loadColors();
+        // Load from imported JSON modules directly
+        setThemeColors(themeVariables);
+        setPrimitiveColors(primitives);
+        setLoading(false);
     }, []);
 
     // Extract group key from variable name
@@ -364,7 +346,7 @@ const ColorExplorer: React.FC = () => {
                     }
                 }
             `}</style>
-            <div style={{ minHeight: '100vh', backgroundColor: '#f8fafc' }}>
+            <div style={{ minHeight: '100vh', width: '100vw', backgroundColor: '#f8fafc' }}>
                 {/* Header */}
                 {/*<header style={{
                     background: 'linear-gradient(135deg, #1434cb 0%, #0d24a3 100%)',
@@ -498,7 +480,8 @@ const ColorExplorer: React.FC = () => {
                             >
                                 <option value="light">Light</option>
                                 <option value="dark">Dark</option>
-                                <option value="high-contrast">High Contrast</option>
+                                <option value="highContrast">High Contrast</option>
+                                <option value="highContrastDark">High Contrast Dark</option>
                             </select>
                         </div>
                     )}
@@ -658,7 +641,23 @@ const ColorExplorer: React.FC = () => {
                                                     color: '#64748b',
                                                     wordBreak: 'break-all'
                                                 }}>
-                                                    {value}
+                                                    {(() => {
+                                                        switch (copyFormat) {
+                                                            case 'var':
+                                                                return `var(${name})`;
+                                                            case 'className':
+                                                                return getClassName(name);
+                                                            case 'hex':
+                                                                return convertColor(String(value), 'hex');
+                                                            case 'rgb':
+                                                                return convertColor(String(value), 'rgb');
+                                                            case 'hsl':
+                                                                return convertColor(String(value), 'hsl');
+                                                            case 'oklch':
+                                                            default:
+                                                                return value;
+                                                        }
+                                                    })()}
                                                 </div>
                                             </div>
                                         </div>
@@ -700,6 +699,9 @@ const meta: Meta = {
     title: "Foundation/Color Explorer",
     parameters: {
         layout: 'fullscreen',
+        viewport: {
+            defaultViewport: 'responsive'
+        },
         docs: {
             description: {
                 component: `
@@ -712,6 +714,12 @@ Interactive exploration of the design system color palette with support for:
 - Multiple copy formats (CSS Variable, Class Name, HEX, RGB, HSL, OKLCH)
 - Color grouping and organization
                 `
+            },
+            canvas: {
+                style: {
+                    width: '100%',
+                    maxWidth: '100%'
+                }
             }
         }
     }
@@ -724,4 +732,3 @@ type Story = StoryObj;
 export const Default: Story = {
     render: () => <ColorExplorer />,
 };
-

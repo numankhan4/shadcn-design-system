@@ -1,9 +1,10 @@
 // React Imports
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 
 // Type Imports
-import type { ThemeStyleProps, ThemeStyles } from '../../types/theme'
+import type { ThemeStyleProps } from '../../types/theme'
+import type { ThemeStyles } from '@c4/design-tokens/theme'
 import type { ColorFormat } from '../../utils/color-converter'
 
 // Component Imports
@@ -25,6 +26,8 @@ import { defaultLightThemeStyles, defaultDarkThemeStyles } from '../../config/th
 // Util Imports
 import { generateThemeCode } from '../../utils/theme-style-generator'
 import { presets } from '../../utils/theme-presets'
+import { useSettings } from '../../hooks/useSettings'
+import { se } from 'date-fns/locale'
 
 type ThemeVariablesDialogProps = {
   lightTheme?: Partial<ThemeStyleProps>
@@ -36,6 +39,7 @@ type ThemeVariablesDialogProps = {
 const ThemeVariablesDialog = ({ lightTheme, darkTheme, trigger, activeTheme }: ThemeVariablesDialogProps) => {
   // States
   const [colorFormat, setColorFormat] = useState<ColorFormat>('oklch')
+  const { settings } = useSettings()
 
   const themeStyles: ThemeStyles = {
     light: { ...defaultLightThemeStyles, ...lightTheme },
@@ -44,8 +48,29 @@ const ThemeVariablesDialog = ({ lightTheme, darkTheme, trigger, activeTheme }: T
 
   const themeCSS = generateThemeCode(themeStyles, colorFormat)
 
+  useEffect(() => {
+    if(typeof document === 'undefined') return;
+    const root = document.documentElement;
+    const mode = settings?.mode === 'system' ? 'light' : (settings?.mode as 'light' | 'dark');
+    const styles = settings?.theme?.styles?.[mode] || {};
+    Object.entries(styles).forEach(([key, value]) => {
+      if (typeof value === 'string') {
+        root.style.setProperty(`--${key}`, value);
+        if (key === 'radius') {
+          root.style.setProperty(`--radius-none`, `0px`);
+          root.style.setProperty(`--radius-xs`, `calc(${value} - 4px)`);
+          root.style.setProperty(`--radius-sm`, `calc(${value} - 2px)`);
+          root.style.setProperty(`--radius-md`, `${value}`);
+          root.style.setProperty(`--radius-lg`, `calc(${value} + 2px)`);
+          root.style.setProperty(`--radius-xl`, `calc(${value} + 4px)`);
+          root.style.setProperty(`--radius-rounded`, `9999px`);
+        }
+      }
+    });
+  }, [settings, themeCSS])
+
   // Check if the active theme exists in presets
-  const isPresetTheme = activeTheme ? activeTheme in presets : false
+  // const isPresetTheme = activeTheme ? activeTheme in presets : false
 
   return (
     <Dialog>

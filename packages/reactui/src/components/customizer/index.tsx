@@ -1,7 +1,7 @@
 'use client'
 
 // React Imports
-import { useState, useEffect } from 'react'
+import { useState, useEffect, use } from 'react'
 
 // Third-party Imports
 import { Palette, X } from '@c4/shad-icons'
@@ -15,10 +15,12 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger, SheetClose,
 
 // Styles Imports
 import './shepherd.css'
+import { useSettings } from '../../hooks/useSettings'
 
 export default function ThemeCustomizer() {
   // States
   const [open, setOpen] = useState(false)
+  const { settings } = useSettings()
 
   useEffect(() => {
     // Initialize the tour
@@ -75,6 +77,58 @@ export default function ThemeCustomizer() {
     }
   }, [])
 
+  useEffect(() => {
+    if (!open) return;
+    if (typeof document === 'undefined') return;
+    const root = document.documentElement;
+    const mode = settings?.mode || 'light';
+    root.setAttribute("data-theme", mode);
+    root.classList.remove('light', 'dark', 'system');
+    // Add class for the current theme
+    root.classList.add(mode);
+    
+    // Only apply styles if mode is 'light' or 'dark' (not 'system')
+    const themeMode = mode === 'system' ? 'light' : mode;
+    const styles = settings?.theme?.styles?.[themeMode as 'light' | 'dark'];
+    
+    if (styles) {
+      Object.entries(styles).forEach(([key, value]) => {
+        if (typeof value === 'string') {
+          root.style.setProperty(`--${key}`, value);
+          if (key === 'radius') {
+            root.style.setProperty(`--radius-none`, `0px`);
+            root.style.setProperty(`--radius-xs`, `calc(${value} - 4px)`);
+            root.style.setProperty(`--radius-sm`, `calc(${value} - 2px)`);
+            root.style.setProperty(`--radius-md`, `${value}`);
+            root.style.setProperty(`--radius-lg`, `calc(${value} + 2px)`);
+            root.style.setProperty(`--radius-xl`, `calc(${value} + 4px)`);
+            root.style.setProperty(`--radius-rounded`, `9999px`);
+          }
+        }
+      });
+    }
+  }, [open, settings]);
+
+  // Sync theme changes with Storybook global state
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    
+    const mode = settings?.mode === 'system' ? 'light' : settings?.mode || 'light';
+    const themeMode = mode as 'light' | 'dark';
+    const styles = settings?.theme?.styles?.[themeMode];
+
+    if (!styles) return;
+
+    // Send postMessage to update Storybook
+    window.postMessage({
+      type: 'THEME_CUSTOMIZER_CHANGE',
+      theme: mode,
+      styles: styles
+    }, '*');
+
+    console.log('📤 Sent theme change:', { theme: mode, styles });
+  }, [settings?.mode, settings?.theme?.styles]);
+
   return (
     <Sheet open={open} modal={false}>
       <SheetTrigger asChild onClick={() => setOpen(true)}>
@@ -87,7 +141,7 @@ export default function ThemeCustomizer() {
           <SheetTitle>Theme Customizer</SheetTitle>
           <SheetClose
             className='hover:bg-muted flex size-7 cursor-pointer items-center justify-center rounded transition-colors'
-            onClick={() => setOpen(false)}
+            onClick={() => { setOpen(false) }}
           >
             <X className='size-4' />
           </SheetClose>

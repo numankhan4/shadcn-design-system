@@ -1,6 +1,6 @@
 // Type Imports
-import type { ThemeStyleProps, ThemeStyles } from '../types/theme'
-
+import type { ThemeStyleProps } from '../types/theme'
+import type { ThemeStyles } from '@c4/design-tokens/theme'
 // Component Imports
 import { colorFormatter } from './color-converter'
 import type { ColorFormat } from './color-converter'
@@ -28,8 +28,9 @@ const generateShadowVariables = (shadowMap: Record<string, string>): string => {
 
 const generateTrackingVariables = (themeStyles: ThemeStyles): string => {
   const styles = themeStyles['light']
+  const letterSpacing = styles['letter-spacing' as keyof typeof styles]
 
-  if (styles['letter-spacing'] === '0em') {
+  if (letterSpacing === '0em') {
     return ''
   }
 
@@ -92,8 +93,9 @@ export const generateThemeCode = (styles: ThemeStyles, colorFormat: ColorFormat 
   --radius: ${themeStyles.light.radius};
   ${generateShadowVariables(getShadowMap(themeStyles.light, colorFormat))}
   ${
-    themeStyles.light['letter-spacing'] !== defaultLightThemeStyles['letter-spacing']
-      ? `\n  --tracking-normal: ${themeStyles.light['letter-spacing']};`
+    (themeStyles.light['letter-spacing' as keyof typeof themeStyles.light] as string | undefined) !== 
+    (defaultLightThemeStyles['letter-spacing' as keyof typeof defaultLightThemeStyles] as string | undefined)
+      ? `\n  --tracking-normal: ${themeStyles.light['letter-spacing' as keyof typeof themeStyles.light]};`
       : ''
   }${themeStyles.light.spacing !== defaultLightThemeStyles.spacing ? `\n  --spacing: ${themeStyles.light.spacing};` : ''}
 }

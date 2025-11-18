@@ -187,7 +187,9 @@ export const PaginationWithGoToPage = React.forwardRef<
                             min="1"
                             max={totalPages}
                             value={pageInput}
-                            onChange={(e) => setPageInput(e.target.value)}
+                            onChange={(event: React.ChangeEvent<HTMLInputElement>) =>
+                                setPageInput(event.target.value)
+                            }
                             onKeyPress={handleKeyPress}
                             onBlur={handleBlur}
                             placeholder={`1-${totalPages}`}
@@ -405,7 +407,9 @@ export const PaginationCompactWithInput = React.forwardRef<
                         min="1"
                         max={totalPages}
                         value={pageInput}
-                        onChange={(e) => setPageInput(e.target.value)}
+                        onChange={(event: React.ChangeEvent<HTMLInputElement>) =>
+                            setPageInput(event.target.value)
+                        }
                         onKeyPress={handleKeyPress}
                         onBlur={handleBlur}
                         placeholder={currentPage.toString().padStart(2, "0")}

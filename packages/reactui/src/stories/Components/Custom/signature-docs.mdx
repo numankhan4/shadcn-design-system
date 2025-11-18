@@ -1,0 +1,704 @@
+import { Meta, Canvas, Story, Controls, Source } from '@storybook/blocks';
+import * as SignatureStories from './signature.stories';
+
+<Meta title="Components/Custom/Signature/Documentation" />
+
+# Signature Component
+
+A production-ready, customizable signature component built with React and TypeScript. Features both drawing and file upload modes with full event handling, history management, and form integration capabilities.
+
+## Overview
+
+The Signature component uses a **composable Lego-block architecture**, allowing you to build exactly what you need by combining smaller, focused components.
+
+### Key Features
+
+- ✅ **Dual Modes**: Draw signatures or upload images
+- ✅ **History Management**: Undo/Redo with keyboard shortcuts (Ctrl+Z, Ctrl+Y)
+- ✅ **Event System**: 10+ callbacks for complete control
+- ✅ **Form Integration**: Accept button for explicit confirmation
+- ✅ **Performance Optimized**: RAF-based drawing, multi-touch protection
+- ✅ **Fully Customizable**: Colors, stroke widths, toolbar visibility
+- ✅ **TypeScript**: Full type safety with comprehensive interfaces
+- ✅ **Accessible**: ARIA labels and keyboard navigation
+- ✅ **Imperative API**: Ref methods for programmatic control
+
+---
+
+## Installation
+
+```bash
+npm install @c4/reactui
+# or
+pnpm add @c4/reactui
+```
+
+---
+
+## Quick Start
+
+### Basic Usage
+
+```tsx
+import {
+  SignatureRoot,
+  SignatureTabs,
+  SignatureCanvas,
+  SignatureUpload,
+  SignatureToolbar,
+} from "@c4/reactui/custom/signature"
+
+function MyComponent() {
+  return (
+    <SignatureRoot>
+      <SignatureTabs />
+      <SignatureCanvas />
+      <SignatureUpload />
+      <SignatureToolbar />
+    </SignatureRoot>
+  )
+}
+```
+
+<Canvas of={SignatureStories.WithTabs} />
+
+---
+
+## Component Architecture
+
+The component follows a **Root + Composable Children** pattern:
+
+```
+SignatureRoot (Provider)
+├── SignatureTabs (Mode switcher)
+├── SignatureCanvas (Drawing area)
+├── SignatureUpload (File upload)
+└── SignatureToolbar (Actions)
+```
+
+**Why this approach?**
+
+- ✅ **Flexibility**: Include only what you need
+- ✅ **Customization**: Easy to style and arrange
+- ✅ **Maintainability**: Each component has a single responsibility
+- ✅ **Testability**: Test components in isolation
+
+---
+
+## Component Reference
+
+## SignatureRoot
+
+The root component that provides context and state management for all child components.
+
+### Mode Management
+
+Control how users interact with the signature component.
+
+**Props:**
+- `defaultMode`: `"draw" | "upload"` - Initial mode (uncontrolled)
+- `mode`: `"draw" | "upload"` - Controlled mode
+- `onModeChange`: `(mode) => void` - Callback when mode changes
+- `showTabs`: `boolean` - Show/hide mode switcher tabs
+
+**Example - Uncontrolled Mode:**
+```tsx
+<SignatureRoot defaultMode="draw">
+  <SignatureTabs />
+  <SignatureCanvas />
+  <SignatureUpload />
+  <SignatureToolbar />
+</SignatureRoot>
+```
+
+**Example - Locked Mode:**
+```tsx
+<SignatureRoot defaultMode="draw" showTabs={false}>
+  <SignatureCanvas />
+  <SignatureToolbar />
+</SignatureRoot>
+```
+
+<Canvas of={SignatureStories.DrawModeOnly} />
+
+---
+
+### Value Management
+
+Control the signature data.
+
+**Props:**
+- `defaultValue`: `string | File | null` - Initial value (uncontrolled)
+- `value`: `string | File | null` - Controlled value
+- `onChange`: `(value) => void` - Callback when value changes
+
+**Example - Form Integration:**
+```tsx
+const [formData, setFormData] = useState({ signature: null })
+
+<SignatureRoot 
+  value={formData.signature}
+  onChange={(value) => setFormData({ ...formData, signature: value })}
+>
+  <SignatureTabs />
+  <SignatureCanvas />
+  <SignatureUpload />
+  <SignatureToolbar />
+</SignatureRoot>
+```
+
+---
+
+### Accept Button
+
+Add explicit user confirmation for legal/compliance scenarios.
+
+**Props:**
+- `showAcceptButton`: `boolean` - Show accept button
+- `acceptButtonLabel`: `string` - Button text
+- `onAccept`: `(dataUrl: string) => void` - Callback when accepted
+
+**When to use:**
+- Forms requiring explicit confirmation
+- Legal/compliance documents
+- Multi-step workflows
+- When signature must be "final"
+
+**Example:**
+```tsx
+<SignatureRoot 
+  showAcceptButton={true}
+  acceptButtonLabel="I Agree"
+  onAccept={(dataUrl) => {
+    console.log("Signature accepted:", dataUrl)
+    setFormData({ ...formData, signature: dataUrl })
+  }}
+>
+  <SignatureTabs />
+  <SignatureCanvas />
+  <SignatureUpload />
+  <SignatureToolbar />
+</SignatureRoot>
+```
+
+<Canvas of={SignatureStories.WithAcceptButton} />
+
+---
+
+### Event Callbacks
+
+Complete control over user interactions.
+
+**Available Events:**
+
+<table>
+  <thead>
+    <tr>
+      <th>Event</th>
+      <th>When Fired</th>
+      <th>Parameters</th>
+      <th>Return Value</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>onDrawStart</code></td>
+      <td>User starts drawing a stroke</td>
+      <td><code>()</code></td>
+      <td>-</td>
+    </tr>
+    <tr>
+      <td><code>onDrawEnd</code></td>
+      <td>User finishes drawing a stroke</td>
+      <td><code>()</code></td>
+      <td>-</td>
+    </tr>
+    <tr>
+      <td><code>onBeforeClear</code></td>
+      <td>Before clearing (can cancel action)</td>
+      <td><code>()</code></td>
+      <td><code>boolean</code> (false to cancel)</td>
+    </tr>
+    <tr>
+      <td><code>onClear</code></td>
+      <td>After clearing canvas/uploads</td>
+      <td><code>()</code></td>
+      <td>-</td>
+    </tr>
+    <tr>
+      <td><code>onBeforeSave</code></td>
+      <td>Before saving (can cancel action)</td>
+      <td><code>()</code></td>
+      <td><code>boolean</code> (false to cancel)</td>
+    </tr>
+    <tr>
+      <td><code>onSave</code></td>
+      <td>After saving signature</td>
+      <td><code>(dataUrl: string)</code></td>
+      <td>-</td>
+    </tr>
+    <tr>
+      <td><code>onUndo</code></td>
+      <td>After undo action</td>
+      <td><code>()</code></td>
+      <td>-</td>
+    </tr>
+    <tr>
+      <td><code>onRedo</code></td>
+      <td>After redo action</td>
+      <td><code>()</code></td>
+      <td>-</td>
+    </tr>
+    <tr>
+      <td><code>onEmpty</code></td>
+      <td>When signature becomes empty</td>
+      <td><code>()</code></td>
+      <td>-</td>
+    </tr>
+    <tr>
+      <td><code>onNotEmpty</code></td>
+      <td>When signature has content</td>
+      <td><code>()</code></td>
+      <td>-</td>
+    </tr>
+  </tbody>
+</table>
+
+**Example - Event Tracking:**
+```tsx
+<SignatureRoot
+  onDrawStart={() => console.log("Drawing started")}
+  onDrawEnd={() => console.log("Drawing ended")}
+  onClear={() => console.log("Cleared")}
+  onSave={(dataUrl) => console.log("Saved:", dataUrl.length, "bytes")}
+  onEmpty={() => setHasSignature(false)}
+  onNotEmpty={() => setHasSignature(true)}
+>
+  <SignatureTabs />
+  <SignatureCanvas />
+  <SignatureUpload />
+  <SignatureToolbar />
+</SignatureRoot>
+```
+
+<Canvas of={SignatureStories.WithCallbacks} />
+
+---
+
+### Ref Methods (Imperative API)
+
+Programmatically control the component.
+
+**Available Methods:**
+- `clear()` - Clear signature
+- `save()` - Save and return data URL
+- `accept()` - Accept signature (save + mark accepted)
+- `isEmpty()` - Check if empty
+- `undo()` - Undo last action
+- `redo()` - Redo last action
+
+**Example:**
+```tsx
+const signatureRef = useRef<SignatureRootRef>(null)
+
+<SignatureRoot ref={signatureRef}>
+  <SignatureTabs />
+  <SignatureCanvas />
+  <SignatureUpload />
+  <SignatureToolbar />
+</SignatureRoot>
+
+<button onClick={() => signatureRef.current?.clear()}>
+  Clear Signature
+</button>
+```
+
+<Canvas of={SignatureStories.UploadWithRefControl} />
+
+---
+
+### Upload Configuration
+
+Control file upload behavior.
+
+**Props:**
+- `maxFiles`: `number` - Maximum files (default: 10)
+- `maxFileSize`: `number` - Max size in bytes (default: 5MB)
+- `acceptedFormats`: `string[]` - Accepted MIME types
+
+**Example - Strict Restrictions:**
+```tsx
+<SignatureRoot 
+  maxFiles={1}
+  maxFileSize={1024 * 1024} // 1MB
+  acceptedFormats={["image/png", "image/jpeg"]}
+>
+  <SignatureUpload />
+  <SignatureToolbar />
+</SignatureRoot>
+```
+
+<Canvas of={SignatureStories.RestrictedUpload} />
+
+---
+
+### Drawing Configuration
+
+Customize drawing appearance.
+
+**Props:**
+- `defaultStrokeColor`: `string` - Initial pen color
+- `defaultStrokeWidth`: `number` - Initial pen width
+
+**Example:**
+```tsx
+<SignatureRoot 
+  defaultStrokeColor="#EF4444"
+  defaultStrokeWidth={4}
+>
+  <SignatureCanvas />
+  <SignatureToolbar />
+</SignatureRoot>
+```
+
+<Canvas of={SignatureStories.CustomStyling} />
+
+---
+
+## SignatureTabs
+
+Tab switcher for toggling between draw and upload modes.
+
+**Props:**
+- `labels`: `{ draw?: string, upload?: string }` - Custom tab labels
+- `className`: `string` - Additional CSS classes
+
+**When to use:**
+- Include when you want both modes available
+- Omit for single-mode components (`showTabs={false}`)
+
+**Example:**
+```tsx
+<SignatureTabs labels={{ 
+  draw: "✍️ Sign Here", 
+  upload: "📤 Upload Image" 
+}} />
+```
+
+---
+
+## SignatureCanvas
+
+Drawing canvas for freehand signatures.
+
+**Props:**
+- `width`: `number` - Canvas width (default: 600)
+- `height`: `number` - Canvas height (default: 300)
+- `backgroundColor`: `string` - Background color (default: transparent)
+- `className`: `string` - Additional CSS classes
+
+**Features:**
+- ✅ Touch support for mobile/tablets
+- ✅ Velocity-based stroke width
+- ✅ 60fps drawing with RAF
+- ✅ Multi-touch protection
+- ✅ Automatic history management
+- ✅ Keyboard shortcuts (Ctrl+Z, Ctrl+Y)
+
+**Example:**
+```tsx
+<SignatureCanvas 
+  width={800} 
+  height={400}
+  backgroundColor="#FFFFFF"
+/>
+```
+
+---
+
+## SignatureUpload
+
+Drag-and-drop file upload area.
+
+**Props:**
+- `className`: `string` - Additional CSS classes
+
+**Features:**
+- ✅ Drag and drop files
+- ✅ Click to browse
+- ✅ File validation
+- ✅ Image preview
+- ✅ Error handling
+
+**Configuration via SignatureRoot:**
+```tsx
+<SignatureRoot 
+  maxFiles={1}
+  maxFileSize={2 * 1024 * 1024}
+  acceptedFormats={["image/png", "image/jpeg"]}
+>
+  <SignatureUpload />
+</SignatureRoot>
+```
+
+---
+
+## SignatureToolbar
+
+Action toolbar with configurable buttons.
+
+**Props:**
+- `showColorPicker`: `boolean` - Show color picker (default: true)
+- `showStrokeWidth`: `boolean` - Show stroke width selector (default: true)
+- `showUndo`: `boolean` - Show undo button (default: true)
+- `showRedo`: `boolean` - Show redo button (default: true)
+- `showClear`: `boolean` - Show clear button (default: true)
+- `showDownload`: `boolean` - Show download button (default: true)
+- `colors`: `string[]` - Available colors
+- `strokeWidths`: `number[]` - Available stroke widths
+- `className`: `string` - Additional CSS classes
+
+**Toolbar by Mode:**
+
+**Draw Mode:** Shows all drawing tools (color, width, undo, redo, clear, download)
+
+**Upload Mode:** Shows only Accept button (if enabled)
+
+**Example - Custom Colors:**
+```tsx
+<SignatureToolbar 
+  colors={["#000000", "#EF4444", "#3B82F6", "#10B981"]}
+  strokeWidths={[2, 4, 6]}
+/>
+```
+
+<Canvas of={SignatureStories.CustomizableToolbar} />
+
+---
+
+## Real-World Examples
+
+### Form Integration
+
+Perfect for legal documents, agreements, and contracts.
+
+<Canvas of={SignatureStories.FormIntegration} />
+
+---
+
+### Disabled State
+
+Show signatures in read-only mode.
+
+<Canvas of={SignatureStories.Disabled} />
+
+---
+
+### Compact Size
+
+Optimized for mobile or small spaces.
+
+<Canvas of={SignatureStories.CompactSize} />
+
+---
+
+## TypeScript Support
+
+Full type definitions included:
+
+```tsx
+import type { 
+  SignatureRootRef,
+  SignatureRootProps,
+  SignatureMode,
+  SignatureValue,
+  SignatureFile 
+} from "@c4/reactui/custom/signature"
+```
+
+**Core Types:**
+```typescript
+type SignatureMode = "draw" | "upload"
+type SignatureValue = string | File | null
+
+interface SignatureRootRef {
+  clear: () => void
+  save: () => Promise<string | null>
+  accept: () => Promise<string | null>
+  isEmpty: () => boolean
+  undo: () => void
+  redo: () => void
+}
+```
+
+---
+
+## Best Practices
+
+### ✅ Do's
+
+1. **Use Accept Button for Forms** - Provides explicit confirmation
+2. **Handle Empty State** - Use `onEmpty`/`onNotEmpty` callbacks
+3. **Provide Undo/Redo** - Users make mistakes while drawing
+4. **Validate File Uploads** - Set appropriate size/format limits
+5. **Use Refs for Control** - Clear after submission, validate before save
+6. **Track Events** - Understand user behavior with analytics
+
+### ❌ Don'ts
+
+1. **Don't Skip Error Handling** - Always validate before submission
+2. **Don't Ignore Mobile** - Test touch interactions and adjust sizes
+3. **Don't Overload Toolbar** - Hide unnecessary buttons
+4. **Don't Forget Accessibility** - Component has built-in ARIA labels
+5. **Don't Store Large Data** - Upload to server after accept
+
+---
+
+## Comparison with Other Libraries
+
+<table>
+  <thead>
+    <tr>
+      <th>Feature</th>
+      <th style={{textAlign: 'center'}}>Our Component</th>
+      <th style={{textAlign: 'center'}}>react-signature-canvas</th>
+      <th style={{textAlign: 'center'}}>react-signature-pad-wrapper</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Draw Mode</strong></td>
+      <td style={{textAlign: 'center'}}>✅</td>
+      <td style={{textAlign: 'center'}}>✅</td>
+      <td style={{textAlign: 'center'}}>✅</td>
+    </tr>
+    <tr>
+      <td><strong>Upload Mode</strong></td>
+      <td style={{textAlign: 'center'}}>✅</td>
+      <td style={{textAlign: 'center'}}>❌</td>
+      <td style={{textAlign: 'center'}}>❌</td>
+    </tr>
+    <tr>
+      <td><strong>Undo/Redo</strong></td>
+      <td style={{textAlign: 'center'}}>✅ (50 levels)</td>
+      <td style={{textAlign: 'center'}}>❌</td>
+      <td style={{textAlign: 'center'}}>❌</td>
+    </tr>
+    <tr>
+      <td><strong>Keyboard Shortcuts</strong></td>
+      <td style={{textAlign: 'center'}}>✅</td>
+      <td style={{textAlign: 'center'}}>❌</td>
+      <td style={{textAlign: 'center'}}>❌</td>
+    </tr>
+    <tr>
+      <td><strong>Touch Support</strong></td>
+      <td style={{textAlign: 'center'}}>✅</td>
+      <td style={{textAlign: 'center'}}>✅</td>
+      <td style={{textAlign: 'center'}}>✅</td>
+    </tr>
+    <tr>
+      <td><strong>Velocity-based Strokes</strong></td>
+      <td style={{textAlign: 'center'}}>✅</td>
+      <td style={{textAlign: 'center'}}>❌</td>
+      <td style={{textAlign: 'center'}}>✅</td>
+    </tr>
+    <tr>
+      <td><strong>Event Callbacks</strong></td>
+      <td style={{textAlign: 'center'}}>✅ (10+)</td>
+      <td style={{textAlign: 'center'}}>❌ (2-3)</td>
+      <td style={{textAlign: 'center'}}>❌ (1-2)</td>
+    </tr>
+    <tr>
+      <td><strong>Accept Button</strong></td>
+      <td style={{textAlign: 'center'}}>✅</td>
+      <td style={{textAlign: 'center'}}>❌</td>
+      <td style={{textAlign: 'center'}}>❌</td>
+    </tr>
+    <tr>
+      <td><strong>Form Integration</strong></td>
+      <td style={{textAlign: 'center'}}>✅</td>
+      <td style={{textAlign: 'center'}}>⚠️ Manual</td>
+      <td style={{textAlign: 'center'}}>⚠️ Manual</td>
+    </tr>
+    <tr>
+      <td><strong>TypeScript Support</strong></td>
+      <td style={{textAlign: 'center'}}>✅ Full</td>
+      <td style={{textAlign: 'center'}}>⚠️ Partial</td>
+      <td style={{textAlign: 'center'}}>❌</td>
+    </tr>
+    <tr>
+      <td><strong>Customizable Toolbar</strong></td>
+      <td style={{textAlign: 'center'}}>✅ Granular</td>
+      <td style={{textAlign: 'center'}}>❌</td>
+      <td style={{textAlign: 'center'}}>❌</td>
+    </tr>
+    <tr>
+      <td><strong>Composable API</strong></td>
+      <td style={{textAlign: 'center'}}>✅</td>
+      <td style={{textAlign: 'center'}}>❌</td>
+      <td style={{textAlign: 'center'}}>❌</td>
+    </tr>
+  </tbody>
+</table>
+
+---
+
+## FAQ
+
+**Q: Can I use this without Tailwind CSS?**  
+A: Yes, but you'll need equivalent styles. The component uses design tokens.
+
+**Q: How do I submit signature to API?**  
+
+A: Use `onAccept` callback to get the base64 data URL:
+```tsx
+onAccept={(dataUrl) => {
+  fetch("/api/submit", {
+    method: "POST",
+    body: JSON.stringify({ signature: dataUrl })
+  })
+}}
+```
+
+**Q: Can I pre-fill a signature?**  
+A: Yes, use `defaultValue` or `value` prop:
+```tsx
+<SignatureRoot defaultValue="data:image/png;base64,..." />
+```
+
+**Q: How do I make canvas responsive?**  
+A: Use viewport-based dimensions:
+```tsx
+<SignatureCanvas 
+  width={window.innerWidth > 768 ? 800 : 400}
+  height={window.innerWidth > 768 ? 400 : 200}
+/>
+```
+
+**Q: Can I add custom buttons?**  
+A: Add them outside the toolbar:
+```tsx
+<SignatureRoot>
+  <SignatureCanvas />
+  <SignatureToolbar />
+  <button onClick={customAction}>Custom Action</button>
+</SignatureRoot>
+```
+
+---
+
+## Interactive Playground
+
+Try all features in the interactive playground:
+
+<Canvas of={SignatureStories.Playground} />
+
+<Controls of={SignatureStories.Playground} />
+
+---
+
+## Support
+
+For detailed API documentation, see [SIGNATURE_API.md](https://github.com/your-repo/c4-design-system/tree/main/packages/reactui/src/components/custom/signature/SIGNATURE_API.md)
+
+For issues or feature requests, visit our [GitHub repository](https://github.com/your-repo/c4-design-system).

@@ -1,16 +1,18 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import ThemeCustomizer from '../../../components/customizer';
-import { SettingsProvider } from '../../../contexts/settingsContext';
+import ThemeCustomizer from '../../components/customizer';
+import { SettingsProvider } from '../../contexts/settingsContext';
+
 
 const meta: Meta<typeof ThemeCustomizer> = {
-    title: 'Components/Custom/ThemeCustomizer',
+    title: 'Foundation/ThemeCustomizer',
     component: ThemeCustomizer,
     decorators: [
-        (Story) => (
-            <SettingsProvider mode="light">
+        (Story) => {
+            return <SettingsProvider mode='dark'>
                 <Story />
             </SettingsProvider>
-        ),
+
+        }
     ],
     parameters: {
         layout: 'centered',
@@ -67,5 +69,8 @@ The default ThemeCustomizer with all features enabled.
             }
         }
     },
-    render: () => <ThemeCustomizer />
+    render: () => {
+
+        return <ThemeCustomizer />
+    }
 };

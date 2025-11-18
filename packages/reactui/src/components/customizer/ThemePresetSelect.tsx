@@ -68,7 +68,13 @@ const ThemePresetSelect = ({ presets, currentPreset, onPresetChange }: ThemePres
     // If it's default theme, use the first preset as default
     const theme = themeName === 'default' ? defaultThemeState : presets[themeName]
 
-    return theme?.light?.[color] || theme?.dark?.[color] || '#000000'
+    // Type guard to safely access the color property
+    const lightColor = theme?.light?.[color as keyof typeof theme.light]
+    const darkColor = theme?.dark?.[color as keyof typeof theme.dark]
+    
+    return (typeof lightColor === 'string' ? lightColor : null) || 
+           (typeof darkColor === 'string' ? darkColor : null) || 
+           '#000000'
   }
 
   // Helper function to get badge for a theme
