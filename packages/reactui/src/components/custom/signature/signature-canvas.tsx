@@ -23,9 +23,9 @@ function throttle<T extends (...args: any[]) => any>(
 }
 
 export interface SignatureCanvasProps extends Omit<React.CanvasHTMLAttributes<HTMLCanvasElement>, "width" | "height"> {
-  /** Canvas width */
+  /** Canvas width (will be responsive on mobile) */
   width?: number
-  /** Canvas height */
+  /** Canvas height (will scale proportionally on mobile) */
   height?: number
   /** Background color */
   backgroundColor?: string
@@ -41,6 +41,10 @@ export interface SignatureCanvasProps extends Omit<React.CanvasHTMLAttributes<HT
   containerClassName?: string
   /** Canvas border className */
   borderClassName?: string
+  /** Enable responsive mode (default: true) */
+  responsive?: boolean
+  /** Maintain aspect ratio on mobile (default: true) */
+  maintainAspectRatio?: boolean
 }
 
 export const SignatureCanvas = React.forwardRef<HTMLCanvasElement, SignatureCanvasProps>(
@@ -53,6 +57,8 @@ export const SignatureCanvas = React.forwardRef<HTMLCanvasElement, SignatureCanv
       velocityBased = true, // Enable velocity-based strokes by default
       minVelocity = 0.5, // Minimum width multiplier for fast strokes
       maxVelocity = 1.5, // Maximum width multiplier for slow strokes
+      responsive = true, // Enable responsive mode by default
+      maintainAspectRatio = true, // Maintain aspect ratio on mobile
       className,
       containerClassName,
       borderClassName,
@@ -81,6 +87,7 @@ export const SignatureCanvas = React.forwardRef<HTMLCanvasElement, SignatureCanv
 
     const [context, setContext] = React.useState<CanvasRenderingContext2D | null>(null)
     const [lastPosition, setLastPosition] = React.useState<{ x: number; y: number } | null>(null)
+    const containerRef = React.useRef<HTMLDivElement>(null)
     
     // Use ref to track RAF for better performance
     const rafIdRef = React.useRef<number | null>(null)
@@ -97,7 +104,7 @@ export const SignatureCanvas = React.forwardRef<HTMLCanvasElement, SignatureCanv
     React.useEffect(() => {
       if (canvasRef.current) {
         const canvas = canvasRef.current
-        const ctx = canvas.getContext("2d")
+        const ctx = canvas.getContext("2d", { willReadFrequently: true })
         if (ctx) {
           // Set physical canvas size
           canvas.width = width
@@ -111,6 +118,78 @@ export const SignatureCanvas = React.forwardRef<HTMLCanvasElement, SignatureCanv
         }
       }
     }, [canvasRef, width, height])
+
+    // Handle responsive canvas resizing
+    React.useEffect(() => {
+      if (!responsive || !canvasRef.current || !containerRef.current) return
+
+      const canvas = canvasRef.current
+      const container = containerRef.current
+      const ctx = canvas.getContext("2d", { willReadFrequently: true })
+      if (!ctx) return
+
+      const handleResize = () => {
+        // Save current canvas content
+        const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height)
+        const tempCanvas = document.createElement('canvas')
+        tempCanvas.width = canvas.width
+        tempCanvas.height = canvas.height
+        const tempCtx = tempCanvas.getContext('2d')
+        if (tempCtx) {
+          tempCtx.putImageData(imageData, 0, 0)
+        }
+
+        // Get container width
+        const containerWidth = container.clientWidth
+        const aspectRatio = width / height
+
+        // Calculate new dimensions - always respect the max width
+        let newWidth = containerWidth > width ? width : containerWidth - 32 // Use original width if container is larger
+        let newHeight = maintainAspectRatio ? newWidth / aspectRatio : height
+
+        // Adjust for mobile screens
+        if (window.innerWidth < 640) {
+          newWidth = Math.min(containerWidth - 16, width) // 16px padding on mobile
+          newHeight = maintainAspectRatio ? newWidth / aspectRatio : Math.min(newHeight, 250)
+        }
+
+        // Set canvas size
+        canvas.width = newWidth
+        canvas.height = newHeight
+
+        // Restore drawing settings
+        ctx.lineCap = "round"
+        ctx.lineJoin = "round"
+        ctx.strokeStyle = strokeColor
+        ctx.lineWidth = strokeWidth
+
+        // Restore canvas content with scaling
+        if (tempCtx) {
+          const scaleX = newWidth / tempCanvas.width
+          const scaleY = newHeight / tempCanvas.height
+          ctx.save()
+          ctx.scale(scaleX, scaleY)
+          ctx.drawImage(tempCanvas, 0, 0)
+          ctx.restore()
+        }
+      }
+
+      // Initial resize
+      handleResize()
+
+      // Add resize listener with debounce
+      let resizeTimeout: NodeJS.Timeout
+      const debouncedResize = () => {
+        clearTimeout(resizeTimeout)
+        resizeTimeout = setTimeout(handleResize, 150)
+      }
+
+      window.addEventListener('resize', debouncedResize)
+      return () => {
+        window.removeEventListener('resize', debouncedResize)
+        clearTimeout(resizeTimeout)
+      }
+    }, [responsive, width, height, strokeColor, strokeWidth, maintainAspectRatio, canvasRef])
 
     // Update stroke style when color or width changes (without clearing canvas)
     React.useEffect(() => {
@@ -335,12 +414,18 @@ export const SignatureCanvas = React.forwardRef<HTMLCanvasElement, SignatureCanv
         role="tabpanel"
         aria-labelledby="signature-draw-tab"
         className={cn(
-          "p-6",
+          responsive ? "p-4 sm:p-6" : "p-6",
           mode !== "draw" && "hidden",
           containerClassName
         )}
       >
-        <div className="flex items-center justify-center">
+        <div 
+          ref={containerRef}
+          className={cn(
+            "flex items-center justify-center",
+            responsive && "w-full"
+          )}
+        >
           <canvas
             ref={canvasRef}
             width={width}
@@ -356,6 +441,7 @@ export const SignatureCanvas = React.forwardRef<HTMLCanvasElement, SignatureCanv
               "touch-none cursor-crosshair",
               "border border-border rounded-md",
               "bg-white dark:bg-gray-900",
+              responsive && "max-w-full h-auto",
               disabled && "cursor-not-allowed",
               borderClassName,
               className
