@@ -8,7 +8,8 @@ import {
     ZoomInIcon,
     XIcon,
 } from "@c4/shad-icons";
-import {Button, Alert, AlertTitle, AlertDescription} from "../../../../components";
+import {Button} from "../../../../components/ui/Button";
+import {Alert, AlertDescription, AlertTitle} from "../../../../components/ui/alert";
 import {useFileUpload, formatBytes, FileMetadata} from "../../../../hooks/use-file-upload";
 import {cn} from "../../../../utils/cn";
 

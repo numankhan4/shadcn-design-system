@@ -10,6 +10,7 @@
     "dev:simple": "next dev",
     "build": "next build",
     "build:analyze": "cross-env ANALYZE=true next build",
+    "typecheck": "tsc --noEmit",
     "start": "next start",
     "lint": "next lint"
   },
