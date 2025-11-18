@@ -66,7 +66,7 @@ export const SignatureTabs = React.forwardRef<HTMLDivElement, SignatureTabsProps
     return (
       <div
         ref={ref}
-        className={cn("flex items-center justify-center border-b border-border", className)}
+        className={cn("flex items-center justify-center border-b border-border px-2 sm:px-0", className)}
         {...props}
       >
         <Tabs 
@@ -78,7 +78,7 @@ export const SignatureTabs = React.forwardRef<HTMLDivElement, SignatureTabsProps
           className={cn("w-auto", tabsClassName)}
         >
           <TabsList className={cn(
-            "bg-transparent rounded-none p-0 h-auto w-auto justify-center gap-2",
+            "bg-transparent rounded-none p-0 h-auto w-auto justify-center gap-1 sm:gap-2",
             containerClassName
           )}>
             <TabsTrigger 
@@ -87,7 +87,7 @@ export const SignatureTabs = React.forwardRef<HTMLDivElement, SignatureTabsProps
               className={cn(
                 "bg-transparent rounded-none border-0 border-b-2 border-transparent",
                 "data-[state=active]:border-primary data-[state=active]:text-primary data-[state=active]:shadow-none",
-                "px-4 py-2.5 font-medium text-sm text-muted-foreground hover:text-foreground",
+                "px-3 sm:px-4 py-2 sm:py-2.5 font-medium text-xs sm:text-sm text-muted-foreground hover:text-foreground",
                 "transition-colors whitespace-nowrap",
                 tabClassName
               )}
@@ -100,7 +100,7 @@ export const SignatureTabs = React.forwardRef<HTMLDivElement, SignatureTabsProps
               className={cn(
                 "bg-transparent rounded-none border-0 border-b-2 border-transparent",
                 "data-[state=active]:border-primary data-[state=active]:text-primary data-[state=active]:shadow-none",
-                "px-4 py-2.5 font-medium text-sm text-muted-foreground hover:text-foreground",
+                "px-3 sm:px-4 py-2 sm:py-2.5 font-medium text-xs sm:text-sm text-muted-foreground hover:text-foreground",
                 "transition-colors whitespace-nowrap",
                 tabClassName
               )}
