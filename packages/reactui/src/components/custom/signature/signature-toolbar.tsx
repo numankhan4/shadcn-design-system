@@ -188,14 +188,14 @@ export const SignatureToolbar = React.forwardRef<HTMLDivElement, SignatureToolba
       <div
         ref={ref}
         className={cn(
-          "flex items-center justify-between gap-2 px-4 py-3 border-t border-border",
+          "flex flex-wrap items-center gap-2 px-4 py-3 border-t border-border",
           containerClassName,
           className
         )}
         {...props}
       >
         {/* Left side - Drawing tools (only for draw mode) */}
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {mode === "draw" && (
             <>
               {/* Color Picker */}
@@ -353,7 +353,10 @@ export const SignatureToolbar = React.forwardRef<HTMLDivElement, SignatureToolba
               <Trash2 className={cn("w-4 h-4", iconClassName)} />
             </Button>
           )}
+        </div>
 
+        {/* Right side - Action buttons */}
+        <div className="flex flex-wrap items-center gap-2 ml-auto">
           {showAcceptButton && (
             <Button
               type="button"
