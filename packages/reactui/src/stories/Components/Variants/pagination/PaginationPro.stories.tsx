@@ -192,36 +192,6 @@ export const LayoutVariations: Story = {
   },
 };
 
-// Composite pattern - basic
-export const CompositeBasic: Story = {
-  render: () => {
-    const [currentPage, setCurrentPage] = useState(3);
-    const totalPages = 12;
-    const totalItems = 240;
-    
-    return (
-      <PaginationProGroup
-        currentPage={currentPage}
-        totalPages={totalPages}
-        onPageChange={setCurrentPage}
-        totalItems={totalItems}
-        direction="horizontal"
-        align="center"
-        gap="lg"
-      >
-        <PaginationProNavigation siblingCount={2} className="shrink-0" />
-        <PaginationProInfo showRange className="shrink-0" />
-      </PaginationProGroup>
-    );
-  },
-  parameters: {
-    docs: {
-      description: {
-        story: 'Basic composite pattern showing navigation with info display.',
-      },
-    },
-  },
-};
 
 // Composite pattern - advanced layout
 export const CompositeAdvanced: Story = {
