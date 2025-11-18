@@ -21,6 +21,16 @@ Before submitting code:
 
 ---
 
+## ✅ TypeScript Strict Mode
+
+- Every workspace runs with `strict`, `noImplicitAny`, `strictNullChecks`, and `strictBindCallApply` enabled.
+- Keep demo stories and example code typed—use shared helpers instead of `any` where possible.
+- Run `pnpm typecheck` before pushing; it executes `tsc --noEmit` across packages and the demo.
+- For package-specific debugging, use `pnpm --filter <workspace> typecheck` (icons can be checked with `pnpm exec tsc -p packages/icons/tsconfig.json`).
+- Prefer adding explicit types or utility functions over suppressing errors; open an issue if a refactor is required.
+
+---
+
 ## 🌿 Git Workflow
 
 ### 1. Create Feature Branch
@@ -40,13 +50,13 @@ git checkout -b docs/update-readme
 
 ### 2. Branch Naming Convention
 
-| Type | Format | Example |
-|------|--------|---------|
-| Feature | `feat/component-name` | `feat/toast-notification` |
-| Fix | `fix/issue-description` | `fix/modal-focus-trap` |
-| Docs | `docs/page-name` | `docs/accessibility-guide` |
-| Refactor | `refactor/area` | `refactor/button-styling` |
-| Chore | `chore/task` | `chore/update-deps` |
+| Type     | Format                  | Example                    |
+| -------- | ----------------------- | -------------------------- |
+| Feature  | `feat/component-name`   | `feat/toast-notification`  |
+| Fix      | `fix/issue-description` | `fix/modal-focus-trap`     |
+| Docs     | `docs/page-name`        | `docs/accessibility-guide` |
+| Refactor | `refactor/area`         | `refactor/button-styling`  |
+| Chore    | `chore/task`            | `chore/update-deps`        |
 
 ### 3. Make Your Changes
 
@@ -124,7 +134,7 @@ $ pnpm changeset
 ? Which packages would you like to include?
 ❯ ◉ @c4/design-tokens
   ◉ @c4/reactui
-  
+
 ? What kind of change is this for @c4/design-tokens?
 ❯ patch
   minor
@@ -179,18 +189,18 @@ git push origin feat/component-name
 
 ### When to Create a Changeset
 
-| Change Type | Changeset Needed? |
-|-------------|---|
-| New component | ✅ Yes (minor) |
-| Component enhancement | ✅ Yes (minor) |
-| Bug fix | ✅ Yes (patch) |
-| Design token update | ✅ Yes (minor/patch) |
-| Storybook story | ✅ Yes (patch) |
-| Internal refactoring | ✅ Yes (patch) |
-| Documentation | ✅ Yes (patch) |
-| Tests only | ✅ Yes (patch) |
-| README update | ❌ No (internal) |
-| Comment improvements | ❌ No (internal) |
+| Change Type           | Changeset Needed?    |
+| --------------------- | -------------------- |
+| New component         | ✅ Yes (minor)       |
+| Component enhancement | ✅ Yes (minor)       |
+| Bug fix               | ✅ Yes (patch)       |
+| Design token update   | ✅ Yes (minor/patch) |
+| Storybook story       | ✅ Yes (patch)       |
+| Internal refactoring  | ✅ Yes (patch)       |
+| Documentation         | ✅ Yes (patch)       |
+| Tests only            | ✅ Yes (patch)       |
+| README update         | ❌ No (internal)     |
+| Comment improvements  | ❌ No (internal)     |
 
 ### How to Create a Changeset
 
@@ -401,16 +411,16 @@ describe('Button', () => {
 ```typescript
 // components/Button/Button.stories.tsx
 
-import type { Meta, StoryObj } from '@storybook/react';
-import { Button } from './Button';
+import type { Meta, StoryObj } from "@storybook/react";
+import { Button } from "./Button";
 
 const meta = {
-  title: 'Components/Button',
+  title: "Components/Button",
   component: Button,
   parameters: {
-    layout: 'centered',
+    layout: "centered",
   },
-  tags: ['autodocs'],
+  tags: ["autodocs"],
 } satisfies Meta<typeof Button>;
 
 export default meta;
@@ -419,23 +429,23 @@ type Story = StoryObj<typeof meta>;
 // Basic story
 export const Primary: Story = {
   args: {
-    children: 'Click me',
-    variant: 'primary',
+    children: "Click me",
+    variant: "primary",
   },
 };
 
 // Variant stories
 export const Secondary: Story = {
   args: {
-    children: 'Click me',
-    variant: 'secondary',
+    children: "Click me",
+    variant: "secondary",
   },
 };
 
 // State stories
 export const Loading: Story = {
   args: {
-    children: 'Loading...',
+    children: "Loading...",
     loading: true,
     disabled: true,
   },
@@ -443,7 +453,7 @@ export const Loading: Story = {
 
 export const Disabled: Story = {
   args: {
-    children: 'Disabled',
+    children: "Disabled",
     disabled: true,
   },
 };
@@ -451,11 +461,11 @@ export const Disabled: Story = {
 // Interactive story
 export const Interactive: Story = {
   args: {
-    children: 'Click me',
+    children: "Click me",
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const button = canvas.getByRole('button');
+    const button = canvas.getByRole("button");
     await userEvent.click(button);
   },
 };
@@ -468,6 +478,7 @@ export const Interactive: Story = {
 ### 1. Create Issue (if not already created)
 
 Describe:
+
 - What's broken
 - How to reproduce
 - Expected behavior

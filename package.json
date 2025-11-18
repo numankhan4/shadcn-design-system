@@ -34,6 +34,7 @@
     "start": "pnpm dev:demo",
     "storybook": "pnpm dev:storybook",
     "lint": "turbo run lint",
+    "typecheck": "pnpm --filter @c4/reactui typecheck && pnpm --filter @c4/design-tokens typecheck && pnpm exec tsc --noEmit -p packages/icons/tsconfig.json && pnpm --filter @c4/shad-icons typecheck && pnpm --filter demo typecheck",
     "clean": "turbo run clean && rm -rf node_modules/.cache",
     "reset": "pnpm clean && pnpm install",
     "check:ssr": "pnpm --filter @c4/reactui run check:ssr",
