@@ -8,9 +8,10 @@ Enterprise-grade design tokens for the Component4 Design System. Provides a sing
 ## Features
 
 - 🎨 **Multi-Theme Support** - Light, dark, and high-contrast themes
-- 🔄 **Hot-Reload Development** - File watching with automatic regeneration  
+- � **TypeScript Theme Generation** - Auto-generated type-safe theme objects from CSS
+- �🔄 **Hot-Reload Development** - File watching with automatic regeneration  
 - ✅ **Token Validation** - HSL format checking and theme completeness
-- 🚀 **Platform Exports** - CSS, JavaScript, SASS, and Tailwind outputs
+- 🚀 **Platform Exports** - CSS, JavaScript, TypeScript, SASS, and Tailwind outputs
 - 🎯 **Type Safety** - Full TypeScript support with generated types
 - 📦 **Enhanced Build System** - Automated distribution to consuming packages
 
@@ -43,6 +44,34 @@ npm install @c4/design-tokens
   color: hsl(var(--primary-foreground));
 }
 ```
+
+### TypeScript Theme Objects (New! ✨)
+```typescript
+import { 
+  defaultLightThemeStyles, 
+  defaultDarkThemeStyles,
+  defaultThemeState 
+} from '@c4/design-tokens/theme';
+import type { ThemeStyles } from '@c4/design-tokens/theme';
+
+// Access theme colors with full type safety
+const primaryColor = defaultLightThemeStyles.primary;
+// => 'oklch(42.992% 0.23059 265.610)'
+
+// Use in React components
+function ThemeProvider({ children }) {
+  const [theme, setTheme] = useState<ThemeStyles>(defaultThemeState);
+  const [mode, setMode] = useState<'light' | 'dark'>('light');
+  
+  return (
+    <ThemeContext.Provider value={{ theme: theme[mode], mode }}>
+      {children}
+    </ThemeContext.Provider>
+  );
+}
+```
+
+See [THEME_TYPESCRIPT.md](./THEME_TYPESCRIPT.md) for complete TypeScript theme usage examples.
 
 ### JavaScript/TypeScript
 ```typescript

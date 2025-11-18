@@ -33,10 +33,14 @@ const meta: Meta<typeof Alert> = {
 
 export default meta;
 type Story = StoryObj<typeof meta>;
+type AlertStoryArgs = Partial<React.ComponentProps<typeof Alert>>;
 
-const AlertVariants = ({ args }) => {
+const getVariant = (args: AlertStoryArgs) => args.variant ?? 'default';
+
+const AlertVariants = ({ args }: { args: AlertStoryArgs }) => {
+    const variant = getVariant(args);
     return (
-        <Alert variant={args.variant}>
+        <Alert variant={variant}>
             <AlertCircleIcon />
             <AlertTitle>Unable to process your payment.</AlertTitle>
             <AlertDescription>
@@ -51,23 +55,24 @@ const AlertVariants = ({ args }) => {
     )
 }
 
-const AlertPlayground = ({ args }) => {
+const AlertPlayground = ({ args }: { args: AlertStoryArgs }) => {
+    const variant = getVariant(args);
     return (
         <div className="grid w-full max-w-xl items-start gap-4">
-            <Alert variant={args.variant}>
+            <Alert variant={variant}>
                 <CheckCircle2Icon />
                 <AlertTitle>Success! Your changes have been saved</AlertTitle>
                 <AlertDescription>
                     This is an alert with icon, title and description.
                 </AlertDescription>
             </Alert>
-            <Alert variant={args.variant}>
+            <Alert variant={variant}>
                 <PopcornIcon />
                 <AlertTitle>
                     This Alert has a title and an icon. No description.
                 </AlertTitle>
             </Alert>
-            <Alert variant={args.variant}>
+            <Alert variant={variant}>
                 <AlertCircleIcon />
                 <AlertTitle>Unable to process your payment.</AlertTitle>
                 <AlertDescription>

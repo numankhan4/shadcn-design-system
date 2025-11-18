@@ -26,7 +26,7 @@ import {
   FormMessage,
 } from "../../../components/ui/form"
 
-const meta: Meta<typeof InputOTP> = {
+const meta = {
   title: 'Components/Basic/Input OTP',
   component: InputOTP,
   parameters: {
@@ -56,42 +56,74 @@ const meta: Meta<typeof InputOTP> = {
     maxLength: 6,
     disabled: false,
   },
-};
+} satisfies Meta<typeof InputOTP>;
 
 export default meta;
-type Story = StoryObj<typeof meta>;
+
+type InputOTPComponentProps = React.ComponentProps<typeof InputOTP>;
+type InputOTPStoryArgs = InputOTPComponentProps & {
+  maxLength?: number;
+};
+
+type Story = StoryObj<InputOTPStoryArgs>;
+
+const DEFAULT_MAX_LENGTH = 6;
+
+const resolveGroupSizes = (rawLength: number | undefined) => {
+  const total = Number.isFinite(rawLength) && rawLength ? Math.max(rawLength, 1) : DEFAULT_MAX_LENGTH;
+  const firstGroup = Math.ceil(total / 2);
+  return {
+    total,
+    firstGroup,
+    secondGroup: Math.max(total - firstGroup, 0),
+  };
+};
+
+const renderSplitGroups = (firstGroup: number, secondGroup: number) => (
+  <>
+    <InputOTPGroup>
+      {Array.from({ length: firstGroup }).map((_, index) => (
+        <InputOTPSlot key={index} index={index} />
+      ))}
+    </InputOTPGroup>
+    {secondGroup > 0 && (
+      <>
+        <InputOTPSeparator />
+        <InputOTPGroup>
+          {Array.from({ length: secondGroup }).map((_, index) => (
+            <InputOTPSlot key={index + firstGroup} index={index + firstGroup} />
+          ))}
+        </InputOTPGroup>
+      </>
+    )}
+  </>
+);
 
 
 export const Default: Story = {
-  render: (args) => (
-    <>
-  <InputOTP {...args} maxLength={args.maxLength ?? 6}>
-        <InputOTPGroup>
-          {Array.from({ length: Math.ceil(args.maxLength / 2) }).map((_, i) => (
-            <InputOTPSlot key={i} index={i} />
-          ))}
-        </InputOTPGroup>
-        <InputOTPSeparator />
-        <InputOTPGroup>
-          {Array.from({
-            length: args.maxLength - Math.ceil(args.maxLength / 2),
-          }).map((_, j) => (
-            <InputOTPSlot key={j + Math.ceil(args.maxLength / 2)} index={j + Math.ceil(args.maxLength / 2)} />
-          ))}
-        </InputOTPGroup>
+  render: (args: InputOTPStoryArgs) => {
+    const { total, firstGroup, secondGroup } = resolveGroupSizes(args.maxLength);
+    const { maxLength: _ignored, render: _render, children: _children, ...inputProps } = args;
+
+    return (
+      <InputOTP {...inputProps} maxLength={total}>
+        {renderSplitGroups(firstGroup, secondGroup)}
       </InputOTP>
-    </>
-  ),
+    );
+  },
 };
 
 export const Controlled: Story = {
-  render: (args) => {
+  render: (args: InputOTPStoryArgs) => {
     const [value, setValue] = React.useState('');
+    const { total, firstGroup, secondGroup } = resolveGroupSizes(args.maxLength);
+    const { maxLength: _ignored, render: _render, children: _children, ...inputProps } = args;
+
     return (
       <>
         <InputOTP
-          {...args}
-          maxLength={args.maxLength ?? 6}
+          {...inputProps}
+          maxLength={total}
           value={value}
           onChange={(val) => {
             setValue(val);
@@ -101,19 +133,7 @@ export const Controlled: Story = {
             console.log('OTP complete:', val);
           }}
         >
-          <InputOTPGroup>
-            {Array.from({ length: Math.ceil(args.maxLength / 2) }).map((_, i) => (
-              <InputOTPSlot key={i} index={i} />
-            ))}
-          </InputOTPGroup>
-          <InputOTPSeparator />
-          <InputOTPGroup>
-            {Array.from({
-              length: args.maxLength - Math.ceil(args.maxLength / 2),
-            }).map((_, j) => (
-              <InputOTPSlot key={j + Math.ceil(args.maxLength / 2)} index={j + Math.ceil(args.maxLength / 2)} />
-            ))}
-          </InputOTPGroup>
+          {renderSplitGroups(firstGroup, secondGroup)}
         </InputOTP>
         <div className="text-center text-sm mt-5">
           {value === "" ? (
@@ -132,27 +152,20 @@ export const AlphanumericPattern: Story = {
     pattern: `^[a-zA-Z0-9]+$`,
     maxLength: 6,
   },
-  render: (args) => (
-  <InputOTP {...args} maxLength={args.maxLength ?? 6}>
-      <InputOTPGroup>
-        {Array.from({ length: Math.ceil(args.maxLength / 2) }).map((_, i) => (
-          <InputOTPSlot key={i} index={i} />
-        ))}
-      </InputOTPGroup>
-      <InputOTPSeparator />
-      <InputOTPGroup>
-        {Array.from({
-          length: args.maxLength - Math.ceil(args.maxLength / 2),
-        }).map((_, j) => (
-          <InputOTPSlot key={j + Math.ceil(args.maxLength / 2)} index={j + Math.ceil(args.maxLength / 2)} />
-        ))}
-      </InputOTPGroup>
-    </InputOTP>
-  ),
+  render: (args: InputOTPStoryArgs) => {
+    const { total, firstGroup, secondGroup } = resolveGroupSizes(args.maxLength);
+    const { maxLength: _ignored, render: _render, children: _children, ...inputProps } = args;
+
+    return (
+      <InputOTP {...inputProps} maxLength={total}>
+        {renderSplitGroups(firstGroup, secondGroup)}
+      </InputOTP>
+    );
+  },
 };
 
 export const Nummeric: Story = {
-  render: (args) => {
+  render: (_args: InputOTPStoryArgs) => {
     const id = useId()
     return (
      <div className='space-y-3'>
@@ -175,34 +188,32 @@ export const Disabled: Story = {
     disabled: true,
     maxLength: 6,
   },
-  render: (args) => (
-  <InputOTP {...args} maxLength={args.maxLength ?? 6}>
-      <InputOTPGroup>
-        {Array.from({ length: Math.ceil(args.maxLength / 2) }).map((_, i) => (
-          <InputOTPSlot key={i} index={i} />
-        ))}
-      </InputOTPGroup>
-      <InputOTPSeparator />
-      <InputOTPGroup>
-        {Array.from({
-          length: args.maxLength - Math.ceil(args.maxLength / 2),
-        }).map((_, j) => (
-          <InputOTPSlot key={j + Math.ceil(args.maxLength / 2)} index={j + Math.ceil(args.maxLength / 2)} />
-        ))}
-      </InputOTPGroup>
-    </InputOTP>
-  ),
+  render: (args: InputOTPStoryArgs) => {
+    const { total, firstGroup, secondGroup } = resolveGroupSizes(args.maxLength);
+    const { maxLength: _ignored, render: _render, children: _children, ...inputProps } = args;
+
+    return (
+      <InputOTP {...inputProps} maxLength={total}>
+        {renderSplitGroups(firstGroup, secondGroup)}
+      </InputOTP>
+    );
+  },
 };
 export const WithoutSeparator: Story = {
-  render: (args) => (
-  <InputOTP {...args} maxLength={args.maxLength ?? 6}>
-      <InputOTPGroup>
-        {Array.from({ length: args.maxLength }).map((_, i) => (
-          <InputOTPSlot key={i} index={i} />
-        ))}
-      </InputOTPGroup>
-    </InputOTP>
-  ),
+  render: (args: InputOTPStoryArgs) => {
+    const { total } = resolveGroupSizes(args.maxLength);
+    const { maxLength: _ignored, render: _render, children: _children, ...inputProps } = args;
+
+    return (
+      <InputOTP {...inputProps} maxLength={total}>
+        <InputOTPGroup>
+          {Array.from({ length: total }).map((_, index) => (
+            <InputOTPSlot key={index} index={index} />
+          ))}
+        </InputOTPGroup>
+      </InputOTP>
+    );
+  },
 };
 export const DifferentLengths: Story = {
   render: () => (
@@ -241,7 +252,7 @@ const FormSchema = z.object({
 
 export const OTPForm: Story = {
 
-  render: (args) => {
+  render: (_args: InputOTPStoryArgs) => {
     const form = useForm<z.infer<typeof FormSchema>>({
       resolver: zodResolver(FormSchema),
       defaultValues: {
@@ -298,7 +309,7 @@ export const OTPForm: Story = {
 
 export const InputOTPResend: Story = {
 
-  render: (args) => {
+  render: (_args: InputOTPStoryArgs) => {
     const id = useId()
     return (
      <div className='space-y-3'>

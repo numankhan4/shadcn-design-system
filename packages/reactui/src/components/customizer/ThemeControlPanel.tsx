@@ -71,14 +71,14 @@ const ThemeControlPanel = () => {
       // Then update next-themes
       setTheme(newMode)
       if (typeof document !== 'undefined') {
-      const root = document.documentElement;
-      root.setAttribute("data-theme", newMode);
+        const root = document.documentElement;
+        root.setAttribute("data-theme", newMode);
 
-      root.classList.remove(settings?.mode);
+        root.classList.remove(settings?.mode);
 
-      // Add class for the current theme
-      root.classList.add(newMode);
-    }
+        // Add class for the current theme
+        root.classList.add(newMode);
+      }
     }
   }
 
@@ -86,7 +86,6 @@ const ThemeControlPanel = () => {
   const updateBothThemes = (updates: Partial<ThemeStyleProps>) => {
     const currentLight = settings.theme.styles?.light || {}
     const currentDark = settings.theme.styles?.dark || {}
-
     const updatedSettings = {
       ...settings,
       theme: {
@@ -114,8 +113,8 @@ const ThemeControlPanel = () => {
 
   const handleStyleChange = useCallback(
     (key: keyof ThemeStyleProps, value: string) => {
+      debugger; 
       if (!settings.mode) return
-
       updateSettings({
         theme: {
           ...settings.theme,
@@ -164,6 +163,20 @@ const ThemeControlPanel = () => {
       setTheme(settings.mode)
     }
   }, [settings.mode, setTheme])
+
+  useEffect(() => {
+    return () => {
+      const root = document.documentElement;
+      const mode = settings?.mode === 'system' ? 'light' : (settings?.mode as 'light' | 'dark');
+      const styles = settings?.theme?.styles?.[mode];
+      
+      if (styles) {
+        Object.keys(styles).forEach((key) => {
+          root.style.removeProperty(`--${key}`);
+        });
+      }
+    }
+  }, [])
 
   const currentStyles = settings.theme.styles?.[settings.mode as Mode] || {}
 

@@ -77,6 +77,27 @@ const config: StorybookConfig = {
   core: {
     disableTelemetry: true,
   },
+
+  // Vite configuration
+  async viteFinal(config) {
+    // Add global define for CommonJS compatibility
+    config.define = {
+      ...config.define,
+      global: 'globalThis',
+    };
+
+    // Optimize dependencies including react-resizable-panels
+    config.optimizeDeps = {
+      ...config.optimizeDeps,
+      include: [
+        ...(config.optimizeDeps?.include || []),
+        'react-resizable-panels',
+        'shepherd.js',
+      ],
+    };
+
+    return config;
+  },
 };
 
 export default config;
