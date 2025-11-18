@@ -60,7 +60,7 @@ function MyComponent() {
 }
 ```
 
-<Canvas of={FABStories.Basic} />
+<Canvas of={FABStories.Playground} />
 
 ---
 
@@ -119,8 +119,6 @@ Control where the FAB appears on screen.
   <FABTrigger icon="Plus" />
 </FABRoot>
 ```
-
-<Canvas of={FABStories.AllPositions} />
 
 ---
 
@@ -186,8 +184,6 @@ const [isOpen, setIsOpen] = useState(false)
 <button onClick={() => setIsOpen(true)}>Open Menu</button>
 ```
 
-<Canvas of={FABStories.Controlled} />
-
 ---
 
 ### Menu Configuration
@@ -241,8 +237,6 @@ const [notifications, setNotifications] = useState(5)
 ```
 
 **All badge props are documented in the FABBadge section below.**
-
-<Canvas of={FABStories.WithBadge} />
 
 ---
 
@@ -383,11 +377,9 @@ Complete control over FAB interactions.
 </FABRoot>
 ```
 
-<Canvas of={FABStories.LifecycleEvents} />
-
 ---
 
-### Async Lifecycle Events
+### Lifecycle Events
 
 Handle asynchronous operations before state changes.
 
@@ -420,8 +412,6 @@ Handle asynchronous operations before state changes.
   </FABMenu>
 </FABRoot>
 ```
-
-<Canvas of={FABStories.AsyncLifecycle} />
 
 ---
 
@@ -718,15 +708,13 @@ Optional text label displayed next to menu items.
 
 Simple FAB for primary actions.
 
-<Canvas of={FABStories.Basic} />
-
 ---
 
 ### FAB with Badge Notifications
 
 Track unread messages, notifications, etc.
 
-<Canvas of={FABStories.WithBadge} />
+<Canvas of={FABStories.BadgeAndPosition} />
 
 ---
 
@@ -741,8 +729,6 @@ Multiple related actions in expandable menu.
 ### Controlled State
 
 Full control over open/close state.
-
-<Canvas of={FABStories.Controlled} />
 
 ---
 
