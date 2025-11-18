@@ -135,6 +135,17 @@ import {
   SignatureUpload,
   SignatureToolbar,
   SignatureTabs,
+  ConfettiButton,
+  Tree,
+  ColorPicker,
+  Folder,
+  File,
+  ColorPickerSelection,
+  ColorPickerEyeDropper,
+  ColorPickerHue,
+  ColorPickerAlpha,
+  ColorPickerOutput,
+  ColorPickerFormat,
   FABRoot,
   FABTrigger,
   FABMenu,
@@ -2411,6 +2422,138 @@ const componentData: ComponentInfo[] = [
       }
     ]
   },
+  {
+    name: 'ConfettiButton',
+    category: 'Feedback',
+    description: 'Animated confetti button for celebrations and achievements with customizable effects',
+    component: ConfettiButton,
+    examples: [
+      {
+        name: 'Basic Celebration',
+        props: {},
+        children: '🎉 Celebrate!'
+      },
+      {
+        name: 'Custom Colors',
+        props: {
+          options: {
+            colors: ['#4C7BFF', '#337FC2', '#FF69B4', '#71B771', '#D5AE08', '#F5B749', '#B964D1']
+          }
+        },
+        children: 'C4 Colors 🎨'
+      },
+      {
+        name: 'Star Shapes',
+        props: {
+          options: {
+            shapes: ['star'],
+            particleCount: 50
+          }
+        },
+        children: 'Stars ⭐'
+      },
+      {
+        name: 'Emoji Party',
+        props: {
+          options: {
+            shapes: ['🎉', '🎊', '✨', '💫'],
+            scalar: 2
+          }
+        },
+        children: 'Emoji Party 🎊'
+      }
+    ]
+  },
+  {
+    name: 'ColorPicker',
+    category: 'Input',
+    description: 'Advanced color picker with multiple formats, eye dropper, and C4 design system integration',
+    component: ColorPicker,
+    examples: [
+      {
+        name: 'Default',
+        props: {
+          defaultValue: '#522424',
+          className: 'w-full rounded-md border bg-background p-4 shadow-sm',
+          showAlpha: false,
+          showCopyButton: false,
+          showInput: false,
+          showFormatSwitch: false,
+          showEyeDropper: false
+        },
+        children: (
+          <>
+            <ColorPickerSelection className="aspect-square w-full overflow-hidden rounded-md border" />
+            <div className="flex items-center gap-4">
+              <ColorPickerEyeDropper />
+              <div className="grid w-full gap-1">
+                <ColorPickerHue />
+                <ColorPickerAlpha />
+              </div>
+            </div>
+            <div className="flex items-center gap-2">
+              <ColorPickerOutput />
+              <ColorPickerFormat />
+            </div>
+          </>
+        )
+      }
+    ]
+  },
+  {
+    name: 'FileTree',
+    category: 'Navigation',
+    description: 'Modular file tree component with expandable folders, selection, and keyboard navigation',
+    component: Tree,
+    examples: [
+      {
+        name: 'Basic File Tree',
+        props: {
+          initialExpandedItems: ['src', 'components'],
+          showSelection: true
+        },
+        children: (
+          <Tree initialExpandedItems={['src', 'components']} showSelection={true}>
+            <Folder value="src" element="src">
+              <Folder value="components" element={''}>
+                <File value="Button.tsx" />
+                <File value="Input.tsx" />
+              </Folder>
+              <Folder value="utils" element={''}>
+                <File value="cn.ts" />
+                <File value="helpers.ts" />
+              </Folder>
+              <File value="index.ts" />
+            </Folder>
+            <Folder value="public" element={''}>
+              <File value="favicon.ico" />
+            </Folder>
+            <File value="package.json" />
+            <File value="README.md" />
+          </Tree>
+        )
+      },
+      {
+        name: 'With Selection',
+        props: {
+          initialSelectedId: 'Button.tsx',
+          showSelection: true,
+          onSelectionChange: (id: string | null) => console.log('Selected:', id)
+        },
+        children: (
+          <Tree initialSelectedId="Button.tsx" showSelection={true} onSelectionChange={(id: string | null) => console.log('Selected:', id)}>
+            <Folder value="app" element="app">
+              <Folder value="components" element="components">
+                <File value="Button.tsx" />
+                <File value="Card.tsx" />
+              </Folder>
+              <File value="page.tsx"/>
+            </Folder>
+          </Tree>
+        )
+      }
+    ]
+  },
   // {
   //   name: 'FAB',
   //   category: 'Navigation',
@@ -2734,10 +2877,10 @@ function ExampleCard({ component, example }: ExampleCardProps) {
           </h4>
         </div>
         <div className="flex items-center justify-center py-4">
-          {(component.name === 'Card' || component.name === 'Select') ? (
-            example.children
-          ) : example.children ? (
-            example.children
+          {example.children ? (
+            <Component {...example.props}>
+              {example.children}
+            </Component>
           ) : (
             <Component {...example.props} />
           )}

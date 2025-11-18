@@ -31,13 +31,20 @@ export type {MobileStepperProps} from "./multi-step/mobile-stepper";
 export {useMultiStepContext} from "./multi-step/multi-step-context";
 export type {StepConfig, StepState} from "./multi-step/multi-step-context";
 
+export {InlineEdit} from "./inline-edit/inline-edit";
+export type {InlineEditProps} from "./inline-edit/inline-edit";
+
 export { default as ReactPhoneNumberInput } from "./phone-input/phone-input";
 export type { PhoneNumberInputProps } from "./phone-input/phone-input";
 export { CountrySelect } from "./phone-input/phone-input";
 export { Flag } from "./phone-input/phone-input";
 export * from "./signature";
 
-
+// Color Picker
+export * from "./color-picker";
+export * from "./color-picker/color-picker-field";
+export * from "./confetti";
+export * from "./file-tree";
 
 // FAB (Floating Action Button)
 export { FABRoot, FABTrigger, FABMenu, FABItem, FABLabel, FABBadge, MemoizedFABItem } from "./fab";
