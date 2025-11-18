@@ -123,6 +123,181 @@ export const TextField: Story = {
 }
 
 /**
+ * Icon-only action buttons - compact variant with tick/cross icons instead of text buttons.
+ * Perfect for tight spaces or minimalist designs. Uses iconMode prop.
+ */
+export const TextFieldIconMode: Story = {
+  render: () => {
+    const initialValue = "Team name"
+    const [editValue, setEditValue] = React.useState(initialValue)
+
+    return (
+      <div className="space-y-4 max-w-md">
+        <div>
+          <label className="text-sm font-medium mb-2 block">Team name (icon buttons)</label>
+          <InlineEdit
+            value={editValue}
+            onChange={setEditValue}
+            label="Team name"
+            editButtonLabel={editValue || initialValue}
+            iconMode
+            editView={({ errorMessage, ...fieldProps }) => (
+              <Input {...fieldProps} autoFocus className="w-full" />
+            )}
+            readView={() => (
+              <div className="px-3 py-2 min-h-9 flex items-center">
+                {editValue || initialValue}
+              </div>
+            )}
+            onConfirm={(value) => setEditValue(value)}
+          />
+        </div>
+        <div className="text-sm text-muted-foreground">
+          Compact icon-only buttons (✓ and ✕)
+        </div>
+      </div>
+    )
+  },
+}
+
+/**
+ * All available sizes - demonstrates xs, sm, base (default), lg, and xl sizes.
+ * Each size adjusts font size, spacing, and input height proportionally.
+ */
+export const SizesShowcase: Story = {
+  render: () => {
+    const [values, setValues] = React.useState({
+      xs: "Extra small",
+      sm: "Small",
+      base: "Base (default)",
+      lg: "Large",
+      xl: "Extra large",
+    })
+
+    const updateValue = (size: keyof typeof values, newValue: string) => {
+      setValues((prev) => ({ ...prev, [size]: newValue }))
+    }
+
+    return (
+      <div className="space-y-6 max-w-2xl">
+        <h3 className="text-lg font-semibold">Size Variants</h3>
+        
+        {/* XS Size */}
+        <div>
+          <label className="text-xs font-medium mb-1 block">Extra Small (xs)</label>
+          <InlineEdit
+            size="xs"
+            value={values.xs}
+            onChange={(val) => updateValue("xs", val)}
+            label="Extra small field"
+            editButtonLabel={values.xs}
+            editView={({ errorMessage, ...fieldProps }) => (
+              <Input {...fieldProps} autoFocus className="w-full" />
+            )}
+            readView={() => (
+              <div className="px-2 py-1 min-h-6 flex items-center text-xs">
+                {values.xs}
+              </div>
+            )}
+            onConfirm={(value) => updateValue("xs", value)}
+          />
+        </div>
+
+        {/* SM Size */}
+        <div>
+          <label className="text-sm font-medium mb-1 block">Small (sm)</label>
+          <InlineEdit
+            size="sm"
+            value={values.sm}
+            onChange={(val) => updateValue("sm", val)}
+            label="Small field"
+            editButtonLabel={values.sm}
+            editView={({ errorMessage, ...fieldProps }) => (
+              <Input {...fieldProps} autoFocus className="w-full" />
+            )}
+            readView={() => (
+              <div className="px-2.5 py-1 min-h-8 flex items-center text-sm">
+                {values.sm}
+              </div>
+            )}
+            onConfirm={(value) => updateValue("sm", value)}
+          />
+        </div>
+
+        {/* Base Size (default) */}
+        <div>
+          <label className="text-base font-medium mb-2 block">Base / Default (base)</label>
+          <InlineEdit
+            size="base"
+            value={values.base}
+            onChange={(val) => updateValue("base", val)}
+            label="Base field"
+            editButtonLabel={values.base}
+            editView={({ errorMessage, ...fieldProps }) => (
+              <Input {...fieldProps} autoFocus className="w-full" />
+            )}
+            readView={() => (
+              <div className="px-3 py-2 min-h-9 flex items-center text-base">
+                {values.base}
+              </div>
+            )}
+            onConfirm={(value) => updateValue("base", value)}
+          />
+        </div>
+
+        {/* LG Size */}
+        <div>
+          <label className="text-lg font-medium mb-2 block">Large (lg)</label>
+          <InlineEdit
+            size="lg"
+            value={values.lg}
+            onChange={(val) => updateValue("lg", val)}
+            label="Large field"
+            editButtonLabel={values.lg}
+            editView={({ errorMessage, ...fieldProps }) => (
+              <Input {...fieldProps} autoFocus className="w-full" />
+            )}
+            readView={() => (
+              <div className="px-3.5 py-2 min-h-10 flex items-center text-lg">
+                {values.lg}
+              </div>
+            )}
+            onConfirm={(value) => updateValue("lg", value)}
+          />
+        </div>
+
+        {/* XL Size */}
+        <div>
+          <label className="text-xl font-medium mb-2 block">Extra Large (xl)</label>
+          <InlineEdit
+            size="xl"
+            value={values.xl}
+            onChange={(val) => updateValue("xl", val)}
+            label="Extra large field"
+            editButtonLabel={values.xl}
+            editView={({ errorMessage, ...fieldProps }) => (
+              <Input {...fieldProps} autoFocus className="w-full" />
+            )}
+            readView={() => (
+              <div className="px-4 py-2.5 min-h-12 flex items-center text-xl">
+                {values.xl}
+              </div>
+            )}
+            onConfirm={(value) => updateValue("xl", value)}
+          />
+        </div>
+
+        <div className="pt-4 border-t">
+          <p className="text-sm text-muted-foreground">
+            All sizes maintain consistent spacing ratios and visual hierarchy.
+          </p>
+        </div>
+      </div>
+    )
+  },
+}
+
+/**
  * Text area for multi-line input. Uses keepEditViewOpenOnBlur to prevent
  * accidental closure when clicking inside the textarea.
  */

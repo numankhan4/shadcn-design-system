@@ -5,7 +5,7 @@ import { cn } from "../../../utils/cn"
 import { cva, type VariantProps } from "class-variance-authority"
 import { Button } from "../../ui/Button"
 import { Input } from "../../ui/Input"
-import { Pencil, X, Check } from "lucide-react"
+import { PenLine, X, Check } from "lucide-react"
 
 const inlineEditVariants = cva(
   "inline-flex items-center transition-all outline-none",
@@ -18,17 +18,9 @@ const inlineEditVariants = cva(
         lg: "text-lg min-h-10 gap-2",
         xl: "text-xl min-h-12 gap-2.5",
       },
-      variant: {
-        primary: "",
-        secondary: "",
-        destructive: "",
-        outline: "",
-        ghost: "",
-      },
     },
     defaultVariants: {
       size: "base",
-      variant: "primary",
     },
   }
 )
@@ -84,6 +76,8 @@ export interface InlineEditProps
   iconMode?: boolean
   /** Custom aria-label for accessibility */
   "aria-label"?: string
+  /** Prevent scroll when auto-focusing (useful for startWithEditViewOpen) */
+  preventScrollOnFocus?: boolean
   /** Whether to require confirmation before saving */
   requireConfirmation?: boolean
   /** Input props to pass to the input element */
@@ -141,7 +135,6 @@ export const InlineEdit = React.forwardRef<HTMLDivElement, InlineEditProps>(
       loading = false,
       iconMode = false,
       size = "base",
-      variant = "primary",
       className,
       required = false,
       validate,
@@ -157,6 +150,7 @@ export const InlineEdit = React.forwardRef<HTMLDivElement, InlineEditProps>(
       readViewFitContainerWidth,
       hideActionButtons,
       startWithEditViewOpen,
+      preventScrollOnFocus = false,
       ...props
     },
     ref
@@ -174,10 +168,14 @@ export const InlineEdit = React.forwardRef<HTMLDivElement, InlineEditProps>(
     // Focus input when entering edit mode
     React.useEffect(() => {
       if (isEditing && inputRef.current) {
-        inputRef.current.focus()
+        if (preventScrollOnFocus) {
+          inputRef.current.focus({ preventScroll: true })
+        } else {
+          inputRef.current.focus()
+        }
         inputRef.current.select()
       }
-    }, [isEditing])
+    }, [isEditing, preventScrollOnFocus])
 
     const handleEditStart = React.useCallback(() => {
       if (disabled || loading) return
@@ -269,9 +267,9 @@ export const InlineEdit = React.forwardRef<HTMLDivElement, InlineEditProps>(
         <div
           ref={ref}
           className={cn(
-            inlineEditVariants({ size, variant }),
+            inlineEditVariants({ size }),
             // ensure vertical centering even if some global style injects flex-start
-            "group cursor-pointer border border-transparent hover:border-input rounded-xl transition-colors items-center",
+            "group cursor-pointer border border-transparent hover:border-input rounded-xl transition-colors items-start",
             readViewFitContainerWidth && "w-full",
             disabled && "opacity-50 cursor-not-allowed",
             className
@@ -282,6 +280,7 @@ export const InlineEdit = React.forwardRef<HTMLDivElement, InlineEditProps>(
           role="button"
           tabIndex={disabled ? -1 : 0}
           aria-label={ariaLabel || label || "Edit value"}
+          aria-disabled={disabled}
           onKeyDown={(e) => {
             if ((e.key === "Enter" || e.key === " ") && !disabled) {
               e.preventDefault()
@@ -291,18 +290,19 @@ export const InlineEdit = React.forwardRef<HTMLDivElement, InlineEditProps>(
           {...props}
         >
           {readContent}
-          {isHovered && !disabled && (
-            <Pencil
-              className={cn(
-                "ml-2 text-muted-foreground/80 group-hover:text-foreground transition-colors pointer-events-none shrink-0",
-                size === "xs" && "size-3",
-                size === "sm" && "size-3.5",
-                size === "base" && "size-4",
-                size === "lg" && "size-5",
-                size === "xl" && "size-6"
-              )}
-            />
-          )}
+            {isHovered && !disabled && (
+                <PenLine
+                    className={cn(
+                        "mr-2 text-muted-foreground/80 group-hover:text-foreground transition-colors pointer-events-none shrink-0",
+                        size === "xs" && "mt-1 size-3",
+                        size === "sm" && "mt-2 size-3.5",
+                        size === "base" && "mt-3 size-4",
+                        size === "lg" && "mt-3 size-5",
+                        size === "xl" && "mt-3 size-6"
+                    )}
+                    aria-hidden="true"
+                />
+            )}
         </div>
       )
     }
@@ -358,9 +358,7 @@ export const InlineEdit = React.forwardRef<HTMLDivElement, InlineEditProps>(
     )
     const saveClasses = cn(
       buttonBase,
-      variant === "destructive"
-        ? "bg-destructive text-destructive-foreground hover:bg-destructive/90 py-2 px-4"
-        : "bg-primary text-primary-foreground hover:bg-primary/90 py-2 px-4"
+      "bg-primary text-primary-foreground hover:bg-primary/90 py-2 px-4"
     )
 
     const iconButtonBase = cn(
@@ -369,10 +367,7 @@ export const InlineEdit = React.forwardRef<HTMLDivElement, InlineEditProps>(
     )
     const iconSaveClasses = cn(
       buttonBase,
-      "size-9 p-0",
-      variant === "destructive"
-        ? "bg-destructive text-destructive-foreground hover:bg-destructive/90"
-        : "bg-primary text-primary-foreground hover:bg-primary/90"
+      "size-9 p-0 bg-primary text-primary-foreground hover:bg-primary/90"
     )
 
     return (
@@ -398,19 +393,21 @@ export const InlineEdit = React.forwardRef<HTMLDivElement, InlineEditProps>(
                 type="button"
                 onClick={handleCancel}
                 disabled={loading}
-                aria-label="Cancel"
+                aria-label="Cancel editing"
+                aria-disabled={loading}
                 className={iconButtonBase}
               >
-                <X className="size-4" />
+                <X className="size-4" aria-hidden="true" />
               </button>
               <button
                 type="button"
                 onClick={handleSave}
                 disabled={loading}
-                aria-label="Save"
+                aria-label="Save changes"
+                aria-disabled={loading}
                 className={iconSaveClasses}
               >
-                <Check className="size-4" />
+                <Check className="size-4" aria-hidden="true" />
               </button>
             </>
           ) : (
@@ -419,7 +416,8 @@ export const InlineEdit = React.forwardRef<HTMLDivElement, InlineEditProps>(
                 type="button"
                 onClick={handleCancel}
                 disabled={loading}
-                aria-label="Cancel"
+                aria-label="Cancel editing"
+                aria-disabled={loading}
                 className={cancelClasses}
               >
                 Cancel
@@ -428,7 +426,8 @@ export const InlineEdit = React.forwardRef<HTMLDivElement, InlineEditProps>(
                 type="button"
                 onClick={handleSave}
                 disabled={loading}
-                aria-label="Save"
+                aria-label="Save changes"
+                aria-disabled={loading}
                 className={saveClasses}
               >
                 Save
@@ -437,12 +436,7 @@ export const InlineEdit = React.forwardRef<HTMLDivElement, InlineEditProps>(
           )}
           </div>
         )}
-        
-        {error && (
-          <p className="mt-2 text-sm text-destructive" role="alert">
-            {error}
-          </p>
-        )}
+
         {maxLength && (
           <p className="mt-1 text-xs text-muted-foreground self-end">
             {editValue.length}/{maxLength}
