@@ -173,7 +173,24 @@ const ThemeControlPanel = () => {
       if (styles) {
         Object.keys(styles).forEach((key) => {
           root.style.removeProperty(`--${key}`);
+          if (key === 'radius') {
+            root.style.removeProperty(`--radius-none`)
+            root.style.removeProperty(`--radius-xs`)
+            root.style.removeProperty(`--radius-sm`)
+            root.style.removeProperty(`--radius-md`)
+            root.style.removeProperty(`--radius-lg`)
+            root.style.removeProperty(`--radius-xl`)
+            root.style.removeProperty(`--radius-rounded`)
+          }
         });
+        root.style.removeProperty(`--shadow-2xs`)
+        root.style.removeProperty(`--shadow-xs`)
+        root.style.removeProperty(`--shadow-sm`)
+        root.style.removeProperty(`--shadow-md`)
+        root.style.removeProperty(`--shadow-lg`)
+        root.style.removeProperty(`--shadow-xl`)
+        root.style.removeProperty(`--shadow-2xl`)
+        root.style.removeProperty(`--shadow-3xl`)
       }
     }
   }, [])
