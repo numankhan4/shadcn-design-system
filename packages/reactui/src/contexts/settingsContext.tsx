@@ -91,7 +91,6 @@ export const SettingsProvider = (props: Props) => {
   const settings: Settings = {
     ...modeCookie,
     ...themeSettings,
-    mode: mode ?? 'light'
   }
 
   const updateSettings = (newSettings: Partial<Settings>) => {
