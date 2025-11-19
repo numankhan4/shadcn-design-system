@@ -21,6 +21,7 @@ export type {
     MultiStepContentProps
 } from "./multi-step/multi-step-panel";
 
+export {Rating, RatingItem} from "./rating/rating";
 export {MultiStepFooter} from "./multi-step/multi-step-footer";
 export type {MultiStepFooterProps} from "./multi-step/multi-step-footer";
 
@@ -34,10 +35,10 @@ export type {StepConfig, StepState} from "./multi-step/multi-step-context";
 export {InlineEdit} from "./inline-edit/inline-edit";
 export type {InlineEditProps} from "./inline-edit/inline-edit";
 
-export { default as ReactPhoneNumberInput } from "./phone-input/phone-input";
-export type { PhoneNumberInputProps } from "./phone-input/phone-input";
-export { CountrySelect } from "./phone-input/phone-input";
-export { Flag } from "./phone-input/phone-input";
+export {default as ReactPhoneNumberInput} from "./phone-input/phone-input";
+export type {PhoneNumberInputProps} from "./phone-input/phone-input";
+export {CountrySelect} from "./phone-input/phone-input";
+export {Flag} from "./phone-input/phone-input";
 export * from "./signature";
 
 // Color Picker
