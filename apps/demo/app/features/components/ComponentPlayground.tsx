@@ -15,7 +15,13 @@ import {
     Pagination,
     RadioGroup,
     Tabs,
-    Table
+    Table,
+    FABRoot,
+    FABTrigger,
+    FABMenu,
+    FABItem,
+    FABLabel,
+    FABBadge
 } from '@c4/reactui';
 import dynamic from 'next/dynamic';
 import {InteractiveTextarea} from "@/app/features/components/InteractiveTextarea/InteractiveTextarea";
@@ -70,6 +76,8 @@ import {InteractiveTable} from "@/app/features/components/InteractiveTable/Inter
 import {generateTableCode} from "@/app/features/components/InteractiveTable/generateTableCode";
 import {InteractiveSignature} from "@/app/features/components/InteractiveSignature/InteractiveSignature";
 import {generateSignatureCode} from "@/app/features/components/InteractiveSignature/generateSignatureCode";
+import {InteractiveFAB} from "@/app/features/components/InteractiveFAB/InteractiveFAB";
+import {generateFABCode} from "@/app/features/components/InteractiveFAB/generateFABCode";
 
 const DynamicInteractiveCombobox = dynamic(
     () => import('./InteractiveCombobox/InteractiveCombobox').then(mod => ({default: mod.InteractiveCombobox})),
@@ -1029,6 +1037,98 @@ const playgroundConfigs: PlaygroundConfig[] = [
             // }
         ]
     },
+    {
+        name: 'FAB',
+        component: FABRoot,
+        children: false,
+        props: [
+            {
+                name: 'variant',
+                type: 'select',
+                options: ['primary', 'secondary', 'success', 'warning', 'destructive', 'outline', 'ghost'],
+                defaultValue: 'primary',
+                description: 'Color variant of the FAB'
+            },
+            {
+                name: 'size',
+                type: 'select',
+                options: ['sm', 'md', 'lg', 'xl'],
+                defaultValue: 'md',
+                description: 'Size of the FAB button'
+            },
+            {
+                name: 'shape',
+                type: 'select',
+                options: ['circle', 'square', 'pill'],
+                defaultValue: 'circle',
+                description: 'Shape of the FAB button'
+            },
+            {
+                name: 'position',
+                type: 'select',
+                options: ['bottom-right', 'bottom-left', 'top-right', 'top-left', 'bottom-center', 'top-center'],
+                defaultValue: 'bottom-right',
+                description: 'Position on screen'
+            },
+            {
+                name: 'menuDirection',
+                type: 'select',
+                options: ['up', 'down', 'left', 'right'],
+                defaultValue: 'up',
+                description: 'Direction menu expands'
+            },
+            {
+                name: 'icon',
+                type: 'select',
+                options: ['Plus', 'Edit', 'Heart', 'Share2', 'Settings', 'MessageSquare', 'Mail', 'Phone', 'Camera', 'Zap'],
+                defaultValue: 'Plus',
+                description: 'Icon displayed on FAB trigger'
+            },
+            {
+                name: 'showBadge',
+                type: 'boolean',
+                defaultValue: false,
+                description: 'Show notification badge'
+            },
+            {
+                name: 'badgeCount',
+                type: 'number',
+                defaultValue: 5,
+                description: 'Badge notification count'
+            },
+            {
+                name: 'showMenu',
+                type: 'boolean',
+                defaultValue: true,
+                description: 'Show menu with action items'
+            },
+            {
+                name: 'animation',
+                type: 'select',
+                options: ['scale', 'slide', 'fade'],
+                defaultValue: 'scale',
+                description: 'Menu animation type'
+            },
+            {
+                name: 'disabled',
+                type: 'boolean',
+                defaultValue: false,
+                description: 'Disable all interactions'
+            },
+            {
+                name: 'showBackdrop',
+                type: 'boolean',
+                defaultValue: true,
+                description: 'Show backdrop when menu is open'
+            },
+            {
+                name: 'menuItemCount',
+                type: 'number',
+                defaultValue: 3,
+                description: 'Number of menu items (1-6)'
+            }
+        ]
+    },
 ];
 
 export function ComponentPlayground() {
@@ -1186,7 +1286,7 @@ export function ComponentPlayground() {
                             className="border border-gray-200 dark:border-gray-700 rounded-lg p-8 bg-white dark:bg-gray-800">
                             <div className="flex items-center justify-center">
                                 {
-                                    selectedConfig?.name !== "InputOTP" && selectedConfig?.name !== "AlertDialog" && selectedConfig?.name !== "Avatar" && selectedConfig?.name !== "AvatarGroup" && selectedConfig?.name !== "Accordion" && selectedConfig?.name !== "DropdownMenu" && selectedConfig?.name !== "Checkbox" && selectedConfig?.name !== "ContextMenu" && selectedConfig?.name !== "Badge" && selectedConfig?.name !== "Card" && selectedConfig?.name !== "Select" && selectedConfig?.name !== "Dialog" && selectedConfig?.name !== "Calendar" && selectedConfig?.name !== "Textarea" && selectedConfig?.name !== "Combobox" && selectedConfig?.name !== "Menubar" && selectedConfig?.name !== "Pagination" && selectedConfig?.name !== "Spinner" && selectedConfig?.name !== "RadioGroup" && selectedConfig?.name !== "Tabs" && selectedConfig?.name !== "Table" && selectedConfig?.name !== "Signature" &&
+                                    selectedConfig?.name !== "InputOTP" && selectedConfig?.name !== "AlertDialog" && selectedConfig?.name !== "Avatar" && selectedConfig?.name !== "AvatarGroup" && selectedConfig?.name !== "Accordion" && selectedConfig?.name !== "DropdownMenu" && selectedConfig?.name !== "Checkbox" && selectedConfig?.name !== "ContextMenu" && selectedConfig?.name !== "Badge" && selectedConfig?.name !== "Card" && selectedConfig?.name !== "Select" && selectedConfig?.name !== "Dialog" && selectedConfig?.name !== "Calendar" && selectedConfig?.name !== "Textarea" && selectedConfig?.name !== "Combobox" && selectedConfig?.name !== "Menubar" && selectedConfig?.name !== "Pagination" && selectedConfig?.name !== "Spinner" && selectedConfig?.name !== "RadioGroup" && selectedConfig?.name !== "Tabs" && selectedConfig?.name !== "Table" && selectedConfig?.name !== "Signature" && 
                                     <Component {...propValues}>
                                         {selectedConfig.children && childrenText}
                                     </Component>
@@ -1352,6 +1452,23 @@ export function ComponentPlayground() {
                                 {selectedConfig?.name === "Signature" &&
                                     <InteractiveSignature
                                         propValues={propValues}
+                                    />
+                                }
+                                {selectedConfig?.name === "FAB" &&
+                                    <InteractiveFAB
+                                        variant={propValues.variant}
+                                        size={propValues.size}
+                                        shape={propValues.shape}
+                                        position={propValues.position}
+                                        menuDirection={propValues.menuDirection}
+                                        icon={propValues.icon}
+                                        showBadge={propValues.showBadge}
+                                        badgeCount={propValues.badgeCount}
+                                        showMenu={propValues.showMenu}
+                                        animation={propValues.animation}
+                                        disabled={propValues.disabled}
+                                        showBackdrop={propValues.showBackdrop}
+                                        menuItemCount={propValues.menuItemCount}
                                     />
                                 }
                             </div>
@@ -1596,7 +1713,14 @@ export function ComponentPlayground() {
                             />
                         }
                         {
-                            selectedConfig.name !== "InputOTP" && selectedConfig.name !== "AlertDialog" && selectedConfig.name !== "Avatar" && selectedConfig.name !== "AvatarGroup" && selectedConfig.name !== "Accordion" && selectedConfig.name !== "DropdownMenu" && selectedConfig.name !== "Checkbox" && selectedConfig.name !== "ContextMenu" && selectedConfig.name !== "Badge" && selectedConfig.name !== "Card" && selectedConfig.name !== "Select" && selectedConfig.name !== "Textarea" && selectedConfig.name !== "Dialog" && selectedConfig.name !== "Calendar" && selectedConfig.name !== "Combobox" && selectedConfig.name !== "Menubar" && selectedConfig.name !== "Pagination" && selectedConfig.name !== "Spinner" && selectedConfig.name !== "RadioGroup" && selectedConfig.name !== "Tabs" && selectedConfig.name !== "Table" && selectedConfig.name !== "Signature" &&
+                            selectedConfig.name === "FAB" && <CodeBlock
+                                code={generateFABCode(propValues)}
+                                title={`${selectedConfig.name} Component`}
+                                showCopy={true}
+                            />
+                        }
+                        {
+                            selectedConfig.name !== "InputOTP" && selectedConfig.name !== "AlertDialog" && selectedConfig.name !== "Avatar" && selectedConfig.name !== "AvatarGroup" && selectedConfig.name !== "Accordion" && selectedConfig.name !== "DropdownMenu" && selectedConfig.name !== "Checkbox" && selectedConfig.name !== "ContextMenu" && selectedConfig.name !== "Badge" && selectedConfig.name !== "Card" && selectedConfig.name !== "Select" && selectedConfig.name !== "Textarea" && selectedConfig.name !== "Dialog" && selectedConfig.name !== "Calendar" && selectedConfig.name !== "Combobox" && selectedConfig.name !== "Menubar" && selectedConfig.name !== "Pagination" && selectedConfig.name !== "Spinner" && selectedConfig.name !== "RadioGroup" && selectedConfig.name !== "Tabs" && selectedConfig.name !== "Table" && selectedConfig.name !== "Signature" && selectedConfig.name !== "FAB" && selectedConfig.name !== "Table" &&
                             <CodeBlock
                                 code={selectedConfig.children && childrenText ?
                                     `<${selectedConfig.name}${Object.entries(propValues).filter(([_, value]) => value !== undefined && value !== '').map(([key, value]) =>
