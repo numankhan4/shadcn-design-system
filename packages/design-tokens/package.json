@@ -13,6 +13,14 @@
       "types": "./dist/tokens.d.ts",
       "default": "./dist/tokens.js"
     },
+    "./theme": {
+      "types": "./dist/types/theme.d.ts",
+      "import": "./dist/config/theme.ts",
+      "require": "./dist/config/theme.js",
+      "default": "./dist/config/theme.js"
+    },
+    "./theme.ts": "./dist/config/theme.ts",
+    "./theme.js": "./dist/config/theme.js",
     "./tokens.css": "./dist/tokens.css",
     "./tokens.theme.css": "./dist/tokens.theme.css",
     "./primitives.json": "./dist/primitives.json",
@@ -27,13 +35,17 @@
     "dist/tokens.d.ts",
     "dist/tokens.js",
     "dist/tokens.theme.css",
+    "dist/config/theme.ts",
+    "dist/config/theme.js",
+    "dist/types",
     "dist/colors-explorer.html",
     "README.md"
   ],
   "scripts": {
-    "build": "npm run build:ts && node scripts/generate-tokens.js",
+    "build": "npm run build:ts && node scripts/generate-tokens.js && node scripts/generate-theme-ts.js",
     "build:ts": "tsc",
     "generate-tokens": "node scripts/generate-tokens.js",
+    "generate-theme": "node scripts/generate-theme-ts.js",
     "watch": "chokidar \"src/**/*\" -c \"npm run build\"",
     "watch:enhanced": "chokidar \"src/**/*\" -c \"npm run build\"",
     "dev": "npm run watch:enhanced",
