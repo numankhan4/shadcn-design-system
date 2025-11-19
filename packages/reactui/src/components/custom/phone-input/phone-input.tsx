@@ -1,3 +1,4 @@
+'use client'
 import React, {forwardRef, useMemo, useCallback, useRef, useState, useEffect} from "react";
 import PhoneInput, {isValidPhoneNumber, Value} from "react-phone-number-input";
 import "react-phone-number-input/style.css";
