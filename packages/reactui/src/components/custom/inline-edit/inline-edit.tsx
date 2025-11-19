@@ -333,11 +333,11 @@ export const InlineEdit = React.forwardRef<HTMLDivElement, InlineEditProps>(
                 <PenLine
                     className={cn(
                         "mr-2 text-muted-foreground/80 group-hover:text-foreground transition-colors pointer-events-none shrink-0",
-                        size === "xs" && "mt-1 size-3",
-                        size === "sm" && "mt-2 size-3.5",
+                        size === "xs" && "mt-3 size-3",
+                        size === "sm" && "mt-3 size-3.5",
                         size === "base" && "mt-3 size-4",
                         size === "lg" && "mt-3 size-5",
-                        size === "xl" && "mt-3 size-6"
+                        size === "xl" && "mt-3 size-5"
                     )}
                     aria-hidden="true"
                 />
