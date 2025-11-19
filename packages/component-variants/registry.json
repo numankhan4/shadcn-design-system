@@ -48,72 +48,6 @@
         }
       }
     },
-    "button-async": {
-      "name": "button-async",
-      "description": "Async button with loading, success, error states",
-      "type": "components:ui",
-      "dependencies": [
-        "@c4/reactui",
-        "@c4/shad-icons"
-      ],
-      "registryDependencies": [],
-      "files": [
-        {
-          "name": "button-async.tsx",
-          "content": "import * as React from 'react';\r\nimport { useState, useCallback } from 'react';\r\nimport { Button } from '@c4/reactui';\r\nimport { Loader2, Check, X } from '@c4/shad-icons';\r\n\r\n// Simple class name utility for self-contained component\r\nfunction cn(...classes: (string | boolean | null | undefined)[]): string {\r\n  return classes.filter(Boolean).join(' ');\r\n}\r\n\r\nexport type ButtonState = \"idle\" | \"loading\" | \"success\" | \"error\";\r\n\r\nexport interface ButtonAsyncProps \r\n  extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'onError'> {\r\n  /** Async onClick handler - returns Promise */\r\n  onClickAsync?: (event: React.MouseEvent<HTMLButtonElement>) => Promise<void>;\r\n  /** Callback when async operation succeeds */\r\n  onSuccess?: (data?: unknown) => void;\r\n  /** Callback when async operation fails */\r\n  onError?: (error: Error) => void;\r\n  /** Loading state text (default: \"Loading...\") */\r\n  loadingText?: React.ReactNode;\r\n  /** Success state text */\r\n  successText?: React.ReactNode;\r\n  /** Error message to display below the button */\r\n  error?: string;\r\n  /** Show success state after completion (duration in ms, default: 2000) */\r\n  successDuration?: number;\r\n  /** Reset to idle state after error (duration in ms) */\r\n  errorResetDuration?: number;\r\n  /** Button variant */\r\n  variant?: 'default' | 'destructive' | 'outline' | 'secondary' | 'ghost' | 'link';\r\n  /** Button size */\r\n  size?: 'default' | 'sm' | 'lg' | 'icon';\r\n  children?: React.ReactNode;\r\n}\r\n\r\nexport const ButtonAsync: React.FC<ButtonAsyncProps> = (props) => {\r\n  const {\r\n    onClickAsync,\r\n    onSuccess,\r\n    onError,\r\n    loadingText = \"Loading...\",\r\n    successText,\r\n    error,\r\n    successDuration = 2000,\r\n    errorResetDuration = 3000,\r\n    variant = 'default',\r\n    size = 'default',\r\n    disabled,\r\n    children,\r\n    className,\r\n    ...restProps\r\n  } = props;\r\n  const [state, setState] = useState<ButtonState>(\"idle\");\r\n  const [localError, setLocalError] = useState<string | null>(null);\r\n\r\n  const handleClick = useCallback(async (event: React.MouseEvent<HTMLButtonElement>) => {\r\n    if (!onClickAsync || state === \"loading\") return;\r\n\r\n    try {\r\n      setState(\"loading\");\r\n      setLocalError(null);\r\n      \r\n      await onClickAsync(event);\r\n      \r\n      setState(\"success\");\r\n      onSuccess?.();\r\n      \r\n      if (successDuration > 0) {\r\n        setTimeout(() => setState(\"idle\"), successDuration);\r\n      }\r\n    } catch (err) {\r\n      const errorObj = err instanceof Error ? err : new Error(String(err));\r\n      setState(\"error\");\r\n      setLocalError(errorObj.message);\r\n      onError?.(errorObj);\r\n      \r\n      if (errorResetDuration > 0) {\r\n        setTimeout(() => {\r\n          setState(\"idle\");\r\n          setLocalError(null);\r\n        }, errorResetDuration);\r\n      }\r\n    }\r\n  }, [onClickAsync, state, onSuccess, onError, successDuration, errorResetDuration]);\r\n\r\n  const getContent = () => {\r\n    switch (state) {\r\n      case \"loading\":\r\n        return (\r\n          <>\r\n            <Loader2 className=\"mr-2 h-4 w-4 animate-spin\" />\r\n            {loadingText}\r\n          </>\r\n        );\r\n      case \"success\":\r\n        return (\r\n          <>\r\n            <Check className=\"mr-2 h-4 w-4\" />\r\n            {successText || children}\r\n          </>\r\n        );\r\n      case \"error\":\r\n        return (\r\n          <>\r\n            <X className=\"mr-2 h-4 w-4\" />\r\n            {children}\r\n          </>\r\n        );\r\n      default:\r\n        return children;\r\n    }\r\n  };\r\n\r\n  const currentError = error || localError;\r\n  const hasError = Boolean(currentError);\r\n\r\n  return (\r\n    <div className=\"space-y-2\">\r\n      <Button\r\n        variant={state === \"error\" ? \"destructive\" : variant}\r\n        size={size}\r\n        disabled={disabled || state === \"loading\"}\r\n        onClick={handleClick}\r\n        data-state={state}\r\n        aria-invalid={hasError}\r\n        aria-describedby={hasError ? \"button-async-error\" : undefined}\r\n        className={cn(\r\n          state === \"success\" && \"bg-green-600 hover:bg-green-700 border-green-600\",\r\n          className\r\n        )}\r\n        {...restProps}\r\n      >\r\n        {getContent()}\r\n      </Button>\r\n      \r\n      {hasError && (\r\n        <p\r\n          id=\"button-async-error\"\r\n          className=\"text-destructive text-sm\"\r\n          role=\"alert\"\r\n          aria-live=\"polite\"\r\n        >\r\n          {currentError}\r\n        </p>\r\n      )}\r\n    </div>\r\n  );\r\n};\r\n\r\n// Usage Examples:\r\n// <ButtonAsync \r\n//   onClickAsync={async () => { await saveData(); }}\r\n//   loadingText=\"Saving...\"\r\n//   successText=\"Saved!\"\r\n// >\r\n//   Save Changes\r\n// </ButtonAsync>"
-        }
-      ],
-      "tailwind": {
-        "config": {
-          "theme": {
-            "extend": {}
-          }
-        }
-      },
-      "cssVars": {},
-      "meta": {
-        "importMap": {
-          "@c4/reactui": [
-            "Button"
-          ],
-          "@c4/shad-icons": [
-            "Loader2",
-            "Check",
-            "X"
-          ]
-        }
-      }
-    },
-    "field-pro": {
-      "name": "field-pro",
-      "description": "Password input with strength meter and toggle visibility",
-      "type": "components:ui",
-      "dependencies": [
-        "@c4/reactui"
-      ],
-      "registryDependencies": [],
-      "files": [
-        {
-          "name": "field-pro.tsx",
-          "content": "import * as React from 'react';\r\nimport { Label } from '@c4/reactui';\r\n\r\n// Simple class name utility for self-contained component\r\nfunction cn(...classes: (string | boolean | null | undefined)[]): string {\r\n  return classes.filter(Boolean).join(' ');\r\n}\r\n\r\nexport interface FieldProProps {\r\n  /** Label text */\r\n  label?: string;\r\n  /** Description text shown below the label */\r\n  description?: string;\r\n  /** Error message */\r\n  error?: string;\r\n  /** Help text (shown when no error) */\r\n  hint?: string;\r\n  /** Required field indicator */\r\n  required?: boolean;\r\n  /** Size variant for text sizing */\r\n  size?: 'sm' | 'md' | 'lg';\r\n  /** Layout orientation */\r\n  orientation?: 'vertical' | 'horizontal';\r\n  /** Child components (input, select, etc.) */\r\n  children: React.ReactNode;\r\n  /** Additional className for the field wrapper */\r\n  className?: string;\r\n  /** Whether field is disabled */\r\n  disabled?: boolean;\r\n}\r\n\r\nconst sizeClasses = {\r\n  sm: {\r\n    label: 'text-xs font-medium',\r\n    description: 'text-xs',\r\n    error: 'text-xs', \r\n    hint: 'text-xs',\r\n    gap: 'gap-1.5',\r\n  },\r\n  md: {\r\n    label: 'text-sm font-medium',\r\n    description: 'text-sm',\r\n    error: 'text-sm',\r\n    hint: 'text-sm',\r\n    gap: 'gap-2',\r\n  },\r\n  lg: {\r\n    label: 'text-base font-medium',\r\n    description: 'text-sm', \r\n    error: 'text-sm',\r\n    hint: 'text-sm',\r\n    gap: 'gap-3',\r\n  },\r\n};\r\n\r\nexport const FieldPro: React.FC<FieldProProps> = ({\r\n  label,\r\n  description,\r\n  error,\r\n  hint,\r\n  required,\r\n  size = 'md',\r\n  orientation = 'vertical',\r\n  children,\r\n  className,\r\n  disabled,\r\n  ...props\r\n}) => {\r\n  const hasError = Boolean(error);\r\n  const sizeStyles = sizeClasses[size];\r\n  const fieldId = React.useId();\r\n\r\n  return (\r\n    <div\r\n      className={cn(\r\n        'w-full',\r\n        sizeStyles.gap,\r\n        orientation === 'vertical' ? 'flex flex-col' : 'flex flex-row items-start',\r\n        orientation === 'horizontal' && '[&>[data-slot=field-label]]:min-w-[120px] [&>[data-slot=field-label]]:pt-2',\r\n        disabled && 'opacity-60',\r\n        className\r\n      )}\r\n      {...props}\r\n    >\r\n      {label && (\r\n        <div data-slot=\"field-label\" className=\"flex flex-col gap-1\">\r\n          <Label \r\n            htmlFor={fieldId}\r\n            className={cn(\r\n              sizeStyles.label,\r\n              hasError && 'text-destructive',\r\n              disabled && 'cursor-not-allowed'\r\n            )}\r\n          >\r\n            {label}\r\n            {required && <span className=\"text-destructive ml-1\" aria-label=\"required\">*</span>}\r\n          </Label>\r\n          {description && (\r\n            <p className={cn('text-muted-foreground', sizeStyles.description)}>\r\n              {description}\r\n            </p>\r\n          )}\r\n        </div>\r\n      )}\r\n      \r\n      <div className={cn('flex flex-col', orientation === 'horizontal' ? 'flex-1' : 'w-full')}>\r\n        <div className=\"relative\">\r\n          {React.Children.map(children, (child) => {\r\n            if (React.isValidElement(child)) {\r\n              return React.cloneElement(child, {\r\n                id: fieldId,\r\n                'aria-invalid': hasError ? true : undefined,\r\n                'aria-describedby': hasError ? `${fieldId}-error` : hint ? `${fieldId}-hint` : undefined,\r\n                disabled: disabled || (child.props as any)?.disabled,\r\n              } as any);\r\n            }\r\n            return child;\r\n          })}\r\n        </div>\r\n        \r\n        {(error || hint) && (\r\n          <div className={cn('mt-1.5', sizeStyles.gap)}>\r\n            {error && (\r\n              <p \r\n                id={`${fieldId}-error`}\r\n                className={cn('text-destructive', sizeStyles.error)}\r\n                role=\"alert\"\r\n                aria-live=\"polite\"\r\n              >\r\n                {error}\r\n              </p>\r\n            )}\r\n            {hint && !error && (\r\n              <p \r\n                id={`${fieldId}-hint`}\r\n                className={cn('text-muted-foreground', sizeStyles.hint)}\r\n              >\r\n                {hint}\r\n              </p>\r\n            )}\r\n          </div>\r\n        )}\r\n      </div>\r\n    </div>\r\n  );\r\n};\r\n\r\nFieldPro.displayName = \"FieldPro\";\r\n\r\n// Usage Examples:\r\n// <FieldPro label=\"Email\" required>\r\n//   <Input type=\"email\" placeholder=\"Enter your email\" />\r\n// </FieldPro>\r\n// \r\n// <FieldPro \r\n//   label=\"Password\" \r\n//   description=\"Must be at least 8 characters\"\r\n//   error=\"Password is too short\"\r\n//   required\r\n//   orientation=\"horizontal\"\r\n// >\r\n//   <Input type=\"password\" />\r\n// </FieldPro>\r\n"
-        }
-      ],
-      "tailwind": {
-        "config": {
-          "theme": {
-            "extend": {}
-          }
-        }
-      },
-      "cssVars": {},
-      "meta": {
-        "importMap": {
-          "@c4/reactui": [
-            "Label"
-          ]
-        }
-      }
-    },
     "password-pro": {
       "name": "password-pro",
       "description": "Password input with strength meter and toggle visibility",
@@ -147,6 +81,36 @@
             "EyeOff",
             "Check",
             "X"
+          ]
+        }
+      }
+    },
+    "label-pro": {
+      "name": "label-pro",
+      "description": "Form field wrapper with labels, descriptions, validation",
+      "type": "components:ui",
+      "dependencies": [
+        "@c4/reactui"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "name": "label-pro.tsx",
+          "content": "import * as React from 'react';\nimport { Label } from '@c4/reactui';\n\n// Simple class name utility for self-contained component\nfunction cn(...classes: (string | boolean | null | undefined)[]): string {\n  return classes.filter(Boolean).join(' ');\n}\n\n// Gap variant styles for spacing between label and indicator\nconst gapVariants = {\n  none: \"gap-0\",\n  xs: \"gap-0.5\",\n  sm: \"gap-1\", \n  md: \"gap-1.5\",\n  lg: \"gap-2\",\n} as const;\n\nexport interface LabelProProps \n  extends React.ComponentPropsWithoutRef<typeof Label> {\n  /** Error message to display */\n  error?: string;\n  /** Show required indicator */\n  required?: boolean;\n  /** Number of asterisks to display */\n  requiredCount?: number;\n  /** Position of required indicator relative to label text */\n  requiredPosition?: 'start' | 'end';\n  /** Color of required indicator */\n  requiredColor?: 'destructive' | 'primary' | 'muted' | 'accent';\n  /** Gap between label text and required indicator */\n  gap?: keyof typeof gapVariants;\n}\n\n// Color variant styles for required indicator\nconst requiredColorVariants = {\n  destructive: \"text-destructive\",\n  primary: \"text-primary\",\n  muted: \"text-muted-foreground\",\n  accent: \"text-accent-foreground\",\n} as const;\n\nexport const LabelPro = React.forwardRef<\n  React.ComponentRef<typeof Label>,\n  LabelProProps\n>((props, ref) => {\n  const { \n    error,\n    required = false,\n    requiredCount = 1,\n    requiredPosition = 'end',\n    requiredColor = 'destructive',\n    gap = 'xs',\n    children,\n    className, \n    ...restProps \n  } = props;\n  \n  const hasError = Boolean(error);\n\n  // Generate required indicator\n  const requiredIndicator = required && (\n    <span \n      className={cn(\n        \"select-none\",\n        requiredColorVariants[requiredColor]\n      )}\n      aria-label=\"required\"\n    >\n      {'*'.repeat(Math.max(1, requiredCount))}\n    </span>\n  );\n\n  const labelContent = requiredPosition === 'start' ? (\n    <>\n      {requiredIndicator}\n      {children}\n    </>\n  ) : (\n    <>\n      {children}\n      {requiredIndicator}\n    </>\n  );\n\n  return (\n    <div className=\"w-full space-y-2\">\n      <Label\n        ref={ref}\n        className={cn(\n          \"flex items-center\",\n          required && gapVariants[gap],\n          hasError && 'text-destructive',\n          className\n        )}\n        aria-invalid={hasError}\n        aria-describedby={hasError ? 'label-pro-error' : undefined}\n        {...restProps}\n      >\n        {labelContent}\n      </Label>\n\n      {hasError && (\n        <p \n          id=\"label-pro-error\"\n          className=\"text-destructive text-sm\"\n          role=\"alert\"\n          aria-live=\"polite\"\n        >\n          {error}\n        </p>\n      )}\n    </div>\n  );\n});\n\nLabelPro.displayName = 'LabelPro';\n\n// Usage Examples:\n//\n// Basic label:\n// <LabelPro>Email Address</LabelPro>\n//\n// Required label with default indicator:\n// <LabelPro required>Email Address</LabelPro>\n//\n// Required label with multiple indicators:\n// <LabelPro required requiredCount={2}>Password</LabelPro>\n//\n// Required indicator at start with custom color:\n// <LabelPro required requiredPosition=\"start\" requiredColor=\"primary\">Name</LabelPro>\n//\n// With error state:\n// <LabelPro required error=\"This field is required\">Email</LabelPro>\n//\n// Custom gap and color:\n// <LabelPro required gap=\"md\" requiredColor=\"accent\">Phone Number</LabelPro>\n\n"
+        }
+      ],
+      "tailwind": {
+        "config": {
+          "theme": {
+            "extend": {}
+          }
+        }
+      },
+      "cssVars": {},
+      "meta": {
+        "importMap": {
+          "@c4/reactui": [
+            "Label"
           ]
         }
       }

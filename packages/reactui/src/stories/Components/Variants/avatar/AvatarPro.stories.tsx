@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { AvatarPro, AvatarProGroup, AvatarProLabel, AvatarProDescription } from '../../../../components/variants/avatar/avatar-pro';
 
 const meta: Meta<typeof AvatarPro> = {
-  title: 'Variants/AvatarPro',
+  title: 'Variants/Avatar Pro',
   component: AvatarPro,
   parameters: {
     layout: 'centered',
