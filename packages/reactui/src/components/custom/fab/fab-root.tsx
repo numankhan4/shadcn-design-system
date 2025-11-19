@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { cn } from "../../../utils/cn"
+import { Popover, PopoverContent, PopoverTrigger } from "../../ui/popover"
 import { 
   FABContextProvider, 
   FABPosition, 
@@ -58,10 +59,6 @@ export interface FABRootProps extends React.HTMLAttributes<HTMLDivElement> {
   onBackdropClick?: () => void
   /** Close on item click */
   closeOnItemClick?: boolean
-  /** Close on outside click */
-  closeOnOutsideClick?: boolean
-  /** Close on escape key */
-  closeOnEscape?: boolean
   /** Custom offset from edges (px) */
   offset?: number
   /** z-index */
@@ -76,7 +73,7 @@ export const FABRoot = React.forwardRef<FABRootRef, FABRootProps>(
   (
     {
       position = "bottom-right",
-      size = "md",
+      size = "sm",
       variant = "primary",
       shape = "circle",
       menuDirection = "up",
@@ -92,8 +89,6 @@ export const FABRoot = React.forwardRef<FABRootRef, FABRootProps>(
       onClick,
       onBackdropClick,
       closeOnItemClick = true,
-      closeOnOutsideClick = true,
-      closeOnEscape = true,
       offset = 16,
       zIndex = 50,
       showBackdrop = false,
@@ -187,41 +182,6 @@ export const FABRoot = React.forwardRef<FABRootRef, FABRootProps>(
       }
     }, [onItemClick, closeOnItemClick, close])
 
-    // Close on outside click
-    React.useEffect(() => {
-      if (!isOpen || !closeOnOutsideClick) return
-
-      const handleClickOutside = (event: MouseEvent) => {
-        if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
-          close()
-        }
-      }
-
-      // Delay to prevent immediate closing on trigger click
-      const timeoutId = setTimeout(() => {
-        document.addEventListener('mousedown', handleClickOutside)
-      }, 0)
-
-      return () => {
-        clearTimeout(timeoutId)
-        document.removeEventListener('mousedown', handleClickOutside)
-      }
-    }, [isOpen, closeOnOutsideClick, close])
-
-    // Close on escape key
-    React.useEffect(() => {
-      if (!isOpen || !closeOnEscape) return
-
-      const handleEscape = (event: KeyboardEvent) => {
-        if (event.key === 'Escape') {
-          close()
-        }
-      }
-
-      document.addEventListener('keydown', handleEscape)
-      return () => document.removeEventListener('keydown', handleEscape)
-    }, [isOpen, closeOnEscape, close])
-
     // Expose methods via ref
     React.useImperativeHandle(ref, () => ({
       open,
@@ -300,35 +260,39 @@ export const FABRoot = React.forwardRef<FABRootRef, FABRootProps>(
             }}
             onClick={() => {
               onBackdropClick?.()
-              if (closeOnOutsideClick) {
-                close()
-              }
+              close()
             }}
             aria-hidden="true"
           />
         )}
 
-        {/* FAB Container */}
-        <div
-          ref={containerRef}
-          className={cn(
-            "fixed flex items-center gap-2",
-            containerDirectionClasses[menuDirection],
-            positionClasses[position],
-            className
-          )}
-          style={{ 
-            zIndex,
-            bottom: position.includes('bottom') ? `${offset}px` : undefined,
-            top: position.includes('top') ? `${offset}px` : undefined,
-            left: position.includes('left') ? `${offset}px` : position.includes('center') ? '50%' : undefined,
-            right: position.includes('right') ? `${offset}px` : undefined,
-            transform: position.includes('center') ? 'translateX(-50%)' : undefined,
-          }}
-          {...props}
-        >
-          {children}
-        </div>
+        {/* FAB Container with Popover */}
+        <Popover open={isOpen} onOpenChange={(open) => {
+          if (open) {
+            handleOpenChange(true, isOpen)
+          } else {
+            handleOpenChange(false, isOpen)
+          }
+        }}>
+          <div
+            ref={containerRef}
+            className={cn(
+              "fixed",
+              className
+            )}
+            style={{ 
+              zIndex,
+              bottom: position.includes('bottom') ? `${offset}px` : undefined,
+              top: position.includes('top') ? `${offset}px` : undefined,
+              left: position.includes('left') ? `${offset}px` : position.includes('center') ? '50%' : undefined,
+              right: position.includes('right') ? `${offset}px` : undefined,
+              transform: position.includes('center') ? 'translateX(-50%)' : undefined,
+            }}
+            {...props}
+          >
+            {children}
+          </div>
+        </Popover>
       </FABContextProvider>
     )
   }

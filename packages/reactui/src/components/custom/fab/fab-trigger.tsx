@@ -3,6 +3,7 @@
 import * as React from "react"
 import { cn } from "../../../utils/cn"
 import { useFABContext } from "./fab-context"
+import { PopoverTrigger } from "../../ui/popover"
 import { Button } from "../../ui/Button"
 import { cva, type VariantProps } from "class-variance-authority"
 import { Plus } from "lucide-react"
@@ -35,7 +36,7 @@ const fabTriggerVariants = cva(
     },
     defaultVariants: {
       variant: "primary",
-      size: "md",
+      size: "sm",
       shape: "circle",
     },
   }
@@ -44,11 +45,11 @@ const fabTriggerVariants = cva(
 export interface FABTriggerProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement>,
     VariantProps<typeof fabTriggerVariants> {
-  /** Icon name from lucide-react (e.g., "Plus", "X", "Menu") or custom React element. Defaults to "Plus" */
+  /** Icon name from lucide-react (e.g., "Plus", "X", "Menu") or custom React element */
   icon?: string | React.ReactNode
   /** Icon size class (e.g., "w-5 h-5") */
   iconSize?: string
-  /** Label text (for pill shape or aria-label) */
+  /** Label text - displays with icon or standalone based on shape */
   label?: string
   /** ARIA label for accessibility */
   ariaLabel?: string
@@ -113,7 +114,7 @@ export const FABTrigger = React.forwardRef<HTMLButtonElement, FABTriggerProps>(
     }, [icon])
 
     const iconElement = React.useMemo(() => {
-      if (!icon) return <Plus className={iconSize || "w-5 h-5"} />
+      if (!icon) return null
       if (typeof icon === "string") {
         return IconComponent ? <IconComponent className={iconSize || "w-5 h-5"} /> : <Plus className={iconSize || "w-5 h-5"} />
       }
@@ -128,51 +129,60 @@ export const FABTrigger = React.forwardRef<HTMLButtonElement, FABTriggerProps>(
     }, [disabled, onClick, toggle])
 
     const hasMenu = items && items.length > 0
+    const hasIcon = !!icon
+    const hasLabel = !!label
 
     return (
-      <Button
-        ref={ref}
-        type="button"
-        onClick={handleClick}
-        disabled={disabled}
-        className={cn(
-          fabTriggerVariants({ variant, size, shape }),
-          disabled && "opacity-50 cursor-not-allowed",
-          "focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary",
-          className
-        )}
-        aria-label={ariaLabel || label || "Floating action button"}
-        aria-expanded={hasMenu ? isOpen : undefined}
-        aria-haspopup={hasMenu ? "menu" : undefined}
-        aria-controls={hasMenu && isOpen ? "fab-menu" : undefined}
-        aria-disabled={disabled}
-        tabIndex={disabled ? -1 : 0}
-        {...props}
-      >
-        {/* Icon */}
-        {iconElement && (
-          <span
-            className={cn(
-              "transition-transform duration-300 will-change-transform",
-              rotateOnOpen && isOpen && `rotate-[${rotationAngle}deg]`
-            )}
-            style={{
-              transform: rotateOnOpen && isOpen ? `rotate(${rotationAngle}deg)` : undefined,
-            }}
-            aria-hidden="true"
-          >
-            {iconElement}
-          </span>
-        )}
+      <PopoverTrigger asChild>
+        <Button
+          ref={ref}
+          type="button"
+          onClick={handleClick}
+          disabled={disabled}
+          data-fab-button
+          className={cn(
+            fabTriggerVariants({ variant, size, shape }),
+            disabled && "opacity-50 cursor-not-allowed",
+            "focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary",
+            // Auto-adjust width for text content
+            hasLabel && !hasIcon && shape !== "pill" && "w-auto px-6",
+            hasLabel && hasIcon && shape !== "pill" && "w-auto px-4",
+            className
+          )}
+          aria-label={ariaLabel || label || "Floating action button"}
+          aria-expanded={hasMenu ? isOpen : undefined}
+          aria-haspopup={hasMenu ? "menu" : undefined}
+          aria-controls={hasMenu && isOpen ? "fab-menu" : undefined}
+          aria-disabled={disabled}
+          tabIndex={disabled ? -1 : 0}
+          {...props}
+        >
+          {/* Icon */}
+          {iconElement && (
+            <span
+              className={cn(
+                "transition-transform duration-300 will-change-transform",
+                rotateOnOpen && isOpen && `rotate-[${rotationAngle}deg]`,
+                hasLabel && "mr-2"
+              )}
+              style={{
+                transform: rotateOnOpen && isOpen ? `rotate(${rotationAngle}deg)` : undefined,
+              }}
+              aria-hidden="true"
+            >
+              {iconElement}
+            </span>
+          )}
 
-        {/* Label (for pill shape) */}
-        {label && shape === "pill" && (
-          <span className="ml-2 font-semibold">
-            {label}
-          </span>
-        )}
-        {children}
-      </Button>
+          {/* Label */}
+          {label && (
+            <span className="font-semibold whitespace-nowrap">
+              {label}
+            </span>
+          )}
+          {children}
+        </Button>
+      </PopoverTrigger>
     )
   }
 )
