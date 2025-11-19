@@ -27,7 +27,7 @@ import { defaultLightThemeStyles, defaultDarkThemeStyles } from '../../config/th
 import { generateThemeCode } from '../../utils/theme-style-generator'
 import { presets } from '../../utils/theme-presets'
 import { useSettings } from '../../hooks/useSettings'
-import { se } from 'date-fns/locale'
+import { getShadowMap } from '../../utils/shadows'
 
 type ThemeVariablesDialogProps = {
   lightTheme?: Partial<ThemeStyleProps>
@@ -67,7 +67,16 @@ const ThemeVariablesDialog = ({ lightTheme, darkTheme, trigger, activeTheme }: T
         }
       }
     });
-  }, [settings, themeCSS])
+
+    // Apply shadow variables using getShadowMap
+    const mergedStyles = mode === 'light' 
+      ? { ...defaultLightThemeStyles, ...styles } as ThemeStyleProps
+      : { ...defaultDarkThemeStyles, ...styles } as ThemeStyleProps;
+    const shadowMap = getShadowMap(mergedStyles, colorFormat);
+    Object.entries(shadowMap).forEach(([name, value]) => {
+      root.style.setProperty(`--${name}`, value);
+    });
+  }, [settings, themeCSS, colorFormat])
 
   // Check if the active theme exists in presets
   // const isPresetTheme = activeTheme ? activeTheme in presets : false

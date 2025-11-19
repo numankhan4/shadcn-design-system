@@ -109,26 +109,6 @@ export default function ThemeCustomizer() {
     }
   }, [open, settings]);
 
-  // Sync theme changes with Storybook global state
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    
-    const mode = settings?.mode === 'system' ? 'light' : settings?.mode || 'light';
-    const themeMode = mode as 'light' | 'dark';
-    const styles = settings?.theme?.styles?.[themeMode];
-
-    if (!styles) return;
-
-    // Send postMessage to update Storybook
-    window.postMessage({
-      type: 'THEME_CUSTOMIZER_CHANGE',
-      theme: mode,
-      styles: styles
-    }, '*');
-
-    console.log('📤 Sent theme change:', { theme: mode, styles });
-  }, [settings?.mode, settings?.theme?.styles]);
-
   return (
     <Sheet open={open} modal={false}>
       <SheetTrigger asChild onClick={() => setOpen(true)}>
