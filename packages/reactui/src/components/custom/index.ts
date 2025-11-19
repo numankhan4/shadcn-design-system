@@ -21,6 +21,7 @@ export type {
     MultiStepContentProps
 } from "./multi-step/multi-step-panel";
 
+export {Rating, RatingItem} from "./rating/rating";
 export {MultiStepFooter} from "./multi-step/multi-step-footer";
 export type {MultiStepFooterProps} from "./multi-step/multi-step-footer";
 
@@ -34,10 +35,10 @@ export type {StepConfig, StepState} from "./multi-step/multi-step-context";
 export {InlineEdit} from "./inline-edit/inline-edit";
 export type {InlineEditProps} from "./inline-edit/inline-edit";
 
-export { default as ReactPhoneNumberInput } from "./phone-input/phone-input";
-export type { PhoneNumberInputProps } from "./phone-input/phone-input";
-export { CountrySelect } from "./phone-input/phone-input";
-export { Flag } from "./phone-input/phone-input";
+export {default as ReactPhoneNumberInput} from "./phone-input/phone-input";
+export type {PhoneNumberInputProps} from "./phone-input/phone-input";
+export {CountrySelect} from "./phone-input/phone-input";
+export {Flag} from "./phone-input/phone-input";
 export * from "./signature";
 
 // Color Picker
@@ -45,3 +46,8 @@ export * from "./color-picker";
 export * from "./color-picker/color-picker-field";
 export * from "./confetti";
 export * from "./file-tree";
+
+// FAB (Floating Action Button)
+export { FABRoot, FABTrigger, FABMenu, FABItem, FABLabel, FABBadge, MemoizedFABItem } from "./fab";
+export type { FABRootProps, FABTriggerProps, FABMenuProps, FABItemProps, FABLabelProps, FABBadgeProps, FABPosition, FABSize, FABVariant, FABShape, FABMenuDirection, FABItemConfig } from "./fab";
+export { loadIcon, preloadIcons, clearIconCache, getIconCacheStats } from "./fab";

@@ -691,6 +691,351 @@ export const BadgeCombinations: Story = {
     }
 };
 
+// Badge Group - Feature announcement style badge
+export const BadgeGroup: Story = {
+    render: () => (
+        <div className="w-full p-6">
+            <div className="flex flex-col gap-6 w-full">
+                {/* Row 1: Primary */}
+                <div className="flex items-center justify-center gap-6">
+                    {/* Variant 1: 318px width, 28px height */}
+                    <div className="inline-flex items-center gap-2 rounded-sm bg-muted/50 px-2 py-1">
+                        <Badge className="bg-accent text-primary border-0 text-xs font-semibold px-3 py-1">
+                            New feature
+                        </Badge>
+                        <span className="font-medium text-sm text-theme-foreground">
+                            We've just released a new feature
+                        </span>
+                        <ArrowRightIcon className="w-4 h-4 text-theme-foreground" strokeWidth={1} />
+                    </div>
+
+                    {/* Variant 2: 352px width, 30px height */}
+                    <div className="inline-flex items-center gap-2 rounded-sm bg-muted/50 px-2 py-2">
+                        <Badge className="bg-accent text-primary border-0 text-xs font-semibold px-3 py-1">
+                            New feature
+                        </Badge>
+                        <span className="font-medium text-sm text-theme-foreground">
+                            We've just released a new feature
+                        </span>
+                        <ArrowRightIcon className="w-4 h-4 text-theme-foreground" strokeWidth={1} />
+                    </div>
+                </div>
+                <div className="flex items-center justify-center gap-6">
+                    {/* Variant 3: Badge with arrow inside, 312px width, 28px height */}
+                    <div className="inline-flex items-center gap-2 rounded-sm bg-muted/50 px-2 py-1">
+                        <span className="font-medium text-sm text-theme-foreground">
+                            We've just released a new feature
+                        </span>
+                        <Badge className="bg-accent text-primary border-0 text-sm font-semibold px-3 py-1 inline-flex items-center gap-1">
+                            New feature
+                            <ArrowRightIcon className="w-5 h-5 text-theme-foreground" strokeWidth={1} />
+                        </Badge>
+                    </div>
+
+                    {/* Variant 4: Badge with arrow inside, 348px width, 30px height */}
+                    <div className="inline-flex items-center gap-2 rounded-sm bg-muted/50 px-2 py-2">
+                        <span className="font-medium text-sm text-theme-foreground">
+                            We've just released a new feature
+                        </span>
+                        <Badge className="bg-accent text-primary border-0 text-sm font-semibold px-3 py-1 inline-flex items-center gap-1">
+                            New feature
+                            <ArrowRightIcon className="w-5 h-5 text-theme-foreground" strokeWidth={1} />
+                        </Badge>
+                    </div>
+                </div>
+
+                {/* Separator */}
+                <div className="w-full border-t border-border my-2"></div>
+
+                {/* Destructive Color Variants */}
+                <div className="flex items-center justify-center gap-6">
+                    <div className="inline-flex items-center gap-2 rounded-sm bg-destructive/20 px-2 py-1">
+                        <Badge className="bg-destructive/10 text-destructive border-0 text-xs px-3 py-1">
+                            New feature
+                        </Badge>
+                        <span className="font-medium text-sm text-foreground">
+                            We've just released a new feature
+                        </span>
+                        <ArrowRightIcon className="w-4 h-4 text-success-alt" strokeWidth={1} />
+                    </div>
+                    <div className="inline-flex items-center gap-2 rounded-sm bg-destructive/20 px-2 py-2">
+                        <Badge className="bg-destructive/10 text-destructive border-0 text-xs px-3 py-1">
+                            New feature
+                        </Badge>
+                        <span className="font-medium text-sm text-foreground">
+                            We've just released a new feature
+                        </span>
+                        <ArrowRightIcon className="w-4 h-4 text-success-alt" strokeWidth={1} />
+                    </div>
+                </div>
+                <div className="flex items-center justify-center gap-6">
+                    <div className="inline-flex items-center gap-2 rounded-sm bg-destructive/20 px-2 py-1">
+                        <span className="font-medium text-sm text-foreground">
+                            We've just released a new feature
+                        </span>
+                        <Badge className="bg-destructive/10 text-destructive border-0 text-xs px-3 py-1 inline-flex items-center gap-1">
+                            New feature
+                            <ArrowRightIcon className="w-5 h-5 text-destructive" strokeWidth={1} />
+                        </Badge>
+                    </div>
+                    <div className="inline-flex items-center gap-2 rounded-sm bg-destructive/20 px-2 py-2">
+                        <span className="font-medium text-sm text-foreground">
+                            We've just released a new feature
+                        </span>
+                        <Badge className="bg-destructive/10 text-destructive border-0 text-xs px-3 py-1 inline-flex items-center gap-1">
+                            New feature
+                            <ArrowRightIcon className="w-5 h-5 text-destructive" strokeWidth={1} />
+                        </Badge>
+                    </div>
+                </div>
+
+                {/* Separator */}
+                <div className="w-full border-t border-border my-2"></div>
+
+                {/* Secondary Color Variants */}
+                <div className="flex items-center justify-center gap-6">
+                    <div className="inline-flex items-center gap-2 rounded-sm bg-secondary px-2 py-1">
+                        <Badge className="bg-secondary text-secondary-alt border-0 text-xs px-3 py-1">
+                            New feature
+                        </Badge>
+                        <span className="font-medium text-sm text-foreground">
+                            We've just released a new feature
+                        </span>
+                        <ArrowRightIcon className="w-4 h-4 text-success-alt" strokeWidth={1} />
+                    </div>
+                    <div className="inline-flex items-center gap-2 rounded-sm bg-secondary px-2 py-2">
+                        <Badge className="bg-secondary text-secondary-alt border-0 text-xs px-3 py-1">
+                            New feature
+                        </Badge>
+                        <span className="font-medium text-sm text-foreground">
+                            We've just released a new feature
+                        </span>
+                        <ArrowRightIcon className="w-4 h-4 text-success-alt" strokeWidth={1} />
+                    </div>
+                </div>
+                <div className="flex items-center justify-center gap-6">
+                    <div className="inline-flex items-center gap-2 rounded-sm bg-secondary px-2 py-1">
+                        <span className="font-medium text-sm text-foreground">
+                            We've just released a new feature
+                        </span>
+                        <Badge className="bg-secondary text-secondary-alt border-0 text-xs px-3 py-1 inline-flex items-center gap-1">
+                            New feature
+                            <ArrowRightIcon className="w-5 h-5 text-secondary-alt" strokeWidth={1} />
+                        </Badge>
+                    </div>
+                    <div className="inline-flex items-center gap-2 rounded-sm bg-secondary px-2 py-2">
+                        <span className="font-medium text-sm text-foreground">
+                            We've just released a new feature
+                        </span>
+                        <Badge className="bg-secondary text-secondary-alt border-0 text-xs px-3 py-1 inline-flex items-center gap-1">
+                            New feature
+                            <ArrowRightIcon className="w-5 h-5 text-secondary-alt" strokeWidth={1} />
+                        </Badge>
+                    </div>
+                </div>
+
+                {/* Separator */}
+                <div className="w-full border-t border-border my-2"></div>
+
+                {/* Info Color Variants */}
+                <div className="flex items-center justify-center gap-6">
+                    <div className="inline-flex items-center gap-2 rounded-sm bg-info/20 px-2 py-1">
+                        <Badge className="bg-info/10 text-info-alt border-0 text-xs px-3 py-1">
+                            New feature
+                        </Badge>
+                        <span className="font-medium text-sm text-foreground">
+                            We've just released a new feature
+                        </span>
+                        <ArrowRightIcon className="w-4 h-4 warning-foreground" strokeWidth={1} />
+                    </div>
+                    <div className="inline-flex items-center gap-2 rounded-sm bg-info/20 px-2 py-2">
+                        <Badge className="bg-info/10 text-info-alt border-0 text-xs px-3 py-1">
+                            New feature
+                        </Badge>
+                        <span className="font-medium text-sm text-foreground">
+                            We've just released a new feature
+                        </span>
+                        <ArrowRightIcon className="w-4 h-4 warning-foreground" strokeWidth={1} />
+                    </div>
+                </div>
+                <div className="flex items-center justify-center gap-6">
+                    <div className="inline-flex items-center gap-2 rounded-sm bg-info/20 px-2 py-1">
+                        <span className="font-medium text-sm text-foreground">
+                            We've just released a new feature
+                        </span>
+                        <Badge className="bg-info/10 text-info-alt border-0 text-xs px-3 py-1 inline-flex items-center gap-1">
+                            New feature
+                            <ArrowRightIcon className="w-5 h-5 info-foreground" strokeWidth={1} />
+                        </Badge>
+                    </div>
+                    <div className="inline-flex items-center gap-2 rounded-sm bg-info/20 px-2 py-2">
+                        <span className="font-medium text-sm text-foreground">
+                            We've just released a new feature
+                        </span>
+                        <Badge className="bg-info/10 text-info-alt border-0 text-xs px-3 py-1 inline-flex items-center gap-1">
+                            New feature
+                            <ArrowRightIcon className="w-5 h-5 info-foreground" strokeWidth={1} />
+                        </Badge>
+                    </div>
+                </div>
+
+                {/* Separator */}
+                <div className="w-full border-t border-border my-2"></div>
+
+                {/* Success Color Variants */}
+                <div className="flex items-center justify-center gap-6">
+                    <div className="inline-flex items-center gap-2 rounded-sm bg-success/20 px-2 py-1">
+                        <Badge className="bg-success/10 text-success-alt border-0 text-xs px-3 py-1">
+                            New feature
+                        </Badge>
+                        <span className="font-medium text-sm text-foreground">
+                            We've just released a new feature
+                        </span>
+                        <ArrowRightIcon className="w-4 h-4 warning-foreground" strokeWidth={1} />
+                    </div>
+                    <div className="inline-flex items-center gap-2 rounded-sm bg-success/20 px-2 py-2">
+                        <Badge className="bg-success/10 text-success-alt border-0 text-xs px-3 py-1">
+                            New feature
+                        </Badge>
+                        <span className="font-medium text-sm text-foreground">
+                            We've just released a new feature
+                        </span>
+                        <ArrowRightIcon className="w-4 h-4 warning-foreground" strokeWidth={1} />
+                    </div>
+                </div>
+                <div className="flex items-center justify-center gap-6">
+                    <div className="inline-flex items-center gap-2 rounded-sm bg-success/20 px-2 py-1">
+                        <span className="font-medium text-sm text-foreground">
+                            We've just released a new feature
+                        </span>
+                        <Badge className="bg-success/10 text-success-alt border-0 text-xs px-3 py-1 inline-flex items-center gap-1">
+                            New feature
+                            <ArrowRightIcon className="w-5 h-5 text-foreground" strokeWidth={1} />
+                        </Badge>
+                    </div>
+                    <div className="inline-flex items-center gap-2 rounded-sm bg-success/20 px-2 py-2">
+                        <span className="font-medium text-sm text-foreground">
+                            We've just released a new feature
+                        </span>
+                        <Badge className="bg-success/10 text-success-alt border-0 text-xs px-3 py-1 inline-flex items-center gap-1">
+                            New feature
+                            <ArrowRightIcon className="w-5 h-5 text-foreground" strokeWidth={1} />
+                        </Badge>
+                    </div>
+                </div>
+
+                {/* Separator */}
+                <div className="w-full border-t border-border my-2"></div>
+
+                {/* Warning Color Variants */}
+                <div className="flex items-center justify-center gap-6">
+                    <div className="inline-flex items-center gap-2 rounded-sm bg-warning/10 px-2 py-1">
+                        <Badge className="bg-warning/10 text-warning-alt border-0 text-xs px-3 py-1">
+                            New feature
+                        </Badge>
+                        <span className="font-medium text-sm text-foreground">
+                            We've just released a new feature
+                        </span>
+                        <ArrowRightIcon className="w-4 h-4 text-foreground" strokeWidth={1} />
+                    </div>
+                    <div className="inline-flex items-center gap-2 rounded-sm bg-warning/10 px-2 py-2">
+                        <Badge className="bg-warning/10 text-warning-alt border-0 text-xs px-3 py-1">
+                            New feature
+                        </Badge>
+                        <span className="font-medium text-sm text-foreground">
+                            We've just released a new feature
+                        </span>
+                        <ArrowRightIcon className="w-4 h-4 text-foreground" strokeWidth={1} />
+                    </div>
+                </div>
+                <div className="flex items-center justify-center gap-6">
+                    <div className="inline-flex items-center gap-2 rounded-sm bg-warning/10 px-2 py-1">
+                        <span className="font-medium text-sm text-foreground">
+                            We've just released a new feature
+                        </span>
+                        <Badge className="bg-warning/10 text-warning-alt border-0 text-xs px-3 py-1 inline-flex items-center gap-1">
+                            New feature
+                            <ArrowRightIcon className="w-5 h-5 warning-foreground" strokeWidth={1} />
+                        </Badge>
+                    </div>
+                    <div className="inline-flex items-center gap-2 rounded-sm bg-warning/10 px-2 py-2">
+                        <span className="font-medium text-sm text-foreground">
+                            We've just released a new feature
+                        </span>
+                        <Badge className="bg-warning/10 text-warning-alt border-0 text-xs px-3 py-1 inline-flex items-center gap-1">
+                            New feature
+                            <ArrowRightIcon className="w-5 h-5 warning-foreground" strokeWidth={1} />
+                        </Badge>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    ),
+    parameters: {
+        layout: 'fullscreen',
+        docs: {
+            description: {
+                story: 'Feature announcement badge group in 4 variants: two with external arrow (318x28px and 352x30px), and two with arrow inside the badge (312x28px and 348x30px).'
+            },
+            source: {
+                code: `import { Badge } from "../../../components/ui/badge";
+import { ArrowRightIcon } from "@c4/shad-icons";
+
+export default function BadgeGroupDemo() {
+    return (
+        <>
+            {/* Variant 1: External arrow, 318x28px */}
+            <div className="inline-flex items-center gap-2 rounded-sm bg-muted/50 px-2 py-1">
+                <Badge className="bg-accent text-primary border-0 text-xs font-semibold px-3 py-1">
+                    New feature
+                </Badge>
+                <span className="font-medium text-sm text-theme-foreground">
+                    We've just released a new feature
+                </span>
+                <ArrowRightIcon className="w-4 h-4 text-theme-foreground" strokeWidth={1} />
+            </div>
+
+            {/* Variant 2: External arrow, 352x30px */}
+            <div className="inline-flex items-center gap-2 rounded-sm bg-muted/50 px-2 py-2">
+                <Badge className="bg-accent text-primary border-0 text-xs font-semibold px-3 py-1">
+                    New feature
+                </Badge>
+                <span className="font-medium text-sm text-theme-foreground">
+                    We've just released a new feature
+                </span>
+                <ArrowRightIcon className="w-4 h-4 text-theme-foreground" strokeWidth={1} />
+            </div>
+
+            {/* Variant 3: Arrow inside badge, 312x28px */}
+            <div className="inline-flex items-center gap-2 rounded-sm bg-muted/50 px-2 py-1">
+                <span className="font-medium text-sm text-theme-foreground">
+                    We've just released a new feature
+                </span>
+                <Badge className="bg-accent text-primary border-0 text-sm font-semibold px-3 py-1 inline-flex items-center gap-1">
+                    New feature
+                    <ArrowRightIcon className="w-4 h-4 text-theme-foreground" strokeWidth={1} />
+                </Badge>
+            </div>
+
+            {/* Variant 4: Arrow inside badge, 348x30px */}
+            <div className="inline-flex items-center gap-2 rounded-sm bg-muted/50 px-2 py-2">
+                <span className="font-medium text-sm text-theme-foreground">
+                    We've just released a new feature
+                </span>
+                <Badge className="bg-accent text-primary border-0 text-sm font-semibold px-3 py-1 inline-flex items-center gap-1">
+                    New feature
+                    <ArrowRightIcon className="w-4 h-4 text-theme-foreground" strokeWidth={1} />
+                </Badge>
+            </div>
+        </>
+    );
+}`,
+            },
+        }
+    }
+};
+
 // Custom styled badges - FIXED: Synchronized CAPS badge font weight
 export const CustomStyles: Story = {
     render: () => (

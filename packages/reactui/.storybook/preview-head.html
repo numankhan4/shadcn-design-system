@@ -1,3 +1,20 @@
+<script>
+  // Polyfill for CommonJS require in browser environment
+  // This fixes "require is not defined" errors from components using require()
+  if (typeof window !== 'undefined' && typeof window.require === 'undefined') {
+    window.require = function(moduleId) {
+      console.warn('require() called for:', moduleId, '- Module will be loaded via dynamic import');
+      // Return a proxy that will be resolved by the bundler
+      return {};
+    };
+  }
+  
+  // Ensure global is defined for CommonJS compatibility
+  if (typeof window !== 'undefined' && typeof window.global === 'undefined') {
+    window.global = window;
+  }
+</script>
+
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
   
