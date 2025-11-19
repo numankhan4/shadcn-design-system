@@ -1,9 +1,9 @@
 {
   "basic": 54,
   "extended": 8,
-  "custom": 7,
-  "hooks": 8,
+  "custom": 8,
+  "hooks": 4,
   "totalComponents": 62,
-  "totalAll": 77,
-  "generatedAt": "2025-11-18T10:42:33.366Z"
+  "totalAll": 74,
+  "generatedAt": "2025-11-18T12:36:15.250Z"
 }
