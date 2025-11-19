@@ -3,8 +3,6 @@ import * as React from "react"
 import { InlineEdit } from "../../../components/custom/inline-edit/inline-edit"
 import { Input } from "../../../components/ui/Input"
 import { Textarea } from "../../../components/ui/textarea"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../../../components/ui/select"
-import { Badge } from "../../../components/ui/badge"
 import { cn } from "../../../utils/cn"
 
 // Helper component for InlineEditableTextfield (without action buttons)
