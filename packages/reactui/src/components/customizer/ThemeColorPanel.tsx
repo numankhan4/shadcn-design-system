@@ -3,7 +3,7 @@ import { useState, useEffect, useCallback } from 'react'
 import type { InputHTMLAttributes } from 'react'
 
 // Type Imports
-import type { ThemePreset, ThemeStyleProps } from '../../types/theme'
+import type { ThemePreset, ThemeStyleProps } from '@c4/design-tokens/theme'
 
 // Component Imports
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '../index'

@@ -6,7 +6,7 @@ import type { MouseEvent } from 'react'
 import { Hand, Trash2 } from '@c4/shad-icons'
 
 // Type Imports
-import type { ThemePreset, ThemeStyleProps } from '../../types/theme'
+import type { ThemePreset, ThemeStyleProps } from '@c4/design-tokens/theme'
 
 // Component Imports
 import {

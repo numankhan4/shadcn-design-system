@@ -1,6 +1,7 @@
 import './globals.css';
 import { MainNavigation } from './ui';
 import { ThemeProviderClient } from './ui/ThemeProviderClient';
+import { SettingsProvider } from '@c4/reactui';
 
 export const metadata = {
   title: 'C4 Design System Demo',
@@ -20,12 +21,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
       </head>
       <body className="bg-gray-50 dark:bg-gray-950 min-h-screen">
-        <ThemeProviderClient>
-          <MainNavigation />
-          <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-            {children}
-          </main>
-        </ThemeProviderClient>
+        <SettingsProvider>
+          <ThemeProviderClient>
+            <MainNavigation />
+            <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+              {children}
+            </main>
+          </ThemeProviderClient>
+        </SettingsProvider>
       </body>
     </html>
   );

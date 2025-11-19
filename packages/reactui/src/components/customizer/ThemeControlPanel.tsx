@@ -7,7 +7,8 @@ import { useTheme } from 'next-themes'
 import { Copy, RotateCcw, Sun, Moon } from '@c4/shad-icons'
 
 // Type Imports
-import type { ThemeStyleProps } from '../../types/theme'
+import type { ThemeStyleProps } from '@c4/design-tokens/theme'
+
 
 // Component Imports
 import ShadowControl from './ShadowControl'

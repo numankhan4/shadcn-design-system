@@ -2,7 +2,7 @@
 
 import {useState} from 'react';
 import Link from 'next/link';
-import {Badge, ThemeSwitcher} from '@c4/reactui';
+import {Badge, ThemeSwitcher,ThemeCustomizer} from '@c4/reactui';
 import {NavigationLink} from './Layout';
 import {mainNavigation, type NavItem} from '@/app/utils/navigation';
 
@@ -54,6 +54,7 @@ export function MainNavigation() {
                     {/* Theme Switcher & Mobile Menu Button */}
                     <div className="flex items-center gap-2">
                         <ThemeSwitcher/>
+                        <ThemeCustomizer/>
 
                         <button
                             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}

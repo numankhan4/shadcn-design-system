@@ -5,7 +5,7 @@ import { useMemo, useCallback, useState } from 'react'
 import { Dices, FileCode } from '@c4/shad-icons'
 
 // Type Imports
-import type { ThemePreset, ThemeStyleProps } from '../../types/theme'
+import type { ThemePreset, ThemeStyleProps } from '@c4/design-tokens/theme'
 
 // Component Imports
 import {

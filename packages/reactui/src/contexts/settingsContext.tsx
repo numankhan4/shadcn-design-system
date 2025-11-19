@@ -5,7 +5,7 @@ import { createContext } from 'react'
 import type { ReactNode } from 'react'
 
 // Type Imports
-import type { ThemePreset } from '../types/theme'
+import type { ThemePreset } from '@c4/design-tokens/theme'
 
 // Config Imports
 import { defaultThemeState } from '../config/theme'
