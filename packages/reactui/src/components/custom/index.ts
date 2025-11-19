@@ -41,6 +41,16 @@ export {CountrySelect} from "./phone-input/phone-input";
 export {Flag} from "./phone-input/phone-input";
 export * from "./signature";
 
+// Payment Card
+export {PaymentCard} from "./payment-card";
+export type {
+    PaymentCardProps,
+    PaymentCardVariant,
+    PaymentCardSize,
+    PaymentCardMaskType,
+    PaymentCardStatus
+} from "./payment-card";
+
 // Color Picker
 export * from "./color-picker";
 export * from "./color-picker/color-picker-field";
