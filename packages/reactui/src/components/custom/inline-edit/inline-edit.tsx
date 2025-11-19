@@ -121,6 +121,22 @@ export interface InlineEditProps
   startWithEditViewOpen?: boolean
   /** Disable automatic focus/select when entering edit mode */
   autoFocusOnEdit?: boolean
+  /** Custom label for the save button */
+  saveButtonLabel?: React.ReactNode
+  /** Custom label for the cancel button */
+  cancelButtonLabel?: React.ReactNode
+  /** Extra class names for the save button */
+  saveButtonClassName?: string
+  /** Extra class names for the cancel button */
+  cancelButtonClassName?: string
+  /** Props spread onto the save button */
+  saveButtonProps?: React.ButtonHTMLAttributes<HTMLButtonElement>
+  /** Props spread onto the cancel button */
+  cancelButtonProps?: React.ButtonHTMLAttributes<HTMLButtonElement>
+  /** Size for save button (independent of field size) */
+  saveButtonSize?: "sm" | "md" | "lg"
+  /** Size for cancel button (independent of field size) */
+  cancelButtonSize?: "sm" | "md" | "lg"
 }
 
 export const InlineEdit = React.forwardRef<HTMLDivElement, InlineEditProps>(
@@ -154,6 +170,14 @@ export const InlineEdit = React.forwardRef<HTMLDivElement, InlineEditProps>(
       startWithEditViewOpen,
       preventScrollOnFocus = false,
       autoFocusOnEdit = true,
+      saveButtonLabel,
+      cancelButtonLabel,
+      saveButtonClassName,
+      cancelButtonClassName,
+      saveButtonProps,
+      cancelButtonProps,
+      saveButtonSize = "md",
+      cancelButtonSize = "md",
       ...props
     },
     ref
@@ -367,13 +391,22 @@ export const InlineEdit = React.forwardRef<HTMLDivElement, InlineEditProps>(
 
     // Tailwind v4 compliant action bar styles
     const buttonBase = "inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive rounded-xl"
+    const actionSizeMap: Record<"sm"|"md"|"lg", string> = {
+      sm: "px-3 py-1 text-xs",
+      md: "px-4 py-2 text-sm",
+      lg: "px-5 py-3 text-base",
+    }
     const cancelClasses = cn(
       buttonBase,
-      "border bg-background shadow-xs hover:bg-accent hover:text-accent-foreground dark:bg-input/30 dark:border-input dark:hover:bg-input/50 py-2 px-4"
+      "border bg-background shadow-xs hover:bg-accent hover:text-accent-foreground dark:bg-input/30 dark:border-input dark:hover:bg-input/50",
+      actionSizeMap[cancelButtonSize],
+      cancelButtonClassName
     )
     const saveClasses = cn(
       buttonBase,
-      "bg-primary text-primary-foreground hover:bg-primary/90 py-2 px-4"
+      "bg-primary text-primary-foreground hover:bg-primary/90",
+      actionSizeMap[saveButtonSize],
+      saveButtonClassName
     )
 
     const iconButtonBase = cn(
@@ -434,8 +467,9 @@ export const InlineEdit = React.forwardRef<HTMLDivElement, InlineEditProps>(
                 aria-label="Cancel editing"
                 aria-disabled={loading}
                 className={cancelClasses}
+                {...cancelButtonProps}
               >
-                Cancel
+                {cancelButtonLabel ?? "Cancel"}
               </button>
               <button
                 type="button"
@@ -444,8 +478,9 @@ export const InlineEdit = React.forwardRef<HTMLDivElement, InlineEditProps>(
                 aria-label="Save changes"
                 aria-disabled={loading}
                 className={saveClasses}
+                {...saveButtonProps}
               >
-                Save
+                {saveButtonLabel ?? "Save"}
               </button>
             </>
           )}
