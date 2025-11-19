@@ -32,7 +32,8 @@
     /* font-size: 16px !important; */
   }
   /* Hide default component icons */
-  [data-nodetype="component"] svg[type="component"] {
+  [data-nodetype="component"] svg[type="component"] ,
+  [data-nodetype="group"] svg[type="group"] {
     display: none !important;
   }
 
@@ -235,6 +236,42 @@
 
   [data-item-id*="label"] button > div:first-child::after {
     content: '🏷️';
+  }
+
+  [data-item-id*="fab"] button > div:first-child::after {
+    content: '🎯';
+  }
+
+  [data-item-id*="signature"] button > div:first-child::after {
+    content: '✍️';
+  }
+
+  [data-item-id*="confetti"] button > div:first-child::after {
+    content: '🎉';
+  }
+
+  [data-item-id*="color-picker"] button > div:first-child::after,
+  [data-item-id*="colorpicker"] button > div:first-child::after {
+    content: '🎨';
+  }
+
+  [data-item-id*="phone"] button > div:first-child::after {
+    content: '📞';
+  }
+
+  [data-item-id*="multistep"] button > div:first-child::after,
+  [data-item-id*="multi-step"] button > div:first-child::after {
+    content: '🪜';
+  }
+
+  [data-item-id*="inline-edit"] button > div:first-child::after,
+  [data-item-id*="inlineedit"] button > div:first-child::after {
+    content: '✏️';
+  }
+
+  [data-item-id*="file-tree"] button > div:first-child::after,
+  [data-item-id*="filetree"] button > div:first-child::after {
+    content: '🌳';
   }
 
   /* Theme-aware background colors for Storybook UI */
