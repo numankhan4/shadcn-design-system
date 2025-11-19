@@ -68,3 +68,6 @@ export * from './theme/ThemeSwitcher';
 
 // Custom Components
 export * from './custom';
+
+// Theme Customizer
+export { default as ThemeCustomizer } from './customizer';
