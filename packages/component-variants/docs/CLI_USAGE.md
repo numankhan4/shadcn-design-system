@@ -198,6 +198,23 @@ To improve the CLI tool:
 3. Update templates based on new patterns
 4. Add more validation and error handling
 
+## example prompt to update the component:
+Please update the Label Pro component with the following enhancements:
+
+- Required Indicator (*) Support
+- Add configurable support for one or more * symbols.
+- The * should be fully configurable (count, color, position).
+- Alignment & Spacing
+- Allow adjusting the gap between the label text and the required indicator.
+- Provide alignment options so the * can be placed at the start or end of the label.
+- Ensure all spacing and alignment follow TailwindCSS and shadcn/ui principles.
+- Styling Options
+- Allow customizing the color of the required indicator.
+- Code Cleanup
+- Remove any unnecessary code.
+- Maintain full compatibility with the base shadcn Label component, since this component extends it.
+- Future-Proofing
+- While we may add more features later, the current requirement is only to support the enhanced * required indicator.
 ---
 
 > 💡 **Tip**: The CLI is designed to get you started quickly. The generated templates are starting points that should be customized for your specific component needs.
