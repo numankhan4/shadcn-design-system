@@ -19,65 +19,65 @@ interface ShadowTokenInfo {
 const singleTokens: ShadowTokenInfo[] = [
     {
         name: "--shadow-2xs",
-        value: "0 1px 0 0 oklch(0% 0 0 / 0.051)",
+        value: "0 1px 0 0 oklch(42.992% 0.23059 265.610 / 0.051)",
         usage: "Micro elevation; subtle separation for dividers, input inset backgrounds."
     },
     {
         name: "--shadow-xs",
-        value: "0 1px 2px 0 oklch(0% 0 0 / 0.051)",
+        value: "0 1px 2px 0 oklch(42.992% 0.23059 265.610 / 0.051)",
         usage: "Tiny cards, chips, tags; slight lift without strong blur."
     },
     {
         name: "--shadow-sm-1",
-        value: "0 1px 3px 0 oklch(0% 0 0 / 0.102)",
+        value: "0 1px 3px 0 oklch(42.992% 0.23059 265.610 / 0.102)",
         usage: "Lower layer for small elevation (layer 1).",
         layer: 1
     },
     {
         name: "--shadow-sm-2",
-        value: "0 1px 2px -1px oklch(0% 0 0 / 0.102)",
+        value: "0 1px 2px -1px oklch(42.992% 0.23059 265.610 / 0.102)",
         usage: "Upper tightening layer for small elevation (layer 2).",
         layer: 2
     },
     {
         name: "--shadow-md-1",
-        value: "0 4px 6px -1px oklch(0% 0 0 / 0.102)",
+        value: "0 4px 6px -1px oklch(42.992% 0.23059 265.610 / 0.102)",
         usage: "Base spread for medium cards / popovers (layer 1).",
         layer: 1
     },
     {
         name: "--shadow-md-2",
-        value: "0 2px 4px -2px oklch(0% 0 0 / 0.102)",
+        value: "0 2px 4px -2px oklch(42.992% 0.23059 265.610 / 0.102)",
         usage: "Detail sharpening layer for medium elevation (layer 2).",
         layer: 2
     },
     {
         name: "--shadow-lg-1",
-        value: "0 10px 15px -3px oklch(0% 0 0 / 0.102)",
+        value: "0 10px 15px -3px oklch(42.992% 0.23059 265.610 / 0.102)",
         usage: "Wide soft layer for large surfaces / modals (layer 1).",
         layer: 1
     },
     {
         name: "--shadow-lg-2",
-        value: "0 4px 6px -4px oklch(0% 0 0 / 0.102)",
+        value: "0 4px 6px -4px oklch(42.992% 0.23059 265.610 / 0.102)",
         usage: "Crisp inner layer improving perceived edge (layer 2).",
         layer: 2
     },
     {
         name: "--shadow-xl-1",
-        value: "0 20px 25px -5px oklch(0% 0 0 / 0.102)",
+        value: "0 20px 25px -5px oklch(42.992% 0.23059 265.610 / 0.102)",
         usage: "Expansive layer for high elevation (dropdown stacks, panels).",
         layer: 1
     },
     {
         name: "--shadow-xl-2",
-        value: "0 8px 10px -6px oklch(0% 0 0 / 0.102)",
+        value: "0 8px 10px -6px oklch(42.992% 0.23059 265.610 / 0.102)",
         usage: "Refinement layer for XL elevation (layer 2).",
         layer: 2
     },
     {
         name: "--shadow-2xl",
-        value: "0 25px 50px -12px oklch(0% 0 0 / 0.251)",
+        value: "0 25px 50px -12px oklch(42.992% 0.23059 265.610 / 0.102)",
         usage: "Maximum depth / emphasis (interstitial modals, overlays)."
     },
     // Placeholder / neutral tokens (could represent 'no shadow' or ring layering states)
@@ -212,7 +212,7 @@ const TokenCard: React.FC<{ token: ShadowTokenInfo }> = ({ token }) => (
         style={{
             boxShadow: token.name.startsWith("--shadow-") ? `var(${token.name})` : undefined,
             background: 'var(--primary-alt)',
-            borderColor: 'var(--primary)',
+            borderColor: 'var(--custom-border-alt)',
             color: 'var(--popover-foreground)'
         }}
     >
@@ -233,7 +233,7 @@ const CompositeCard: React.FC<{ group: { id: string; label: string; layers: stri
         style={{
             boxShadow: group.layers.join(", "),
             background: 'var(--primary-alt)',
-            borderColor: 'var(--primary)',
+            borderColor: 'var(--custom-border-alt)',
             color: 'var(--popover-foreground)'
         }}
     >
@@ -282,7 +282,7 @@ export const ShadowShowcase: Story = {
                                 style={{
                                     boxShadow: item.value,
                                     background: 'var(--primary-alt)',
-                                    borderColor: 'var(--primary)',
+                                    borderColor: 'var(--custom-border-alt)',
                                     color: 'var(--popover-foreground)'
                                 }}
                             >
@@ -298,7 +298,7 @@ export const ShadowShowcase: Story = {
                 <pre className="p-4 rounded-md text-[12px] overflow-auto font-mono" style={{
                     background: 'var(--primary-alt)',
                     color: 'var(--popover-foreground)',
-                    border: '1px solid var(--primary)',
+                    border: '1px solid var(--custom-border-alt)',
                     boxShadow: 'var(--shadow-sm-1), var(--shadow-sm-2)'
                 }}><code>{`/* Composite medium elevation */
 .card-medium {
