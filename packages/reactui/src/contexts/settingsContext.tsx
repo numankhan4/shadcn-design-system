@@ -90,7 +90,8 @@ export const SettingsProvider = (props: Props) => {
   // Combined settings state
   const settings: Settings = {
     ...modeCookie,
-    ...themeSettings
+    ...themeSettings,
+    mode: mode ?? 'light'
   }
 
   const updateSettings = (newSettings: Partial<Settings>) => {
