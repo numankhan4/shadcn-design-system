@@ -5,11 +5,11 @@ import * as FABStories from '../../../stories/Components/Custom/fab.stories';
 
 # FAB Component (Floating Action Button)
 
-A production-ready, highly accessible Floating Action Button (FAB) component built with React and TypeScript. Features composable architecture, badge notifications, expandable menus, lifecycle events, and world-class performance optimizations.
+A production-ready, highly accessible Floating Action Button (FAB) component built with React and TypeScript. Features composable architecture, badge notifications, expandable menus with smart positioning using Shadcn Popover, lifecycle events, and world-class performance optimizations.
 
 ## Overview
 
-The FAB component uses a **composable Lego-block architecture**, allowing you to build exactly what you need by combining smaller, focused components.
+The FAB component uses a **composable Lego-block architecture** with **Shadcn Popover integration** for intelligent menu positioning and collision detection, allowing you to build exactly what you need by combining smaller, focused components.
 
 ### Key Features
 
@@ -18,6 +18,8 @@ The FAB component uses a **composable Lego-block architecture**, allowing you to
 - ✅ **7 Color Variants**: primary, secondary, success, warning, destructive, outline, ghost
 - ✅ **3 Shape Options**: circle, square, pill
 - ✅ **4 Menu Directions**: up, down, left, right
+- ✅ **Smart Menu Positioning**: Powered by Shadcn Popover with automatic collision detection
+- ✅ **Collision Handling**: Menu adapts position based on available viewport space
 - ✅ **Badge Notifications**: Customizable count badges
 - ✅ **Expandable Menus**: Multi-item action menus with labels
 - ✅ **Full Accessibility**: WCAG 2.1 Level AA compliant
@@ -188,25 +190,52 @@ const [isOpen, setIsOpen] = useState(false)
 
 ### Menu Configuration
 
-Control menu behavior and appearance.
+Control menu behavior, appearance, and positioning with Popover props.
 
 **Props:**
 - `menuDirection`: `"up" | "down" | "left" | "right"` (default: `"up"`)
 - `closeOnItemClick`: `boolean` - Auto-close after item click (default: `true`)
-- `closeOnOutsideClick`: `boolean` - Close when clicking outside (default: `true`)
-- `closeOnEscape`: `boolean` - Close on Escape key (default: `true`)
+
+**Popover Positioning Props (via FABMenu):**
+- `side`: `"top" | "right" | "bottom" | "left"` - Override automatic side detection
+- `align`: `"start" | "center" | "end"` - Alignment along the side (default: `"center"`)
+- `sideOffset`: `number` - Distance from trigger in pixels (default: `4`)
+- `alignOffset`: `number` - Offset along alignment axis
+- `collisionPadding`: `number` - Padding from viewport edges (default: `16`)
+- `avoidCollisions`: `boolean` - Enable collision detection (default: `true`)
+- `sticky`: `"partial" | "always"` - Stick to edges behavior (default: `"partial"`)
+- `hideWhenDetached`: `boolean` - Hide when trigger obscured (default: `false`)
 
 **Example:**
 ```tsx
 <FABRoot 
   menuDirection="left"
   closeOnItemClick={false}
-  closeOnEscape={true}
 >
   <FABTrigger icon="Menu" />
-  <FABMenu>
+  <FABMenu
+    side="left"
+    align="end"
+    sideOffset={8}
+    collisionPadding={20}
+  >
     <FABItem id="option1" label="Option 1" icon="Star" />
     <FABItem id="option2" label="Option 2" icon="Heart" />
+  </FABMenu>
+</FABRoot>
+```
+
+**Smart Collision Detection:**
+
+The menu automatically repositions when near screen edges. Try placing the FAB in different corners to see it adapt!
+
+```tsx
+// FAB in bottom-right corner with menu going up
+<FABRoot position="bottom-right" menuDirection="up">
+  <FABTrigger icon="Plus" />
+  <FABMenu collisionPadding={16}>
+    {/* Menu automatically stays within viewport */}
+    <FABItem id="1" label="Action 1" />
   </FABMenu>
 </FABRoot>
 ```
@@ -581,34 +610,81 @@ Notification badge for the trigger button. **All badge props are now passed dire
 
 ## FABMenu
 
-Container for menu items with animations.
+Container for menu items with Popover-based positioning and collision detection.
 
 **Props:**
-- `animation`: `"scale" | "slide" | "fade"` - Animation type (default: "scale")
-- `stagger`: `boolean` - Stagger item animations (default: `true`)
-- `staggerDelay`: `number` - Delay between items in ms (default: 50)
+- `gap`: `number | string` - Gap between items (default: "0.75rem")
+- `padding`: `number | string` - Container padding
+- `autoFocus`: `boolean` - Auto-focus first item (default: `true`)
+- `loop`: `boolean` - Loop keyboard navigation (default: `true`)
 - `className`: Additional CSS classes
 
-**Animation Types:**
-- **scale**: Items scale up from 0
-- **slide**: Items slide in from trigger position
-- **fade**: Items fade in with opacity
+**Popover Positioning Props:**
+- `side`: `"top" | "right" | "bottom" | "left"` - Popover side (auto-detected from menuDirection)
+- `align`: `"start" | "center" | "end"` - Alignment (default: `"center"`)
+- `sideOffset`: `number` - Distance from trigger (default: `4`)
+- `alignOffset`: `number` - Offset along alignment axis
+- `collisionPadding`: `number` - Viewport edge padding (default: `16`)
+- `avoidCollisions`: `boolean` - Enable collision detection (default: `true`)
+- `collisionBoundary`: `Element | Element[]` - Custom boundary elements
+- `sticky`: `"partial" | "always"` - Edge sticking (default: `"partial"`)
+- `hideWhenDetached`: `boolean` - Hide when trigger obscured (default: `false`)
+
+**Callbacks:**
+- `onOpen`: `() => void` - Menu opened
+- `onClose`: `() => void` - Menu closed
+- `onItemFocus`: `(index: number) => void` - Item focused
+- `onItemActivate`: `(index: number) => void` - Item activated
 
 **Features:**
-- ✅ Smooth 60fps animations
-- ✅ Staggered item appearance
-- ✅ Direction-aware positioning
-- ✅ Keyboard navigation (Arrow keys, Tab, Escape)
-- ✅ Focus management
+- ✅ **Smart Positioning**: Automatic collision detection via Shadcn Popover
+- ✅ **Direction-Aware**: Adapts to available viewport space
+- ✅ **Smooth Animations**: Built-in Popover fade/zoom/slide animations
+- ✅ **Keyboard Navigation**: Arrow keys, Tab, Escape support
+- ✅ **Focus Management**: Automatic focus handling
 
-**Example:**
+**Example - Basic:**
 ```tsx
-<FABMenu animation="slide" stagger={true} staggerDelay={75}>
+<FABMenu gap="1rem">
   <FABItem id="edit" label="Edit" icon="Edit" />
   <FABItem id="share" label="Share" icon="Share2" />
   <FABItem id="delete" label="Delete" icon="Trash" />
 </FABMenu>
 ```
+
+**Example - Custom Positioning:**
+```tsx
+<FABMenu 
+  side="left"
+  align="start"
+  sideOffset={12}
+  collisionPadding={24}
+  sticky="always"
+>
+  <FABItem id="action1" label="Action 1" icon="Star" />
+  <FABItem id="action2" label="Action 2" icon="Heart" />
+</FABMenu>
+```
+
+**Example - Custom Boundary:**
+```tsx
+const containerRef = useRef(null)
+
+<div ref={containerRef}>
+  <FABMenu collisionBoundary={containerRef.current}>
+    {/* Menu stays within container bounds */}
+    <FABItem id="item1" label="Item 1" />
+  </FABMenu>
+</div>
+```
+
+**Deprecated Animation Props:**
+
+The following props are deprecated as animations are now handled by Popover:
+- ~~`animation`~~ - Use Popover's built-in animations
+- ~~`duration`~~ - Use Popover's built-in animations  
+- ~~`staggerDelay`~~ - Use Popover's built-in animations
+- ~~`timingFunction`~~ - Use Popover's built-in animations
 
 ---
 
@@ -1096,12 +1172,13 @@ A: Use `onBeforeClose` and return `false`:
 ```
 
 **Q: Can I use custom animations?**  
-A: Yes, apply custom CSS classes to FABMenu:
-```tsx
-<FABMenu className="custom-animation">
-  ...
-</FABMenu>
-```
+A: The menu now uses Popover's built-in animations (fade + zoom + directional slide). Custom animation props (animation, duration, staggerDelay, timingFunction) are deprecated. The Popover animations are smooth and direction-aware based on available space.
+
+**Q: How do I control animation speed?**  
+A: Popover animations are optimized and cannot be customized. They provide consistent 200-300ms transitions that work well across all use cases.
+
+**Q: Why were custom animations removed?**  
+A: We integrated Shadcn Popover for better positioning and collision detection. Popover provides built-in, performant animations that are direction-aware and work seamlessly with the smart positioning system.
 
 **Q: How do I handle mobile vs desktop?**  
 A: Use responsive props or CSS:
@@ -1319,7 +1396,18 @@ Try all features in the interactive playground:
 
 ## Changelog
 
-### v1.0.0 (Latest)
+### v2.0.0 (Latest)
+- ✨ **Breaking**: Integrated Shadcn Popover for smart menu positioning
+- ✨ Added automatic collision detection and adaptive positioning
+- ✨ Added full Popover positioning props (side, align, sideOffset, collisionPadding, etc.)
+- ⚠️ **Deprecated**: Custom animation props (animation, duration, staggerDelay, timingFunction) - now uses Popover's built-in animations
+- ⚠️ **Removed**: `closeOnOutsideClick` and `closeOnEscape` props - handled automatically by Popover
+- 🐛 Fixed menu positioning issues when FAB is near screen edges
+- 🐛 Fixed menu offset from trigger button
+- ✅ Menu now centers items properly with trigger
+- ✅ Improved accessibility with Popover's native focus management
+
+### v1.0.0
 - ✨ Initial release
 - ✅ Phase 1: Full accessibility (WCAG 2.1 AA)
 - ✅ Phase 2: Lifecycle events with async support

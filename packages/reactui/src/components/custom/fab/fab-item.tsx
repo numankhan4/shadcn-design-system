@@ -46,7 +46,7 @@ export const FABItem = React.forwardRef<HTMLButtonElement, FABItemProps>(
     },
     ref
   ) => {
-    const { registerItem, unregisterItem, onItemClick, size } = useFABContext()
+    const { registerItem, unregisterItem, onItemClick, size, shape } = useFABContext()
 
     // Resolve icon - support both string names and React elements with cached dynamic import
     const [IconComponent, setIconComponent] = React.useState<React.ComponentType<any> | null>(null)
@@ -123,13 +123,20 @@ export const FABItem = React.forwardRef<HTMLButtonElement, FABItemProps>(
       destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90",
     }
 
+    const shapeClasses = {
+      circle: "rounded-full",
+      square: "rounded-lg",
+      pill: "rounded-full",
+    }
+
     const baseClasses = cn(
-      "relative inline-flex items-center justify-center rounded-full",
+      "relative inline-flex items-center justify-center",
       "font-medium shadow-md hover:shadow-lg",
       "transition-all duration-200 active:scale-95",
       "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
       "disabled:pointer-events-none disabled:opacity-50",
       sizeClasses[size],
+      shapeClasses[shape],
       variant ? variantClasses[variant] : "bg-white text-gray-900 hover:bg-gray-100",
       className
     )
@@ -145,7 +152,7 @@ export const FABItem = React.forwardRef<HTMLButtonElement, FABItemProps>(
     // Render as link if href provided
     if (href) {
       return (
-        <div className="relative inline-flex group">
+        <div className="">
           <Button
             asChild
             className={baseClasses}
@@ -169,7 +176,7 @@ export const FABItem = React.forwardRef<HTMLButtonElement, FABItemProps>(
 
     // Render as button
     return (
-      <div className="relative inline-flex group">
+      <div className="relative inline-flex items-center group">
         <Button
           ref={ref}
           type="button"

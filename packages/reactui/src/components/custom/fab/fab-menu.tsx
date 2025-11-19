@@ -3,14 +3,17 @@
 import * as React from "react"
 import { cn } from "../../../utils/cn"
 import { useFABContext } from "./fab-context"
+import { PopoverContent } from "../../ui/popover"
 
 export interface FABMenuProps extends React.HTMLAttributes<HTMLDivElement> {
-  /** Animation type */
+  /** @deprecated Animation is now handled by Popover - this prop has no effect */
   animation?: "scale" | "slide" | "fade" | "spring" | "bounce"
-  /** Animation duration in ms */
+  /** @deprecated Animation is now handled by Popover - this prop has no effect */
   duration?: number
-  /** Stagger delay between items (ms) */
+  /** @deprecated Animation is now handled by Popover - this prop has no effect */
   staggerDelay?: number
+  /** @deprecated Animation is now handled by Popover - this prop has no effect */
+  timingFunction?: "ease" | "ease-in" | "ease-out" | "ease-in-out" | "linear" | string
   /** Gap between menu items */
   gap?: number | string
   /** Menu container padding */
@@ -25,14 +28,26 @@ export interface FABMenuProps extends React.HTMLAttributes<HTMLDivElement> {
   onItemFocus?: (index: number) => void
   /** Callback when item is activated */
   onItemActivate?: (index: number) => void
-  /** Custom transition timing function */
-  timingFunction?: "ease" | "ease-in" | "ease-out" | "ease-in-out" | "linear" | string
-  /** Enable click outside to close */
-  closeOnClickOutside?: boolean
-  /** Enable escape key to close */
-  closeOnEscape?: boolean
   /** Loop keyboard navigation */
   loop?: boolean
+  /** Popover side - auto-adjusts based on space */
+  side?: "top" | "right" | "bottom" | "left"
+  /** Popover align */
+  align?: "start" | "center" | "end"
+  /** Offset along the alignment axis */
+  alignOffset?: number
+  /** Collision padding */
+  collisionPadding?: number
+  /** Side offset */
+  sideOffset?: number
+  /** Prevent collisions with boundary edges */
+  avoidCollisions?: boolean
+  /** Boundary element(s) for collision detection */
+  collisionBoundary?: Element | Element[]
+  /** Stick to edges when near boundary */
+  sticky?: "partial" | "always"
+  /** Hide when trigger becomes fully occluded */
+  hideWhenDetached?: boolean
   /** Children elements */
   children?: React.ReactNode
 }
@@ -43,7 +58,7 @@ export const FABMenu = React.forwardRef<HTMLDivElement, FABMenuProps>(
       animation = "scale",
       duration = 300,
       staggerDelay = 50,
-      gap = "1rem",
+      gap = "0.75rem",
       padding,
       autoFocus = true,
       onOpen,
@@ -51,22 +66,28 @@ export const FABMenu = React.forwardRef<HTMLDivElement, FABMenuProps>(
       onItemFocus,
       onItemActivate,
       timingFunction = "ease-out",
-      closeOnClickOutside = true,
-      closeOnEscape = true,
       loop = true,
+      side,
+      align = "center",
+      alignOffset,
+      collisionPadding = 16,
+      sideOffset = 8,
+      avoidCollisions = true,
+      collisionBoundary,
+      sticky = "partial",
+      hideWhenDetached = false,
       className,
       children,
       ...props
     },
     ref
   ) => {
-    const { isOpen, menuDirection, items, close } = useFABContext()
+    const { isOpen, menuDirection, items } = useFABContext()
     const [focusedIndex, setFocusedIndex] = React.useState<number>(0)
-    const menuRef = React.useRef<HTMLDivElement>(null)
     const itemRefs = React.useRef<Map<number, HTMLElement>>(new Map())
 
-    // Combine refs
-    React.useImperativeHandle(ref, () => menuRef.current!)
+    // Auto-determine side based on menuDirection if not provided
+    const popoverSide = side || (menuDirection === "up" ? "top" : menuDirection === "down" ? "bottom" : menuDirection === "left" ? "left" : "right")
 
     // Call onOpen/onClose callbacks
     React.useEffect(() => {
@@ -76,24 +97,6 @@ export const FABMenu = React.forwardRef<HTMLDivElement, FABMenuProps>(
         onClose?.()
       }
     }, [isOpen, onOpen, onClose])
-
-    // Click outside to close
-    React.useEffect(() => {
-      if (!isOpen || !closeOnClickOutside) return
-
-      const handleClickOutside = (event: MouseEvent) => {
-        if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
-          // Check if click is on FAB button
-          const fabButton = document.querySelector('[data-fab-button]')
-          if (fabButton && !fabButton.contains(event.target as Node)) {
-            close()
-          }
-        }
-      }
-
-      document.addEventListener("mousedown", handleClickOutside)
-      return () => document.removeEventListener("mousedown", handleClickOutside)
-    }, [isOpen, closeOnClickOutside, close])
 
     // Focus management - focus first item when menu opens
     React.useEffect(() => {
@@ -189,60 +192,17 @@ export const FABMenu = React.forwardRef<HTMLDivElement, FABMenuProps>(
             onItemFocus?.(lastIndex)
             break
 
-          case "Escape":
-            if (closeOnEscape) {
-              e.preventDefault()
-              close()
-            }
-            break
-
           case "Enter":
           case " ":
             e.preventDefault()
             onItemActivate?.(focusedIndex)
-            break
-
-          case "Tab":
-            // Allow tabbing out to close menu
-            if (!e.shiftKey && focusedIndex === itemCount - 1) {
-              close()
-            } else if (e.shiftKey && focusedIndex === 0) {
-              close()
-            }
             break
         }
       }
 
       document.addEventListener("keydown", handleKeyDown)
       return () => document.removeEventListener("keydown", handleKeyDown)
-    }, [isOpen, focusedIndex, items.length, menuDirection, close, closeOnEscape, loop, onItemFocus, onItemActivate])
-
-    // Generate animation classes for each item based on animation type
-    const getItemAnimationClass = (itemIndex: number) => {
-      const animations = {
-        scale: isOpen ? "scale-100 opacity-100" : "scale-0 opacity-0",
-        slide: cn(
-          menuDirection === "up" && (isOpen ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"),
-          menuDirection === "down" && (isOpen ? "translate-y-0 opacity-100" : "-translate-y-4 opacity-0"),
-          menuDirection === "left" && (isOpen ? "translate-x-0 opacity-100" : "translate-x-4 opacity-0"),
-          menuDirection === "right" && (isOpen ? "translate-x-0 opacity-100" : "-translate-x-4 opacity-0")
-        ),
-        fade: isOpen ? "opacity-100" : "opacity-0",
-        spring: cn(
-          menuDirection === "up" && (isOpen ? "translate-y-0 scale-100 opacity-100" : "translate-y-8 scale-90 opacity-0"),
-          menuDirection === "down" && (isOpen ? "translate-y-0 scale-100 opacity-100" : "-translate-y-8 scale-90 opacity-0"),
-          menuDirection === "left" && (isOpen ? "translate-x-0 scale-100 opacity-100" : "translate-x-8 scale-90 opacity-0"),
-          menuDirection === "right" && (isOpen ? "translate-x-0 scale-100 opacity-100" : "-translate-x-8 scale-90 opacity-0")
-        ),
-        bounce: cn(
-          menuDirection === "up" && (isOpen ? "translate-y-0 scale-100 opacity-100" : "translate-y-12 scale-75 opacity-0"),
-          menuDirection === "down" && (isOpen ? "translate-y-0 scale-100 opacity-100" : "-translate-y-12 scale-75 opacity-0"),
-          menuDirection === "left" && (isOpen ? "translate-x-0 scale-100 opacity-100" : "translate-x-12 scale-75 opacity-0"),
-          menuDirection === "right" && (isOpen ? "translate-x-0 scale-100 opacity-100" : "-translate-x-12 scale-75 opacity-0")
-        ),
-      }
-      return animations[animation]
-    }
+    }, [isOpen, focusedIndex, items.length, menuDirection, loop, onItemFocus, onItemActivate])
 
     // Compute dynamic styles
     const menuStyle: React.CSSProperties = {
@@ -250,27 +210,10 @@ export const FABMenu = React.forwardRef<HTMLDivElement, FABMenuProps>(
       padding: padding ?? undefined,
     }
 
-    // Add staggered animation delay to children and pass ref setter
+    // Map children and add refs for keyboard navigation (no custom animations)
     const childrenWithDelay = React.Children.map(children, (child, index) => {
       if (React.isValidElement(child)) {
-        const existingStyle = (child.props as any)?.style || {}
-        const existingClassName = (child.props as any)?.className || ""
-        
         return React.cloneElement(child as React.ReactElement<any>, {
-          className: cn(
-            existingClassName,
-            "transition-all will-change-[transform,opacity]",
-            animation === "scale" && "origin-bottom",
-            getItemAnimationClass(index)
-          ),
-          style: {
-            ...existingStyle,
-            transitionDelay: isOpen ? `${index * staggerDelay}ms` : "0ms",
-            transitionDuration: `${duration}ms`,
-            transitionTimingFunction: timingFunction === "spring" || timingFunction === "bounce"
-              ? "cubic-bezier(0.68, -0.55, 0.265, 1.55)"
-              : timingFunction,
-          },
           "data-menu-index": index,
           "data-menu-item": true,
           ref: (el: HTMLElement) => {
@@ -286,14 +229,24 @@ export const FABMenu = React.forwardRef<HTMLDivElement, FABMenuProps>(
     })
 
     return (
-      <div
-        ref={menuRef}
+      <PopoverContent
+        ref={ref}
+        side={popoverSide}
+        align={align}
+        alignOffset={alignOffset}
+        sideOffset={sideOffset}
+        collisionPadding={collisionPadding}
+        avoidCollisions={avoidCollisions}
+        collisionBoundary={collisionBoundary}
+        sticky={sticky}
+        hideWhenDetached={hideWhenDetached}
         id="fab-menu"
         role="menu"
         aria-label="Floating action menu"
         aria-orientation={menuDirection === "up" || menuDirection === "down" ? "vertical" : "horizontal"}
         className={cn(
-          "flex",
+          // Use Popover's default animations
+          "flex items-center border-0 bg-transparent shadow-none p-0",
           menuDirection === "up" || menuDirection === "down" ? "flex-col" : "flex-row",
           className
         )}
@@ -301,7 +254,7 @@ export const FABMenu = React.forwardRef<HTMLDivElement, FABMenuProps>(
         {...props}
       >
         {childrenWithDelay}
-      </div>
+      </PopoverContent>
     )
   }
 )
