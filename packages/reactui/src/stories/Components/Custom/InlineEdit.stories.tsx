@@ -104,7 +104,7 @@ export const TextField: Story = {
             label="Team name"
             editButtonLabel={editValue || initialValue}
             editView={({ errorMessage, ...fieldProps }) => (
-              <Input {...fieldProps} autoFocus className="w-full" />
+              <Input {...fieldProps} autoFocus className="w-full rounded-none rounded-t-lg rounded-bl-lg" />
             )}
             readView={() => (
               <div className="px-3 py-2 min-h-9 flex items-center">
@@ -142,7 +142,7 @@ export const TextFieldIconMode: Story = {
             editButtonLabel={editValue || initialValue}
             iconMode
             editView={({ errorMessage, ...fieldProps }) => (
-              <Input {...fieldProps} autoFocus className="w-full" />
+              <Input {...fieldProps} autoFocus className="w-full rounded-none rounded-t-lg rounded-bl-lg" />
             )}
             readView={() => (
               <div className="px-3 py-2 min-h-9 flex items-center">
@@ -192,7 +192,7 @@ export const SizesShowcase: Story = {
             label="Extra small field"
             editButtonLabel={values.xs}
             editView={({ errorMessage, ...fieldProps }) => (
-              <Input {...fieldProps} autoFocus className="w-full" />
+              <Input {...fieldProps} autoFocus className="w-full rounded-none rounded-t-lg rounded-bl-lg" />
             )}
             readView={() => (
               <div className="px-2 py-1 min-h-6 flex items-center text-xs">
@@ -213,7 +213,7 @@ export const SizesShowcase: Story = {
             label="Small field"
             editButtonLabel={values.sm}
             editView={({ errorMessage, ...fieldProps }) => (
-              <Input {...fieldProps} autoFocus className="w-full" />
+              <Input {...fieldProps} autoFocus className="w-full rounded-none rounded-t-lg rounded-bl-lg" />
             )}
             readView={() => (
               <div className="px-2.5 py-1 min-h-8 flex items-center text-sm">
@@ -234,7 +234,7 @@ export const SizesShowcase: Story = {
             label="Base field"
             editButtonLabel={values.base}
             editView={({ errorMessage, ...fieldProps }) => (
-              <Input {...fieldProps} autoFocus className="w-full" />
+              <Input {...fieldProps} autoFocus className="w-full rounded-none rounded-t-lg rounded-bl-lg" />
             )}
             readView={() => (
               <div className="px-3 py-2 min-h-9 flex items-center text-base">
@@ -255,7 +255,7 @@ export const SizesShowcase: Story = {
             label="Large field"
             editButtonLabel={values.lg}
             editView={({ errorMessage, ...fieldProps }) => (
-              <Input {...fieldProps} autoFocus className="w-full" />
+              <Input {...fieldProps} autoFocus className="w-full rounded-none rounded-t-lg rounded-bl-lg" />
             )}
             readView={() => (
               <div className="px-3.5 py-2 min-h-10 flex items-center text-lg">
@@ -276,7 +276,7 @@ export const SizesShowcase: Story = {
             label="Extra large field"
             editButtonLabel={values.xl}
             editView={({ errorMessage, ...fieldProps }) => (
-              <Input {...fieldProps} autoFocus className="w-full" />
+              <Input {...fieldProps} autoFocus className="w-full rounded-none rounded-t-lg rounded-bl-lg" />
             )}
             readView={() => (
               <div className="px-4 py-2.5 min-h-12 flex items-center text-xl">
@@ -319,7 +319,7 @@ export const TextArea: Story = {
               <Textarea
                 {...fieldProps}
                 ref={ref as React.Ref<HTMLTextAreaElement>}
-                className="min-h-32"
+                className="min-h-32 rounded-none rounded-t-lg rounded-bl-lg"
               />
             )}
             readView={() => (
@@ -582,7 +582,7 @@ export const CustomText: Story = {
                 {...fieldProps}
                 autoFocus
                 className={cn(
-                  "w-full font-semibold text-lg",
+                  "w-full font-semibold text-lg rounded-none rounded-t-lg rounded-bl-lg",
                   "border-2 border-primary/50 focus-visible:border-primary"
                 )}
               />
@@ -669,7 +669,7 @@ export const Validation: Story = {
                   {...fieldProps}
                   autoFocus
                   className={cn(
-                    "w-full",
+                    "w-full rounded-none rounded-t-lg rounded-bl-lg",
                     fieldProps.isInvalid && "border-destructive"
                   )}
                 />
@@ -722,8 +722,9 @@ export const StartWithEditView: Story = {
             onConfirm={(value) => setEditValue(value)}
             placeholder={placeholderLabel}
             startWithEditViewOpen
+            autoFocusOnEdit={false}
             editView={({ errorMessage, ...fieldProps }) => (
-              <Input {...fieldProps} autoFocus className="w-full" />
+              <Input {...fieldProps} className="w-full" />
             )}
             readView={() => (
               <div className="px-3 py-2 min-h-9">
@@ -774,7 +775,7 @@ export const RequiredField: Story = {
                   data-testid="edit-view"
                   autoFocus
                   className={cn(
-                    "w-full",
+                    "w-full rounded-none rounded-t-lg rounded-bl-lg",
                     fieldProps.isInvalid && "border-destructive pr-10"
                   )}
                 />
@@ -871,7 +872,7 @@ export const CompleteExample: Story = {
             label="Team name"
             editButtonLabel={formData.teamName}
             editView={({ errorMessage, ...fieldProps }) => (
-              <Input {...fieldProps} autoFocus className="w-full" />
+              <Input {...fieldProps} autoFocus className="w-full rounded-none rounded-t-lg rounded-bl-lg" />
             )}
             readView={() => (
               <div className="px-3 py-2 min-h-9">{formData.teamName}</div>
@@ -894,7 +895,7 @@ export const CompleteExample: Story = {
               <Textarea
                 {...fieldProps}
                 ref={ref as React.Ref<HTMLTextAreaElement>}
-                className="min-h-24"
+                className="min-h-24 rounded-none rounded-t-lg rounded-bl-lg"
               />
             )}
             readView={() => (
@@ -924,7 +925,7 @@ export const CompleteExample: Story = {
                   {...fieldProps}
                   autoFocus
                   className={cn(
-                    "w-full",
+                    "w-full rounded-none rounded-t-lg rounded-bl-lg",
                     fieldProps.isInvalid && "border-destructive"
                   )}
                 />
