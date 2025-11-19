@@ -623,7 +623,7 @@ const TokenCard: React.FC<{ token: ShadowTokenInfo }> = ({ token }) => (
         className="rounded-lg p-3 flex flex-col gap-2 text-xs border"
         style={{
             boxShadow: token.name.startsWith("--shadow-") ? `var(${token.name})` : undefined,
-            background: 'var(--primary-alt)',
+            background: 'var(--card)',
             borderColor: 'var(--custom-border-alt)',
             color: 'var(--popover-foreground)'
         }}
@@ -644,7 +644,7 @@ const CompositeCard: React.FC<{ group: { id: string; label: string; layers: stri
         className="rounded-lg p-4 flex flex-col gap-2 text-xs border"
         style={{
             boxShadow: group.layers.join(", "),
-            background: 'var(--primary-alt)',
+            background: 'var(--card)',
             borderColor: 'var(--custom-border-alt)',
             color: 'var(--popover-foreground)'
         }}
@@ -698,7 +698,7 @@ export const ShadowShowcase: Story = {
             {/* Visual comparison strip */}
             <section className="space-y-4 mb-4" aria-labelledby="comparison-heading">
                 <h3 id="comparison-heading" className="text-base font-semibold">Relative Elevation Strip</h3>
-                    <p className="text-xs" style={{ color: 'var(--primary)' }}>Each elevation tile flexes equally to occupy the full row. On very small screens tiles will wrap while still distributing space evenly.</p>
+                    <p className="text-xs" style={{ color: 'var(--foreground)' }}>Each elevation tile flexes equally to occupy the full row. On very small screens tiles will wrap while still distributing space evenly.</p>
                     <div className="flex flex-wrap gap-4">
                         {[
                             { label: "2xs", value: "var(--shadow-2xs)" },
@@ -714,7 +714,7 @@ export const ShadowShowcase: Story = {
                                 className="flex-1 min-w-[120px] h-24 rounded-md border flex flex-col items-center justify-center text-xs"
                                 style={{
                                     boxShadow: item.value,
-                                    background: 'var(--primary-alt)',
+                                    background: 'var(--card)',
                                     borderColor: 'var(--custom-border-alt)',
                                     color: 'var(--popover-foreground)'
                                 }}
@@ -729,8 +729,8 @@ export const ShadowShowcase: Story = {
             <section className="space-y-3" aria-labelledby="code-heading">
                 <h3 id="code-heading" className="text-base font-semibold">Implementation Examples</h3>
                 <pre className="p-4 rounded-md text-[12px] overflow-auto font-mono" style={{
-                    background: 'var(--primary-alt)',
-                    color: 'var(--popover-foreground)',
+                    background: 'var(--card)',
+                    color: 'var(--foreground)',
                     border: '1px solid var(--custom-border-alt)',
                     boxShadow: 'var(--shadow-sm-1), var(--shadow-sm-2)'
                 }}><code>{`/* Composite medium elevation */
