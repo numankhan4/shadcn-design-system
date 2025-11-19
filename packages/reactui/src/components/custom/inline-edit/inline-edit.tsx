@@ -119,6 +119,8 @@ export interface InlineEditProps
   hideActionButtons?: boolean
   /** Start with edit view open (advanced API) */
   startWithEditViewOpen?: boolean
+  /** Disable automatic focus/select when entering edit mode */
+  autoFocusOnEdit?: boolean
 }
 
 export const InlineEdit = React.forwardRef<HTMLDivElement, InlineEditProps>(
@@ -151,6 +153,7 @@ export const InlineEdit = React.forwardRef<HTMLDivElement, InlineEditProps>(
       hideActionButtons,
       startWithEditViewOpen,
       preventScrollOnFocus = false,
+      autoFocusOnEdit = true,
       ...props
     },
     ref
@@ -167,7 +170,7 @@ export const InlineEdit = React.forwardRef<HTMLDivElement, InlineEditProps>(
 
     // Focus input when entering edit mode
     React.useEffect(() => {
-      if (isEditing && inputRef.current) {
+      if (isEditing && autoFocusOnEdit && inputRef.current) {
         if (preventScrollOnFocus) {
           inputRef.current.focus({ preventScroll: true })
         } else {
@@ -175,7 +178,19 @@ export const InlineEdit = React.forwardRef<HTMLDivElement, InlineEditProps>(
         }
         inputRef.current.select()
       }
-    }, [isEditing, preventScrollOnFocus])
+    }, [isEditing, preventScrollOnFocus, autoFocusOnEdit])
+
+    // Explicitly blur on mount if edit view starts open but auto focus is disabled.
+    // This covers environments (e.g., Storybook / browser heuristics) that may
+    // still place focus into the first text input automatically.
+    React.useEffect(() => {
+      if (startWithEditViewOpen && !autoFocusOnEdit && inputRef.current) {
+        // If the input somehow received focus, remove it.
+        if (document.activeElement === inputRef.current) {
+          inputRef.current.blur()
+        }
+      }
+    }, [startWithEditViewOpen, autoFocusOnEdit])
 
     const handleEditStart = React.useCallback(() => {
       if (disabled || loading) return
@@ -338,7 +353,7 @@ export const InlineEdit = React.forwardRef<HTMLDivElement, InlineEditProps>(
             {...inputProps}
             className={cn(
               "file:text-foreground placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground dark:bg-input/30 border-input w-full min-w-0 border bg-transparent shadow-xs transition-[color,box-shadow] outline-none file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive flex-1 focus-visible:ring-[2px]",
-              hideActionButtons ? "rounded-lg" : "rounded-tl-lg rounded-tr-lg rounded-bl-lg relative z-[3]",
+              hideActionButtons ? "rounded-none rounded-t-lg rounded-bl-lg" : "rounded-none rounded-t-lg rounded-bl-lg relative z-[3]",
               size === "xs" && "h-6 px-2 py-0.5 text-xs",
               size === "sm" && "h-8 px-2.5 py-1 text-sm",
               size === "base" && "h-9 px-3 py-2 text-base md:text-sm",
