@@ -564,7 +564,7 @@ export const SelectDropdownSingle: Story = {
  * Custom styled text field with enhanced visual design.
  * Demonstrates using custom CSS and styling in editView.
  */
-export const CustomText: Story = {
+export const Customization: Story = {
   render: () => {
     const initialValue = "Custom styled text"
     const [editValue, setEditValue] = React.useState(initialValue)
@@ -577,13 +577,22 @@ export const CustomText: Story = {
             value={editValue}
             onChange={setEditValue}
             editButtonLabel={editValue || initialValue}
+            saveButtonLabel={"Apply"}
+            cancelButtonLabel={"Discard"}
+            saveButtonClassName="bg-emerald-600 hover:bg-emerald-700 text-white rounded-md shadow-sm"
+            cancelButtonClassName="border border-muted bg-destructive text-white hover:bg-muted rounded-md"
+            saveButtonProps={{ title: 'Apply changes' }}
+            cancelButtonProps={{ title: 'Discard changes' }}
+            saveButtonSize="lg"
+            cancelButtonSize="lg"
             editView={({ errorMessage, ...fieldProps }) => (
               <Input
                 {...fieldProps}
                 autoFocus
                 className={cn(
                   "w-full font-semibold text-lg rounded-none rounded-t-lg rounded-bl-lg",
-                  "border-2 border-primary/50 focus-visible:border-primary"
+                  "border-2 border-primary/50 focus-visible:border-primary",
+                  "bg-background/95"
                 )}
               />
             )}
@@ -599,6 +608,14 @@ export const CustomText: Story = {
               setEditValue(value)
             }}
           />
+        </div>
+        <div className="max-w-md mt-6 space-y-3">
+        <h4 className="text-sm font-medium">Notes</h4>
+        <ul className="text-xs list-disc pl-4 space-y-1 text-muted-foreground">
+          <li>Action buttons now support independent sizes (saveButtonSize / cancelButtonSize).</li>
+          <li>Use class overrides to adjust colors, radius, spacing beyond provided size presets.</li>
+          <li>Text styling of the input remains fully customizable via editView render prop.</li>
+        </ul>
         </div>
       </div>
     )
