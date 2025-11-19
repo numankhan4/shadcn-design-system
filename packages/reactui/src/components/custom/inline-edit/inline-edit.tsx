@@ -5,7 +5,7 @@ import { cn } from "../../../utils/cn"
 import { cva, type VariantProps } from "class-variance-authority"
 import { Button } from "../../ui/Button"
 import { Input } from "../../ui/Input"
-import { PenLine, X, Check } from "lucide-react"
+import { PenLine, X, Check } from "@c4/shad-icons"
 
 const inlineEditVariants = cva(
   "inline-flex items-center transition-all outline-none",
@@ -368,7 +368,7 @@ export const InlineEdit = React.forwardRef<HTMLDivElement, InlineEditProps>(
     const editContent = editView
       ? editView(fieldProps, inputRef)
       : (
-          <input
+          <Input
             ref={inputRef}
             {...fieldProps}
             aria-label={ariaLabel || label || "Edit value"}
@@ -376,7 +376,7 @@ export const InlineEdit = React.forwardRef<HTMLDivElement, InlineEditProps>(
             maxLength={maxLength}
             {...inputProps}
             className={cn(
-              "file:text-foreground placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground dark:bg-input/30 border-input w-full min-w-0 border bg-transparent shadow-xs transition-[color,box-shadow] outline-none file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive flex-1 focus-visible:ring-[2px]",
+              "flex-1 focus-visible:ring-[2px]",
               hideActionButtons ? "rounded-none rounded-t-lg rounded-bl-lg" : "rounded-none rounded-t-lg rounded-bl-lg relative z-[3]",
               size === "xs" && "h-6 px-2 py-0.5 text-xs",
               size === "sm" && "h-8 px-2.5 py-1 text-sm",
