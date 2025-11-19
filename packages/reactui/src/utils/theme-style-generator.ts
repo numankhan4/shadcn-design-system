@@ -1,6 +1,5 @@
 // Type Imports
-import type { ThemeStyleProps } from '../types/theme'
-import type { ThemeStyles } from '@c4/design-tokens/theme'
+import type { ThemeStyles,ThemeStyleProps } from '@c4/design-tokens/theme'
 // Component Imports
 import { colorFormatter } from './color-converter'
 import type { ColorFormat } from './color-converter'
@@ -49,7 +48,7 @@ export const generateThemeCode = (styles: ThemeStyles, colorFormat: ColorFormat 
     throw new Error('Invalid theme styles: missing light or dark mode')
   }
 
-  const formatColor = (color: string) => colorFormatter(color, colorFormat)
+  const formatColor = (color: string | undefined) => color ? colorFormatter(color, colorFormat) : ''
 
   const themeStyles = styles as ThemeType
 

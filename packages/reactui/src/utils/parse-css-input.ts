@@ -1,9 +1,9 @@
 // Type Imports
-import type { ThemeStyleProps } from '../types/theme'
+import type { ThemeStyleProps } from '@c4/design-tokens/theme'
 
 // Config Imports
-import { COMMON_STYLES, defaultThemeState } from '../config/theme'
-
+import {  defaultThemeState } from '../config/theme'
+import { COMMON_STYLES } from '@c4/design-tokens/theme.ts'
 export const variableNames = Object.keys(defaultThemeState.light)
 const nonColorVariables = COMMON_STYLES
 const VARIABLE_PREFIX = '--'

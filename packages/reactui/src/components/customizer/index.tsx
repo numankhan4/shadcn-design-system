@@ -1,7 +1,7 @@
 'use client'
 
 // React Imports
-import { useState, useEffect, use } from 'react'
+import { useState, useEffect } from 'react'
 
 // Third-party Imports
 import { Palette, X } from '@c4/shad-icons'

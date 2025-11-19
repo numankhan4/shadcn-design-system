@@ -1,5 +1,5 @@
 // Type Imports
-import type { ThemeStyleProps } from '../types/theme'
+import type { ThemeStyleProps } from '@c4/design-tokens/theme'
 
 const sansSerifFontNames = [
   'Inter',

@@ -159,7 +159,7 @@ function generateJavaScriptFile(themes) {
   return `// Auto-generated theme configuration (CommonJS)
 // DO NOT EDIT MANUALLY - Generated from tokens.theme.css
 
-const COMMON_STYLES = ${JSON.stringify(COMMON_STYLES, null, 2)}
+export const COMMON_STYLES = ${JSON.stringify(COMMON_STYLES, null, 2)}
 
 const DEFAULT_FONT_SANS =
   ${formatValue(DEFAULT_FONT_SANS)}
@@ -247,10 +247,11 @@ function generateTypeDefinitions(themes) {
 /**
  * Theme style values - CSS custom property values
  */
-export interface ThemeStyleValues {
+export interface ThemeStyleProps {
   ${allKeys.map(k => `'${k}'?: string`).join('\n  ')}
   radius?:string
   spacing?:string
+  'letter-spacing'?:string
   'shadow-color'?:string
   'shadow-opacity'?:string
   'shadow-spread'?: string
@@ -275,6 +276,10 @@ export interface ThemeStyles {
   
 export type ThemeEditorState = {
   styles: ThemeStyles
+}
+
+export type ThemeMetadata = {
+  badge?: string
 }
 
 export type ThemePreset = {

@@ -3,8 +3,7 @@ import { useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 
 // Type Imports
-import type { ThemeStyleProps } from '../../types/theme'
-import type { ThemeStyles } from '@c4/design-tokens/theme'
+import type { ThemeStyles, ThemeStyleProps } from '@c4/design-tokens/theme'
 import type { ColorFormat } from '../../utils/color-converter'
 
 // Component Imports
@@ -49,7 +48,7 @@ const ThemeVariablesDialog = ({ lightTheme, darkTheme, trigger, activeTheme }: T
   const themeCSS = generateThemeCode(themeStyles, colorFormat)
 
   useEffect(() => {
-    if(typeof document === 'undefined') return;
+    if (typeof document === 'undefined') return;
     const root = document.documentElement;
     const mode = settings?.mode === 'system' ? 'light' : (settings?.mode as 'light' | 'dark');
     const styles = settings?.theme?.styles?.[mode] || {};
@@ -69,7 +68,7 @@ const ThemeVariablesDialog = ({ lightTheme, darkTheme, trigger, activeTheme }: T
     });
 
     // Apply shadow variables using getShadowMap
-    const mergedStyles = mode === 'light' 
+    const mergedStyles = mode === 'light'
       ? { ...defaultLightThemeStyles, ...styles } as ThemeStyleProps
       : { ...defaultDarkThemeStyles, ...styles } as ThemeStyleProps;
     const shadowMap = getShadowMap(mergedStyles, colorFormat);
@@ -90,22 +89,6 @@ const ThemeVariablesDialog = ({ lightTheme, darkTheme, trigger, activeTheme }: T
           <DialogDescription>Copy these CSS variables to use your theme in other projects.</DialogDescription>
         </DialogHeader>
         <div className='flex min-w-0 flex-col gap-6'>
-          {/* Theme Installation Command - Only show for preset themes */}
-          {/* {activeTheme && isPresetTheme && (
-            <div className='overflow-hidden rounded-md border'>
-              <img
-                src='https://cdn.shadcnstudio.com/ss-assets/cli/cli-light.png'
-                alt='CLI Light'
-                className='dark:hidden'
-              />
-              <img
-                src='https://cdn.shadcnstudio.com/ss-assets/cli/cli-dark.png'
-                alt='CLI Dark'
-                className='hidden dark:block'
-              />
-            </div>
-          )} */}
-
           <div className='bg-sidebar relative overflow-hidden rounded-md border'>
             <div className='sticky top-0 w-full p-2'>
               <Select value={colorFormat} onValueChange={(value: ColorFormat) => setColorFormat(value)}>
