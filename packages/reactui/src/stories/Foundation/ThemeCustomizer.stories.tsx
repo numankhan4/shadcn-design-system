@@ -14,10 +14,9 @@ import { LockIcon,  CreditCardIcon, CalendarIcon } from "@c4/shad-icons";
 
 const meta: Meta<typeof ThemeCustomizer> = {
     title: 'Foundation/ThemeCustomizer',
-    component: ThemeCustomizer,
     decorators: [
         (Story) => {
-            return <SettingsProvider mode='dark'>
+            return <SettingsProvider settingsCookie={{ mode: 'light' }} mode='light'>
                 <Story />
             </SettingsProvider>
 
@@ -79,7 +78,7 @@ The default ThemeCustomizer with all features enabled.
         }
     },
     render: () => {
-
+        localStorage.setItem('theme-customizer-tour-completed', 'true');
         return <ThemeCustomizer />
     }
 };
