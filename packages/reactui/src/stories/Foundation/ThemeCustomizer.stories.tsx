@@ -60,7 +60,7 @@ Click the palette button to open the theme customizer. The tour will automatical
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const FirstStory: Story = {
+export const Default: Story = {
     parameters: {
         docs: {
             description: {
