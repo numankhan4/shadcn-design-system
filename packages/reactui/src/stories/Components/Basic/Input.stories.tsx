@@ -362,6 +362,86 @@ export const Default: Story = {
   },
 };
 
+export const Sizes: Story = {
+  render: () => (
+    <div className="w-full max-w-96 space-y-4">
+      <div className="space-y-4 px-4">
+        <div className="space-y-2">
+          <Label className="text-sm font-medium">Extra Small (xs)</Label>
+          <Input 
+            inputSize="xs" 
+            placeholder="Extra small input..." 
+            aria-label="Extra small input"
+          />
+          <p className="text-xs text-muted-foreground">
+            Height: 28px • Font: 16px • Line height: 12px
+          </p>
+        </div>
+
+        <div className="space-y-2">
+          <Label className="text-sm font-medium">Small (sm)</Label>
+          <Input 
+            inputSize="sm" 
+            placeholder="Small input..." 
+            aria-label="Small input"
+          />
+          <p className="text-xs text-muted-foreground">
+            Height: 32px • Font: 20px • Line height: 14px
+          </p>
+        </div>
+
+        <div className="space-y-2">
+          <Label className="text-sm font-medium">Medium (md) - Default</Label>
+          <Input 
+            inputSize="md" 
+            placeholder="Medium input..." 
+            aria-label="Medium input"
+          />
+          <p className="text-xs text-muted-foreground">
+            Height: 36px • Font: 20px • Line height: 14px
+          </p>
+        </div>
+
+        <div className="space-y-2">
+          <Label className="text-sm font-medium">Large (lg)</Label>
+          <Input 
+            inputSize="lg" 
+            placeholder="Large input..." 
+            aria-label="Large input"
+          />
+          <p className="text-xs text-muted-foreground">
+            Height: 40px • Font: 20px • Line height: 14px
+          </p>
+        </div>
+
+        <div className="space-y-3 pt-4 border-t border-border">
+          <p className="text-sm font-medium">Usage Example</p>
+          <div className="rounded-md bg-muted/50 p-4">
+            <code className="text-xs font-mono block space-y-1">
+              <div className="text-muted-foreground">{'// Import the Input component'}</div>
+              <div>{'import { Input } from "@/components/ui/Input";'}</div>
+              <div className="h-2"></div>
+              <div className="text-muted-foreground">{'// Use with inputSize prop'}</div>
+              <div>{'<Input inputSize="xs" placeholder="Extra small" />'}</div>
+              <div>{'<Input inputSize="sm" placeholder="Small" />'}</div>
+              <div>{'<Input inputSize="md" placeholder="Medium (default)" />'}</div>
+              <div>{'<Input inputSize="lg" placeholder="Large" />'}</div>
+            </code>
+          </div>
+        </div>
+      </div>
+    </div>
+  ),
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "Input component in four different sizes: xs (28px), sm (32px), md (36px - default), and lg (40px). Each size maintains proper text alignment and accessibility. Use the `inputSize` prop to control the input size. All sizes are fully responsive and maintain consistent padding ratios.",
+      },
+    },
+  },
+};
+
 export const InputTypes: Story = {
   render: () => (
     <div className="w-full max-w-96 space-y-4">
