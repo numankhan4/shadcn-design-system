@@ -3,7 +3,7 @@ import { PaginationPro, PaginationProGroup, PaginationProNavigation, PaginationP
 import { useState } from 'react';
 
 const meta: Meta<typeof PaginationPro> = {
-  title: 'Variants/PaginationPro',
+  title: 'Variants/Pagination Pro',
   component: PaginationPro,
   decorators: [
     (Story) => (
