@@ -1,3 +1,10 @@
+// Token Generator Script for Automated Design Token Pipeline
+// Usage: node scripts/generate-tokens.js
+
+const fs = require('fs');
+const path = require('path');
+const { oklch, parse } = require('culori');
+
 // Utility: Normalize any string to valid CSS variable name
 function normalizeCssVarName(name) {
   return name
@@ -7,12 +14,54 @@ function normalizeCssVarName(name) {
     .replace(/^-+/, '')
     .replace(/-+$/, '');
 }
-// Token Generator Script for Automated Design Token Pipeline
-// Usage: node scripts/generate-tokens.js
 
-const fs = require('fs');
-const path = require('path');
-const { oklch, parse } = require('culori');
+// Utility: Convert RGB to OKLCH for shadow colors
+function rgbToOklch(r, g, b, a = 1) {
+  // RGB values from Figma are in 0-255 range
+  // Convert to hex first for culori parsing
+  const toHex = (val) => Math.round(val).toString(16).padStart(2, '0');
+  const hex = `#${toHex(r)}${toHex(g)}${toHex(b)}`;
+  
+  const color = parse(hex);
+  if (!color) return `rgba(${r}, ${g}, ${b}, ${a})`;
+  const oklchColor = oklch(color);
+  if (!oklchColor) return `rgba(${r}, ${g}, ${b}, ${a})`;
+  
+  const l = (oklchColor.l * 100).toFixed(3);
+  const c = oklchColor.c.toFixed(5);
+  const h = typeof oklchColor.h === 'number' ? oklchColor.h.toFixed(3) : '0';
+  const alpha = a.toFixed(3);
+  return `oklch(${l}% ${c} ${h}${alpha < 1 ? ` / ${alpha}` : ''})`;
+}
+
+// Utility: Convert Figma effect (DROP_SHADOW) to CSS box-shadow
+function effectToBoxShadow(effectValue) {
+  if (!effectValue || !effectValue.effects || !Array.isArray(effectValue.effects)) {
+    return null;
+  }
+  
+  const shadows = effectValue.effects
+    .filter(effect => effect.type === 'DROP_SHADOW')
+    .map(effect => {
+      const { color, offset, radius, spread } = effect;
+      const x = offset?.x ?? 0;
+      const y = offset?.y ?? 0;
+      const blur = radius ?? 0;
+      const spreadVal = spread ?? 0;
+      
+      // Convert color to OKLCH
+      const colorStr = rgbToOklch(
+        color.r,
+        color.g,
+        color.b,
+        color.a ?? 1
+      );
+      
+      return `${x}px ${y}px ${blur}px ${spreadVal}px ${colorStr}`;
+    });
+  
+  return shadows.length > 0 ? shadows.join(', ') : null;
+}
 
 // Utility: Normalize Figma token names to Tailwind v4 conventions
 function hexToOklch(hex) {
@@ -400,6 +449,8 @@ function run() {
   let tailwindColors = {};
   let ThemeVars = {};
   let modeVars = { light: [], dark: [] };
+  let effectVars = { light: [], dark: [] };
+  
   for (const collection of figmaRaw.collections || []) {
     if (collection.name === '💨 Tailwind') {
       for (const mode of collection.modes || []) {
@@ -421,6 +472,21 @@ function run() {
           modeVars.dark.push(...(mode.variables || []));
         } else {
           modeVars.light.push(...(mode.variables || []));
+        }
+      }
+    }
+    // Extract box-shadow effects from Effects collection
+    if (collection.name === 'Effects') {
+      for (const mode of collection.modes || []) {
+        for (const v of mode.variables || []) {
+          if (v.type === 'effect' && v.name.includes('box-shadow')) {
+            // Categorize by Light/Dark prefix
+            if (v.name.startsWith('Light/')) {
+              effectVars.light.push(v);
+            } else if (v.name.startsWith('Dark/')) {
+              effectVars.dark.push(v);
+            }
+          }
         }
       }
     }
@@ -482,6 +548,22 @@ function run() {
       if (v.isAlias) {
         value = resolveValue(v);
       }
+      
+      // Handle effect type (box-shadow)
+      if (v.type === 'effect' && typeof v.value === 'object') {
+        const shadowValue = effectToBoxShadow(v.value);
+        if (shadowValue) {
+          let name = v.name;
+          // Remove Light/Dark/ prefix and box-shadow/ prefix
+          name = name.replace(/^Light\/box-shadow\//i, '');
+          name = name.replace(/^Dark\/box-shadow\//i, '');
+          name = normalizeCssVarName(name);
+          name = name.replace(/-dark$/, '');
+          tokens[`--shadow-${name}`] = shadowValue;
+        }
+        continue;
+      }
+      
       if (!['color', 'string', 'number'].includes(v.type)) continue;
       if (v.type === 'color' && typeof value === 'string' && /^#([A-Fa-f0-9]{6,8})$/.test(value)) {
         value = hexToOklch(value);
@@ -563,12 +645,12 @@ function run() {
 
   // Extract Default theme
   const defaultTheme = findThemeModes('Default');
-  const defaultLight = buildTokens(defaultTheme.lightVars);
-  const defaultDark = buildTokens(defaultTheme.darkVars);
+  const defaultLight = buildTokens([...defaultTheme.lightVars, ...effectVars.light]);
+  const defaultDark = buildTokens([...defaultTheme.darkVars, ...effectVars.dark]);
   // Extract High Contrast theme
   const hcTheme = findThemeModes('High Contrast');
-  const hcLight = buildTokens(hcTheme.lightVars);
-  const hcDark = buildTokens(hcTheme.darkVars);
+  const hcLight = buildTokens([...hcTheme.lightVars, ...effectVars.light]);
+  const hcDark = buildTokens([...hcTheme.darkVars, ...effectVars.dark]);
 
   // Add custom tokens if any
   let customVars = [];
