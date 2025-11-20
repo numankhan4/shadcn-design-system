@@ -3,7 +3,7 @@
 import * as React from "react"
 import { cn } from "../../../utils/cn"
 import { useSignatureContext } from "./signature-context"
-import { Trash2, Undo2, Download, Palette, Redo2, Check } from "@c4/shad-icons"
+import { Trash2, Undo2, Download, Palette, Redo2, Check, ChevronDown } from "@c4/shad-icons"
 import { Button } from "../../ui/Button"
 import { Input } from "../../ui/Input"
 import {
@@ -127,7 +127,30 @@ export const SignatureToolbar = React.forwardRef<HTMLDivElement, SignatureToolba
       disabled,
     } = useSignatureContext()
 
-    const handleDownload = async (format: 'png' | 'jpg' | 'svg') => {
+    // Call functions directly to get current state (don't memoize the result)
+    const isCanvasEmpty = isEmpty()
+    const canUndoAction = canUndo()
+    const canRedoAction = canRedo()
+
+    // Memoize color change handler
+    const handleColorChange = React.useCallback((color: string) => {
+      setStrokeColor(color)
+    }, [setStrokeColor])
+
+    // Memoize stroke width change handler
+    const handleStrokeWidthChange = React.useCallback((width: string) => {
+      setStrokeWidth(Number(width))
+    }, [setStrokeWidth])
+
+    // Memoize hex color validation and change
+    const handleHexColorChange = React.useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
+      const value = e.target.value
+      if (/^#[0-9A-Fa-f]{0,6}$/.test(value) || value === '') {
+        handleColorChange(value)
+      }
+    }, [handleColorChange])
+
+    const handleDownload = React.useCallback(async (format: 'png' | 'jpg' | 'svg') => {
       const dataUrl = await save()
       if (!dataUrl) return
 
@@ -182,13 +205,14 @@ export const SignatureToolbar = React.forwardRef<HTMLDivElement, SignatureToolba
       if (format === 'svg') {
         URL.revokeObjectURL(downloadUrl)
       }
-    }
+    }, [save])
 
     return (
       <div
         ref={ref}
         className={cn(
-          "flex flex-wrap items-center gap-2 px-4 py-3 border-t border-border",
+          "flex flex-wrap items-center justify-between gap-2 border-t border-border",
+          mode === "draw" ? "px-4 py-3" : "p-0 h-0 overflow-hidden border-t-0",
           containerClassName,
           className
         )}
@@ -198,6 +222,29 @@ export const SignatureToolbar = React.forwardRef<HTMLDivElement, SignatureToolba
         <div className="flex flex-wrap items-center gap-2">
           {mode === "draw" && (
             <>
+               {/* Stroke Width */}
+              {showStrokeWidth && (
+                <div className="flex items-center gap-2" role="group" aria-label="Stroke width selection">
+                  <Select
+                    value={strokeWidth.toString()}
+                    onValueChange={handleStrokeWidthChange}
+                    disabled={disabled}
+                  >
+                    <SelectTrigger className="bg-white cursor-pointer px-2.5 py-0.5" aria-label="Select stroke width" style={{height: 32}}>
+                      <SelectValue>
+                        Size
+                      </SelectValue>
+                    </SelectTrigger>
+                    <SelectContent>
+                      {strokeWidths.map((width) => (
+                        <SelectItem key={width} value={width.toString()} className="cursor-pointer">
+                          {width}px
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+              )}
               {/* Color Picker */}
               {showColorPicker && (
                 <Popover>
@@ -207,15 +254,11 @@ export const SignatureToolbar = React.forwardRef<HTMLDivElement, SignatureToolba
                       variant={buttonVariant}
                       size={buttonSize}
                       disabled={disabled}
-                      className={cn("gap-2", buttonClassName)}
+                      className={cn("gap-2 px-0.5 py-2.5 rounded-md cursor-pointer", buttonClassName)}
                       aria-label="Select color"
                     >
-                      <div
-                        className="w-5 h-5 rounded border border-border"
-                        style={{ backgroundColor: strokeColor }}
-                        aria-hidden="true"
-                      />
-                      <Palette className={cn("w-4 h-4", iconClassName)} />
+                      Color
+                      <ChevronDown />
                     </Button>
                   </PopoverTrigger>
                   <PopoverContent className="w-64" align="start">
@@ -227,7 +270,7 @@ export const SignatureToolbar = React.forwardRef<HTMLDivElement, SignatureToolba
                         <Input
                           type="color"
                           value={strokeColor}
-                          onChange={(e) => setStrokeColor(e.target.value)}
+                          onChange={(e) => handleColorChange(e.target.value)}
                           className="h-12 cursor-pointer"
                           disabled={disabled}
                         />
@@ -243,11 +286,11 @@ export const SignatureToolbar = React.forwardRef<HTMLDivElement, SignatureToolba
                               type="button"
                               variant="outline"
                               size="icon"
-                              onClick={() => setStrokeColor(color)}
+                              onClick={() => handleColorChange(color)}
                               disabled={disabled}
                               aria-label={`Select color ${color}`}
                               className={cn(
-                                "w-full h-8 p-0",
+                                "w-full h-8 p-0 cursor-pointer",
                                 strokeColor === color && "ring-2 ring-primary ring-offset-1"
                               )}
                               style={{ backgroundColor: color }}
@@ -262,12 +305,7 @@ export const SignatureToolbar = React.forwardRef<HTMLDivElement, SignatureToolba
                         <Input
                           type="text"
                           value={strokeColor}
-                          onChange={(e) => {
-                            const value = e.target.value
-                            if (/^#[0-9A-Fa-f]{0,6}$/.test(value) || value === '') {
-                              setStrokeColor(value)
-                            }
-                          }}
+                          onChange={handleHexColorChange}
                           placeholder="#000000"
                           disabled={disabled}
                           className="font-mono"
@@ -278,33 +316,14 @@ export const SignatureToolbar = React.forwardRef<HTMLDivElement, SignatureToolba
                 </Popover>
               )}
 
-              {/* Stroke Width */}
-              {showStrokeWidth && (
-                <div className="flex items-center gap-2 ml-4" role="group" aria-label="Stroke width selection">
-                  <Select
-                    value={strokeWidth.toString()}
-                    onValueChange={(value) => setStrokeWidth(Number(value))}
-                    disabled={disabled}
-                  >
-                    <SelectTrigger className="w-20 bg-white" aria-label="Select stroke width">
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {strokeWidths.map((width) => (
-                        <SelectItem key={width} value={width.toString()}>
-                          {width}px
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                </div>
-              )}
+             
             </>
           )}
         </div>
 
-        {/* Right side - Actions */}
-        <div className="flex items-center gap-2">
+
+        {/* Right side - Action buttons */}
+        <div className="flex flex-wrap items-center gap-2">
           {mode === "draw" && (
             <>
               {showUndo && (
@@ -313,10 +332,10 @@ export const SignatureToolbar = React.forwardRef<HTMLDivElement, SignatureToolba
                   variant={buttonVariant}
                   size={buttonSize}
                   onClick={undo}
-                  disabled={disabled || !canUndo()}
+                  disabled={disabled || !canUndoAction}
                   aria-label="Undo last stroke"
                   title="Undo (Ctrl+Z)"
-                  className={buttonClassName}
+                  className={cn("cursor-pointer", buttonClassName)}
                 >
                   <Undo2 className={cn("w-4 h-4", iconClassName)} />
                 </Button>
@@ -328,10 +347,10 @@ export const SignatureToolbar = React.forwardRef<HTMLDivElement, SignatureToolba
                   variant={buttonVariant}
                   size={buttonSize}
                   onClick={redo}
-                  disabled={disabled || !canRedo()}
+                  disabled={disabled || !canRedoAction}
                   aria-label="Redo last stroke"
                   title="Redo (Ctrl+Y)"
-                  className={buttonClassName}
+                  className={cn("cursor-pointer", buttonClassName)}
                 >
                   <Redo2 className={cn("w-4 h-4", iconClassName)} />
                 </Button>
@@ -345,29 +364,25 @@ export const SignatureToolbar = React.forwardRef<HTMLDivElement, SignatureToolba
               variant={buttonVariant}
               size={buttonSize}
               onClick={clear}
-              disabled={disabled || isEmpty()}
+              disabled={disabled || isCanvasEmpty}
               aria-label={mode === "draw" ? "Clear canvas" : "Clear uploads"}
               title="Clear"
-              className={buttonClassName}
+              className={cn("cursor-pointer", buttonClassName)}
             >
               <Trash2 className={cn("w-4 h-4", iconClassName)} />
             </Button>
           )}
-        </div>
-
-        {/* Right side - Action buttons */}
-        <div className="flex flex-wrap items-center gap-2 ml-auto">
           {showAcceptButton && (
             <Button
               type="button"
               variant={isAccepted ? acceptButtonVariant : "outline"}
               size={buttonSize}
               onClick={accept}
-              disabled={disabled || isEmpty() || isAccepted}
+              disabled={disabled || isCanvasEmpty || isAccepted}
               aria-label="Accept signature"
               title={isAccepted ? "Signature accepted" : acceptButtonLabel}
               className={cn(
-                isAccepted && "bg-green-600 hover:bg-green-700",
+                isAccepted && "bg-green-600 hover:bg-green-700 cursor-pointer",
                 acceptButtonClassName
               )}
             >
@@ -383,22 +398,22 @@ export const SignatureToolbar = React.forwardRef<HTMLDivElement, SignatureToolba
                   type="button"
                   variant={buttonVariant}
                   size={buttonSize}
-                  disabled={disabled || isEmpty()}
+                  disabled={disabled || isCanvasEmpty}
                   aria-label="Download signature"
                   title="Download"
-                  className={buttonClassName}
+                  className={cn("cursor-pointer", buttonClassName)}
                 >
                   <Download className={cn("w-4 h-4", iconClassName)} />
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
-                <DropdownMenuItem onClick={() => handleDownload('png')}>
+                <DropdownMenuItem className="cursor-pointer" onClick={() => handleDownload('png')}>
                   Download as PNG
                 </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => handleDownload('jpg')}>
+                <DropdownMenuItem className="cursor-pointer" onClick={() => handleDownload('jpg')}>
                   Download as JPG
                 </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => handleDownload('svg')}>
+                <DropdownMenuItem className="cursor-pointer" onClick={() => handleDownload('svg')}>
                   Download as SVG
                 </DropdownMenuItem>
               </DropdownMenuContent>
