@@ -47,6 +47,7 @@
 - **Avatar** - User avatars
 - **Progress** - Progress indicators
 - **Confetti** - Animated celebration effects
+- **Rating** - Star rating and sentiment feedback component
 
 ### Theme Components
 - **Theme Switcher** - Theme toggle
