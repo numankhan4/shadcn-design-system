@@ -1,0 +1,336 @@
+import React from "react";
+import type { Meta, StoryObj } from "@storybook/react";
+import { Button } from "../../../components/ui/Button";
+import { Textarea } from "../../../components/ui/textarea";
+import {
+    Popover,
+    PopoverContent,
+    PopoverTrigger,
+} from "../../../components/ui/popover";
+import {
+    Smile,
+    Frown,
+    Meh,
+    CircleCheckIcon,
+    Annoyed,
+    Laugh,
+} from "@c4/shad-icons";
+import { cn } from "../../../utils/cn";
+import { Rating, RatingItem } from "../../../components/custom/rating/rating";
+
+const meta: Meta = {
+    title: "Components/Custom/FeedbackButton",
+    parameters: {
+        layout: "centered",
+        docs: {
+            description: {
+                component:
+                    "Feedback components for collecting user input with emoji ratings and comments. Supports various styles and interaction patterns.",
+            },
+        },
+    },
+    tags: ["autodocs"],
+};
+
+export default meta;
+type Story = StoryObj;
+
+export const FeedbackWidgetOne: Story = {
+    render: () => {
+        const [rating, setRating] = React.useState<number | null>(null);
+        const [feedback, setFeedback] = React.useState("");
+        const handleSubmit = () => {
+            console.log("Feedback submitted:", { rating, feedback });
+        }
+
+        return (
+            <div>
+                <Popover>
+                    <PopoverTrigger asChild>
+                        <Button className="cursor-pointer" variant="outline">Feedback</Button>
+                    </PopoverTrigger>
+                    <PopoverContent className="min-w-[352px] p-0 rounded-lg">
+                        <div className="flex flex-col  items-start">
+                            <div className="p-4 w-full">
+                                <Textarea onChange={(e) => setFeedback(e?.target?.value)} className="w-full" placeholder="Your feedback..." />
+                            </div>
+                            <div className="flex justify-between rounded-b-lg w-full items-center border-t p-4 bg-muted">
+                                <Rating
+                                    className="flex gap-5"
+                                    value={rating ?? 0}
+                                    editable
+                                    mode="sentiment"
+                                    shapeClassFilled="fill-none"
+                                    shapeClassEmpty="fill-none"
+                                    onChange={(value) => setRating(value)}
+                                >
+                                    <RatingItem shape={Annoyed} />
+                                    <RatingItem shape={Meh} />
+                                    <RatingItem shape={Frown} />
+                                    <RatingItem shape={Laugh} />
+                                    <RatingItem shape={Smile} />
+                                </Rating>
+                                <Button className="cursor-pointer" onClick={handleSubmit}>Send</Button>
+                            </div>
+
+                        </div>
+                    </PopoverContent>
+                </Popover>
+            </div>
+        );
+    },
+    parameters:{
+        docs:{
+            source:{
+                code:`'use client'
+import React from "react";
+import { Button, Textarea, Rating, RatingItem } from "@c4/reactui";
+import {
+    Popover,
+    PopoverContent,
+    PopoverTrigger,
+} from "@c4/reactui";
+import {
+    Smile,
+    Frown,
+    Meh,
+    Annoyed,
+    Laugh,
+} from "@c4/shad-icons";
+
+const FeedbackWidgetOne: React.FC = () => {
+    const [rating, setRating] = React.useState<number | null>(null);
+    const [feedback, setFeedback] = React.useState("");
+    const handleSubmit = () => {
+        console.log("Feedback submitted:", { rating, feedback });
+    }
+
+    return (
+        <div>
+            <Popover>
+                <PopoverTrigger asChild>
+                    <Button className="cursor-pointer" variant="outline">Feedback</Button>
+                </PopoverTrigger>
+                <PopoverContent className="min-w-[352px] p-0">
+                    <div className="flex flex-col  items-start">
+                        <div className="p-4 w-full">
+                            <Textarea onChange={(e) => setFeedback(e?.target?.value)} className="w-full" placeholder="Your feedback..." />
+                        </div>
+                        <div className="flex justify-between w-full items-center border-t p-4 bg-muted">
+                            <Rating
+                                className="flex gap-5"
+                                value={rating ?? 0}
+                                editable
+                                mode="sentiment"
+                                shapeClassFilled="fill-none"
+                                shapeClassEmpty="fill-none"
+                                onChange={(value) => setRating(value)}
+                            >
+                                <RatingItem shape={Annoyed} />
+                                <RatingItem shape={Meh} />
+                                <RatingItem shape={Frown} />
+                                <RatingItem shape={Laugh} />
+                                <RatingItem shape={Smile} />
+                            </Rating>
+                            <Button className="cursor-pointer" onClick={handleSubmit}>Send</Button>
+                        </div>
+                    </div>
+                </PopoverContent>
+            </Popover>
+        </div>
+    );
+}`
+            }
+        }
+    }
+};
+
+
+export const FeedbackWidgetTwo: Story = {
+    render: () => {
+        const [rating, setRating] = React.useState<number | null>(null);
+        const [isSubmitted, setIsSubmitted] = React.useState<boolean>(false);
+        const [isOpen, setIsOpen] = React.useState(false);
+        const [feedback, setFeedback] = React.useState("");
+        const handleSubmit = () => {
+            console.log("Feedback submitted:", { rating, feedback });
+            setIsSubmitted(true);
+            setIsOpen(false);
+        }
+
+        const handleRatingChange = (value: number): void => {
+            setRating(value);
+            setIsOpen(true);
+        }
+        if (isSubmitted) {
+            return (
+                <div className="w-96  border rounded-lg transition-all duration-300 ease-in-out">
+                    <Rating
+                        label={`Was this helpful?`}
+                        className="flex justify-center gap-3 px-4 pt-4"
+                        value={rating ?? 0}
+                        editable={false}
+                        mode="sentiment"
+                        shapeClassFilled="fill-none"
+                        shapeClassEmpty="fill-none"
+                    >
+                        <RatingItem shape={Annoyed} />
+                        <RatingItem shape={Meh} />
+                        <RatingItem shape={Frown} />
+                        <RatingItem shape={Laugh} />
+                        <RatingItem shape={Smile} />
+                    </Rating>
+                    <div className={cn(
+                        "flex items-center justify-center flex-col h-40 w-full"
+                    )}>
+                        <div className="flex items-center justify-center bg-green-50 w-10 h-10 rounded-full mb-4">
+                            <CircleCheckIcon className=" w-6 h-6 text-green-500" />
+                        </div>
+                        <p className="text-center text-sm text-muted-foreground">
+                            Your feedback has been received! <br /> Thank you for your help.
+                        </p>
+                    </div>
+                </div>
+            )
+        }
+        return (
+            <div className="w-96 border rounded-lg">
+                <Rating
+                    label={`Was this helpful?`}
+                    className="flex justify-center gap-3 p-4"
+                    value={rating ?? 0}
+                    editable
+                    mode="sentiment"
+                    shapeClassFilled="fill-none"
+                    shapeClassEmpty="fill-none"
+                    onChange={handleRatingChange}
+                >
+                    <RatingItem shape={Annoyed} />
+                    <RatingItem shape={Meh} />
+                    <RatingItem shape={Frown} />
+                    <RatingItem shape={Laugh} />
+                    <RatingItem shape={Smile} />
+                </Rating>
+                <div className={cn(
+                    "flex flex-col items-start overflow-hidden transition-all duration-300 ease-in-out",
+                    isOpen ? "max-h-[500px] opacity-100" : "h-1 opacity-0"
+                )}>
+                    <div className="pb-4 px-4 pt-1 w-full">
+                        <Textarea onChange={(e) => setFeedback(e?.target?.value)} className="w-full" placeholder="Your feedback..." />
+                    </div>
+                    <div className="flex justify-end rounded-b-lg w-full items-center border-t p-4 bg-muted">
+                        <Button className="cursor-pointer" onClick={handleSubmit}>Send</Button>
+                    </div>
+                </div>
+            </div>
+        );
+    },
+    parameters: {
+        docs: {
+            source: {
+                code: `'use client'
+import React from "react";
+import { Button, Textarea, Rating, RatingItem } from "@c4/reactui";
+import {
+    Smile,
+    Frown,
+    Meh,
+    CircleCheckIcon,
+    Annoyed,
+    Laugh,
+} from "@c4/shad-icons";
+// import { cn } from "../../../utils/cn"; id exist in your project otherwise use the function below
+import { clsx, type ClassValue } from 'clsx';
+import { twMerge } from 'tailwind-merge';
+
+/**
+ * Merges Tailwind class names, resolving any conflicts.
+ *
+ * @param inputs - An array of class names to merge.
+ * @returns A string of merged and optimized class names.
+ */
+function cn(...inputs: ClassValue[]): string {
+  return twMerge(clsx(inputs));
+}
+const FeedbackWidgetTwo: React.FC = () => {
+    const [rating, setRating] = React.useState<number | null>(null);
+    const [isSubmitted, setIsSubmitted] = React.useState<boolean>(false);
+    const [isOpen, setIsOpen] = React.useState(false);
+    const [feedback, setFeedback] = React.useState("");
+    const handleSubmit = () => {
+        console.log("Feedback submitted:", { rating, feedback });
+        setIsSubmitted(true);
+        setIsOpen(false);
+    }
+        const handleRatingChange = (value: number): void => {
+            setRating(value);
+            setIsOpen(true);
+        }
+            if (isSubmitted) {
+                return (
+                    <div className="w-96  border rounded-lg transition-all duration-300 ease-in-out">
+                    <Rating
+                        label={\`Was this helpful?\`}
+                        className="flex justify-center gap-3 px-4 pt-4"
+                        value={rating ?? 0}
+                        editable={false}
+                        mode="sentiment"
+                        shapeClassFilled="fill-none"
+                        shapeClassEmpty="fill-none"
+                    >
+                        <RatingItem shape={Annoyed} />
+                        <RatingItem shape={Meh} />
+                        <RatingItem shape={Frown} />
+                        <RatingItem shape={Laugh} />
+                        <RatingItem shape={Smile} />
+                    </Rating>
+                    <div className={cn(
+                        "flex items-center justify-center flex-col h-40 w-full"
+                    )}>
+                        <div className="flex items-center justify-center bg-green-50 w-10 h-10 rounded-full mb-4">
+                            <CircleCheckIcon className=" w-6 h-6 text-green-500" />
+                        </div>
+                        <p className="text-center text-sm text-muted-foreground">
+                            Your feedback has been received! <br /> Thank you for your help.
+                        </p>
+                    </div>
+                </div>
+                );
+            }
+            return (
+                <div className="w-96 border rounded-lg">
+                <Rating
+                    label={\`Was this helpful?\`}
+                    className="flex justify-center gap-3 p-4"
+                    value={rating ?? 0}
+                    editable
+                    mode="sentiment"
+                    shapeClassFilled="fill-none"
+                    shapeClassEmpty="fill-none"
+                    onChange={handleRatingChange}
+                >
+                    <RatingItem shape={Annoyed} />
+                    <RatingItem shape={Meh} />
+                    <RatingItem shape={Frown} />
+                    <RatingItem shape={Laugh} />
+                    <RatingItem shape={Smile} />
+                </Rating>
+                <div className={cn(
+                    "flex flex-col items-start overflow-hidden transition-all duration-300 ease-in-out",
+                    isOpen ? "max-h-[500px] opacity-100" : "h-1 opacity-0"
+                )}>
+                    <div className="pb-4 px-4 w-full">
+                        <Textarea onChange={(e) => setFeedback(e?.target?.value)} className="w-full" placeholder="Your feedback..." />
+                    </div>
+                    <div className="flex justify-end rounded-b-lg w-full items-center border-t p-4 bg-muted">
+                        <Button className="cursor-pointer" onClick={handleSubmit}>Send</Button>
+                    </div>
+                </div>
+            </div>
+            );
+        }`
+            },
+        }
+    }
+}
+
