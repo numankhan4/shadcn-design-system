@@ -37,15 +37,20 @@ type Story = StoryObj;
 
 export const FeedbackWidgetOne: Story = {
     render: () => {
+        const [isOpen, setIsOpen] = React.useState<boolean>(false);
         const [rating, setRating] = React.useState<number | null>(null);
         const [feedback, setFeedback] = React.useState("");
         const handleSubmit = () => {
             console.log("Feedback submitted:", { rating, feedback });
+            setIsOpen(false);
+        }
+        const togglePopover = () => {
+            setIsOpen(prev=>!prev);
         }
 
         return (
             <div>
-                <Popover>
+                <Popover open={isOpen} onOpenChange={togglePopover}>
                     <PopoverTrigger asChild>
                         <Button className="cursor-pointer" variant="outline">Feedback</Button>
                     </PopoverTrigger>
@@ -65,9 +70,8 @@ export const FeedbackWidgetOne: Story = {
                                     onChange={(value) => setRating(value)}
                                 >
                                     <RatingItem shape={Annoyed} />
-                                    <RatingItem shape={Meh} />
                                     <RatingItem shape={Frown} />
-                                    <RatingItem shape={Laugh} />
+                                    <RatingItem shape={Meh} />
                                     <RatingItem shape={Smile} />
                                 </Rating>
                                 <Button className="cursor-pointer" onClick={handleSubmit}>Send</Button>
@@ -95,7 +99,6 @@ import {
     Frown,
     Meh,
     Annoyed,
-    Laugh,
 } from "@c4/shad-icons";
 
 const FeedbackWidgetOne: React.FC = () => {
@@ -127,9 +130,8 @@ const FeedbackWidgetOne: React.FC = () => {
                                 onChange={(value) => setRating(value)}
                             >
                                 <RatingItem shape={Annoyed} />
-                                <RatingItem shape={Meh} />
                                 <RatingItem shape={Frown} />
-                                <RatingItem shape={Laugh} />
+                                <RatingItem shape={Meh} />
                                 <RatingItem shape={Smile} />
                             </Rating>
                             <Button className="cursor-pointer" onClick={handleSubmit}>Send</Button>
@@ -175,9 +177,8 @@ export const FeedbackWidgetTwo: Story = {
                         shapeClassEmpty="fill-none"
                     >
                         <RatingItem shape={Annoyed} />
-                        <RatingItem shape={Meh} />
                         <RatingItem shape={Frown} />
-                        <RatingItem shape={Laugh} />
+                        <RatingItem shape={Meh} />
                         <RatingItem shape={Smile} />
                     </Rating>
                     <div className={cn(
@@ -206,9 +207,8 @@ export const FeedbackWidgetTwo: Story = {
                     onChange={handleRatingChange}
                 >
                     <RatingItem shape={Annoyed} />
-                    <RatingItem shape={Meh} />
                     <RatingItem shape={Frown} />
-                    <RatingItem shape={Laugh} />
+                    <RatingItem shape={Meh} />
                     <RatingItem shape={Smile} />
                 </Rating>
                 <div className={cn(
@@ -237,7 +237,6 @@ import {
     Meh,
     CircleCheckIcon,
     Annoyed,
-    Laugh,
 } from "@c4/shad-icons";
 // import { cn } from "../../../utils/cn"; id exist in your project otherwise use the function below
 import { clsx, type ClassValue } from 'clsx';
@@ -279,9 +278,8 @@ const FeedbackWidgetTwo: React.FC = () => {
                         shapeClassEmpty="fill-none"
                     >
                         <RatingItem shape={Annoyed} />
-                        <RatingItem shape={Meh} />
                         <RatingItem shape={Frown} />
-                        <RatingItem shape={Laugh} />
+                        <RatingItem shape={Meh} />
                         <RatingItem shape={Smile} />
                     </Rating>
                     <div className={cn(
@@ -310,9 +308,8 @@ const FeedbackWidgetTwo: React.FC = () => {
                     onChange={handleRatingChange}
                 >
                     <RatingItem shape={Annoyed} />
-                    <RatingItem shape={Meh} />
                     <RatingItem shape={Frown} />
-                    <RatingItem shape={Laugh} />
+                    <RatingItem shape={Meh} />
                     <RatingItem shape={Smile} />
                 </Rating>
                 <div className={cn(
