@@ -49,7 +49,7 @@ type Story = StoryObj<typeof meta>
 export const Playground: Story = {
   render: (args) => {
     return (
-      <div className="w-full max-w-2xl">
+      <div className="">
         <SignatureRoot {...args}>
           <SignatureTabs />
           <SignatureCanvas />
@@ -59,12 +59,25 @@ export const Playground: Story = {
       </div>
     )
   },
-  args: {
-    defaultMode: "draw",
-    maxFiles: 10,
-    maxFileSize: 5 * 1024 * 1024,
-    disabled: false,
-    showTabs: true,
+    parameters: {
+    docs: {
+      description: {
+        story: 'Play around with the props below to test different configurations of the Signature component.',
+      },
+      source: {
+        code: `import * as React from "react";
+      export default function Basic() {
+        return (
+          <SignatureRoot>
+            <SignatureTabs />
+            <SignatureCanvas />
+            <SignatureUpload />
+            <SignatureToolbar />
+          </SignatureRoot>
+        );
+      }`,
+      },
+    },
   },
 }
 
@@ -74,7 +87,7 @@ export const Playground: Story = {
 export const WithTabs: Story = {
   render: () => {
     return (
-      <div className="w-full max-w-2xl">
+      <div className="">
         <SignatureRoot defaultMode="draw">
           <SignatureTabs />
           <SignatureCanvas />
@@ -84,6 +97,34 @@ export const WithTabs: Story = {
       </div>
     )
   },
+  parameters: {
+    docs: {
+      description: {
+        story: 'Complete signature component with tabs for switching between Draw and Upload modes.',
+      },
+      source: {
+        code: `import * as React from "react";
+import {
+  SignatureRoot,
+  SignatureTabs,
+  SignatureCanvas,
+  SignatureUpload,
+  SignatureToolbar,
+} from "@c4/reactui";
+
+export default function WithTabs() {
+  return (
+    <SignatureRoot defaultMode="draw">
+      <SignatureTabs />
+      <SignatureCanvas />
+      <SignatureUpload />
+      <SignatureToolbar />
+    </SignatureRoot>
+  );
+}`,
+      },
+    },
+  },
 }
 
 /**
@@ -92,13 +133,37 @@ export const WithTabs: Story = {
 export const DrawModeOnly: Story = {
   render: () => {
     return (
-      <div className="w-full max-w-2xl">
+      <div className="">
         <SignatureRoot defaultMode="draw" showTabs={false}>
           <SignatureCanvas width={600} height={300} />
           <SignatureToolbar />
         </SignatureRoot>
       </div>
     )
+  },
+  parameters: {
+    docs: {
+      description: {
+        story: 'Draw mode only without tabs - perfect for simple signature capture.',
+      },
+      source: {
+        code: `import * as React from "react";
+import {
+  SignatureRoot,
+  SignatureCanvas,
+  SignatureToolbar,
+} from "@c4/reactui";
+
+export default function DrawModeOnly() {
+  return (
+    <SignatureRoot defaultMode="draw" showTabs={false}>
+      <SignatureCanvas width={600} height={300} />
+      <SignatureToolbar />
+    </SignatureRoot>
+  );
+}`,
+      },
+    },
   },
 }
 
@@ -164,6 +229,62 @@ export const CustomStyling: Story = {
       </div>
     )
   },
+  parameters: {
+    docs: {
+      description: {
+        story: 'Demonstrates all available styling props for complete customization.',
+      },
+      source: {
+        code: `import * as React from "react";
+import {
+  SignatureRoot,
+  SignatureTabs,
+  SignatureCanvas,
+  SignatureUpload,
+  SignatureToolbar,
+} from "@c4/reactui";
+
+export default function CustomStyling() {
+  return (
+    <SignatureRoot 
+      defaultMode="draw" 
+      defaultStrokeColor="#8B5CF6" 
+      defaultStrokeWidth={5}
+    >
+      <SignatureTabs 
+        labels={{ draw: "✍️ Draw Signature", upload: "📤 Upload Image" }}
+        containerClassName="bg-gradient-to-r from-purple-50 to-pink-50 dark:from-purple-950/30 dark:to-pink-950/30"
+        tabClassName="text-base font-semibold data-[state=active]:border-purple-500 data-[state=active]:text-purple-700"
+      />
+
+      <SignatureCanvas 
+        width={800} 
+        height={450} 
+        backgroundColor="#FEFCE8"
+        containerClassName="bg-gradient-to-b from-blue-50 to-indigo-50 p-8"
+        borderClassName="border-4 border-dashed border-purple-300 rounded-2xl hover:border-purple-400 transition-colors"
+      />
+
+      <SignatureUpload 
+        width={900}
+        height={450}
+        containerClassName="bg-gradient-to-b from-blue-50 to-indigo-50 p-8"
+        dropzoneClassName="border-4 border-dashed border-blue-400 rounded-2xl hover:bg-blue-50 transition-all shadow-xl"
+        dropzoneText="Drop your signature image here or click the button below"
+        uploadButtonClassName="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-semibold px-8 py-3 rounded-xl shadow-lg"
+      />
+
+      <SignatureToolbar
+        colors={["#000000", "#8B5CF6", "#EC4899", "#10B981", "#F59E0B", "#EF4444", "#3B82F6"]}
+        strokeWidths={[2, 3, 4, 5, 6, 8, 10, 12]}
+        containerClassName="bg-purple-50 dark:bg-purple-900/20 border-t border-purple-200 rounded-b-lg py-3 px-4"
+      />
+    </SignatureRoot>
+  );
+}`,
+      },
+    },
+  },
 }
 
 /**
@@ -172,7 +293,7 @@ export const CustomStyling: Story = {
 export const Disabled: Story = {
   render: () => {
     return (
-      <div className="w-full max-w-2xl">
+      <div className="">
         <SignatureRoot disabled={true}>
           <SignatureTabs />
           <SignatureCanvas />
@@ -181,6 +302,34 @@ export const Disabled: Story = {
         </SignatureRoot>
       </div>
     )
+  },
+  parameters: {
+    docs: {
+      description: {
+        story: 'Disabled state prevents all user interactions.',
+      },
+      source: {
+        code: `import * as React from "react";
+import {
+  SignatureRoot,
+  SignatureTabs,
+  SignatureCanvas,
+  SignatureUpload,
+  SignatureToolbar,
+} from "@c4/reactui";
+
+export default function Disabled() {
+  return (
+    <SignatureRoot disabled={true}>
+      <SignatureTabs />
+      <SignatureCanvas />
+      <SignatureUpload />
+      <SignatureToolbar />
+    </SignatureRoot>
+  );
+}`,
+      },
+    },
   },
 }
 
@@ -193,7 +342,7 @@ export const CustomizableToolbar: Story = {
       <div className="space-y-8">
         <div>
           <h3 className="text-sm font-semibold mb-2">Only Clear & Download</h3>
-          <div className="w-full max-w-2xl">
+          <div className="">
             <SignatureRoot defaultMode="draw">
               <SignatureCanvas />
               <SignatureToolbar 
@@ -210,7 +359,7 @@ export const CustomizableToolbar: Story = {
 
         <div>
           <h3 className="text-sm font-semibold mb-2">Drawing Tools Only (No Undo/Redo)</h3>
-          <div className="w-full max-w-2xl">
+          <div className="">
             <SignatureRoot defaultMode="draw">
               <SignatureCanvas />
               <SignatureToolbar 
@@ -227,7 +376,7 @@ export const CustomizableToolbar: Story = {
 
         <div>
           <h3 className="text-sm font-semibold mb-2">Read-only Mode (Download Only)</h3>
-          <div className="w-full max-w-2xl">
+          <div className="">
             <SignatureRoot defaultMode="draw">
               <SignatureCanvas />
               <SignatureToolbar 
@@ -244,6 +393,72 @@ export const CustomizableToolbar: Story = {
       </div>
     )
   },
+  parameters: {
+    docs: {
+      description: {
+        story: 'Control which toolbar buttons are visible for different use cases.',
+      },
+      source: {
+        code: `import * as React from "react";
+import {
+  SignatureRoot,
+  SignatureCanvas,
+  SignatureToolbar,
+} from "@c4/reactui";
+
+// Only Clear & Download
+export function MinimalToolbar() {
+  return (
+    <SignatureRoot defaultMode="draw">
+      <SignatureCanvas />
+      <SignatureToolbar 
+        showColorPicker={false}
+        showStrokeWidth={false}
+        showUndo={false}
+        showRedo={false}
+        showClear={true}
+        showDownload={true}
+      />
+    </SignatureRoot>
+  );
+}
+
+// Drawing Tools Only (No Undo/Redo)
+export function DrawingToolsOnly() {
+  return (
+    <SignatureRoot defaultMode="draw">
+      <SignatureCanvas />
+      <SignatureToolbar 
+        showColorPicker={true}
+        showStrokeWidth={true}
+        showUndo={false}
+        showRedo={false}
+        showClear={true}
+        showDownload={true}
+      />
+    </SignatureRoot>
+  );
+}
+
+// Read-only Mode (Download Only)
+export function ReadOnlyMode() {
+  return (
+    <SignatureRoot defaultMode="draw">
+      <SignatureCanvas />
+      <SignatureToolbar 
+        showColorPicker={false}
+        showStrokeWidth={false}
+        showUndo={false}
+        showRedo={false}
+        showClear={false}
+        showDownload={true}
+      />
+    </SignatureRoot>
+  );
+}`,
+      },
+    },
+  },
 }
 
 /**
@@ -252,7 +467,7 @@ export const CustomizableToolbar: Story = {
 export const RestrictedUpload: Story = {
   render: () => {
     return (
-      <div className="w-full max-w-2xl">
+      <div className="">
         <SignatureRoot
           defaultMode="upload"
           maxFiles={1}
@@ -267,51 +482,41 @@ export const RestrictedUpload: Story = {
       </div>
     )
   },
-}
+  parameters: {
+    docs: {
+      description: {
+        story: 'Restrict file uploads with size and format limitations.',
+      },
+      source: {
+        code: `import * as React from "react";
+import {
+  SignatureRoot,
+  SignatureTabs,
+  SignatureCanvas,
+  SignatureUpload,
+  SignatureToolbar,
+} from "@c4/reactui";
 
-/**
- * With Accept Button - for explicit signature confirmation
- */
-export const WithAcceptButton: Story = {
-  render: () => {
-    const [status, setStatus] = React.useState<string>("Draw or upload your signature")
-
-    return (
-      <div className="space-y-4">
-        <div className="w-full max-w-2xl">
-          <SignatureRoot
-            showAcceptButton={true}
-            acceptButtonLabel="Accept Signature"
-            onAccept={(dataUrl) => {
-              setStatus(`✅ Signature accepted! Data URL length: ${dataUrl.length} characters`)
-              console.log("Signature accepted:", dataUrl)
-            }}
-            onChange={(value) => {
-              if (!value) {
-                setStatus("Draw or upload your signature")
-              }
-            }}
-          >
-            <SignatureTabs />
-            <SignatureCanvas />
-            <SignatureUpload />
-            <SignatureToolbar />
-          </SignatureRoot>
-        </div>
-
-        <div className="w-full max-w-2xl p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border border-blue-200 dark:border-blue-800">
-          <p className="text-sm">
-            <strong>Status:</strong> {status}
-          </p>
-          <p className="text-xs text-gray-600 dark:text-gray-400 mt-2">
-            The "Accept" button explicitly saves and confirms the signature. 
-            Use this for forms where users must consciously confirm their signature.
-          </p>
-        </div>
-      </div>
-    )
+export default function RestrictedUpload() {
+  return (
+    <SignatureRoot
+      defaultMode="upload"
+      maxFiles={1}
+      maxFileSize={1 * 1024 * 1024} // 1MB
+      acceptedFormats={["image/png", "image/jpeg"]}
+    >
+      <SignatureTabs />
+      <SignatureCanvas />
+      <SignatureUpload />
+      <SignatureToolbar showColorPicker={false} showStrokeWidth={false} />
+    </SignatureRoot>
+  );
+}`,
+      },
+    },
   },
 }
+
 
 /**
  * Form integration example with Accept button
@@ -331,7 +536,7 @@ export const FormIntegration: Story = {
     }
 
     return (
-      <form onSubmit={handleSubmit} className="space-y-6 w-full max-w-2xl">
+      <form onSubmit={handleSubmit} className="space-y-6 ">
         <div>
           <label htmlFor="form-name" className="block text-sm font-medium mb-2">
             Name
@@ -399,6 +604,97 @@ export const FormIntegration: Story = {
       </form>
     )
   },
+  parameters: {
+    docs: {
+      description: {
+        story: 'Integrate signature component into a form with controlled state.',
+      },
+      source: {
+        code: `import * as React from "react";
+import {
+  SignatureRoot,
+  SignatureTabs,
+  SignatureCanvas,
+  SignatureUpload,
+  SignatureToolbar,
+} from "@c4/reactui";
+
+export default function FormIntegration() {
+  const [formData, setFormData] = React.useState({
+    name: "",
+    email: "",
+    signature: null,
+  });
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    console.log("Form submitted:", formData);
+    alert(\`Form submitted! Name: \${formData.name}, Email: \${formData.email}\`);
+  };
+
+  return (
+    <form onSubmit={handleSubmit} className="space-y-6">
+      <div>
+        <label htmlFor="name" className="block text-sm font-medium mb-2">
+          Name
+        </label>
+        <input
+          id="name"
+          type="text"
+          value={formData.name}
+          onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+          className="w-full px-3 py-2 border rounded-md"
+          required
+        />
+      </div>
+
+      <div>
+        <label htmlFor="email" className="block text-sm font-medium mb-2">
+          Email
+        </label>
+        <input
+          id="email"
+          type="email"
+          value={formData.email}
+          onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+          className="w-full px-3 py-2 border rounded-md"
+          required
+        />
+      </div>
+
+      <div>
+        <label className="block text-sm font-medium mb-2">
+          Signature *
+        </label>
+        <SignatureRoot
+          value={formData.signature}
+          onChange={(value) => setFormData({ ...formData, signature: value })}
+          showAcceptButton={true}
+          acceptButtonLabel="Accept"
+          onAccept={(dataUrl) => {
+            setFormData({ ...formData, signature: dataUrl });
+          }}
+        >
+          <SignatureTabs />
+          <SignatureCanvas />
+          <SignatureUpload />
+          <SignatureToolbar />
+        </SignatureRoot>
+      </div>
+
+      <button
+        type="submit"
+        disabled={!formData.signature}
+        className="px-6 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 disabled:bg-gray-400"
+      >
+        Submit Form
+      </button>
+    </form>
+  );
+}`,
+      },
+    },
+  },
 }
 
 
@@ -419,6 +715,34 @@ export const CompactSize: Story = {
       </div>
     )
   },
+  parameters: {
+    docs: {
+      description: {
+        story: 'Compact version optimized for mobile or small spaces.',
+      },
+      source: {
+        code: `import * as React from "react";
+import {
+  SignatureRoot,
+  SignatureTabs,
+  SignatureCanvas,
+  SignatureUpload,
+  SignatureToolbar,
+} from "@c4/reactui";
+
+export default function CompactSize() {
+  return (
+    <SignatureRoot defaultMode="draw">
+      <SignatureTabs />
+      <SignatureCanvas width={400} height={200} />
+      <SignatureUpload />
+      <SignatureToolbar strokeWidths={[1, 2, 3]} />
+    </SignatureRoot>
+  );
+}`,
+      },
+    },
+  },
 }
 /**
  * With event callbacks for tracking user interactions
@@ -433,7 +757,7 @@ export const WithCallbacks: Story = {
 
     return (
       <div className="space-y-4">
-        <div className="w-full max-w-2xl">
+        <div className="">
           <SignatureRoot
             onDrawStart={() => addEvent("✏️ Drawing started")}
             onDrawEnd={() => addEvent("✅ Drawing ended")}
@@ -458,7 +782,7 @@ export const WithCallbacks: Story = {
           </SignatureRoot>
         </div>
 
-        <div className="w-full max-w-2xl">
+        <div className="">
           <div className="p-4 bg-gray-50 dark:bg-gray-900 rounded-lg">
             <h3 className="text-sm font-semibold mb-2">Event Log:</h3>
             <div className="space-y-1 text-xs font-mono max-h-40 overflow-y-auto">
@@ -477,81 +801,70 @@ export const WithCallbacks: Story = {
       </div>
     )
   },
-}
+  parameters: {
+    docs: {
+      description: {
+        story: 'Track user interactions with event callbacks.',
+      },
+      source: {
+        code: `import * as React from "react";
+import {
+  SignatureRoot,
+  SignatureTabs,
+  SignatureCanvas,
+  SignatureUpload,
+  SignatureToolbar,
+} from "@c4/reactui";
 
-/**
- * Upload Mode with Ref - Clear files programmatically after accepting
- */
-export const UploadWithRefControl: Story = {
-  render: () => {
-    const signatureRef = React.useRef<any>(null)
-    const [status, setStatus] = React.useState<string>("Upload a signature image")
-    const [submittedSignatures, setSubmittedSignatures] = React.useState<string[]>([])
+export default function WithCallbacks() {
+  const [events, setEvents] = React.useState([]);
 
-    const handleAccept = async (dataUrl: string) => {
-      setStatus("✅ Signature accepted! Processing...")
-      
-      // Simulate API submission
-      setTimeout(() => {
-        setSubmittedSignatures(prev => [...prev, dataUrl])
-        setStatus("✅ Signature submitted successfully! Upload another if needed.")
-        
-        // Clear the component for next signature
-        if (signatureRef.current) {
-          signatureRef.current.clear()
-        }
-      }, 1000)
-    }
+  const addEvent = (event) => {
+    setEvents((prev) => [...prev, \`\${new Date().toLocaleTimeString()}: \${event}\`].slice(-10));
+  };
 
-    return (
-      <div className="space-y-4">
-        <div className="w-full max-w-2xl">
-          <SignatureRoot
-            ref={signatureRef}
-            defaultMode="upload"
-            showAcceptButton={true}
-            acceptButtonLabel="Accept & Submit"
-            onAccept={handleAccept}
-            onChange={(value) => {
-              if (!value) {
-                setStatus("Upload a signature image")
-              } else {
-                setStatus("Ready to accept signature")
-              }
-            }}
-          >
-            <SignatureTabs />
-            <SignatureCanvas />
-            <SignatureUpload />
-            <SignatureToolbar />
-          </SignatureRoot>
+  return (
+    <div className="space-y-4">
+      <SignatureRoot
+        onDrawStart={() => addEvent("✏️ Drawing started")}
+        onDrawEnd={() => addEvent("✅ Drawing ended")}
+        onBeforeClear={() => {
+          const confirmed = window.confirm("Are you sure you want to clear?");
+          if (!confirmed) addEvent("❌ Clear cancelled");
+          return confirmed;
+        }}
+        onClear={() => addEvent("🗑️ Canvas cleared")}
+        onUndo={() => addEvent("↩️ Undo performed")}
+        onRedo={() => addEvent("↪️ Redo performed")}
+        onSave={(dataUrl) => addEvent(\`💾 Saved (\${dataUrl.length} bytes)\`)}
+        onEmpty={() => addEvent("⚪ Canvas is empty")}
+        onNotEmpty={() => addEvent("🎨 Canvas has content")}
+      >
+        <SignatureTabs />
+        <SignatureCanvas />
+        <SignatureUpload />
+        <SignatureToolbar />
+      </SignatureRoot>
+
+      <div className="p-4 bg-gray-50 rounded-lg">
+        <h3 className="text-sm font-semibold mb-2">Event Log:</h3>
+        <div className="space-y-1 text-xs font-mono max-h-40 overflow-y-auto">
+          {events.length === 0 ? (
+            <p className="text-gray-500">No events yet. Start drawing!</p>
+          ) : (
+            events.map((event, index) => (
+              <div key={index}>{event}</div>
+            ))
+          )}
         </div>
-
-        <div className="w-full max-w-2xl p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border border-blue-200 dark:border-blue-800">
-          <p className="text-sm">
-            <strong>Status:</strong> {status}
-          </p>
-          <p className="text-xs text-gray-600 dark:text-gray-400 mt-2">
-            This example uses <code className="bg-white dark:bg-gray-800 px-1 rounded">ref.current.clear()</code> to 
-            automatically clear uploaded files after accepting, allowing multiple sequential submissions.
-          </p>
-        </div>
-
-        {submittedSignatures.length > 0 && (
-          <div className="w-full max-w-2xl p-4 bg-green-50 dark:bg-green-900/20 rounded-lg border border-green-200 dark:border-green-800">
-            <h3 className="text-sm font-semibold mb-2">Submitted Signatures ({submittedSignatures.length}):</h3>
-            <div className="grid grid-cols-3 gap-2">
-              {submittedSignatures.map((sig, index) => (
-                <div key={index} className="border rounded p-2 bg-white dark:bg-gray-800">
-                  <img src={sig} alt={`Signature ${index + 1}`} className="w-full h-auto" />
-                  <p className="text-xs text-center mt-1">#{index + 1}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
       </div>
-    )
+    </div>
+  );
+}`,
+      },
+    },
   },
 }
+
+
 
