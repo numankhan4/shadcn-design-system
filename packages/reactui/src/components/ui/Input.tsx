@@ -17,14 +17,14 @@ function Input({ className, type, inputSize = "md", ...props }: InputProps) {
         "aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive",
         // Size variants
         {
-          // xs: text-base (16px) / leading-3 (12px), h-7 (28px)
-          "h-7 px-2 py-1 text-base leading-3 file:h-5 file:text-xs": inputSize === "xs",
-          // sm: text-sm (20px responsive) / leading-[14px], h-8 (32px)
-          "h-8 px-2.5 py-1.5 text-sm leading-[14px] file:h-6 file:text-xs": inputSize === "sm",
-          // md: text-sm (20px responsive) / leading-[14px], h-9 (36px) - default
-          "h-9 px-3 py-1.5 text-sm leading-[14px] file:h-7 file:text-sm shadow-xs": inputSize === "md",
-          // lg: text-sm (20px responsive) / leading-[14px], h-10 (40px)
-          "h-10 px-3.5 py-2 text-sm leading-[14px] file:h-8 file:text-sm": inputSize === "lg",
+          // xs: --font-size-paragraph (16px) / leading-3 (12px), h-7 (28px)
+          "h-7 px-2 py-1 text-[length:var(--font-size-paragraph)] leading-3 file:h-5 file:text-[length:var(--font-size-small)]": inputSize === "xs",
+          // sm: --font-size-lead (20px) / leading-[14px], h-8 (32px)
+          "h-8 px-2.5 py-1.5 text-[length:var(--font-size-lead)] leading-[14px] file:h-6 file:text-[length:var(--font-size-small)]": inputSize === "sm",
+          // md: --font-size-lead (20px) / leading-[14px], h-9 (36px) - default
+          "h-9 px-3 py-1.5 text-[length:var(--font-size-lead)] leading-[14px] file:h-7 file:text-[length:var(--font-size-paragraph)] shadow-xs": inputSize === "md",
+          // lg: --font-size-lead (20px) / leading-[14px], h-10 (40px)
+          "h-10 px-3.5 py-2 text-[length:var(--font-size-lead)] leading-[14px] file:h-8 file:text-[length:var(--font-size-paragraph)]": inputSize === "lg",
         },
         className
       )}
