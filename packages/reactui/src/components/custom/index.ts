@@ -56,3 +56,8 @@ export * from "./color-picker";
 export * from "./color-picker/color-picker-field";
 export * from "./confetti";
 export * from "./file-tree";
+
+// FAB (Floating Action Button)
+export { FABRoot, FABTrigger, FABMenu, FABItem, FABLabel, FABBadge, MemoizedFABItem } from "./fab";
+export type { FABRootProps, FABTriggerProps, FABMenuProps, FABItemProps, FABLabelProps, FABBadgeProps, FABPosition, FABSize, FABVariant, FABShape, FABMenuDirection, FABItemConfig } from "./fab";
+export { loadIcon, preloadIcons, clearIconCache, getIconCacheStats } from "./fab";

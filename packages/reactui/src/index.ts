@@ -3,6 +3,7 @@ export * from './theme';
 export * from './hooks';
 export { ThemeProvider } from "./lib/theme-provider";
 export { cn } from "./utils/cn";
+export * from './contexts/settingsContext'
 
 // Extended Components
 export * from './components/extended';
