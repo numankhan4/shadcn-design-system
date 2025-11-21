@@ -50,7 +50,7 @@ export interface SignatureCanvasProps extends Omit<React.CanvasHTMLAttributes<HT
 export const SignatureCanvas = React.forwardRef<HTMLCanvasElement, SignatureCanvasProps>(
   (
     {
-      width = 560,
+      width = 576,
       height = 300,
       backgroundColor = "transparent",
       throttleMs = 16, // ~60fps by default
@@ -189,9 +189,9 @@ export const SignatureCanvas = React.forwardRef<HTMLCanvasElement, SignatureCanv
         window.removeEventListener('resize', debouncedResize)
         clearTimeout(resizeTimeout)
       }
-    }, [responsive, width, height, strokeColor, strokeWidth, maintainAspectRatio, canvasRef])
+    }, [responsive, width, height, maintainAspectRatio, canvasRef]) // Removed strokeColor and strokeWidth from dependencies
 
-    // Update stroke style when color or width changes (without clearing canvas)
+    // Update stroke style when color or width changes (without resizing canvas)
     React.useEffect(() => {
       if (context) {
         context.strokeStyle = strokeColor
@@ -414,7 +414,7 @@ export const SignatureCanvas = React.forwardRef<HTMLCanvasElement, SignatureCanv
         role="tabpanel"
         aria-labelledby="signature-draw-tab"
         className={cn(
-          responsive ? "p-4 sm:p-6" : "p-6",
+          responsive ? "" : "",
           mode !== "draw" && "hidden",
           containerClassName
         )}
@@ -439,7 +439,6 @@ export const SignatureCanvas = React.forwardRef<HTMLCanvasElement, SignatureCanv
             onTouchEnd={stopDrawing}
             className={cn(
               "touch-none cursor-crosshair",
-              "border border-border rounded-md",
               "bg-white dark:bg-gray-900",
               responsive && "max-w-full h-auto",
               disabled && "cursor-not-allowed",
