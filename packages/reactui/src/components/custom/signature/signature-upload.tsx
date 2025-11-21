@@ -155,7 +155,7 @@ export const SignatureUpload = React.forwardRef<HTMLDivElement, SignatureUploadP
         aria-labelledby="signature-upload-tab"
         ref={ref}
         className={cn(
-          responsive ? "p-4 sm:p-6 space-y-4 bg-secondary" : "p-6 space-y-4 bg-secondary",
+          responsive ? "p-4 space-y-4 bg-secondary dark:bg-secondary/10" : "p-6 space-y-4 bg-secondary dark:bg-transparent",
           mode !== "upload" && "hidden",
           containerClassName,
           className
@@ -176,7 +176,7 @@ export const SignatureUpload = React.forwardRef<HTMLDivElement, SignatureUploadP
             onDragOver={uploadActions.handleDragOver}
             onDrop={uploadActions.handleDrop}
             className={cn(
-              "relative rounded-lg p-6 sm:p-8 text-center transition-colors bg-white border-2 border-dashed",
+              "relative rounded-lg p-6 sm:p-8 text-center transition-colors bg-white dark:bg-card border border-dashed",
               uploadState.isDragging
                 ? "border-primary bg-primary/5"
                 : "border-border hover:border-primary/50",
@@ -206,7 +206,7 @@ export const SignatureUpload = React.forwardRef<HTMLDivElement, SignatureUploadP
             />
 
           <div className="flex flex-col items-center gap-3 sm:gap-4">
-            <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-secondary flex items-center justify-center">
+            <div className="w-16 h-16 rounded-full bg-secondary flex items-center justify-center">
               <Image className="w-5 h-5 sm:w-6 sm:h-6 text-muted-foreground" />
             </div>
 
@@ -227,7 +227,7 @@ export const SignatureUpload = React.forwardRef<HTMLDivElement, SignatureUploadP
               size="sm"
               onClick={uploadActions.openFileDialog}
               disabled={disabled}
-              className={cn("mt-1 sm:mt-2", uploadButtonClassName)}
+              className={cn("h-9 w-38 mt-1 sm:mt-2 bg-primary text-primary-foreground dark:bg-primary dark:text-primary-foreground border border-primary cursor-pointer hover:bg-primary/90 hover:border-primary/90 hover:text-primary-foreground", uploadButtonClassName)}
             >
               <Upload className="w-4 h-4 mr-2" />
               Select Images
@@ -250,10 +250,10 @@ export const SignatureUpload = React.forwardRef<HTMLDivElement, SignatureUploadP
         {/* Uploaded Files */}
         {uploadState.files.length > 0 && (
           <div className="space-y-2">
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
               <h4 className="text-sm font-semibold">
                 Signature Image{" "}
-                <span className="text-muted-foreground font-normal">
+                <span className="text-muted-foreground font-normal ml-2">
                   Total: {formatBytes(totalSize)}
                 </span>
               </h4>
@@ -261,6 +261,7 @@ export const SignatureUpload = React.forwardRef<HTMLDivElement, SignatureUploadP
                 type="button"
                 variant="outline"
                 size="sm"
+                className="cursor-pointer"
                 onClick={clearAll}
                 disabled={disabled}
               >
@@ -268,25 +269,25 @@ export const SignatureUpload = React.forwardRef<HTMLDivElement, SignatureUploadP
               </Button>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-3">
               {uploadState.files.map((fileItem) => (
                 <div
                   key={fileItem.id}
-                  className="relative group rounded-lg border border-border overflow-hidden bg-muted"
+                  className="relative group rounded-lg border-3 border-[#cccccc99] overflow-hidden bg-muted"
                 >
                   <img
                     src={fileItem.preview}
                     alt={`Signature ${fileItem.file.name}`}
-                    className="w-full h-32 object-cover"
+                    className="w-full h-24 object-cover"
                   />
                   
-                  <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
+                  <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2 "> 
                     <Button
                       type="button"
                       size="icon"
                       variant="secondary"
                       onClick={() => window.open(fileItem.preview, "_blank")}
-                      className="rounded-full"
+                      className="rounded-full mb-4 cursor-pointer"
                       aria-label={`Preview ${fileItem.file.name}`}
                     >
                       <ZoomIn className="w-4 h-4" />
@@ -297,7 +298,7 @@ export const SignatureUpload = React.forwardRef<HTMLDivElement, SignatureUploadP
                       variant="secondary"
                       onClick={() => removeFile(fileItem.id)}
                       disabled={disabled}
-                      className="rounded-full"
+                      className="rounded-full mb-4 cursor-pointer"
                       aria-label={`Remove ${fileItem.file.name}`}
                     >
                       <X className="w-4 h-4" />
