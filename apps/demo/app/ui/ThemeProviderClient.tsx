@@ -10,7 +10,7 @@ interface Props {
   switcherVariant?: 'select' | 'button';
 }
 
-export function ThemeProviderClient({ children, defaultTheme = "light", switcherVariant = "select" }: Readonly<Props>) {
+export function ThemeProviderClient({ children, defaultTheme = "light", switcherVariant = "button" }: Readonly<Props>) {
   return (
     <ThemeProvider defaultTheme={defaultTheme} switcherVariant={switcherVariant}>
       {children}

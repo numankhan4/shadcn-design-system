@@ -3,8 +3,6 @@ import * as React from "react"
 import { InlineEdit } from "../../../components/custom/inline-edit/inline-edit"
 import { Input } from "../../../components/ui/Input"
 import { Textarea } from "../../../components/ui/textarea"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../../../components/ui/select"
-import { Badge } from "../../../components/ui/badge"
 import { cn } from "../../../utils/cn"
 
 // Helper component for InlineEditableTextfield (without action buttons)
@@ -80,10 +78,132 @@ import { InlineEdit } from "@c4/reactui"
       },
     },
   },
+  argTypes: {
+    size: {
+      control: "select",
+      options: ["xs", "sm", "base", "lg", "xl"],
+      description: "Size variant for the component",
+      table: {
+        defaultValue: { summary: "base" },
+      },
+    },
+    iconMode: {
+      control: "boolean",
+      description: "Use icon-only action buttons (✓/✕) instead of text buttons",
+      table: {
+        defaultValue: { summary: "false" },
+      },
+    },
+    hideActionButtons: {
+      control: "boolean",
+      description: "Hide action buttons - auto-saves on blur or Enter",
+      table: {
+        defaultValue: { summary: "false" },
+      },
+    },
+    disabled: {
+      control: "boolean",
+      description: "Disable the inline edit component",
+      table: {
+        defaultValue: { summary: "false" },
+      },
+    },
+    readViewFitContainerWidth: {
+      control: "boolean",
+      description: "Make read view span full container width",
+      table: {
+        defaultValue: { summary: "false" },
+      },
+    },
+    keepEditViewOpenOnBlur: {
+      control: "boolean",
+      description: "Prevent closing edit view on blur (useful for textareas)",
+      table: {
+        defaultValue: { summary: "false" },
+      },
+    },
+    required: {
+      control: "boolean",
+      description: "Mark field as required with validation",
+      table: {
+        defaultValue: { summary: "false" },
+      },
+    },
+    autoFocusOnEdit: {
+      control: "boolean",
+      description: "Auto-focus input when entering edit mode",
+      table: {
+        defaultValue: { summary: "true" },
+      },
+    },
+  },
+  args: {
+    size: "base",
+    iconMode: false,
+    hideActionButtons: false,
+    disabled: false,
+    readViewFitContainerWidth: false,
+    keepEditViewOpenOnBlur: false,
+    required: false,
+    autoFocusOnEdit: true,
+  },
 }
 
 export default meta
 type Story = StoryObj<typeof meta>
+
+/**
+ * Interactive playground to test all inline edit configurations and behaviors
+ */
+export const Playground: Story = {
+  render: (args) => {
+    const initialValue = "Edit me!"
+    const [editValue, setEditValue] = React.useState(initialValue)
+
+    return (
+      <div className="space-y-4 max-w-md">
+        <div>
+          <label className="text-sm font-medium mb-2 block">Editable Field</label>
+          <InlineEdit
+            {...args}
+            value={editValue}
+            onChange={setEditValue}
+            label="Editable Field"
+            editButtonLabel={editValue || initialValue}
+            editView={({ errorMessage, ...fieldProps }) => (
+              <Input {...fieldProps} autoFocus className="w-full rounded-none rounded-t-lg rounded-bl-lg" />
+            )}
+            readView={() => (
+              <div className="px-3 py-2 min-h-9 flex items-center">
+                {editValue || initialValue}
+              </div>
+            )}
+            onConfirm={(value) => setEditValue(value)}
+            validate={args.required ? (value) => {
+              if (!value || value.trim() === "") {
+                return "This field is required"
+              }
+              return true
+            } : undefined}
+          />
+        </div>
+        <div className="text-sm text-muted-foreground">
+          Current value: <strong>{editValue}</strong>
+        </div>
+        <div className="text-xs text-muted-foreground mt-4 p-3 bg-muted rounded-md">
+          <p className="font-medium mb-2">Try the controls above to:</p>
+          <ul className="list-disc list-inside space-y-1">
+            <li>Change size variants (xs, sm, base, lg, xl)</li>
+            <li>Toggle icon mode for compact buttons</li>
+            <li>Hide action buttons for auto-save behavior</li>
+            <li>Enable/disable the component</li>
+            <li>Test required field validation</li>
+          </ul>
+        </div>
+      </div>
+    )
+  },
+}
 
 /**
  * Basic text field inline edit - the default and most common use case.
@@ -104,7 +224,7 @@ export const TextField: Story = {
             label="Team name"
             editButtonLabel={editValue || initialValue}
             editView={({ errorMessage, ...fieldProps }) => (
-              <Input {...fieldProps} autoFocus className="w-full" />
+              <Input {...fieldProps} autoFocus className="w-full rounded-none rounded-t-lg rounded-bl-lg" />
             )}
             readView={() => (
               <div className="px-3 py-2 min-h-9 flex items-center">
@@ -116,6 +236,181 @@ export const TextField: Story = {
         </div>
         <div className="text-sm text-muted-foreground">
           Current value: <strong>{editValue}</strong>
+        </div>
+      </div>
+    )
+  },
+}
+
+/**
+ * Icon-only action buttons - compact variant with tick/cross icons instead of text buttons.
+ * Perfect for tight spaces or minimalist designs. Uses iconMode prop.
+ */
+export const TextFieldIconMode: Story = {
+  render: () => {
+    const initialValue = "Team name"
+    const [editValue, setEditValue] = React.useState(initialValue)
+
+    return (
+      <div className="space-y-4 max-w-md">
+        <div>
+          <label className="text-sm font-medium mb-2 block">Team name (icon buttons)</label>
+          <InlineEdit
+            value={editValue}
+            onChange={setEditValue}
+            label="Team name"
+            editButtonLabel={editValue || initialValue}
+            iconMode
+            editView={({ errorMessage, ...fieldProps }) => (
+              <Input {...fieldProps} autoFocus className="w-full rounded-none rounded-t-lg rounded-bl-lg" />
+            )}
+            readView={() => (
+              <div className="px-3 py-2 min-h-9 flex items-center">
+                {editValue || initialValue}
+              </div>
+            )}
+            onConfirm={(value) => setEditValue(value)}
+          />
+        </div>
+        <div className="text-sm text-muted-foreground">
+          Compact icon-only buttons (✓ and ✕)
+        </div>
+      </div>
+    )
+  },
+}
+
+/**
+ * All available sizes - demonstrates xs, sm, base (default), lg, and xl sizes.
+ * Each size adjusts font size, spacing, and input height proportionally.
+ */
+export const SizesShowcase: Story = {
+  render: () => {
+    const [values, setValues] = React.useState({
+      xs: "Extra small",
+      sm: "Small",
+      base: "Base (default)",
+      lg: "Large",
+      xl: "Extra large",
+    })
+
+    const updateValue = (size: keyof typeof values, newValue: string) => {
+      setValues((prev) => ({ ...prev, [size]: newValue }))
+    }
+
+    return (
+      <div className="space-y-6 max-w-2xl">
+        <h3 className="text-lg font-semibold">Size Variants</h3>
+        
+        {/* XS Size */}
+        <div>
+          <label className="text-xs font-medium mb-1 block">Extra Small (xs)</label>
+          <InlineEdit
+            size="xs"
+            value={values.xs}
+            onChange={(val) => updateValue("xs", val)}
+            label="Extra small field"
+            editButtonLabel={values.xs}
+            editView={({ errorMessage, ...fieldProps }) => (
+              <Input {...fieldProps} autoFocus className="w-full rounded-none rounded-t-lg rounded-bl-lg" />
+            )}
+            readView={() => (
+              <div className="px-2 py-1 min-h-6 flex items-center text-xs">
+                {values.xs}
+              </div>
+            )}
+            onConfirm={(value) => updateValue("xs", value)}
+          />
+        </div>
+
+        {/* SM Size */}
+        <div>
+          <label className="text-sm font-medium mb-1 block">Small (sm)</label>
+          <InlineEdit
+            size="sm"
+            value={values.sm}
+            onChange={(val) => updateValue("sm", val)}
+            label="Small field"
+            editButtonLabel={values.sm}
+            editView={({ errorMessage, ...fieldProps }) => (
+              <Input {...fieldProps} autoFocus className="w-full rounded-none rounded-t-lg rounded-bl-lg" />
+            )}
+            readView={() => (
+              <div className="px-2.5 py-1 min-h-8 flex items-center text-sm">
+                {values.sm}
+              </div>
+            )}
+            onConfirm={(value) => updateValue("sm", value)}
+          />
+        </div>
+
+        {/* Base Size (default) */}
+        <div>
+          <label className="text-base font-medium mb-2 block">Base / Default (base)</label>
+          <InlineEdit
+            size="base"
+            value={values.base}
+            onChange={(val) => updateValue("base", val)}
+            label="Base field"
+            editButtonLabel={values.base}
+            editView={({ errorMessage, ...fieldProps }) => (
+              <Input {...fieldProps} autoFocus className="w-full rounded-none rounded-t-lg rounded-bl-lg" />
+            )}
+            readView={() => (
+              <div className="px-3 py-2 min-h-9 flex items-center text-base">
+                {values.base}
+              </div>
+            )}
+            onConfirm={(value) => updateValue("base", value)}
+          />
+        </div>
+
+        {/* LG Size */}
+        <div>
+          <label className="text-lg font-medium mb-2 block">Large (lg)</label>
+          <InlineEdit
+            size="lg"
+            value={values.lg}
+            onChange={(val) => updateValue("lg", val)}
+            label="Large field"
+            editButtonLabel={values.lg}
+            editView={({ errorMessage, ...fieldProps }) => (
+              <Input {...fieldProps} autoFocus className="w-full rounded-none rounded-t-lg rounded-bl-lg" />
+            )}
+            readView={() => (
+              <div className="px-3.5 py-2 min-h-10 flex items-center text-lg">
+                {values.lg}
+              </div>
+            )}
+            onConfirm={(value) => updateValue("lg", value)}
+          />
+        </div>
+
+        {/* XL Size */}
+        <div>
+          <label className="text-xl font-medium mb-2 block">Extra Large (xl)</label>
+          <InlineEdit
+            size="xl"
+            value={values.xl}
+            onChange={(val) => updateValue("xl", val)}
+            label="Extra large field"
+            editButtonLabel={values.xl}
+            editView={({ errorMessage, ...fieldProps }) => (
+              <Input {...fieldProps} autoFocus className="w-full rounded-none rounded-t-lg rounded-bl-lg" />
+            )}
+            readView={() => (
+              <div className="px-4 py-2.5 min-h-12 flex items-center text-xl">
+                {values.xl}
+              </div>
+            )}
+            onConfirm={(value) => updateValue("xl", value)}
+          />
+        </div>
+
+        <div className="pt-4 border-t">
+          <p className="text-sm text-muted-foreground">
+            All sizes maintain consistent spacing ratios and visual hierarchy.
+          </p>
         </div>
       </div>
     )
@@ -144,7 +439,7 @@ export const TextArea: Story = {
               <Textarea
                 {...fieldProps}
                 ref={ref as React.Ref<HTMLTextAreaElement>}
-                className="min-h-32"
+                className="min-h-32 rounded-none rounded-t-lg rounded-bl-lg"
               />
             )}
             readView={() => (
@@ -165,231 +460,12 @@ export const TextArea: Story = {
   },
 }
 
-/**
- * Select dropdown with multiple selection. Shows how to use custom components
- * in editView and display selected values as badges in readView.
- */
-export const SelectDropdown: Story = {
-  render: () => {
-    // Committed skills list (read view value)
-    const [skills, setSkills] = React.useState<string[]>(["TypeScript"])
-    // Temporary editing selection (only applied on Save)
-    const [tempSkills, setTempSkills] = React.useState<string[]>(skills)
-    const [filterText, setFilterText] = React.useState("")
-    const selectOptions = ["JavaScript", "TypeScript", "Python", "Rust", "Go"]
-
-    const labelBase = "Select skills"
-    const committedLabel = skills.length
-      ? `${skills.length} skill${skills.length !== 1 ? "s" : ""} selected`
-      : labelBase
-    const editingLabel = tempSkills.length
-      ? `${tempSkills.length} selected (editing)`
-      : `${labelBase} (editing)`
-
-    // Toggle a skill in the temp editing selection
-    const toggleTempSkill = (skill: string) => {
-      setTempSkills((prev) =>
-        prev.includes(skill) ? prev.filter((s) => s !== skill) : [...prev, skill]
-      )
-    }
-
-    return (
-      <div className="space-y-4 max-w-md">
-        <div>
-          <label className="text-sm font-medium mb-2 block">Skills</label>
-          <InlineEdit
-            value={tempSkills.join(",")}
-            onChange={() => { /* changes happen via toggleTempSkill */ }}
-            label={committedLabel}
-            editButtonLabel={committedLabel}
-            onEditStart={() => {
-              // Initialize temp state from committed selection when entering edit mode
-              setTempSkills(skills)
-            }}
-            editView={() => (
-              <div className="w-full p-3 border rounded-lg bg-background">
-                {/* Filter input */}
-                <div className="mb-3">
-                  <Input
-                    value={filterText}
-                    onChange={(e) => setFilterText(e.target.value)}
-                    placeholder="Type to filter skills"
-                    autoFocus
-                    className="w-full"
-                  />
-                </div>
-                <div className="flex flex-wrap gap-2 mb-3 min-h-8">
-                  {tempSkills.length ? (
-                    tempSkills.map((skill) => (
-                      <Badge key={skill} variant="secondary">
-                        {skill}
-                      </Badge>
-                    ))
-                  ) : (
-                    <span className="text-muted-foreground text-sm">
-                      No skills selected
-                    </span>
-                  )}
-                </div>
-                <div className="grid gap-1">
-                  {selectOptions
-                    .filter((opt) =>
-                      opt.toLowerCase().includes(filterText.toLowerCase())
-                    )
-                    .map((option) => {
-                    const isActive = tempSkills.includes(option)
-                    return (
-                      <button
-                        type="button"
-                        key={option}
-                        onClick={() => toggleTempSkill(option)}
-                        className={cn(
-                          "flex items-center justify-between px-3 py-2 rounded-md text-sm border transition-colors",
-                          isActive
-                            ? "bg-primary text-primary-foreground border-primary"
-                            : "bg-background hover:bg-accent hover:text-accent-foreground"
-                        )}
-                        aria-pressed={isActive}
-                      >
-                        <span>{option}</span>
-                        {isActive && <span className="text-xs font-medium">Selected</span>}
-                      </button>
-                    )
-                  })}
-                </div>
-                <p className="mt-3 text-xs text-muted-foreground">{editingLabel}</p>
-              </div>
-            )}
-            readView={() => (
-              skills.length === 0 ? (
-                <div className="px-3 py-2 text-muted-foreground">{labelBase}</div>
-              ) : (
-                <div className="flex flex-wrap gap-2 px-3 py-2">
-                  {skills.map((skill) => (
-                    <Badge key={skill} variant="secondary">
-                      {skill}
-                    </Badge>
-                  ))}
-                </div>
-              )
-            )}
-            onConfirm={() => {
-              // Commit edited selection
-              setSkills(tempSkills)
-              setFilterText("")
-            }}
-            onCancel={() => {
-              // Revert temp selection
-              setTempSkills(skills)
-              setFilterText("")
-            }}
-            keepEditViewOpenOnBlur
-          />
-        </div>
-        <div className="text-sm text-muted-foreground">
-          Selected skills: <strong>{skills.join(", ") || "None"}</strong>
-        </div>
-      </div>
-    )
-  },
-}
-
-/**
- * Single select dropdown variant with type-to-filter capability.
- * Selecting an option updates the temporary value; Save commits; Cancel reverts.
- */
-export const SelectDropdownSingle: Story = {
-  render: () => {
-    const selectOptions = ["JavaScript", "TypeScript", "Python", "Rust", "Go"]
-    const [selected, setSelected] = React.useState<string>("TypeScript")
-    const [tempSelected, setTempSelected] = React.useState<string>(selected)
-    const [filterText, setFilterText] = React.useState("")
-
-    const committedLabel = selected ? selected : "Select a skill"
-    const editingLabel = tempSelected ? `Editing: ${tempSelected}` : "Select a skill (editing)"
-
-    return (
-      <div className="space-y-4 max-w-md">
-        <div>
-          <label className="text-sm font-medium mb-2 block">Primary Skill</label>
-          <InlineEdit
-            value={tempSelected}
-            label={committedLabel}
-            editButtonLabel={committedLabel}
-            onEditStart={() => {
-              setTempSelected(selected)
-              setFilterText("")
-            }}
-            editView={() => (
-              <div className="w-full p-3 border rounded-lg bg-background">
-                <div className="mb-3">
-                  <Input
-                    value={filterText}
-                    onChange={(e) => setFilterText(e.target.value)}
-                    placeholder="Type to filter"
-                    autoFocus
-                    className="w-full"
-                  />
-                </div>
-                <div className="grid gap-1">
-                  {selectOptions
-                    .filter((opt) => opt.toLowerCase().includes(filterText.toLowerCase()))
-                    .map((option) => {
-                      const isActive = tempSelected === option
-                      return (
-                        <button
-                          type="button"
-                          key={option}
-                          onClick={() => {
-                            setTempSelected(option)
-                            setFilterText("")
-                          }}
-                          className={cn(
-                            "flex items-center justify-between px-3 py-2 rounded-md text-sm border transition-colors",
-                            isActive
-                              ? "bg-primary text-primary-foreground border-primary"
-                              : "bg-background hover:bg-accent hover:text-accent-foreground"
-                          )}
-                          aria-pressed={isActive}
-                        >
-                          <span>{option}</span>
-                          {isActive && <span className="text-xs font-medium">Selected</span>}
-                        </button>
-                      )
-                    })}
-                </div>
-                <p className="mt-3 text-xs text-muted-foreground">{editingLabel}</p>
-              </div>
-            )}
-            readView={() => (
-              <div className="px-3 py-2 min-h-9 flex items-center">
-                {selected || "Select a skill"}
-              </div>
-            )}
-            onConfirm={() => {
-              setSelected(tempSelected)
-              setFilterText("")
-            }}
-            onCancel={() => {
-              setTempSelected(selected)
-              setFilterText("")
-            }}
-            keepEditViewOpenOnBlur
-          />
-        </div>
-        <div className="text-sm text-muted-foreground">
-          Selected skill: <strong>{selected || "None"}</strong>
-        </div>
-      </div>
-    )
-  },
-}
 
 /**
  * Custom styled text field with enhanced visual design.
  * Demonstrates using custom CSS and styling in editView.
  */
-export const CustomText: Story = {
+export const Customization: Story = {
   render: () => {
     const initialValue = "Custom styled text"
     const [editValue, setEditValue] = React.useState(initialValue)
@@ -402,13 +478,22 @@ export const CustomText: Story = {
             value={editValue}
             onChange={setEditValue}
             editButtonLabel={editValue || initialValue}
+            saveButtonLabel={"Apply"}
+            cancelButtonLabel={"Discard"}
+            saveButtonClassName="bg-emerald-600 hover:bg-emerald-700 text-white rounded-md shadow-sm"
+            cancelButtonClassName="border border-muted bg-destructive text-white hover:bg-muted rounded-md"
+            saveButtonProps={{ title: 'Apply changes' }}
+            cancelButtonProps={{ title: 'Discard changes' }}
+            saveButtonSize="lg"
+            cancelButtonSize="lg"
             editView={({ errorMessage, ...fieldProps }) => (
               <Input
                 {...fieldProps}
                 autoFocus
                 className={cn(
-                  "w-full font-semibold text-lg",
-                  "border-2 border-primary/50 focus-visible:border-primary"
+                  "w-full font-semibold text-lg rounded-none rounded-t-lg rounded-bl-lg",
+                  "border-2 border-primary/50 focus-visible:border-primary",
+                  "bg-background/95"
                 )}
               />
             )}
@@ -424,6 +509,14 @@ export const CustomText: Story = {
               setEditValue(value)
             }}
           />
+        </div>
+        <div className="max-w-md mt-6 space-y-3">
+        <h4 className="text-sm font-medium">Notes</h4>
+        <ul className="text-xs list-disc pl-4 space-y-1 text-muted-foreground">
+          <li>Action buttons now support independent sizes (saveButtonSize / cancelButtonSize).</li>
+          <li>Use class overrides to adjust colors, radius, spacing beyond provided size presets.</li>
+          <li>Text styling of the input remains fully customizable via editView render prop.</li>
+        </ul>
         </div>
       </div>
     )
@@ -494,7 +587,7 @@ export const Validation: Story = {
                   {...fieldProps}
                   autoFocus
                   className={cn(
-                    "w-full",
+                    "w-full rounded-none rounded-t-lg rounded-b-lg",
                     fieldProps.isInvalid && "border-destructive"
                   )}
                 />
@@ -519,46 +612,6 @@ export const Validation: Story = {
             }}
             placeholder={placeholderLabel}
           />
-        </div>
-      </div>
-    )
-  },
-}
-
-/**
- * Opens with edit view by default - useful for forms or new entries.
- * Uses startWithEditViewOpen prop.
- */
-export const StartWithEditView: Story = {
-  render: () => {
-    const placeholderLabel = "Enter team name"
-    const [editValue, setEditValue] = React.useState("")
-
-    return (
-      <div className="space-y-4 max-w-md">
-        <div>
-          <label className="text-sm font-medium mb-2 block">Team name</label>
-          <InlineEditableTextfield
-            testId="editable-text-field"
-            value={editValue}
-            onChange={setEditValue}
-            label="Team name"
-            editButtonLabel={editValue || placeholderLabel}
-            onConfirm={(value) => setEditValue(value)}
-            placeholder={placeholderLabel}
-            startWithEditViewOpen
-            editView={({ errorMessage, ...fieldProps }) => (
-              <Input {...fieldProps} autoFocus className="w-full" />
-            )}
-            readView={() => (
-              <div className="px-3 py-2 min-h-9">
-                {editValue || placeholderLabel}
-              </div>
-            )}
-          />
-        </div>
-        <div className="text-sm text-muted-foreground">
-          This field starts in edit mode
         </div>
       </div>
     )
@@ -599,7 +652,7 @@ export const RequiredField: Story = {
                   data-testid="edit-view"
                   autoFocus
                   className={cn(
-                    "w-full",
+                    "w-full rounded-none rounded-t-lg rounded-bl-lg",
                     fieldProps.isInvalid && "border-destructive pr-10"
                   )}
                 />
@@ -660,28 +713,7 @@ export const CompleteExample: Story = {
       description: "A team focused on building great products",
       email: "team@example.com",
       postcode: "12345",
-      skills: ["TypeScript", "React"],
     })
-
-    // Multi-select dropdown state
-    const [tempSkills, setTempSkills] = React.useState<string[]>(formData.skills)
-    const [filterText, setFilterText] = React.useState("")
-    const selectOptions = ["JavaScript", "TypeScript", "Python", "Rust", "Go", "React", "Node.js"]
-
-    const labelBase = "Select skills"
-    const committedLabel = formData.skills.length
-      ? `${formData.skills.length} skill${formData.skills.length !== 1 ? "s" : ""} selected`
-      : labelBase
-    const editingLabel = tempSkills.length
-      ? `${tempSkills.length} selected (editing)`
-      : `${labelBase} (editing)`
-
-    // Toggle a skill in the temp editing selection
-    const toggleTempSkill = (skill: string) => {
-      setTempSkills((prev) =>
-        prev.includes(skill) ? prev.filter((s) => s !== skill) : [...prev, skill]
-      )
-    }
 
     return (
       <div className="max-w-2xl space-y-6 p-6 border rounded-lg">
@@ -696,7 +728,7 @@ export const CompleteExample: Story = {
             label="Team name"
             editButtonLabel={formData.teamName}
             editView={({ errorMessage, ...fieldProps }) => (
-              <Input {...fieldProps} autoFocus className="w-full" />
+              <Input {...fieldProps} autoFocus className="w-full rounded-none rounded-t-lg rounded-bl-lg" />
             )}
             readView={() => (
               <div className="px-3 py-2 min-h-9">{formData.teamName}</div>
@@ -719,7 +751,7 @@ export const CompleteExample: Story = {
               <Textarea
                 {...fieldProps}
                 ref={ref as React.Ref<HTMLTextAreaElement>}
-                className="min-h-24"
+                className="min-h-24 rounded-none rounded-t-lg rounded-bl-lg"
               />
             )}
             readView={() => (
@@ -749,7 +781,7 @@ export const CompleteExample: Story = {
                   {...fieldProps}
                   autoFocus
                   className={cn(
-                    "w-full",
+                    "w-full rounded-none rounded-t-lg rounded-bl-lg",
                     fieldProps.isInvalid && "border-destructive"
                   )}
                 />
@@ -789,107 +821,6 @@ export const CompleteExample: Story = {
             onConfirm={(value) =>
               setFormData({ ...formData, postcode: value })
             }
-          />
-        </div>
-
-        {/* Multi-select Skills Dropdown */}
-        <div>
-          <label className="text-sm font-medium mb-2 block">Skills</label>
-          <InlineEdit
-            value={tempSkills.join(",")}
-            onChange={() => { /* changes happen via toggleTempSkill */ }}
-            label={committedLabel}
-            editButtonLabel={committedLabel}
-            onEditStart={() => {
-              // Initialize temp state from committed selection when entering edit mode
-              setTempSkills(formData.skills)
-              setFilterText("")
-            }}
-            editView={() => (
-              <div className="w-full p-3 border rounded-lg bg-background">
-                {/* Filter input */}
-                <Input
-                  value={filterText}
-                  onChange={(e) => setFilterText(e.target.value)}
-                  placeholder="Type to filter skills"
-                  autoFocus
-                  className="mb-3"
-                />
-
-                {/* Selected skills badges display */}
-                <div className="flex flex-wrap gap-2 mb-3 min-h-8">
-                  {tempSkills.length > 0 ? (
-                    tempSkills.map((skill) => (
-                      <Badge key={skill} variant="secondary">
-                        {skill}
-                      </Badge>
-                    ))
-                  ) : (
-                    <span className="text-muted-foreground text-sm">No skills selected</span>
-                  )}
-                </div>
-
-                {/* Skill options list */}
-                <div className="grid gap-1 max-h-48 overflow-auto">
-                  {selectOptions
-                    .filter((option) =>
-                      option.toLowerCase().includes(filterText.toLowerCase())
-                    )
-                    .map((option) => {
-                      const isSelected = tempSkills.includes(option)
-                      return (
-                        <button
-                          key={option}
-                          type="button"
-                          onClick={() => {
-                            toggleTempSkill(option)
-                            // Reset filter after selection for better UX
-                            setFilterText("")
-                          }}
-                          className={cn(
-                            "flex items-center justify-between px-3 py-2 rounded-md text-sm border transition-colors",
-                            isSelected
-                              ? "bg-primary text-primary-foreground border-primary"
-                              : "bg-background hover:bg-accent hover:text-accent-foreground"
-                          )}
-                          aria-pressed={isSelected}
-                        >
-                          <span>{option}</span>
-                          {isSelected && (
-                            <span className="text-xs font-medium">Selected</span>
-                          )}
-                        </button>
-                      )
-                    })}
-                </div>
-
-                <p className="mt-3 text-xs text-muted-foreground">{editingLabel}</p>
-              </div>
-            )}
-            readView={() =>
-              formData.skills.length === 0 ? (
-                <div className="px-3 py-2 text-muted-foreground">{labelBase}</div>
-              ) : (
-                <div className="flex flex-wrap gap-2 px-3 py-2">
-                  {formData.skills.map((skill) => (
-                    <Badge key={skill} variant="secondary">
-                      {skill}
-                    </Badge>
-                  ))}
-                </div>
-              )
-            }
-            onConfirm={() => {
-              // Commit edited selection
-              setFormData({ ...formData, skills: tempSkills })
-              setFilterText("")
-            }}
-            onCancel={() => {
-              // Revert temp selection
-              setTempSkills(formData.skills)
-              setFilterText("")
-            }}
-            keepEditViewOpenOnBlur
           />
         </div>
 
