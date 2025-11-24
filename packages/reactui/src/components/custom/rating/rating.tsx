@@ -4,7 +4,6 @@ import * as React from "react";
 import { cn } from "../../../utils/cn";
 import { Star } from "@c4/shad-icons";
 import { Slot } from "@radix-ui/react-slot";
-import { set } from "date-fns";
 
 /* -------------------------------------------------------
    Types
