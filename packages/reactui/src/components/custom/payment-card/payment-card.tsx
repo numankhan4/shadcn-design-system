@@ -6,9 +6,11 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { detectCardType, maskCardNumber, formatCardNumber } from "../../../utils/card-utils"
 import { PaymentCardProvider, type PaymentCardVariant, type PaymentCardSize, type PaymentCardMaskType, type PaymentCardStatus } from "./payment-card-context"
 import { Badge } from "../../ui/badge"
+import { Card } from "../../ui/card"
+import { console } from "inspector"
 
 const paymentCardVariants = cva(
-  "relative overflow-hidden bg-gradient-to-br from-slate-900 to-slate-800 text-white shadow-2xl transition-all duration-300 hover:shadow-3xl",
+  "relative overflow-hidden text-white shadow-2xl transition-all duration-300 hover:shadow-3xl border-0",
   {
     variants: {
       variant: {
@@ -32,7 +34,7 @@ const paymentCardVariants = cva(
       {
         variant: "horizontal",
         size: "md",
-        className: "w-[320px] h-[200px] rounded-xl",
+        className: "w-[324px] h-[200px] rounded-xl",
       },
       {
         variant: "horizontal",
@@ -53,7 +55,7 @@ const paymentCardVariants = cva(
       {
         variant: "vertical",
         size: "md",
-        className: "w-[220px] h-[360px] rounded-xl",
+        className: "w-[196px] h-[268px] rounded-xl",
       },
       {
         variant: "vertical",
@@ -73,7 +75,7 @@ const paymentCardVariants = cva(
   }
 )
 
-export interface PaymentCardProps extends React.HTMLAttributes<HTMLDivElement>, VariantProps<typeof paymentCardVariants> {
+export interface PaymentCardProps extends React.ComponentProps<typeof Card>, VariantProps<typeof paymentCardVariants> {
   /** Brand logo URL */
   brandLogo?: string
   /** Card number */
@@ -112,6 +114,8 @@ export interface PaymentCardProps extends React.HTMLAttributes<HTMLDivElement>, 
   hideStatus?: boolean
   /** Hide brand logo */
   hideLogo?: boolean
+  /** Card background color classes (Tailwind classes like 'bg-blue-500' or 'bg-gradient-to-r from-blue-500 to-purple-600') */
+  cardColor?: string
   /** Custom card background image */
   customCardImage?: string
   /** Card background image */
@@ -142,6 +146,7 @@ export const PaymentCard = React.forwardRef<HTMLDivElement, PaymentCardProps>(
       size = "md",
       hideStatus = false,
       hideLogo = false,
+      cardColor = "bg-gradient-to-br from-indigo-500 to-purple-600",
       customCardImage,
       cardImage,
       className,
@@ -152,17 +157,18 @@ export const PaymentCard = React.forwardRef<HTMLDivElement, PaymentCardProps>(
     // Detect card type
     const cardType = detectCardType(cardNumber)
     
+
     // Format and mask card number
     const effectiveMaskType = cardMaskType === "cvv" ? "full" : cardMaskType
     const maskedNumber = maskCardNumber(cardNumber, effectiveMaskType, cardMaskCustomRange)
-    const formattedNumber = maskedNumber.includes('•') 
-      ? maskedNumber 
+    const formattedNumber = maskedNumber.includes('•')
+      ? maskedNumber
       : formatCardNumber(maskedNumber, cardType?.maskPattern)
-    
+
     // Mask CVV and validity if needed
     const displayCVV = maskCVV ? '•••' : cvv
     const displayValidity = maskValidity ? '••/••' : validity
-    
+
     // Status badge variants
     const statusVariants: Record<PaymentCardStatus, "default" | "secondary" | "destructive" | "outline"> = {
       success: "default",
@@ -171,15 +177,15 @@ export const PaymentCard = React.forwardRef<HTMLDivElement, PaymentCardProps>(
       info: "outline",
       default: "secondary",
     }
-    
+
     const statusColors: Record<PaymentCardStatus, string> = {
-      success: "bg-green-500 text-white",
+      success: "bg-success text-white",
       warning: "bg-amber-500 text-white",
       error: "bg-red-500 text-white",
       info: "bg-blue-500 text-white",
       default: "bg-gray-400 text-white",
     }
-    
+
     const contextValue = {
       variant: variant || "horizontal",
       size: size || "md",
@@ -190,45 +196,47 @@ export const PaymentCard = React.forwardRef<HTMLDivElement, PaymentCardProps>(
       hideStatus: hideStatus || false,
       hideLogo: hideLogo || false,
     }
-    
+
     return (
       <PaymentCardProvider value={contextValue}>
-        <div
+        <Card
           ref={ref}
-          className={cn(paymentCardVariants({ variant, size }), className)}
+          className={cn(
+            paymentCardVariants({ variant, size }), 
+            cardColor,
+            customCardImage || cardImage ? "bg-blend-overlay" : "",
+            "p-4", 
+            className
+          )}
           style={{
-            backgroundImage: customCardImage || cardImage ? `url(${customCardImage || cardImage})` : undefined,
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
+            ...(customCardImage || cardImage ? {
+              backgroundImage: `url(${customCardImage || cardImage})`,
+              backgroundSize: 'cover',
+              backgroundPosition: 'center',
+            } : {}),
           }}
           {...props}
         >
-          {/* Card pattern overlay */}
-          <div className="absolute inset-0 opacity-10">
-            <div className="absolute -right-20 -top-20 h-40 w-40 rounded-full bg-white blur-3xl" />
-            <div className="absolute -bottom-20 -left-20 h-40 w-40 rounded-full bg-white blur-3xl" />
-          </div>
-          
           {/* Content */}
-          <div className="relative z-10 flex h-full flex-col justify-between">
+          <div className="relative flex h-full flex-col justify-between ">
             {/* Header */}
-            <div className="flex items-start justify-between">
+            <div className="flex items-center justify-between">
               {!hideLogo && brandLogo && (
-                <img 
-                  src={brandLogo} 
-                  alt="Brand logo" 
+                <img
+                  src={brandLogo}
+                  alt="Brand logo"
                   className={cn(
                     "object-contain",
-                    size === "sm" && "h-6",
-                    size === "md" && "h-8",
-                    size === "lg" && "h-10",
-                    size === "xl" && "h-12"
+                    size === "sm" && "w-10 h-6",
+                    size === "md" && "w-12 h-8",
+                    size === "lg" && "w-16 h-10",
+                    size === "xl" && "w-20 h-12"
                   )}
                 />
               )}
-              
+
               {!hideStatus && cardStatusText && (
-                <Badge 
+                <Badge
                   className={cn(
                     statusColors[cardStatus],
                     "text-xs font-semibold"
@@ -238,13 +246,25 @@ export const PaymentCard = React.forwardRef<HTMLDivElement, PaymentCardProps>(
                 </Badge>
               )}
             </div>
-            
+
             {/* Card content based on variant */}
             {variant === "horizontal" ? (
               <>
+
+                {/* Account Holder Name */}
+                <div className={cn(
+                  "",
+                  size === "sm" && "text-sm",
+                  size === "md" && "text-sm",
+                  size === "lg" && "text-base",
+                  size === "xl" && "text-lg"
+                )}>
+                  {accountHolderName}
+                </div>
+
                 {/* Card Number */}
                 <div className={cn(
-                  "font-mono tracking-wider",
+                  "tracking-wider",
                   size === "sm" && "text-base",
                   size === "md" && "text-lg",
                   size === "lg" && "text-xl",
@@ -252,22 +272,11 @@ export const PaymentCard = React.forwardRef<HTMLDivElement, PaymentCardProps>(
                 )}>
                   {formattedNumber}
                 </div>
-                
-                {/* Account Holder Name */}
-                <div className={cn(
-                  "font-semibold uppercase",
-                  size === "sm" && "text-sm",
-                  size === "md" && "text-base",
-                  size === "lg" && "text-lg",
-                  size === "xl" && "text-xl"
-                )}>
-                  {accountHolderName}
-                </div>
-                
+
                 {/* Card Balance */}
                 {cardBalance && (
                   <div className={cn(
-                    "font-medium",
+                    "font-normal",
                     size === "sm" && "text-xs",
                     size === "md" && "text-sm",
                     size === "lg" && "text-base",
@@ -276,12 +285,12 @@ export const PaymentCard = React.forwardRef<HTMLDivElement, PaymentCardProps>(
                     {balancePrefix} {cardBalance} {currencyCode}
                   </div>
                 )}
-                
-                {/* Bottom row */}
+
+
                 <div className="flex items-end justify-between">
                   <div className="flex gap-6">
                     {/* Validity */}
-                    <div>
+                    <div className="flex items-center gap-2">
                       <div className={cn(
                         "text-[10px] uppercase tracking-wider opacity-70",
                         size === "xl" && "text-xs"
@@ -289,7 +298,7 @@ export const PaymentCard = React.forwardRef<HTMLDivElement, PaymentCardProps>(
                         {validityLabel}
                       </div>
                       <div className={cn(
-                        "font-mono font-semibold",
+                        "font-semibold",
                         size === "sm" && "text-xs",
                         size === "md" && "text-sm",
                         size === "lg" && "text-base",
@@ -298,9 +307,9 @@ export const PaymentCard = React.forwardRef<HTMLDivElement, PaymentCardProps>(
                         {displayValidity}
                       </div>
                     </div>
-                    
+
                     {/* CVV */}
-                    <div>
+                    <div className="flex items-center gap-2">
                       <div className={cn(
                         "text-[10px] uppercase tracking-wider opacity-70",
                         size === "xl" && "text-xs"
@@ -318,31 +327,35 @@ export const PaymentCard = React.forwardRef<HTMLDivElement, PaymentCardProps>(
                       </div>
                     </div>
                   </div>
-                  
+                </div>
+                {/* Bottom row */}
+                <div className="flex items-center justify-between">
                   {/* Program Name */}
                   {programName && (
                     <div className={cn(
-                      "max-w-[40%] text-right font-medium",
+                      "font-medium",
                       size === "sm" && "text-[10px]",
-                      size === "md" && "text-xs",
-                      size === "lg" && "text-sm",
+                      size === "md" && "text-sm",
+                      size === "lg" && "text-md",
                       size === "xl" && "text-base"
                     )}>
                       {programName}
                     </div>
                   )}
-                  
+
                   {/* Card Type Logo */}
-                  {cardType && (
-                    <div className={cn(
-                      "font-bold uppercase opacity-80",
-                      size === "sm" && "text-xs",
-                      size === "md" && "text-sm",
-                      size === "lg" && "text-base",
-                      size === "xl" && "text-lg"
-                    )}>
-                      {cardType.name}
-                    </div>
+                  {cardType?.logo && (
+                    <img
+                      src={cardType.logo}
+                      alt={cardType.name}
+                      className={cn(
+                        "object-contain",
+                        size === "sm" && "h-4",
+                        size === "md" && "h-8",
+                        size === "lg" && "h-10",
+                        size === "xl" && "h-12"
+                      )}
+                    />
                   )}
                 </div>
               </>
@@ -361,7 +374,7 @@ export const PaymentCard = React.forwardRef<HTMLDivElement, PaymentCardProps>(
                     <div key={index}>{part}</div>
                   ))}
                 </div>
-                
+
                 {/* Account Holder Name */}
                 <div className={cn(
                   "mt-6 font-semibold uppercase",
@@ -372,11 +385,11 @@ export const PaymentCard = React.forwardRef<HTMLDivElement, PaymentCardProps>(
                 )}>
                   {accountHolderName}
                 </div>
-                
+
                 {/* Card Balance */}
                 {cardBalance && (
                   <div className={cn(
-                    "mt-2 font-medium",
+                    "mt-2 font-normal",
                     size === "sm" && "text-xs",
                     size === "md" && "text-sm",
                     size === "lg" && "text-base",
@@ -385,7 +398,7 @@ export const PaymentCard = React.forwardRef<HTMLDivElement, PaymentCardProps>(
                     {balancePrefix} {cardBalance} {currencyCode}
                   </div>
                 )}
-                
+
                 {/* Validity and CVV */}
                 <div className="mt-6 flex gap-6">
                   {/* Validity */}
@@ -406,7 +419,7 @@ export const PaymentCard = React.forwardRef<HTMLDivElement, PaymentCardProps>(
                       {displayValidity}
                     </div>
                   </div>
-                  
+
                   {/* CVV */}
                   <div>
                     <div className={cn(
@@ -426,7 +439,7 @@ export const PaymentCard = React.forwardRef<HTMLDivElement, PaymentCardProps>(
                     </div>
                   </div>
                 </div>
-                
+
                 {/* Program Name */}
                 {programName && (
                   <div className={cn(
@@ -439,23 +452,25 @@ export const PaymentCard = React.forwardRef<HTMLDivElement, PaymentCardProps>(
                     {programName}
                   </div>
                 )}
-                
-                {/* Card Type */}
-                {cardType && (
-                  <div className={cn(
-                    "mt-auto font-bold uppercase opacity-80",
-                    size === "sm" && "text-xs",
-                    size === "md" && "text-sm",
-                    size === "lg" && "text-base",
-                    size === "xl" && "text-lg"
-                  )}>
-                    {cardType.name}
-                  </div>
+
+                {/* Card Type Logo */}
+                {cardType?.logo && (
+                  <img
+                    src={cardType.logo}
+                    alt={cardType.name}
+                    className={cn(
+                      "mt-auto object-contain",
+                      size === "sm" && "h-4",
+                      size === "md" && "h-8",
+                      size === "lg" && "h-10",
+                      size === "xl" && "h-12"
+                    )}
+                  />
                 )}
               </>
             )}
           </div>
-        </div>
+        </Card>
       </PaymentCardProvider>
     )
   }
