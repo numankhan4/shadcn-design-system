@@ -17,6 +17,9 @@ import {
 } from "@c4/shad-icons";
 import { cn } from "../../../utils/cn";
 import { Rating, RatingItem } from "../../../components/custom/rating/rating";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import * as z from "zod";
 
 const meta: Meta = {
     title: "Components/Custom/FeedbackButton",
@@ -45,7 +48,7 @@ export const FeedbackWidgetOne: Story = {
             setIsOpen(false);
         }
         const togglePopover = () => {
-            setIsOpen(prev=>!prev);
+            setIsOpen(prev => !prev);
         }
 
         return (
@@ -83,10 +86,10 @@ export const FeedbackWidgetOne: Story = {
             </div>
         );
     },
-    parameters:{
-        docs:{
-            source:{
-                code:`'use client'
+    parameters: {
+        docs: {
+            source: {
+                code: `'use client'
 import React from "react";
 import { Button, Textarea, Rating, RatingItem } from "@c4/reactui";
 import {
@@ -331,3 +334,304 @@ const FeedbackWidgetTwo: React.FC = () => {
     }
 }
 
+// Feedback form schema using Zod
+const feedbackSchema = z.object({
+    rating: z.number().min(1, "Please select a rating"),
+    feedback: z.string().min(10, "Feedback must be at least 10 characters").max(500, "Feedback must not exceed 500 characters"),
+});
+
+type FeedbackFormData = z.infer<typeof feedbackSchema>;
+
+export const FeedbackWithReactHookForm: Story = {
+    render: () => {
+        const [isOpen, setIsOpen] = React.useState<boolean>(false);
+        const [isSubmitted, setIsSubmitted] = React.useState<boolean>(false);
+
+        const {
+            register,
+            handleSubmit,
+            setValue,
+            watch,
+            formState: { errors, isSubmitting },
+            reset,
+        } = useForm<FeedbackFormData>({
+            resolver: zodResolver(feedbackSchema),
+            defaultValues: {
+                rating: 0,
+                feedback: "",
+            },
+        });
+
+        const ratingValue = watch("rating");
+
+        const onSubmit = async (data: FeedbackFormData) => {
+            // Simulate API call
+            await new Promise(resolve => setTimeout(resolve, 1000));
+            console.log("Feedback submitted:", data);
+            setIsSubmitted(true);
+            setTimeout(() => {
+                setIsOpen(false);
+                setIsSubmitted(false);
+                reset();
+            }, 2000);
+        };
+
+        const togglePopover = (open: boolean) => {
+            setIsOpen(open);
+            if (!open && !isSubmitted) {
+                reset();
+            }
+        };
+
+        return (
+            <div>
+                <Popover open={isOpen} onOpenChange={togglePopover}>
+                    <PopoverTrigger asChild>
+                        <Button className="cursor-pointer" variant="outline">
+                            Feedback
+                        </Button>
+                    </PopoverTrigger>
+                    <PopoverContent className="min-w-[400px] w-80 p-0 rounded-lg">
+                        {isSubmitted ? (
+                            <div className="flex items-center justify-center flex-col h-48 w-full p-6">
+                                <div className="flex items-center justify-center bg-green-50 w-12 h-12 rounded-full mb-4 animate-in zoom-in duration-300">
+                                    <CircleCheckIcon className="w-7 h-7 text-green-500" />
+                                </div>
+                                <p className="text-center text-sm font-medium mb-1">
+                                    Thank you for your feedback!
+                                </p>
+                                <p className="text-center text-xs text-muted-foreground">
+                                    Your response has been recorded.
+                                </p>
+                            </div>
+                        ) : (
+                            <form onSubmit={handleSubmit(onSubmit)}>
+                                <div className="flex flex-col items-start">
+                                    <div className="p-4 w-full space-y-4">
+                                        <div className="space-y-2">
+                                            <Textarea
+                                                {...register("feedback")}
+                                                className="w-full min-h-[100px]"
+                                                placeholder="Your feedback..."
+                                            />
+                                            <div className="flex justify-between items-center">
+                                                {errors.feedback ? (
+                                                    <p className="text-xs text-destructive">
+                                                        {errors.feedback.message}
+                                                    </p>
+                                                ) : (
+                                                    <p className="text-xs text-muted-foreground">
+                                                        {watch("feedback")?.length || 0}/500 characters
+                                                    </p>
+                                                )}
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {/* Footer */}
+                                    <div className="flex justify-between rounded-b-lg w-full items-center border-t p-4 bg-muted">
+                                        <div className="space-y-2">
+                                            <Rating
+                                                className="flex gap-4 justify-center"
+                                                value={ratingValue}
+                                                editable
+                                                mode="sentiment"
+                                                shapeClassFilled="fill-none"
+                                                shapeClassEmpty="fill-none"
+                                                onChange={(value) => setValue("rating", value, { shouldValidate: true })}
+                                            >
+                                                <RatingItem shape={Annoyed} />
+                                                <RatingItem shape={Frown} />
+                                                <RatingItem shape={Meh} />
+                                                <RatingItem shape={Smile} />
+                                                <RatingItem shape={Laugh} />
+                                            </Rating>
+                                            {errors.rating && (
+                                                <p className="text-xs text-destructive text-center">
+                                                    {errors.rating.message}
+                                                </p>
+                                            )}
+                                        </div>
+                                        <Button
+                                            type="submit"
+                                            size="sm"
+                                            disabled={isSubmitting}
+                                            className="cursor-pointer"
+                                        >
+                                            {isSubmitting ? "Submitting..." : "Submit"}
+                                        </Button>
+                                    </div>
+                                </div>
+                            </form>
+                        )}
+                    </PopoverContent>
+                </Popover>
+            </div>
+        );
+    },
+    parameters: {
+        docs: {
+            description: {
+                story: "A feedback form using React Hook Form with Zod validation. Features real-time validation, character counting, and success confirmation.",
+            },
+            source: {
+                code: `'use client'
+import React from "react";
+import { Button, Textarea, Rating, RatingItem } from "@c4/reactui";
+import {
+    Popover,
+    PopoverContent,
+    PopoverTrigger,
+} from "@c4/reactui";
+import {
+    Smile,
+    Frown,
+    Meh,
+    CircleCheckIcon,
+    Annoyed,
+    Laugh,
+} from "@c4/shad-icons";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import * as z from "zod";
+
+// Feedback form schema using Zod
+const feedbackSchema = z.object({
+    rating: z.number().min(1, "Please select a rating"),
+    feedback: z.string().min(10, "Feedback must be at least 10 characters").max(500, "Feedback must not exceed 500 characters"),
+});
+
+type FeedbackFormData = z.infer<typeof feedbackSchema>;
+
+const FeedbackWithReactHookForm: React.FC = () => {
+    const [isOpen, setIsOpen] = React.useState<boolean>(false);
+    const [isSubmitted, setIsSubmitted] = React.useState<boolean>(false);
+    
+    const {
+        register,
+        handleSubmit,
+        setValue,
+        watch,
+        formState: { errors, isSubmitting },
+        reset,
+    } = useForm<FeedbackFormData>({
+        resolver: zodResolver(feedbackSchema),
+        defaultValues: {
+            rating: 0,
+            feedback: "",
+        },
+    });
+
+    const ratingValue = watch("rating");
+
+    const onSubmit = async (data: FeedbackFormData) => {
+        // Simulate API call
+        await new Promise(resolve => setTimeout(resolve, 1000));
+        console.log("Feedback submitted:", data);
+        setIsSubmitted(true);
+        setTimeout(() => {
+            setIsOpen(false);
+            setIsSubmitted(false);
+            reset();
+        }, 2000);
+    };
+
+    const togglePopover = (open: boolean) => {
+        setIsOpen(open);
+        if (!open && !isSubmitted) {
+            reset();
+        }
+    };
+
+    return (
+        <div>
+                <Popover open={isOpen} onOpenChange={togglePopover}>
+                    <PopoverTrigger asChild>
+                        <Button className="cursor-pointer" variant="outline">
+                            Feedback
+                        </Button>
+                    </PopoverTrigger>
+                    <PopoverContent className="min-w-[400px] w-80 p-0 rounded-lg">
+                        {isSubmitted ? (
+                            <div className="flex items-center justify-center flex-col h-48 w-full p-6">
+                                <div className="flex items-center justify-center bg-green-50 w-12 h-12 rounded-full mb-4 animate-in zoom-in duration-300">
+                                    <CircleCheckIcon className="w-7 h-7 text-green-500" />
+                                </div>
+                                <p className="text-center text-sm font-medium mb-1">
+                                    Thank you for your feedback!
+                                </p>
+                                <p className="text-center text-xs text-muted-foreground">
+                                    Your response has been recorded.
+                                </p>
+                            </div>
+                        ) : (
+                            <form onSubmit={handleSubmit(onSubmit)}>
+                                <div className="flex flex-col items-start">
+                                    <div className="p-4 w-full space-y-4">
+                                        <div className="space-y-2">
+                                            <Textarea
+                                                {...register("feedback")}
+                                                className="w-full min-h-[100px]"
+                                                placeholder="Your feedback..."
+                                            />
+                                            <div className="flex justify-between items-center">
+                                                {errors.feedback ? (
+                                                    <p className="text-xs text-destructive">
+                                                        {errors.feedback.message}
+                                                    </p>
+                                                ) : (
+                                                    <p className="text-xs text-muted-foreground">
+                                                        {watch("feedback")?.length || 0}/500 characters
+                                                    </p>
+                                                )}
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {/* Footer */}
+                                    <div className="flex justify-between rounded-b-lg w-full items-center border-t p-4 bg-muted">
+                                        <div className="space-y-2">
+                                            <Rating
+                                                className="flex gap-4 justify-center"
+                                                value={ratingValue}
+                                                editable
+                                                mode="sentiment"
+                                                shapeClassFilled="fill-none"
+                                                shapeClassEmpty="fill-none"
+                                                onChange={(value) => setValue("rating", value, { shouldValidate: true })}
+                                            >
+                                                <RatingItem shape={Annoyed} />
+                                                <RatingItem shape={Frown} />
+                                                <RatingItem shape={Meh} />
+                                                <RatingItem shape={Smile} />
+                                                <RatingItem shape={Laugh} />
+                                            </Rating>
+                                            {errors.rating && (
+                                                <p className="text-xs text-destructive text-center">
+                                                    {errors.rating.message}
+                                                </p>
+                                            )}
+                                        </div>
+                                        <Button
+                                            type="submit"
+                                            size="sm"
+                                            disabled={isSubmitting}
+                                            className="cursor-pointer"
+                                        >
+                                            {isSubmitting ? "Submitting..." : "Submit"}
+                                        </Button>
+                                    </div>
+                                </div>
+                            </form>
+                        )}
+                    </PopoverContent>
+                </Popover>
+            </div>
+    );
+};
+
+export default FeedbackWithReactHookForm;`
+            },
+        }
+    }
+};
