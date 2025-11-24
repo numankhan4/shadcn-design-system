@@ -214,6 +214,162 @@ export const Playground: Story = {
       </Breadcrumb>
     );
   },
+  args: {
+    showHome: true,
+    showIcons: false,
+    separator: 'chevron',
+    maxItems: 5,
+    currentPage: 'Breadcrumb',
+    showEllipsis: false,
+    linkColor: 'default',
+    size: 'md',
+  },
+  parameters: {
+    docs: {
+      description: {
+        story: 'Interactive playground to experiment with all breadcrumb features and customization options.'
+      },
+      source: {
+        code: `import * as React from 'react';
+import { 
+  Breadcrumb,
+  BreadcrumbList,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+  BreadcrumbEllipsis,
+} from '@/components/ui/breadcrumb';
+
+interface BreadcrumbPlaygroundProps {
+  showHome: boolean;
+  showIcons: boolean;
+  separator: 'chevron' | 'slash' | 'dot' | 'arrow';
+  maxItems: number;
+  currentPage: string;
+  showEllipsis: boolean;
+  linkColor: 'default' | 'primary' | 'muted';
+  size: 'sm' | 'md' | 'lg';
+}
+
+export default function BreadcrumbPlayground({
+  showHome = true,
+  showIcons = false,
+  separator = 'chevron',
+  maxItems = 5,
+  currentPage = 'Breadcrumb',
+  showEllipsis = false,
+  linkColor = 'default',
+  size = 'md'
+}: BreadcrumbPlaygroundProps) {
+  const getSeparator = () => {
+    switch (separator) {
+      case 'slash':
+        return (
+          <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
+            <path fillRule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clipRule="evenodd" transform="rotate(15)" />
+          </svg>
+        );
+      case 'dot':
+        return <span className="text-muted-foreground">•</span>;
+      case 'arrow':
+        return (
+          <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
+            <path fillRule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clipRule="evenodd" />
+          </svg>
+        );
+      default:
+        return null; // Default chevron
+    }
+  };
+
+  const getSizeClasses = () => {
+    switch (size) {
+      case 'sm':
+        return 'text-xs gap-1';
+      case 'lg':
+        return 'text-base gap-3';
+      default:
+        return 'text-sm gap-1.5';
+    }
+  };
+
+  const getLinkColorClasses = () => {
+    switch (linkColor) {
+      case 'primary':
+        return 'text-primary hover:text-primary/80';
+      case 'muted':
+        return 'text-muted-foreground hover:text-muted-foreground/80';
+      default:
+        return 'transition-colors hover:text-foreground';
+    }
+  };
+
+  const HomeIcon = () => (
+    <svg className="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
+      <path d="M10.707 2.293a1 1 0 00-1.414 0l-5 5a1 1 0 001.414 1.414L9 4.414V17a1 1 0 102 0V4.414l3.293 3.293a1 1 0 001.414-1.414l-5-5z" />
+    </svg>
+  );
+
+  const FolderIcon = () => (
+    <svg className="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
+      <path d="M2 6a2 2 0 012-2h5a2 2 0 012 2v2h3a2 2 0 012 2v3.5a2.5 2.5 0 01-2.5 2.5H6.5A2.5 2.5 0 014 13.5V6z" />
+    </svg>
+  );
+
+  // Generate breadcrumb items based on maxItems
+  const allItems = [
+    { label: 'Home', href: '/' },
+    { label: 'Components', href: '/components' },
+    { label: 'Navigation', href: '/components/navigation' },
+    { label: 'UI Elements', href: '/components/navigation/ui-elements' },
+    { label: 'Interactive', href: '/components/navigation/ui-elements/interactive' },
+    { label: currentPage, href: '#' },
+  ];
+
+  const visibleItems = showEllipsis && allItems.length > maxItems
+    ? [
+        allItems[0],
+        { label: '...', href: null },
+        ...allItems.slice(-(maxItems - 1))
+      ]
+    : allItems.slice(0, maxItems);
+
+  return (
+    <Breadcrumb>
+      <BreadcrumbList className={getSizeClasses()}>
+        {visibleItems.map((item, index) => (
+          <React.Fragment key={index}>
+            <BreadcrumbItem>
+              {index === visibleItems.length - 1 ? (
+                <BreadcrumbPage>
+                  {showIcons && <FolderIcon />}
+                  {item.label}
+                </BreadcrumbPage>
+              ) : item.label === '...' ? (
+                <BreadcrumbEllipsis />
+              ) : (
+                <BreadcrumbLink href={item.href} className={getLinkColorClasses()}>
+                  {showHome && index === 0 && <HomeIcon />}
+                  {showIcons && index > 0 && <FolderIcon />}
+                  {item.label}
+                </BreadcrumbLink>
+              )}
+            </BreadcrumbItem>
+            {index < visibleItems.length - 1 && (
+              <BreadcrumbSeparator>
+                {getSeparator()}
+              </BreadcrumbSeparator>
+            )}
+          </React.Fragment>
+        ))}
+      </BreadcrumbList>
+    </Breadcrumb>
+  );
+}`
+      }
+    }
+  }
 };
 
 // Default breadcrumb
@@ -360,7 +516,100 @@ export const CustomSeparator: Story = {
     docs: {
       description: {
         story: 'Breadcrumbs with different custom separators: slash, dot, and arrow.'
-      }
+      },
+      source: {
+        code: `import { 
+  Breadcrumb,
+  BreadcrumbList,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "../../../components/ui/breadcrumb";
+
+export default function CustomSeparatorBreadcrumb() {
+  return (
+    <div className="space-y-4">
+      <div>
+        <h4 className="text-sm font-medium mb-2">Slash Separator</h4>
+        <Breadcrumb>
+          <BreadcrumbList>
+            <BreadcrumbItem>
+              <BreadcrumbLink href="/">Home</BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator>
+              <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
+                <path fillRule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clipRule="evenodd" transform="rotate(15)" />
+              </svg>
+            </BreadcrumbSeparator>
+            <BreadcrumbItem>
+              <BreadcrumbLink href="/components">Components</BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator>
+              <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
+                <path fillRule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clipRule="evenodd" transform="rotate(15)" />
+              </svg>
+            </BreadcrumbSeparator>
+            <BreadcrumbItem>
+              <BreadcrumbPage>Breadcrumb</BreadcrumbPage>
+            </BreadcrumbItem>
+          </BreadcrumbList>
+        </Breadcrumb>
+      </div>
+
+      <div>
+        <h4 className="text-sm font-medium mb-2">Dot Separator</h4>
+        <Breadcrumb>
+          <BreadcrumbList>
+            <BreadcrumbItem>
+              <BreadcrumbLink href="/">Home</BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator>
+              <span className="text-muted-foreground">•</span>
+            </BreadcrumbSeparator>
+            <BreadcrumbItem>
+              <BreadcrumbLink href="/components">Components</BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator>
+              <span className="text-muted-foreground">•</span>
+            </BreadcrumbSeparator>
+            <BreadcrumbItem>
+              <BreadcrumbPage>Breadcrumb</BreadcrumbPage>
+            </BreadcrumbItem>
+          </BreadcrumbList>
+        </Breadcrumb>
+      </div>
+
+      <div>
+        <h4 className="text-sm font-medium mb-2">Arrow Separator</h4>
+        <Breadcrumb>
+          <BreadcrumbList>
+            <BreadcrumbItem>
+              <BreadcrumbLink href="/">Home</BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator>
+              <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
+                <path fillRule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clipRule="evenodd" />
+              </svg>
+            </BreadcrumbSeparator>
+            <BreadcrumbItem>
+              <BreadcrumbLink href="/components">Components</BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator>
+              <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
+                <path fillRule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clipRule="evenodd" />
+              </svg>
+            </BreadcrumbSeparator>
+            <BreadcrumbItem>
+              <BreadcrumbPage>Breadcrumb</BreadcrumbPage>
+            </BreadcrumbItem>
+          </BreadcrumbList>
+        </Breadcrumb>
+      </div>
+    </div>
+  );
+}`,
+      },
     }
   }
 };
@@ -484,7 +733,46 @@ export const CollapsedEllipsis: Story = {
     docs: {
       description: {
         story: 'Breadcrumb with ellipsis to handle long navigation paths.'
-      }
+      },
+      source: {
+        code: `import { 
+  Breadcrumb,
+  BreadcrumbList,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+  BreadcrumbEllipsis,
+} from "../../../components/ui/breadcrumb";
+
+export default function CollapsedEllipsisBreadcrumb() {
+  return (
+    <Breadcrumb>
+      <BreadcrumbList>
+        <BreadcrumbItem>
+          <BreadcrumbLink href="/">Home</BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem>
+          <BreadcrumbEllipsis />
+        </BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem>
+          <BreadcrumbLink href="/components">Components</BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem>
+          <BreadcrumbLink href="/components/ui">UI</BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem>
+          <BreadcrumbPage>Breadcrumb</BreadcrumbPage>
+        </BreadcrumbItem>
+      </BreadcrumbList>
+    </Breadcrumb>
+  );
+}`,
+      },
     }
   }
 };
@@ -555,6 +843,73 @@ export const Sizes: Story = {
     docs: {
       description: {
         story: 'Breadcrumbs in different sizes: small, medium (default), and large.'
+      },
+      source: {
+        code: `import React from 'react';
+import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator } from '@/components/ui/breadcrumb';
+
+export default function Sizes() {
+  return (
+    <div className="space-y-4">
+      <div>
+        <h4 className="text-sm font-medium mb-2">Small</h4>
+        <Breadcrumb>
+          <BreadcrumbList className="text-sm gap-2">
+            <BreadcrumbItem>
+              <BreadcrumbLink href="/">Home</BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbLink href="/components">Components</BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbPage>Breadcrumb</BreadcrumbPage>
+            </BreadcrumbItem>
+          </BreadcrumbList>
+        </Breadcrumb>
+      </div>
+
+      <div>
+        <h4 className="text-sm font-medium mb-2">Medium (Default)</h4>
+        <Breadcrumb>
+          <BreadcrumbList>
+            <BreadcrumbItem>
+              <BreadcrumbLink href="/">Home</BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbLink href="/components">Components</BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbPage>Breadcrumb</BreadcrumbPage>
+            </BreadcrumbItem>
+          </BreadcrumbList>
+        </Breadcrumb>
+      </div>
+
+      <div>
+        <h4 className="text-sm font-medium mb-2">Large</h4>
+        <Breadcrumb>
+          <BreadcrumbList className="text-base gap-3">
+            <BreadcrumbItem>
+              <BreadcrumbLink href="/">Home</BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbLink href="/components">Components</BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbPage>Breadcrumb</BreadcrumbPage>
+            </BreadcrumbItem>
+          </BreadcrumbList>
+        </Breadcrumb>
+      </div>
+    </div>
+  );
+}`
       }
     }
   }
@@ -631,6 +986,78 @@ export const LongPath: Story = {
     docs: {
       description: {
         story: 'Comparison of long navigation paths - full vs collapsed with ellipsis.'
+      },
+      source: {
+        code: `import React from 'react';
+import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator, BreadcrumbEllipsis } from '@/components/ui/breadcrumb';
+
+export default function LongPath() {
+  return (
+    <div className="space-y-4">
+      <div>
+        <h4 className="text-sm font-medium mb-2">Full Path (Too Long)</h4>
+        <Breadcrumb>
+          <BreadcrumbList>
+            <BreadcrumbItem>
+              <BreadcrumbLink href="/">Home</BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbLink href="/products">Products</BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbLink href="/products/electronics">Electronics</BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbLink href="/products/electronics/computers">Computers</BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbLink href="/products/electronics/computers/laptops">Laptops</BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbLink href="/products/electronics/computers/laptops/gaming">Gaming</BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbPage>High Performance Gaming Laptop</BreadcrumbPage>
+            </BreadcrumbItem>
+          </BreadcrumbList>
+        </Breadcrumb>
+      </div>
+
+      <div>
+        <h4 className="text-sm font-medium mb-2">Collapsed Path (Better)</h4>
+        <Breadcrumb>
+          <BreadcrumbList>
+            <BreadcrumbItem>
+              <BreadcrumbLink href="/">Home</BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbEllipsis />
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbLink href="/products/electronics/computers/laptops">Laptops</BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbLink href="/products/electronics/computers/laptops/gaming">Gaming</BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbPage>High Performance Gaming Laptop</BreadcrumbPage>
+            </BreadcrumbItem>
+          </BreadcrumbList>
+        </Breadcrumb>
+      </div>
+    </div>
+  );
+}`
       }
     }
   }
@@ -694,6 +1121,64 @@ export const Interactive: Story = {
     docs: {
       description: {
         story: 'Interactive breadcrumb demonstrating navigation functionality.'
+      },
+      source: {
+        code: `import React, { useState } from 'react';
+import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator } from '@/components/ui/breadcrumb';
+import { Button } from '@/components/ui/button';
+
+export default function Interactive() {
+  const [currentPath, setCurrentPath] = useState(['Home', 'Components', 'UI', 'Breadcrumb']);
+  
+  const navigateToLevel = (index: number) => {
+    setCurrentPath(currentPath.slice(0, index + 1));
+  };
+
+  const addLevel = () => {
+    const newLevels = ['New Section', 'Subsection', 'Detail Page'];
+    const randomLevel = newLevels[Math.floor(Math.random() * newLevels.length)];
+    setCurrentPath([...currentPath, randomLevel]);
+  };
+
+  return (
+    <div className="space-y-4">
+      <div className="flex gap-2">
+        <Button size="sm" onClick={addLevel}>Add Level</Button>
+        <Button size="sm" variant="outline" onClick={() => setCurrentPath(['Home'])}>Reset</Button>
+      </div>
+      
+      <Breadcrumb>
+        <BreadcrumbList>
+          {currentPath.map((item, index) => (
+            <React.Fragment key={index}>
+              <BreadcrumbItem>
+                {index === currentPath.length - 1 ? (
+                  <BreadcrumbPage>{item}</BreadcrumbPage>
+                ) : (
+                  <BreadcrumbLink 
+                    href="#" 
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigateToLevel(index);
+                    }}
+                    className="cursor-pointer"
+                  >
+                    {item}
+                  </BreadcrumbLink>
+                )}
+              </BreadcrumbItem>
+              {index < currentPath.length - 1 && <BreadcrumbSeparator />}
+            </React.Fragment>
+          ))}
+        </BreadcrumbList>
+      </Breadcrumb>
+      
+      <p className="text-sm text-muted-foreground">
+        Click on breadcrumb items to navigate up the hierarchy, or add levels to simulate navigation.
+      </p>
+    </div>
+  );
+}`
       }
     }
   }
@@ -754,6 +1239,62 @@ export const MobileResponsive: Story = {
     docs: {
       description: {
         story: 'Responsive breadcrumb that adapts to mobile screens by showing fewer items.'
+      },
+      source: {
+        code: `import React from 'react';
+import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator, BreadcrumbEllipsis } from '@/components/ui/breadcrumb';
+
+export default function MobileResponsive() {
+  return (
+    <div className="space-y-4">
+      <div>
+        <h4 className="text-sm font-medium mb-2">Desktop View</h4>
+        <Breadcrumb>
+          <BreadcrumbList className="hidden sm:flex">
+            <BreadcrumbItem>
+              <BreadcrumbLink href="/">Home</BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbLink href="/products">Products</BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbLink href="/products/electronics">Electronics</BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbLink href="/products/electronics/laptops">Laptops</BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbPage>Gaming Laptop</BreadcrumbPage>
+            </BreadcrumbItem>
+          </BreadcrumbList>
+        </Breadcrumb>
+      </div>
+
+      <div>
+        <h4 className="text-sm font-medium mb-2">Mobile View (Collapsed)</h4>
+        <Breadcrumb>
+          <BreadcrumbList className="flex sm:hidden">
+            <BreadcrumbItem>
+              <BreadcrumbEllipsis />
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbLink href="/products/electronics/laptops">Laptops</BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbPage>Gaming Laptop</BreadcrumbPage>
+            </BreadcrumbItem>
+          </BreadcrumbList>
+        </Breadcrumb>
+      </div>
+    </div>
+  );
+}`
       }
     }
   }
