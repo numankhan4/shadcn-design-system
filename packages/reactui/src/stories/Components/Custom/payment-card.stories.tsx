@@ -70,7 +70,7 @@ type Story = StoryObj<typeof meta>
  */
 export const Playground: Story = {
   args: {
-    brandLogo: "https://via.placeholder.com/80x40?text=Logo",
+    brandLogo: "https://webcomponents-qa.mycardplace.com/assets/images/i2c_logo_white.svg",
     cardNumber: "5400225544662234",
     accountHolderName: "Stephen Diamond",
     cardBalance: "$2,345.09",
@@ -86,6 +86,7 @@ export const Playground: Story = {
     hideLogo: false,
     maskCVV: false,
     maskValidity: false,
+    cardColor:"bg-neutral-800"
   },
 }
 
@@ -108,6 +109,7 @@ export const HorizontalCard: Story = {
         size="md"
         cardStatus="success"
         cardStatusText="Active"
+        cardColor="bg-neutral-800"
       />
     </div>
   ),
@@ -132,6 +134,7 @@ export const VerticalCard: Story = {
         size="md"
         cardStatus="success"
         cardStatusText="Active"
+        cardColor="bg-neutral-800"
       />
     </div>
   ),

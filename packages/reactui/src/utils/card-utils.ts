@@ -11,6 +11,7 @@ export interface CardType {
   predict: RegExp
   maxLength: number
   maskPattern: string
+  logo?: string
 }
 
 export const cardTypes: CardType[] = [
@@ -21,7 +22,8 @@ export const cardTypes: CardType[] = [
     regex: /^4(?:[0-9]{11}|[0-9]{14})[0-9]$/,
     predict: /^4[0-9]*$/,
     maxLength: 16,
-    maskPattern: '9999 9999 9999 9999'
+    maskPattern: '9999 9999 9999 9999',
+    logo: '/src/assets/visa.svg'
   },
   {
     id: 15,
@@ -30,7 +32,8 @@ export const cardTypes: CardType[] = [
     regex: /^5[1-5][0-9]{14}$/,
     predict: /^5[1-5][0-9]*$/,
     maxLength: 16,
-    maskPattern: '9999 9999 9999 9999'
+    maskPattern: '9999 9999 9999 9999',
+    logo: '/src/assets/mastercard.svg'
   },
   {
     id: 6,
@@ -39,7 +42,8 @@ export const cardTypes: CardType[] = [
     regex: /^3[47][0-9]{13}$/,
     predict: /^3[47][0-9]*$/,
     maxLength: 15,
-    maskPattern: '9999 999999 99999'
+    maskPattern: '9999 999999 99999',
+    logo: '/src/assets/amex.svg'
   },
   {
     id: 8,
@@ -48,7 +52,8 @@ export const cardTypes: CardType[] = [
     regex: /^3(?:0[0-5]|[68][0-9])[0-9]{11}$/,
     predict: /^3(?:0[0-5]|[68][0-9])[0-9]*/,
     maxLength: 14,
-    maskPattern: '9999 999999 9999'
+    maskPattern: '9999 999999 9999',
+    logo: '/src/assets/diners.svg'
   },
   {
     id: 82,
@@ -57,7 +62,8 @@ export const cardTypes: CardType[] = [
     regex: /^6(?:011|5[0-9]{2})[0-9]{12}$/,
     predict: /^6(?:011|5[0-9]{2})[0-9]*/,
     maxLength: 16,
-    maskPattern: '9999 9999 9999 9999'
+    maskPattern: '9999 9999 9999 9999',
+    logo: '/src/assets/discover.svg'
   },
   {
     id: 23,
@@ -147,7 +153,8 @@ export const cardTypes: CardType[] = [
     regex: /^(?:2131|1800|35\d{2})\d{12}$/,
     predict: /^(?:2131|1800|35\d{2})\d{12}/,
     maxLength: 16,
-    maskPattern: '9999 9999 9999 9999'
+    maskPattern: '9999 9999 9999 9999',
+    logo: '/src/assets/jcb.svg'
   },
   {
     id: 109,
@@ -156,7 +163,8 @@ export const cardTypes: CardType[] = [
     regex: /^(5[06789]|6)[0-9]{0,}$/,
     predict: /^(5[06789]|6)[0-9]{0,}/,
     maxLength: 15,
-    maskPattern: '9999 9999 9999 9999'
+    maskPattern: '9999 9999 9999 9999',
+    logo: '/src/assets/maestro.svg'
   },
   {
     id: 101,
@@ -165,7 +173,8 @@ export const cardTypes: CardType[] = [
     regex: /^(62|88)\d+$/,
     predict: /^(62|88)\d+/,
     maxLength: 19,
-    maskPattern: '9999 9999 9999 9999'
+    maskPattern: '9999 9999 9999 9999',
+    logo: '/src/assets/unionpay.svg'
   },
   {
     id: 1022,
@@ -174,7 +183,8 @@ export const cardTypes: CardType[] = [
     regex: /^((((636368)|(438935)|(504175)|(451416)|(636297))\d{0,10})|((5067)|(4576)|(4011))\d{0,12})$/,
     predict: /^((((636368)|(438935)|(504175)|(451416)|(636297))\d{0,10})|((5067)|(4576)|(4011))\d{0,12})/,
     maxLength: 16,
-    maskPattern: '9999 9999 9999 9999'
+    maskPattern: '9999 9999 9999 9999',
+    logo: '/src/assets/elo.svg'
   },
   {
     id: 68,
@@ -183,7 +193,8 @@ export const cardTypes: CardType[] = [
     regex: /^(606282\d{10}(\d{3})?)|(3841\d{15})$/,
     predict: /^(606282\d{10}(\d{3})?)|(3841\d{15})/,
     maxLength: 16,
-    maskPattern: '9999 9999 9999 9999'
+    maskPattern: '9999 9999 9999 9999',
+    logo: '/src/assets/hipercard.svg'
   },
   {
     id: 69,
@@ -192,7 +203,8 @@ export const cardTypes: CardType[] = [
     regex: /^(?:220[0-4])\d+$/,
     predict: /^(?:220[0-4])\d+/,
     maxLength: 16,
-    maskPattern: '9999 9999 9999 9999'
+    maskPattern: '9999 9999 9999 9999',
+    logo: '/src/assets/mir.svg'
   }
 ]
 
