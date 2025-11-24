@@ -394,10 +394,10 @@ export const Basic: Story = {
 // All Sizes Combobox Component
 const AllSizesCombobox = () => {
     const sizes = [
-        { size: 'xs', height: 'h-7', fontSize: 'text-[length:var(--font-size-paragraph)]', label: 'Extra Small (xs)', specs: 'Height: 28px • Font: 16px' },
-        { size: 'sm', height: 'h-8', fontSize: 'text-[length:var(--font-size-lead)]', label: 'Small (sm)', specs: 'Height: 32px • Font: 20px' },
-        { size: 'md', height: 'h-9', fontSize: 'text-[length:var(--font-size-lead)]', label: 'Medium (md)', specs: 'Height: 36px • Font: 20px' },
-        { size: 'lg', height: 'h-10', fontSize: 'text-[length:var(--font-size-lead)]', label: 'Large (lg)', specs: 'Height: 40px • Font: 20px' },
+        { size: 'xs', height: 'h-7', fontSize: 'text-xs', label: 'Extra Small (xs)', specs: 'Height: 28px • Font: 16px' },
+        { size: 'sm', height: 'h-8', fontSize: 'text-sm', label: 'Small (sm)', specs: 'Height: 32px • Font: 20px' },
+        { size: 'md', height: 'h-9', fontSize: 'text-sm', label: 'Medium (md)', specs: 'Height: 36px • Font: 20px' },
+        { size: 'lg', height: 'h-10', fontSize: 'text-sm', label: 'Large (lg)', specs: 'Height: 40px • Font: 20px' },
     ];
 
     return (

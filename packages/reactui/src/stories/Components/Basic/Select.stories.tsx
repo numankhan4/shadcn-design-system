@@ -283,70 +283,53 @@ export const Sizes: Story = {
   render: () => (
     <div className="space-y-6">
       <div className="space-y-2">
-        <Label className="text-sm">Extra Small Size</Label>
-        <Select>
-          <SelectTrigger className="w-full max-w-xs" size="xs">
-            <SelectValue placeholder="Extra small select (h-7)" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="xs1" className="h-7 text-[length:var(--font-size-paragraph)]">Extra Small Option 1</SelectItem>
-            <SelectItem value="xs2" className="h-7 text-[length:var(--font-size-paragraph)]">Extra Small Option 2</SelectItem>
-            <SelectItem value="xs3" className="h-7 text-[length:var(--font-size-paragraph)]">Extra Small Option 3</SelectItem>
-          </SelectContent>
-        </Select>
-        <p className="text-xs text-muted-foreground">
-          Height: 28px (h-7) | Font: 16px (--font-size-paragraph) | Radius: 6px (rounded-sm)
-        </p>
-      </div>
-
-      <div className="space-y-2">
         <Label className="text-sm">Small Size</Label>
         <Select>
-          <SelectTrigger className="w-full max-w-xs" size="sm">
+          <SelectTrigger className="w-full max-w-xs rounded-md text-xs" size="sm">
             <SelectValue placeholder="Small select (h-8)" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="sm1" className="h-8 text-[length:var(--font-size-lead)]">Small Option 1</SelectItem>
-            <SelectItem value="sm2" className="h-8 text-[length:var(--font-size-lead)]">Small Option 2</SelectItem>
-            <SelectItem value="sm3" className="h-8 text-[length:var(--font-size-lead)]">Small Option 3</SelectItem>
+            <SelectItem value="sm1">Small Option 1</SelectItem>
+            <SelectItem value="sm2">Small Option 2</SelectItem>
+            <SelectItem value="sm3">Small Option 3</SelectItem>
           </SelectContent>
         </Select>
-        <p className="text-xs text-muted-foreground">
-          Height: 32px (h-8) | Font: 20px (--font-size-lead) | Radius: 6px (rounded-sm)
+        <p className="text-xs text-muted-foreground rounded-md text-sm">
+          Height: 32px (h-8) | Font: 12px (text-small) | Radius: 6px (rounded-sm)
         </p>
       </div>
 
       <div className="space-y-2">
         <Label className="text-sm">Default Size</Label>
         <Select>
-          <SelectTrigger className="w-full max-w-xs" size="default">
+          <SelectTrigger className="w-full max-w-xs rounded-md text-sm" size="default">
             <SelectValue placeholder="Default select (h-9)" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="def1" className="h-9 text-[length:var(--font-size-lead)]">Default Option 1</SelectItem>
-            <SelectItem value="def2" className="h-9 text-[length:var(--font-size-lead)]">Default Option 2</SelectItem>
-            <SelectItem value="def3" className="h-9 text-[length:var(--font-size-lead)]">Default Option 3</SelectItem>
+            <SelectItem value="def1">Default Option 1</SelectItem>
+            <SelectItem value="def2">Default Option 2</SelectItem>
+            <SelectItem value="def3">Default Option 3</SelectItem>
           </SelectContent>
         </Select>
         <p className="text-xs text-muted-foreground">
-          Height: 36px (h-9) | Font: 20px (--font-size-lead) | Radius: 8px (rounded-md)
+          Height: 36px (h-9) | Font: 14px (text-sm) | Radius: 8px (rounded-md)
         </p>
       </div>
 
       <div className="space-y-2">
         <Label className="text-sm">Large Size</Label>
         <Select>
-          <SelectTrigger className="w-full max-w-xs" size="lg">
+          <SelectTrigger className="w-full max-w-xs !h-10 rounded-md text-sm" size="default">
             <SelectValue placeholder="Large select (h-10)" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="lg1" className="h-10 text-[length:var(--font-size-lead)]">Large Option 1</SelectItem>
-            <SelectItem value="lg2" className="h-10 text-[length:var(--font-size-lead)]">Large Option 2</SelectItem>
-            <SelectItem value="lg3" className="h-10 text-[length:var(--font-size-lead)]">Large Option 3</SelectItem>
+            <SelectItem value="lg1">Large Option 1</SelectItem>
+            <SelectItem value="lg2">Large Option 2</SelectItem>
+            <SelectItem value="lg3">Large Option 3</SelectItem>
           </SelectContent>
         </Select>
         <p className="text-xs text-muted-foreground">
-          Height: 40px (h-10) | Font: 20px (--font-size-lead) | Radius: 10px (rounded-lg)
+          Height: 40px (h-10) | Font: 14px (text-sm) | Radius: 8px (rounded-md)
         </p>
       </div>
     </div>
@@ -354,7 +337,7 @@ export const Sizes: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Four size variants for the Select component using Tailwind 4 design tokens: xs (28px), sm (32px), md (36px), and lg (40px). Sizes affect height, padding, font size, border radius, and icon sizing. Apply size prop to SelectTrigger and size classes to SelectItem components for consistent sizing.'
+        story: 'Different size variants for the Select component using Tailwind 4 design tokens. Sizes affect height, padding, font size, and border radius.'
       }
     }
   }
@@ -458,12 +441,12 @@ export const WithLabels: Story = {
       </div>
 
       <div className="space-y-2">
-          <Label htmlFor="role" className="flex items-start gap-0.5">
-              <span>Language</span>
-              <span className="text-destructive" style={{ lineHeight: "0.5" }}>
-                •
-              </span>
-            </Label>
+        <Label htmlFor="role" className="flex items-start gap-0.5">
+          <span>Language</span>
+          <span className="text-destructive" style={{ lineHeight: "0.5" }}>
+            •
+          </span>
+        </Label>
         <Select>
           <SelectTrigger id="language">
             <SelectValue placeholder="Select a language" />
