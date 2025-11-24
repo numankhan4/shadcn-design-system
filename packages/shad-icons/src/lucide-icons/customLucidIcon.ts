@@ -1,5 +1,9 @@
 // Auto-generated export file for custom Lucide icons
+<<<<<<< HEAD
 // Generated at: 2025-11-11T12:44:33.811Z
+=======
+// Generated at: 2025-11-21T13:23:59.078Z
+>>>>>>> 32ca6debb4dcc1e2f836a42ce675b7f925f31e69
 // Total icons: 384
 
 export { ActivityIcon } from "../customLucidIcons/ActivityIcon";
