@@ -114,7 +114,7 @@ function Rating({
         value > 0 ? Math.min(Math.ceil(value), max) : 1
     ));
     const [selectedIndex, setSelectedIndex] = React.useState<number>(() => (
-        value > 0 ? Math.min(Math.ceil(value), max) : 1
+        value > 0 ? Math.min(Math.ceil(value), max) : 0
     ));
     const rootRef = React.useRef<HTMLDivElement | null>(null);
 
