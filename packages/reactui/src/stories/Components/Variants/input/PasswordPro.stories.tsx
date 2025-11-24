@@ -2,10 +2,9 @@ import type { Meta, StoryObj } from '@storybook/react';
 import React, { useState } from 'react';
 import { 
   PasswordPro, 
-  PasswordProGroup, 
   PasswordProInput, 
-  PasswordProToggle, 
-  PasswordProStrength 
+  PasswordProStrength,
+  PasswordProRequirements
 } from './../../../../components/variants/input/password-pro';
 import { Field, FieldLabel, FieldDescription, FieldError } from './../../../../components/ui/field';
 import { Button } from './../../../../components/ui/Button';
@@ -27,7 +26,7 @@ const meta: Meta<typeof PasswordPro> = {
     },
     docs: {
       description: {
-        component: 'Enhanced password input with composite pattern supporting visibility toggle, strength meter, and flexible layout composition. Provides both convenience and compositional usage patterns.',
+        component: 'Enhanced password input with composite pattern supporting visibility toggle, strength meter, and requirements validation. Provides both convenience and compositional usage patterns.',
       },
     },
   },
@@ -123,39 +122,34 @@ export const FormIntegration: Story = {
       <form onSubmit={handleSubmit} className="space-y-6 max-w-md">
         <Field>
           <FieldLabel>Current Password</FieldLabel>
-          <PasswordProGroup 
+          <PasswordProInput 
             value={formData.currentPassword} 
-            onChange={(value) => setFormData(prev => ({ ...prev, currentPassword: value }))}
-          >
-            <PasswordProInput placeholder="Enter current password" />
-            <PasswordProToggle />
-          </PasswordProGroup>
+            onChange={(e) => setFormData(prev => ({ ...prev, currentPassword: e.target.value }))}
+            placeholder="Enter current password"
+          />
         </Field>
         
         <Field>
           <FieldLabel>New Password</FieldLabel>
-          <PasswordProGroup 
+          <PasswordProInput 
             value={formData.newPassword} 
-            onChange={(value) => setFormData(prev => ({ ...prev, newPassword: value }))}
-          >
-            <PasswordProInput placeholder="Enter new password" />
-            <PasswordProToggle />
-            <div className="mt-2">
-              <PasswordProStrength />
-            </div>
-          </PasswordProGroup>
-          <FieldDescription>Choose a strong password with at least 8 characters.</FieldDescription>
+            onChange={(e) => setFormData(prev => ({ ...prev, newPassword: e.target.value }))}
+            placeholder="Enter new password"
+          />
+          <div className="mt-2 space-y-2">
+            <PasswordProStrength value={formData.newPassword} />
+            <PasswordProRequirements value={formData.newPassword} />
+          </div>
+          <FieldDescription>Choose a strong password with at least 12 characters.</FieldDescription>
         </Field>
         
         <Field>
           <FieldLabel>Confirm New Password</FieldLabel>
-          <PasswordProGroup 
+          <PasswordProInput 
             value={formData.confirmPassword} 
-            onChange={(value) => setFormData(prev => ({ ...prev, confirmPassword: value }))}
-          >
-            <PasswordProInput placeholder="Confirm new password" />
-            <PasswordProToggle />
-          </PasswordProGroup>
+            onChange={(e) => setFormData(prev => ({ ...prev, confirmPassword: e.target.value }))}
+            placeholder="Confirm new password"
+          />
         </Field>
         
         <Button type="submit" className="w-full">
@@ -167,7 +161,7 @@ export const FormIntegration: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Complete form integration example showing how to use PasswordPro in real-world forms.',
+        story: 'Complete form integration example showing how to use PasswordPro compositional components in real-world forms.',
       },
     },
   },
@@ -199,18 +193,19 @@ export const CompositeBasic: Story = {
     return (
       <Field>
         <FieldLabel>Password</FieldLabel>
-        <PasswordProGroup value={password} onChange={setPassword}>
-          <PasswordProInput placeholder="Enter your password" />
-          <PasswordProToggle />
-        </PasswordProGroup>
-        <FieldDescription>Use at least 8 characters with mixed case letters, numbers and symbols.</FieldDescription>
+        <PasswordProInput 
+          value={password} 
+          onChange={(e) => setPassword(e.target.value)}
+          placeholder="Enter your password" 
+        />
+        <FieldDescription>Use at least 12 characters with mixed case letters, numbers and symbols.</FieldDescription>
       </Field>
     );
   },
   parameters: {
     docs: {
       description: {
-        story: 'Basic composite pattern with Field components for better form integration.',
+        story: 'Basic composite pattern using PasswordProInput with Field components for better form integration.',
       },
     },
   },
@@ -226,8 +221,8 @@ export const CompositeWithStrength: Story = {
     const validatePasswords = () => {
       const newErrors: string[] = [];
       
-      if (password.length < 8) {
-        newErrors.push('Password must be at least 8 characters');
+      if (password.length < 12) {
+        newErrors.push('Password must be at least 12 characters');
       }
       
       if (password && confirmPassword && password !== confirmPassword) {
@@ -247,28 +242,29 @@ export const CompositeWithStrength: Story = {
       <div className="space-y-6">
         <Field>
           <FieldLabel>Create Password</FieldLabel>
-          <PasswordProGroup value={password} onChange={setPassword}>
-            <PasswordProInput 
-              placeholder="Enter a strong password"
-              className={errors.length > 0 ? 'border-destructive' : ''}
-            />
-            <PasswordProToggle />
-          </PasswordProGroup>
-          <PasswordProGroup value={password} onChange={setPassword}>
-            <PasswordProStrength />
-          </PasswordProGroup>
-          <FieldDescription>Password must be at least 8 characters with mixed case, numbers, and symbols.</FieldDescription>
+          <PasswordProInput 
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            placeholder="Enter a strong password"
+            error={errors.length > 0}
+          />
+          {password && (
+            <div className="mt-2 space-y-2">
+              <PasswordProStrength value={password} />
+              <PasswordProRequirements value={password} />
+            </div>
+          )}
+          <FieldDescription>Password must be at least 12 characters with mixed case, numbers, and symbols.</FieldDescription>
         </Field>
         
         <Field>
           <FieldLabel>Confirm Password</FieldLabel>
-          <PasswordProGroup value={confirmPassword} onChange={setConfirmPassword}>
-            <PasswordProInput 
-              placeholder="Confirm your password"
-              className={errors.some(e => e.includes('match')) ? 'border-destructive' : ''}
-            />
-            <PasswordProToggle />
-          </PasswordProGroup>
+          <PasswordProInput 
+            value={confirmPassword}
+            onChange={(e) => setConfirmPassword(e.target.value)}
+            placeholder="Confirm your password"
+            error={errors.some(e => e.includes('match'))}
+          />
         </Field>
         
         {errors.length > 0 && (
@@ -286,7 +282,7 @@ export const CompositeWithStrength: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Advanced composite pattern with password confirmation and validation.',
+        story: 'Advanced composite pattern with password strength meter, requirements validation, and password confirmation.',
       },
     },
   },
@@ -300,21 +296,19 @@ export const CompositeCustomized: Story = {
     return (
       <Field>
         <FieldLabel>Secure Password</FieldLabel>
-        <PasswordProGroup value={password} onChange={setPassword}>
-          <PasswordProInput 
-            placeholder="Enter password"
-            size="lg"
-            filled
-            pill
-            className="pr-12"
-          />
-          <PasswordProToggle className="right-2" />
-        </PasswordProGroup>
-        <div className="mt-2">
-          <PasswordProGroup value={password} onChange={setPassword}>
-            <PasswordProStrength showChecks={false} />
-          </PasswordProGroup>
-        </div>
+        <PasswordProInput 
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          placeholder="Enter password"
+          size="lg"
+          filled
+          pill
+        />
+        {password && (
+          <div className="mt-2">
+            <PasswordProStrength value={password} />
+          </div>
+        )}
         <FieldDescription>Custom styled password input with pill shape and filled variant.</FieldDescription>
       </Field>
     );
@@ -322,7 +316,7 @@ export const CompositeCustomized: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Demonstrates error display combined with strength meter.',
+        story: 'Custom styled password input demonstrating size, filled, and pill variants with strength meter.',
       },
     },
   },
@@ -341,6 +335,68 @@ export const Sizes: Story = {
     docs: {
       description: {
         story: 'Various sizes with consistent password functionality.',
+      },
+    },
+  },
+};
+
+// Composite - Only strength meter
+export const StrengthMeterOnly: Story = {
+  render: () => {
+    const [password, setPassword] = useState('');
+    
+    return (
+      <div className="space-y-4">
+        <Field>
+          <FieldLabel>Password</FieldLabel>
+          <PasswordProInput 
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            placeholder="Type to see strength"
+          />
+        </Field>
+        
+        {password && (
+          <div className="space-y-2">
+            <PasswordProStrength value={password} />
+          </div>
+        )}
+      </div>
+    );
+  },
+  parameters: {
+    docs: {
+      description: {
+        story: 'Using only the PasswordProStrength component to show password strength bars.',
+      },
+    },
+  },
+};
+
+// Composite - Only requirements
+export const RequirementsOnly: Story = {
+  render: () => {
+    const [password, setPassword] = useState('');
+    
+    return (
+      <div className="space-y-4">
+        <Field>
+          <FieldLabel>Password</FieldLabel>
+          <PasswordProInput 
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            placeholder="Type to see requirements"
+          />
+        </Field>
+        
+        <PasswordProRequirements value={password} />
+      </div>
+    );
+  },
+  parameters: {
+    docs: {
+      description: {
+        story: 'Using only the PasswordProRequirements component to show validation requirements.',
       },
     },
   },

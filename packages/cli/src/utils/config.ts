@@ -16,6 +16,7 @@ export interface Config {
   };
   aliases: {
     components: string;
+    variants: string;  // Dedicated alias for C4 variants
     utils: string;
     ui: string;
     lib: string;
@@ -34,7 +35,8 @@ const defaultConfig: Config = {
     prefix: '',
   },
   aliases: {
-    components: '@/components',
+    components: '@/c4-variants',  // Keep for backward compatibility
+    variants: '@/c4-variants',    // Dedicated alias for C4 variants
     utils: '@/lib/utils',
     ui: '@/components/ui',
     lib: '@/lib',
@@ -46,14 +48,22 @@ export async function getConfig(): Promise<Config> {
   
   if (await fs.pathExists(configPath)) {
     const userConfig = await fs.readJson(configPath);
-    return { ...defaultConfig, ...userConfig };
+    const mergedConfig = { ...defaultConfig, ...userConfig };
+    
+    // Always ensure variants alias points to c4-variants
+    mergedConfig.aliases = { 
+      ...mergedConfig.aliases, 
+      variants: '@/c4-variants' 
+    };
+    
+    return mergedConfig;
   }
   
   // Try to read from components.json (shadcn compatibility)
   const shadcnConfigPath = path.join(process.cwd(), 'components.json');
   if (await fs.pathExists(shadcnConfigPath)) {
     const shadcnConfig = await fs.readJson(shadcnConfigPath);
-    return {
+    const mergedConfig = {
       ...defaultConfig,
       style: shadcnConfig.style || defaultConfig.style,
       rsc: shadcnConfig.rsc ?? defaultConfig.rsc,
@@ -61,6 +71,11 @@ export async function getConfig(): Promise<Config> {
       tailwind: { ...defaultConfig.tailwind, ...shadcnConfig.tailwind },
       aliases: { ...defaultConfig.aliases, ...shadcnConfig.aliases },
     };
+    
+    // Always ensure variants alias points to c4-variants
+    mergedConfig.aliases.variants = '@/c4-variants';
+    
+    return mergedConfig;
   }
   
   return defaultConfig;

@@ -78,7 +78,7 @@ export async function addAllCommand(options: any) {
     }
     
     // Determine target directory - resolve alias to actual path
-    const targetDir = await resolveAlias(config.aliases.components);
+    const targetDir = await resolveAlias(config.aliases.variants);
     await fs.ensureDir(targetDir);
     
     const results: {
@@ -184,7 +184,8 @@ export async function addAllCommand(options: any) {
         const component = registry.components[name];
         const exportName = getComponentExportName(name);
         const fileName = component.files[0].name.replace('.tsx', '');
-        console.log(chalk.cyan(`import { ${exportName} } from '@/components/${fileName}';`));
+        const variantsPath = config.aliases.variants.replace('@/', '');
+        console.log(chalk.cyan(`import { ${exportName} } from '@/${variantsPath}/${fileName}';`));
       });
     } else {
       spinner.info('No new components were installed');

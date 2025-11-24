@@ -1,6 +1,6 @@
 {
   "name": "@c4/cli",
-  "version": "0.1.4",
+  "version": "0.1.0",
   "description": "CLI tool for installing C4 component variants",
   "type": "module",
   "bin": {

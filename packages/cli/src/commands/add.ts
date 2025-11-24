@@ -70,8 +70,8 @@ export async function addCommand(componentName: string, options: any) {
     
     spinner.text = 'Installing component...';
     
-    // Determine target directory - resolve alias to actual path
-    const targetDir = await resolveAlias(config.aliases.components);
+    // Determine target directory - always use variants alias
+    const targetDir = await resolveAlias(config.aliases.variants);
     await fs.ensureDir(targetDir);
     
     // Install component files
@@ -118,7 +118,8 @@ export async function addCommand(componentName: string, options: any) {
     // Show usage instructions
     console.log('\n' + chalk.bold('Usage:'));
     console.log(chalk.dim('Import the component in your file:'));
-    console.log(chalk.cyan(`import { ${getComponentExportName(componentName)} } from '@/components/${component.files[0].name.replace('.tsx', '')}';`));
+    const variantsPath = config.aliases.variants.replace('@/', '');
+    console.log(chalk.cyan(`import { ${getComponentExportName(componentName)} } from '@/${variantsPath}/${component.files[0].name.replace('.tsx', '')}';`));
     
     if (component.meta?.usage) {
       console.log('\n' + chalk.bold('Example:'));
