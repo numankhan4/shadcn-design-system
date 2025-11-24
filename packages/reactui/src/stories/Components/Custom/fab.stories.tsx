@@ -66,10 +66,15 @@ const meta: Meta<typeof FABRoot> = {
       description: "Popover alignment along the side",
       table: { defaultValue: { summary: "center" } },
     },
+    alignOffset: {
+      control: { type: "number", min: -50, max: 50, step: 1 },
+      description: "Offset along the alignment axis in pixels",
+      table: { defaultValue: { summary: "0" } },
+    },
     sideOffset: {
       control: { type: "number", min: 0, max: 50, step: 1 },
       description: "Distance in pixels between trigger and menu",
-      table: { defaultValue: { summary: "4" } },
+      table: { defaultValue: { summary: "8" } },
     },
     collisionPadding: {
       control: { type: "number", min: 0, max: 50, step: 2 },
@@ -79,7 +84,7 @@ const meta: Meta<typeof FABRoot> = {
     gap: {
       control: "text",
       description: "Gap between menu items (CSS value like '0.5rem', '8px', '1rem')",
-      table: { defaultValue: { summary: "0.75rem" } },
+      table: { defaultValue: { summary: "0.5rem" } },
     },
     showBackdrop: {
       control: "boolean",
@@ -90,6 +95,16 @@ const meta: Meta<typeof FABRoot> = {
       control: { type: "number", min: 0, max: 1, step: 0.1 },
       description: "Backdrop overlay opacity (0-1). Only visible when showBackdrop=true. Try 0.5 for subtle, 0.8 for strong.",
       table: { defaultValue: { summary: "0.3" } },
+    },
+    rotateOnOpen: {
+      control: "boolean",
+      description: "Rotate icon when menu opens. Set to false for icons like ArrowUp, ChevronUp, etc. that shouldn't rotate.",
+      table: { defaultValue: { summary: "true" } },
+    },
+    rotationAngle: {
+      control: { type: "number", min: 0, max: 360, step: 15 },
+      description: "Rotation angle in degrees when rotateOnOpen is true",
+      table: { defaultValue: { summary: "45" } },
     },
   } as any, 
 }
@@ -107,10 +122,14 @@ export const Playground: Story = {
       side,
       align,
       sideOffset,
+      alignOffset,
       collisionPadding,
       gap,
       loop = true,
       autoFocus = true,
+      // FABTrigger props
+      rotateOnOpen,
+      rotationAngle,
       // FABRoot props
       ...rootProps
     } = args
@@ -132,18 +151,24 @@ export const Playground: Story = {
               <li><strong>Backdrop:</strong> Toggle showBackdrop=true with backdropOpacity=0.5+ to darken background</li>
               <li><strong>Keyboard Nav:</strong> Open menu and use arrow keys. Try loop=false to stop at ends</li>
               <li><strong>Edge Testing:</strong> Move FAB to different corners to see collision detection in action</li>
+              <li><strong>Rotation:</strong> Disable rotateOnOpen for icons like ArrowUp that shouldn't rotate</li>
             </ul>
           </div>
         </div>
 
         <FABRoot {...rootProps}>
-          <FABTrigger icon="Plus">
+          <FABTrigger 
+            icon="Plus"
+            rotateOnOpen={rotateOnOpen}
+            rotationAngle={rotationAngle}
+          >
             <FABBadge />
           </FABTrigger>
 
           <FABMenu
             side={side}
             align={align}
+            alignOffset={alignOffset}
             sideOffset={sideOffset}
             collisionPadding={collisionPadding}
             gap={gap}
@@ -175,9 +200,14 @@ export const Playground: Story = {
     menuDirection: "up",
     showBackdrop: false,
     backdropOpacity: 0.3,
+    // FABTrigger props
+    rotateOnOpen: true,
+    rotationAngle: 45,
     // FABMenu props
+    gap: "0.5rem",
     align: "center",
-    sideOffset: 4,
+    alignOffset: 0,
+    sideOffset: 8,
     collisionPadding: 16,
     loop: true,
     autoFocus: true,
