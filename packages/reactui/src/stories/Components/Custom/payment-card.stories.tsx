@@ -97,7 +97,7 @@ export const HorizontalCard: Story = {
   render: () => (
     <div className="p-8 bg-gray-50">
       <PaymentCard
-        brandLogo="https://via.placeholder.com/80x40?text=Logo"
+        brandLogo="https://webcomponents-qa.mycardplace.com/assets/images/i2c_logo_white.svg"
         cardNumber="5400225544662234"
         accountHolderName="Stephen Diamond"
         cardBalance="$2,345.09"
@@ -122,7 +122,7 @@ export const VerticalCard: Story = {
   render: () => (
     <div className="p-8 bg-gray-50">
       <PaymentCard
-        brandLogo="https://via.placeholder.com/80x40?text=Logo"
+        brandLogo="https://webcomponents-qa.mycardplace.com/assets/images/i2c_logo_white.svg"
         cardNumber="5400225544662234"
         accountHolderName="Stephen Diamond"
         cardBalance="$2,345.09"
@@ -157,6 +157,7 @@ export const Sizes: Story = {
           size="sm"
           cardStatus="success"
           cardStatusText="Active"
+          cardColor="bg-neutral-800"
         />
       </div>
       
@@ -171,6 +172,7 @@ export const Sizes: Story = {
           size="md"
           cardStatus="success"
           cardStatusText="Active"
+          cardColor="bg-neutral-800"
         />
       </div>
       
@@ -185,6 +187,7 @@ export const Sizes: Story = {
           size="lg"
           cardStatus="success"
           cardStatusText="Active"
+          cardColor="bg-neutral-800"
         />
       </div>
       
@@ -199,6 +202,7 @@ export const Sizes: Story = {
           size="xl"
           cardStatus="success"
           cardStatusText="Active"
+          cardColor="bg-neutral-800"
         />
       </div>
     </div>
@@ -220,6 +224,7 @@ export const MaskTypes: Story = {
           cvv="123"
           cardMaskType="none"
           size="sm"
+          cardColor="bg-neutral-800"
         />
       </div>
       
@@ -232,6 +237,7 @@ export const MaskTypes: Story = {
           cvv="123"
           cardMaskType="partial"
           size="sm"
+          cardColor="bg-neutral-800"
         />
       </div>
       
@@ -244,6 +250,7 @@ export const MaskTypes: Story = {
           cvv="123"
           cardMaskType="last-four"
           size="sm"
+          cardColor="bg-neutral-800"
         />
       </div>
       
@@ -256,6 +263,7 @@ export const MaskTypes: Story = {
           cvv="123"
           cardMaskType="full"
           size="sm"
+          cardColor="bg-neutral-800"
         />
       </div>
       
@@ -269,63 +277,7 @@ export const MaskTypes: Story = {
           cardMaskType="custom"
           cardMaskCustomRange="6-11"
           size="sm"
-        />
-      </div>
-    </div>
-  ),
-}
-
-/**
- * Different card types (auto-detected)
- */
-export const CardTypes: Story = {
-  render: () => (
-    <div className="flex flex-wrap gap-8 p-8 bg-gray-50">
-      <div>
-        <p className="text-sm font-semibold mb-2">Visa</p>
-        <PaymentCard
-          cardNumber="4111111111111111"
-          accountHolderName="John Doe"
-          validity="12/25"
-          cvv="123"
-          cardMaskType="partial"
-          size="sm"
-        />
-      </div>
-      
-      <div>
-        <p className="text-sm font-semibold mb-2">Mastercard</p>
-        <PaymentCard
-          cardNumber="5400225544662234"
-          accountHolderName="Jane Smith"
-          validity="06/26"
-          cvv="456"
-          cardMaskType="partial"
-          size="sm"
-        />
-      </div>
-      
-      <div>
-        <p className="text-sm font-semibold mb-2">American Express</p>
-        <PaymentCard
-          cardNumber="378282246310005"
-          accountHolderName="Bob Johnson"
-          validity="09/24"
-          cvv="789"
-          cardMaskType="partial"
-          size="sm"
-        />
-      </div>
-      
-      <div>
-        <p className="text-sm font-semibold mb-2">Discover</p>
-        <PaymentCard
-          cardNumber="6011111111111117"
-          accountHolderName="Alice Brown"
-          validity="03/27"
-          cvv="321"
-          cardMaskType="partial"
-          size="sm"
+          cardColor="bg-neutral-800"
         />
       </div>
     </div>
@@ -348,6 +300,7 @@ export const StatusVariants: Story = {
           cardStatus="success"
           cardStatusText="Active"
           size="sm"
+          cardColor="bg-neutral-800"
         />
       </div>
       
@@ -361,6 +314,7 @@ export const StatusVariants: Story = {
           cardStatus="warning"
           cardStatusText="Expiring Soon"
           size="sm"
+          cardColor="bg-neutral-800"
         />
       </div>
       
@@ -374,6 +328,7 @@ export const StatusVariants: Story = {
           cardStatus="error"
           cardStatusText="Blocked"
           size="sm"
+          cardColor="bg-neutral-800"
         />
       </div>
       
@@ -387,6 +342,7 @@ export const StatusVariants: Story = {
           cardStatus="info"
           cardStatusText="Pending"
           size="sm"
+          cardColor="bg-neutral-800"
         />
       </div>
     </div>
@@ -408,6 +364,7 @@ export const MaskedData: Story = {
           cvv="123"
           maskCVV={true}
           size="sm"
+          cardColor="bg-neutral-800"
         />
       </div>
       
@@ -420,6 +377,7 @@ export const MaskedData: Story = {
           cvv="123"
           maskValidity={true}
           size="sm"
+          cardColor="bg-neutral-800"
         />
       </div>
       
@@ -434,77 +392,7 @@ export const MaskedData: Story = {
           maskCVV={true}
           maskValidity={true}
           size="sm"
-        />
-      </div>
-    </div>
-  ),
-}
-
-/**
- * With full details
- */
-export const WithFullDetails: Story = {
-  render: () => (
-    <div className="p-8 bg-gray-50">
-      <PaymentCard
-        brandLogo="https://via.placeholder.com/100x50?text=Bank+Logo"
-        cardNumber="5400225544662234"
-        accountHolderName="Stephen Diamond"
-        cardBalance="$2,345.09"
-        validity="06/25"
-        cvv="123"
-        programName="Consumer Cashback Signature"
-        cardMaskType="partial"
-        variant="horizontal"
-        size="xl"
-        cardStatus="success"
-        cardStatusText="Active"
-        balancePrefix="Balance"
-        currencyCode="USD"
-        validityLabel="VALID THRU"
-        cvvLabel="CVV"
-      />
-    </div>
-  ),
-}
-
-/**
- * Comparison of both variants
- */
-export const VariantComparison: Story = {
-  render: () => (
-    <div className="flex gap-8 p-8 bg-gray-50">
-      <div>
-        <p className="text-sm font-semibold mb-4">Horizontal</p>
-        <PaymentCard
-          brandLogo="https://via.placeholder.com/80x40?text=Logo"
-          cardNumber="5400225544662234"
-          accountHolderName="Stephen Diamond"
-          cardBalance="$2,345.09"
-          validity="06/25"
-          cvv="123"
-          programName="Consumer Cashback Signature"
-          variant="horizontal"
-          size="md"
-          cardStatus="success"
-          cardStatusText="Active"
-        />
-      </div>
-      
-      <div>
-        <p className="text-sm font-semibold mb-4">Vertical</p>
-        <PaymentCard
-          brandLogo="https://via.placeholder.com/80x40?text=Logo"
-          cardNumber="5400225544662234"
-          accountHolderName="Stephen Diamond"
-          cardBalance="$2,345.09"
-          validity="06/25"
-          cvv="123"
-          programName="Consumer Cashback Signature"
-          variant="vertical"
-          size="md"
-          cardStatus="success"
-          cardStatusText="Active"
+          cardColor="bg-neutral-800"
         />
       </div>
     </div>

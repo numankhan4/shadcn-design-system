@@ -78,6 +78,8 @@ import {InteractiveSignature} from "@/app/features/components/InteractiveSignatu
 import {generateSignatureCode} from "@/app/features/components/InteractiveSignature/generateSignatureCode";
 import {InteractiveFAB} from "@/app/features/components/InteractiveFAB/InteractiveFAB";
 import {generateFABCode} from "@/app/features/components/InteractiveFAB/generateFABCode";
+import {InteractivePaymentCard} from "@/app/features/components/InteractivePaymentCard/InteractivePaymentCard";
+import {generatePaymentCardCode} from "@/app/features/components/InteractivePaymentCard/generatePaymentCardCode";
 
 const DynamicInteractiveCombobox = dynamic(
     () => import('./InteractiveCombobox/InteractiveCombobox').then(mod => ({default: mod.InteractiveCombobox})),
@@ -1038,6 +1040,71 @@ const playgroundConfigs: PlaygroundConfig[] = [
         ]
     },
     {
+        name: 'PaymentCard',
+        component: InteractivePaymentCard,
+        children: false,
+        props: [
+            {
+                name: 'variant',
+                type: 'select',
+                options: ['horizontal', 'vertical'],
+                defaultValue: 'horizontal',
+                description: 'Card layout orientation'
+            },
+            {
+                name: 'size',
+                type: 'select',
+                options: ['sm', 'md', 'lg', 'xl'],
+                defaultValue: 'md',
+                description: 'Card size'
+            },
+            {
+                name: 'cardMaskType',
+                type: 'select',
+                options: ['full', 'partial', 'last-four', 'custom', 'cvv', 'none'],
+                defaultValue: 'partial',
+                description: 'Card number masking type'
+            },
+            {
+                name: 'cardStatus',
+                type: 'select',
+                options: ['success', 'warning', 'error', 'info', 'default'],
+                defaultValue: 'success',
+                description: 'Card status variant'
+            },
+            {
+                name: 'maskCVV',
+                type: 'boolean',
+                defaultValue: false,
+                description: 'Mask CVV number'
+            },
+            {
+                name: 'maskValidity',
+                type: 'boolean',
+                defaultValue: false,
+                description: 'Mask expiry date'
+            },
+            {
+                name: 'hideStatus',
+                type: 'boolean',
+                defaultValue: false,
+                description: 'Hide status badge'
+            },
+            {
+                name: 'hideLogo',
+                type: 'boolean',
+                defaultValue: false,
+                description: 'Hide brand logo'
+            },
+            {
+                name: 'cardColor',
+                type: 'string',
+                defaultValue: 'bg-neutral-800',
+                description: 'Tailwind background color class'
+            }
+        ]
+    },
+    {
         name: 'FAB',
         component: FABRoot,
         children: false,
@@ -1720,7 +1787,14 @@ export function ComponentPlayground() {
                             />
                         }
                         {
-                            selectedConfig.name !== "InputOTP" && selectedConfig.name !== "AlertDialog" && selectedConfig.name !== "Avatar" && selectedConfig.name !== "AvatarGroup" && selectedConfig.name !== "Accordion" && selectedConfig.name !== "DropdownMenu" && selectedConfig.name !== "Checkbox" && selectedConfig.name !== "ContextMenu" && selectedConfig.name !== "Badge" && selectedConfig.name !== "Card" && selectedConfig.name !== "Select" && selectedConfig.name !== "Textarea" && selectedConfig.name !== "Dialog" && selectedConfig.name !== "Calendar" && selectedConfig.name !== "Combobox" && selectedConfig.name !== "Menubar" && selectedConfig.name !== "Pagination" && selectedConfig.name !== "Spinner" && selectedConfig.name !== "RadioGroup" && selectedConfig.name !== "Tabs" && selectedConfig.name !== "Table" && selectedConfig.name !== "Signature" && selectedConfig.name !== "FAB" && selectedConfig.name !== "Table" &&
+                            selectedConfig.name === "PaymentCard" && <CodeBlock
+                                code={generatePaymentCardCode(propValues)}
+                                title={`${selectedConfig.name} Component`}
+                                showCopy={true}
+                            />
+                        }
+                        {
+                            selectedConfig.name !== "InputOTP" && selectedConfig.name !== "AlertDialog" && selectedConfig.name !== "Avatar" && selectedConfig.name !== "AvatarGroup" && selectedConfig.name !== "Accordion" && selectedConfig.name !== "DropdownMenu" && selectedConfig.name !== "Checkbox" && selectedConfig.name !== "ContextMenu" && selectedConfig.name !== "Badge" && selectedConfig.name !== "Card" && selectedConfig.name !== "Select" && selectedConfig.name !== "Textarea" && selectedConfig.name !== "Dialog" && selectedConfig.name !== "Calendar" && selectedConfig.name !== "Combobox" && selectedConfig.name !== "Menubar" && selectedConfig.name !== "Pagination" && selectedConfig.name !== "Spinner" && selectedConfig.name !== "RadioGroup" && selectedConfig.name !== "Tabs" && selectedConfig.name !== "Table" && selectedConfig.name !== "Signature" && selectedConfig.name !== "FAB" && selectedConfig.name !== "PaymentCard" && selectedConfig.name !== "Table" &&
                             <CodeBlock
                                 code={selectedConfig.children && childrenText ?
                                     `<${selectedConfig.name}${Object.entries(propValues).filter(([_, value]) => value !== undefined && value !== '').map(([key, value]) =>
