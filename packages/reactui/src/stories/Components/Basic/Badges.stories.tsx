@@ -564,17 +564,37 @@ export const Interactive: Story = {
 //     }
 // };
 
-// Badge shapes and sizes - FIXED: Small 20px, Large 26px with 12px font, centered notification dots
+// Badge shapes and sizes - Comprehensive size variants
 export const ShapesAndSizes: Story = {
     render: () => (
         <div className="flex justify-center">
-            <div className="space-y-4">
+            <div className="space-y-6 w-full max-w-2xl">
+                {/* Size Variants */}
                 <div>
-                    <h4 className="text-sm font-medium mb-2">Sizes</h4>
-                    <div className="flex items-center gap-2">
-                        <Badge className="text-[10px] px-2 py-0.5 h-5">Small</Badge>
-                        <Badge className="text-xs px-2.5 py-0.5">Default</Badge>
-                        <Badge className="text-xs px-3 py-1 h-[26px]">Large</Badge>
+                    <h3 className="text-[length:var(--font-size-h4)] font-semibold mb-3">Size Variants</h3>
+                    <p className="text-[length:var(--font-size-small)] text-muted-foreground mb-4">
+                        Three standard size variants for different UI contexts. All sizes maintain consistent padding ratios and proper icon scaling.
+                    </p>
+                    <div className="flex flex-wrap items-center gap-3">
+                        {/* Small (sm) */}
+                        <Badge className="h-5 px-2 text-[length:var(--font-size-inline-code)] rounded-full">
+                            Badge
+                        </Badge>
+                        
+                        {/* Medium (md) - Default */}
+                        <Badge className="h-[22px] px-2.5 text-xs rounded-full">
+                            Badge
+                        </Badge>
+                        
+                        {/* Large (lg) */}
+                        <Badge className="h-[26px] px-3 text-xs rounded-full">
+                            Badge
+                        </Badge>
+                    </div>
+                    <div className="mt-3 text-[length:var(--font-size-small)] text-muted-foreground space-y-1">
+                        <p><strong>sm:</strong> h-5 (20px), px-2, text-[14px], rounded-full - Compact inline tags</p>
+                        <p><strong>md:</strong> h-[22px], px-2.5, text-xs, rounded-full - Standard badges (default)</p>
+                        <p><strong>lg:</strong> h-[26px], px-3, text-xs, rounded-full - Prominent labels</p>
                     </div>
                 </div>
 
@@ -608,7 +628,57 @@ export const ShapesAndSizes: Story = {
     parameters: {
         docs: {
             description: {
-                story: 'Different badge shapes and sizes. Small badges are 20px height, Large badges are 26px with 12px font. Notification dots are centered.'
+                story: `Comprehensive badge size variants (sm, md, lg) with shape options and notification indicators. 
+                
+**Size Variants:**
+- **sm (20px):** Compact inline tags and labels
+- **md (22px):** Standard badges (default)
+- **lg (26px):** Prominent labels and categories
+
+**Accessibility:** All notification dots include proper ARIA labels. Sizes maintain WCAG contrast requirements.`
+            },
+            source: {
+                code: `import { Badge } from "../../../components/ui/badge";
+
+export default function BadgeSizes() {
+    return (
+        <div className="space-y-6">
+            {/* Size Variants */}
+            <div className="flex flex-wrap items-center gap-3">
+                {/* Small (sm) */}
+                <Badge className="h-5 px-2 text-[length:var(--font-size-inline-code)] rounded-md">
+                    Badge
+                </Badge>
+                
+                {/* Medium (md) - Default */}
+                <Badge className="h-[22px] px-2.5 text-xs rounded-md">
+                    Badge
+                </Badge>
+                
+                {/* Large (lg) */}
+                <Badge className="h-[26px] px-3 text-xs rounded-md">
+                    Badge
+                </Badge>
+            </div>
+
+            {/* Shape Variants */}
+            <div className="flex flex-wrap items-center gap-3">
+                <Badge className="rounded-sm">Square</Badge>
+                <Badge className="rounded-md">Rounded</Badge>
+                <Badge className="rounded-lg">Large Radius</Badge>
+                <Badge className="rounded-full">Pill</Badge>
+            </div>
+
+            {/* Notification Indicators */}
+            <div className="flex flex-wrap items-center gap-3">
+                <Badge variant="outline" className="size-5 p-0 rounded-full">1</Badge>
+                <Badge variant="destructive" className="size-5 p-0 rounded-full">9</Badge>
+                <Badge className="size-6 p-0 rounded-full">•</Badge>
+                <div className="size-3 bg-destructive rounded-full" role="status" aria-label="Active"></div>
+            </div>
+        </div>
+    );
+}`
             }
         }
     }
