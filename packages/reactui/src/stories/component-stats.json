@@ -1,9 +1,18 @@
 {
   "basic": 54,
+<<<<<<< HEAD
   "extended": 0,
   "custom": 9,
   "hooks": 8,
   "totalComponents": 54,
   "totalAll": 71,
   "generatedAt": "2025-11-24T06:20:23.302Z"
+=======
+  "extended": 8,
+  "custom": 9,
+  "hooks": 8,
+  "totalComponents": 62,
+  "totalAll": 79,
+  "generatedAt": "2025-11-21T13:24:44.203Z"
+>>>>>>> 32ca6debb4dcc1e2f836a42ce675b7f925f31e69
 }

@@ -106,7 +106,12 @@ export const FABRoot = React.forwardRef<FABRootRef, FABRootProps>(
     const [items, setItems] = React.useState<FABItemConfig[]>([])
     const containerRef = React.useRef<HTMLDivElement>(null)
 
-    const handleOpenChange = React.useCallback(async (newOpen: boolean, prevOpen: boolean) => {
+    const handleOpenChange = React.useCallback(async (newOpen: boolean) => {
+      const prevOpen = isOpen
+      
+      // Don't do anything if state is already what we want
+      if (newOpen === prevOpen) return
+
       // Call lifecycle events with cancellation support
       if (newOpen && !prevOpen) {
         // Opening
@@ -136,29 +141,29 @@ export const FABRoot = React.forwardRef<FABRootRef, FABRootProps>(
       } else if (!newOpen && prevOpen) {
         onClose?.()
       }
-    }, [isControlled, onOpenChange, onOpen, onClose, onBeforeOpen, onBeforeClose])
+    }, [isOpen, isControlled, onOpenChange, onOpen, onClose, onBeforeOpen, onBeforeClose])
 
     const open = React.useCallback(() => {
       if (!disabled) {
-        handleOpenChange(true, isOpen)
+        handleOpenChange(true)
       }
-    }, [disabled, handleOpenChange, isOpen])
+    }, [disabled, handleOpenChange])
 
     const close = React.useCallback(() => {
-      handleOpenChange(false, isOpen)
-    }, [handleOpenChange, isOpen])
+      handleOpenChange(false)
+    }, [handleOpenChange])
 
     const toggle = React.useCallback(() => {
       if (!disabled) {
-        handleOpenChange(!isOpen, isOpen)
+        handleOpenChange(!isOpen)
         onClick?.()
       }
     }, [disabled, isOpen, handleOpenChange, onClick])
 
     // Wrapper for context that doesn't expose internal parameters
     const setIsOpen = React.useCallback((newOpen: boolean) => {
-      handleOpenChange(newOpen, isOpen)
-    }, [handleOpenChange, isOpen])
+      handleOpenChange(newOpen)
+    }, [handleOpenChange])
 
     const registerItem = React.useCallback((item: FABItemConfig) => {
       setItems(prev => {
@@ -267,13 +272,7 @@ export const FABRoot = React.forwardRef<FABRootRef, FABRootProps>(
         )}
 
         {/* FAB Container with Popover */}
-        <Popover open={isOpen} onOpenChange={(open) => {
-          if (open) {
-            handleOpenChange(true, isOpen)
-          } else {
-            handleOpenChange(false, isOpen)
-          }
-        }}>
+        <Popover open={isOpen} onOpenChange={handleOpenChange}>
           <div
             ref={containerRef}
             className={cn(
