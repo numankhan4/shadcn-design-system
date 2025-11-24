@@ -1,9 +1,9 @@
 "use client";
 
 import * as React from "react";
-import {cn} from "../../../utils/cn";
-import {Star} from "@c4/shad-icons";
-import {Slot} from "@radix-ui/react-slot";
+import { cn } from "../../../utils/cn";
+import { Star } from "@c4/shad-icons";
+import { Slot } from "@radix-ui/react-slot";
 
 /* -------------------------------------------------------
    Types
@@ -45,6 +45,11 @@ type RatingContextType = {
     setFocusIndex: (value: number) => void;
     focusItem: (index: number) => void;
     rootRef: React.RefObject<HTMLDivElement | null>;
+    selectedIndex: number; // current focusable item (1-based)
+    setSelectedIndex: (value: number) => void;
+    rounded: boolean;
+    selectedClassName?: string;
+    itemPadding: string;
 };
 
 const RatingContext = React.createContext<RatingContextType | null>(null);
@@ -58,9 +63,9 @@ const useRating = () => {
    Variants
 ------------------------------------------------------- */
 const sizeMap: Record<Size, { star: string; gap: string; text: string }> = {
-    sm: {star: "w-4 h-4", gap: "gap-2", text: "text-xs"},
-    md: {star: "w-5 h-5", gap: "gap-2.5", text: "text-sm"},
-    lg: {star: "w-6 h-6", gap: "gap-3", text: "text-base"},
+    sm: { star: "w-4 h-4", gap: "gap-2", text: "text-xs" },
+    md: { star: "w-5 h-5", gap: "gap-2.5", text: "text-sm" },
+    lg: { star: "w-6 h-6", gap: "gap-3", text: "text-base" },
 };
 
 /* -------------------------------------------------------
@@ -78,30 +83,38 @@ type RatingProps = Omit<React.HTMLAttributes<HTMLDivElement>, "onChange"> & {
     shapeClassFilled?: string;
     onChange?: (value: number) => void;
     label?: React.ReactNode;
+    rounded?: boolean;
+    selectedClassName?: string;
+    itemPadding?: string;
 };
 
 function Rating({
-                    value,
-                    max = 5,
-                    size = "md",
-                    editable = false,
-                    showValue = false,
-                    shape,
-                    mode = "star",
-                    shapeClassEmpty,
-                    shapeClassFilled,
-                    onChange,
-                    label,
-                    className,
-                    children,
-                    ...props
-                }: RatingProps) {
+    value,
+    max = 5,
+    size = "md",
+    editable = false,
+    showValue = false,
+    shape,
+    mode = "star",
+    shapeClassEmpty,
+    shapeClassFilled,
+    onChange,
+    label,
+    className,
+    children,
+    rounded = false,
+    selectedClassName,
+    itemPadding = "p-2",
+    ...props
+}: RatingProps) {
     const [hovered, setHovered] = React.useState<number | null>(null);
     const displayValue = editable && hovered !== null ? hovered : value;
     const [focusIndex, setFocusIndex] = React.useState<number>(() => (
         value > 0 ? Math.min(Math.ceil(value), max) : 1
     ));
-
+    const [selectedIndex, setSelectedIndex] = React.useState<number>(() => (
+        value > 0 ? Math.min(Math.ceil(value), max) : 0
+    ));
     const rootRef = React.useRef<HTMLDivElement | null>(null);
 
     const focusItem = React.useCallback(
@@ -145,6 +158,11 @@ function Rating({
                 setFocusIndex,
                 focusItem,
                 rootRef,
+                selectedIndex,
+                setSelectedIndex,
+                rounded,
+                selectedClassName,
+                itemPadding
             }}
         >
             <div
@@ -177,8 +195,8 @@ function Rating({
                     }}
                 >
                     {autoItems
-                        ? Array.from({length: max}, (_, i) => (
-                            <RatingItem key={i} __index={i}/>
+                        ? Array.from({ length: max }, (_, i) => (
+                            <RatingItem key={i} __index={i} />
                         ))
                         : React.Children.map(children, (child, index) => {
                             if (!React.isValidElement(child)) return child;
@@ -214,7 +232,7 @@ function Rating({
                                 } as Partial<ReactElementWithChildren['props']>);
                             }
 
-                            return React.cloneElement(child, {__index: index} as Partial<RatingItemProps>);
+                            return React.cloneElement(child, { __index: index } as Partial<RatingItemProps>);
                         })}
                 </div>
                 {showValue && (
@@ -234,12 +252,12 @@ function Rating({
    Internal Icon
 ------------------------------------------------------- */
 function RatingIcon({
-                        filledPercent,
-                        shapeClassEmpty,
-                        shapeClassFilled,
-                        shape,
-                        size,
-                    }: {
+    filledPercent,
+    shapeClassEmpty,
+    shapeClassFilled,
+    shape,
+    size,
+}: {
     filledPercent: number;
     shapeClassEmpty?: string;
     shapeClassFilled?: string;
@@ -260,7 +278,7 @@ function RatingIcon({
             />
             <div
                 className="absolute inset-0 overflow-hidden"
-                style={{width: `${filledPercent}%`}}
+                style={{ width: `${filledPercent}%` }}
             >
                 <Icon
                     data-slot="rating-star-filled"
@@ -279,12 +297,12 @@ function RatingIcon({
    Rating Item
 ------------------------------------------------------- */
 function RatingItem({
-                        shape,
-                        __index,
-                        children,
-                        asChild,
-                        ...props
-                    }: RatingItemProps & { asChild?: boolean }) {
+    shape,
+    __index,
+    children,
+    asChild,
+    ...props
+}: RatingItemProps & { asChild?: boolean }) {
     const ctx = useRating();
     const {
         value: current,
@@ -299,6 +317,11 @@ function RatingItem({
         focusIndex,
         setFocusIndex,
         focusItem,
+        rounded,
+        selectedIndex,
+        setSelectedIndex,
+        selectedClassName,
+        itemPadding,
     } = ctx;
 
     const index = (__index ?? 0) + 1;
@@ -322,11 +345,15 @@ function RatingItem({
             : undefined;
 
     const Comp = asChild ? Slot : "div";
+    let classNames = "";
+    if(rounded && isSentiment && selectedIndex === index) {
+        classNames = selectedClassName || "bg-accent rounded-lg";
+    }
 
     return (
         <Comp
             data-slot="rating-item"
-            className={cn("relative inline-flex", editable && "cursor-pointer")}
+            className={cn("relative inline-flex", editable && "cursor-pointer", rounded && itemPadding, classNames)}
             data-rating-index={index}
             onMouseEnter={(e) => {
                 props?.onMouseEnter?.(e);
@@ -341,6 +368,7 @@ function RatingItem({
                 if (editable) {
                     onChange?.(index);
                     focusItem(index);
+                    setSelectedIndex(index);
                 }
             }}
             role={editable ? "radio" : undefined}
@@ -397,4 +425,4 @@ function RatingItem({
     );
 }
 
-export {Rating, RatingItem};
+export { Rating, RatingItem };
