@@ -47,7 +47,7 @@ type RatingContextType = {
     rootRef: React.RefObject<HTMLDivElement | null>;
     selectedIndex: number; // current focusable item (1-based)
     setSelectedIndex: (value: number) => void;
-    rounded: boolean;
+    isShapedItem: boolean;
     selectedClassName?: string;
     itemPadding: string;
 };
@@ -83,7 +83,7 @@ type RatingProps = Omit<React.HTMLAttributes<HTMLDivElement>, "onChange"> & {
     shapeClassFilled?: string;
     onChange?: (value: number) => void;
     label?: React.ReactNode;
-    rounded?: boolean;
+    isShapedItem?: boolean;
     selectedClassName?: string;
     itemPadding?: string;
 };
@@ -102,7 +102,7 @@ function Rating({
     label,
     className,
     children,
-    rounded = false,
+    isShapedItem = false,
     selectedClassName,
     itemPadding = "p-2",
     ...props
@@ -160,7 +160,7 @@ function Rating({
                 rootRef,
                 selectedIndex,
                 setSelectedIndex,
-                rounded,
+                isShapedItem,
                 selectedClassName,
                 itemPadding
             }}
@@ -317,7 +317,7 @@ function RatingItem({
         focusIndex,
         setFocusIndex,
         focusItem,
-        rounded,
+        isShapedItem,
         selectedIndex,
         setSelectedIndex,
         selectedClassName,
@@ -346,14 +346,14 @@ function RatingItem({
 
     const Comp = asChild ? Slot : "div";
     let classNames = "";
-    if(rounded && isSentiment && selectedIndex === index) {
+    if(isShapedItem && isSentiment && selectedIndex === index) {
         classNames = selectedClassName || "bg-accent rounded-lg";
     }
 
     return (
         <Comp
             data-slot="rating-item"
-            className={cn("relative inline-flex", editable && "cursor-pointer", rounded && itemPadding, classNames)}
+            className={cn("relative inline-flex", editable && "cursor-pointer", isShapedItem && itemPadding, classNames)}
             data-rating-index={index}
             onMouseEnter={(e) => {
                 props?.onMouseEnter?.(e);

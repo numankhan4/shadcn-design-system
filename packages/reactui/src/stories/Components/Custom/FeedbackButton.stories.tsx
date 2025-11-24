@@ -70,7 +70,7 @@ export const FeedbackWidgetOne: Story = {
                                     shapeClassFilled="fill-none"
                                     shapeClassEmpty="fill-none"
                                     onChange={(value) => setRating(value)}
-                                    rounded
+                                    isShapedItem
                                 >
                                     <RatingItem shape={Annoyed} />
                                     <RatingItem shape={Frown} />
@@ -136,7 +136,7 @@ const FeedbackWidgetOne: React.FC = () => {
                                 shapeClassFilled="fill-none"
                                 shapeClassEmpty="fill-none"
                                 onChange={(value) => setRating(value)}
-                                rounded
+                                isShapedItem
                             >
                                 <RatingItem shape={Annoyed} />
                                 <RatingItem shape={Frown} />
@@ -214,7 +214,7 @@ export const FeedbackWidgetTwo: Story = {
                     shapeClassFilled="text-muted-foreground/30 fill-muted-foreground/30"
                     shapeClassEmpty="fill-none"
                     onChange={handleRatingChange}
-                    rounded
+                    isShapedItem
                     selectedClassName="bg-accent rounded-lg"
                     itemPadding="p-2"
                 >
@@ -319,7 +319,7 @@ const FeedbackWidgetTwo: React.FC = () => {
                 shapeClassFilled="text-muted-foreground/30 fill-muted-foreground/30"
                 shapeClassEmpty="fill-none"
                 onChange={handleRatingChange}
-                rounded
+                isShapedItem
                 selectedClassName="bg-accent rounded-lg"
                 itemPadding="p-2"
             >
@@ -451,7 +451,7 @@ export const FeedbackWithReactHookForm: Story = {
                                                 mode="sentiment"
                                                 shapeClassFilled="fill-none"
                                                 shapeClassEmpty="fill-none"
-                                                rounded
+                                                isShapedItem
                                                 onChange={(value) => setValue("rating", value, { shouldValidate: true })}
                                             >
                                                 <RatingItem shape={Annoyed} />
