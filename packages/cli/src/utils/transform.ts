@@ -16,8 +16,8 @@ export function transformImports(content: string, config: Config): string {
   
   // Transform other @/ aliases
   transformedContent = transformedContent.replace(
-    /@\/components/g,
-    config.aliases.components
+    /@\/c4-variants/g,
+    config.aliases.variants
   );
   
   transformedContent = transformedContent.replace(

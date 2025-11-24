@@ -1,6 +1,6 @@
 {
   "name": "@c4/component-variants",
-  "version": "0.2.6",
+  "version": "0.1.0",
   "description": "Extended component variations for C4 design system - installable via CLI",
   "type": "module",
   "main": "registry.json",

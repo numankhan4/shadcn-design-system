@@ -3,6 +3,7 @@ import path from 'path';
 import chalk from 'chalk';
 import prompts from 'prompts';
 import ora from 'ora';
+import { execSync } from 'child_process';
 
 export async function initCommand(options: any) {
   const spinner = ora('Initializing C4 CLI configuration...').start();
@@ -42,7 +43,8 @@ export async function initCommand(options: any) {
         "prefix": ""
       },
       "aliases": {
-        "components": "@/components",
+        "components": "@/c4-variants",
+        "variants": "@/c4-variants",
         "utils": "@/lib/utils",
         "ui": "@/components/ui",
         "lib": "@/lib"
@@ -84,9 +86,9 @@ export async function initCommand(options: any) {
         },
         {
           type: 'text',
-          name: 'components',
-          message: 'Configure the import alias for components?',
-          initial: '@/components'
+          name: 'variants',
+          message: 'Configure the import alias for C4 component variants?',
+          initial: '@/c4-variants'
         },
         {
           type: 'text',
@@ -106,7 +108,8 @@ export async function initCommand(options: any) {
         },
         aliases: {
           ...config.aliases,
-          components: responses.components,
+          components: responses.variants || '@/c4-variants',
+          variants: responses.variants || '@/c4-variants', 
           utils: responses.utils
         }
       };
@@ -119,12 +122,36 @@ export async function initCommand(options: any) {
     spinner.succeed('Configuration created successfully!');
     
     console.log('\n' + chalk.bold('Next steps:'));
-    console.log(chalk.dim('1. Install the core design system:'));
+    console.log(chalk.dim('1. Install the component registry:'));
+    console.log(chalk.cyan('   npm install @c4/component-variants'));
+    console.log(chalk.dim('2. Install the core design system:'));
     console.log(chalk.cyan('   npm install @c4/reactui'));
-    console.log(chalk.dim('2. Start adding component variants:'));
-    console.log(chalk.cyan('   npx @c4/cli add alert-with-avatar'));
-    console.log(chalk.dim('3. View all available components:'));
-    console.log(chalk.cyan('   npx @c4/cli list'));
+    console.log(chalk.dim('3. Start adding component variants:'));
+    console.log(chalk.cyan('   c4 add alert-with-avatar'));
+    console.log(chalk.dim('4. View all available components:'));
+    console.log(chalk.cyan('   c4 list'));
+    
+    // Optionally auto-install component-variants
+    if (!options.yes) {
+      const { autoInstall } = await prompts({
+        type: 'confirm',
+        name: 'autoInstall',
+        message: 'Install @c4/component-variants now?',
+        initial: true
+      });
+      
+      if (autoInstall) {
+        const installSpinner = ora('Installing @c4/component-variants...').start();
+        try {
+          execSync('npm install @c4/component-variants', { stdio: 'pipe' });
+          installSpinner.succeed('Component registry installed!');
+          console.log(chalk.green('✅ Ready to use: c4 list, c4 add [component-name]'));
+        } catch (error) {
+          installSpinner.fail('Installation failed');
+          console.log(chalk.red('Please install manually: npm install @c4/component-variants'));
+        }
+      }
+    }
     
   } catch (error) {
     spinner.fail('Configuration failed');
