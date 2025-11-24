@@ -35,6 +35,9 @@ const meta: Meta<typeof Rating> = {
 		label: {control: {type: "text"}, description: "Optional label placed before items."},
 		shapeClassEmpty: {control: {type: "text"}, description: "Tailwind classes for empty state icon."},
 		shapeClassFilled: {control: {type: "text"}, description: "Tailwind classes for filled state icon."},
+		isShapedItem: {control: {type: "boolean"}, description: "Enable rounded background for selected item in sentiment mode."},
+		selectedClassName: {control: {type: "text"}, description: "Custom Tailwind classes for selected item background in sentiment mode."},
+		itemPadding: {control: {type: "text"}, description: "Tailwind padding classes for items when rounded is enabled."},
 		shape: {table: {disable: true}}, // custom React component, not controllable easily in Storybook
 		onChange: {table: {disable: true}},
 		className: {table: {disable: true}},
@@ -48,6 +51,9 @@ const meta: Meta<typeof Rating> = {
 		showValue: true,
 		mode: "star",
 		label: "Rating",
+		isShapedItem: false,
+		selectedClassName: undefined,
+		itemPadding: "p-2",
 	},
 };
 
