@@ -369,48 +369,47 @@ export const Sizes: Story = {
         <div className="space-y-2">
           <Label className="text-sm font-medium">Extra Small (xs)</Label>
           <Input 
-            inputSize="xs" 
+            className="h-7 px-2 py-1 text-xs"
             placeholder="Extra small input..." 
             aria-label="Extra small input"
           />
           <p className="text-xs text-muted-foreground">
-            Height: 28px • Font: 16px • Line height: 12px
+            Height: 28px • Padding: 8px • Font: 12px
           </p>
         </div>
 
         <div className="space-y-2">
           <Label className="text-sm font-medium">Small (sm)</Label>
           <Input 
-            inputSize="sm" 
+            className="h-8 px-3 py-1.5 text-sm"
             placeholder="Small input..." 
             aria-label="Small input"
           />
           <p className="text-xs text-muted-foreground">
-            Height: 32px • Font: 20px • Line height: 14px
+            Height: 32px • Padding: 12px • Font: 14px
           </p>
         </div>
 
         <div className="space-y-2">
           <Label className="text-sm font-medium">Medium (md) - Default</Label>
           <Input 
-            inputSize="md" 
             placeholder="Medium input..." 
             aria-label="Medium input"
           />
           <p className="text-xs text-muted-foreground">
-            Height: 36px • Font: 20px • Line height: 14px
+            Height: 36px • Padding: 12px • Font: 14px (responsive 16px mobile)
           </p>
         </div>
 
         <div className="space-y-2">
           <Label className="text-sm font-medium">Large (lg)</Label>
           <Input 
-            inputSize="lg" 
+            className="h-10 px-4 py-2 text-base"
             placeholder="Large input..." 
             aria-label="Large input"
           />
           <p className="text-xs text-muted-foreground">
-            Height: 40px • Font: 20px • Line height: 14px
+            Height: 40px • Padding: 16px • Font: 16px
           </p>
         </div>
 
@@ -421,11 +420,11 @@ export const Sizes: Story = {
               <div className="text-muted-foreground">{'// Import the Input component'}</div>
               <div>{'import { Input } from "@/components/ui/Input";'}</div>
               <div className="h-2"></div>
-              <div className="text-muted-foreground">{'// Use with inputSize prop'}</div>
-              <div>{'<Input inputSize="xs" placeholder="Extra small" />'}</div>
-              <div>{'<Input inputSize="sm" placeholder="Small" />'}</div>
-              <div>{'<Input inputSize="md" placeholder="Medium (default)" />'}</div>
-              <div>{'<Input inputSize="lg" placeholder="Large" />'}</div>
+              <div className="text-muted-foreground">{'// Use with className for custom sizes'}</div>
+              <div>{'<Input className="h-7 px-2 py-1 text-xs" placeholder="Extra small" />'}</div>
+              <div>{'<Input className="h-8 px-3 py-1.5 text-sm" placeholder="Small" />'}</div>
+              <div>{'<Input placeholder="Medium (default)" />'}</div>
+              <div>{'<Input className="h-10 px-4 py-2 text-base" placeholder="Large" />'}</div>
             </code>
           </div>
         </div>
@@ -436,7 +435,7 @@ export const Sizes: Story = {
     docs: {
       description: {
         story:
-          "Input component in four different sizes: xs (28px), sm (32px), md (36px - default), and lg (40px). Each size maintains proper text alignment and accessibility. Use the `inputSize` prop to control the input size. All sizes are fully responsive and maintain consistent padding ratios.",
+          "Input component in four different sizes: xs (28px), sm (32px), md (36px - default), and lg (40px). Each size maintains proper text alignment and accessibility. Use the `className` prop with Tailwind utilities to control the input size. All sizes are fully responsive and maintain consistent padding ratios.",
       },
     },
   },
