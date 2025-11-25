@@ -137,6 +137,8 @@ export interface InlineEditProps
   saveButtonSize?: "sm" | "md" | "lg"
   /** Size for cancel button (independent of field size) */
   cancelButtonSize?: "sm" | "md" | "lg"
+  /** Vertical alignment of read view content (use 'start' for multi-line content like TextArea) */
+  alignItems?: "center" | "start"
 }
 
 export const InlineEdit = React.forwardRef<HTMLDivElement, InlineEditProps>(
@@ -178,6 +180,7 @@ export const InlineEdit = React.forwardRef<HTMLDivElement, InlineEditProps>(
       cancelButtonProps,
       saveButtonSize = "md",
       cancelButtonSize = "md",
+      alignItems = "center",
       ...props
     },
     ref
@@ -307,8 +310,8 @@ export const InlineEdit = React.forwardRef<HTMLDivElement, InlineEditProps>(
           ref={ref}
           className={cn(
             inlineEditVariants({ size }),
-            // ensure vertical centering even if some global style injects flex-start
-            "group cursor-pointer border border-transparent hover:border-input rounded-md transition-colors items-start",
+            "group cursor-pointer border border-transparent hover:border-input rounded-md transition-colors",
+            alignItems === "center" ? "items-center" : "items-start",
             readViewFitContainerWidth && "w-full",
             disabled && "opacity-50 cursor-not-allowed",
             className
@@ -333,11 +336,12 @@ export const InlineEdit = React.forwardRef<HTMLDivElement, InlineEditProps>(
             <PenLineIcon
                     className={cn(
                         "mr-2 text-muted-foreground group-hover:text-foreground transition-colors pointer-events-none shrink-0",
-                        size === "xs" && "mt-3 size-3",
-                        size === "sm" && "mt-3 size-3.5",
-                        size === "base" && "mt-3 size-4",
-                        size === "lg" && "mt-3 size-5",
-                        size === "xl" && "mt-3 size-5"
+                        alignItems !== "center" && "mt-3",
+                        size === "xs" && "size-3",
+                        size === "sm" && "size-3.5",
+                        size === "base" && "size-4",
+                        size === "lg" && "size-4.5",
+                        size === "xl" && "size-5"
                     )}
                     aria-hidden="true"
                 />

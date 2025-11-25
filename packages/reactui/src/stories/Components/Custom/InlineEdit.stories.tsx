@@ -450,6 +450,7 @@ export const TextArea: Story = {
             onConfirm={setEditValue}
             keepEditViewOpenOnBlur
             readViewFitContainerWidth
+            alignItems="start"
           />
         </div>
         <div className="text-sm text-muted-foreground">
@@ -678,7 +679,7 @@ export const RequiredField: Story = {
                 {fieldProps.isInvalid && errorMessage && (
                   <div
                     id="error-message"
-                    className="absolute top-full left-0 mt-1 p-2 bg-destructive/10 border border-destructive/20 rounded-md text-xs text-destructive z-10 min-w-[200px]"
+                    className="absolute top-full left-0 mt-1 p-2 bg-destructive border border-destructive/20 rounded-md text-xs text-destructive z-10 min-w-[200px]"
                   >
                     {errorMessage}
                   </div>
@@ -764,6 +765,7 @@ export const CompleteExample: Story = {
             }
             keepEditViewOpenOnBlur
             readViewFitContainerWidth
+            alignItems="start"
           />
         </div>
 
