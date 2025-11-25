@@ -1467,7 +1467,298 @@ export function TimePicker() {
 	}
 };
 
-// ===== 14. Natural Language Picker (with chrono-node) =====
+// ===== 14. Sizes =====
+export const Sizes: Story = {
+	render: () => {
+		const [xsDate, setXsDate] = React.useState<Date>();
+		const [smDate, setSmDate] = React.useState<Date>();
+		const [mdDate, setMdDate] = React.useState<Date>();
+		const [lgDate, setLgDate] = React.useState<Date>();
+		const [xsTime, setXsTime] = React.useState("10:30");
+		const [smTime, setSmTime] = React.useState("10:30");
+		const [mdTime, setMdTime] = React.useState("10:30");
+		const [lgTime, setLgTime] = React.useState("10:30");
+
+		return (
+			<div className="w-full max-w-5xl space-y-8">
+				{/* Introduction */}
+				<div className="space-y-2">
+					<h3 className="text-lg font-semibold">DatePicker & TimePicker Size Variants</h3>
+					<p className="text-sm text-muted-foreground">
+						Four size variants available: xs (28px), sm (32px), md (36px), and lg (40px). 
+						All sizes maintain proper accessibility and responsive behavior.
+					</p>
+				</div>
+
+				{/* Date Pickers */}
+				<div className="space-y-4">
+					<h4 className="text-base font-medium">Date Pickers</h4>
+					<div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+						{/* Extra Small (xs) */}
+						<div className="space-y-3">
+							<div className="space-y-1">
+								<Label className="text-sm font-medium">Extra Small</Label>
+								<p className="text-xs text-muted-foreground">Height: 28px | Font: 16px | Icon: 12px</p>
+							</div>
+							<Popover>
+								<PopoverTrigger asChild>
+									<Button
+										variant="outline"
+										data-empty={!xsDate}
+										className={cn(
+											"w-full justify-start text-left font-normal h-7 px-2 text-[length:var(--font-size-paragraph)] rounded-sm",
+											!xsDate && "text-muted-foreground"
+										)}
+									>
+										<CalendarIcon className="size-3" />
+										{xsDate ? format(xsDate, "PPP") : <span>Pick a date</span>}
+									</Button>
+								</PopoverTrigger>
+								<PopoverContent className="w-auto p-0">
+									<Calendar
+										mode="single"
+										selected={xsDate}
+										onSelect={setXsDate}
+									/>
+								</PopoverContent>
+							</Popover>
+						</div>
+
+						{/* Small (sm) */}
+						<div className="space-y-3">
+							<div className="space-y-1">
+								<Label className="text-sm font-medium">Small</Label>
+								<p className="text-xs text-muted-foreground">Height: 32px | Font: 20px | Icon: 14px</p>
+							</div>
+							<Popover>
+								<PopoverTrigger asChild>
+									<Button
+										variant="outline"
+										data-empty={!smDate}
+										className={cn(
+											"w-full justify-start text-left font-normal h-8 px-2.5 text-[length:var(--font-size-lead)] rounded-sm",
+											!smDate && "text-muted-foreground"
+										)}
+									>
+										<CalendarIcon className="size-3.5" />
+										{smDate ? format(smDate, "PPP") : <span>Pick a date</span>}
+									</Button>
+								</PopoverTrigger>
+								<PopoverContent className="w-auto p-0">
+									<Calendar
+										mode="single"
+										selected={smDate}
+										onSelect={setSmDate}
+									/>
+								</PopoverContent>
+							</Popover>
+						</div>
+
+						{/* Medium (md) */}
+						<div className="space-y-3">
+							<div className="space-y-1">
+								<Label className="text-sm font-medium">Medium (Default)</Label>
+								<p className="text-xs text-muted-foreground">Height: 36px | Font: 20px | Icon: 16px</p>
+							</div>
+							<Popover>
+								<PopoverTrigger asChild>
+									<Button
+										variant="outline"
+										data-empty={!mdDate}
+										className={cn(
+											"w-full justify-start text-left font-normal h-9 px-3 text-[length:var(--font-size-lead)] rounded-md",
+											!mdDate && "text-muted-foreground"
+										)}
+									>
+										<CalendarIcon className="size-4" />
+										{mdDate ? format(mdDate, "PPP") : <span>Pick a date</span>}
+									</Button>
+								</PopoverTrigger>
+								<PopoverContent className="w-auto p-0">
+									<Calendar
+										mode="single"
+										selected={mdDate}
+										onSelect={setMdDate}
+									/>
+								</PopoverContent>
+							</Popover>
+						</div>
+
+						{/* Large (lg) */}
+						<div className="space-y-3">
+							<div className="space-y-1">
+								<Label className="text-sm font-medium">Large</Label>
+								<p className="text-xs text-muted-foreground">Height: 40px | Font: 20px | Icon: 16px</p>
+							</div>
+							<Popover>
+								<PopoverTrigger asChild>
+									<Button
+										variant="outline"
+										data-empty={!lgDate}
+										className={cn(
+											"w-full justify-start text-left font-normal h-10 px-3.5 text-[length:var(--font-size-lead)] rounded-lg",
+											!lgDate && "text-muted-foreground"
+										)}
+									>
+										<CalendarIcon className="size-4" />
+										{lgDate ? format(lgDate, "PPP") : <span>Pick a date</span>}
+									</Button>
+								</PopoverTrigger>
+								<PopoverContent className="w-auto p-0">
+									<Calendar
+										mode="single"
+										selected={lgDate}
+										onSelect={setLgDate}
+									/>
+								</PopoverContent>
+							</Popover>
+						</div>
+					</div>
+				</div>
+
+				{/* Time Pickers */}
+				<div className="space-y-4">
+					<h4 className="text-base font-medium">Time Pickers</h4>
+					<div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+						{/* Extra Small (xs) */}
+						<div className="space-y-3">
+							<div className="space-y-1">
+								<Label className="text-sm font-medium">Extra Small</Label>
+								<p className="text-xs text-muted-foreground">Height: 28px | Font: 16px | Icon: 12px</p>
+							</div>
+							<Popover>
+								<PopoverTrigger asChild>
+									<Button
+										variant="outline"
+										className="w-full justify-between text-left font-normal h-7 px-2 text-[length:var(--font-size-paragraph)] rounded-sm"
+									>
+										<span>{xsTime}</span>
+										<Clock className="size-3" />
+									</Button>
+								</PopoverTrigger>
+								<PopoverContent className="w-auto p-4">
+									<div className="flex flex-col gap-3">
+										<Label htmlFor="time-xs" className="text-sm">Select Time</Label>
+										<Input
+											type="time"
+											id="time-xs"
+											value={xsTime}
+											onChange={(e) => setXsTime(e.target.value)}
+											className="w-[180px] h-8 px-2 text-[length:var(--font-size-paragraph)]"
+										/>
+									</div>
+								</PopoverContent>
+							</Popover>
+						</div>
+
+						{/* Small (sm) */}
+						<div className="space-y-3">
+							<div className="space-y-1">
+								<Label className="text-sm font-medium">Small</Label>
+								<p className="text-xs text-muted-foreground">Height: 32px | Font: 20px | Icon: 14px</p>
+							</div>
+							<Popover>
+								<PopoverTrigger asChild>
+									<Button
+										variant="outline"
+										className="w-full justify-between text-left font-normal h-8 px-2.5 text-[length:var(--font-size-lead)] rounded-sm"
+									>
+										<span>{smTime}</span>
+										<Clock className="size-3.5" />
+									</Button>
+								</PopoverTrigger>
+								<PopoverContent className="w-auto p-4">
+									<div className="flex flex-col gap-3">
+										<Label htmlFor="time-sm" className="text-sm">Select Time</Label>
+										<Input
+											type="time"
+											id="time-sm"
+											value={smTime}
+											onChange={(e) => setSmTime(e.target.value)}
+											className="w-[180px] h-9 px-2.5 text-[length:var(--font-size-lead)]"
+										/>
+									</div>
+								</PopoverContent>
+							</Popover>
+						</div>
+
+						{/* Medium (md) */}
+						<div className="space-y-3">
+							<div className="space-y-1">
+								<Label className="text-sm font-medium">Medium (Default)</Label>
+								<p className="text-xs text-muted-foreground">Height: 36px | Font: 20px | Icon: 16px</p>
+							</div>
+							<Popover>
+								<PopoverTrigger asChild>
+									<Button
+										variant="outline"
+										className="w-full justify-between text-left font-normal h-9 px-3 text-[length:var(--font-size-lead)] rounded-md"
+									>
+										<span>{mdTime}</span>
+										<Clock className="size-4" />
+									</Button>
+								</PopoverTrigger>
+								<PopoverContent className="w-auto p-4">
+									<div className="flex flex-col gap-3">
+										<Label htmlFor="time-md" className="text-sm">Select Time</Label>
+										<Input
+											type="time"
+											id="time-md"
+											value={mdTime}
+											onChange={(e) => setMdTime(e.target.value)}
+											className="w-[180px] h-9 px-3 text-[length:var(--font-size-lead)]"
+										/>
+									</div>
+								</PopoverContent>
+							</Popover>
+						</div>
+
+						{/* Large (lg) */}
+						<div className="space-y-3">
+							<div className="space-y-1">
+								<Label className="text-sm font-medium">Large</Label>
+								<p className="text-xs text-muted-foreground">Height: 40px | Font: 20px | Icon: 16px</p>
+							</div>
+							<Popover>
+								<PopoverTrigger asChild>
+									<Button
+										variant="outline"
+										className="w-full justify-between text-left font-normal h-10 px-3.5 text-[length:var(--font-size-lead)] rounded-lg"
+									>
+										<span>{lgTime}</span>
+										<Clock className="size-4" />
+									</Button>
+								</PopoverTrigger>
+								<PopoverContent className="w-auto p-4">
+									<div className="flex flex-col gap-3">
+										<Label htmlFor="time-lg" className="text-sm">Select Time</Label>
+										<Input
+											type="time"
+											id="time-lg"
+											value={lgTime}
+											onChange={(e) => setLgTime(e.target.value)}
+											className="w-[180px] h-10 px-3.5 text-[length:var(--font-size-lead)]"
+										/>
+									</div>
+								</PopoverContent>
+							</Popover>
+						</div>
+					</div>
+				</div>
+
+			</div>
+		);
+	},
+	parameters: {
+		docs: {
+			description: {
+				story: "Comprehensive showcase of all DatePicker and TimePicker size variants: xs (28px), sm (32px), md (36px), and lg (40px). Each size includes properly scaled trigger buttons, icons, and input fields while maintaining accessibility standards. Use Tailwind 4 CSS variables for consistent typography across all sizes."
+			}
+		}
+	}
+};
+
+// ===== 15. Natural Language Picker (with chrono-node) =====
 export const NaturalLanguagePicker: Story = {
 	render: () => {
 		// Simple date parser without chrono-node dependency
