@@ -1,7 +1,6 @@
 import * as React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { RadioGroup, RadioGroupItem } from "../../../components/ui/radio-group";
-import { ExtendedRadioGroupItem } from "../../../components/extended/radio-group-extended";
 import { Button } from "../../../components/ui/Button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../../../components/ui/card";
 import { Label } from "../../../components/ui/label";
