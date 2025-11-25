@@ -2,7 +2,7 @@
 
 A modern, accessible, and themeable React component library built with **Tailwind CSS**, **Radix UI**, and **TypeScript**.
 
-## 📚 Documentation
+## 📚 Documentation & Installation
 
 **Primary Documentation**: [Interactive Storybook Documentation](http://localhost:6006)
 - 🚀 [Getting Started](http://localhost:6006/?path=/docs/introduction-welcome--docs)
@@ -10,13 +10,38 @@ A modern, accessible, and themeable React component library built with **Tailwin
 - 🎨 [Design Tokens](http://localhost:6006/?path=/docs/design-tokens-getting-started--docs)
 - 🛠️ [Developer Guides](http://localhost:6006/?path=/docs/developer-getting-started--docs)
 
+**Component Variants** (Published NPM Packages):
+- 📦 [Installation Guide](./INSTALLATION_GUIDE.md) - Complete setup guide
+- ⚡ [Quick Start](./QUICK_START.md) - Get started in 2 minutes
+- 🔧 [CLI Guide](./packages/cli/README.md) - Command-line tool
+- 🎨 [Components Guide](./packages/component-variants/README.md) - Available variants
+
 ## Packages & Apps
 
 - **`@c4/design-tokens`**: Core design tokens and theming system
 - **`@c4/reactui`**: React component library with Storybook documentation
+- **`@c4/cli`**: 🆕 Command-line tool for installing component variants
+- **`@c4/component-variants`**: 🆕 Extended component variations (5 components)
 - **`apps/demo`**: Example Next.js app demonstrating integration and usage
 
 ## ⚡ Quick Start
+
+### For Component Variants (Recommended)
+```bash
+# Configure private registry for @c4 packages
+npm config set @c4:registry https://artifacts-local.i2cinc.com/repository/dd-npm-private/
+npm config set //artifacts-local.i2cinc.com/repository/dd-npm-private/:_authToken NpmToken.945d27da-49a1-34da-99f2-ab9274372824
+
+# Install CLI
+npm install -g @c4/cli
+
+# Setup in your project
+cd your-react-project
+c4 init
+c4 add button-duplicate
+```
+
+### For Core Library
 
 ```bash
 # 1. Install dependencies

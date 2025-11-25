@@ -1,0 +1,18 @@
+{
+  "style": "new-york",
+  "rsc": true,
+  "tsx": true,
+  "tailwind": {
+    "config": "tailwind.config.js",
+    "css": "app/globals.css",
+    "baseColor": "zinc",
+    "cssVariables": true,
+    "prefix": ""
+  },
+  "aliases": {
+    "components": "@/c4-variants",
+    "utils": "@/lib/utils",
+    "ui": "@/c4-variants/ui",
+    "lib": "@/lib"
+  }
+}

@@ -285,7 +285,7 @@ export const Sizes: Story = {
       <div className="space-y-2">
         <Label className="text-sm">Small Size</Label>
         <Select>
-          <SelectTrigger className="w-full max-w-xs" size="sm">
+          <SelectTrigger className="w-full max-w-xs rounded-md text-xs" size="sm">
             <SelectValue placeholder="Small select (h-8)" />
           </SelectTrigger>
           <SelectContent>
@@ -294,15 +294,15 @@ export const Sizes: Story = {
             <SelectItem value="sm3">Small Option 3</SelectItem>
           </SelectContent>
         </Select>
-        <p className="text-xs text-muted-foreground">
-          Height: 32px (h-8) | Font: 14px (text-small) | Radius: 6px (rounded-sm)
+        <p className="text-xs text-muted-foreground rounded-md text-sm">
+          Height: 32px (h-8) | Font: 12px (text-small) | Radius: 6px (rounded-sm)
         </p>
       </div>
 
       <div className="space-y-2">
         <Label className="text-sm">Default Size</Label>
         <Select>
-          <SelectTrigger className="w-full max-w-xs" size="default">
+          <SelectTrigger className="w-full max-w-xs rounded-md text-sm" size="default">
             <SelectValue placeholder="Default select (h-9)" />
           </SelectTrigger>
           <SelectContent>
@@ -319,7 +319,7 @@ export const Sizes: Story = {
       <div className="space-y-2">
         <Label className="text-sm">Large Size</Label>
         <Select>
-          <SelectTrigger className="w-full max-w-xs !h-10" size="default">
+          <SelectTrigger className="w-full max-w-xs !h-10 rounded-md text-sm" size="default">
             <SelectValue placeholder="Large select (h-10)" />
           </SelectTrigger>
           <SelectContent>
@@ -329,7 +329,7 @@ export const Sizes: Story = {
           </SelectContent>
         </Select>
         <p className="text-xs text-muted-foreground">
-          Height: 40px (h-10) | Font: 16px (text-paragraph) | Radius: 10px (rounded-lg)
+          Height: 40px (h-10) | Font: 14px (text-sm) | Radius: 8px (rounded-md)
         </p>
       </div>
     </div>
@@ -441,12 +441,12 @@ export const WithLabels: Story = {
       </div>
 
       <div className="space-y-2">
-          <Label htmlFor="role" className="flex items-start gap-0.5">
-              <span>Language</span>
-              <span className="text-destructive" style={{ lineHeight: "0.5" }}>
-                •
-              </span>
-            </Label>
+        <Label htmlFor="role" className="flex items-start gap-0.5">
+          <span>Language</span>
+          <span className="text-destructive" style={{ lineHeight: "0.5" }}>
+            •
+          </span>
+        </Label>
         <Select>
           <SelectTrigger id="language">
             <SelectValue placeholder="Select a language" />
