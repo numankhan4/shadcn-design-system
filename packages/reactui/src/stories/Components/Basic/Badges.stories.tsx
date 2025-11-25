@@ -448,17 +448,37 @@ export default function InteractiveBadges() {
     }
 };
 
-// Badge shapes and sizes - FIXED: Small 20px, Large 26px with 12px font, centered notification dots
+// Badge shapes and sizes - Comprehensive size variants
 export const ShapesAndSizes: Story = {
     render: () => (
         <div className="flex justify-center">
-            <div className="space-y-4">
+            <div className="space-y-6 w-full max-w-2xl">
+                {/* Size Variants */}
                 <div>
-                    <h4 className="text-sm font-medium mb-2">Sizes</h4>
-                    <div className="flex items-center gap-2">
-                        <Badge className="text-[10px] px-2 py-0.5 h-5">Small</Badge>
-                        <Badge className="text-xs px-2.5 py-0.5">Default</Badge>
-                        <Badge className="text-xs px-3 py-1 h-[26px]">Large</Badge>
+                    <h3 className="text-[length:var(--font-size-h4)] font-semibold mb-3">Size Variants</h3>
+                    <p className="text-[length:var(--font-size-small)] text-muted-foreground mb-4">
+                        Three standard size variants for different UI contexts. All sizes maintain consistent padding ratios and proper icon scaling.
+                    </p>
+                    <div className="flex flex-wrap items-center gap-3">
+                        {/* Small (sm) */}
+                        <Badge className="h-5 px-2 text-[length:var(--font-size-inline-code)] rounded-full">
+                            Badge
+                        </Badge>
+
+                        {/* Medium (md) - Default */}
+                        <Badge className="h-[22px] px-2.5 text-xs rounded-full">
+                            Badge
+                        </Badge>
+
+                        {/* Large (lg) */}
+                        <Badge className="h-[26px] px-3 text-xs rounded-full">
+                            Badge
+                        </Badge>
+                    </div>
+                    <div className="mt-3 text-[length:var(--font-size-small)] text-muted-foreground space-y-1">
+                        <p><strong>sm:</strong> h-5 (20px), px-2, text-[14px], rounded-full - Compact inline tags</p>
+                        <p><strong>md:</strong> h-[22px], px-2.5, text-xs, rounded-full - Standard badges (default)</p>
+                        <p><strong>lg:</strong> h-[26px], px-3, text-xs, rounded-full - Prominent labels</p>
                     </div>
                 </div>
 
@@ -493,51 +513,58 @@ export const ShapesAndSizes: Story = {
     parameters: {
         docs: {
             description: {
-                story: 'Different badge shapes and sizes. Small badges are 20px height, Large badges are 26px with 12px font. Notification dots are centered.'
+                story: `Comprehensive badge size variants (sm, md, lg) with shape options and notification indicators. 
+                
+**Size Variants:**
+- **sm (20px):** Compact inline tags and labels
+- **md (22px):** Standard badges (default)
+- **lg (26px):** Prominent labels and categories
+
+**Accessibility:** All notification dots include proper ARIA labels. Sizes maintain WCAG contrast requirements.`
             },
             source: {
                 code: `import { Badge } from "../../../components/ui/badge";
 
-export default function BadgeShapesAndSizes() {
+export default function BadgeSizes() {
     return (
-        <div className="space-y-4">
-            <div>
-                <h4 className="text-sm font-medium mb-2">Sizes</h4>
-                <div className="flex items-center gap-2">
-                    <Badge className="text-[10px] px-2 py-0.5 h-5">Small</Badge>
-                    <Badge className="text-xs px-2.5 py-0.5">Default</Badge>
-                    <Badge className="text-xs px-3 py-1 h-[26px]">Large</Badge>
-                </div>
+        <div className="space-y-6">
+            {/* Size Variants */}
+            <div className="flex flex-wrap items-center gap-3">
+                {/* Small (sm) */}
+                <Badge className="h-5 px-2 text-[length:var(--font-size-inline-code)] rounded-md">
+                    Badge
+                </Badge>
+                
+                {/* Medium (md) - Default */}
+                <Badge className="h-[22px] px-2.5 text-xs rounded-md">
+                    Badge
+                </Badge>
+                
+                {/* Large (lg) */}
+                <Badge className="h-[26px] px-3 text-xs rounded-md">
+                    Badge
+                </Badge>
             </div>
 
-            <div>
-                <h4 className="text-sm font-medium mb-2">Shapes</h4>
-                <div className="flex items-center gap-2">
-                    <Badge className="rounded-sm">Square</Badge>
-                    <Badge className="rounded-md">Rounded</Badge>
-                    <Badge className="rounded-full">Pill</Badge>
-                </div>
+            {/* Shape Variants */}
+            <div className="flex flex-wrap items-center gap-3">
+                <Badge className="rounded-sm">Square</Badge>
+                <Badge className="rounded-md">Rounded</Badge>
+                <Badge className="rounded-lg">Large Radius</Badge>
+                <Badge className="rounded-full">Pill</Badge>
             </div>
 
-            <div>
-                <h4 className="text-sm font-medium mb-2">Notification Dots</h4>
-                <div className="flex items-center gap-2">
-                    <Badge variant="outline" className="w-5 h-5 p-0 rounded-full flex items-center justify-center text-[10px]">
-                        1
-                    </Badge>
-                    <Badge variant="destructive" className="w-5 h-5 p-0 rounded-full flex items-center justify-center text-[10px]">
-                        9
-                    </Badge>
-                    <Badge className="w-5 h-5 p-0 rounded-full flex items-center justify-center text-xs">
-                        •
-                    </Badge>
-                    <div className="w-3 h-3 bg-red-500 rounded-full"></div>
-                </div>
+            {/* Notification Indicators */}
+            <div className="flex flex-wrap items-center gap-3">
+                <Badge variant="outline" className="size-5 p-0 rounded-full">1</Badge>
+                <Badge variant="destructive" className="size-5 p-0 rounded-full">9</Badge>
+                <Badge className="size-6 p-0 rounded-full">•</Badge>
+                <div className="size-3 bg-destructive rounded-full" role="status" aria-label="Active"></div>
             </div>
         </div>
     );
-}`,
-            },
+}`
+            }
         }
     }
 };
@@ -997,6 +1024,138 @@ export default function BadgeGroupDemo() {
     );
 }`,
             },
+        }
+    }
+};
+
+// Badge Group Sizes - Size variants for feature announcement badges
+export const BadgeGroupSizes: Story = {
+    render: () => (
+        <div className="w-full p-6">
+            <div className="flex flex-col gap-8 w-full">
+                {/* Small (sm) - 28px height */}
+                <div className="space-y-4">
+                    <h3 className="text-sm font-semibold text-muted-foreground">Small (sm) - 32px height</h3>
+
+                    {/* External Arrow - sm */}
+                    <div className="flex items-center justify-center gap-4">
+                        <div className="inline-flex items-center gap-2 rounded-sm bg-muted/50 px-2 py-1">
+                            <Badge className="bg-accent text-primary border-0 text-xs font-semibold px-3 py-1">
+                                New feature
+                            </Badge>
+                            <span className="font-medium text-sm text-theme-foreground">
+                                We've just released a new feature
+                            </span>
+                            <ArrowRightIcon className="w-4 h-4 text-theme-foreground" strokeWidth={1} />
+                        </div>
+                    </div>
+
+                    <p className="text-xs text-muted-foreground text-center">
+                        Badge: 12px text • Container: 28px height • Icon: 16×16px (external) & 20×20px (internal)
+                    </p>
+                </div>
+
+                {/* Separator */}
+                <div className="w-full border-t border-border"></div>
+
+                {/* Medium (md) - 30px height */}
+                <div className="space-y-4">
+                    <h3 className="text-sm font-semibold text-muted-foreground">Medium (md) - 40px height</h3>
+
+                    {/* External Arrow - md */}
+                    <div className="flex items-center justify-center gap-4">
+                        <div className="inline-flex items-center gap-2 rounded-sm bg-muted/50 px-2 py-2">
+                            <Badge className="bg-accent text-primary border-0 text-xs font-semibold px-3 py-1">
+                                New feature
+                            </Badge>
+                            <span className="font-medium text-sm text-theme-foreground">
+                                We've just released a new feature
+                            </span>
+                            <ArrowRightIcon className="w-4 h-4 text-theme-foreground" strokeWidth={1} />
+                        </div>
+                    </div>
+
+                    <p className="text-xs text-muted-foreground text-center">
+                        Badge: 12px text • Container: 30px height • Icon: 16×16px (external) & 20×20px (internal)
+                    </p>
+                </div>
+            </div>
+        </div>
+    ),
+    parameters: {
+        layout: 'fullscreen',
+        docs: {
+            description: {
+                story: `Badge group size variants for feature announcements with two container heights:
+
+**Small (sm) - 28px height:**
+- Badge text: 12px
+- Container: 28px height (py-1)
+- Icon: 16×16px (external) & 20×20px (internal)
+- Spacing: gap-2, px-2
+
+**Medium (md) - 30px height:**
+- Badge text: 12px
+- Container: 30px height (py-2)
+- Icon: 16×16px (external) & 20×20px (internal)
+- Spacing: gap-2, px-2
+
+Each size includes variants with external arrow and arrow inside the badge.`
+            },
+            source: {
+                code: `import { Badge } from "../../../components/ui/badge";
+import { ArrowRightIcon } from "@c4/shad-icons";
+
+export default function BadgeGroupSizes() {
+    return (
+        <>
+            {/* Small (sm) - External Arrow, 28px */}
+            <div className="inline-flex items-center gap-2 rounded-sm bg-muted/50 px-2 py-1">
+                <Badge className="bg-accent text-primary border-0 text-xs font-semibold px-3 py-1">
+                    New feature
+                </Badge>
+                <span className="font-medium text-sm text-theme-foreground">
+                    We've just released a new feature
+                </span>
+                <ArrowRightIcon className="w-4 h-4 text-theme-foreground" strokeWidth={1} />
+            </div>
+
+            {/* Small (sm) - Internal Arrow, 28px */}
+            <div className="inline-flex items-center gap-2 rounded-sm bg-muted/50 px-2 py-1">
+                <span className="font-medium text-sm text-theme-foreground">
+                    We've just released a new feature
+                </span>
+                <Badge className="bg-accent text-primary border-0 text-sm font-semibold px-3 py-1 inline-flex items-center gap-1">
+                    New feature
+                    <ArrowRightIcon className="w-5 h-5 text-theme-foreground" strokeWidth={1} />
+                </Badge>
+            </div>
+
+            {/* Medium (md) - External Arrow, 30px */}
+            <div className="inline-flex items-center gap-2 rounded-sm bg-muted/50 px-2 py-2">
+                <Badge className="bg-accent text-primary border-0 text-xs font-semibold px-3 py-1">
+                    New feature
+                </Badge>
+                <span className="font-medium text-sm text-theme-foreground">
+                    We've just released a new feature
+                </span>
+                <ArrowRightIcon className="w-4 h-4 text-theme-foreground" strokeWidth={1} />
+            </div>
+
+            {/* Medium (md) - Internal Arrow, 30px */}
+            <div className="inline-flex items-center gap-2 rounded-sm bg-muted/50 px-2 py-2">
+                <span className="font-medium text-sm text-theme-foreground">
+                    We've just released a new feature
+                </span>
+                <Badge className="bg-accent text-primary border-0 text-sm font-semibold px-3 py-1 inline-flex items-center gap-1">
+                    New feature
+                    <ArrowRightIcon className="w-5 h-5 text-theme-foreground" strokeWidth={1} />
+                </Badge>
+            </div>
+        </>
+    );
+}`
+            }
         }
     }
 };

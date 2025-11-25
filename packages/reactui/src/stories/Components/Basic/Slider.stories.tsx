@@ -251,6 +251,117 @@ export const States: Story = {
   }
 };
 
+export const Sizes: Story = {
+  render: () => {
+    const [smValue, setSmValue] = React.useState([50]);
+    const [mdValue, setMdValue] = React.useState([50]);
+    const [lgValue, setLgValue] = React.useState([50]);
+
+    return (
+      <div className="w-full max-w-[800px] space-y-8">
+        {/* Small (sm) */}
+        <div className="space-y-3">
+          <div className="flex items-center justify-between">
+            <Label className="text-sm font-medium">Small (sm)</Label>
+            <span className="text-xs text-muted-foreground">{smValue[0]}%</span>
+          </div>
+          <Slider
+            value={smValue}
+            onValueChange={setSmValue}
+            className="[&_[data-slot='slider-track']]:h-1.5 [&_[data-slot='slider-thumb']]:size-4"
+          />
+          <p className="text-xs text-muted-foreground">
+            Thumb: 16×16px, Track: 6px height
+          </p>
+        </div>
+
+        {/* Medium (md) */}
+        <div className="space-y-3">
+          <div className="flex items-center justify-between">
+            <Label className="text-sm font-medium">Medium (md)</Label>
+            <span className="text-xs text-muted-foreground">{mdValue[0]}%</span>
+          </div>
+          <Slider
+            value={mdValue}
+            onValueChange={setMdValue}
+            className="[&_[data-slot='slider-track']]:h-2 [&_[data-slot='slider-thumb']]:size-4"
+          />
+          <p className="text-xs text-muted-foreground">
+            Thumb: 16×16px, Track: 8px height
+          </p>
+        </div>
+
+        {/* Large (lg) */}
+        <div className="space-y-3">
+          <div className="flex items-center justify-between">
+            <Label className="text-sm font-medium">Large (lg)</Label>
+            <span className="text-xs text-muted-foreground">{lgValue[0]}%</span>
+          </div>
+          <Slider
+            value={lgValue}
+            onValueChange={setLgValue}
+            className="[&_[data-slot='slider-track']]:h-3 [&_[data-slot='slider-thumb']]:size-4"
+          />
+          <p className="text-xs text-muted-foreground">
+            Thumb: 16×16px, Track: 12px height
+          </p>
+        </div>
+      </div>
+    );
+  },
+  parameters: {
+    docs: {
+      description: {
+        story: 'Three size variants for the slider component with different track heights while maintaining consistent thumb size. Use sm for compact interfaces, md for standard usage, and lg for more prominent controls.'
+      },
+      source: {
+        code: `import { Slider } from "@/components/ui/slider";
+import { Label } from "@/components/ui/label";
+
+export default function SliderSizes() {
+  const [smValue, setSmValue] = React.useState([50]);
+  const [mdValue, setMdValue] = React.useState([50]);
+  const [lgValue, setLgValue] = React.useState([50]);
+
+  return (
+    <div className="space-y-8">
+      {/* Small (sm) */}
+      <div className="space-y-3">
+        <Label>Small (sm)</Label>
+        <Slider
+          value={smValue}
+          onValueChange={setSmValue}
+          className="[&_[data-slot='slider-track']]:h-1.5 [&_[data-slot='slider-thumb']]:size-4"
+        />
+      </div>
+
+      {/* Medium (md) */}
+      <div className="space-y-3">
+        <Label>Medium (md)</Label>
+        <Slider
+          value={mdValue}
+          onValueChange={setMdValue}
+          className="[&_[data-slot='slider-track']]:h-2 [&_[data-slot='slider-thumb']]:size-4"
+        />
+      </div>
+
+      {/* Large (lg) */}
+      <div className="space-y-3">
+        <Label>Large (lg)</Label>
+        <Slider
+          value={lgValue}
+          onValueChange={setLgValue}
+          className="[&_[data-slot='slider-track']]:h-3 [&_[data-slot='slider-thumb']]:size-4"
+        />
+      </div>
+    </div>
+  );
+}`
+      }
+    }
+  }
+};
+
 export const VolumeControl: Story = {
   render: () => {
     const [volume, setVolume] = React.useState([70]);
