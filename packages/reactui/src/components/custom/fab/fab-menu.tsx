@@ -58,7 +58,7 @@ export const FABMenu = React.forwardRef<HTMLDivElement, FABMenuProps>(
       animation = "scale",
       duration = 300,
       staggerDelay = 50,
-      gap = "0.75rem",
+      gap = "0.5rem",
       padding,
       autoFocus = true,
       onOpen,
@@ -246,7 +246,7 @@ export const FABMenu = React.forwardRef<HTMLDivElement, FABMenuProps>(
         aria-orientation={menuDirection === "up" || menuDirection === "down" ? "vertical" : "horizontal"}
         className={cn(
           // Use Popover's default animations
-          "flex items-center border-0 bg-transparent shadow-none p-0",
+          "flex items-center border-0 bg-transparent shadow-none p-0 w-auto",
           menuDirection === "up" || menuDirection === "down" ? "flex-col" : "flex-row",
           className
         )}
