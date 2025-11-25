@@ -10,7 +10,11 @@
       "import": "./dist/src/index.js",
       "require": "./dist/src/index.js"
     },
-    "./index.css": "./dist/src/index.css"
+    "./index.css": "./dist/src/index.css",
+    "./lib/utils": {
+      "import": "./dist/src/lib/utils.js",
+      "require": "./dist/src/lib/utils.js"
+    }
   },
   "files": [
     "dist"
@@ -32,6 +36,7 @@
     "fix:lucide-imports:stories": "node scripts/update-lucide-imports-stories.js",
     "fix:lucide-imports:all": "npm run fix:lucide-imports && npm run fix:lucide-imports:extended && npm run fix:lucide-imports:stories",
     "create:extended": "node scripts/create-extended-component.mjs",
+    "create-variant-story": "node scripts/create-variant-story.mjs",
     "generate:component-stats": "node scripts/generate-component-stats.js",
     "generate:changelog-mdx": "node scripts/convert-changelog-to-mdx-multi.js",
     "storybook": "npm run generate:component-stats && storybook dev -p 6006 --no-open --ci",

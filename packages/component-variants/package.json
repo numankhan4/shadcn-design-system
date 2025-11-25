@@ -1,0 +1,54 @@
+{
+  "name": "@c4/component-variants",
+  "version": "0.1.0",
+  "description": "Extended component variations for C4 design system - installable via CLI",
+  "type": "module",
+  "main": "registry.json",
+  "files": [
+    "registry.json",
+    "components/**/*",
+    "templates/**/*"
+  ],
+  "scripts": {
+    "build": "node scripts/build-registry.js",
+    "dev": "node scripts/build-registry.js --watch",
+    "validate": "node scripts/validate-components.js",
+    "create": "node scripts/create-variant.js",
+    "create-component": "node scripts/create-component.js",
+    "copy-component-to-reactui": "node scripts/copy-to-reactui-variants",
+    "sync:storybook": "node scripts/sync-to-storybook.js",
+    "test": "node scripts/test-variants.js"
+  },
+  "dependencies": {
+    "@c4/shad-icons": "^1.0.0"
+  },
+  "peerDependencies": {
+    "@c4/reactui": ">=0.1.0",
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0",
+    "clsx": ">=2.0.0",
+    "tailwind-merge": ">=2.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0",
+    "chokidar": "^3.5.3",
+    "fs-extra": "^11.0.0",
+    "glob": "^10.0.0"
+  },
+  "keywords": [
+    "react",
+    "components",
+    "ui",
+    "design-system",
+    "shadcn",
+    "variants"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/i2c-org/i2c-dsm-monorepo.git",
+    "directory": "packages/component-variants"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

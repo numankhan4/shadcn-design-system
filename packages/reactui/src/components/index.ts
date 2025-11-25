@@ -19,6 +19,7 @@ export * from './ui/separator';
 export * from './ui/skeleton';
 export * from './ui/table';
 export * from './ui/tabs';
+export * from './ui/field';
 
 // Feedback & Status
 export * from './ui/alert';
@@ -66,8 +67,6 @@ export * from './ui/sonner';
 // Theme Components
 export * from './theme/ThemeSwitcher';
 
-// Extended Components
-export * from './extended';
 // Custom Components
 export * from './custom';
 

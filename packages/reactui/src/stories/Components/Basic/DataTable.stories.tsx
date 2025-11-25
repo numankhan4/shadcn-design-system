@@ -84,7 +84,6 @@ import {
   DropdownMenuTrigger,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuCheckboxItem,
   DropdownMenuSeparator,
 } from "../../../components/ui/dropdown-menu";
 import {
@@ -93,7 +92,7 @@ import {
   PaginationItem,
   PaginationEllipsis,
 } from "../../../components/ui/pagination";
-import { PaginationCompactWithInput } from "../../../components/extended/PaginationEX";
+import { PaginationPro } from '../../../components/variants/pagination/pagination-pro';
 import { Button } from "../../../components/ui/Button";
 import { Input } from "../../../components/ui/Input";
 import {
@@ -831,7 +830,7 @@ function DataTableDemo({
             </div>
           )}
           <div className="order-1 sm:order-2">
-            <PaginationCompactWithInput
+            {/* <PaginationCompactWithInput
               currentPage={table.getState().pagination.pageIndex + 1}
               rowsPerPage={table.getState().pagination.pageSize}
               totalItems={table.getFilteredRowModel().rows.length}
@@ -842,7 +841,22 @@ function DataTableDemo({
                 table.setPageSize(rowsPerPage);
               }}
               itemLabel="rows"
-            />
+            /> */}
+            <PaginationPro
+                currentPage={table.getState().pagination.pageIndex + 1}
+                totalPages={20}
+                onPageChange={(page) => {
+                table.setPageIndex(page - 1);
+              }}
+                showPageSize={true}
+                pageSizes={[5, 10, 20, 50]}
+                pageSize={10}
+                showGoToPage={true}
+                siblingCount={2}
+                totalItems={200}
+                compact={false}
+                className="justify-center"
+              />
           </div>
         </div>
       )}
@@ -2522,7 +2536,7 @@ const ComprehensiveDataTableDemo = () => {
           of {table.getFilteredRowModel().rows.length} results
         </div>
         <div className="order-1 sm:order-2">
-          <PaginationCompactWithInput
+          {/* <PaginationCompactWithInput
             currentPage={table.getState().pagination.pageIndex + 1}
             rowsPerPage={table.getState().pagination.pageSize}
             totalItems={table.getFilteredRowModel().rows.length}
@@ -2533,7 +2547,22 @@ const ComprehensiveDataTableDemo = () => {
               table.setPageSize(rowsPerPage);
             }}
             itemLabel="rows"
-          />
+          /> */}
+          <PaginationPro
+                currentPage={table.getState().pagination.pageIndex + 1}
+                totalPages={20}
+                onPageChange={(page) => {
+                table.setPageIndex(page - 1);
+              }}
+                showPageSize={true}
+                pageSizes={[5, 10, 20, 50]}
+                pageSize={10}
+                showGoToPage={true}
+                siblingCount={2}
+                totalItems={200}
+                compact={false}
+                className="justify-center"
+              />
         </div>
       </div>
 
