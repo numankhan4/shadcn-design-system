@@ -391,6 +391,131 @@ export const Basic: Story = {
     },
 };
 
+// All Sizes Combobox Component
+const AllSizesCombobox = () => {
+    const sizes = [
+        { size: 'xs', height: 'h-7', fontSize: 'text-xs', label: 'Extra Small (xs)', specs: 'Height: 28px • Font: 16px' },
+        { size: 'sm', height: 'h-8', fontSize: 'text-sm', label: 'Small (sm)', specs: 'Height: 32px • Font: 20px' },
+        { size: 'md', height: 'h-9', fontSize: 'text-sm', label: 'Medium (md)', specs: 'Height: 36px • Font: 20px' },
+        { size: 'lg', height: 'h-10', fontSize: 'text-sm', label: 'Large (lg)', specs: 'Height: 40px • Font: 20px' },
+    ];
+
+    return (
+        <div className="w-full max-w-4xl space-y-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {sizes.map(({ size, height, fontSize, label, specs }) => {
+                    const [open, setOpen] = React.useState(false);
+                    const [value, setValue] = React.useState('');
+
+                    return (
+                        <div key={size} className="space-y-2">
+                            <div className="flex items-center justify-between">
+                                <p className="text-sm font-medium">{label}</p>
+                                <p className="text-xs text-muted-foreground">{specs}</p>
+                            </div>
+                            <Popover open={open} onOpenChange={setOpen}>
+                                <PopoverTrigger asChild>
+                                    <Button
+                                        variant="outline"
+                                        role="combobox"
+                                        aria-expanded={open}
+                                        aria-label={`${label} combobox`}
+                                        className={cn(
+                                            'w-full justify-between',
+                                            height,
+                                            fontSize
+                                        )}
+                                    >
+                                        {value ? frameworks.find((item) => item.value === value)?.label : 'Select framework...'}
+                                        <ChevronsUpDownIcon className={cn(
+                                            'ml-2 shrink-0 opacity-50',
+                                            size === 'xs' ? 'size-3' : size === 'sm' ? 'size-3.5' : 'size-4'
+                                        )}/>
+                                    </Button>
+                                </PopoverTrigger>
+                                <PopoverContent className="w-full p-0" align="start">
+                                    <Command>
+                                        <CommandInput 
+                                            placeholder="Search framework..." 
+                                            className={cn(height, fontSize)}
+                                        />
+                                        <CommandList>
+                                            <CommandEmpty className={cn(fontSize, "py-4 text-center")}>No framework found.</CommandEmpty>
+                                            <CommandGroup>
+                                                {frameworks.map((item) => (
+                                                    <CommandItem
+                                                        key={item.value}
+                                                        value={item.value}
+                                                        onSelect={(currentValue) => {
+                                                            setValue(currentValue === value ? '' : currentValue);
+                                                            setOpen(false);
+                                                        }}
+                                                        className={cn(height, fontSize)}
+                                                    >
+                                                        {item.label}
+                                                        <CheckIcon
+                                                            className={cn(
+                                                                'ml-auto',
+                                                                size === 'xs' ? 'size-3' : size === 'sm' ? 'size-3.5' : 'size-4',
+                                                                value === item.value ? 'opacity-100' : 'opacity-0'
+                                                            )}
+                                                        />
+                                                    </CommandItem>
+                                                ))}
+                                            </CommandGroup>
+                                        </CommandList>
+                                    </Command>
+                                </PopoverContent>
+                            </Popover>
+                        </div>
+                    );
+                })}
+            </div>
+
+            <div className="space-y-3 pt-4 border-t border-border">
+                <p className="text-sm font-medium">Usage Example</p>
+                <div className="rounded-md bg-muted/50 p-4">
+                    <pre className="text-xs text-muted-foreground overflow-x-auto">
+{`// Apply size classes directly to Button trigger and Command elements
+<Popover>
+  <PopoverTrigger asChild>
+    <Button className="h-7 text-[length:var(--font-size-paragraph)]">
+      Select...
+    </Button>
+  </PopoverTrigger>
+  <PopoverContent>
+    <Command>
+      <CommandInput className="h-7 text-[length:var(--font-size-paragraph)]" />
+      <CommandItem className="h-7 text-[length:var(--font-size-paragraph)]">
+        Item
+      </CommandItem>
+    </Command>
+  </PopoverContent>
+</Popover>`}
+                    </pre>
+                </div>
+                <p className="text-xs text-muted-foreground">
+                    Apply height and font size classes to the Button trigger, CommandInput, and CommandItem components. 
+                    Use custom CSS variables for consistent typography: <code className="text-xs bg-muted px-1 py-0.5 rounded">--font-size-paragraph</code> (16px) for xs, 
+                    and <code className="text-xs bg-muted px-1 py-0.5 rounded">--font-size-lead</code> (20px) for sm/md/lg sizes.
+                </p>
+            </div>
+        </div>
+    );
+};
+
+export const AllSizes: Story = {
+    render: () => <AllSizesCombobox />,
+    parameters: {
+        docs: {
+            description: {
+                story: 
+                    'Combobox component in four different sizes: xs (28px), sm (32px), md (36px), and lg (40px). Each size maintains proper text alignment, icon scaling, and accessibility. Apply size classes directly to the Button trigger and Command components for consistent sizing across all elements.',
+            },
+        },
+    },
+};
+
 export const PopoverStyle: Story = {
     render: (args) => <PopoverCombobox {...args}/>,
     args: {
