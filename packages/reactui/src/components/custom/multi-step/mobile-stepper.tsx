@@ -91,7 +91,7 @@ export const MobileStepper = React.forwardRef<HTMLDivElement, MobileStepperProps
       <div
         ref={ref}
         className={cn(
-          "flex items-center justify-between gap-4 px-4 py-3 bg-background border-t",
+          "flex items-center justify-between gap-4 px-4 py-3 bg-background dark:bg-transparent border-t",
           positionClasses[position],
           className
         )}
