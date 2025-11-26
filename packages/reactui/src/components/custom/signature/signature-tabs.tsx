@@ -66,7 +66,7 @@ export const SignatureTabs = React.forwardRef<HTMLDivElement, SignatureTabsProps
     return (
       <div
         ref={ref}
-        className={cn("flex items-center justify-center border-b border-border px-4 py-3", className)}
+        className={cn("flex items-center justify-center border-b border-border px-4 py-2.5", className)}
         {...props}
       >
         <Tabs 
@@ -78,17 +78,17 @@ export const SignatureTabs = React.forwardRef<HTMLDivElement, SignatureTabsProps
           className={cn("w-auto", tabsClassName)}
         >
           <TabsList className={cn(
-            "bg-transparent rounded-none p-0 h-auto w-auto justify-center gap-1 sm:gap-2",
+            "bg-transparent rounded-none p-0 h-auto w-auto justify-center",
             containerClassName
           )}>
             <TabsTrigger 
               value="draw" 
               disabled={disabled}
               className={cn(
-                "bg-transparent rounded-none border-0 border-b-2 border-transparent cursor-pointer",
+                "bg-transparent rounded-none border-0 border-b-2 border-transparent cursor-pointer text-base font-medium",
                 "data-[state=active]:border-primary data-[state=active]:text-primary! data-[state=active]:shadow-none data-[state=active]:bg-transparent",
                 "dark:data-[state=active]:border-primary dark:data-[state=active]:text-primary! dark:data-[state=active]:bg-transparent",
-                "px-3 sm:px-4 py-2 sm:py-2.5 font-medium text-base",
+                "px-2 py-1  font-medium text-base",
                 "transition-colors whitespace-nowrap",
                 tabClassName
               )}
@@ -99,10 +99,10 @@ export const SignatureTabs = React.forwardRef<HTMLDivElement, SignatureTabsProps
               value="upload" 
               disabled={disabled}
               className={cn(
-                "bg-transparent rounded-none border-0 border-b-2 border-transparent cursor-pointer",
+                "bg-transparent rounded-none border-0 border-b-2 border-transparent cursor-pointer text-base font-medium",
                 "data-[state=active]:border-primary data-[state=active]:text-primary! data-[state=active]:shadow-none data-[state=active]:bg-transparent",
                 "dark:data-[state=active]:border-primary dark:data-[state=active]:text-primary! dark:data-[state=active]:bg-transparent",
-                "px-3 sm:px-4 py-2 sm:py-2.5 font-medium text-base",
+                "px-2 py-1 font-medium text-base",
                 "transition-colors whitespace-nowrap",
                 tabClassName
               )}
