@@ -234,226 +234,6 @@ const semanticTokens: Record<string, ShadowTokenInfo[]> = {
             usage: "Secondary neutral maximum shadow.",
             category: "secondary"
         }
-    ],
-    accent: [
-        {
-            name: "--shadow-accent-2xs",
-            value: "0px 1px 0px 0px oklch(42.992% 0.23059 265.610 / 0.100)",
-            usage: "Accent highlight micro shadow.",
-            category: "accent"
-        },
-        {
-            name: "--shadow-accent-xs",
-            value: "0px 1px 2px 0px oklch(42.992% 0.23059 265.610 / 0.100)",
-            usage: "Accent highlight tiny shadow.",
-            category: "accent"
-        },
-        {
-            name: "--shadow-accent-sm",
-            value: "0px 1px 2px -1px oklch(42.992% 0.23059 265.610 / 0.100), 0px 1px 3px 0px oklch(42.992% 0.23059 265.610 / 0.100)",
-            usage: "Accent highlight small shadow for badges.",
-            category: "accent"
-        },
-        {
-            name: "--shadow-accent-md",
-            value: "0px 2px 4px -2px oklch(42.992% 0.23059 265.610 / 0.100), 0px 4px 6px -1px oklch(42.992% 0.23059 265.610 / 0.100)",
-            usage: "Accent highlight medium shadow.",
-            category: "accent"
-        },
-        {
-            name: "--shadow-accent-lg",
-            value: "0px 4px 6px -4px oklch(42.992% 0.23059 265.610 / 0.100), 0px 10px 15px -3px oklch(42.992% 0.23059 265.610 / 0.100)",
-            usage: "Accent highlight large shadow.",
-            category: "accent"
-        },
-        {
-            name: "--shadow-accent-xl",
-            value: "0px 8px 10px -6px oklch(42.992% 0.23059 265.610 / 0.100), 0px 20px 25px -5px oklch(42.992% 0.23059 265.610 / 0.100)",
-            usage: "Accent highlight XL shadow.",
-            category: "accent"
-        },
-        {
-            name: "--shadow-accent-2xl",
-            value: "0px 25px 50px -12px oklch(42.992% 0.23059 265.610 / 0.100)",
-            usage: "Accent highlight maximum shadow.",
-            category: "accent"
-        }
-    ],
-    info: [
-        {
-            name: "--shadow-info-2xs",
-            value: "0px 1px 0px 0px oklch(59.869% 0.12602 235.491 / 0.200)",
-            usage: "Info state micro shadow (blue).",
-            category: "info"
-        },
-        {
-            name: "--shadow-info-xs",
-            value: "0px 1px 2px 0px oklch(59.869% 0.12602 235.491 / 0.200)",
-            usage: "Info state tiny shadow.",
-            category: "info"
-        },
-        {
-            name: "--shadow-info-sm",
-            value: "0px 1px 2px -1px oklch(59.869% 0.12602 235.491 / 0.200), 0px 1px 3px 0px oklch(59.869% 0.12602 235.491 / 0.200)",
-            usage: "Info state small shadow for notifications.",
-            category: "info"
-        },
-        {
-            name: "--shadow-info-md",
-            value: "0px 2px 4px -2px oklch(59.869% 0.12602 235.491 / 0.200), 0px 4px 6px -1px oklch(59.869% 0.12602 235.491 / 0.200)",
-            usage: "Info state medium shadow.",
-            category: "info"
-        },
-        {
-            name: "--shadow-info-lg",
-            value: "0px 4px 6px -4px oklch(59.869% 0.12602 235.491 / 0.200), 0px 10px 15px -3px oklch(59.869% 0.12602 235.491 / 0.200)",
-            usage: "Info state large shadow.",
-            category: "info"
-        },
-        {
-            name: "--shadow-info-xl",
-            value: "0px 8px 10px -6px oklch(59.869% 0.12602 235.491 / 0.200), 0px 20px 25px -5px oklch(59.869% 0.12602 235.491 / 0.200)",
-            usage: "Info state XL shadow.",
-            category: "info"
-        },
-        {
-            name: "--shadow-info-2xl",
-            value: "0px 25px 50px -12px oklch(59.869% 0.12602 235.491 / 0.200)",
-            usage: "Info state maximum shadow.",
-            category: "info"
-        }
-    ],
-    success: [
-        {
-            name: "--shadow-success-2xs",
-            value: "0px 1px 0px 0px oklch(59.438% 0.16178 147.123 / 0.200)",
-            usage: "Success state micro shadow (green).",
-            category: "success"
-        },
-        {
-            name: "--shadow-success-xs",
-            value: "0px 1px 2px 0px oklch(59.438% 0.16178 147.123 / 0.200)",
-            usage: "Success state tiny shadow.",
-            category: "success"
-        },
-        {
-            name: "--shadow-success-sm",
-            value: "0px 1px 2px -1px oklch(59.438% 0.16178 147.123 / 0.200), 0px 1px 3px 0px oklch(59.438% 0.16178 147.123 / 0.200)",
-            usage: "Success state small shadow for confirmations.",
-            category: "success"
-        },
-        {
-            name: "--shadow-success-md",
-            value: "0px 2px 4px -2px oklch(59.438% 0.16178 147.123 / 0.200), 0px 4px 6px -1px oklch(59.438% 0.16178 147.123 / 0.200)",
-            usage: "Success state medium shadow.",
-            category: "success"
-        },
-        {
-            name: "--shadow-success-lg",
-            value: "0px 4px 6px -4px oklch(59.438% 0.16178 147.123 / 0.200), 0px 10px 15px -3px oklch(59.438% 0.16178 147.123 / 0.200)",
-            usage: "Success state large shadow.",
-            category: "success"
-        },
-        {
-            name: "--shadow-success-xl",
-            value: "0px 8px 10px -6px oklch(59.438% 0.16178 147.123 / 0.200), 0px 20px 25px -5px oklch(59.438% 0.16178 147.123 / 0.200)",
-            usage: "Success state XL shadow.",
-            category: "success"
-        },
-        {
-            name: "--shadow-success-2xl",
-            value: "0px 25px 50px -12px oklch(59.438% 0.16178 147.123 / 0.200)",
-            usage: "Success state maximum shadow.",
-            category: "success"
-        }
-    ],
-    warning: [
-        {
-            name: "--shadow-warning-2xs",
-            value: "0px 1px 0px 0px oklch(71.755% 0.18300 52.629 / 0.200)",
-            usage: "Warning state micro shadow (orange/yellow).",
-            category: "warning"
-        },
-        {
-            name: "--shadow-warning-xs",
-            value: "0px 1px 2px 0px oklch(71.755% 0.18300 52.629 / 0.200)",
-            usage: "Warning state tiny shadow.",
-            category: "warning"
-        },
-        {
-            name: "--shadow-warning-sm",
-            value: "0px 1px 2px -1px oklch(71.755% 0.18300 52.629 / 0.200), 0px 1px 3px 0px oklch(71.755% 0.18300 52.629 / 0.200)",
-            usage: "Warning state small shadow for alerts.",
-            category: "warning"
-        },
-        {
-            name: "--shadow-warning-md",
-            value: "0px 2px 4px -2px oklch(71.755% 0.18300 52.629 / 0.200), 0px 4px 6px -1px oklch(71.755% 0.18300 52.629 / 0.200)",
-            usage: "Warning state medium shadow.",
-            category: "warning"
-        },
-        {
-            name: "--shadow-warning-lg",
-            value: "0px 4px 6px -4px oklch(71.755% 0.18300 52.629 / 0.200), 0px 10px 15px -3px oklch(71.755% 0.18300 52.629 / 0.200)",
-            usage: "Warning state large shadow.",
-            category: "warning"
-        },
-        {
-            name: "--shadow-warning-xl",
-            value: "0px 8px 10px -6px oklch(71.755% 0.18300 52.629 / 0.200), 0px 20px 25px -5px oklch(71.755% 0.18300 52.629 / 0.200)",
-            usage: "Warning state XL shadow.",
-            category: "warning"
-        },
-        {
-            name: "--shadow-warning-2xl",
-            value: "0px 25px 50px -12px oklch(71.755% 0.18300 52.629 / 0.200)",
-            usage: "Warning state maximum shadow.",
-            category: "warning"
-        }
-    ],
-    error: [
-        {
-            name: "--shadow-error-2xs",
-            value: "0px 1px 0px 0px oklch(53.799% 0.20821 21.681 / 0.200)",
-            usage: "Error state micro shadow (red).",
-            category: "error"
-        },
-        {
-            name: "--shadow-error-xs",
-            value: "0px 1px 2px 0px oklch(53.799% 0.20821 21.681 / 0.200)",
-            usage: "Error state tiny shadow.",
-            category: "error"
-        },
-        {
-            name: "--shadow-error-sm",
-            value: "0px 1px 2px -1px oklch(53.799% 0.20821 21.681 / 0.200), 0px 1px 3px 0px oklch(53.799% 0.20821 21.681 / 0.200)",
-            usage: "Error state small shadow for validation errors.",
-            category: "error"
-        },
-        {
-            name: "--shadow-error-md",
-            value: "0px 2px 4px -2px oklch(53.799% 0.20821 21.681 / 0.200), 0px 4px 6px -1px oklch(53.799% 0.20821 21.681 / 0.200)",
-            usage: "Error state medium shadow.",
-            category: "error"
-        },
-        {
-            name: "--shadow-error-lg",
-            value: "0px 4px 6px -4px oklch(53.799% 0.20821 21.681 / 0.200), 0px 10px 15px -3px oklch(53.799% 0.20821 21.681 / 0.200)",
-            usage: "Error state large shadow.",
-            category: "error"
-        },
-        {
-            name: "--shadow-error-xl",
-            value: "0px 8px 10px -6px oklch(53.799% 0.20821 21.681 / 0.200), 0px 20px 25px -5px oklch(53.799% 0.20821 21.681 / 0.200)",
-            usage: "Error state XL shadow.",
-            category: "error"
-        },
-        {
-            name: "--shadow-error-2xl",
-            value: "0px 25px 50px -12px oklch(53.799% 0.20821 21.681 / 0.200)",
-            usage: "Error state maximum shadow.",
-            category: "error"
-        }
     ]
 };
 
@@ -506,7 +286,7 @@ const meta: Meta = {
                 component: `
 ## 🌑 Shadow & Elevation System
 
-Comprehensive shadow token system with **71 shadow variables** organized into base elevation layers and semantic categories. All values use OKLCH for perceptually uniform transparency control across light and dark themes.
+Comprehensive shadow token system with **28 shadow variables** organized into base elevation layers and semantic categories. All values use OKLCH for perceptually uniform transparency control across light and dark themes.
 
 ### 📦 Shadow Categories
 
@@ -519,7 +299,7 @@ Foundation shadows using primary brand color:
 - \`--shadow-xl-1\`, \`--shadow-xl-2\` - Extra-large composite layers
 - \`--shadow-2xl\` - Maximum elevation
 
-#### **Semantic Shadow Sets** (7 categories × 7 sizes = 49 tokens)
+#### **Semantic Shadow Sets** (3 categories × 7 sizes = 21 tokens)
 Each category includes: 2xs, xs, sm, md, lg, xl, 2xl sizes
 
 | Category | Color | Usage |
@@ -527,11 +307,6 @@ Each category includes: 2xs, xs, sm, md, lg, xl, 2xl sizes
 | **default** | Primary blue | Standard elevation for most UI elements |
 | **primary** | Primary blue | Branded shadows for CTAs and key interactions |
 | **secondary** | Pure black | Neutral shadows with higher opacity |
-| **accent** | Primary blue | Highlight and emphasis shadows |
-| **info** | Info blue | Informational content shadows |
-| **success** | Success green | Confirmation and success state shadows |
-| **warning** | Warning orange | Alert and warning state shadows |
-| **error** | Error red | Error and validation shadows |
 
 #### **Custom Utilities** (2 tokens)
 - \`--shadow-custom-sm-custom\` - Multi-layer muted shadow
@@ -568,12 +343,6 @@ shadow-[var(--shadow-md-1),_var(--shadow-md-2)]
 | X-Large | xl-1 + xl-2 | \`--shadow-default-xl\` |
 | Maximum | \`--shadow-2xl\` | \`--shadow-default-2xl\` |
 
-**State-based shadows:**
-- Use \`--shadow-success-*\` for confirmation dialogs
-- Use \`--shadow-error-*\` for error modals and validation
-- Use \`--shadow-warning-*\` for alert banners
-- Use \`--shadow-info-*\` for informational popovers
-
 ### 🎯 Design Principles
 • **OKLCH color space** - Perceptually uniform transparency across themes
 • **Multi-layer compositing** - Combine *-1 (soft) + *-2 (crisp) for depth
@@ -590,7 +359,6 @@ shadow-[var(--shadow-md-1),_var(--shadow-md-2)]
 
 ❌ **DON'T:**
 - Mix more than 2 shadow layers per element
-- Use error shadows on success states (maintain semantic meaning)
 - Over-elevate content - reserve 2xl for modal overlays only
 - Ignore dark mode appearance - verify glow effects
 
@@ -599,9 +367,8 @@ shadow-[var(--shadow-md-1),_var(--shadow-md-2)]
 - **Saturated backgrounds** - May need opacity adjustment for clarity
 - **Dense data tables** - Prefer minimal shadows (2xs) to reduce visual noise
 - **Dark mode** - Same tokens work but verify no unwanted glow
-- **Accessibility** - Shadows alone shouldn't convey critical information
 
-Visual examples below showcase all 71 shadow tokens organized by category.
+Visual examples below showcase all 28 shadow tokens organized by category.
                 `
             },
             canvas: {
