@@ -135,13 +135,13 @@ export const Playground: Story = {
     } = args
 
     return (
-      <div className="min-h-[500px] bg-gray-50 p-8">
+      <div className="min-h-[500px]  p-8">
         <div className="max-w-4xl mx-auto">
           <h1 className="text-3xl font-bold mb-4">FAB Playground</h1>
           <p className="text-gray-600 mb-4">
             The FAB is positioned using the controls below. Try different positions, sizes, variants, and menu positioning options.
           </p>
-          <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-4">
+          <div className="bg-blue-50 dark:bg-transparent border border-blue-200 rounded-lg p-4 mb-4">
             <h3 className="font-semibold text-sm text-blue-900 mb-2">Interactive Controls - Try These!</h3>
             <ul className="text-xs text-blue-800 space-y-1">
               <li><strong>Smart Positioning:</strong> Menu uses Popover for automatic collision detection - it adapts to available space!</li>
@@ -220,7 +220,7 @@ export const Playground: Story = {
 export const BadgeAndPosition: Story = {
   render: () => {
     return (
-      <div className="min-h-[500px] bg-gray-50 relative p-8">
+      <div className="min-h-[500px]  relative p-8">
         <div className="max-w-4xl mx-auto">
 
           <div className="">
@@ -327,7 +327,7 @@ export const BadgeAndPosition: Story = {
 export const WithMenu: Story = {
   render: () => {
     return (
-      <div className="min-h-[500px] bg-gray-50 relative">
+      <div className="min-h-[500px]  relative">
         <FABRoot closeOnItemClick position="bottom-left" onItemClick={(item) => alert(`Clicked: ${item.label}`)}>
           <FABTrigger icon="Plus" rotateOnOpen  />
 
@@ -356,7 +356,7 @@ export const WithMenu: Story = {
 export const Sizes: Story = {
   render: () => {
     return (
-      <div className="min-h-[500px] bg-gray-50 p-8">
+      <div className="min-h-[500px]  p-8">
         <div className="">
           <FABRoot position="bottom-center" size="sm" offset={50}>
             <FABTrigger icon="Plus" />
@@ -388,7 +388,7 @@ export const Sizes: Story = {
 export const WithBackdrop: Story = {
   render: () => {
     return (
-      <div className="min-h-[500px] bg-gray-50 relative p-8">
+      <div className="min-h-[500px]  relative p-8">
         <div className="max-w-2xl mx-auto">
           <h2 className="text-2xl font-bold mb-4">Page Content</h2>
           <p className="text-gray-600 mb-4">
@@ -427,7 +427,7 @@ export const WithBackdrop: Story = {
 export const MenuDirections: Story = {
   render: () => {
     return (
-      <div className="min-h-[500px] bg-gray-50 grid grid-cols-2 grid-rows-2 gap-8 p-8">
+      <div className="min-h-[500px]  grid grid-cols-2 grid-rows-2 gap-8 p-8">
         {/* Up */}
         <div className="flex flex-col items-center justify-end pb-16">
           
