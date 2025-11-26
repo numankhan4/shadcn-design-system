@@ -2,13 +2,13 @@
   // Polyfill for CommonJS require in browser environment
   // This fixes "require is not defined" errors from components using require()
   if (typeof window !== 'undefined' && typeof window.require === 'undefined') {
-    window.require = function(moduleId) {
+    window.require = function (moduleId) {
       console.warn('require() called for:', moduleId, '- Module will be loaded via dynamic import');
       // Return a proxy that will be resolved by the bundler
       return {};
     };
   }
-  
+
   // Ensure global is defined for CommonJS compatibility
   if (typeof window !== 'undefined' && typeof window.global === 'undefined') {
     window.global = window;
@@ -17,7 +17,7 @@
 
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
-  
+
   /* Apply Inter to all elements */
   *,
   *::before,
@@ -26,10 +26,24 @@
   }
 
   /* Target all headings and text elements */
-  h1, h2, h3, h4, h5, h6,
-  p, span, div, a, button,
-  input, textarea, select,
-  label, li, td, th {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  p,
+  span,
+  div,
+  a,
+  button,
+  input,
+  textarea,
+  select,
+  label,
+  li,
+  td,
+  th {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
   }
 
@@ -60,8 +74,18 @@
   /* Target only Storybook wrapper elements, not components */
   [data-theme="dark"] .sbdocs-wrapper,
   [data-theme="dark"] .sbdocs-content,
+  [data-theme="dark"] .sbdocs-content h1,
+  [data-theme="dark"] .sbdocs-content h2,
+  [data-theme="dark"] .sbdocs-content h3,
+  [data-theme="dark"] .sbdocs-content p,
+  [data-theme="dark"] .sbdocs-content li,
+  [data-theme="dark"] .sbdocs-content .docblock-argstable,
+  [data-theme="dark"] .sbdocs-content .docblock-argstable thead,
+  [data-theme="dark"] .sbdocs-content .docblock-argstable tbody td,
   [data-theme="dark"] .docs-story,
+  [data-theme="dark"] .docs-story>div,
   [data-theme="dark"] .sbdocs-preview,
+  [data-theme="dark"] .sbdocs-preview>div,
   [data-theme="dark"] .sb-show-main {
     background-color: hsl(222.2, 84%, 4.9%) !important;
     color: hsl(210, 40%, 98%) !important;
@@ -71,6 +95,7 @@
   [data-theme="highContrastDark"] .sbdocs-content,
   [data-theme="highContrastDark"] .docs-story,
   [data-theme="highContrastDark"] .sbdocs-preview,
+  [data-theme="highContrastDark"] .sbdocs-preview>div,
   [data-theme="highContrastDark"] .sb-show-main {
     background-color: hsl(0, 0%, 0%) !important;
     color: hsl(0, 0%, 100%) !important;
@@ -78,10 +103,10 @@
 </style>
 
 <script>
-  (function() {
+  (function () {
     // Only run in browser environment
     if (typeof window === 'undefined' || typeof document === 'undefined') return;
-    
+
     // Initialize theme immediately when page loads
     // This ensures docs pages get themed before any story decorator runs
     function initializeTheme() {
@@ -90,13 +115,13 @@
         const channel = window.__STORYBOOK_ADDONS_CHANNEL__;
         if (channel) {
           // Listen for global updates
-          channel.on('globalsUpdated', function(data) {
+          channel.on('globalsUpdated', function (data) {
             const globals = data.globals;
             if (globals && globals.theme) {
               applyTheme(globals.theme, globals.textSize);
             }
           });
-          
+
           // Try to get current globals
           channel.emit('getGlobals');
         }
@@ -104,19 +129,19 @@
         // Storybook API not ready yet
       }
     }
-    
+
     function applyTheme(theme, textSize) {
       document.documentElement.setAttribute('data-theme', theme);
       if (textSize) {
         document.documentElement.style.fontSize = textSize + 'px';
       }
-      
+
       if (theme === 'dark' || theme === 'highContrastDark') {
         document.documentElement.classList.add('dark');
       } else {
         document.documentElement.classList.remove('dark');
       }
-      
+
       // Notify parent frame
       try {
         window.parent.postMessage({
@@ -128,16 +153,16 @@
         // Silent fail
       }
     }
-    
+
     // Start initialization
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', initializeTheme);
     } else {
       initializeTheme();
     }
-    
+
     // Also listen for messages from parent (in case parent changes first)
-    window.addEventListener('message', function(event) {
+    window.addEventListener('message', function (event) {
       if (event.data && event.data.type === 'STORYBOOK_THEME_APPLY') {
         applyTheme(event.data.theme, event.data.textSize);
       }
