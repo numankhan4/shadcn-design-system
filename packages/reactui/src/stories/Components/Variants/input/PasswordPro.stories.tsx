@@ -90,14 +90,14 @@ export const WithStrengthMeter: Story = {
 export const VariantExamples: Story = {
   render: () => (
     <div className="space-y-6">
-      <PasswordPro label="Default Variant" placeholder="Default variant" variant="default" showStrength/>
-      <PasswordPro label="Box Variant" placeholder="Box variant" variant="box" showStrength/>
+      <PasswordPro label="Default Variant" placeholder="Default variant" variant='box' showStrength/>
+      <PasswordPro label="Plain Variant" placeholder="Plain variant" variant='plain' showStrength/>
     </div>
   ),
   parameters: {
     docs: {
       description: {
-        story: "PasswordPro with variant='default' and variant='box'.",
+        story: "PasswordPro with variant='box' and variant='plain'.",
       },
     },
   },
