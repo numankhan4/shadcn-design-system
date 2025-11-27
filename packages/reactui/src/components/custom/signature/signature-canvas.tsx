@@ -50,7 +50,7 @@ export interface SignatureCanvasProps extends Omit<React.CanvasHTMLAttributes<HT
 export const SignatureCanvas = React.forwardRef<HTMLCanvasElement, SignatureCanvasProps>(
   (
     {
-      width = 576,
+      width = 560,
       height = 300,
       backgroundColor = "transparent",
       throttleMs = 16, // ~60fps by default
@@ -142,16 +142,24 @@ export const SignatureCanvas = React.forwardRef<HTMLCanvasElement, SignatureCanv
         // Get container width
         const containerWidth = container.clientWidth
         const aspectRatio = width / height
+        const isMobile = window.innerWidth < 640
 
-        // Calculate new dimensions - always respect the max width
-        let newWidth = containerWidth > width ? width : containerWidth - 32 // Use original width if container is larger
-        let newHeight = maintainAspectRatio ? newWidth / aspectRatio : height
+        // Calculate new dimensions
+        let newWidth = width  // Default to original width
+        let newHeight = height // Default to original height
 
-        // Adjust for mobile screens
-        if (window.innerWidth < 640) {
+        if (isMobile) {
+          // Mobile: scale down to fit container
           newWidth = Math.min(containerWidth - 16, width) // 16px padding on mobile
           newHeight = maintainAspectRatio ? newWidth / aspectRatio : Math.min(newHeight, 250)
+        } else {
+          // Desktop: use original dimensions
+          newWidth = width
+          newHeight = height
         }
+
+        // Only resize if dimensions changed
+        if (canvas.width === newWidth && canvas.height === newHeight) return
 
         // Set canvas size
         canvas.width = newWidth

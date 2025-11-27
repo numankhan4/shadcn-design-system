@@ -48,7 +48,7 @@ async function generateCustomLucidIconExports() {
     const fileContent = `// Auto-generated export file for custom Lucide icons
 // Generated at: ${new Date().toISOString()}
 // Total icons: ${tsxFiles.length}
-
+export * from "lucide-react";
 ${exportStatements.join('\n')}
 `;
     
