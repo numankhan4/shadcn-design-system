@@ -1140,7 +1140,7 @@ const playgroundConfigs: PlaygroundConfig[] = [
                 name: 'variant',
                 type: 'select',
                 options: ['default', 'destructive', 'outline', 'secondary', 'ghost', 'link'],
-                defaultValue: 'default',
+                defaultValue: 'secondary',
                 description: 'Button variant style'
             },
             {

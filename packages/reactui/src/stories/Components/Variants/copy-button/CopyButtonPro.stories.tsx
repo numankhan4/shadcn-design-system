@@ -67,6 +67,7 @@ const meta: Meta<typeof CopyButtonPro> = {
     label: 'Copy',
     copiedLabel: 'Copied',
     size: 'md',
+    variant: 'secondary',
     iconPosition: 'end',
     copiedDuration: 2000,
   },
@@ -189,15 +190,18 @@ export const Disabled: Story = {
   },
 };
 
+
+
 /**
- * Inline text copy example.
+ * Multiple copy buttons with different content.
  */
-export const InlineTextCopy: Story = {
+export const MultipleCopyButtons: Story = {
   render: () => (
-    <div className="space-y-4 max-w-lg">
+    <div className="space-y-3">
+      <div className="space-y-4 max-w-lg">
       <p className="text-sm text-muted-foreground">
         Install the package using:{' '}
-        <code className="bg-muted px-2 py-1 rounded text-xs">npm install @c4/reactui</code>
+        <code className="bg-muted px-2 py-1 rounded text-sm flex-1">npm install @c4/reactui</code>
         {' '}
         <CopyButtonPro
           textToCopy="npm install @c4/reactui"
@@ -209,15 +213,6 @@ export const InlineTextCopy: Story = {
         />
       </p>
     </div>
-  ),
-};
-
-/**
- * Multiple copy buttons with different content.
- */
-export const MultipleCopyButtons: Story = {
-  render: () => (
-    <div className="space-y-3">
       <div className="flex items-center gap-2">
         <span className="text-sm text-muted-foreground min-w-[100px]">Email:</span>
         <code className="bg-muted px-3 py-1 rounded text-sm flex-1">contact@example.com</code>
