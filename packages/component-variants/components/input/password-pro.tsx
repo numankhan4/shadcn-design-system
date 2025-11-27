@@ -56,8 +56,8 @@ export interface PasswordProProps
   pill?: boolean;
   /** Default value for uncontrolled mode */
   defaultValue?: string;
-  /** Box variant for shadow on strength container */
-  variant?: 'box' | string;
+  /** Variant for layout: 'box' (default) or 'plain' */
+  variant?: 'box' | 'plain';
 }
 
 const sizeClasses = {
@@ -244,8 +244,12 @@ export const PasswordPro = React.forwardRef<HTMLInputElement, PasswordProProps>(
     const hasError = Boolean(error);
     const password = String(currentValue || '');
 
+    // Force box layout unless variant is explicitly 'plain'
+    const effectiveVariant = variant === 'plain' ? 'plain' : 'box';
+    const isBox = effectiveVariant === 'box';
+
     return (
-      <div className={cn("w-full flex flex-col gap-2", variant === "box" && "relative") }>
+      <div className={cn("w-full flex flex-col gap-2", isBox && "relative") }>
         {label && <label className="mb-1 font-medium text-sm text-foreground/80">{label}</label>}
         <PasswordProInput
           ref={ref}
@@ -262,10 +266,12 @@ export const PasswordPro = React.forwardRef<HTMLInputElement, PasswordProProps>(
         {showStrength && password && (
           <div className={cn(
             "flex flex-col gap-2 mt-2",
-            variant === "box" && "absolute left-0 w-full p-4 bg-card shadow z-10 top-full border rounded-md"
+            isBox
+              ? "absolute left-0 w-full p-4 bg-card shadow z-10 top-full border rounded-md"
+              : ""
           )}>
             <PasswordProStrength value={password} />
-            <PasswordProRequirements value={password} variant={variant} />
+            <PasswordProRequirements value={password} variant={isBox ? 'box' : 'plain'} />
           </div>
         )}
         {hasError && (
