@@ -69,6 +69,7 @@ export const Basic: Story = {
   },
 };
 
+
 // Convenience pattern with strength meter
 export const WithStrengthMeter: Story = {
   args: {
@@ -80,6 +81,23 @@ export const WithStrengthMeter: Story = {
     docs: {
       description: {
         story: 'Password field with strength meter using the convenience pattern.',
+      },
+    },
+  },
+};
+
+// Story for PasswordPro with variant 'default' and 'box'
+export const VariantExamples: Story = {
+  render: () => (
+    <div className="space-y-6">
+      <PasswordPro label="Default Variant" placeholder="Default variant" variant="default" showStrength/>
+      <PasswordPro label="Box Variant" placeholder="Box variant" variant="box" showStrength/>
+    </div>
+  ),
+  parameters: {
+    docs: {
+      description: {
+        story: "PasswordPro with variant='default' and variant='box'.",
       },
     },
   },
