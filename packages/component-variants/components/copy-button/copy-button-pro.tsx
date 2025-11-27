@@ -41,6 +41,8 @@ export interface CopyButtonProProps
   copiedLabel?: string;
   /** Size variant */
   size?: keyof typeof sizeVariants;
+  /** Button variant (default: "secondary") */
+  variant?: 'default' | 'destructive' | 'outline' | 'secondary' | 'ghost' | 'link';
   /** Icon position relative to label */
   iconPosition?: 'start' | 'end';
   /** Gap between icon and label */
@@ -68,6 +70,7 @@ export const CopyButtonPro = React.forwardRef<
     label = 'Copy',
     copiedLabel = 'Copied',
     size = 'md',
+    variant = 'secondary',
     iconPosition = 'end',
     gap,
     iconColor,
@@ -111,6 +114,7 @@ export const CopyButtonPro = React.forwardRef<
     <Button
       ref={ref}
       type="button"
+      variant={variant}
       onClick={handleCopy}
       className={cn(
         'inline-flex items-center justify-center',
