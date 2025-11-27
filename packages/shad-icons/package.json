@@ -26,7 +26,7 @@
   ],
   "scripts": {
     "build": "pnpm run generate:lucide-icons && tsc && pnpm run copy:assets",
-    "copy:assets": "node -e \"const fs = require('fs'); const path = require('path'); if (!fs.existsSync('dist/explorer')) fs.mkdirSync('dist/explorer', { recursive: true }); fs.copyFileSync('explorer/lucide-explorer.html', 'dist/explorer/lucide-explorer.html'); if (!fs.existsSync('dist/src')) fs.mkdirSync('dist/src', { recursive: true }); fs.copyFileSync('src/lucide-icons-data.json', 'dist/src/lucide-icons-data.json'); console.log('✅ Assets copied to dist')\"",
+    "copy:assets": "node -e \"const fs = require('fs'); const path = require('path'); if (!fs.existsSync('dist/explorer')) fs.mkdirSync('dist/explorer', { recursive: true }); fs.copyFileSync('explorer/lucide-explorer.html', 'dist/explorer/lucide-explorer.html'); if (!fs.existsSync('dist/src')) fs.mkdirSync('dist/src', { recursive: true }); fs.copyFileSync('src/lucide-icons-data.json', 'dist/src/lucide-icons-data.json'); console.log('✅ Assets copied to dist');\"",
     "generate:lucide-data": "node ./scripts/generate-lucide-icons.cjs",
     "generate:lucide-icons": "pnpm run generate:lucide-data && node ./scripts/generateLucidIcon.cjs && node ./scripts/generateCustomLucidIconExport.cjs",
     "typecheck": "tsc --noEmit",
