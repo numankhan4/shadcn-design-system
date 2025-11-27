@@ -391,7 +391,7 @@ export const WithPopover: Story = {
 };
 
 /**
- * Shadcn Studio-inspired button group variants showcasing different styles and use cases.
+ * Shadcn Studio-inspired button group variants showcasing different styles and use cases. 
  * These variants demonstrate split buttons, icon combinations, zoom controls, and navigation patterns.
  */
 export const OtherVariations: Story = {
