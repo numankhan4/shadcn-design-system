@@ -181,7 +181,7 @@ export const SignatureUpload = React.forwardRef<HTMLDivElement, SignatureUploadP
             onDragOver={uploadActions.handleDragOver}
             onDrop={uploadActions.handleDrop}
             className={cn(
-              "relative rounded-lg p-6 sm:p-8 text-center transition-colors bg-white dark:bg-card border border-dashed",
+              "relative rounded-lg p-6 sm:p-8 text-center transition-colors bg-white dark:bg-transparent border border-dashed",
               uploadState.isDragging
                 ? "border-primary bg-primary/5"
                 : "border-border hover:border-primary/50",

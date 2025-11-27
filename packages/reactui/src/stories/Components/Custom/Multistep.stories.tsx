@@ -126,7 +126,7 @@ export const Playground: Story = {
                     <MultiStepPanels>
                         {Array.from({length: args.totalSteps}).map((_, i) => (
                             <MultiStepPanel key={i} step={i}>
-                                <div className="p-6 bg-gray-50 rounded-lg">
+                                <div className="p-6 bg-gray-50 dark:bg-transparent rounded-lg">
                                     <h3 className="text-lg font-semibold mb-2">Step {i + 1} Content</h3>
                                     <p className="text-muted-foreground">
                                         This is the content area for step {i + 1}. You can place forms,
@@ -268,7 +268,7 @@ export const HorizontalNonLinear: Story = {
                     <MultiStepPanels>
                         {[0, 1, 2, 3].map((step) => (
                             <MultiStepPanel key={step} step={step}>
-                                <div className="p-6 bg-gray-50 rounded-lg">
+                                <div className="p-6 bg-gray-50 dark:bg-transparent rounded-lg">
                                     <p className="text-sm text-muted-foreground mb-4">
                                         Click any step above to navigate. This is non-linear mode.
                                     </p>
@@ -432,9 +432,9 @@ export const VerticalStepper: Story = {
                                                 <input
                                                     type="text"
                                                     placeholder="Campaign Name"
-                                                    className="w-full px-3 py-2 text-sm border rounded-md bg-white"
+                                                    className="w-full px-3 py-2 text-sm border rounded-md bg-white dark:bg-transparent"
                                                 />
-                                                <select className="w-full px-3 py-2 text-sm border rounded-md bg-white">
+                                                <select className="w-full px-3 py-2 text-sm border rounded-md bg-white dark:bg-transparent">
                                                     <option>Google Search</option>
                                                     <option>Google Display</option>
                                                     <option>YouTube</option>
@@ -447,12 +447,12 @@ export const VerticalStepper: Story = {
                                                 <input
                                                     type="text"
                                                     placeholder="Ad Group Name"
-                                                    className="w-full px-3 py-2 text-sm border rounded-md bg-white"
+                                                    className="w-full px-3 py-2 text-sm border rounded-md bg-white dark:bg-transparent"
                                                 />
                                                 <input
                                                     type="text"
                                                     placeholder="Keywords (comma separated)"
-                                                    className="w-full px-3 py-2 text-sm border rounded-md bg-white"
+                                                    className="w-full px-3 py-2 text-sm border rounded-md bg-white dark:bg-transparent"
                                                 />
                                             </div>
                                         )}
@@ -462,12 +462,12 @@ export const VerticalStepper: Story = {
                                                 <input
                                                     type="text"
                                                     placeholder="Ad Headline"
-                                                    className="w-full px-3 py-2 text-sm border rounded-md bg-white"
+                                                    className="w-full px-3 py-2 text-sm border rounded-md bg-white dark:bg-transparent"
                                                 />
                                                 <textarea
                                                     placeholder="Ad Description"
                                                     rows={3}
-                                                    className="w-full px-3 py-2 text-sm border rounded-md bg-white"
+                                                    className="w-full px-3 py-2 text-sm border rounded-md bg-white dark:bg-transparent"
                                                 />
                                             </div>
                                         )}
@@ -515,13 +515,13 @@ export const MobileStepperDots: Story = {
 
         return (
             <div className="w-full max-w-md mx-auto border rounded-lg overflow-hidden">
-                <div className="p-6 min-h-[400px] bg-white">
+                <div className="p-6 min-h-[400px] bg-white dark:bg-transparent">
                     <h2 className="text-2xl font-bold mb-4">Step {activeStep + 1}</h2>
                     <p className="text-muted-foreground">
                         This is a mobile-optimized stepper using dots variant.
                         Swipe or use arrows to navigate between steps.
                     </p>
-                    <div className="mt-8 p-4 bg-gray-50 rounded-lg">
+                    <div className="mt-8 p-4 bg-gray-50 rounded-lg dark:bg-transparent">
                         <p className="text-sm">Current Step: {activeStep + 1} of {steps}</p>
                     </div>
                 </div>
@@ -549,7 +549,7 @@ export const MobileStepperText: Story = {
 
         return (
             <div className="w-full max-w-md mx-auto border rounded-lg overflow-hidden">
-                <div className="p-6 min-h-[400px] bg-white">
+                <div className="p-6 min-h-[400px] bg-white dark:bg-transparent">
                     <h2 className="text-2xl font-bold mb-4">Onboarding</h2>
                     <p className="text-muted-foreground mb-6">
                         Welcome to our platform! Let's get you set up.
@@ -585,7 +585,7 @@ export const MobileStepperProgress: Story = {
 
         return (
             <div className="w-full max-w-md mx-auto border rounded-lg overflow-hidden">
-                <div className="p-6 min-h-[400px] bg-white">
+                <div className="p-6 min-h-[400px] bg-white dark:bg-transparent">
                     <h2 className="text-2xl font-bold mb-4">Survey</h2>
                     <p className="text-muted-foreground mb-6">
                         Help us understand your needs better.
@@ -636,7 +636,7 @@ export const WithOptionalSteps: Story = {
                     <MultiStepPanels>
                         {[0, 1, 2, 3].map((step) => (
                             <MultiStepPanel key={step} step={step}>
-                                <div className="p-6 bg-gray-50 rounded-lg">
+                                <div className="p-6 bg-gray-50 dark:bg-transparent rounded-lg">
                                     <h3 className="text-lg font-semibold mb-2">
                                         {step === 1 ? "Optional" : "Required"} Step {step + 1}
                                     </h3>
@@ -692,14 +692,14 @@ export const WithErrorStates: Story = {
 
                     <MultiStepPanels>
                         <MultiStepPanel step={0}>
-                            <div className="p-6 bg-green-50 rounded-lg">
+                            <div className="p-6 bg-green-50 rounded-lg dark:bg-transparent">
                                 <h3 className="text-lg font-semibold text-green-900">✓ Completed</h3>
                                 <p className="text-green-700 mt-2">This step has been completed successfully.</p>
                             </div>
                         </MultiStepPanel>
 
                         <MultiStepPanel step={1}>
-                            <div className="p-6 bg-red-50 rounded-lg">
+                            <div className="p-6 bg-red-50 rounded-lg dark:bg-transparent">
                                 <h3 className="text-lg font-semibold text-red-900 mb-2">Payment Error</h3>
                                 <p className="text-red-700 mb-4">
                                     Please fix the following errors:
@@ -718,7 +718,7 @@ export const WithErrorStates: Story = {
                         </MultiStepPanel>
 
                         <MultiStepPanel step={2}>
-                            <div className="p-6 bg-gray-50 rounded-lg">
+                            <div className="p-6 bg-gray-50 rounded-lg dark:bg-transparent">
                                 <h3 className="text-lg font-semibold">Review Your Order</h3>
                                 <p className="text-muted-foreground mt-2">
                                     Complete previous steps before proceeding.
@@ -901,7 +901,7 @@ export const FormWizard: Story = {
                                 <p className="text-muted-foreground mb-6">
                                     Welcome aboard, {formData.name || "User"}!
                                 </p>
-                                <div className="text-left bg-gray-50 p-4 rounded-lg">
+                                <div className="text-left bg-gray-50 dark:bg-transparent p-4 rounded-lg">
                                     <p className="text-sm font-medium mb-2">Your Details:</p>
                                     <ul className="text-sm space-y-1 text-muted-foreground">
                                         <li>Email: {formData.email}</li>
@@ -939,7 +939,7 @@ export const WithContextHook: Story = {
             } = useMultiStepContext()
 
             return (
-                <div className="p-6 bg-blue-50 rounded-lg">
+                <div className="p-6 bg-blue-50 rounded-lg dark:bg-transparent">
                     <h3 className="font-semibold mb-4">Custom Controls Using Context</h3>
                     <div className="space-y-2 text-sm mb-4">
                         <p>Active Step: {activeStep + 1} of {totalSteps}</p>
@@ -1040,14 +1040,14 @@ export const CheckoutFlow: Story = {
 
                     <MultiStepPanels>
                         <MultiStepPanel step={0}>
-                            <div className="p-6 bg-gray-50 rounded-lg">
+                            <div className="p-6 bg-gray-50 rounded-lg dark:bg-transparent">
                                 <h3 className="text-lg font-semibold mb-4">Shopping Cart</h3>
                                 <div className="space-y-3">
-                                    <div className="flex justify-between items-center p-3 bg-white rounded">
+                                    <div className="flex justify-between items-center p-3 bg-white rounded dark:bg-transparent">
                                         <span>Product 1</span>
                                         <span className="font-semibold">$29.99</span>
                                     </div>
-                                    <div className="flex justify-between items-center p-3 bg-white rounded">
+                                    <div className="flex justify-between items-center p-3 bg-white rounded dark:bg-transparent">
                                         <span>Product 2</span>
                                         <span className="font-semibold">$49.99</span>
                                     </div>
@@ -1060,29 +1060,29 @@ export const CheckoutFlow: Story = {
                         </MultiStepPanel>
 
                         <MultiStepPanel step={1}>
-                            <div className="p-6 bg-gray-50 rounded-lg">
+                            <div className="p-6 bg-gray-50 rounded-lg dark:bg-transparent">
                                 <h3 className="text-lg font-semibold mb-4">Shipping Address</h3>
                                 <div className="space-y-3">
                                     <input
                                         type="text"
                                         placeholder="Full Name"
-                                        className="w-full px-4 py-2 border rounded-md bg-white"
+                                        className="w-full px-4 py-2 border rounded-md bg-white dark:bg-transparent"
                                     />
                                     <input
                                         type="text"
                                         placeholder="Address Line 1"
-                                        className="w-full px-4 py-2 border rounded-md bg-white"
+                                        className="w-full px-4 py-2 border rounded-md bg-white dark:bg-transparent"
                                     />
                                     <div className="grid grid-cols-2 gap-3">
                                         <input
                                             type="text"
                                             placeholder="City"
-                                            className="px-4 py-2 border rounded-md bg-white"
+                                            className="px-4 py-2 border rounded-md bg-white dark:bg-transparent"
                                         />
                                         <input
                                             type="text"
                                             placeholder="ZIP"
-                                            className="px-4 py-2 border rounded-md bg-white"
+                                            className="px-4 py-2 border rounded-md bg-white dark:bg-transparent"
                                         />
                                     </div>
                                 </div>
@@ -1090,24 +1090,24 @@ export const CheckoutFlow: Story = {
                         </MultiStepPanel>
 
                         <MultiStepPanel step={2}>
-                            <div className="p-6 bg-gray-50 rounded-lg">
+                            <div className="p-6 bg-gray-50 rounded-lg dark:bg-transparent">
                                 <h3 className="text-lg font-semibold mb-4">Payment Information</h3>
                                 <div className="space-y-3">
                                     <input
                                         type="text"
                                         placeholder="Card Number"
-                                        className="w-full px-4 py-2 border rounded-md bg-white"
+                                        className="w-full px-4 py-2 border rounded-md bg-white dark:bg-transparent"
                                     />
                                     <div className="grid grid-cols-2 gap-3">
                                         <input
                                             type="text"
                                             placeholder="MM/YY"
-                                            className="px-4 py-2 border rounded-md bg-white"
+                                            className="px-4 py-2 border rounded-md bg-white dark:bg-transparent"
                                         />
                                         <input
                                             type="text"
                                             placeholder="CVV"
-                                            className="px-4 py-2 border rounded-md bg-white"
+                                            className="px-4 py-2 border rounded-md bg-white dark:bg-transparent"
                                         />
                                     </div>
                                 </div>
@@ -1115,7 +1115,7 @@ export const CheckoutFlow: Story = {
                         </MultiStepPanel>
 
                         <MultiStepPanel step={3}>
-                            <div className="p-6 bg-green-50 rounded-lg text-center">
+                            <div className="p-6 bg-green-50 rounded-lg text-center dark:bg-transparent">
                                 <CheckCircle className="w-16 h-16 mx-auto text-green-600 mb-4"/>
                                 <h3 className="text-xl font-bold text-green-900 mb-2">
                                     Order Confirmed!
@@ -1146,7 +1146,7 @@ export const BackwardNavigation: Story = {
 
         return (
             <div className="w-full max-w-3xl">
-                <div className="mb-6 p-4 bg-blue-50 rounded-lg">
+                <div className="mb-6 p-4 bg-blue-50 rounded-lg dark:bg-transparent">
                     <h3 className="font-semibold mb-2">🔧 Bug Fix Test: Backward Navigation</h3>
                     <p className="text-sm text-muted-foreground">
                         1. Click "Next" to complete steps and move forward<br/>
@@ -1169,7 +1169,7 @@ export const BackwardNavigation: Story = {
 
                     <MultiStepPanels>
                         <MultiStepPanel step={0}>
-                            <div className="p-6 bg-gray-50 dark:bg-gray-900 rounded-lg">
+                            <div className="p-6 bg-gray-50 dark:bg-transparent rounded-lg">
                                 <h3 className="text-xl font-semibold mb-4">Step 1: Account Setup</h3>
                                 <p className="text-muted-foreground mb-4">
                                     Current Step: {activeStep + 1}
@@ -1190,7 +1190,7 @@ export const BackwardNavigation: Story = {
                         </MultiStepPanel>
 
                         <MultiStepPanel step={1}>
-                            <div className="p-6 bg-gray-50 dark:bg-gray-900 rounded-lg">
+                            <div className="p-6 bg-gray-50 rounded-lg dark:bg-transparent">
                                 <h3 className="text-xl font-semibold mb-4">Step 2: Personal Information</h3>
                                 <p className="text-muted-foreground mb-4">
                                     Current Step: {activeStep + 1}
@@ -1211,7 +1211,7 @@ export const BackwardNavigation: Story = {
                         </MultiStepPanel>
 
                         <MultiStepPanel step={2}>
-                            <div className="p-6 bg-gray-50 dark:bg-gray-900 rounded-lg">
+                            <div className="p-6 bg-gray-50 rounded-lg dark:bg-transparent">
                                 <h3 className="text-xl font-semibold mb-4">Step 3: Verify Your Email</h3>
                                 <p className="text-muted-foreground mb-4">
                                     Current Step: {activeStep + 1}
@@ -1223,7 +1223,7 @@ export const BackwardNavigation: Story = {
                         </MultiStepPanel>
 
                         <MultiStepPanel step={3}>
-                            <div className="p-6 bg-green-50 dark:bg-green-950 rounded-lg text-center">
+                            <div className="p-6 bg-green-50  rounded-lg text-center dark:bg-transparent">
                                 <CheckCircle className="w-16 h-16 mx-auto text-green-600 dark:text-green-400 mb-4"/>
                                 <h3 className="text-xl font-semibold mb-2">All Done!</h3>
                                 <p className="text-muted-foreground">
@@ -1236,7 +1236,7 @@ export const BackwardNavigation: Story = {
                     <MultiStepFooter/>
                 </MultiStepRoot>
 
-                <div className="mt-6 p-4 bg-gray-100 rounded-lg">
+                <div className="mt-6 p-4 bg-gray-100 rounded-lg dark:bg-transparent">
                     <h4 className="text-sm font-semibold mb-2">Debug Info:</h4>
                     <p className="text-xs text-muted-foreground">
                         Active Step: {activeStep + 1} / 4
@@ -1258,12 +1258,12 @@ export const RouterIntegration: Story = {
 
         return (
             <div className="w-full max-w-3xl">
-                <div className="mb-6 p-4 bg-purple-50 rounded-lg">
+                <div className="mb-6 p-4 bg-purple-50 rounded-lg dark:bg-transparent">
                     <h3 className="font-semibold mb-2">🚀 Next.js Router Integration</h3>
                     <p className="text-sm text-muted-foreground mb-3">
                         Each step corresponds to a different route. Navigation updates the URL.
                     </p>
-                    <div className="flex items-center gap-2 text-xs font-mono bg-white p-2 rounded border">
+                    <div className="flex items-center gap-2 text-xs font-mono bg-white p-2 rounded border dark:bg-transparent">
                         <span className="text-muted-foreground">Current Route:</span>
                         <span className="font-bold text-primary">{currentRoute}</span>
                     </div>
@@ -1291,7 +1291,7 @@ export const RouterIntegration: Story = {
 
                     <MultiStepPanels>
                         <MultiStepPanel step={0}>
-                            <div className="p-6 bg-gray-50 rounded-lg">
+                            <div className="p-6 bg-gray-50 rounded-lg dark:bg-transparent">
                                 <h3 className="text-xl font-semibold mb-2">Account Setup</h3>
                                 <p className="text-sm text-muted-foreground mb-4">Route: /account</p>
                                 <div className="space-y-3">
@@ -1310,7 +1310,7 @@ export const RouterIntegration: Story = {
                         </MultiStepPanel>
 
                         <MultiStepPanel step={1}>
-                            <div className="p-6 bg-gray-50 rounded-lg">
+                            <div className="p-6 bg-gray-50 rounded-lg dark:bg-transparent">
                                 <h3 className="text-xl font-semibold mb-2">Profile Information</h3>
                                 <p className="text-sm text-muted-foreground mb-4">Route: /profile</p>
                                 <div className="space-y-3">
@@ -1329,7 +1329,7 @@ export const RouterIntegration: Story = {
                         </MultiStepPanel>
 
                         <MultiStepPanel step={2}>
-                            <div className="p-6 bg-gray-50 rounded-lg">
+                            <div className="p-6 bg-gray-50 rounded-lg dark:bg-transparent">
                                 <h3 className="text-xl font-semibold mb-2">Email Verification</h3>
                                 <p className="text-sm text-muted-foreground mb-4">Route: /verification</p>
                                 <p className="text-muted-foreground">
@@ -1339,7 +1339,7 @@ export const RouterIntegration: Story = {
                         </MultiStepPanel>
 
                         <MultiStepPanel step={3}>
-                            <div className="p-6 bg-green-50 rounded-lg text-center">
+                            <div className="p-6 bg-green-50 rounded-lg text-center dark:bg-transparent">
                                 <CheckCircle className="w-16 h-16 mx-auto text-green-600 mb-4"/>
                                 <h3 className="text-xl font-semibold mb-2">Registration Complete!</h3>
                                 <p className="text-sm text-muted-foreground mb-4">Route: /complete</p>
@@ -1354,9 +1354,9 @@ export const RouterIntegration: Story = {
                 </MultiStepRouter>
 
                 <div className="mt-6 space-y-3">
-                    <div className="p-4 bg-gray-100 rounded-lg">
+                    <div className="p-4 bg-gray-100 rounded-lg dark:bg-transparent">
                         <h4 className="text-sm font-semibold mb-2">How to use with Next.js App Router:</h4>
-                        <pre className="text-xs bg-white p-3 rounded border overflow-x-auto">
+                        <pre className="text-xs bg-white p-3 rounded border overflow-x-auto dark:bg-transparent">
 {`import { useRouter, usePathname } from "next/navigation"
 import { MultiStepRouter } from "@c4/reactui"
 
@@ -1379,7 +1379,7 @@ export default function OnboardingLayout() {
             </pre>
                     </div>
 
-                    <div className="p-4 bg-gray-100 rounded-lg">
+                    <div className="p-4 bg-gray-100 rounded-lg dark:bg-transparent">
                         <h4 className="text-sm font-semibold mb-2">Quick Test:</h4>
                         <div className="flex flex-wrap gap-2">
                             {routes.map((route, index) => (
