@@ -211,7 +211,7 @@ export const SignatureToolbar = React.forwardRef<HTMLDivElement, SignatureToolba
       <div
         ref={ref}
         className={cn(
-          "flex flex-wrap items-center justify-between gap-2 border-t border-border",
+          "flex flex-wrap items-center justify-between gap-3 border-t border-border",
           mode === "draw" ? "px-4 py-3" : "p-0 h-0 overflow-hidden border-t-0",
           containerClassName,
           className
@@ -230,7 +230,11 @@ export const SignatureToolbar = React.forwardRef<HTMLDivElement, SignatureToolba
                     onValueChange={handleStrokeWidthChange}
                     disabled={disabled}
                   >
-                    <SelectTrigger className="bg-white cursor-pointer px-2.5 py-0.5" aria-label="Select stroke width" style={{height: 32}}>
+                    <SelectTrigger 
+                      className="bg-white  cursor-pointer px-2.5 py-0.5 hover:bg-white dark:hover:bg-card hover:text-foreground" 
+                      aria-label="Select stroke width" 
+                      style={{height: 32}}
+                    >
                       <SelectValue>
                         Size
                       </SelectValue>
@@ -254,7 +258,7 @@ export const SignatureToolbar = React.forwardRef<HTMLDivElement, SignatureToolba
                       variant={buttonVariant}
                       size={buttonSize}
                       disabled={disabled}
-                      className={cn("gap-2 px-0.5 py-2.5 rounded-md cursor-pointer", buttonClassName)}
+                      className={cn("gap-2 px-2.5 py-2.5 rounded-md cursor-pointer hover:bg-background hover:text-foreground", buttonClassName)}
                       aria-label="Select color"
                     >
                       Color
@@ -290,7 +294,7 @@ export const SignatureToolbar = React.forwardRef<HTMLDivElement, SignatureToolba
                               disabled={disabled}
                               aria-label={`Select color ${color}`}
                               className={cn(
-                                "w-full h-8 p-0 cursor-pointer",
+                                "w-full h-8 p-0 cursor-pointer hover:opacity-90",
                                 strokeColor === color && "ring-2 ring-primary ring-offset-1"
                               )}
                               style={{ backgroundColor: color }}
