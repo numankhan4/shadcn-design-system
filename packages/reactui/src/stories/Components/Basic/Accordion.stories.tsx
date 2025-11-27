@@ -24,7 +24,7 @@ const meta: Meta<typeof Accordion> = {
   title: 'Components/Basic/Accordion',
   component: Accordion,
   parameters: {
-    layout: 'centered',
+    layout: 'padded',
     docs: {
       description: {
         component: 'A flexible accordion component for displaying collapsible content sections.',
@@ -512,50 +512,6 @@ const AccordionNonCollapsibleComponent = () => (
   </Accordion>
 );
 
-export const NonCollapsibleAccordion: Story = {
-  render: () => <AccordionNonCollapsibleComponent />,
-  parameters: {
-    docs: {
-      description: {
-        story: 'Non-collapsible ensures at least one item remains open at all times.',
-      },
-      source: {
-        code: `import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '../../../components/ui/accordion';
-import { SettingsIcon, UsersIcon } from "@c4/shad-icons";
-
-function NonCollapsibleAccordionDemo() {
-  return (
-    <Accordion type="single" collapsible={false} className="w-full max-w-md">
-      <AccordionItem value="item-1">
-        <AccordionTrigger>
-          <div className="flex items-center gap-3">
-            <SettingsIcon className="h-4 w-4 text-gray-600" />
-            <span>Getting Started</span>
-          </div>
-        </AccordionTrigger>
-        <AccordionContent>
-          Welcome to our platform! This guide will help you get up and running in just a few minutes.
-        </AccordionContent>
-      </AccordionItem>
-      <AccordionItem value="item-2">
-        <AccordionTrigger>
-          <div className="flex items-center gap-3">
-            <UsersIcon className="h-4 w-4 text-gray-600" />
-            <span>Configuration</span>
-          </div>
-        </AccordionTrigger>
-        <AccordionContent>
-          Learn how to configure your account settings, preferences, and integration options.
-        </AccordionContent>
-      </AccordionItem>
-    </Accordion>
-  );
-}`,
-      },
-    },
-  },
-  tags: ['edge-cases'],
-};
 
 // Disabled accordion component
 const AccordionDisabledComponent = () => (
