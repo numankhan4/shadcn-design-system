@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { AlertTriangleIcon, ArrowLeftIcon, ArrowRightIcon, AudioLinesIcon, BotIcon, CheckIcon, ChevronDownIcon, CopyIcon, MoreHorizontalIcon, PlusIcon, SearchIcon, ShareIcon, TrashIcon, UserRoundXIcon, VolumeOffIcon } from "@c4/shad-icons";
+import { AlertTriangleIcon, ArrowLeftIcon, ArrowRightIcon, AudioLinesIcon, BotIcon, BoxIcon, CheckIcon, ChevronDownIcon, CopyIcon, CropIcon, DownloadIcon, Edit2Icon, EllipsisIcon, ExternalLinkIcon, FilesIcon, HeartIcon, LassoIcon, MoreHorizontalIcon, MousePointerClickIcon, NotebookTextIcon, PlusIcon, SearchIcon, SettingsIcon, ShareIcon, SquareIcon, TrashIcon, UserRoundXIcon, VolumeOffIcon, ZoomInIcon, ZoomOutIcon } from "@c4/shad-icons";
 import * as React from "react";
 
 import { Button } from '../../../components/ui/Button';
@@ -388,4 +388,415 @@ export const WithPopover: Story = {
       </Popover>
     </ButtonGroup>
   ),
+};
+
+/**
+ * Shadcn Studio-inspired button group variants showcasing different styles and use cases. 
+ * These variants demonstrate split buttons, icon combinations, zoom controls, and navigation patterns.
+ */
+export const OtherVariations: Story = {
+  render: () => {
+    // Variant 2: Like state
+    const [likes, setLikes] = React.useState(45);
+    const [isLiked, setIsLiked] = React.useState(false);
+
+    const handleLike = () => {
+      if (isLiked) {
+        setLikes(likes - 1);
+      } else {
+        setLikes(likes + 1);
+      }
+      setIsLiked(!isLiked);
+    };
+
+    // Variant 6: Zoom controls
+    const [zoom, setZoom] = React.useState(95);
+    const [zoomStep, setZoomStep] = React.useState(5);
+
+    const handleZoomIn = () => setZoom(Math.min(200, zoom + zoomStep));
+    const handleZoomOut = () => setZoom(Math.max(10, zoom - zoomStep));
+
+    return (
+      <div className="flex flex-col items-center gap-12">
+        {/* Variant 1: Split Button with Counter */}
+        <div className="flex flex-col items-center gap-4">
+          <h3 className="text-sm font-medium text-muted-foreground">Variant 1: Split Button with Counter</h3>
+          <ButtonGroup>
+            <Button variant="outline" className="gap-2">
+              <DownloadIcon className="size-4" />
+              Download
+            </Button>
+            <ButtonGroupSeparator />
+            {/* Non-interactive count cell using default border color (--border) */}
+            <div className="flex h-9 items-center px-3 text-sm font-mono border border-l bg-background rounded-r-md select-none">
+              15k
+            </div>
+          </ButtonGroup>
+        </div>
+
+        {/* Variant 2: Like Button with Counter */}
+        <div className="flex flex-col items-center gap-4">
+          <h3 className="text-sm font-medium text-muted-foreground">Variant 2: Like Button with Counter</h3>
+          <ButtonGroup>
+            <Button 
+              variant="outline" 
+              className="gap-2"
+              onClick={handleLike}
+              aria-pressed={isLiked}
+            >
+              {isLiked ? (
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="#ef4444" stroke="#ef4444" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" className="size-4"><path d="M12.62 20.81C12.28 20.93 11.72 20.93 11.38 20.81C8.48 19.82 2 15.69 2 8.69C2 5.6 4.49 3.1 7.56 3.1C9.38 3.1 10.99 3.98 12 5.34C13.01 3.98 14.63 3.1 16.44 3.1C19.51 3.1 22 5.6 22 8.69C22 15.69 15.52 19.82 12.62 20.81Z"></path></svg>
+              ) : (
+                <HeartIcon className="size-4" />
+              )}
+              Like
+            </Button>
+            <ButtonGroupSeparator />
+            <div className="flex h-9 items-center px-3 text-sm font-mono border border-l bg-background rounded-r-md select-none" aria-label="likes count">
+              {likes}
+            </div>
+          </ButtonGroup>
+        </div>
+
+        {/* Variant 3: Icon-only Toolbar */}
+        <div className="flex flex-col items-center gap-4">
+          <h3 className="text-sm font-medium text-muted-foreground">Variant 3: Icon-only Toolbar</h3>
+          <TooltipProvider>
+            <ButtonGroup>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button variant="outline" size="icon">
+                    <MousePointerClickIcon className="size-4" />
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent>Select</TooltipContent>
+              </Tooltip>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button variant="outline" size="icon">
+                    <SquareIcon className="size-4" />
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent>Square</TooltipContent>
+              </Tooltip>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button variant="outline" size="icon">
+                    <LassoIcon className="size-4" />
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent>Lasso</TooltipContent>
+              </Tooltip>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button variant="outline" size="icon">
+                    <CropIcon className="size-4" />
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent>Crop</TooltipContent>
+              </Tooltip>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button variant="outline" size="icon">
+                    <FilesIcon className="size-4" />
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent>Duplicate</TooltipContent>
+              </Tooltip>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button variant="outline" size="icon">
+                    <EllipsisIcon className="size-4" />
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent>More</TooltipContent>
+              </Tooltip>
+            </ButtonGroup>
+          </TooltipProvider>
+        </div>
+
+        {/* Variant 6: Zoom Controls */}
+        <div className="flex flex-col items-center gap-6">
+          <h3 className="text-sm font-medium text-muted-foreground">Variant 6: Zoom Controls</h3>
+          <div className="flex flex-col items-center gap-3">
+            <div className="flex items-center gap-2 text-sm text-muted-foreground">
+              <label htmlFor="zoom-step" className="text-xs">Step:</label>
+              <Input 
+                id="zoom-step"
+                type="number" 
+                min="1" 
+                max="25" 
+                value={zoomStep} 
+                onChange={(e) => setZoomStep(Number(e.target.value))}
+                className="w-16 h-8 text-center text-xs"
+              />
+              <span className="text-xs">%</span>
+            </div>
+            <ButtonGroup>
+              <Button variant="outline" size="icon" onClick={handleZoomOut} aria-label="Zoom Out">
+                <ZoomOutIcon className="size-4" />
+              </Button>
+              <Button variant="outline" className="min-w-[4rem] font-mono text-sm">
+                {zoom}%
+              </Button>
+              <Button variant="outline" size="icon" onClick={handleZoomIn} aria-label="Zoom In">
+                <ZoomInIcon className="size-4" />
+              </Button>
+            </ButtonGroup>
+          </div>
+        </div>
+
+        {/* Variant 8: Split Button with External Link */}
+        <div className="flex flex-col items-center gap-4">
+          <h3 className="text-sm font-medium text-muted-foreground">Variant 8: Split Button with External Link</h3>
+          <ButtonGroup>
+            <Button 
+              variant="outline" 
+              className="gap-2 -mr-1"
+              onClick={() => {
+                // User can customize this function
+                console.log('Live preview clicked');
+                // Example: window.open('/preview', '_blank');
+              }}
+            >
+              Live preview
+            </Button>
+            <ButtonGroupSeparator />
+            <Button 
+              variant="outline" 
+              size="icon" 
+              aria-label="Open in new tab"
+              onClick={() => {
+                // User can customize this link
+                window.open('https://example.com', '_blank');
+              }}
+            >
+              <ExternalLinkIcon className="size-4" />
+            </Button>
+          </ButtonGroup>
+        </div>
+
+        {/* Variant 9: Action Group */}
+        <div className="flex flex-col items-center gap-4">
+          <h3 className="text-sm font-medium text-muted-foreground">Variant 9: Action Group</h3>
+          <ButtonGroup>
+            <Button variant="outline" className="gap-2">
+              <Edit2Icon className="size-4" />
+              Edit
+            </Button>
+            <Button variant="outline" className="gap-2">
+              <FilesIcon className="size-4" />
+              Duplicate
+            </Button>
+            <Button variant="outline" className="gap-2">
+              <TrashIcon className="size-4" />
+              Delete
+            </Button>
+          </ButtonGroup>
+        </div>
+
+        {/* Variant 12: Navigation with Icons (No borders, hover effect) */}
+        <div className="flex flex-col items-center gap-4">
+          <h3 className="text-sm font-medium text-muted-foreground">Variant 12: Navigation with Icons</h3>
+          <ButtonGroup>
+            <Button 
+              variant="ghost" 
+              className="gap-2"
+            >
+              <SettingsIcon className="size-4" />
+              Settings
+            </Button>
+            <Button 
+              variant="ghost" 
+              className="gap-2"
+            >
+              <BoxIcon className="size-4" />
+              Dashboard
+            </Button>
+            <Button 
+              variant="ghost" 
+              className="gap-2"
+            >
+              <NotebookTextIcon className="size-4" />
+              Analytics
+            </Button>
+          </ButtonGroup>
+        </div>
+      </div>
+    );
+  },
+  parameters: {
+    docs: {
+      description: {
+        story: `A comprehensive showcase of button group variants inspired by shadcn/studio. These patterns include:
+
+- **Variant 1**: Split button with download action and static counter display (using div with border styling)
+- **Variant 2**: Interactive like button with counter that increments/decrements on click, with filled heart icon when liked
+- **Variant 3**: Icon-only toolbar with tooltips for editing tools (select, square, lasso, crop, duplicate, more)
+- **Variant 6**: Interactive zoom controls with configurable step size and percentage display
+- **Variant 8**: Live preview button with customizable onClick handlers for both main action and external link
+- **Variant 9**: Action group with edit, duplicate, and delete operations
+- **Variant 12**: Navigation group with ghost buttons (no borders/background, visible only on hover)
+
+Each variant demonstrates different use cases and interactive patterns. Variants 2, 6, and 8 include state management and customizable callbacks for real-world usage.`
+      },
+      source: {
+        code: `// Variant 1: Split Button with Counter (separator + non-interactive count cell)
+const [downloads] = React.useState(15000);
+
+<ButtonGroup>
+  <Button variant="outline" className="gap-2">
+    <DownloadIcon className="size-4" />
+    Download
+  </Button>
+  <ButtonGroupSeparator />
+  <div className="flex h-9 items-center px-3 text-sm font-mono border border-l bg-background rounded-r-md select-none">
+    {downloads >= 1000 ? \`\${(downloads/1000).toFixed(0)}k\` : downloads}
+  </div>
+</ButtonGroup>
+
+// Variant 2: Like Button with Interactive Counter (separator + non-interactive count cell)
+const [likes, setLikes] = React.useState(45);
+const [isLiked, setIsLiked] = React.useState(false);
+
+const handleLike = () => {
+  if (isLiked) {
+    setLikes(likes - 1);
+  } else {
+    setLikes(likes + 1);
+  }
+  setIsLiked(!isLiked);
+};
+
+<ButtonGroup>
+  <Button variant="outline" className="gap-2" onClick={handleLike} aria-pressed={isLiked}>
+    {isLiked ? (
+      <svg className="size-4" viewBox="0 0 24 24" fill="#ef4444" stroke="#ef4444" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12.62 20.81C12.28 20.93 11.72 20.93 11.38 20.81C8.48 19.82 2 15.69 2 8.69C2 5.6 4.49 3.1 7.56 3.1C9.38 3.1 10.99 3.98 12 5.34C13.01 3.98 14.63 3.1 16.44 3.1C19.51 3.1 22 5.6 22 8.69C22 15.69 15.52 19.82 12.62 20.81Z" />
+      </svg>
+    ) : (
+      <HeartIcon className="size-4" />
+    )}
+    Like
+  </Button>
+  <ButtonGroupSeparator />
+  <div className="flex h-9 items-center px-3 text-sm font-mono border border-l bg-background rounded-r-md select-none" aria-label="likes count">
+    {likes}
+  </div>
+</ButtonGroup>
+
+// Variant 3: Icon-only Toolbar with Tooltips
+<TooltipProvider>
+  <ButtonGroup>
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <Button variant="outline" size="icon">
+          <MousePointerClickIcon className="size-4" />
+        </Button>
+      </TooltipTrigger>
+      <TooltipContent>Select</TooltipContent>
+    </Tooltip>
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <Button variant="outline" size="icon">
+          <SquareIcon className="size-4" />
+        </Button>
+      </TooltipTrigger>
+      <TooltipContent>Square</TooltipContent>
+    </Tooltip>
+    {/* Add more tooltip-wrapped buttons as needed */}
+  </ButtonGroup>
+</TooltipProvider>
+
+// Variant 6: Zoom Controls with Configurable Step
+const [zoom, setZoom] = React.useState(95);
+const [zoomStep, setZoomStep] = React.useState(5);
+
+const handleZoomIn = () => setZoom(Math.min(200, zoom + zoomStep));
+const handleZoomOut = () => setZoom(Math.max(10, zoom - zoomStep));
+
+<div className="flex flex-col items-center gap-3">
+  <div className="flex items-center gap-2 text-sm">
+    <label htmlFor="zoom-step">Step:</label>
+    <Input 
+      id="zoom-step"
+      type="number" 
+      value={zoomStep} 
+      onChange={(e) => setZoomStep(Number(e.target.value))}
+      className="w-16 h-8 text-xs"
+    />
+    <span>%</span>
+  </div>
+  <ButtonGroup>
+    <Button variant="outline" size="icon" onClick={handleZoomOut}>
+      <ZoomOutIcon className="size-4" />
+    </Button>
+    <Button variant="outline" className="min-w-[4rem] font-mono text-sm">
+      {zoom}%
+    </Button>
+    <Button variant="outline" size="icon" onClick={handleZoomIn}>
+      <ZoomInIcon className="size-4" />
+    </Button>
+  </ButtonGroup>
+</div>
+
+// Variant 8: Split Button with Customizable Actions
+<ButtonGroup>
+  <Button 
+    variant="outline" 
+    onClick={() => {
+      // Customize main action here
+      console.log('Live preview clicked');
+    }}
+  >
+    Live preview
+  </Button>
+  <ButtonGroupSeparator />
+  <Button 
+    variant="outline" 
+    size="icon" 
+    onClick={() => {
+      // Customize external link here
+      window.open('https://example.com', '_blank');
+    }}
+  >
+    <ExternalLinkIcon className="size-4" />
+  </Button>
+</ButtonGroup>
+
+// Variant 9: Action Group
+<ButtonGroup>
+  <Button variant="outline" className="gap-2">
+    <Edit2Icon className="size-4" />
+    Edit
+  </Button>
+  <Button variant="outline" className="gap-2">
+    <FilesIcon className="size-4" />
+    Duplicate
+  </Button>
+  <Button variant="outline" className="gap-2">
+    <TrashIcon className="size-4" />
+    Delete
+  </Button>
+</ButtonGroup>
+
+// Variant 12: Navigation (Ghost buttons - no borders, hover effect only)
+<ButtonGroup>
+  <Button variant="ghost" className="gap-2">
+    <SettingsIcon className="size-4" />
+    Settings
+  </Button>
+  <Button variant="ghost" className="gap-2">
+    <BoxIcon className="size-4" />
+    Dashboard
+  </Button>
+  <Button variant="ghost" className="gap-2">
+    <NotebookTextIcon className="size-4" />
+    Analytics
+  </Button>
+</ButtonGroup>`,
+        type: 'code'
+      }
+    }
+  }
 };
