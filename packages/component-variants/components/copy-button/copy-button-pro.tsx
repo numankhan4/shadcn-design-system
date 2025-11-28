@@ -31,6 +31,83 @@ const gapVariants = {
   lg: "gap-3",
 } as const;
 
+// ============================================
+// REUSABLE COPY HOOK - Can be used anywhere
+// ============================================
+export interface UseCopyToClipboardOptions {
+  /** Duration to show "copied" state in milliseconds */
+  copiedDuration?: number;
+  /** Callback when copy succeeds */
+  onCopySuccess?: () => void;
+  /** Callback when copy fails */
+  onCopyError?: (error: Error) => void;
+}
+
+export interface UseCopyToClipboardReturn {
+  /** Whether the text was recently copied */
+  copied: boolean;
+  /** Function to copy text to clipboard */
+  copyToClipboard: (text: string) => Promise<void>;
+  /** Reset the copied state manually */
+  resetCopied: () => void;
+}
+
+export function useCopyToClipboard(
+  options: UseCopyToClipboardOptions = {}
+): UseCopyToClipboardReturn {
+  const { 
+    copiedDuration = 2000, 
+    onCopySuccess, 
+    onCopyError 
+  } = options;
+
+  const [copied, setCopied] = React.useState(false);
+  const timeoutRef = React.useRef<NodeJS.Timeout | null>(null);
+
+  const copyToClipboard = React.useCallback(async (text: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+      onCopySuccess?.();
+      
+      // Clear any existing timeout
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current);
+      }
+      
+      // Set new timeout
+      timeoutRef.current = setTimeout(() => {
+        setCopied(false);
+      }, copiedDuration);
+    } catch (error) {
+      onCopyError?.(error as Error);
+      console.error('Failed to copy text:', error);
+      throw error;
+    }
+  }, [copiedDuration, onCopySuccess, onCopyError]);
+
+  const resetCopied = React.useCallback(() => {
+    if (timeoutRef.current) {
+      clearTimeout(timeoutRef.current);
+    }
+    setCopied(false);
+  }, []);
+
+  // Cleanup on unmount
+  React.useEffect(() => {
+    return () => {
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current);
+      }
+    };
+  }, []);
+
+  return { copied, copyToClipboard, resetCopied };
+}
+
+// ============================================
+// COPY BUTTON COMPONENT
+// ============================================
 export interface CopyButtonProProps 
   extends Omit<React.ComponentPropsWithoutRef<typeof Button>, 'size'> {
   /** Text to copy to clipboard */
@@ -61,99 +138,88 @@ export interface CopyButtonProProps
   className?: string;
 }
 
-export const CopyButtonPro = React.forwardRef<
-  React.ComponentRef<typeof Button>,
-  CopyButtonProProps
->((props, ref) => {
-  const { 
-    textToCopy,
-    label = 'Copy',
-    copiedLabel = 'Copied',
-    size = 'md',
-    variant = 'secondary',
-    iconPosition = 'end',
-    gap,
-    iconColor,
-    textColor,
-    copiedDuration = 2000,
-    onCopySuccess,
-    onCopyError,
-    className,
-    onClick,
-    ...restProps 
-  } = props;
+export const CopyButtonPro = React.forwardRef<HTMLButtonElement, CopyButtonProProps>(
+  function CopyButtonPro(props, ref) {
+    const { 
+      textToCopy,
+      label = 'Copy',
+      copiedLabel = 'Copied',
+      size = 'md',
+      variant = 'secondary',
+      iconPosition = 'end',
+      gap,
+      iconColor,
+      textColor,
+      copiedDuration = 2000,
+      onCopySuccess,
+      onCopyError,
+      className,
+      onClick,
+      ...restProps 
+    } = props;
 
-  const [copied, setCopied] = React.useState(false);
+    const { copied, copyToClipboard } = useCopyToClipboard({
+      copiedDuration,
+      onCopySuccess,
+      onCopyError,
+    });
 
-  const handleCopy = async (e: React.MouseEvent<HTMLButtonElement>) => {
-    e.preventDefault();
+    const handleCopy = async (e: React.MouseEvent<HTMLButtonElement>) => {
+      e.preventDefault();
+      await copyToClipboard(textToCopy);
+      onClick?.(e);
+    };
+
+    const Icon = copied ? Check : Copy;
+    const displayLabel = copied ? copiedLabel : label;
     
-    try {
-      await navigator.clipboard.writeText(textToCopy);
-      setCopied(true);
-      onCopySuccess?.();
-      
-      setTimeout(() => {
-        setCopied(false);
-      }, copiedDuration);
-    } catch (error) {
-      onCopyError?.(error as Error);
-      console.error('Failed to copy text:', error);
-    }
+    // Determine gap class (custom gap overrides size default)
+    const gapClass = gap ? gapVariants[gap] : '';
 
-    onClick?.(e);
-  };
-
-  const Icon = copied ? Check : Copy;
-  const displayLabel = copied ? copiedLabel : label;
-  
-  // Determine gap class (custom gap overrides size default)
-  const gapClass = gap ? gapVariants[gap] : '';
-
-  return (
-    <Button
-      ref={ref}
-      type="button"
-      variant={variant}
-      onClick={handleCopy}
-      className={cn(
-        'inline-flex items-center justify-center',
-        sizeVariants[size],
-        gapClass,
-        className
-      )}
-      aria-label={copied ? copiedLabel : `${label} to clipboard`}
-      {...restProps}
-    >
-      {iconPosition === 'start' && (
-        <Icon 
-          className={cn(
-            iconSizeVariants[size],
-            iconColor
-          )}
-          style={iconColor && !iconColor.startsWith('text-') ? { color: iconColor } : undefined}
-        />
-      )}
-      
-      <span 
-        className={cn(textColor)}
-        style={textColor && !textColor.startsWith('text-') ? { color: textColor } : undefined}
+    return (
+      <Button
+        ref={ref}
+        type="button"
+        variant={variant}
+        onClick={handleCopy}
+        className={cn(
+          'inline-flex items-center justify-center',
+          sizeVariants[size],
+          gapClass,
+          className
+        )}
+        aria-label={copied ? copiedLabel : `${label} to clipboard`}
+        {...restProps}
       >
-        {displayLabel}
-      </span>
-      
-      {iconPosition === 'end' && (
-        <Icon 
-          className={cn(
-            iconSizeVariants[size],
-            iconColor
-          )}
-          style={iconColor && !iconColor.startsWith('text-') ? { color: iconColor } : undefined}
-        />
-      )}
-    </Button>
-  );
-});
+        {iconPosition === 'start' && (
+          <Icon 
+            className={cn(
+              iconSizeVariants[size],
+              iconColor
+            )}
+            style={iconColor && !iconColor.startsWith('text-') ? { color: iconColor } : undefined}
+          />
+        )}
+        
+        <span 
+          className={cn(textColor)}
+          style={textColor && !textColor.startsWith('text-') ? { color: textColor } : undefined}
+        >
+          {displayLabel}
+        </span>
+        
+        {iconPosition === 'end' && (
+          <Icon 
+            className={cn(
+              iconSizeVariants[size],
+              iconColor
+            )}
+            style={iconColor && !iconColor.startsWith('text-') ? { color: iconColor } : undefined}
+          />
+        )}
+      </Button>
+    );
+  }
+);
 
 CopyButtonPro.displayName = 'CopyButtonPro';
-
