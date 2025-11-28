@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { CopyButtonPro } from '../../../../components/variants/copy-button/copy-button-pro';
+import { CopyButtonPro, useCopyToClipboard } from '../../../../components/variants/copy-button/copy-button-pro';
+import { useState } from 'react';
+import { Button } from '@c4/reactui';
 
 const meta: Meta<typeof CopyButtonPro> = {
   title: 'Variants/CopyButtonPro',
@@ -146,23 +148,23 @@ export const AllVariants: Story = {
         <div>Custom icon and text colors.</div>
         <div className="flex flex-wrap gap-4">
           <CopyButtonPro
-          textToCopy="Blue theme"
-          iconColor="text-blue-500"
-          textColor="text-blue-700"
-          variant="outline"
-        />
-        <CopyButtonPro
-          textToCopy="Green theme"
-          iconColor="text-green-500"
-          textColor="text-green-700"
-          variant="outline"
-        />
-        <CopyButtonPro
-          textToCopy="Purple theme"
-          iconColor="text-purple-500"
-          textColor="text-purple-700"
-          variant="outline"
-        />
+            textToCopy="Blue theme"
+            iconColor="text-blue-500"
+            textColor="text-blue-700"
+            variant="outline"
+          />
+          <CopyButtonPro
+            textToCopy="Green theme"
+            iconColor="text-green-500"
+            textColor="text-green-700"
+            variant="outline"
+          />
+          <CopyButtonPro
+            textToCopy="Purple theme"
+            iconColor="text-purple-500"
+            textColor="text-purple-700"
+            variant="outline"
+          />
         </div>
       </div>
     </div>
@@ -199,20 +201,20 @@ export const MultipleCopyButtons: Story = {
   render: () => (
     <div className="space-y-3">
       <div className="space-y-4 max-w-lg">
-      <p className="text-sm text-muted-foreground">
-        Install the package using:{' '}
-        <code className="bg-muted px-2 py-1 rounded text-sm flex-1">npm install @c4/reactui</code>
-        {' '}
-        <CopyButtonPro
-          textToCopy="npm install @c4/reactui"
-          size="xs"
-          variant="ghost"
-          label=""
-          copiedLabel=""
-          className="inline-flex"
-        />
-      </p>
-    </div>
+        <p className="text-sm text-muted-foreground">
+          Install the package using:{' '}
+          <code className="bg-muted px-2 py-1 rounded text-sm flex-1">npm install @c4/reactui</code>
+          {' '}
+          <CopyButtonPro
+            textToCopy="npm install @c4/reactui"
+            size="xs"
+            variant="ghost"
+            label=""
+            copiedLabel=""
+            className="inline-flex"
+          />
+        </p>
+      </div>
       <div className="flex items-center gap-2">
         <span className="text-sm text-muted-foreground min-w-[100px]">Email:</span>
         <code className="bg-muted px-3 py-1 rounded text-sm flex-1">contact@example.com</code>
@@ -231,4 +233,115 @@ export const MultipleCopyButtons: Story = {
     </div>
   ),
 };
+/**
+ * Code block example with inline copy functionality.
+ * Shows how to integrate copy feature into complex UI patterns.
+ */
+export const CodeBlockWithCopy: Story = {
+  render: () => {
+    const CodeBlock = () => {
+      const { copied, copyToClipboard } = useCopyToClipboard({
+        copiedDuration: 1500,
+      });
+
+      const codeSnippet = `function greet(name: string) {
+  return \`Hello, \${name}!\`;
+}`;
+
+      return (
+        <div className="relative w-96">
+          <p>
+            Code block example with inline copy functionality.
+            Shows how to integrate copy feature hook into complex UI patterns
+          </p>
+
+          <pre className="bg-slate-900 text-slate-50 p-4 rounded-lg overflow-x-auto">
+            <code className="text-sm">{codeSnippet}</code>
+          </pre>
+          <Button
+            onClick={() => copyToClipboard(codeSnippet)}
+            className=""
+          >
+            {copied ? 'Copied!' : 'Copy'}
+          </Button>
+        </div>
+      );
+    };
+
+    return <CodeBlock />;
+  },
+  parameters: {
+    docs: {
+      description: {
+        story: 'A practical example showing a code block with an inline copy button. This pattern is common in documentation and technical content.',
+      },
+    },
+  },
+};
+
+/**
+ * Table row with click-to-copy functionality.
+ * Demonstrates triggering copy from non-button elements.
+ */
+export const TableWithCopyOnClick: Story = {
+  render: () => {
+    const CopyableTable = () => {
+      const { copied, copyToClipboard } = useCopyToClipboard();
+      const [copiedRow, setCopiedRow] = useState<number | null>(null);
+
+      const data = [
+        { id: 1, name: 'API Key', value: 'sk_test_1234567890abcdef' },
+        { id: 2, name: 'Secret Token', value: 'token_9876543210fedcba' },
+        { id: 3, name: 'Webhook URL', value: 'https://api.example.com/webhook' },
+      ];
+
+      const handleRowClick = async (rowId: number, value: string) => {
+        await copyToClipboard(value);
+        setCopiedRow(rowId);
+        setTimeout(() => setCopiedRow(null), 2000);
+      };
+
+      return (
+        <div className="w-full max-w-2xl">
+          <p>Table row with click-to-copy functionality.
+            Demonstrates triggering copy from non-button elements.</p>
+          <table className="w-full border-collapse">
+            <thead>
+              <tr className="border-b">
+                <th className="text-left p-3 font-semibold">Name</th>
+                <th className="text-left p-3 font-semibold">Value</th>
+                <th className="text-center p-3 font-semibold">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {data.map((row) => (
+                <tr
+                  key={row.id}
+                  className="border-b hover:bg-muted/50 cursor-pointer transition-colors"
+                  onClick={() => handleRowClick(row.id, row.value)}
+                >
+                  <td className="p-3">{row.name}</td>
+                  <td className="p-3 font-mono text-sm">{row.value}</td>
+                  <td className="p-3 text-center text-sm text-muted-foreground">
+                    {copiedRow === row.id ? '✓ Copied' : 'Click to copy'}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      );
+    };
+
+    return <CopyableTable />;
+  },
+  parameters: {
+    docs: {
+      description: {
+        story: 'Example of a table where clicking any row copies its value. This shows how the hook enables copy functionality on any clickable element, not just buttons.',
+      },
+    },
+  },
+};
+
 
