@@ -137,7 +137,7 @@ export const FABItem = React.forwardRef<HTMLButtonElement, FABItemProps>(
       "disabled:pointer-events-none disabled:opacity-50",
       sizeClasses[size],
       shapeClasses[shape],
-      variant ? variantClasses[variant] : "bg-background border border-border text-gray-900 hover:bg-primary/90 hover:text-primary-foreground dark:text-primary-foreground",
+      variant ? variantClasses[variant] : "bg-background border border-border text-primary hover:bg-primary/90 hover:text-primary-foreground dark:text-primary-foreground",
       className
     )
 
