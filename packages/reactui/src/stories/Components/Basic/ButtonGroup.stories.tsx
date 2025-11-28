@@ -628,21 +628,25 @@ export const OtherVariations: Story = {
   parameters: {
     docs: {
       description: {
-        story: `A comprehensive showcase of button group variants inspired by shadcn/studio. These patterns include:
+        story: `A comprehensive showcase of button group variants demonstrating different patterns and use cases:
 
-- **Variant 1**: Split button with download action and static counter display (using div with border styling)
-- **Variant 2**: Interactive like button with counter that increments/decrements on click, with filled heart icon when liked
-- **Variant 3**: Icon-only toolbar with tooltips for editing tools (select, square, lasso, crop, duplicate, more)
-- **Variant 6**: Interactive zoom controls with configurable step size and percentage display
-- **Variant 8**: Live preview button with customizable onClick handlers for both main action and external link
-- **Variant 9**: Action group with edit, duplicate, and delete operations
-- **Variant 12**: Navigation group with ghost buttons (no borders/background, visible only on hover)
-
-Each variant demonstrates different use cases and interactive patterns. Variants 2, 6, and 8 include state management and customizable callbacks for real-world usage.`
+- **Variant 1**: Split button with static counter display
+- **Variant 2**: Interactive like button with dynamic counter
+- **Variant 3**: Icon-only toolbar with tooltips
+- **Variant 6**: Zoom controls with configurable step
+- **Variant 8**: Split button with external link action
+- **Variant 9**: Action group with multiple operations
+- **Variant 12**: Navigation with ghost buttons`
       },
       source: {
-        code: `// Variant 1: Split Button with Counter (separator + non-interactive count cell)
-const [downloads] = React.useState(15000);
+        code: `// ============================================
+// Variant 1: Split Button with Counter
+// ============================================
+// Use case: Download button with static counter display
+// Pattern: Button + Separator + Non-interactive counter div
+
+import { Button, ButtonGroup, ButtonGroupSeparator } from '@/components/ui/button';
+import { DownloadIcon } from '@c4/shad-icons';
 
 <ButtonGroup>
   <Button variant="outline" className="gap-2">
@@ -650,28 +654,49 @@ const [downloads] = React.useState(15000);
     Download
   </Button>
   <ButtonGroupSeparator />
+  {/* Non-interactive counter using default border color */}
   <div className="flex h-9 items-center px-3 text-sm font-mono border border-l bg-background rounded-r-md select-none">
-    {downloads >= 1000 ? \`\${(downloads/1000).toFixed(0)}k\` : downloads}
+    15k
   </div>
 </ButtonGroup>
 
-// Variant 2: Like Button with Interactive Counter (separator + non-interactive count cell)
+
+// ============================================
+// Variant 2: Interactive Like Button
+// ============================================
+// Use case: Social engagement button with dynamic counter
+// Pattern: Stateful button with visual feedback
+
+import React from 'react';
+import { Button, ButtonGroup, ButtonGroupSeparator } from '@/components/ui/button';
+import { HeartIcon } from '@c4/shad-icons';
+
 const [likes, setLikes] = React.useState(45);
 const [isLiked, setIsLiked] = React.useState(false);
 
 const handleLike = () => {
-  if (isLiked) {
-    setLikes(likes - 1);
-  } else {
-    setLikes(likes + 1);
-  }
+  setLikes(isLiked ? likes - 1 : likes + 1);
   setIsLiked(!isLiked);
 };
 
 <ButtonGroup>
-  <Button variant="outline" className="gap-2" onClick={handleLike} aria-pressed={isLiked}>
+  <Button 
+    variant="outline" 
+    className="gap-2"
+    onClick={handleLike}
+    aria-pressed={isLiked}
+  >
+    {/* Filled heart SVG when liked, outline icon when not */}
     {isLiked ? (
-      <svg className="size-4" viewBox="0 0 24 24" fill="#ef4444" stroke="#ef4444" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+      <svg 
+        width="24" 
+        height="24" 
+        viewBox="0 0 24 24" 
+        fill="#ef4444" 
+        stroke="#ef4444" 
+        strokeWidth="1.5" 
+        className="size-4"
+      >
         <path d="M12.62 20.81C12.28 20.93 11.72 20.93 11.38 20.81C8.48 19.82 2 15.69 2 8.69C2 5.6 4.49 3.1 7.56 3.1C9.38 3.1 10.99 3.98 12 5.34C13.01 3.98 14.63 3.1 16.44 3.1C19.51 3.1 22 5.6 22 8.69C22 15.69 15.52 19.82 12.62 20.81Z" />
       </svg>
     ) : (
@@ -680,12 +705,25 @@ const handleLike = () => {
     Like
   </Button>
   <ButtonGroupSeparator />
-  <div className="flex h-9 items-center px-3 text-sm font-mono border border-l bg-background rounded-r-md select-none" aria-label="likes count">
+  <div 
+    className="flex h-9 items-center px-3 text-sm font-mono border border-l bg-background rounded-r-md select-none"
+    aria-label="likes count"
+  >
     {likes}
   </div>
 </ButtonGroup>
 
-// Variant 3: Icon-only Toolbar with Tooltips
+
+// ============================================
+// Variant 3: Icon-only Toolbar
+// ============================================
+// Use case: Design tool toolbar with icon buttons
+// Pattern: Tooltip-wrapped icon buttons for better UX
+
+import { Button, ButtonGroup } from '@/components/ui/button';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
+import { MousePointerClickIcon, SquareIcon, LassoIcon, CropIcon, FilesIcon, EllipsisIcon } from '@c4/shad-icons';
+
 <TooltipProvider>
   <ButtonGroup>
     <Tooltip>
@@ -696,6 +734,7 @@ const handleLike = () => {
       </TooltipTrigger>
       <TooltipContent>Select</TooltipContent>
     </Tooltip>
+    
     <Tooltip>
       <TooltipTrigger asChild>
         <Button variant="outline" size="icon">
@@ -704,48 +743,76 @@ const handleLike = () => {
       </TooltipTrigger>
       <TooltipContent>Square</TooltipContent>
     </Tooltip>
-    {/* Add more tooltip-wrapped buttons as needed */}
+    
+    {/* Additional icon buttons with tooltips... */}
   </ButtonGroup>
 </TooltipProvider>
 
-// Variant 6: Zoom Controls with Configurable Step
+
+// ============================================
+// Variant 6: Zoom Controls
+// ============================================
+// Use case: Zoom interface with percentage display
+// Pattern: Decrement button + Display + Increment button
+
+import React from 'react';
+import { Button, ButtonGroup } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { ZoomInIcon, ZoomOutIcon } from '@c4/shad-icons';
+
 const [zoom, setZoom] = React.useState(95);
 const [zoomStep, setZoomStep] = React.useState(5);
 
+// Constrain zoom between 10% and 200%
 const handleZoomIn = () => setZoom(Math.min(200, zoom + zoomStep));
 const handleZoomOut = () => setZoom(Math.max(10, zoom - zoomStep));
 
 <div className="flex flex-col items-center gap-3">
-  <div className="flex items-center gap-2 text-sm">
-    <label htmlFor="zoom-step">Step:</label>
+  {/* Step size configurator */}
+  <div className="flex items-center gap-2 text-sm text-muted-foreground">
+    <label htmlFor="zoom-step" className="text-xs">Step:</label>
     <Input 
       id="zoom-step"
       type="number" 
+      min="1" 
+      max="25" 
       value={zoomStep} 
       onChange={(e) => setZoomStep(Number(e.target.value))}
-      className="w-16 h-8 text-xs"
+      className="w-16 h-8 text-center text-xs"
     />
-    <span>%</span>
+    <span className="text-xs">%</span>
   </div>
+  
+  {/* Zoom control buttons */}
   <ButtonGroup>
-    <Button variant="outline" size="icon" onClick={handleZoomOut}>
+    <Button variant="outline" size="icon" onClick={handleZoomOut} aria-label="Zoom Out">
       <ZoomOutIcon className="size-4" />
     </Button>
     <Button variant="outline" className="min-w-[4rem] font-mono text-sm">
       {zoom}%
     </Button>
-    <Button variant="outline" size="icon" onClick={handleZoomIn}>
+    <Button variant="outline" size="icon" onClick={handleZoomIn} aria-label="Zoom In">
       <ZoomInIcon className="size-4" />
     </Button>
   </ButtonGroup>
 </div>
 
-// Variant 8: Split Button with Customizable Actions
+
+// ============================================
+// Variant 8: Split Button with External Link
+// ============================================
+// Use case: Primary action with secondary link action
+// Pattern: Main button + Separator + Icon button with custom handlers
+
+import { Button, ButtonGroup, ButtonGroupSeparator } from '@/components/ui/button';
+import { ExternalLinkIcon } from '@c4/shad-icons';
+
 <ButtonGroup>
   <Button 
     variant="outline" 
+    className="gap-2"
     onClick={() => {
-      // Customize main action here
+      // Customize primary action
       console.log('Live preview clicked');
     }}
   >
@@ -755,8 +822,9 @@ const handleZoomOut = () => setZoom(Math.max(10, zoom - zoomStep));
   <Button 
     variant="outline" 
     size="icon" 
+    aria-label="Open in new tab"
     onClick={() => {
-      // Customize external link here
+      // Customize external link
       window.open('https://example.com', '_blank');
     }}
   >
@@ -764,7 +832,16 @@ const handleZoomOut = () => setZoom(Math.max(10, zoom - zoomStep));
   </Button>
 </ButtonGroup>
 
+
+// ============================================
 // Variant 9: Action Group
+// ============================================
+// Use case: Common operations grouped together
+// Pattern: Multiple outline buttons with icons
+
+import { Button, ButtonGroup } from '@/components/ui/button';
+import { Edit2Icon, FilesIcon, TrashIcon } from '@c4/shad-icons';
+
 <ButtonGroup>
   <Button variant="outline" className="gap-2">
     <Edit2Icon className="size-4" />
@@ -780,7 +857,16 @@ const handleZoomOut = () => setZoom(Math.max(10, zoom - zoomStep));
   </Button>
 </ButtonGroup>
 
-// Variant 12: Navigation (Ghost buttons - no borders, hover effect only)
+
+// ============================================
+// Variant 12: Navigation with Ghost Buttons
+// ============================================
+// Use case: Navigation menu with subtle styling
+// Pattern: Ghost variant for minimal visual weight
+
+import { Button, ButtonGroup } from '@/components/ui/button';
+import { SettingsIcon, BoxIcon, NotebookTextIcon } from '@c4/shad-icons';
+
 <ButtonGroup>
   <Button variant="ghost" className="gap-2">
     <SettingsIcon className="size-4" />
