@@ -12,6 +12,7 @@ const meta: Meta<typeof PaginationPro> = {
       </div>
     ),
   ],
+  tags: ['autodocs'],
   parameters: {
     layout: 'fullscreen',
     docs: {
@@ -507,6 +508,202 @@ export const Responsive: Story = {
     docs: {
       description: {
         story: 'Responsive design examples following shadcn/ui patterns using Tailwind responsive utilities at application level instead of component configuration.',
+      },
+    },
+  },
+};
+
+export const MobileResponsive: Story = {
+  // Move state and handler outside render to fix React Hook lint error
+  render: function MobileResponsiveStory() {
+    const [currentPage, setCurrentPage] = useState(1);
+    const [pageSize, setPageSize] = useState(10);
+    const totalItems = 100;
+    const totalPages = Math.ceil(totalItems / pageSize);
+    // Use same handler as other stories to avoid duplicate implementation warning
+    const handlePageSizeChange = (newSize: number) => {
+      const newTotalPages = Math.ceil(totalItems / newSize);
+      setPageSize(newSize);
+      setCurrentPage(prev => Math.min(prev, newTotalPages));
+    };
+    return (
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between w-full gap-4">
+        {/* Left: Info (desktop) or PageSize (mobile) */}
+        <div className="flex items-center justify-center sm:justify-start">
+          <div className="hidden sm:block">
+            <PaginationProGroup
+              currentPage={currentPage}
+              totalPages={totalPages}
+              onPageChange={setCurrentPage}
+              pageSize={pageSize}
+              totalItems={totalItems}
+            >
+              <PaginationProInfo 
+                format={(current, size, total, pages) => `Page ${current} of ${pages}`}
+              />
+            </PaginationProGroup>
+          </div>
+          <div className="sm:hidden">
+            <PaginationProGroup
+              currentPage={currentPage}
+              totalPages={totalPages}
+              onPageChange={setCurrentPage}
+              pageSize={pageSize}
+              totalItems={totalItems}
+            >
+              <PaginationProPageSize 
+                pageSizes={[10, 20, 50, 100]}
+                onPageSizeChange={handlePageSizeChange}
+              />
+            </PaginationProGroup>
+          </div>
+        </div>
+        {/* Center: Navigation */}
+        <div className="flex items-center justify-center">
+          <PaginationProGroup
+            currentPage={currentPage}
+            totalPages={totalPages}
+            onPageChange={setCurrentPage}
+            pageSize={pageSize}
+            totalItems={totalItems}
+          >
+            <PaginationProNavigation siblingCount={1} />
+          </PaginationProGroup>
+        </div>
+        {/* Right: PageSize (desktop) or Info (mobile) */}
+        <div className="flex items-center justify-center sm:justify-end">
+          <div className="hidden sm:block">
+            <PaginationProGroup
+              currentPage={currentPage}
+              totalPages={totalPages}
+              onPageChange={setCurrentPage}
+              pageSize={pageSize}
+              totalItems={totalItems}
+            >
+              <PaginationProPageSize 
+                pageSizes={[10, 20, 50, 100]}
+                onPageSizeChange={handlePageSizeChange}
+              />
+            </PaginationProGroup>
+          </div>
+          <div className="sm:hidden">
+            <PaginationProGroup
+              currentPage={currentPage}
+              totalPages={totalPages}
+              onPageChange={setCurrentPage}
+              pageSize={pageSize}
+              totalItems={totalItems}
+            >
+              <PaginationProInfo 
+                format={(current, size, total, pages) => `Page ${current} of ${pages}`}
+                className="text-sm whitespace-nowrap"
+              />
+            </PaginationProGroup>
+          </div>
+        </div>
+      </div>
+    );
+  },
+  parameters: {
+    docs: {
+      description: {
+        story: 'Production-ready responsive pagination that adapts its layout for mobile and desktop. On desktop (≥640px), shows "Page X of Y" on left, navigation in center, and page size selector on right. On mobile (<640px), page size selector moves to left and info moves to right. Fully supports dark mode. Now uses flex-col on mobile for vertical stacking.',
+      },
+    },
+  },
+};
+
+
+export const DetailedInfoPagination: Story = {
+  render: () => {
+    const [currentPage, setCurrentPage] = useState(1);
+    const [pageSize, setPageSize] = useState(10);
+    const totalItems = 100;
+    const totalPages = Math.ceil(totalItems / pageSize);
+    
+    // Handle page size change and adjust current page if needed
+    const handlePageSizeChange = (newSize: number) => {
+      const newTotalPages = Math.ceil(totalItems / newSize);
+      setPageSize(newSize);
+      setCurrentPage(prev => Math.min(prev, newTotalPages));
+    };
+    
+    return (
+      <div className="space-y-8">
+          {/* Desktop: Horizontal layout */}
+          {/* Mobile: Vertical stacked layout */}
+          <PaginationProGroup
+            currentPage={currentPage}
+            totalPages={totalPages}
+            onPageChange={setCurrentPage}
+            pageSize={pageSize}
+            totalItems={totalItems}
+            direction="vertical"
+            align="start"
+            className="gap-4 sm:flex-row sm:items-center sm:justify-between"
+          >
+            {/* Mobile: Rows per page at top */}
+            <div className="flex items-center gap-2 justify-center sm:hidden">
+              <span className="text-sm text-muted-foreground whitespace-nowrap">Rows per page</span>
+              <PaginationProPageSize 
+                pageSizes={[10, 20, 50, 100]}
+                onPageSizeChange={handlePageSizeChange}
+              />
+            </div>
+            
+            {/* Desktop: Rows per page on left */}
+            <div className="hidden sm:flex items-center gap-2">
+              <span className="text-sm text-muted-foreground whitespace-nowrap">Rows per page</span>
+              <PaginationProPageSize 
+                pageSizes={[10, 20, 50, 100]}
+                onPageSizeChange={handlePageSizeChange}
+              />
+            </div>
+            
+            {/* Desktop: Info text in center */}
+            <div className="hidden sm:block">
+              <PaginationProInfo 
+                format={(current, size, total) => {
+                  const start = ((current - 1) * size) + 1;
+                  const end = Math.min(current * size, total);
+                  return `Showing ${start} of ${end} of ${total} records`;
+                }}
+              />
+            </div>
+            
+            {/* Mobile: Navigation in center (middle row) */}
+            <div className="sm:hidden flex justify-center">
+              <PaginationProNavigation 
+                compact={true}
+              />
+            </div>
+            
+            {/* Desktop: Navigation on right */}
+            <div className="hidden sm:flex justify-end">
+              <PaginationProNavigation 
+                siblingCount={0}
+              />
+            </div>
+            
+            {/* Mobile: Info at bottom (centered) */}
+            <div className="sm:hidden text-center">
+              <PaginationProInfo 
+                format={(current, size, total) => {
+                  const start = ((current - 1) * size) + 1;
+                  const end = Math.min(current * size, total);
+                  return `Showing ${start} to ${end} of ${total} records`;
+                }}
+              />
+            </div>
+          </PaginationProGroup>
+
+      </div>
+    );
+  },
+  parameters: {
+    docs: {
+      description: {
+        story: 'Detailed pagination with "Rows per page" selector and comprehensive record information. Desktop shows horizontal layout with info in center, mobile stacks vertically with info at bottom.',
       },
     },
   },
