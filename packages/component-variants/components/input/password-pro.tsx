@@ -117,9 +117,9 @@ export const PasswordProInput = React.forwardRef<HTMLInputElement, PasswordProIn
           tabIndex={-1}
         >
           {showPassword ? (
-            <EyeOff className="h-4 w-4" />
+            <EyeOff className="h-4 w-4 text-muted-foreground" />
           ) : (
-            <Eye className="h-4 w-4" />
+            <Eye className="h-4 w-4 text-muted-foreground" />
           )}
         </Button>
       </div>
@@ -222,6 +222,7 @@ export const PasswordPro = React.forwardRef<HTMLInputElement, PasswordProProps>(
     } = props;
     const [showPassword, setShowPassword] = useState(false);
     const [internalValue, setInternalValue] = useState(defaultValue);
+    const [showStrengthMeter, setShowStrengthMeter] = useState(false);
     
     // Determine if this is controlled or uncontrolled
     const isControlled = value !== undefined;
@@ -261,9 +262,11 @@ export const PasswordPro = React.forwardRef<HTMLInputElement, PasswordProProps>(
           pill={pill}
           className={className}
           aria-describedby={hasError ? 'password-error' : undefined}
+          onFocus={() => setShowStrengthMeter(true)}
+          onBlur={() => setShowStrengthMeter(false)}
           {...restProps}
         />
-        {showStrength && password && (
+        {showStrengthMeter && password && (
           <div className={cn(
             "flex flex-col gap-2 mt-2",
             isBox
