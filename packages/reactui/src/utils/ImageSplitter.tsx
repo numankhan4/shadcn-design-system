@@ -119,8 +119,7 @@ export default function ImageSplitter({
                 variant="secondary"
                 size="icon"
                 onPointerDown={handleDown}
-                className="absolute top-1/2 -translate-y-1/2 w-6 h-5 rounded-sm bg-black text-white shadow border z-30 cursor-col-resize hover:bg-black hover:text-white hover:opacity-1
-        "
+                className="absolute top-1/2 -translate-y-1/2 w-6 h-5 rounded-sm bg-black text-white shadow border z-30 cursor-col-resize hover:bg-black"
                 style={{
                     left: `${dividerX}%`,
                     transform: "translate(-50%, -50%)"
