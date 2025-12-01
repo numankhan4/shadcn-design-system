@@ -22,10 +22,24 @@ function extractPathsFromSVG(svgContent) {
     const $ = cheerio.load(svgContent, { xmlMode: true });
     const paths = [];
     
+    // Extract <path> elements
     $('path').each((index, element) => {
       const dAttribute = $(element).attr('d');
       if (dAttribute) {
         paths.push(dAttribute);
+      }
+    });
+    
+    // Extract <line> elements and convert to path format
+    $('line').each((index, element) => {
+      const x1 = $(element).attr('x1');
+      const y1 = $(element).attr('y1');
+      const x2 = $(element).attr('x2');
+      const y2 = $(element).attr('y2');
+      
+      if (x1 && y1 && x2 && y2) {
+        // Convert line to path format: M x1 y1 L x2 y2
+        paths.push(`M${x1} ${y1}L${x2} ${y2}`);
       }
     });
     
