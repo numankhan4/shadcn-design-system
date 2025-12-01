@@ -10,6 +10,7 @@ import {
   BreadcrumbEllipsis,
 } from "../../../components/ui/breadcrumb";
 import { Button } from "../../../components/ui/Button";
+import { ChevronsRightIcon, FileIcon, FolderIcon, HouseIcon } from "@c4/shad-icons";
 
 interface BreadcrumbPlaygroundProps {
   showHome: boolean;
@@ -1293,6 +1294,162 @@ export default function MobileResponsive() {
         </Breadcrumb>
       </div>
     </div>
+  );
+}`
+      }
+    }
+  }
+};
+
+// Variant 3: Chevrons Separator with Icons
+export const ChevronsSeparatorWithIcons: Story = {
+  render: () => (
+    <Breadcrumb>
+      <BreadcrumbList>
+        <BreadcrumbItem>
+          <BreadcrumbLink href="#">
+            <HouseIcon className="size-4" />
+            <span className="sr-only">Home</span>
+          </BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator>
+          <ChevronsRightIcon />
+        </BreadcrumbSeparator>
+        <BreadcrumbItem>
+          <BreadcrumbLink href="#" className="flex items-center gap-2">
+            <FolderIcon className="size-4" />
+            Documents
+          </BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator>
+          <ChevronsRightIcon />
+        </BreadcrumbSeparator>
+        <BreadcrumbItem>
+          <BreadcrumbPage className="flex items-center gap-2">
+            <FileIcon className="inline size-4" />
+            Add Document
+          </BreadcrumbPage>
+        </BreadcrumbItem>
+      </BreadcrumbList>
+    </Breadcrumb>
+  ),
+  parameters: {
+    docs: {
+      description: {
+        story: 'Breadcrumb with double chevron separators and contextual icons. Home icon is visible, folder icons for intermediate pages, and file icon for the current page.'
+      },
+      source: {
+        code: `import { 
+  Breadcrumb,
+  BreadcrumbList,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb";
+import { ChevronsRightIcon, FileIcon, FolderIcon, HouseIcon } from "@c4/shad-icons";
+
+export default function ChevronsSeparatorWithIcons() {
+  return (
+    <Breadcrumb>
+      <BreadcrumbList>
+        <BreadcrumbItem>
+          <BreadcrumbLink href="#">
+            <HouseIcon className="size-4" />
+            <span className="sr-only">Home</span>
+          </BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator>
+          <ChevronsRightIcon />
+        </BreadcrumbSeparator>
+        <BreadcrumbItem>
+          <BreadcrumbLink href="#" className="flex items-center gap-2">
+            <FolderIcon className="size-4" />
+            Documents
+          </BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator>
+          <ChevronsRightIcon />
+        </BreadcrumbSeparator>
+        <BreadcrumbItem>
+          <BreadcrumbPage className="flex items-center gap-2">
+            <FileIcon className="inline size-4" />
+            Add Document
+          </BreadcrumbPage>
+        </BreadcrumbItem>
+      </BreadcrumbList>
+    </Breadcrumb>
+  );
+}`
+      }
+    }
+  }
+};
+
+// Variant 8: Outlined Breadcrumb
+export const OutlinedBreadcrumb: Story = {
+  render: () => (
+    <Breadcrumb>
+      <BreadcrumbList className="h-8 gap-2 rounded-md border border-ring px-3 text-sm">
+        <BreadcrumbItem>
+          <BreadcrumbLink href="#">
+            <HouseIcon className="size-4" />
+            <span className="sr-only">Home</span>
+          </BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem>
+          <BreadcrumbLink href="#">Documents</BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem>
+          <BreadcrumbPage className="flex items-center gap-2 text-primary">
+            <FileIcon className="size-4 text-primary" />
+            Add Document
+          </BreadcrumbPage>
+        </BreadcrumbItem>
+      </BreadcrumbList>
+    </Breadcrumb>
+  ),
+  parameters: {
+    docs: {
+      description: {
+        story: 'Breadcrumb with bordered outline styling using ring color for enhanced visual separation. Current page styled with primary color and file icon. Features rounded corners, border, and controlled height.'
+      },
+      source: {
+        code: `import { 
+  Breadcrumb,
+  BreadcrumbList,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb";
+import { FileIcon, HouseIcon } from "@c4/shad-icons";
+
+export default function OutlinedBreadcrumb() {
+  return (
+    <Breadcrumb>
+      <BreadcrumbList className="h-8 gap-2 rounded-md border border-ring px-3 text-sm">
+        <BreadcrumbItem>
+          <BreadcrumbLink href="#">
+            <HouseIcon className="size-4" />
+            <span className="sr-only">Home</span>
+          </BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem>
+          <BreadcrumbLink href="#">Documents</BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem>
+          <BreadcrumbPage className="flex items-center gap-2 text-primary">
+            <FileIcon className="size-4 text-primary" />
+            Add Document
+          </BreadcrumbPage>
+        </BreadcrumbItem>
+      </BreadcrumbList>
+    </Breadcrumb>
   );
 }`
       }

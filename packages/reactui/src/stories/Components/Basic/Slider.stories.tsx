@@ -782,3 +782,318 @@ export const TimelineControl: Story = {
     }
   }
 };
+
+// Color Variant Component
+interface ColorVariant {
+  name: string;
+  description: string;
+  tokenName: string;
+  oklch: string;
+  sliderClassName: string;
+  codeExample: string;
+}
+
+const ColorVariantCard: React.FC<{ variant: ColorVariant }> = ({ variant }) => {
+  const [value, setValue] = React.useState([35]);
+  const [showCode, setShowCode] = React.useState(false);
+
+  return (
+    <Card className="w-full">
+      <CardHeader>
+        <CardTitle className="text-base">{variant.name}</CardTitle>
+        <CardDescription>{variant.description}</CardDescription>
+      </CardHeader>
+      <CardContent className="space-y-6">
+        {/* Live Demo */}
+        <div className="space-y-3">
+          <Label className="text-xs font-medium text-muted-foreground">Live Demo</Label>
+          <div className={variant.sliderClassName + " p-4 rounded-md bg-muted/30"}>
+            <div className="flex items-center justify-between mb-4">
+              <Label className="text-sm">Value: {value[0]}%</Label>
+            </div>
+            <Slider
+              value={value}
+              onValueChange={setValue}
+              max={100}
+              step={1}
+            />
+          </div>
+        </div>
+
+        {/* Token Information */}
+        <div className="space-y-2 text-sm border-t pt-4">
+          <div className="flex items-center justify-between">
+            <span className="text-muted-foreground">Token:</span>
+            <Badge variant="outline" className="font-mono">{variant.tokenName}</Badge>
+          </div>
+          <div className="flex items-center justify-between">
+            <span className="text-muted-foreground">OKLCH Value:</span>
+            <Badge variant="secondary" className="font-mono text-xs">{variant.oklch}</Badge>
+          </div>
+        </div>
+
+        {/* Code Example */}
+        <div className="border-t pt-4">
+          <Button
+            variant="outline"
+            size="sm"
+            className="w-full"
+            onClick={() => setShowCode(!showCode)}
+          >
+            {showCode ? 'Hide' : 'Show'} Code Example
+          </Button>
+          {showCode && (
+            <pre className="mt-3 p-3 bg-muted rounded-md overflow-x-auto text-xs">
+              <code className="text-foreground">{variant.codeExample}</code>
+            </pre>
+          )}
+        </div>
+      </CardContent>
+    </Card>
+  );
+};
+
+export const ColorVariations: Story = {
+  render: () => {
+    const colorVariants: ColorVariant[] = [
+      {
+        name: 'Primary',
+        description: 'Default primary color (blue) - best for main interactions and CTAs',
+        tokenName: '--color-primary',
+        oklch: 'oklch(42.992% 0.23059 265.610)',
+        sliderClassName: '[&_[data-slot="slider-range"]]:bg-primary [&_[data-slot="slider-thumb"]]:border-primary',
+        codeExample: `import { Slider } from "@/components/ui/slider";
+import { Label } from "@/components/ui/label";
+
+export default function PrimarySlider() {
+  const [value, setValue] = React.useState([35]);
+
+  return (
+    <div className="space-y-2">
+      <Label>Primary Color Slider</Label>
+      <Slider
+        value={value}
+        onValueChange={setValue}
+        max={100}
+        step={1}
+      />
+    </div>
+  );
+}`
+      },
+      {
+        name: 'Info',
+        description: 'Information state (light blue) - use for informational or secondary actions',
+        tokenName: '--color-info',
+        oklch: 'oklch(50.960% 0.10755 236.315)',
+        sliderClassName: '[&_[data-slot="slider-range"]]:bg-info [&_[data-slot="slider-track"]]:bg-info/20 [&_[data-slot="slider-thumb"]]:border-info',
+        codeExample: `import { Slider } from "@/components/ui/slider";
+import { Label } from "@/components/ui/label";
+
+export default function InfoSlider() {
+  const [value, setValue] = React.useState([35]);
+
+  return (
+    <div className="space-y-2">
+      <Label>Info Color Slider</Label>
+      <Slider
+        value={value}
+        onValueChange={setValue}
+        max={100}
+        step={1}
+        className="[&_[data-slot='slider-range']]:bg-info [&_[data-slot='slider-track']]:bg-info/20 [&_[data-slot='slider-thumb']]:border-info"
+      />
+    </div>
+  );
+}`
+      },
+      {
+        name: 'Success',
+        description: 'Success state (green) - use for positive actions, confirmations, or completed states',
+        tokenName: '--color-success',
+        oklch: 'oklch(50.215% 0.12996 147.870)',
+        sliderClassName: '[&_[data-slot="slider-range"]]:bg-success [&_[data-slot="slider-track"]]:bg-success/20 [&_[data-slot="slider-thumb"]]:border-success',
+        codeExample: `import { Slider } from "@/components/ui/slider";
+import { Label } from "@/components/ui/label";
+
+export default function SuccessSlider() {
+  const [value, setValue] = React.useState([35]);
+
+  return (
+    <div className="space-y-2">
+      <Label>Success Color Slider</Label>
+      <Slider
+        value={value}
+        onValueChange={setValue}
+        max={100}
+        step={1}
+        className="[&_[data-slot='slider-range']]:bg-success [&_[data-slot='slider-track']]:bg-success/20 [&_[data-slot='slider-thumb']]:border-success"
+      />
+    </div>
+  );
+}`
+      },
+      {
+        name: 'Warning',
+        description: 'Warning state (orange) - use for alerts, cautions, or attention-needed states',
+        tokenName: '--color-warning',
+        oklch: 'oklch(51.360% 0.13204 51.533)',
+        sliderClassName: '[&_[data-slot="slider-range"]]:bg-warning [&_[data-slot="slider-track"]]:bg-warning/20 [&_[data-slot="slider-thumb"]]:border-warning',
+        codeExample: `import { Slider } from "@/components/ui/slider";
+import { Label } from "@/components/ui/label";
+
+export default function WarningSlider() {
+  const [value, setValue] = React.useState([35]);
+
+  return (
+    <div className="space-y-2">
+      <Label>Warning Color Slider</Label>
+      <Slider
+        value={value}
+        onValueChange={setValue}
+        max={100}
+        step={1}
+        className="[&_[data-slot='slider-range']]:bg-warning [&_[data-slot='slider-track']]:bg-warning/20 [&_[data-slot='slider-thumb']]:border-warning"
+      />
+    </div>
+  );
+}`
+      },
+      {
+        name: 'Destructive',
+        description: 'Destructive state (red) - use for dangerous actions, deletions, or error states',
+        tokenName: '--color-destructive',
+        oklch: 'oklch(53.799% 0.20821 21.681)',
+        sliderClassName: '[&_[data-slot="slider-range"]]:bg-destructive [&_[data-slot="slider-track"]]:bg-destructive/20 [&_[data-slot="slider-thumb"]]:border-destructive',
+        codeExample: `import { Slider } from "@/components/ui/slider";
+import { Label } from "@/components/ui/label";
+
+export default function DestructiveSlider() {
+  const [value, setValue] = React.useState([35]);
+
+  return (
+    <div className="space-y-2">
+      <Label>Destructive Color Slider</Label>
+      <Slider
+        value={value}
+        onValueChange={setValue}
+        max={100}
+        step={1}
+        className="[&_[data-slot='slider-range']]:bg-destructive [&_[data-slot='slider-track']]:bg-destructive/20 [&_[data-slot='slider-thumb']]:border-destructive"
+      />
+    </div>
+  );
+}`
+      }
+    ];
+
+    return (
+      <div className="w-full space-y-8">
+        {/* Overview Section */}
+        <div className="space-y-3 p-4 bg-muted/30 rounded-lg border">
+          <h3 className="font-semibold">Color Variations Guide</h3>
+          <p className="text-sm text-muted-foreground">
+            The Slider component uses the <Badge variant="outline">primary</Badge> color by default. To use different colors, apply the appropriate Tailwind classes to override the range and thumb colors using CSS custom properties.
+          </p>
+          <p className="text-sm text-muted-foreground">
+            Use the <Badge variant="outline">className</Badge> prop with the data-slot selectors to target specific parts of the slider.
+          </p>
+        </div>
+
+        {/* Theme Awareness Note */}
+        <div className="space-y-2 p-3 bg-blue-50 dark:bg-blue-950 rounded-lg border border-blue-200 dark:border-blue-800">
+          <p className="text-sm font-medium text-blue-900 dark:text-blue-100">
+            ✨ Theme Aware Colors
+          </p>
+          <p className="text-xs text-blue-800 dark:text-blue-200">
+            All color tokens automatically adjust for light mode, dark mode, high contrast, and high contrast dark mode. No additional configuration needed!
+          </p>
+        </div>
+
+        {/* Color Variants Grid */}
+        <div className="grid grid-cols-1 gap-6">
+          {colorVariants.map((variant) => (
+            <ColorVariantCard key={variant.name} variant={variant} />
+          ))}
+        </div>
+
+        {/* Implementation Best Practices */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-base">Implementation Best Practices</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="space-y-3 text-sm">
+              <div>
+                <h4 className="font-semibold mb-2">1. Using with className Prop</h4>
+                <pre className="p-2 bg-muted rounded text-xs overflow-x-auto">
+                  <code>{`<Slider
+  value={value}
+  onValueChange={setValue}
+  className="[&_[data-slot='slider-range']]:bg-success [&_[data-slot='slider-thumb']]:border-success"
+/>`}</code>
+                </pre>
+              </div>
+
+              <div>
+                <h4 className="font-semibold mb-2">2. Creating a Wrapper Component</h4>
+                <pre className="p-2 bg-muted rounded text-xs overflow-x-auto">
+                  <code>{`// Better for reusability
+export function SuccessSlider(props: SliderProps) {
+  return (
+    <Slider
+      {...props}
+      className="[&_[data-slot='slider-range']]:bg-success [&_[data-slot='slider-thumb']]:border-success"
+    />
+  );
+}`}</code>
+                </pre>
+              </div>
+
+              <div>
+                <h4 className="font-semibold mb-2">3. Color Token Reference</h4>
+                <div className="space-y-2">
+                  <p className="text-muted-foreground">Available color tokens in tokens.theme.css:</p>
+                  <ul className="space-y-1 ml-4 text-muted-foreground list-disc">
+                    <li><Badge variant="outline" className="text-xs">--color-primary</Badge> - Blue (default)</li>
+                    <li><Badge variant="outline" className="text-xs">--color-info</Badge> - Light Blue</li>
+                    <li><Badge variant="outline" className="text-xs">--color-success</Badge> - Green</li>
+                    <li><Badge variant="outline" className="text-xs">--color-warning</Badge> - Orange</li>
+                    <li><Badge variant="outline" className="text-xs">--color-destructive</Badge> - Red</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div>
+                <h4 className="font-semibold mb-2">4. Data-slot Selectors</h4>
+                <p className="text-muted-foreground mb-2">Target specific slider parts:</p>
+                <ul className="space-y-1 ml-4 text-muted-foreground list-disc">
+                  <li><code className="text-xs bg-muted px-1 rounded">[data-slot='slider-track']</code> - Inactive track background</li>
+                  <li><code className="text-xs bg-muted px-1 rounded">[data-slot='slider-range']</code> - Active range foreground</li>
+                  <li><code className="text-xs bg-muted px-1 rounded">[data-slot='slider-thumb']</code> - Draggable thumb element</li>
+                </ul>
+              </div>
+
+              <div>
+                <h4 className="font-semibold mb-2">5. Accessibility Considerations</h4>
+                <ul className="space-y-1 ml-4 text-muted-foreground list-disc">
+                  <li>Ensure sufficient contrast between range color and background</li>
+                  <li>Test with keyboard navigation (arrow keys)</li>
+                  <li>Verify screen reader announcements (ARIA labels included)</li>
+                  <li>Test with high contrast mode enabled</li>
+                </ul>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  },
+  parameters: {
+    docs: {
+      description: {
+        story: 'Comprehensive showcase of Slider color variations using design system color tokens. Each variant includes a live demo, token information, OKLCH values, and copy-paste code examples. All colors are theme-aware and automatically adjust for light/dark and high contrast modes.'
+      }
+    }
+  }
+};
