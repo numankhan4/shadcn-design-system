@@ -18,60 +18,65 @@ import ImageSplitter from "../../utils/ImageSplitter";
 
 export const ComponentShowcase = () => {
     return (
-    <div className="reset-all max-w-[924px] w-full rounded-xl flex flex-col gap-12 m-auto">
-        {/* HERO SECTION */}
-        <section id="Section1" className="relative w-full overflow-hidden rounded-2xl">
+        <div className="reset-all max-w-[924px] w-full rounded-xl flex flex-col gap-12 m-auto">
+            {/* HERO SECTION */}
+            <section id="Section1" className="relative w-full overflow-hidden rounded-2xl">
 
-            {/* Background image (auto height) */}
-            <div className="relative w-full max-w-[1600px] mx-auto pointer-events-none select-none">
-                <img
-                    src="./Background.svg"
-                    alt="Hero UI Preview Background"
-                    className="w-full h-auto block"
-                />
-            </div>
-
-            {/* Blue gradient brand section */}
-            <div className="relative bg-gradient-to-b from-[#0040FF] to-[#0028C4] pt-10 pb-16">
-
-                {/* Star-dot grid overlay */}
-                <div
-                    className="dot-bg absolute inset-0 opacity-40"
-                    style={{
-                        backgroundImage:
-                            "radial-gradient(rgba(255,255,255,0.35) 1px, transparent 1px)",
-                        backgroundSize: "18px 18px",
-                    }}
-                />
-
-                {/* Main content container (924px max width) */}
-                <div className="relative mx-auto max-w-[924px] w-full px-6 text-center text-white">
-
-                    <h1 className="text-6xl font-bold tracking-tight mb-8">
-                        C4 Design System
-                    </h1>
-
-                    <p className="text-xl leading-7 font-light max-w-[35.375rem] mx-auto opacity-90">
-                        Production-ready React components built with accessibility, consistency,
-                        and developer experience at the core.
-                    </p>
-
+                {/* Background image (auto height) */}
+                <div className="relative w-full max-w-[1600px] mx-auto pointer-events-none select-none">
+                    <img
+                        src="./Background.svg"
+                        alt="Hero UI Preview Background"
+                        className="w-full h-auto block dark:hidden"
+                    />
+                    <img
+                        src="./BackgroundDark.svg"
+                        alt="Hero UI Preview Background"
+                        className="w-full h-auto hidden dark:block"
+                    />
                 </div>
-            </div>
 
-        </section>
-        <section id="Section2" aria-labelledby="section2-title" className="w-full">
+                {/* Blue gradient brand section */}
+                <div className="relative bg-gradient-to-b from-[#0040FF] to-[#0028C4] pt-10 pb-16">
 
-            <div className="mx-auto  w-full">
+                    {/* Star-dot grid overlay */}
+                    <div
+                        className="dot-bg absolute inset-0 opacity-40"
+                        style={{
+                            backgroundImage:
+                                "radial-gradient(rgba(255,255,255,0.35) 1px, transparent 1px)",
+                            backgroundSize: "18px 18px",
+                        }}
+                    />
 
-                {/* Accessible Section Title */}
-                <h2 id="section2-title" className="text-[2rem] font-bold tracking-tight  mb-12">
-                    Build Beautiful Products Faster
-                </h2>
+                    {/* Main content container (924px max width) */}
+                    <div className="relative mx-auto max-w-[924px] w-full px-6 text-center text-white">
 
-                {/* Masonry Grid */}
-                <div
-                    className="
+                        <h1 className="text-6xl font-bold tracking-tight mb-8">
+                            C4 Design System
+                        </h1>
+
+                        <p className="text-xl leading-7 font-light max-w-[35.375rem] mx-auto opacity-90">
+                            Production-ready React components built with accessibility, consistency,
+                            and developer experience at the core.
+                        </p>
+
+                    </div>
+                </div>
+
+            </section>
+            <section id="Section2" aria-labelledby="section2-title" className="w-full">
+
+                <div className="mx-auto  w-full">
+
+                    {/* Accessible Section Title */}
+                    <h2 id="section2-title" className="text-3xl font-bold tracking-tight  mb-8">
+                        Build Beautiful Products Faster
+                    </h2>
+
+                    {/* Masonry Grid */}
+                    <div
+                        className="
                         grid
                         grid-cols-1
                         sm:grid-cols-2
@@ -79,167 +84,185 @@ export const ComponentShowcase = () => {
                         gap-3
                         auto-rows-auto
                     "
-                >
+                    >
 
-                    {/* 1. Foundation */}
-                    <article
-                        className="
+                        {/* 1. Foundation */}
+                        <article
+                            className="
                             rounded-2xl border bg-white dark:bg-[#1A1A1A]
                             flex items-center justify-center
                             min-h-[174px]
                         "
-                        aria-labelledby="foundation-title"
-                    >
-                        <div className="flex flex-col items-center text-center flex-1 gap-2.5">
-                            <img src="./s21.svg" className="size-7" alt="" aria-hidden="true"/>
-                            <h3 id="foundation-title" className="text-sm font-semibold ">
-                                Foundation
-                            </h3>
-                            <p className="text-xs text-gray-500 max-w-[15rem]">
-                                The foundation provides fully customizable, open-source components
-                                built on reliable primitives.
-                            </p>
-                        </div>
-                    </article>
-
-                    {/* 2. Components */}
-                    <article
-                        className="
-                            rounded-2xl border bg-white dark:bg-[#1A1A1A]
-                            flex items-center justify-center
-                            min-h-[174px]
-                        "
-                        aria-labelledby="components-title"
-                    >
-                        <div className="flex flex-col items-center text-center flex-1 gap-2.5">
-                            <img src="./s22.svg" className="size-7" alt="" aria-hidden="true"/>
-                            <h3 id="components-title" className="text-sm font-semibold ">
-                                Components
-                            </h3>
-                            <p className="text-xs text-gray-500 max-w-[15rem]">
-                                <span className="font-semibold ">74+</span>
-                                &nbsp;core components you can copy, own, and customize.
-                            </p>
-                        </div>
-                    </article>
-
-                    {/* 3. JS Framework (masonry tall) */}
-                    <article
-                        className="rounded-2xl border bg-white dark:bg-[#1A1A1A] row-span-2 relative overflow-hidden py-8"
-                        aria-labelledby="jsframework-title"
-                    >
-                        <div className="flex flex-col gap-6">
-                            <img
-                                src="./s23.svg"
-                                className="w-full object-contain"
-                                alt="Supported JavaScript frameworks"
-                            />
-
-                            <div className="relative flex flex-col items-center text-center flex-1 gap-2.5">
-                                <h3 id="jsframework-title" className="text-sm font-semibold ">
-                                    JS Framework
+                            aria-labelledby="foundation-title"
+                        >
+                            <div className="flex flex-col items-center text-center flex-1 gap-2.5">
+                                <img src="./s21.svg" className="size-7" alt="" aria-hidden="true"/>
+                                <h3 id="foundation-title" className="text-sm font-semibold ">
+                                    Foundation
                                 </h3>
                                 <p className="text-xs text-gray-500 max-w-[15rem]">
-                                    Works with React, Next.js, Vue, and modern JS frameworks.
-                                    Easy setup to integrate into any tech stack.
+                                    The foundation provides fully customizable, open-source components
+                                    built on reliable primitives.
                                 </p>
                             </div>
-                        </div>
-                    </article>
+                        </article>
 
-                    {/* 4. Blocks (masonry tall) */}
-                    <article
-                        className="
+                        {/* 2. Components */}
+                        <article
+                            className="
+                            rounded-2xl border bg-white dark:bg-[#1A1A1A]
+                            flex items-center justify-center
+                            min-h-[174px]
+                        "
+                            aria-labelledby="components-title"
+                        >
+                            <div className="flex flex-col items-center text-center flex-1 gap-2.5">
+                                <img src="./s22.svg" className="size-7" alt="" aria-hidden="true"/>
+                                <h3 id="components-title" className="text-sm font-semibold ">
+                                    Components
+                                </h3>
+                                <p className="text-xs text-gray-500 max-w-[15rem]">
+                                    <span className="font-semibold ">74+</span>
+                                    &nbsp;core components you can copy, own, and customize.
+                                </p>
+                            </div>
+                        </article>
+
+                        {/* 3. JS Framework (masonry tall) */}
+                        <article
+                            className="rounded-2xl border bg-white dark:bg-[#1A1A1A] row-span-2 relative overflow-hidden py-8"
+                            aria-labelledby="jsframework-title"
+                        >
+                            <div className="flex flex-col gap-6">
+                                <img
+                                    src="./s23.svg"
+                                    className="w-full object-contain block dark:hidden"
+                                    alt="Supported JavaScript frameworks"
+                                />
+                                <img
+                                    src="./s23Dark.svg"
+                                    className="w-full object-contain hidden dark:block"
+                                    alt="Supported JavaScript frameworks"
+                                />
+
+                                <div className="relative flex flex-col items-center text-center flex-1 gap-2.5">
+                                    <h3 id="jsframework-title" className="text-sm font-semibold ">
+                                        JS Framework
+                                    </h3>
+                                    <p className="text-xs text-gray-500 max-w-[15rem]">
+                                        Works with React, Next.js, Vue, and modern JS frameworks.
+                                        Easy setup to integrate into any tech stack.
+                                    </p>
+                                </div>
+                            </div>
+                        </article>
+
+                        {/* 4. Blocks (masonry tall) */}
+                        <article
+                            className="
                             rounded-2xl border bg-white dark:bg-[#1A1A1A]
                             row-span-2 relative overflow-hidden flex flex-col
                         "
-                        aria-labelledby="blocks-title"
-                    >
-                        <div className="relative flex flex-col items-center text-center flex-1 gap-2.5 py-8">
-                            <img src="./s24.svg" className="size-7" alt="" aria-hidden="true"/>
-                            <h3 id="blocks-title" className="text-sm font-semibold ">
-                                Blocks
-                            </h3>
-                            <p className="text-xs text-gray-500 max-w-[15rem]">
-                                Ready-made UI patterns. Quickly copy, modify, and build screens.
-                            </p>
-                        </div>
+                            aria-labelledby="blocks-title"
+                        >
+                            <div className="relative flex flex-col items-center text-center flex-1 gap-2.5 py-8">
+                                <img src="./s24.svg" className="size-7" alt="" aria-hidden="true"/>
+                                <h3 id="blocks-title" className="text-sm font-semibold ">
+                                    Blocks
+                                </h3>
+                                <p className="text-xs text-gray-500 max-w-[15rem]">
+                                    Ready-made UI patterns. Quickly copy, modify, and build screens.
+                                </p>
+                            </div>
 
-                        <img
-                            src="./s26.svg"
-                            className="w-full opacity-80 pointer-events-none"
-                            alt=""
-                            aria-hidden="true"
-                        />
-                    </article>
+                            <img
+                                src="./s26.svg"
+                                className="w-full opacity-80 pointer-events-none block dark:hidden"
+                                alt=""
+                                aria-hidden="true"
+                            />
+                            <img
+                                src="./s26Dark.svg"
+                                className="w-full opacity-80 pointer-events-none hidden dark:block"
+                                alt=""
+                                aria-hidden="true"
+                            />
+                        </article>
 
-                    {/* 5. Customization (masonry tall) */}
-                    <article
-                        className="
+                        {/* 5. Customization (masonry tall) */}
+                        <article
+                            className="
                             rounded-2xl border bg-white dark:bg-[#1A1A1A]
                             row-span-2 relative overflow-hidden flex flex-col
                         "
-                        aria-labelledby="customization-title"
-                    >
-                        <div className="relative flex flex-col items-center text-center flex-1 gap-2.5 py-8">
-                            <img src="./s25.svg" className="size-7" alt="" aria-hidden="true"/>
-                            <h3 id="customization-title" className="text-sm font-semibold ">
-                                Customization
-                            </h3>
-                            <p className="text-xs text-gray-500 max-w-[15rem]">
-                                Components as source code. Fully customizable.
-                            </p>
-                        </div>
+                            aria-labelledby="customization-title"
+                        >
+                            <div className="relative flex flex-col items-center text-center flex-1 gap-2.5 py-8">
+                                <img src="./s25.svg" className="size-7" alt="" aria-hidden="true"/>
+                                <h3 id="customization-title" className="text-sm font-semibold ">
+                                    Customization
+                                </h3>
+                                <p className="text-xs text-gray-500 max-w-[15rem]">
+                                    Components as source code. Fully customizable.
+                                </p>
+                            </div>
 
-                        <img
-                            src="./Illustration.svg"
-                            className="w-full opacity-80 pointer-events-none"
-                            alt=""
-                            aria-hidden="true"
-                        />
-                    </article>
+                            <img
+                                src="./Illustration.svg"
+                                className="w-full opacity-80 pointer-events-none block dark:hidden"
+                                alt=""
+                                aria-hidden="true"
+                            />
 
-                    {/* 6. Figma UI Library */}
-                    <article
-                        className="
+                            <img
+                                src="./IllustrationDark.svg"
+                                className="w-full opacity-80 pointer-events-none hidden dark:block"
+                                alt=""
+                                aria-hidden="true"
+                            />
+                        </article>
+
+                        {/* 6. Figma UI Library */}
+                        <article
+                            className="
                             rounded-2xl border bg-white dark:bg-[#1A1A1A]
                             flex items-center justify-center min-h-[174px]
                         "
-                        aria-labelledby="figma-title"
-                    >
-                        <div className="flex flex-col items-center text-center flex-1 gap-2.5">
-                            <img src="./s27.svg" className="size-7 mb-3" alt="" aria-hidden="true"/>
-                            <h3 id="figma-title" className="text-sm font-semibold ">
-                                Figma UI Library
-                            </h3>
-                            <p className="text-xs text-gray-500 max-w-[15rem]">
-                                Complete Figma system matching real UI components.
-                                Design and develop in sync with shared tokens and styles.
-                            </p>
-                        </div>
-                    </article>
+                            aria-labelledby="figma-title"
+                        >
+                            <div className="flex flex-col items-center text-center flex-1 gap-2.5">
+                                <img src="./s27.svg" className="size-7 mb-3" alt="" aria-hidden="true"/>
+                                <h3 id="figma-title" className="text-sm font-semibold ">
+                                    Figma UI Library
+                                </h3>
+                                <p className="text-xs text-gray-500 max-w-[15rem]">
+                                    Complete Figma system matching real UI components.
+                                    Design and develop in sync with shared tokens and styles.
+                                </p>
+                            </div>
+                        </article>
 
+                    </div>
                 </div>
-            </div>
-        </section>
-        <section
-            id="Section3"
-            aria-labelledby="iconography-title"
-            className="w-full"
-        >
-            <div className="mx-auto max-w-7xl w-full ">
+            </section>
+            <section
+                id="Section3"
+                aria-labelledby="iconography-title"
+                className="w-full"
+            >
+                <div className="mx-auto max-w-7xl w-full ">
 
-                {/* Section Heading */}
-                <h2
-                    id="iconography-title"
-                    className="text-4xl font-semibold tracking-tight  mb-10"
-                >
-                    Iconography
-                </h2>
+                    {/* Section Heading */}
+                    <h2
+                        id="iconography-title"
+                        className="text-3xl font-semibold tracking-tight  mb-8"
+                    >
+                        Iconography
+                    </h2>
 
-                {/* Artwork Container */}
-                <div
-                    className="
+                    {/* Artwork Container */}
+                    <div
+                        className="
                         w-full
                         rounded-3xl
                         overflow-hidden
@@ -247,403 +270,438 @@ export const ComponentShowcase = () => {
                         relative
                         py-[6px]
                     "
-                    role="img"
-                    aria-label="Icon grid and modular icon design demonstration"
-                >
-                    <img
-                        src="./Rows.svg"
-                        alt=""
-                        aria-hidden="true"
-                        className="
+                        role="img"
+                        aria-label="Icon grid and modular icon design demonstration"
+                    >
+                        <img
+                            src="./Rows.svg"
+                            alt=""
+                            aria-hidden="true"
+                            className="
                             w-full
                             h-auto
                             block
                             pointer-events-none
                             select-none
                         "
-                    />
+                        />
+                    </div>
+
                 </div>
+            </section>
+            <section
+                id="Section4"
+                aria-labelledby="components-title"
+                className="w-full"
+            >
+                <div className="mx-auto max-w-7xl w-full">
 
-            </div>
-        </section>
-        <section
-            id="Section4"
-            aria-labelledby="components-title"
-            className="w-full"
-        >
-            <div className="mx-auto max-w-7xl w-full">
+                    {/* Header Row */}
+                    <div className="flex items-center justify-between mb-8">
+                        <h2
+                            id="components-title"
+                            className="text-3xl font-semibold tracking-tight "
+                        >
+                            Components
+                        </h2>
 
-                {/* Header Row */}
-                <div className="flex items-center justify-between mb-10">
-                    <h2
-                        id="components-title"
-                        className="text-4xl font-semibold tracking-tight "
-                    >
-                        Components
-                    </h2>
+                        <a
+                            href="/story/components-overview--overview&globals"
+                            className="text-sm font-medium text-primary hover:underline inline-flex items-center gap-1"
+                        >
+                            Explore all Components
+                            <span aria-hidden="true">↗</span>
+                        </a>
+                    </div>
 
-                    <a
-                        href="/story/components-overview--overview&globals"
-                        className="text-sm font-medium text-primary hover:underline inline-flex items-center gap-1"
-                    >
-                        Explore all Components
-                        <span aria-hidden="true">↗</span>
-                    </a>
-                </div>
+                    {/* Grid */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
 
-                {/* Grid */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-
-                    {/* Alert */}
-                    <a
-                        href="/docs/components-basic-alert--docs"
-                        className="
+                        {/* Alert */}
+                        <a
+                            href="/docs/components-basic-alert--docs"
+                            className="
                             rounded-2xl border bg-white p-6 dark:bg-[#1A1A1A]
                             hover:shadow-md transition-shadow
                             focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0040FF] text-center
                             flex items-center justify-center
                         "
-                    >
-                        <article aria-labelledby="alert-title">
-                            <div className="mb-1.5 flex items-center justify-center">
-                                <img
-                                    src="./alert.svg"
-                                    alt="Alert component preview"
-                                    className="w-full object-contain"
-                                />
-                            </div>
+                        >
+                            <article aria-labelledby="alert-title">
+                                <div className="mb-1.5 flex items-center justify-center">
+                                    <img
+                                        src="./alert.svg"
+                                        alt="Alert component preview"
+                                        className="w-full object-contain block dark:hidden"
+                                    />
+                                    <img
+                                        src="./alertDark.svg"
+                                        alt="Alert component preview"
+                                        className="w-full object-contain hidden dark:block"
+                                    />
+                                </div>
+
+                                <h3
+                                    id="alert-title"
+                                    className="text-sm font-semibold  mb-1.5"
+                                >
+                                    Alert
+                                </h3>
+
+                                <p className="text-xs text-gray-500">2 components</p>
+                            </article>
+                        </a>
+
+                        {/* Avatar */}
+                        <a
+                            href="/docs/components-basic-avatar--docs"
+                            className="
+                            rounded-2xl border bg-white p-6 dark:bg-[#1A1A1A]
+                            hover:shadow-md transition-shadow
+                            focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0040FF] text-center
+                            flex items-center justify-center
+                        "
+                        >
+                            <article aria-labelledby="avatar-title">
+                                <div className="mb-1.5 flex items-center justify-center">
+                                    <img
+                                        src="./avatar.svg"
+                                        alt="Avatar component preview"
+                                        className="w-full object-contain block dark:hidden"
+                                    />
+                                    <img
+                                        src="./avatarDark.svg"
+                                        alt="Avatar component preview"
+                                        className="w-full object-contain hidden dark:block"
+                                    />
+                                </div>
+
+                                <h3 id="avatar-title" className="text-sm font-semibold  mb-1.5">
+                                    Avatar
+                                </h3>
+
+                                <p className="text-xs text-gray-500">28 components</p>
+                            </article>
+                        </a>
+
+                        {/* Accordion */}
+                        <a
+                            href="/docs/components-basic-accordion--docs"
+                            className="
+                           rounded-2xl border bg-white p-6 dark:bg-[#1A1A1A]
+                            hover:shadow-md transition-shadow
+                            focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0040FF] text-center
+                            flex items-center justify-center
+                        "
+                        >
+                            <article aria-labelledby="accordion-title">
+                                <div className="mb-1.5 flex items-center justify-center">
+                                    <img
+                                        src="./accordion.svg"
+                                        alt="Accordion component preview"
+                                        className="w-full object-contain block dark:hidden"
+                                    />
+                                    <img
+                                        src="./accordionDark.svg"
+                                        alt="Accordion component preview"
+                                        className="w-full object-contain hidden dark:block"
+                                    />
+                                </div>
+
+                                <h3 id="accordion-title" className="text-sm font-semibold  mb-1.5">
+                                    Accordion
+                                </h3>
+
+                                <p className="text-xs text-gray-500">2 components</p>
+                            </article>
+                        </a>
+
+                        {/* Badge */}
+                        <a
+                            href="/docs/components-basic-badge--docs"
+                            className="
+                           rounded-2xl border bg-white p-6 dark:bg-[#1A1A1A]
+                            hover:shadow-md transition-shadow
+                            focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0040FF] text-center
+                            flex items-center justify-center
+                        "
+                        >
+                            <article aria-labelledby="badge-title">
+                                <div className="mb-1.5 flex items-center justify-center">
+                                    <img
+                                        src="./badge.svg"
+                                        alt="Badge component preview"
+                                        className="w-full object-contain block dark:hidden"
+                                    />
+                                    <img
+                                        src="./badgeDark.svg"
+                                        alt="Badge component preview"
+                                        className="w-full object-contain hidden dark:block"
+                                    />
+                                </div>
+
+                                <h3 id="badge-title" className="text-sm font-semibold  mb-1.5">
+                                    Badge
+                                </h3>
+
+                                <p className="text-xs text-gray-500">336 components</p>
+                            </article>
+                        </a>
+
+                        {/* Button */}
+                        <a
+                            href="/docs/components-basic-button--docs"
+                            className="
+                            rounded-2xl border bg-white p-6 dark:bg-[#1A1A1A]
+                            hover:shadow-md transition-shadow
+                            focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0040FF] text-center
+                            flex items-center justify-center
+                        "
+                        >
+                            <article aria-labelledby="button-title">
+                                <div className="mb-1.5 flex items-center justify-center">
+                                    <img
+                                        src="./button.svg"
+                                        alt="Button component preview"
+                                        className="w-full object-contain block dark:hidden"
+                                    />
+                                    <img
+                                        src="./buttonDark.svg"
+                                        alt="Button component preview"
+                                        className="w-full object-contain hidden dark:block"
+                                    />
+                                </div>
+
+                                <h3 id="button-title" className="text-sm font-semibold  mb-1.5">
+                                    Button
+                                </h3>
+
+                                <p className="text-xs text-gray-500">1440 components</p>
+                            </article>
+                        </a>
+
+                        {/* Button Group */}
+                        <a
+                            href="/docs/components-basic-button-group--docs"
+                            className="
+                            rounded-2xl border bg-white p-6 dark:bg-[#1A1A1A]
+                            hover:shadow-md transition-shadow
+                            focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0040FF] text-center
+                            flex items-center justify-center
+                        "
+                        >
+                            <article aria-labelledby="buttongroup-title">
+                                <div className="mb-1.5 flex items-center justify-center">
+                                    <img
+                                        src="./button-group.svg"
+                                        alt="Button group component preview"
+                                        className="w-full object-contain block dark:hidden"
+                                    />
+                                    <img
+                                        src="./buttonGroupDark.svg"
+                                        alt="Button group component preview"
+                                        className="w-full object-contain hidden dark:block"
+                                    />
+                                </div>
+
+                                <h3 id="buttongroup-title" className="text-sm font-semibold  mb-1.5">
+                                    Button Group
+                                </h3>
+
+                                <p className="text-xs text-gray-500">72 components</p>
+                            </article>
+                        </a>
+
+                        {/* Checkbox */}
+                        <a
+                            href="/docs/components-basic-checkbox--docs"
+                            className="
+                            rounded-2xl border bg-white p-6 dark:bg-[#1A1A1A]
+                            hover:shadow-md transition-shadow
+                            focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0040FF] text-center
+                            flex items-center justify-center
+                        "
+                        >
+                            <article aria-labelledby="checkbox-title">
+                                <div className="mb-1.5 flex items-center justify-center">
+                                    <img
+                                        src="./checkbox.svg"
+                                        alt="Checkbox component preview"
+                                        className="w-full object-contain block dark:hidden"
+                                    />
+                                    <img
+                                        src="./checkboxDark.svg"
+                                        alt="Checkbox component preview"
+                                        className="w-full object-contain hidden dark:block"
+                                    />
+                                </div>
+
+                                <h3 id="checkbox-title" className="text-sm font-semibold  mb-1.5">
+                                    Checkbox
+                                </h3>
+
+                                <p className="text-xs text-gray-500">90 components</p>
+                            </article>
+                        </a>
+
+                        {/* Popover */}
+                        <a
+                            href="/docs/components-basic-popover--docs"
+                            className="rounded-2xl border bg-white p-6 dark:bg-[#1A1A1A] hover:shadow-md transition-shadow focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0040FF] text-center flex items-center justify-center"
+                        >
+                            <article aria-labelledby="popover-title">
+                                <div className="mb-1.5 flex items-center justify-center">
+                                    <img
+                                        src="./popover.svg"
+                                        alt="Popover component preview"
+                                        className="w-full object-contain block dark:hidden"
+                                    />
+                                    <img
+                                        src="./popoverDark.svg"
+                                        alt="Popover component preview"
+                                        className="w-full object-contain hidden dark:block"
+                                    />
+                                </div>
+
+                                <h3 id="popover-title" className="text-sm font-semibold  mb-1.5">
+                                    Popover
+                                </h3>
+
+                                <p className="text-xs text-gray-500">1 component</p>
+                            </article>
+                        </a>
+
+                    </div>
+                </div>
+            </section>
+            <section className={'border  rounded-2xl overflow-hidden ImageSplitter'}>
+                <ImageSplitter
+                    left="./Light.svg"
+                    right="./Dark.svg"
+
+                />
+            </section>
+            <section
+                id="Section5"
+                aria-labelledby="a11y-title"
+                className="w-full"
+            >
+                <div className="mx-auto max-w-7xl w-full">
+
+                    {/* Header */}
+                    <div className="flex items-center justify-between mb-8">
+                        <h2
+                            id="a11y-title"
+                            className="text-3xl font-semibold tracking-tight"
+                        >
+                            Built with Accessibility in Mind
+                        </h2>
+
+                        <a
+                            href="/accessibility"
+                            className="text-sm font-medium text-primary hover:underline inline-flex items-center gap-1"
+                        >
+                            Explore Accessibility
+                            <span aria-hidden="true">↗</span>
+                        </a>
+                    </div>
+
+                    {/* 3-Card Grid */}
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+
+                        {/* Card 1 – Accessible Visuals */}
+                        <article
+                            aria-labelledby="visuals-title"
+                            className="
+                                                rounded-2xl border bg-white dark:bg-[#1A1A1A] p-8
+                                                 hover:shadow-md transition-shadow
+                                                text-center
+                                            "
+                        >
+                            <img
+                                src="./eye.svg"
+                                alt=""
+                                aria-hidden="true"
+                                className="mx-auto mb-4 size-10"
+                            />
 
                             <h3
-                                id="alert-title"
-                                className="text-sm font-semibold  mb-1.5"
+                                id="visuals-title"
+                                className="text-sm font-semibold  mb-2.5"
                             >
-                                Alert
+                                Accessible Visuals
                             </h3>
 
-                            <p className="text-xs text-gray-500">2 components</p>
+                            <p className="text-xs text-gray-500">
+                                High contrast, scalable text, and clear hierarchy. Icons include
+                                labels or ARIA support.
+                            </p>
                         </article>
-                    </a>
 
-                    {/* Avatar */}
-                    <a
-                        href="/docs/components-basic-avatar--docs"
-                        className="
-                            rounded-2xl border bg-white p-6 dark:bg-[#1A1A1A]
-                            hover:shadow-md transition-shadow
-                            focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0040FF] text-center
-                            flex items-center justify-center
-                        "
-                    >
-                        <article aria-labelledby="avatar-title">
-                            <div className="mb-1.5 flex items-center justify-center">
-                                <img
-                                    src="./avatar.svg"
-                                    alt="Avatar component preview"
-                                    className="w-full object-contain"
-                                />
-                            </div>
-
-                            <h3 id="avatar-title" className="text-sm font-semibold  mb-1.5">
-                                Avatar
-                            </h3>
-
-                            <p className="text-xs text-gray-500">28 components</p>
-                        </article>
-                    </a>
-
-                    {/* Accordion */}
-                    <a
-                        href="/docs/components-basic-accordion--docs"
-                        className="
-                           rounded-2xl border bg-white p-6 dark:bg-[#1A1A1A]
-                            hover:shadow-md transition-shadow
-                            focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0040FF] text-center
-                            flex items-center justify-center
-                        "
-                    >
-                        <article aria-labelledby="accordion-title">
-                            <div className="mb-1.5 flex items-center justify-center">
-                                <img
-                                    src="./accordion.svg"
-                                    alt="Accordion component preview"
-                                    className="w-full object-contain"
-                                />
-                            </div>
-
-                            <h3 id="accordion-title" className="text-sm font-semibold  mb-1.5">
-                                Accordion
-                            </h3>
-
-                            <p className="text-xs text-gray-500">2 components</p>
-                        </article>
-                    </a>
-
-                    {/* Badge */}
-                    <a
-                        href="/docs/components-basic-badge--docs"
-                        className="
-                           rounded-2xl border bg-white p-6 dark:bg-[#1A1A1A]
-                            hover:shadow-md transition-shadow
-                            focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0040FF] text-center
-                            flex items-center justify-center
-                        "
-                    >
-                        <article aria-labelledby="badge-title">
-                            <div className="mb-1.5 flex items-center justify-center">
-                                <img
-                                    src="./badge.svg"
-                                    alt="Badge component preview"
-                                    className="w-full object-contain"
-                                />
-                            </div>
-
-                            <h3 id="badge-title" className="text-sm font-semibold  mb-1.5">
-                                Badge
-                            </h3>
-
-                            <p className="text-xs text-gray-500">336 components</p>
-                        </article>
-                    </a>
-
-                    {/* Button */}
-                    <a
-                        href="/docs/components-basic-button--docs"
-                        className="
-                            rounded-2xl border bg-white p-6 dark:bg-[#1A1A1A]
-                            hover:shadow-md transition-shadow
-                            focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0040FF] text-center
-                            flex items-center justify-center
-                        "
-                    >
-                        <article aria-labelledby="button-title">
-                            <div className="mb-1.5 flex items-center justify-center">
-                                <img
-                                    src="./button.svg"
-                                    alt="Button component preview"
-                                    className="w-full object-contain"
-                                />
-                            </div>
-
-                            <h3 id="button-title" className="text-sm font-semibold  mb-1.5">
-                                Button
-                            </h3>
-
-                            <p className="text-xs text-gray-500">1440 components</p>
-                        </article>
-                    </a>
-
-                    {/* Button Group */}
-                    <a
-                        href="/docs/components-basic-button-group--docs"
-                        className="
-                            rounded-2xl border bg-white p-6 dark:bg-[#1A1A1A]
-                            hover:shadow-md transition-shadow
-                            focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0040FF] text-center
-                            flex items-center justify-center
-                        "
-                    >
-                        <article aria-labelledby="buttongroup-title">
-                            <div className="mb-1.5 flex items-center justify-center">
-                                <img
-                                    src="./button-group.svg"
-                                    alt="Button group component preview"
-                                    className="w-full object-contain"
-                                />
-                            </div>
-
-                            <h3 id="buttongroup-title" className="text-sm font-semibold  mb-1.5">
-                                Button Group
-                            </h3>
-
-                            <p className="text-xs text-gray-500">72 components</p>
-                        </article>
-                    </a>
-
-                    {/* Checkbox */}
-                    <a
-                        href="/docs/components-basic-checkbox--docs"
-                        className="
-                            rounded-2xl border bg-white p-6 dark:bg-[#1A1A1A]
-                            hover:shadow-md transition-shadow
-                            focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0040FF] text-center
-                            flex items-center justify-center
-                        "
-                    >
-                        <article aria-labelledby="checkbox-title">
-                            <div className="mb-1.5 flex items-center justify-center">
-                                <img
-                                    src="./checkbox.svg"
-                                    alt="Checkbox component preview"
-                                    className="w-full object-contain"
-                                />
-                            </div>
-
-                            <h3 id="checkbox-title" className="text-sm font-semibold  mb-1.5">
-                                Checkbox
-                            </h3>
-
-                            <p className="text-xs text-gray-500">90 components</p>
-                        </article>
-                    </a>
-
-                    {/* Popover */}
-                    <a
-                        href="/docs/components-basic-popover--docs"
-                        className="
-                           rounded-2xl border bg-white p-6 dark:bg-[#1A1A1A]
-                            hover:shadow-md transition-shadow
-                            focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0040FF] text-center
-                            flex items-center justify-center
-                        "
-                    >
-                        <article aria-labelledby="popover-title">
-                            <div className="mb-1.5 flex items-center justify-center">
-                                <img
-                                    src="./popover.svg"
-                                    alt="Popover component preview"
-                                    className="w-full object-contain"
-                                />
-                            </div>
-
-                            <h3 id="popover-title" className="text-sm font-semibold  mb-1.5">
-                                Popover
-                            </h3>
-
-                            <p className="text-xs text-gray-500">1 component</p>
-                        </article>
-                    </a>
-
-                </div>
-            </div>
-        </section>
-        <section className={'border  rounded-2xl overflow-hidden ImageSplitter'}>
-            <ImageSplitter
-                left="./Light.svg"
-                right="./Dark.svg"
-
-            />
-        </section>
-        <section
-            id="Section5"
-            aria-labelledby="a11y-title"
-            className="w-full"
-        >
-            <div className="mx-auto max-w-7xl w-full">
-
-                {/* Header */}
-                <div className="flex items-center justify-between mb-10">
-                    <h2
-                        id="a11y-title"
-                        className="text-4xl font-semibold tracking-tight"
-                    >
-                        Built with Accessibility in Mind
-                    </h2>
-
-                    <a
-                        href="/accessibility"
-                        className="text-sm font-medium text-primary hover:underline inline-flex items-center gap-1"
-                    >
-                        Explore Accessibility
-                        <span aria-hidden="true">↗</span>
-                    </a>
-                </div>
-
-                {/* 3-Card Grid */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-
-                    {/* Card 1 – Accessible Visuals */}
-                    <article
-                        aria-labelledby="visuals-title"
-                        className="
+                        {/* Card 2 – Inclusive Interaction */}
+                        <article
+                            aria-labelledby="interaction-title"
+                            className="
                                                 rounded-2xl border bg-white dark:bg-[#1A1A1A] p-8
                                                  hover:shadow-md transition-shadow
                                                 text-center
                                             "
-                    >
-                        <img
-                            src="./eye.svg"
-                            alt=""
-                            aria-hidden="true"
-                            className="mx-auto mb-4 size-10"
-                        />
-
-                        <h3
-                            id="visuals-title"
-                            className="text-sm font-semibold  mb-2.5"
                         >
-                            Accessible Visuals
-                        </h3>
+                            <img
+                                src="./pointer-click.svg"
+                                alt=""
+                                aria-hidden="true"
+                                className="mx-auto mb-4 size-10"
+                            />
 
-                        <p className="text-xs text-gray-500">
-                            High contrast, scalable text, and clear hierarchy. Icons include
-                            labels or ARIA support.
-                        </p>
-                    </article>
+                            <h3
+                                id="interaction-title"
+                                className="text-sm font-semibold  mb-2.5"
+                            >
+                                Inclusive Interaction
+                            </h3>
 
-                    {/* Card 2 – Inclusive Interaction */}
-                    <article
-                        aria-labelledby="interaction-title"
-                        className="
+                            <p className="text-xs text-gray-500">
+                                Clear focus indicators support keyboard navigation,
+                                and motion is reduced based on user settings.
+                            </p>
+                        </article>
+
+                        {/* Card 3 – Semantic Structure */}
+                        <article
+                            aria-labelledby="semantic-title"
+                            className="
                                                 rounded-2xl border bg-white dark:bg-[#1A1A1A] p-8
                                                  hover:shadow-md transition-shadow
                                                 text-center
                                             "
-                    >
-                        <img
-                            src="./pointer-click.svg"
-                            alt=""
-                            aria-hidden="true"
-                            className="mx-auto mb-4 size-10"
-                        />
-
-                        <h3
-                            id="interaction-title"
-                            className="text-sm font-semibold  mb-2.5"
                         >
-                            Inclusive Interaction
-                        </h3>
+                            <img
+                                src="./sementics.svg"
+                                alt=""
+                                aria-hidden="true"
+                                className="mx-auto mb-4 size-10"
+                            />
 
-                        <p className="text-xs text-gray-500">
-                            Clear focus indicators support keyboard navigation,
-                            and motion is reduced based on user settings.
-                        </p>
-                    </article>
+                            <h3
+                                id="semantic-title"
+                                className="text-sm font-semibold  mb-2.5"
+                            >
+                                Semantic Structure
+                            </h3>
 
-                    {/* Card 3 – Semantic Structure */}
-                    <article
-                        aria-labelledby="semantic-title"
-                        className="
-                                                rounded-2xl border bg-white dark:bg-[#1A1A1A] p-8
-                                                 hover:shadow-md transition-shadow
-                                                text-center
-                                            "
-                    >
-                        <img
-                            src="./sementics.svg"
-                            alt=""
-                            aria-hidden="true"
-                            className="mx-auto mb-4 size-10"
-                        />
+                            <p className="text-xs text-gray-500">
+                                Form fields have clear labels and errors, use semantic HTML/ARIA,
+                                and don’t rely on color alone.
+                            </p>
+                        </article>
 
-                        <h3
-                            id="semantic-title"
-                            className="text-sm font-semibold  mb-2.5"
-                        >
-                            Semantic Structure
-                        </h3>
-
-                        <p className="text-xs text-gray-500">
-                            Form fields have clear labels and errors, use semantic HTML/ARIA,
-                            and don’t rely on color alone.
-                        </p>
-                    </article>
-
+                    </div>
                 </div>
-            </div>
-        </section>
-    </div>
+            </section>
+        </div>
 
-);
+    );
 };
 
 export const BestPractices = () => null;
