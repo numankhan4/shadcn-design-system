@@ -92,7 +92,7 @@ import {
   PaginationItem,
   PaginationEllipsis,
 } from "../../../components/ui/pagination";
-import { PaginationPro } from '../../../components/variants/pagination/pagination-pro';
+import { PaginationProGroup, PaginationProInfo, PaginationProNavigation, PaginationProPageSize } from '../../../components/variants/pagination/pagination-pro';
 import { Button } from "../../../components/ui/Button";
 import { Input } from "../../../components/ui/Input";
 import {
@@ -842,21 +842,82 @@ function DataTableDemo({
               }}
               itemLabel="rows"
             /> */}
-            <PaginationPro
-                currentPage={table.getState().pagination.pageIndex + 1}
-                totalPages={20}
-                onPageChange={(page) => {
-                table.setPageIndex(page - 1);
-              }}
-                showPageSize={true}
-                pageSizes={[5, 10, 20, 50]}
-                pageSize={10}
-                showGoToPage={true}
-                siblingCount={2}
-                totalItems={200}
-                compact={false}
-                className="justify-center"
-              />
+            {/* MobileResponsive PaginationPro layout */}
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between w-full gap-4">
+              {/* Left: Info (desktop) or PageSize (mobile) */}
+              <div className="flex items-center justify-center sm:justify-start">
+                <div className="hidden sm:block">
+                  <PaginationProGroup
+                    currentPage={table.getState().pagination.pageIndex + 1}
+                    totalPages={table.getPageCount()}
+                    onPageChange={page => table.setPageIndex(page - 1)}
+                    pageSize={table.getState().pagination.pageSize}
+                    totalItems={table.getFilteredRowModel().rows.length}
+                  >
+                    <PaginationProInfo 
+                      format={(current, size, total, pages) => `Page ${current} of ${pages}`}
+                    />
+                  </PaginationProGroup>
+                </div>
+                <div className="sm:hidden">
+                  <PaginationProGroup
+                    currentPage={table.getState().pagination.pageIndex + 1}
+                    totalPages={table.getPageCount()}
+                    onPageChange={page => table.setPageIndex(page - 1)}
+                    pageSize={table.getState().pagination.pageSize}
+                    totalItems={table.getFilteredRowModel().rows.length}
+                  >
+                    <PaginationProPageSize 
+                      pageSizes={[3, 5, 10, 20, 50]}
+                      onPageSizeChange={size => table.setPageSize(size)}
+                    />
+                  </PaginationProGroup>
+                </div>
+              </div>
+              {/* Center: Navigation */}
+              <div className="flex items-center justify-center">
+                <PaginationProGroup
+                  currentPage={table.getState().pagination.pageIndex + 1}
+                  totalPages={table.getPageCount()}
+                  onPageChange={page => table.setPageIndex(page - 1)}
+                  pageSize={table.getState().pagination.pageSize}
+                  totalItems={table.getFilteredRowModel().rows.length}
+                >
+                  <PaginationProNavigation siblingCount={1} />
+                </PaginationProGroup>
+              </div>
+              {/* Right: PageSize (desktop) or Info (mobile) */}
+              <div className="flex items-center justify-center sm:justify-end">
+                <div className="hidden sm:block">
+                  <PaginationProGroup
+                    currentPage={table.getState().pagination.pageIndex + 1}
+                    totalPages={table.getPageCount()}
+                    onPageChange={page => table.setPageIndex(page - 1)}
+                    pageSize={table.getState().pagination.pageSize}
+                    totalItems={table.getFilteredRowModel().rows.length}
+                  >
+                    <PaginationProPageSize 
+                      pageSizes={[3, 5, 10, 20, 50]}
+                      onPageSizeChange={size => table.setPageSize(size)}
+                    />
+                  </PaginationProGroup>
+                </div>
+                <div className="sm:hidden">
+                  <PaginationProGroup
+                    currentPage={table.getState().pagination.pageIndex + 1}
+                    totalPages={table.getPageCount()}
+                    onPageChange={page => table.setPageIndex(page - 1)}
+                    pageSize={table.getState().pagination.pageSize}
+                    totalItems={table.getFilteredRowModel().rows.length}
+                  >
+                    <PaginationProInfo 
+                      format={(current, size, total, pages) => `Page ${current} of ${pages}`}
+                      className="text-sm whitespace-nowrap"
+                    />
+                  </PaginationProGroup>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       )}
@@ -2548,21 +2609,22 @@ const ComprehensiveDataTableDemo = () => {
             }}
             itemLabel="rows"
           /> */}
-          <PaginationPro
-                currentPage={table.getState().pagination.pageIndex + 1}
-                totalPages={20}
-                onPageChange={(page) => {
-                table.setPageIndex(page - 1);
-              }}
-                showPageSize={true}
-                pageSizes={[5, 10, 20, 50]}
-                pageSize={10}
-                showGoToPage={true}
-                siblingCount={2}
-                totalItems={200}
-                compact={false}
-                className="justify-center"
-              />
+          {/* MobileResponsive PaginationPro layout (context pattern) */}
+          <PaginationProGroup
+            currentPage={table.getState().pagination.pageIndex + 1}
+            totalPages={Math.max(1, Math.ceil(table.getFilteredRowModel().rows.length / table.getState().pagination.pageSize))}
+            onPageChange={(page) => table.setPageIndex(page - 1)}
+            pageSize={table.getState().pagination.pageSize}
+            totalItems={table.getFilteredRowModel().rows.length}
+            direction="horizontal"
+            align="between"
+            gap="md"
+            className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4 justify-center"
+          >
+            <PaginationProInfo showRange className="justify-center sm:justify-start" />
+            <PaginationProPageSize pageSizes={[5, 10, 20, 50]} onPageSizeChange={(size) => table.setPageSize(size)} className="justify-center sm:justify-start" />
+            <PaginationProNavigation siblingCount={2} className="justify-center" />
+          </PaginationProGroup>
         </div>
       </div>
 
@@ -3511,18 +3573,82 @@ export default function ComprehensiveDataTableDemo() {
           of {table.getFilteredRowModel().rows.length} results
         </div>
         <div className="order-1 sm:order-2">
-          <PaginationCompactWithInput
-            currentPage={table.getState().pagination.pageIndex + 1}
-            rowsPerPage={table.getState().pagination.pageSize}
-            totalItems={table.getFilteredRowModel().rows.length}
-            onPageChange={(page) => {
-              table.setPageIndex(page - 1)
-            }}
-            onRowsPerPageChange={(rowsPerPage) => {
-              table.setPageSize(rowsPerPage)
-            }}
-            itemLabel="rows"
-          />
+          {/* MobileResponsive PaginationPro layout */}
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between w-full gap-4">
+            {/* Left: Info (desktop) or PageSize (mobile) */}
+            <div className="flex items-center justify-center sm:justify-start">
+              <div className="hidden sm:block">
+                <PaginationProGroup
+                  currentPage={table.getState().pagination.pageIndex + 1}
+                  totalPages={table.getPageCount()}
+                  onPageChange={(page: number) => table.setPageIndex(page - 1)}
+                  pageSize={table.getState().pagination.pageSize}
+                  totalItems={table.getFilteredRowModel().rows.length}
+                >
+                  <PaginationProInfo 
+                    format={(current: number, size: number, total: number, pages: number) => Page {current} of {pages}}
+                  />
+                </PaginationProGroup>
+              </div>
+              <div className="sm:hidden">
+                <PaginationProGroup
+                  currentPage={table.getState().pagination.pageIndex + 1}
+                  totalPages={table.getPageCount()}
+                  onPageChange={(page: number) => table.setPageIndex(page - 1)}
+                  pageSize={table.getState().pagination.pageSize}
+                  totalItems={table.getFilteredRowModel().rows.length}
+                >
+                  <PaginationProPageSize 
+                    pageSizes={[5, 10, 20, 50, 100]}
+                    onPageSizeChange={(size: number) => table.setPageSize(size)}
+                  />
+                </PaginationProGroup>
+              </div>
+            </div>
+            {/* Center: Navigation */}
+            <div className="flex items-center justify-center">
+              <PaginationProGroup
+                currentPage={table.getState().pagination.pageIndex + 1}
+                totalPages={table.getPageCount()}
+                onPageChange={(page: number) => table.setPageIndex(page - 1)}
+                pageSize={table.getState().pagination.pageSize}
+                totalItems={table.getFilteredRowModel().rows.length}
+              >
+                <PaginationProNavigation siblingCount={1} />
+              </PaginationProGroup>
+            </div>
+            {/* Right: PageSize (desktop) or Info (mobile) */}
+            <div className="flex items-center justify-center sm:justify-end">
+              <div className="hidden sm:block">
+                <PaginationProGroup
+                  currentPage={table.getState().pagination.pageIndex + 1}
+                  totalPages={table.getPageCount()}
+                  onPageChange={(page: number) => table.setPageIndex(page - 1)}
+                  pageSize={table.getState().pagination.pageSize}
+                  totalItems={table.getFilteredRowModel().rows.length}
+                >
+                  <PaginationProPageSize 
+                    pageSizes={[5, 10, 20, 50, 100]}
+                    onPageSizeChange={(size: number) => table.setPageSize(size)}
+                  />
+                </PaginationProGroup>
+              </div>
+              <div className="sm:hidden">
+                <PaginationProGroup
+                  currentPage={table.getState().pagination.pageIndex + 1}
+                  totalPages={table.getPageCount()}
+                  onPageChange={(page: number) => table.setPageIndex(page - 1)}
+                  pageSize={table.getState().pagination.pageSize}
+                  totalItems={table.getFilteredRowModel().rows.length}
+                >
+                  <PaginationProInfo 
+                    format={(current: number, size: number, total: number, pages: number) => Page {current} of {pages}}
+                    className="text-sm whitespace-nowrap"
+                  />
+                </PaginationProGroup>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
