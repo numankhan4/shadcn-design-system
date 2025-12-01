@@ -1,5 +1,4 @@
 import type { StorybookConfig } from '@storybook/react-vite';
-// Simplified: use literal addon names
 
 // Official Storybook story ordering configuration
 const storyOrder = [
@@ -14,6 +13,10 @@ const storyOrder = [
   'Changelog'
 ];
 
+// Determine whether we are running a production Storybook build
+const isProdBuild =
+    process.env.NODE_ENV === 'production' ||
+    process.env.STORYBOOK_BUILD === '1';
 
 const config: StorybookConfig = {
   stories: [
@@ -27,7 +30,10 @@ const config: StorybookConfig = {
   addons: [
     '@storybook/addon-links',
     '@storybook/addon-a11y',
-    '@storybook/addon-coverage',
+
+    // Disable coverage for production Storybook builds (prevents OOM)
+    !isProdBuild && '@storybook/addon-coverage',
+
     '@storybook/addon-storysource',
     {
       name: '@storybook/addon-essentials',
@@ -37,7 +43,6 @@ const config: StorybookConfig = {
             providerImportSource: '@mdx-js/react',
           },
         },
-        // Configure which essentials to include
         actions: true,
         backgrounds: true,
         controls: true,
@@ -48,7 +53,7 @@ const config: StorybookConfig = {
         outline: true,
       },
     },
-  ],
+  ].filter(Boolean),
 
   framework: {
     name: '@storybook/react-vite',
