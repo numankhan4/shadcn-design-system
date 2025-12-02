@@ -283,6 +283,23 @@ export const Sizes: Story = {
   render: () => (
     <div className="space-y-6">
       <div className="space-y-2">
+        <Label className="text-sm">Extra Small Size</Label>
+        <Select>
+          <SelectTrigger className="w-full max-w-xs !h-7 px-2.5 py-0.5 rounded-md text-xs">
+            <SelectValue placeholder="Extra small select (h-7)" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="xs1">Extra Small Option 1</SelectItem>
+            <SelectItem value="xs2">Extra Small Option 2</SelectItem>
+            <SelectItem value="xs3">Extra Small Option 3</SelectItem>
+          </SelectContent>
+        </Select>
+        <p className="text-xs text-muted-foreground">
+          Height: 28px (h-7) | Padding: 2px 10px (py-0.5 px-2.5) | Font: 12px (text-xs)
+        </p>
+      </div>
+
+      <div className="space-y-2">
         <Label className="text-sm">Small Size</Label>
         <Select>
           <SelectTrigger className="w-full max-w-xs rounded-md text-xs" size="sm">
