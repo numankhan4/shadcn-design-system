@@ -64,8 +64,8 @@ const useRating = () => {
 ------------------------------------------------------- */
 const sizeMap: Record<Size, { star: string; gap: string; text: string }> = {
     sm: { star: "w-4 h-4", gap: "gap-2", text: "text-xs" },
-    md: { star: "w-5 h-5", gap: "gap-2.5", text: "text-sm" },
-    lg: { star: "w-6 h-6", gap: "gap-3", text: "text-base" },
+    md: { star: "w-6 h-6", gap: "gap-2.5", text: "text-sm" },
+    lg: { star: "w-9 h-9", gap: "gap-3", text: "text-base" },
 };
 
 /* -------------------------------------------------------

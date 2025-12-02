@@ -412,22 +412,6 @@ export const Sizes: Story = {
             Height: 40px • Padding: 16px • Font: 16px
           </p>
         </div>
-
-        <div className="space-y-3 pt-4 border-t border-border">
-          <p className="text-sm font-medium">Usage Example</p>
-          <div className="rounded-md bg-muted/50 p-4">
-            <code className="text-xs font-mono block space-y-1">
-              <div className="text-muted-foreground">{'// Import the Input component'}</div>
-              <div>{'import { Input } from "@/components/ui/Input";'}</div>
-              <div className="h-2"></div>
-              <div className="text-muted-foreground">{'// Use with className for custom sizes'}</div>
-              <div>{'<Input className="h-7 px-2 py-1 text-xs" placeholder="Extra small" />'}</div>
-              <div>{'<Input className="h-8 px-3 py-1.5 text-sm" placeholder="Small" />'}</div>
-              <div>{'<Input placeholder="Medium (default)" />'}</div>
-              <div>{'<Input className="h-10 px-4 py-2 text-base" placeholder="Large" />'}</div>
-            </code>
-          </div>
-        </div>
       </div>
     </div>
   ),
