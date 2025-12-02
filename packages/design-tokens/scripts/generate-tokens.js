@@ -730,14 +730,17 @@ function run() {
     return tokens;
   }
 
+  // Convert tailwindColors dictionary to array
+  const tailwindVars = Object.values(tailwindColors);
+
   // Extract Default theme
   const defaultTheme = findThemeModes('Default');
-  const defaultLight = buildTokens([...defaultTheme.lightVars, ...modeVars.light, ...effectVars.light]);
-  const defaultDark = buildTokens([...defaultTheme.darkVars, ...modeVars.dark, ...effectVars.dark]);
+  const defaultLight = buildTokens([...tailwindVars, ...defaultTheme.lightVars, ...modeVars.light, ...effectVars.light]);
+  const defaultDark = buildTokens([...tailwindVars, ...defaultTheme.darkVars, ...modeVars.dark, ...effectVars.dark]);
   // Extract High Contrast theme
   const hcTheme = findThemeModes('High Contrast');
-  const hcLight = buildTokens([...hcTheme.lightVars, ...modeVars.light, ...effectVars.light]);
-  const hcDark = buildTokens([...hcTheme.darkVars, ...modeVars.dark, ...effectVars.dark]);
+  const hcLight = buildTokens([...tailwindVars, ...hcTheme.lightVars, ...modeVars.light, ...effectVars.light]);
+  const hcDark = buildTokens([...tailwindVars, ...hcTheme.darkVars, ...modeVars.dark, ...effectVars.dark]);
 
   // Add custom tokens if any
   let customVars = [];
