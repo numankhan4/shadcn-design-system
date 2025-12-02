@@ -426,7 +426,6 @@ export const OtherVariations: Story = {
               <DownloadIcon className="size-4" />
               Download
             </Button>
-            <ButtonGroupSeparator />
             {/* Non-interactive count cell using default border color (--border) */}
             <div className="flex h-9 items-center px-3 text-sm font-mono border border-l bg-background rounded-r-md select-none">
               15k
@@ -451,7 +450,6 @@ export const OtherVariations: Story = {
               )}
               Like
             </Button>
-            <ButtonGroupSeparator />
             <div className="flex h-9 items-center px-3 text-sm font-mono border border-l bg-background rounded-r-md select-none" aria-label="likes count">
               {likes}
             </div>
@@ -552,7 +550,7 @@ export const OtherVariations: Story = {
           <ButtonGroup>
             <Button 
               variant="outline" 
-              className="gap-2 -mr-1"
+              className="gap-2"
               onClick={() => {
                 // User can customize this function
                 console.log('Live preview clicked');
@@ -561,7 +559,6 @@ export const OtherVariations: Story = {
             >
               Live preview
             </Button>
-            <ButtonGroupSeparator />
             <Button 
               variant="outline" 
               size="icon" 
@@ -653,7 +650,6 @@ import { DownloadIcon } from '@c4/shad-icons';
     <DownloadIcon className="size-4" />
     Download
   </Button>
-  <ButtonGroupSeparator />
   {/* Non-interactive counter using default border color */}
   <div className="flex h-9 items-center px-3 text-sm font-mono border border-l bg-background rounded-r-md select-none">
     15k
@@ -704,7 +700,6 @@ const handleLike = () => {
     )}
     Like
   </Button>
-  <ButtonGroupSeparator />
   <div 
     className="flex h-9 items-center px-3 text-sm font-mono border border-l bg-background rounded-r-md select-none"
     aria-label="likes count"
@@ -818,7 +813,6 @@ import { ExternalLinkIcon } from '@c4/shad-icons';
   >
     Live preview
   </Button>
-  <ButtonGroupSeparator />
   <Button 
     variant="outline" 
     size="icon" 
