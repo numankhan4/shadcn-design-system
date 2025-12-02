@@ -23,10 +23,10 @@ const fabTriggerVariants = cva(
         ghost: "bg-gray-800/50 text-white hover:bg-gray-800/70 backdrop-blur-sm",
       },
       size: {
-        sm: "h-12 w-12 text-sm",
-        md: "h-14 w-14 text-base",
-        lg: "h-16 w-16 text-lg",
-        xl: "h-20 w-20 text-xl",
+        sm: "h-10 w-10 text-sm",
+        md: "h-12 w-12 text-base",
+        lg: "h-14 w-14 text-lg",
+        xl: "h-16 w-16 text-xl",
       },
       shape: {
         circle: "rounded-full",

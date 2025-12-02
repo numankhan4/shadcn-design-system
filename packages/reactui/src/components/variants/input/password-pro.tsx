@@ -36,6 +36,7 @@ export interface PasswordProRequirementsProps {
   value: string;
   /** Additional class names */
   className?: string;
+  variant?: 'box' | string;
 }
 
 // Convenience wrapper props
@@ -55,6 +56,8 @@ export interface PasswordProProps
   pill?: boolean;
   /** Default value for uncontrolled mode */
   defaultValue?: string;
+  /** Variant for layout: 'box' (default) or 'plain' */
+  variant?: 'box' | 'plain';
 }
 
 const sizeClasses = {
@@ -114,9 +117,9 @@ export const PasswordProInput = React.forwardRef<HTMLInputElement, PasswordProIn
           tabIndex={-1}
         >
           {showPassword ? (
-            <EyeOff className="h-4 w-4" />
+            <EyeOff className="h-4 w-4 text-muted-foreground" />
           ) : (
-            <Eye className="h-4 w-4" />
+            <Eye className="h-4 w-4 text-muted-foreground" />
           )}
         </Button>
       </div>
@@ -162,7 +165,7 @@ PasswordProStrength.displayName = 'PasswordProStrength';
 
 // Requirements List Component
 export const PasswordProRequirements = React.forwardRef<HTMLDivElement, PasswordProRequirementsProps>(
-  ({ value, className }, ref) => {
+  ({ value, className, variant }, ref) => {
     const password = String(value || '');
     const { score, checks } = getPasswordStrength(password);
 
@@ -173,11 +176,24 @@ export const PasswordProRequirements = React.forwardRef<HTMLDivElement, Password
     return (
       <div ref={ref} className={cn('mt-2', className)}>
         <div className="text-sm font-medium text-foreground mb-1">{labelText}</div>
-        <ul className="flex flex-col gap-1 ml-1">
+        <ul className={cn("flex flex-col ml-1", variant === "box" ? "gap-2 mt-3" : "gap-1")}>
           {passwordRequirements.map(req => (
-            <li key={req.key} className="flex items-center gap-2 text-xs text-muted-foreground">
-              {checks[req.key] ? <Check className="h-4 w-4 text-green-600" /> : <X className="h-4 w-4 text-muted-foreground" />}
-              <span className={checks[req.key] ? 'text-green-700' : 'text-muted-foreground'}>{req.label}</span>
+            <li
+              key={req.key}
+              className={
+                cn(
+                  "flex items-center gap-2 text-xs",
+                  variant === "box" ? "text-foreground" : "text-muted-foreground"
+                )
+              }
+            >
+              {checks[req.key]
+                ? <Check className="h-4 w-4 text-green-600" />
+                : <X className={cn("h-4 w-4", variant === "box" ? "text-foreground" : "text-muted-foreground")} />}
+              <span className={checks[req.key]
+                ? "text-green-700"
+                : variant === "box" ? "text-foreground" : "text-muted-foreground"
+              }>{req.label}</span>
             </li>
           ))}
         </ul>
@@ -201,10 +217,12 @@ export const PasswordPro = React.forwardRef<HTMLInputElement, PasswordProProps>(
       value,
       defaultValue = '',
       onChange,
+      variant,
       ...restProps 
     } = props;
     const [showPassword, setShowPassword] = useState(false);
     const [internalValue, setInternalValue] = useState(defaultValue);
+    const [showStrengthMeter, setShowStrengthMeter] = useState(false);
     
     // Determine if this is controlled or uncontrolled
     const isControlled = value !== undefined;
@@ -227,8 +245,12 @@ export const PasswordPro = React.forwardRef<HTMLInputElement, PasswordProProps>(
     const hasError = Boolean(error);
     const password = String(currentValue || '');
 
+    // Force box layout unless variant is explicitly 'plain'
+    const effectiveVariant = variant === 'plain' ? 'plain' : 'box';
+    const isBox = effectiveVariant === 'box';
+
     return (
-      <div className="w-full flex flex-col gap-2">
+      <div className={cn("w-full flex flex-col gap-2", isBox && "relative") }>
         {label && <label className="mb-1 font-medium text-sm text-foreground/80">{label}</label>}
         <PasswordProInput
           ref={ref}
@@ -240,12 +262,19 @@ export const PasswordPro = React.forwardRef<HTMLInputElement, PasswordProProps>(
           pill={pill}
           className={className}
           aria-describedby={hasError ? 'password-error' : undefined}
+          onFocus={() => setShowStrengthMeter(true)}
+          onBlur={() => setShowStrengthMeter(false)}
           {...restProps}
         />
-        {showStrength && password && (
-          <div className="flex flex-col gap-2 mt-2">
+        {showStrengthMeter && password && (
+          <div className={cn(
+            "flex flex-col gap-2 mt-2",
+            isBox
+              ? "absolute left-0 w-full p-4 bg-card shadow z-10 top-full border rounded-md"
+              : ""
+          )}>
             <PasswordProStrength value={password} />
-            <PasswordProRequirements value={password} />
+            <PasswordProRequirements value={password} variant={isBox ? 'box' : 'plain'} />
           </div>
         )}
         {hasError && (
@@ -301,5 +330,3 @@ PasswordPro.displayName = 'PasswordPro';
 // </div>
 
 export default PasswordPro;
-
-
