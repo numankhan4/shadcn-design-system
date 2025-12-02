@@ -1,0 +1,489 @@
+import { Meta, Canvas, Controls } from '@storybook/blocks';
+import * as ComboboxProStories from './ComboboxPro.stories';
+
+<Meta of={ComboboxProStories} />
+
+# ComboboxPro
+
+An enhanced combobox component with avatar support, multi-select functionality, and advanced features like grouping, search, and custom item creation.
+
+## Overview
+
+The ComboboxPro component extends the base Combobox with rich features for better user experience:
+
+### Key Features
+
+- ✅ **Avatar Support**: Display avatars or icons with items
+- ✅ **Multi-Select**: Checkbox-based multi-selection with visual feedback
+- ✅ **Search & Filter**: Built-in search with async support
+- ✅ **Grouping**: Organize items into categories
+- ✅ **Create New**: Allow users to create new items
+- ✅ **Size Variants**: sm, md, lg sizes
+- ✅ **Max Selection**: Limit number of selectable items
+- ✅ **Keyboard Navigation**: Full keyboard accessibility
+- ✅ **TypeScript**: Complete type safety
+
+---
+
+## Installation
+
+This component is part of the component-variants package and can be installed via CLI:
+
+```bash
+npx @c4/cli add combobox-pro
+```
+
+Or manually copy from the registry:
+
+```bash
+npx shadcn-ui@latest add "https://your-registry/combobox-pro.json"
+```
+
+---
+
+## Usage
+
+### Basic Single-Select
+
+<Canvas of={ComboboxProStories.Default} />
+
+```tsx
+import { ComboboxPro } from '@c4/reactui';
+
+const items = [
+  { value: 'javascript', label: 'JavaScript' },
+  { value: 'typescript', label: 'TypeScript' },
+  { value: 'python', label: 'Python' },
+];
+
+export default function Example() {
+  const [value, setValue] = React.useState('');
+
+  return (
+    <ComboboxPro
+      items={items}
+      value={value}
+      onValueChange={setValue}
+      placeholder="Select language..."
+      searchPlaceholder="Search languages..."
+      emptyText="No language found."
+    />
+  );
+}
+```
+
+---
+
+## With Avatars
+
+Display avatar images or icons alongside item labels:
+
+<Canvas of={ComboboxProStories.WithAvatar} />
+
+```tsx
+const frameworks = [
+  { 
+    value: 'next', 
+    label: 'Next.js', 
+    avatar: 'https://ui.shadcn.com/avatars/01.png' 
+  },
+  { 
+    value: 'react', 
+    label: 'React', 
+    avatar: 'https://ui.shadcn.com/avatars/02.png' 
+  },
+];
+
+<ComboboxPro
+  items={frameworks}
+  withAvatar
+  placeholder="Select framework..."
+/>
+```
+
+---
+
+## With Descriptions
+
+Add secondary text to provide more context:
+
+<Canvas of={ComboboxProStories.WithAvatarAndDescription} />
+
+```tsx
+const users = [
+  { 
+    value: 'shadcn', 
+    label: 'shadcn', 
+    description: 'Design Engineer',
+    avatar: 'https://ui.shadcn.com/avatars/01.png' 
+  },
+];
+
+<ComboboxPro
+  items={users}
+  withAvatar
+  placeholder="Select user..."
+/>
+```
+
+---
+
+## Multi-Select
+
+Enable checkbox-based multi-selection:
+
+<Canvas of={ComboboxProStories.MultiSelect} />
+
+```tsx
+const [selected, setSelected] = React.useState<string[]>([]);
+
+<ComboboxPro
+  items={languages}
+  mode="multi"
+  value={selected}
+  onValueChange={setSelected}
+  placeholder="Select languages..."
+  showSelectedCount
+/>
+```
+
+---
+
+## Multi-Select with Avatars
+
+Combine avatars with multi-select:
+
+<Canvas of={ComboboxProStories.MultiSelectWithAvatar} />
+
+```tsx
+<ComboboxPro
+  items={frameworks}
+  mode="multi"
+  withAvatar
+  placeholder="Select frameworks..."
+  showSelectedCount
+/>
+```
+
+---
+
+## Max Selection Limit
+
+Limit the number of items that can be selected:
+
+<Canvas of={ComboboxProStories.MaxSelection} />
+
+```tsx
+<ComboboxPro
+  items={frameworks}
+  mode="multi"
+  maxSelected={3}
+  placeholder="Select up to 3 frameworks..."
+/>
+```
+
+---
+
+## Grouped Items
+
+Organize items into categories:
+
+<Canvas of={ComboboxProStories.WithGroups} />
+
+```tsx
+const items = [
+  { value: 'js', label: 'JavaScript', group: 'Web' },
+  { value: 'ts', label: 'TypeScript', group: 'Web' },
+  { value: 'py', label: 'Python', group: 'Backend' },
+  { value: 'java', label: 'Java', group: 'Backend' },
+];
+
+<ComboboxPro items={items} placeholder="Select language..." />
+```
+
+---
+
+## Size Variants
+
+Available sizes: sm, md (default), lg
+
+<Canvas of={ComboboxProStories.AllSizes} />
+
+```tsx
+<ComboboxPro items={items} size="sm" />
+<ComboboxPro items={items} size="md" />
+<ComboboxPro items={items} size="lg" />
+```
+
+---
+
+## Disabled State
+
+<Canvas of={ComboboxProStories.Disabled} />
+
+```tsx
+<ComboboxPro items={items} disabled placeholder="Disabled combobox" />
+```
+
+---
+
+## Error State
+
+<Canvas of={ComboboxProStories.WithError} />
+
+```tsx
+<ComboboxPro
+  items={items}
+  error="Please select a framework"
+  placeholder="Select framework..."
+/>
+```
+
+---
+
+## Create New Item
+
+Allow users to create new items:
+
+<Canvas of={ComboboxProStories.WithCreateNew} />
+
+```tsx
+<ComboboxPro
+  items={users}
+  allowCreate
+  onCreateNew={(value) => {
+    console.log('Create new:', value);
+    // Handle creation logic
+  }}
+  placeholder="Select or create user..."
+/>
+```
+
+---
+
+## Props Reference
+
+<table>
+  <thead>
+    <tr>
+      <th>Prop</th>
+      <th>Type</th>
+      <th>Default</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>items</code></td>
+      <td><code>ComboboxProItem[]</code></td>
+      <td><code>[]</code></td>
+      <td>Array of items to display</td>
+    </tr>
+    <tr>
+      <td><code>mode</code></td>
+      <td><code>'single' | 'multi'</code></td>
+      <td><code>'single'</code></td>
+      <td>Selection mode</td>
+    </tr>
+    <tr>
+      <td><code>value</code></td>
+      <td><code>string | string[]</code></td>
+      <td><code>undefined</code></td>
+      <td>Selected value(s)</td>
+    </tr>
+    <tr>
+      <td><code>onValueChange</code></td>
+      <td><code>(value) => void</code></td>
+      <td><code>undefined</code></td>
+      <td>Callback when selection changes</td>
+    </tr>
+    <tr>
+      <td><code>withAvatar</code></td>
+      <td><code>boolean</code></td>
+      <td><code>false</code></td>
+      <td>Show avatars/icons</td>
+    </tr>
+    <tr>
+      <td><code>placeholder</code></td>
+      <td><code>string</code></td>
+      <td><code>'Select...'</code></td>
+      <td>Trigger placeholder</td>
+    </tr>
+    <tr>
+      <td><code>searchPlaceholder</code></td>
+      <td><code>string</code></td>
+      <td><code>'Search...'</code></td>
+      <td>Search input placeholder</td>
+    </tr>
+    <tr>
+      <td><code>emptyText</code></td>
+      <td><code>string</code></td>
+      <td><code>'No results.'</code></td>
+      <td>Empty state message</td>
+    </tr>
+    <tr>
+      <td><code>maxSelected</code></td>
+      <td><code>number</code></td>
+      <td><code>undefined</code></td>
+      <td>Max items (multi-select)</td>
+    </tr>
+    <tr>
+      <td><code>showSelectedCount</code></td>
+      <td><code>boolean</code></td>
+      <td><code>false</code></td>
+      <td>Show selection count</td>
+    </tr>
+    <tr>
+      <td><code>size</code></td>
+      <td><code>'sm' | 'md' | 'lg'</code></td>
+      <td><code>'md'</code></td>
+      <td>Size variant</td>
+    </tr>
+    <tr>
+      <td><code>disabled</code></td>
+      <td><code>boolean</code></td>
+      <td><code>false</code></td>
+      <td>Disable component</td>
+    </tr>
+    <tr>
+      <td><code>error</code></td>
+      <td><code>string</code></td>
+      <td><code>undefined</code></td>
+      <td>Error message</td>
+    </tr>
+    <tr>
+      <td><code>allowCreate</code></td>
+      <td><code>boolean</code></td>
+      <td><code>false</code></td>
+      <td>Allow creating items</td>
+    </tr>
+    <tr>
+      <td><code>onCreateNew</code></td>
+      <td><code>(value: string) => void</code></td>
+      <td><code>undefined</code></td>
+      <td>Create new callback</td>
+    </tr>
+    <tr>
+      <td><code>onSearch</code></td>
+      <td><code>(query: string) => Promise&lt;Item[]&gt;</code></td>
+      <td><code>undefined</code></td>
+      <td>Async search function</td>
+    </tr>
+  </tbody>
+</table>
+
+### ComboboxProItem Interface
+
+```typescript
+interface ComboboxProItem {
+  value: string;
+  label: string;
+  avatar?: string;
+  description?: string;
+  disabled?: boolean;
+  group?: string;
+}
+```
+
+---
+
+## Advanced Usage
+
+### Async Search
+
+```tsx
+const [items, setItems] = React.useState([]);
+
+const handleSearch = async (query: string) => {
+  const response = await fetch(`/api/search?q=${query}`);
+  const data = await response.json();
+  return data.items;
+};
+
+<ComboboxPro
+  items={items}
+  onSearch={handleSearch}
+  placeholder="Search..."
+/>
+```
+
+### Custom Rendering
+
+```tsx
+<ComboboxPro
+  items={items}
+  renderItem={(item) => (
+    <div className="flex items-center gap-2">
+      <Avatar src={item.avatar} />
+      <div>
+        <div className="font-medium">{item.label}</div>
+        <div className="text-xs text-muted-foreground">
+          {item.description}
+        </div>
+      </div>
+    </div>
+  )}
+/>
+```
+
+---
+
+## Accessibility
+
+- **Keyboard Navigation**: Arrow keys, Enter, Escape
+- **ARIA Attributes**: Proper role, aria-selected, aria-checked
+- **Focus Management**: Auto-focus on open, focus trap
+- **Screen Reader**: Announcements for selection changes
+
+### Keyboard Shortcuts
+
+| Key | Action |
+|-----|--------|
+| <kbd>↓</kbd> | Move to next item |
+| <kbd>↑</kbd> | Move to previous item |
+| <kbd>Enter</kbd> | Select focused item |
+| <kbd>Space</kbd> | Toggle checkbox (multi-select) |
+| <kbd>Esc</kbd> | Close dropdown |
+| <kbd>Tab</kbd> | Navigate out |
+
+---
+
+## Best Practices
+
+1. **Use Appropriate Mode**: Single-select for one choice, multi-select for multiple
+2. **Provide Clear Labels**: Use descriptive labels and placeholders
+3. **Limit Options**: For large datasets, implement async search
+4. **Show Feedback**: Display selected count in multi-select
+5. **Handle Errors**: Show validation errors clearly
+6. **Max Selection**: Set limits for multi-select when appropriate
+
+---
+
+## Browser Compatibility
+
+| Browser | Version |
+|---------|---------|
+| Chrome | Latest 2 versions |
+| Firefox | Latest 2 versions |
+| Safari | Latest 2 versions |
+| Edge | Latest 2 versions |
+
+---
+
+## Component Architecture
+
+Built with:
+- `@radix-ui/react-popover` - Dropdown positioning
+- `cmdk` - Command palette primitives
+- Base Combobox component
+- Checkbox, Avatar, Button components
+- Self-contained utilities (cn)
+
+---
+
+## Related Components
+
+- [Combobox](/docs/components-basic-combobox--docs) - Base combobox component
+- [Select](/docs/components-basic-select--docs) - Simple dropdown selection
+- [MultiSelect](/docs/variants-multiselect--docs) - Multi-select component
+- [Avatar](/docs/components-basic-avatar--docs) - Avatar component
