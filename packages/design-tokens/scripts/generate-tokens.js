@@ -21,12 +21,12 @@ function rgbToOklch(r, g, b, a = 1) {
   // Convert to hex first for culori parsing
   const toHex = (val) => Math.round(val).toString(16).padStart(2, '0');
   const hex = `#${toHex(r)}${toHex(g)}${toHex(b)}`;
-  
+
   const color = parse(hex);
   if (!color) return `rgba(${r}, ${g}, ${b}, ${a})`;
   const oklchColor = oklch(color);
   if (!oklchColor) return `rgba(${r}, ${g}, ${b}, ${a})`;
-  
+
   const l = (oklchColor.l * 100).toFixed(3);
   const c = oklchColor.c.toFixed(5);
   const h = typeof oklchColor.h === 'number' ? oklchColor.h.toFixed(3) : '0';
@@ -39,7 +39,7 @@ function effectToBoxShadow(effectValue) {
   if (!effectValue || !effectValue.effects || !Array.isArray(effectValue.effects)) {
     return null;
   }
-  
+
   const shadows = effectValue.effects
     .filter(effect => effect.type === 'DROP_SHADOW')
     .map(effect => {
@@ -48,7 +48,7 @@ function effectToBoxShadow(effectValue) {
       const y = offset?.y ?? 0;
       const blur = radius ?? 0;
       const spreadVal = spread ?? 0;
-      
+
       // Convert color to OKLCH
       const colorStr = rgbToOklch(
         color.r,
@@ -56,10 +56,10 @@ function effectToBoxShadow(effectValue) {
         color.b,
         color.a ?? 1
       );
-      
+
       return `${x}px ${y}px ${blur}px ${spreadVal}px ${colorStr}`;
     });
-  
+
   return shadows.length > 0 ? shadows.join(', ') : null;
 }
 
@@ -86,9 +86,10 @@ function normalizeTokens(tokens) {
       .replace(/-+/g, '-')         // collapse multiple dashes
       .replace(/^-+/, '')          // trim leading dashes
       .replace(/-+$/, '');         // trim trailing dashes
-    // KEEP opacity- prefix for color opacity tokens - they should be preserved
-    // This was previously stripping the prefix which caused conflicts
-    
+    // Remove any leading 'opacity-' for color shade tokens
+    if (newKey.startsWith('opacity-')) {
+      newKey = newKey.replace(/^opacity-/, '');
+    }
     // Guarantee valid CSS variable name: must start with a letter
     newKey = newKey.replace(/^[^a-z]+/, '');
     if (!['color', 'string', 'number'].includes(variable.type)) continue;
@@ -122,8 +123,8 @@ function generateOutputs({ defaultLight, defaultDark, hcLight, hcDark }) {
     // Read custom top and bottom CSS if present
     let customTop = '';
     let customBottom = '';
-  const topPath = path.join(__dirname, '../src/core/tokens.theme.top.css');
-  const bottomPath = path.join(__dirname, '../src/core/tokens.theme.bottom.css');
+    const topPath = path.join(__dirname, '../src/core/tokens.theme.top.css');
+    const bottomPath = path.join(__dirname, '../src/core/tokens.theme.bottom.css');
     if (fs.existsSync(topPath)) {
       customTop = fs.readFileSync(topPath, 'utf-8') + '\n';
     }
@@ -137,7 +138,7 @@ function generateOutputs({ defaultLight, defaultDark, hcLight, hcDark }) {
       .join('\n');
 
     let out = customTop;
-  out += ':root {\n  color-scheme: light;\n' + themeVars + '\n}\n';
+    out += ':root {\n  color-scheme: light;\n' + themeVars + '\n}\n';
 
     if (dark && Object.keys(dark).length > 0) {
       const darkVars = Object.entries(dark)
@@ -159,9 +160,6 @@ function generateOutputs({ defaultLight, defaultDark, hcLight, hcDark }) {
         let twPrefix = '';
         if (name.startsWith('color-') || name.startsWith('colors-')) {
           twPrefix = '--' + name;
-        } else if (name.startsWith('opacity-') || name.startsWith('exception-colors-')) {
-          // Map opacity-* and exception-colors-* as --color-* for Tailwind utilities
-          twPrefix = '--color-' + name;
         } else if (name.startsWith('spacing-')) {
           twPrefix = '--' + name;
         } else if (name.startsWith('font-size-')) {
@@ -191,7 +189,7 @@ function generateOutputs({ defaultLight, defaultDark, hcLight, hcDark }) {
         return `  ${twPrefix}: var(--${name});`;
       })
       .join('\n');
-  out += '\n@theme inline {\n' + inlineVars + '\n}\n';
+    out += '\n@theme inline {\n' + inlineVars + '\n}\n';
 
     out += customBottom;
     return out;
@@ -200,8 +198,9 @@ function generateOutputs({ defaultLight, defaultDark, hcLight, hcDark }) {
   // Helper to filter and normalize
   function filterAndNormalize(tokens) {
     if (!tokens || typeof tokens !== 'object') return {};
-    // REMOVED: filtering out opacity- tokens - they should be included
-    const filtered = Object.fromEntries(Object.entries(tokens));
+    const filtered = Object.fromEntries(
+      Object.entries(tokens).filter(([key]) => !key.replace(/^--/, '').startsWith('opacity-'))
+    );
     const normalized = {};
     for (const [key, value] of Object.entries(filtered)) {
       let cleanKey = key.replace(/^--+/, '');
@@ -255,17 +254,17 @@ function generateOutputs({ defaultLight, defaultDark, hcLight, hcDark }) {
   // Copy colors-explorer.html to dist and fix JSON paths
   const explorerHtmlPath = path.join(__dirname, '../explorer/colors-explorer.html');
   const distExplorerPath = path.join(__dirname, '../dist/colors-explorer.html');
-  
+
   if (fs.existsSync(explorerHtmlPath)) {
     let htmlContent = fs.readFileSync(explorerHtmlPath, 'utf-8');
-    
+
     // Fix JSON fetch paths to work from dist folder
     // Change ../dist/ to ./
     htmlContent = htmlContent.replace(
       /\.\.\//g,
       "./"
     );
-    
+
     fs.writeFileSync(distExplorerPath, htmlContent);
     console.log('✅ Copied colors-explorer.html to dist with fixed paths');
   }
@@ -341,16 +340,16 @@ function generateOutputs({ defaultLight, defaultDark, hcLight, hcDark }) {
     };`
   );
 
-    const dtsPath = path.join(__dirname, "../dist/tokens.d.ts");
+  const dtsPath = path.join(__dirname, "../dist/tokens.d.ts");
 
-    // Infer keys dynamically from generated tokens
-    const lightKeys = Object.keys(safeDefaultLight || {});
-    const darkKeys = Object.keys(safeDefaultDark || {});
-    const hcLightKeys = Object.keys(safeHCLight || {});
-    const hcDarkKeys = Object.keys(safeHCDark || {});
-    const allKeys = Array.from(new Set([...lightKeys, ...darkKeys, ...hcLightKeys, ...hcDarkKeys]));
+  // Infer keys dynamically from generated tokens
+  const lightKeys = Object.keys(safeDefaultLight || {});
+  const darkKeys = Object.keys(safeDefaultDark || {});
+  const hcLightKeys = Object.keys(safeHCLight || {});
+  const hcDarkKeys = Object.keys(safeHCDark || {});
+  const allKeys = Array.from(new Set([...lightKeys, ...darkKeys, ...hcLightKeys, ...hcDarkKeys]));
 
-    const dts = `// Auto-generated file. Do not edit manually.
+  const dts = `// Auto-generated file. Do not edit manually.
 // Generated by scripts/generate-tokens.js
 
 export interface BaseToken {
@@ -400,8 +399,8 @@ declare const tokens: {
 export default tokens;
 `;
 
-    fs.writeFileSync(dtsPath, dts, "utf8");
-    console.log("✅ Generated dist/tokens.d.ts");
+  fs.writeFileSync(dtsPath, dts, "utf8");
+  console.log("✅ Generated dist/tokens.d.ts");
 
   // Tailwind Config Extension (light mode only for now)
   // Group tokens by type for Tailwind v4 compatibility
@@ -447,25 +446,53 @@ function run() {
   const figmaRaw = JSON.parse(fs.readFileSync(figmaPath, 'utf-8'));
 
   // 1. Extract base color primitives from 💨 Tailwind
-  // Helper: Extract base color (strip alpha channel) from hex
-  function getBaseColor(hexWithAlpha) {
-    if (!hexWithAlpha || typeof hexWithAlpha !== 'string') return hexWithAlpha;
-    // Remove alpha channel: #RRGGBBAA -> #RRGGBB
-    return hexWithAlpha.length === 9 ? hexWithAlpha.slice(0, 7) : hexWithAlpha;
-  }
-
   let tailwindColors = {};
   let ThemeVars = {};
   let modeVars = { light: [], dark: [] };
   let effectVars = { light: [], dark: [] };
-  
-  // Track base opacity colors to avoid duplicates
-  const opacityBaseColors = {
-    light: new Map(),
-    dark: new Map()
-  };
 
-  // Helper to resolve aliases recursively (defined early for use in collection processing)
+  for (const collection of figmaRaw.collections || []) {
+    if (collection.name === '💨 Tailwind') {
+      for (const mode of collection.modes || []) {
+        for (const v of mode.variables || []) {
+          tailwindColors[v.name] = v;
+        }
+      }
+    }
+    if (collection.name === '🚀 Theme') {
+      for (const mode of collection.modes || []) {
+        for (const v of mode.variables || []) {
+          ThemeVars[v.name] = v;
+        }
+      }
+    }
+    if (collection.name === '☀️  Mode') {
+      for (const mode of collection.modes || []) {
+        if (/dark/i.test(mode.name)) {
+          modeVars.dark.push(...(mode.variables || []));
+        } else {
+          modeVars.light.push(...(mode.variables || []));
+        }
+      }
+    }
+    // Extract box-shadow effects from Effects collection
+    if (collection.name === 'Effects') {
+      for (const mode of collection.modes || []) {
+        for (const v of mode.variables || []) {
+          if (v.type === 'effect' && v.name.includes('box-shadow')) {
+            // Categorize by Light/Dark prefix
+            if (v.name.startsWith('Light/')) {
+              effectVars.light.push(v);
+            } else if (v.name.startsWith('Dark/')) {
+              effectVars.dark.push(v);
+            }
+          }
+        }
+      }
+    }
+  }
+
+  // Helper to resolve aliases recursively
   function resolveValue(variable, seen = new Set()) {
     if (!variable) return undefined;
     if (typeof variable.value === 'string' || typeof variable.value === 'number') return variable.value;
@@ -487,114 +514,6 @@ function run() {
     return undefined;
   }
 
-  // PASS 1: Populate Tailwind and Theme dictionaries first (needed for alias resolution)
-  for (const collection of figmaRaw.collections || []) {
-    if (collection.name === '💨 Tailwind') {
-      for (const mode of collection.modes || []) {
-        for (const v of mode.variables || []) {
-          tailwindColors[v.name] = v;
-        }
-      }
-    }
-    if (collection.name === '🚀 Theme') {
-      for (const mode of collection.modes || []) {
-        for (const v of mode.variables || []) {
-          ThemeVars[v.name] = v;
-        }
-      }
-    }
-  }
-  
-  // PASS 2: Process Mode and Effects collections (can now resolve aliases)
-  for (const collection of figmaRaw.collections || []) {
-    if (collection.name === '☀️  Mode') {
-      for (const mode of collection.modes || []) {
-        const isDark = /dark/i.test(mode.name);
-        const targetMap = isDark ? opacityBaseColors.dark : opacityBaseColors.light;
-        const targetVars = isDark ? modeVars.dark : modeVars.light;
-        
-        for (const v of mode.variables || []) {
-          // Check if this is an opacity token: opacity/{variant}/{level}
-          const opacityMatch = v.name.match(/^opacity\/([^\/]+)\/\d+$/);
-          
-          if (opacityMatch) {
-            const variantName = opacityMatch[1];
-            
-            // Resolve base color (handle both direct values and aliases)
-            let baseColor;
-            if (v.isAlias) {
-              // Resolve the alias to get the actual hex color value
-              const resolvedValue = resolveValue(v);
-              if (resolvedValue && typeof resolvedValue === 'string') {
-                baseColor = getBaseColor(resolvedValue);
-              } else {
-                // Skip if alias cannot be resolved
-                continue;
-              }
-            } else {
-              baseColor = getBaseColor(v.value);
-            }
-            
-            // Store only the base color (one per variant)
-            if (!targetMap.has(variantName)) {
-              targetMap.set(variantName, baseColor);
-            }
-            // Skip individual opacity levels
-            continue;
-          }
-          
-          // Add non-opacity mode variables
-          targetVars.push(v);
-        }
-      }
-    }
-    // Extract box-shadow effects from Effects collection
-    if (collection.name === 'Effects') {
-      for (const mode of collection.modes || []) {
-        for (const v of mode.variables || []) {
-          if (v.type === 'effect' && v.name.includes('box-shadow')) {
-            // Categorize by Light/Dark prefix
-            if (v.name.startsWith('Light/')) {
-              effectVars.light.push(v);
-            } else if (v.name.startsWith('Dark/')) {
-              effectVars.dark.push(v);
-            }
-          }
-        }
-      }
-    }
-  }
-
-  // Convert opacity base colors to synthetic variables
-  for (const [variantName, baseColorOrAlias] of opacityBaseColors.light) {
-    // If it's an object (couldn't resolve alias), skip it
-    if (typeof baseColorOrAlias === 'object') {
-      continue;
-    }
-    
-    const varDef = {
-      name: `opacity/${variantName}`,
-      type: 'color',
-      isAlias: false,
-      value: baseColorOrAlias
-    };
-    
-    modeVars.light.push(varDef);
-  }
-  for (const [variantName, baseColorOrAlias] of opacityBaseColors.dark) {
-    const varDef = typeof baseColorOrAlias === 'object'
-      ? baseColorOrAlias
-      : {
-          name: `opacity/${variantName}`,
-          type: 'color',
-          isAlias: false,
-          value: baseColorOrAlias
-        };
-    
-    varDef.name = `opacity/${variantName}`;
-    modeVars.dark.push(varDef);
-  }
-
   // Helper: Find theme modes by name
   function findThemeModes(themeName) {
     for (const collection of figmaRaw.collections || []) {
@@ -605,12 +524,6 @@ function run() {
             const lightVars = [];
             const darkVars = [];
             for (const v of mode.variables || []) {
-              // Skip opacity tokens with levels (opacity/{variant}/{level})
-              // These will be handled by Mode collection processing
-              if (/^opacity\/[^\/]+\/\d+$/.test(v.name)) {
-                continue;
-              }
-              
               if (v.name.endsWith('-dark')) {
                 darkVars.push(v);
               } else {
@@ -629,13 +542,13 @@ function run() {
   function buildTokens(vars) {
     const tokens = {};
     const shadowGroups = {}; // Track shadow components for combining
-    
+
     for (const v of vars) {
       let value = v.value;
       if (v.isAlias) {
         value = resolveValue(v);
       }
-      
+
       // Handle effect type (box-shadow)
       if (v.type === 'effect' && typeof v.value === 'object') {
         const shadowValue = effectToBoxShadow(v.value);
@@ -650,7 +563,7 @@ function run() {
         }
         continue;
       }
-      
+
       if (!['color', 'string', 'number'].includes(v.type)) continue;
       if (v.type === 'color' && typeof value === 'string' && /^#([A-Fa-f0-9]{6,8})$/.test(value)) {
         value = hexToOklch(value);
@@ -660,7 +573,7 @@ function run() {
       name = normalizeCssVarName(name);
       // Remove -dark suffix for all dark/highContrastDark tokens
       name = name.replace(/-dark$/, '');
-      
+
       // Transform to Tailwind v4 conventions
       // 1. Border radius: --border-radius-* → --radius-* with px units
       if (name.startsWith('border-radius-')) {
@@ -670,7 +583,7 @@ function run() {
           value = value === 9999 ? '9999px' : `${value}px`;
         }
       }
-      
+
       // 2. Typography: --typography-* → --font-size-* with px units
       else if (name.startsWith('typography-')) {
         const typeName = name.replace('typography-', '');
@@ -679,7 +592,7 @@ function run() {
           value = `${value}px`;
         }
       }
-      
+
       // 3. Font families: --font-family-font-* → --font-* with fallbacks
       else if (name.startsWith('font-family-font-')) {
         const fontName = name.replace('font-family-font-', '');
@@ -693,23 +606,23 @@ function run() {
           value = `${value}, ui-monospace, monospace`;
         }
       }
-      
+
       // 4. Shadows: Group decomposed properties for later combining
       else if (name.match(/^shadow-(.+?)-(offset-x|offset-y|blur-radius|spread-radius|color)$/)) {
         const match = name.match(/^shadow-(.+?)-(offset-x|offset-y|blur-radius|spread-radius|color)$/);
         const shadowName = match[1];
         const prop = match[2];
-        
+
         if (!shadowGroups[shadowName]) {
           shadowGroups[shadowName] = {};
         }
         shadowGroups[shadowName][prop] = value;
         continue; // Don't add decomposed properties directly
       }
-      
+
       tokens[`--${name}`] = value;
     }
-    
+
     // Combine shadow properties into box-shadow values
     for (const [shadowName, props] of Object.entries(shadowGroups)) {
       const x = props['offset-x'] || '0';
@@ -717,30 +630,27 @@ function run() {
       const blur = props['blur-radius'] || '0';
       const spread = props['spread-radius'] || '0';
       const color = props['color'] || 'transparent';
-      
+
       // Add px units to numeric values
       const xPx = typeof x === 'number' ? `${x}px` : x;
       const yPx = typeof y === 'number' ? `${y}px` : y;
       const blurPx = typeof blur === 'number' ? `${blur}px` : blur;
       const spreadPx = typeof spread === 'number' ? `${spread}px` : spread;
-      
+
       tokens[`--shadow-${shadowName}`] = `${xPx} ${yPx} ${blurPx} ${spreadPx} ${color}`;
     }
-    
+
     return tokens;
   }
 
-  // Convert tailwindColors dictionary to array
-  const tailwindVars = Object.values(tailwindColors);
-
   // Extract Default theme
   const defaultTheme = findThemeModes('Default');
-  const defaultLight = buildTokens([...tailwindVars, ...defaultTheme.lightVars, ...modeVars.light, ...effectVars.light]);
-  const defaultDark = buildTokens([...tailwindVars, ...defaultTheme.darkVars, ...modeVars.dark, ...effectVars.dark]);
+  const defaultLight = buildTokens([...defaultTheme.lightVars, ...effectVars.light]);
+  const defaultDark = buildTokens([...defaultTheme.darkVars, ...effectVars.dark]);
   // Extract High Contrast theme
   const hcTheme = findThemeModes('High Contrast');
-  const hcLight = buildTokens([...tailwindVars, ...hcTheme.lightVars, ...modeVars.light, ...effectVars.light]);
-  const hcDark = buildTokens([...tailwindVars, ...hcTheme.darkVars, ...modeVars.dark, ...effectVars.dark]);
+  const hcLight = buildTokens([...hcTheme.lightVars, ...effectVars.light]);
+  const hcDark = buildTokens([...hcTheme.darkVars, ...effectVars.dark]);
 
   // Add custom tokens if any
   let customVars = [];
