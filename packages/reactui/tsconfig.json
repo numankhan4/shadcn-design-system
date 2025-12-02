@@ -20,6 +20,7 @@
     "outDir": "dist",
     "declaration": true,
     "baseUrl": ".",
+    "rootDir": ".",
     "typeRoots": ["./node_modules/@types", "../../node_modules/@types"],
     "types": ["react", "react-dom", "node"]
   },
