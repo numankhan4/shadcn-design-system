@@ -68,7 +68,7 @@ export const FeedbackWidgetOne: Story = {
                                     editable
                                     size="lg"
                                     mode="sentiment"
-                                    shapeClassFilled="text-primary dark:text-white fill-accent-foreground"
+                                    shapeClassFilled="text-primary dark:text-white fill-accent"
                                     shapeClassEmpty="text-muted-foreground"
                                     onChange={(value) => setRating(value)}
                                     isShapedItem
@@ -135,7 +135,7 @@ const FeedbackWidgetOne: React.FC = () => {
                                 editable
                                 size="lg"
                                 mode="sentiment"
-                                shapeClassFilled="text-primary dark:text-white fill-accent-foreground"
+                                shapeClassFilled="text-primary dark:text-white fill-accent"
                                 shapeClassEmpty="text-muted-foreground"
                                 onChange={(value) => setRating(value)}
                                 isShapedItem
@@ -184,7 +184,7 @@ const FeedbackRating: React.FC<{
             editable={editable}
             size="lg"
             mode="sentiment"
-            shapeClassFilled="text-primary dark:text-white fill-accent-foreground"
+            shapeClassFilled="text-primary dark:text-white fill-accent"
             shapeClassEmpty="text-muted-foreground"
             onChange={onChange}
             isShapedItem
@@ -338,7 +338,7 @@ const FeedbackRating: React.FC<{
         editable={editable}
         size="lg"
         mode="sentiment"
-        shapeClassFilled="text-primary dark:text-white fill-accent-foreground"
+        shapeClassFilled="text-primary dark:text-white fill-accent"
         shapeClassEmpty="text-muted-foreground"
         onChange={onChange}
         isShapedItem
@@ -546,7 +546,7 @@ export const FeedbackWithReactHookForm: Story = {
                                                 value={ratingValue}
                                                 editable
                                                 mode="sentiment"
-                                                shapeClassFilled="text-primary dark:text-white fill-accent-foreground"
+                                                shapeClassFilled="text-primary dark:text-white fill-accent"
                                                 shapeClassEmpty="text-muted-foreground"
                                                 isShapedItem
                                                 onChange={(value) => setValue("rating", value, { shouldValidate: true })}
@@ -705,7 +705,7 @@ const FeedbackWithReactHookForm: React.FC = () => {
                                             value={ratingValue}
                                             editable
                                             mode="sentiment"
-                                            shapeClassFilled="text-primary dark:text-white fill-accent-foreground"
+                                            shapeClassFilled="text-primary dark:text-white fill-accent"
                                             shapeClassEmpty="text-muted-foreground"
                                             isShapedItem
                                             onChange={(value) => setValue("rating", value, { shouldValidate: true })}
