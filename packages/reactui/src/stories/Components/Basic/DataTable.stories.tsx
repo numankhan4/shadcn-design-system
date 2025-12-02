@@ -92,7 +92,7 @@ import {
   PaginationItem,
   PaginationEllipsis,
 } from "../../../components/ui/pagination";
-import { PaginationPro } from '../../../components/variants/pagination/pagination-pro';
+import { PaginationProGroup, PaginationProInfo, PaginationProNavigation, PaginationProPageSize, PaginationProWithInput } from '../../../components/variants/pagination/pagination-pro';
 import { Button } from "../../../components/ui/Button";
 import { Input } from "../../../components/ui/Input";
 import {
@@ -830,33 +830,15 @@ function DataTableDemo({
             </div>
           )}
           <div className="order-1 sm:order-2">
-            {/* <PaginationCompactWithInput
+            <PaginationProWithInput
               currentPage={table.getState().pagination.pageIndex + 1}
-              rowsPerPage={table.getState().pagination.pageSize}
+              totalPages={table.getPageCount()}
+              onPageChange={page => table.setPageIndex(page - 1)}
+              pageSize={table.getState().pagination.pageSize}
               totalItems={table.getFilteredRowModel().rows.length}
-              onPageChange={(page) => {
-                table.setPageIndex(page - 1);
-              }}
-              onRowsPerPageChange={(rowsPerPage) => {
-                table.setPageSize(rowsPerPage);
-              }}
-              itemLabel="rows"
-            /> */}
-            <PaginationPro
-                currentPage={table.getState().pagination.pageIndex + 1}
-                totalPages={20}
-                onPageChange={(page) => {
-                table.setPageIndex(page - 1);
-              }}
-                showPageSize={true}
-                pageSizes={[5, 10, 20, 50]}
-                pageSize={10}
-                showGoToPage={true}
-                siblingCount={2}
-                totalItems={200}
-                compact={false}
-                className="justify-center"
-              />
+              pageSizes={[3, 5, 10, 20, 50]}
+              onPageSizeChange={size => table.setPageSize(size)}
+            />
           </div>
         </div>
       )}
@@ -2536,33 +2518,18 @@ const ComprehensiveDataTableDemo = () => {
           of {table.getFilteredRowModel().rows.length} results
         </div>
         <div className="order-1 sm:order-2">
-          {/* <PaginationCompactWithInput
+          <PaginationProGroup
             currentPage={table.getState().pagination.pageIndex + 1}
-            rowsPerPage={table.getState().pagination.pageSize}
+            totalPages={Math.max(1, Math.ceil(table.getFilteredRowModel().rows.length / table.getState().pagination.pageSize))}
+            onPageChange={(page) => table.setPageIndex(page - 1)}
+            pageSize={table.getState().pagination.pageSize}
             totalItems={table.getFilteredRowModel().rows.length}
-            onPageChange={(page) => {
-              table.setPageIndex(page - 1);
-            }}
-            onRowsPerPageChange={(rowsPerPage) => {
-              table.setPageSize(rowsPerPage);
-            }}
-            itemLabel="rows"
-          /> */}
-          <PaginationPro
-                currentPage={table.getState().pagination.pageIndex + 1}
-                totalPages={20}
-                onPageChange={(page) => {
-                table.setPageIndex(page - 1);
-              }}
-                showPageSize={true}
-                pageSizes={[5, 10, 20, 50]}
-                pageSize={10}
-                showGoToPage={true}
-                siblingCount={2}
-                totalItems={200}
-                compact={false}
-                className="justify-center"
-              />
+            className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4 justify-center"
+          >
+            <PaginationProInfo showRange className="justify-center sm:justify-start" />
+            <PaginationProPageSize pageSizes={[5, 10, 20, 50]} onPageSizeChange={(size) => table.setPageSize(size)} className="justify-center sm:justify-start" />
+            <PaginationProNavigation siblingCount={2} className="justify-center" />
+          </PaginationProGroup>
         </div>
       </div>
 
@@ -3511,17 +3478,14 @@ export default function ComprehensiveDataTableDemo() {
           of {table.getFilteredRowModel().rows.length} results
         </div>
         <div className="order-1 sm:order-2">
-          <PaginationCompactWithInput
+          <PaginationProWithInput
             currentPage={table.getState().pagination.pageIndex + 1}
-            rowsPerPage={table.getState().pagination.pageSize}
+            totalPages={table.getPageCount()}
+            onPageChange={(page: number) => table.setPageIndex(page - 1)}
+            pageSize={table.getState().pagination.pageSize}
             totalItems={table.getFilteredRowModel().rows.length}
-            onPageChange={(page) => {
-              table.setPageIndex(page - 1)
-            }}
-            onRowsPerPageChange={(rowsPerPage) => {
-              table.setPageSize(rowsPerPage)
-            }}
-            itemLabel="rows"
+            pageSizes={[5, 10, 20, 50, 100]}
+            onPageSizeChange={(size: number) => table.setPageSize(size)}
           />
         </div>
       </div>
