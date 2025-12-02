@@ -1498,7 +1498,7 @@ export const Sizes: Story = {
 						<div className="space-y-3">
 							<div className="space-y-1">
 								<Label className="text-sm font-medium">Extra Small</Label>
-								<p className="text-xs text-muted-foreground">Height: 28px | Font: 16px | Icon: 12px</p>
+								<p className="text-xs text-muted-foreground">Height: 28px | Font: 12px | Icon: 12px</p>
 							</div>
 							<Popover>
 								<PopoverTrigger asChild>
@@ -1506,7 +1506,7 @@ export const Sizes: Story = {
 										variant="outline"
 										data-empty={!xsDate}
 										className={cn(
-											"w-full justify-start text-left font-normal h-7 px-2 text-[length:var(--font-size-paragraph)] rounded-sm",
+											"w-full justify-start text-left font-normal h-7 px-2 text-xs rounded-sm",
 											!xsDate && "text-muted-foreground"
 										)}
 									>
@@ -1528,7 +1528,7 @@ export const Sizes: Story = {
 						<div className="space-y-3">
 							<div className="space-y-1">
 								<Label className="text-sm font-medium">Small</Label>
-								<p className="text-xs text-muted-foreground">Height: 32px | Font: 20px | Icon: 14px</p>
+								<p className="text-xs text-muted-foreground">Height: 32px | Font: 12px | Icon: 14px</p>
 							</div>
 							<Popover>
 								<PopoverTrigger asChild>
@@ -1536,7 +1536,7 @@ export const Sizes: Story = {
 										variant="outline"
 										data-empty={!smDate}
 										className={cn(
-											"w-full justify-start text-left font-normal h-8 px-2.5 text-[length:var(--font-size-lead)] rounded-sm",
+											"w-full justify-start text-left font-normal h-8 px-2.5 text-xs rounded-sm",
 											!smDate && "text-muted-foreground"
 										)}
 									>
@@ -1558,7 +1558,7 @@ export const Sizes: Story = {
 						<div className="space-y-3">
 							<div className="space-y-1">
 								<Label className="text-sm font-medium">Medium (Default)</Label>
-								<p className="text-xs text-muted-foreground">Height: 36px | Font: 20px | Icon: 16px</p>
+								<p className="text-xs text-muted-foreground">Height: 36px | Font: 14px | Icon: 16px</p>
 							</div>
 							<Popover>
 								<PopoverTrigger asChild>
@@ -1566,7 +1566,7 @@ export const Sizes: Story = {
 										variant="outline"
 										data-empty={!mdDate}
 										className={cn(
-											"w-full justify-start text-left font-normal h-9 px-3 text-[length:var(--font-size-lead)] rounded-md",
+											"w-full justify-start text-left font-normal h-9 px-3 text-sm rounded-md",
 											!mdDate && "text-muted-foreground"
 										)}
 									>
@@ -1588,7 +1588,7 @@ export const Sizes: Story = {
 						<div className="space-y-3">
 							<div className="space-y-1">
 								<Label className="text-sm font-medium">Large</Label>
-								<p className="text-xs text-muted-foreground">Height: 40px | Font: 20px | Icon: 16px</p>
+								<p className="text-xs text-muted-foreground">Height: 40px | Font: 14px | Icon: 16px</p>
 							</div>
 							<Popover>
 								<PopoverTrigger asChild>
@@ -1596,7 +1596,7 @@ export const Sizes: Story = {
 										variant="outline"
 										data-empty={!lgDate}
 										className={cn(
-											"w-full justify-start text-left font-normal h-10 px-3.5 text-[length:var(--font-size-lead)] rounded-lg",
+											"w-full justify-start text-left font-normal h-10 px-3.5 text-sm rounded-lg",
 											!lgDate && "text-muted-foreground"
 										)}
 									>
@@ -1624,13 +1624,13 @@ export const Sizes: Story = {
 						<div className="space-y-3">
 							<div className="space-y-1">
 								<Label className="text-sm font-medium">Extra Small</Label>
-								<p className="text-xs text-muted-foreground">Height: 28px | Font: 16px | Icon: 12px</p>
+								<p className="text-xs text-muted-foreground">Height: 28px | Font: 12px | Icon: 12px</p>
 							</div>
 							<Popover>
 								<PopoverTrigger asChild>
 									<Button
 										variant="outline"
-										className="w-full justify-between text-left font-normal h-7 px-2 text-[length:var(--font-size-paragraph)] rounded-sm"
+										className="w-full justify-between text-left font-normal h-7 px-2 text-xs rounded-sm"
 									>
 										<span>{xsTime}</span>
 										<Clock className="size-3" />
@@ -1644,7 +1644,7 @@ export const Sizes: Story = {
 											id="time-xs"
 											value={xsTime}
 											onChange={(e) => setXsTime(e.target.value)}
-											className="w-[180px] h-8 px-2 text-[length:var(--font-size-paragraph)]"
+											className="w-[180px] h-8 px-2 text-xs"
 										/>
 									</div>
 								</PopoverContent>
@@ -1655,13 +1655,13 @@ export const Sizes: Story = {
 						<div className="space-y-3">
 							<div className="space-y-1">
 								<Label className="text-sm font-medium">Small</Label>
-								<p className="text-xs text-muted-foreground">Height: 32px | Font: 20px | Icon: 14px</p>
+								<p className="text-xs text-muted-foreground">Height: 32px | Font: 12px | Icon: 14px</p>
 							</div>
 							<Popover>
 								<PopoverTrigger asChild>
 									<Button
 										variant="outline"
-										className="w-full justify-between text-left font-normal h-8 px-2.5 text-[length:var(--font-size-lead)] rounded-sm"
+										className="w-full justify-between text-left font-normal h-8 px-2.5 text-xs rounded-sm"
 									>
 										<span>{smTime}</span>
 										<Clock className="size-3.5" />
@@ -1675,7 +1675,7 @@ export const Sizes: Story = {
 											id="time-sm"
 											value={smTime}
 											onChange={(e) => setSmTime(e.target.value)}
-											className="w-[180px] h-9 px-2.5 text-[length:var(--font-size-lead)]"
+											className="w-[180px] h-9 px-2.5 text-xs"
 										/>
 									</div>
 								</PopoverContent>
@@ -1686,13 +1686,13 @@ export const Sizes: Story = {
 						<div className="space-y-3">
 							<div className="space-y-1">
 								<Label className="text-sm font-medium">Medium (Default)</Label>
-								<p className="text-xs text-muted-foreground">Height: 36px | Font: 20px | Icon: 16px</p>
+								<p className="text-xs text-muted-foreground">Height: 36px | Font: 14px | Icon: 16px</p>
 							</div>
 							<Popover>
 								<PopoverTrigger asChild>
 									<Button
 										variant="outline"
-										className="w-full justify-between text-left font-normal h-9 px-3 text-[length:var(--font-size-lead)] rounded-md"
+										className="w-full justify-between text-left font-normal h-9 px-3 text-sm rounded-md"
 									>
 										<span>{mdTime}</span>
 										<Clock className="size-4" />
@@ -1706,7 +1706,7 @@ export const Sizes: Story = {
 											id="time-md"
 											value={mdTime}
 											onChange={(e) => setMdTime(e.target.value)}
-											className="w-[180px] h-9 px-3 text-[length:var(--font-size-lead)]"
+											className="w-[180px] h-9 px-3 text-sm"
 										/>
 									</div>
 								</PopoverContent>
@@ -1717,13 +1717,13 @@ export const Sizes: Story = {
 						<div className="space-y-3">
 							<div className="space-y-1">
 								<Label className="text-sm font-medium">Large</Label>
-								<p className="text-xs text-muted-foreground">Height: 40px | Font: 20px | Icon: 16px</p>
+								<p className="text-xs text-muted-foreground">Height: 40px | Font: 14px | Icon: 16px</p>
 							</div>
 							<Popover>
 								<PopoverTrigger asChild>
 									<Button
 										variant="outline"
-										className="w-full justify-between text-left font-normal h-10 px-3.5 text-[length:var(--font-size-lead)] rounded-lg"
+										className="w-full justify-between text-left font-normal h-10 px-3.5 text-sm rounded-lg"
 									>
 										<span>{lgTime}</span>
 										<Clock className="size-4" />
@@ -1737,7 +1737,7 @@ export const Sizes: Story = {
 											id="time-lg"
 											value={lgTime}
 											onChange={(e) => setLgTime(e.target.value)}
-											className="w-[180px] h-10 px-3.5 text-[length:var(--font-size-lead)]"
+											className="w-[180px] h-10 px-3.5 text-sm"
 										/>
 									</div>
 								</PopoverContent>
