@@ -1,0 +1,57 @@
+version: "3.9"
+
+networks:
+  design-net:
+    driver: bridge
+
+services:
+
+  design-tokens:
+    container_name: design-tokens
+    image: eng-web-docker.i2cinc.com/design-tokens:__IMAGE_TAG__
+    networks:
+      - design-net
+    ports:
+      - "4101:4101"
+    environment:
+      - PORT=4101
+    restart: unless-stopped
+
+  shad-icons:
+    container_name: shad-icons
+    image: eng-web-docker.i2cinc.com/shad-icons:__IMAGE_TAG__
+    networks:
+      - design-net
+    ports:
+      - "4102:4102"
+    environment:
+      - PORT=4102
+    restart: unless-stopped
+    depends_on:
+      - design-tokens
+
+  reactui:
+    container_name: reactui
+    image: eng-web-docker.i2cinc.com/reactui:__IMAGE_TAG__
+    networks:
+      - design-net
+    ports:
+      - "4103:4103"
+    environment:
+      - PORT=4103
+    restart: unless-stopped
+    depends_on:
+      - shad-icons
+
+  app-demo:
+    container_name: app-demo
+    image: eng-web-docker.i2cinc.com/app-demo:__IMAGE_TAG__
+    networks:
+      - design-net
+    ports:
+      - "4104:4104"
+    environment:
+      - PORT=4104
+    restart: unless-stopped
+    depends_on:
+      - reactui
