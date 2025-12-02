@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { BoldIcon, ItalicIcon, UnderlineIcon } from "@c4/shad-icons";
+import { BoldIcon, ItalicIcon, UnderlineIcon} from "@c4/shad-icons";
 
 import { ToggleGroup, ToggleGroupItem } from "../../../components/ui/toggle-group";
 
@@ -32,13 +32,13 @@ const meta = {
   },
   render: (args) => (
     <ToggleGroup {...args}>
-      <ToggleGroupItem value="bold" aria-label="Toggle bold">
+      <ToggleGroupItem value="bold" aria-label="Toggle bold" className='hover:bg-accent'>
         <BoldIcon className="h-4 w-4" />
       </ToggleGroupItem>
-      <ToggleGroupItem value="italic" aria-label="Toggle italic">
+      <ToggleGroupItem value="italic" aria-label="Toggle italic" className='hover:bg-accent'>
         <ItalicIcon className="h-4 w-4" />
       </ToggleGroupItem>
-      <ToggleGroupItem value="underline" aria-label="Toggle underline">
+      <ToggleGroupItem value="underline" aria-label="Toggle underline" className='hover:bg-accent'>
         <UnderlineIcon className="h-4 w-4" />
       </ToggleGroupItem>
     </ToggleGroup>

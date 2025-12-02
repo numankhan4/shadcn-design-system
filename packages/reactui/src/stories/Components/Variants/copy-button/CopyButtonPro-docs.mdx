@@ -1,0 +1,457 @@
+import { Meta, Canvas, Controls } from '@storybook/blocks';
+import * as CopyButtonProStories from './CopyButtonPro.stories';
+
+<Meta title="Variants/CopyButtonPro/Complete Guide" />
+
+# CopyButtonPro
+
+An enhanced copy-to-clipboard button component with automatic state management, customizable styling, and smooth transitions between "Copy" and "Copied" states.
+
+## Overview
+
+The CopyButtonPro component extends the base shadcn/ui Button with intelligent clipboard functionality. It automatically handles the copy operation, provides visual feedback, and supports extensive customization options.
+
+### Key Features
+
+- ✅ **One-Click Copy**: Automatic clipboard API integration
+- ✅ **Visual Feedback**: Smooth transition from Copy icon to Check icon
+- ✅ **Flexible Sizing**: xs, sm, md, lg variants
+- ✅ **Icon Positioning**: Place icons at start or end
+- ✅ **Custom Styling**: Configurable colors and spacing
+- ✅ **Button Variants**: All shadcn/ui button styles supported
+- ✅ **Accessibility**: Proper ARIA labels and keyboard support
+- ✅ **TypeScript**: Full type safety
+
+---
+
+## Installation
+
+This component is part of the component-variants package and can be installed via CLI:
+
+```bash
+npx @c4/cli add copy-button-pro
+```
+
+Or manually copy the component from the variants registry.
+
+---
+
+## Quick Start
+
+### Basic Usage
+
+```tsx
+import { CopyButtonPro } from '@/components/copy-button/copy-button-pro';
+
+function MyComponent() {
+  return <CopyButtonPro textToCopy="npm install @c4/reactui" />;
+}
+```
+
+<Canvas of={CopyButtonProStories.Default} />
+
+---
+
+## Props Reference
+
+### Required Props
+
+<table>
+  <thead>
+    <tr>
+      <th>Prop</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>textToCopy</code></td>
+      <td><code>string</code></td>
+      <td>The text that will be copied to the clipboard</td>
+    </tr>
+  </tbody>
+</table>
+
+### Optional Props
+
+<table>
+  <thead>
+    <tr>
+      <th>Prop</th>
+      <th>Type</th>
+      <th>Default</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>label</code></td>
+      <td><code>string</code></td>
+      <td><code>"Copy"</code></td>
+      <td>Button label text in default state</td>
+    </tr>
+    <tr>
+      <td><code>copiedLabel</code></td>
+      <td><code>string</code></td>
+      <td><code>"Copied"</code></td>
+      <td>Button label text after successful copy</td>
+    </tr>
+    <tr>
+      <td><code>size</code></td>
+      <td><code>'xs' | 'sm' | 'md' | 'lg'</code></td>
+      <td><code>'md'</code></td>
+      <td>Size variant of the button</td>
+    </tr>
+    <tr>
+      <td><code>iconPosition</code></td>
+      <td><code>'start' | 'end'</code></td>
+      <td><code>'end'</code></td>
+      <td>Position of the icon relative to label</td>
+    </tr>
+    <tr>
+      <td><code>gap</code></td>
+      <td><code>'none' | 'sm' | 'md' | 'lg'</code></td>
+      <td><code>undefined</code></td>
+      <td>Custom gap between icon and label</td>
+    </tr>
+    <tr>
+      <td><code>iconColor</code></td>
+      <td><code>string</code></td>
+      <td><code>undefined</code></td>
+      <td>Custom icon color (Tailwind class or CSS color)</td>
+    </tr>
+    <tr>
+      <td><code>textColor</code></td>
+      <td><code>string</code></td>
+      <td><code>undefined</code></td>
+      <td>Custom text color (Tailwind class or CSS color)</td>
+    </tr>
+    <tr>
+      <td><code>copiedDuration</code></td>
+      <td><code>number</code></td>
+      <td><code>2000</code></td>
+      <td>Duration in milliseconds to show "Copied" state</td>
+    </tr>
+    <tr>
+      <td><code>variant</code></td>
+      <td><code>ButtonVariant</code></td>
+      <td><code>'default'</code></td>
+      <td>shadcn/ui button variant style</td>
+    </tr>
+    <tr>
+      <td><code>disabled</code></td>
+      <td><code>boolean</code></td>
+      <td><code>false</code></td>
+      <td>Disable the button</td>
+    </tr>
+    <tr>
+      <td><code>onCopySuccess</code></td>
+      <td><code>() =&gt; void</code></td>
+      <td><code>undefined</code></td>
+      <td>Callback fired when copy succeeds</td>
+    </tr>
+    <tr>
+      <td><code>onCopyError</code></td>
+      <td><code>(error: Error) =&gt; void</code></td>
+      <td><code>undefined</code></td>
+      <td>Callback fired when copy fails</td>
+    </tr>
+  </tbody>
+</table>
+
+**Note:** All standard Button props are also supported (`className`, `onClick`, etc.).
+
+---
+
+## Size Variants
+
+The component supports four size variants with properly scaled icons and padding:
+
+<Canvas of={CopyButtonProStories.AllSizes} />
+
+```tsx
+<CopyButtonPro textToCopy="Extra small" size="xs" />
+<CopyButtonPro textToCopy="Small" size="sm" />
+<CopyButtonPro textToCopy="Medium" size="md" />
+<CopyButtonPro textToCopy="Large" size="lg" />
+```
+
+---
+
+## Icon Position
+
+Control where the icon appears relative to the label text:
+
+### Icon at End (Default)
+
+<Canvas of={CopyButtonProStories.Default} />
+
+```tsx
+<CopyButtonPro textToCopy="Copy me!" iconPosition="end" />
+```
+
+### Icon at Start
+
+<Canvas of={CopyButtonProStories.IconAtStart} />
+
+```tsx
+<CopyButtonPro textToCopy="Copy me!" iconPosition="start" />
+```
+
+---
+
+## Button Variants
+
+All shadcn/ui button variants are supported, plus custom color options:
+
+<Canvas of={CopyButtonProStories.AllVariants} />
+
+```tsx
+// Standard variants
+<CopyButtonPro textToCopy="Default" variant="default" />
+<CopyButtonPro textToCopy="Destructive" variant="destructive" />
+<CopyButtonPro textToCopy="Outline" variant="outline" />
+<CopyButtonPro textToCopy="Secondary" variant="secondary" />
+<CopyButtonPro textToCopy="Ghost" variant="ghost" />
+<CopyButtonPro textToCopy="Link" variant="link" />
+
+// Custom colors
+<CopyButtonPro 
+  textToCopy="Blue theme" 
+  iconColor="text-blue-500" 
+  textColor="text-blue-700"
+  variant="outline"
+/>
+```
+
+---
+
+## Custom Labels
+
+Customize the text shown in both default and copied states:
+
+<Canvas of={CopyButtonProStories.CustomLabels} />
+
+```tsx
+<CopyButtonPro 
+  textToCopy="const greeting = 'Hello World';"
+  label="Copy Code"
+  copiedLabel="Copied!"
+/>
+```
+
+---
+
+## Disabled State
+
+<Canvas of={CopyButtonProStories.Disabled} />
+
+```tsx
+<CopyButtonPro textToCopy="Cannot copy this" disabled />
+```
+
+---
+
+## Real-World Examples
+
+### Inline Text Copy
+
+Perfect for copying small snippets within paragraphs:
+
+<Canvas of={CopyButtonProStories.InlineTextCopy} />
+
+```tsx
+<p className="text-sm">
+  Install the package using:{' '}
+  <code className="bg-muted px-2 py-1 rounded text-xs">
+    npm install @c4/reactui
+  </code>
+  {' '}
+  <CopyButtonPro
+    textToCopy="npm install @c4/reactui"
+    size="xs"
+    variant="ghost"
+    label=""
+    copiedLabel=""
+  />
+</p>
+```
+
+### Multiple Copy Buttons
+
+Ideal for forms, API documentation, or configuration pages:
+
+<Canvas of={CopyButtonProStories.MultipleCopyButtons} />
+
+```tsx
+<div className="space-y-3">
+  <div className="flex items-center gap-2">
+    <span className="text-sm text-muted-foreground min-w-[100px]">
+      Email:
+    </span>
+    <code className="bg-muted px-3 py-1 rounded text-sm flex-1">
+      contact@example.com
+    </code>
+    <CopyButtonPro 
+      textToCopy="contact@example.com" 
+      size="sm" 
+      variant="outline" 
+    />
+  </div>
+  
+  <div className="flex items-center gap-2">
+    <span className="text-sm text-muted-foreground min-w-[100px]">
+      API Key:
+    </span>
+    <code className="bg-muted px-3 py-1 rounded text-sm flex-1">
+      sk_test_abc123xyz789
+    </code>
+    <CopyButtonPro 
+      textToCopy="sk_test_abc123xyz789" 
+      size="sm" 
+      variant="outline" 
+    />
+  </div>
+</div>
+```
+
+---
+
+## Advanced Usage
+
+### With Callbacks
+
+Handle copy success and error events:
+
+```tsx
+<CopyButtonPro
+  textToCopy="Important data"
+  onCopySuccess={() => {
+    toast.success('Copied to clipboard!');
+    analytics.track('copy_button_clicked');
+  }}
+  onCopyError={(error) => {
+    toast.error('Failed to copy');
+    console.error('Copy error:', error);
+  }}
+/>
+```
+
+### Custom Duration
+
+Control how long the "Copied" state is displayed:
+
+```tsx
+<CopyButtonPro
+  textToCopy="Long visibility example"
+  copiedDuration={5000} // 5 seconds
+/>
+```
+
+### Gap Control
+
+Fine-tune spacing between icon and text:
+
+```tsx
+<CopyButtonPro textToCopy="No gap" gap="none" />
+<CopyButtonPro textToCopy="Small gap" gap="sm" />
+<CopyButtonPro textToCopy="Medium gap" gap="md" />
+<CopyButtonPro textToCopy="Large gap" gap="lg" />
+```
+
+---
+
+## TypeScript Support
+
+Full TypeScript support with proper type definitions:
+
+```tsx
+import type { CopyButtonProProps } from '@/components/copy-button/copy-button-pro';
+
+const props: CopyButtonProProps = {
+  textToCopy: 'Type-safe copy button',
+  size: 'md',
+  iconPosition: 'end',
+  onCopySuccess: () => console.log('Copied!'),
+};
+
+<CopyButtonPro {...props} />
+```
+
+---
+
+## Accessibility
+
+The component includes proper accessibility features:
+
+- ✅ **ARIA Labels**: Dynamic labels that update with state
+- ✅ **Keyboard Support**: Full keyboard navigation
+- ✅ **Focus Management**: Visible focus indicators
+- ✅ **Screen Readers**: Announces state changes
+
+```tsx
+// Automatically includes:
+aria-label={copied ? "Copied" : "Copy to clipboard"}
+```
+
+---
+
+## Best Practices
+
+### ✅ Do's
+
+1. **Provide Clear Context**: Use descriptive labels when multiple copy buttons are present
+2. **Use Appropriate Sizes**: Match button size to surrounding content
+3. **Handle Errors**: Implement `onCopyError` for better user experience
+4. **Consider Mobile**: Test on touch devices for proper tap targets
+5. **Provide Feedback**: The automatic state change is usually sufficient, but consider toast notifications for important copies
+
+### ❌ Don'ts
+
+1. **Don't Use Without Text**: Always provide `textToCopy` prop
+2. **Don't Disable Without Reason**: Only disable when copy functionality is truly unavailable
+3. **Don't Overuse**: Too many copy buttons can clutter the UI
+4. **Don't Skip Testing**: Test clipboard functionality across browsers
+
+---
+
+## Browser Compatibility
+
+The component uses the modern Clipboard API:
+
+- ✅ Chrome/Edge 66+
+- ✅ Firefox 63+
+- ✅ Safari 13.1+
+- ✅ Opera 53+
+
+For older browsers, consider adding a polyfill or fallback.
+
+---
+
+## Component Architecture
+
+Built using the component-variants pattern:
+
+- **Extends**: shadcn/ui Button component
+- **Pattern**: Simple (single component)
+- **Self-Contained**: Includes inline utilities
+- **Composable**: Works with all Button props
+
+---
+
+## Related Components
+
+- **Button** - Base button component
+- **TooltipButton** - Button with tooltip (coming soon)
+- **IconButton** - Icon-only button variant (coming soon)
+
+---
+
+## Support
+
+For issues, feature requests, or questions:
+
+- 📚 [Documentation](https://github.com/your-repo/c4-design-system)
+- 🐛 [Report Issues](https://github.com/your-repo/c4-design-system/issues)
+- 💬 [Discussions](https://github.com/your-repo/c4-design-system/discussions)
