@@ -2123,13 +2123,18 @@ export const SwitchColors: Story = {
           aria-label='Warning Switch'
           defaultChecked
         />
+        <Switch
+          className='data-[state=checked]:!bg-[#86899733] data-[state=checked]:[&_span]:!bg-gray-600 data-[state=unchecked]:[&_span]:!bg-gray-600'
+          aria-label='Secondary Switch'
+          defaultChecked
+        />
       </div>
     );
   },
   parameters: {
     docs: {
       description: {
-        story: "Switch components with different color variants: destructive (red), success (green), info (blue), and warning (amber)."
+        story: "Switch components with different color variants: destructive (red), success (green), info (blue), warning (amber), and secondary (gray)."
       },
       source: {
         code: `'use client'
@@ -2160,6 +2165,11 @@ export default function SwitchColorsDemo() {
         aria-label='Warning Switch'
         defaultChecked
       />
+      <Switch
+          className='data-[state=checked]:!bg-[#86899733] data-[state=checked]:[&_span]:!bg-gray-600 data-[state=unchecked]:[&_span]:!bg-gray-600'
+          aria-label='Secondary Switch'
+          defaultChecked
+        />
     </div>
   );
 }`
