@@ -56,18 +56,19 @@ export const FeedbackWidgetOne: Story = {
                     <PopoverTrigger asChild>
                         <Button className="cursor-pointer" variant="outline">Feedback</Button>
                     </PopoverTrigger>
-                    <PopoverContent className="min-w-[352px] p-0 rounded-lg">
+                    <PopoverContent className="min-w-[352px] p-0 rounded-md overflow-hidden">
                         <div className="flex flex-col  items-start">
                             <div className="p-4 w-full">
                                 <Textarea onChange={(e) => setFeedback(e?.target?.value)} className="w-full h-32" placeholder="Your feedback..." />
                             </div>
-                            <div className="flex justify-between rounded-b-lg w-full items-center border-t px-4 py-3 bg-muted">
+                            <div className="flex justify-between border-muted/60 w-full items-center px-4 py-3 bg-muted/60">
                                 <Rating
                                     className="flex gap-5"
                                     value={rating ?? 0}
                                     editable
+                                    size="lg"
                                     mode="sentiment"
-                                    shapeClassFilled="text-muted-foreground/30 fill-muted-foreground/30"
+                                    shapeClassFilled="text-primary dark:text-white fill-accent-foreground"
                                     shapeClassEmpty="text-muted-foreground"
                                     onChange={(value) => setRating(value)}
                                     isShapedItem
@@ -122,18 +123,19 @@ const FeedbackWidgetOne: React.FC = () => {
                 <PopoverTrigger asChild>
                     <Button className="cursor-pointer" variant="outline">Feedback</Button>
                 </PopoverTrigger>
-                <PopoverContent className="min-w-[352px] p-0 rounded-lg">
+                <PopoverContent className="min-w-[352px] p-0 rounded-md overflow-hidden">
                     <div className="flex flex-col items-start">
                         <div className="p-4 w-full">
                             <Textarea onChange={(e) => setFeedback(e?.target?.value)} className="w-full h-32" placeholder="Your feedback..." />
                         </div>
-                        <div className="flex justify-between rounded-b-lg w-full items-center border-t px-4 py-3 bg-muted">
+                        <div className="flex justify-between border-muted/60 w-full items-center px-4 py-3 bg-muted/60">
                             <Rating
                                 className="flex gap-5"
                                 value={rating ?? 0}
                                 editable
+                                size="lg"
                                 mode="sentiment"
-                                shapeClassFilled="text-muted-foreground/30 fill-muted-foreground/30"
+                                shapeClassFilled="text-primary dark:text-white fill-accent-foreground"
                                 shapeClassEmpty="text-muted-foreground"
                                 onChange={(value) => setRating(value)}
                                 isShapedItem
@@ -143,7 +145,7 @@ const FeedbackWidgetOne: React.FC = () => {
                                 <RatingItem shape={Meh} />
                                 <RatingItem shape={Smile} />
                             </Rating>
-                            <Button size="sm" className="cursor-pointer" onClick={handleSubmit}>Send</Button>
+                            <Button size={"sm"} className="cursor-pointer" onClick={handleSubmit}>Send</Button>
                         </div>
                     </div>
                 </PopoverContent>
@@ -166,34 +168,35 @@ const FeedbackRating: React.FC<{
     className?: string;
     selectedClassName?: string;
     itemPadding?: string;
-}> = ({ 
-    value, 
-    editable, 
-    onChange, 
+}> = ({
+    value,
+    editable,
+    onChange,
     label = "Was this helpful?",
     className = "flex justify-center gap-3 px-4",
     selectedClassName,
     itemPadding
 }) => (
-    <Rating
-        label={label}
-        className={className}
-        value={value}
-        editable={editable}
-        mode="sentiment"
-        shapeClassFilled="text-muted-foreground/30 fill-muted-foreground/30"
-        shapeClassEmpty="text-muted-foreground"
-        onChange={onChange}
-        isShapedItem
-        selectedClassName={selectedClassName}
-        itemPadding={itemPadding}
-    >
-        <RatingItem shape={Angry} />
-        <RatingItem shape={Frown} />
-        <RatingItem shape={Meh} />
-        <RatingItem shape={Smile} />
-    </Rating>
-);
+        <Rating
+            label={label}
+            className={className}
+            value={value}
+            editable={editable}
+            size="lg"
+            mode="sentiment"
+            shapeClassFilled="text-primary dark:text-white fill-accent-foreground"
+            shapeClassEmpty="text-muted-foreground"
+            onChange={onChange}
+            isShapedItem
+            selectedClassName={selectedClassName}
+            itemPadding={itemPadding}
+        >
+            <RatingItem shape={Angry} />
+            <RatingItem shape={Frown} />
+            <RatingItem shape={Meh} />
+            <RatingItem shape={Smile} />
+        </Rating>
+    );
 
 export const FeedbackWidgetTwo: Story = {
     render: () => {
@@ -201,7 +204,7 @@ export const FeedbackWidgetTwo: Story = {
         const [isSubmitted, setIsSubmitted] = React.useState<boolean>(false);
         const [isOpen, setIsOpen] = React.useState(false);
         const [feedback, setFeedback] = React.useState("");
-        
+
         const handleSubmit = () => {
             console.log("Feedback submitted:", { rating, feedback });
             setIsSubmitted(true);
@@ -209,8 +212,13 @@ export const FeedbackWidgetTwo: Story = {
         };
 
         const handleRatingChange = (value: number): void => {
-            setRating(value);
-            setIsOpen(true);
+            if (rating === value && isOpen) {
+                setIsOpen(false);
+                setRating(null);
+            } else {
+                setRating(value);
+                setIsOpen(true);
+            }
         };
 
         const handleFeedbackChange = (e: React.ChangeEvent<HTMLTextAreaElement>): void => {
@@ -219,28 +227,28 @@ export const FeedbackWidgetTwo: Story = {
 
         if (isSubmitted) {
             return (
-                <div className="min-w-[352px] border rounded-lg transition-all duration-300 ease-in-out">
+                <div className="min-w-[352px] border rounded-md transition-all overflow-hidden duration-300 ease-in-out bg-card">
                     <FeedbackRating
                         value={rating ?? 0}
                         editable={false}
                         className="flex justify-center gap-3 px-4 pt-4"
                     />
-                    <div className="flex items-center justify-center flex-col h-[200px] w-full">
-                        <div className="flex items-center justify-center bg-green-50 w-10 h-10 rounded-full mb-4 animate-in zoom-in duration-300">
-                            <CircleCheckIcon className="w-5 h-5 text-green-500" />
+                    <div className="flex items-center justify-center flex-col h-[200px] w-full bg-card">
+                        <div className="flex items-center justify-center bg-green-600/10 w-10 h-10 p-0 m-0 rounded-full mb-4 animate-in zoom-in duration-300">
+                            <CircleCheckIcon className="w-5 h-5 text-green-700" />
                         </div>
-                        <p className="text-center text-sm text-muted-foreground">
+                        <div className="text-center text-sm text-muted-foreground font-normal">
                             Your feedback has been received!
                             <br />
                             Thank you for your help.
-                        </p>
+                        </div>
                     </div>
                 </div>
             );
         }
 
         return (
-            <div className="min-w-[352px] border rounded-lg">
+            <div className="min-w-[352px] border rounded-md bg-card overflow-hidden">
                 <FeedbackRating
                     value={rating ?? 0}
                     editable
@@ -264,7 +272,7 @@ export const FeedbackWidgetTwo: Story = {
                             aria-label="Feedback text"
                         />
                     </div>
-                    <div className="flex justify-end rounded-b-lg w-full items-center border-t px-4 py-3 bg-muted">
+                    <div className="flex justify-end w-full items-center border-muted/60 px-4 py-3 bg-muted/60">
                         <Button
                             className="cursor-pointer"
                             size="sm"
@@ -328,8 +336,9 @@ const FeedbackRating: React.FC<{
         className={className}
         value={value}
         editable={editable}
+        size="lg"
         mode="sentiment"
-        shapeClassFilled="text-muted-foreground/30 fill-muted-foreground/30"
+        shapeClassFilled="text-primary dark:text-white fill-accent-foreground"
         shapeClassEmpty="text-muted-foreground"
         onChange={onChange}
         isShapedItem
@@ -356,8 +365,13 @@ const FeedbackWidgetTwo: React.FC = () => {
     };
 
     const handleRatingChange = (value: number): void => {
-        setRating(value);
-        setIsOpen(true);
+        if (rating === value && isOpen) {
+            setIsOpen(false);
+            setRating(null);
+        } else {
+            setRating(value);
+            setIsOpen(true);
+        }
     };
 
     const handleFeedbackChange = (e: React.ChangeEvent<HTMLTextAreaElement>): void => {
@@ -366,28 +380,28 @@ const FeedbackWidgetTwo: React.FC = () => {
 
     if (isSubmitted) {
         return (
-            <div className="min-w-[352px] border rounded-lg transition-all duration-300 ease-in-out">
+            <div className="min-w-[352px] border rounded-md overflow-hidden transition-all duration-300 ease-in-out bg-card">
                 <FeedbackRating
                     value={rating ?? 0}
                     editable={false}
                     className="flex justify-center gap-3 px-4 pt-4"
                 />
-                <div className="flex items-center justify-center flex-col h-[200px] w-full">
-                    <div className="flex items-center justify-center bg-green-50 w-10 h-10 rounded-full mb-4 animate-in zoom-in duration-300">
-                        <CircleCheckIcon className="w-5 h-5 text-green-500" />
+                <div className="flex items-center justify-center flex-col h-[200px] w-full bg-card">
+                    <div className="flex items-center justify-center bg-green-600/10 w-10 h-10 p-0 m-0 rounded-full mb-4 animate-in zoom-in duration-300">
+                        <CircleCheckIcon className="w-5 h-5 text-green-700" />
                     </div>
-                    <p className="text-center text-sm text-muted-foreground">
+                    <div className="text-center text-sm text-muted-foreground font-normal">
                         Your feedback has been received!
                         <br />
                         Thank you for your help.
-                    </p>
+                    </div>
                 </div>
             </div>
         );
     }
 
     return (
-        <div className="min-w-[352px] border rounded-lg">
+        <div className="min-w-[352px] border rounded-md bg-card overflow-hidden">
             <FeedbackRating
                 value={rating ?? 0}
                 editable
@@ -399,7 +413,7 @@ const FeedbackWidgetTwo: React.FC = () => {
             <div
                 className={cn(
                     "flex flex-col items-start overflow-hidden transition-all duration-300 ease-in-out",
-                    isOpen ? "max-h-[500px] opacity-100" : "max-h-0 opacity-0"
+                    isOpen ? "max-h-[500px] opacity-100" : "max-h-0 h-0 opacity-0"
                 )}
             >
                 <div className="pb-4 px-4 pt-1 w-full">
@@ -411,7 +425,7 @@ const FeedbackWidgetTwo: React.FC = () => {
                         aria-label="Feedback text"
                     />
                 </div>
-                <div className="flex justify-end rounded-b-lg w-full items-center border-t px-4 py-3 bg-muted">
+                <div className="flex justify-end w-full items-center border-muted/60 px-4 py-3 bg-muted/60">
                     <Button
                         className="cursor-pointer"
                         size="sm"
@@ -487,7 +501,7 @@ export const FeedbackWithReactHookForm: Story = {
                             Feedback
                         </Button>
                     </PopoverTrigger>
-                    <PopoverContent className="min-w-[352px] p-0 rounded-lg">
+                    <PopoverContent className="min-w-[352px] p-0 rounded-lg overflow-hidden">
                         {isSubmitted ? (
                             <div className="flex items-center justify-center flex-col h-72 w-full p-6">
                                 <div className="flex items-center justify-center bg-green-50 w-10 h-10 rounded-full mb-4 animate-in zoom-in duration-300">
@@ -525,14 +539,14 @@ export const FeedbackWithReactHookForm: Story = {
                                     </div>
 
                                     {/* Footer */}
-                                    <div className="flex justify-between rounded-b-lg w-full items-center border-t px-4 py-3 bg-muted">
+                                    <div className="flex justify-between w-full items-center border-t px-4 py-3 bg-muted/60">
                                         <div className="space-y-2">
                                             <Rating
                                                 className="flex gap-4 justify-center"
                                                 value={ratingValue}
                                                 editable
                                                 mode="sentiment"
-                                                shapeClassFilled="text-muted-foreground/30 fill-muted-foreground/30"
+                                                shapeClassFilled="text-primary dark:text-white fill-accent-foreground"
                                                 shapeClassEmpty="text-muted-foreground"
                                                 isShapedItem
                                                 onChange={(value) => setValue("rating", value, { shouldValidate: true })}
@@ -684,14 +698,14 @@ const FeedbackWithReactHookForm: React.FC = () => {
                                 </div>
 
                                 {/* Footer */}
-                                <div className="flex justify-between rounded-b-lg w-full items-center border-t px-4 py-3 bg-muted">
+                                <div className="flex justify-between w-full items-center border-t px-4 py-3 bg-muted/60">
                                     <div className="space-y-2">
                                         <Rating
                                             className="flex gap-4 justify-center"
                                             value={ratingValue}
                                             editable
                                             mode="sentiment"
-                                            shapeClassFilled="text-muted-foreground/30 fill-muted-foreground/30"
+                                            shapeClassFilled="text-primary dark:text-white fill-accent-foreground"
                                             shapeClassEmpty="text-muted-foreground"
                                             isShapedItem
                                             onChange={(value) => setValue("rating", value, { shouldValidate: true })}

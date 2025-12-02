@@ -1,75 +1,129 @@
-import type { Meta, StoryObj } from '@storybook/react';
 import React, { useState } from 'react';
-import { 
-  PasswordPro, 
-  PasswordProInput, 
-  PasswordProStrength,
-  PasswordProRequirements
-} from './../../../../components/variants/input/password-pro';
+import type { Meta, StoryObj } from '@storybook/react';
+import { PasswordPro, PasswordProInput, PasswordProStrength, PasswordProRequirements } from './../../../../components/variants/input/password-pro';
 import { Field, FieldLabel, FieldDescription, FieldError } from './../../../../components/ui/field';
 import { Button } from './../../../../components/ui/Button';
 
 const meta: Meta<typeof PasswordPro> = {
   title: 'Variants/Password Pro',
   component: PasswordPro,
-  decorators: [
-    (Story) => (
-      <div style={{ padding: '2rem', maxWidth: '400px' }}>
-        <Story />
-      </div>
-    ),
-  ],
   parameters: {
-    layout: 'fullscreen',
-    viewport: {
-      defaultViewport: 'responsive'
-    },
+    layout: 'centered',
     docs: {
       description: {
-        component: 'Enhanced password input with composite pattern supporting visibility toggle, strength meter, and requirements validation. Provides both convenience and compositional usage patterns.',
+        component: 'Enhanced password input with composite pattern supporting visibility toggle, strength meter, and requirements validation. Provides both convenience and compositional usage patterns.'
+      }
+    },
+    visualTest: {
+      disable: false,
+      viewport: {
+        width: 400,
+        height: 600,
       },
+      threshold: 0.01,
     },
   },
+  tags: ['autodocs'],
   argTypes: {
-    size: {
-      control: 'select',
-      options: ['sm', 'md', 'lg'],
-      description: 'Size variant for the input'
-    },
-    filled: {
-      control: 'boolean',
-      description: 'Filled variant styling'
-    },
-    pill: {
-      control: 'boolean', 
-      description: 'Rounded pill styling'
-    },
-    showStrength: {
-      control: 'boolean',
-      description: 'Show password strength meter (convenience pattern only)'
-    }
+    label: { control: 'text', defaultValue: 'Password' },
+    placeholder: { control: 'text', defaultValue: 'Enter your password' },
+    variant: { control: 'select', options: ['box', 'plain'], defaultValue: 'box' },
+    showStrength: { control: 'boolean', defaultValue: false },
+    size: { control: 'select', options: ['sm', 'md', 'lg'], defaultValue: 'md' },
+    // Remove unwanted controls explicitly
+    pill: { table: { disable: true } },
+    filled: { table: { disable: true } },
+    defaultValue: { table: { disable: true } },
+    error: { table: { disable: true } },
+    className: { table: { disable: true } },
+    id: { table: { disable: true } },
   },
-};
-
-export default meta;
-type Story = StoryObj<typeof meta>;
-
-// Convenience pattern - basic usage
-export const Basic: Story = {
   args: {
     label: 'Password',
     placeholder: 'Enter your password',
-  },
+    variant: 'box',
+    showStrength: true,
+    size: 'md',
+  }
+};
+
+export default meta;
+type Story = StoryObj<typeof PasswordPro>;
+
+const PasswordProDefaultComponent = (args: any) => (
+  <div className="w-full max-w-md mx-auto">
+    <PasswordPro {...args} />
+  </div>
+);
+
+export const Default: Story = {
+  render: (args) => <PasswordProDefaultComponent {...args} />,
+  tags: ['core'],
   parameters: {
     docs: {
       description: {
-        story: 'Basic password field with visibility toggle using the convenience pattern.',
+        story: 'Default PasswordPro with all controls and docs. Use controls to change props.',
       },
+      source: {
+        code: `import { PasswordPro } from '../../../../components/variants/input/password-pro';
+
+export default function PasswordProDemo() {
+  return (
+    <PasswordPro label="Password" placeholder="Enter your password" showStrength />
+  );
+}`,
+      },
+      stories: [
+        'Default',
+        'WithStrengthMeter',
+        'WithError',
+        'FormIntegration',
+        'SizeVariants',
+        'CompositeBasic',
+        'CompositeWithStrength',
+        'CompositeCustomized',
+        'StrengthMeterOnly',
+        'RequirementsOnly'
+      ]
     },
   },
 };
 
-// Convenience pattern with strength meter
+export const PlainVariant: Story = {
+  render: (args) => <PasswordProDefaultComponent {...args} variant="plain" />,
+  args: { variant: 'plain', label: 'Plain Variant', placeholder: 'Plain variant', showStrength: true },
+  tags: ['edge-cases'],
+  parameters: {
+    docs: {
+      description: {
+        story: 'PasswordPro with variant="plain" for minimal layout.',
+      },
+      source: {
+        code: `import { PasswordPro } from '../../../../components/variants/input/password-pro';
+
+export default function PasswordProPlain() {
+  return (
+    <PasswordPro label="Plain Variant" placeholder="Plain variant" variant="plain" showStrength />
+  );
+}`,
+      },
+      stories: [
+        'Default',
+        'PlainVariant',
+        'WithStrengthMeter',
+        'WithError',
+        'FormIntegration',
+        'SizeVariants',
+        'CompositeBasic',
+        'CompositeWithStrength',
+        'CompositeCustomized',
+        'StrengthMeterOnly',
+        'RequirementsOnly'
+      ]
+    },
+  },
+};
+
 export const WithStrengthMeter: Story = {
   args: {
     label: 'Create Password',
@@ -85,7 +139,6 @@ export const WithStrengthMeter: Story = {
   },
 };
 
-// Convenience pattern with error
 export const WithError: Story = {
   args: {
     label: 'Password',
@@ -102,9 +155,6 @@ export const WithError: Story = {
   },
 };
 
-
-
-// Integration with forms
 export const FormIntegration: Story = {
   render: () => {
     const [formData, setFormData] = useState({
@@ -112,12 +162,10 @@ export const FormIntegration: Story = {
       newPassword: '',
       confirmPassword: '',
     });
-    
     const handleSubmit = (e: React.FormEvent) => {
       e.preventDefault();
       console.log('Form submitted:', formData);
     };
-    
     return (
       <form onSubmit={handleSubmit} className="space-y-6 max-w-md">
         <Field>
@@ -128,7 +176,6 @@ export const FormIntegration: Story = {
             placeholder="Enter current password"
           />
         </Field>
-        
         <Field>
           <FieldLabel>New Password</FieldLabel>
           <PasswordProInput 
@@ -142,7 +189,6 @@ export const FormIntegration: Story = {
           </div>
           <FieldDescription>Choose a strong password with at least 12 characters.</FieldDescription>
         </Field>
-        
         <Field>
           <FieldLabel>Confirm New Password</FieldLabel>
           <PasswordProInput 
@@ -151,7 +197,6 @@ export const FormIntegration: Story = {
             placeholder="Confirm new password"
           />
         </Field>
-        
         <Button type="submit" className="w-full">
           Change Password
         </Button>
@@ -167,7 +212,6 @@ export const FormIntegration: Story = {
   },
 };
 
-// Size variants
 export const SizeVariants: Story = {
   render: () => (
     <div className="space-y-6">
@@ -185,166 +229,9 @@ export const SizeVariants: Story = {
   },
 };
 
-// Composite pattern - basic
-export const CompositeBasic: Story = {
-  render: () => {
-    const [password, setPassword] = useState('');
-    
-    return (
-      <Field>
-        <FieldLabel>Password</FieldLabel>
-        <PasswordProInput 
-          value={password} 
-          onChange={(e) => setPassword(e.target.value)}
-          placeholder="Enter your password" 
-        />
-        <FieldDescription>Use at least 12 characters with mixed case letters, numbers and symbols.</FieldDescription>
-      </Field>
-    );
-  },
-  parameters: {
-    docs: {
-      description: {
-        story: 'Basic composite pattern using PasswordProInput with Field components for better form integration.',
-      },
-    },
-  },
-};
-
-// Composite pattern with strength meter
-export const CompositeWithStrength: Story = {
-  render: () => {
-    const [password, setPassword] = useState('');
-    const [confirmPassword, setConfirmPassword] = useState('');
-    const [errors, setErrors] = useState<string[]>([]);
-    
-    const validatePasswords = () => {
-      const newErrors: string[] = [];
-      
-      if (password.length < 12) {
-        newErrors.push('Password must be at least 12 characters');
-      }
-      
-      if (password && confirmPassword && password !== confirmPassword) {
-        newErrors.push('Passwords do not match');
-      }
-      
-      setErrors(newErrors);
-    };
-    
-    React.useEffect(() => {
-      if (password || confirmPassword) {
-        validatePasswords();
-      }
-    }, [password, confirmPassword]);
-    
-    return (
-      <div className="space-y-6">
-        <Field>
-          <FieldLabel>Create Password</FieldLabel>
-          <PasswordProInput 
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            placeholder="Enter a strong password"
-            error={errors.length > 0}
-          />
-          {password && (
-            <div className="mt-2 space-y-2">
-              <PasswordProStrength value={password} />
-              <PasswordProRequirements value={password} />
-            </div>
-          )}
-          <FieldDescription>Password must be at least 12 characters with mixed case, numbers, and symbols.</FieldDescription>
-        </Field>
-        
-        <Field>
-          <FieldLabel>Confirm Password</FieldLabel>
-          <PasswordProInput 
-            value={confirmPassword}
-            onChange={(e) => setConfirmPassword(e.target.value)}
-            placeholder="Confirm your password"
-            error={errors.some(e => e.includes('match'))}
-          />
-        </Field>
-        
-        {errors.length > 0 && (
-          <FieldError>
-            <ul className="list-disc list-inside space-y-1">
-              {errors.map((error, index) => (
-                <li key={index}>{error}</li>
-              ))}
-            </ul>
-          </FieldError>
-        )}
-      </div>
-    );
-  },
-  parameters: {
-    docs: {
-      description: {
-        story: 'Advanced composite pattern with password strength meter, requirements validation, and password confirmation.',
-      },
-    },
-  },
-};
-
-// Composite pattern - customized
-export const CompositeCustomized: Story = {
-  render: () => {
-    const [password, setPassword] = useState('');
-    
-    return (
-      <Field>
-        <FieldLabel>Secure Password</FieldLabel>
-        <PasswordProInput 
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          placeholder="Enter password"
-          size="lg"
-          filled
-          pill
-        />
-        {password && (
-          <div className="mt-2">
-            <PasswordProStrength value={password} />
-          </div>
-        )}
-        <FieldDescription>Custom styled password input with pill shape and filled variant.</FieldDescription>
-      </Field>
-    );
-  },
-  parameters: {
-    docs: {
-      description: {
-        story: 'Custom styled password input demonstrating size, filled, and pill variants with strength meter.',
-      },
-    },
-  },
-};
-
-// Different sizes
-export const Sizes: Story = {
-  render: () => (
-    <div className="space-y-4">
-      <PasswordPro label="Small" placeholder="Small password field" size="sm" />
-      <PasswordPro label="Medium" placeholder="Medium password field" size="md" />
-      <PasswordPro label="Large" placeholder="Large password field" size="lg" />
-    </div>
-  ),
-  parameters: {
-    docs: {
-      description: {
-        story: 'Various sizes with consistent password functionality.',
-      },
-    },
-  },
-};
-
-// Composite - Only strength meter
 export const StrengthMeterOnly: Story = {
   render: () => {
     const [password, setPassword] = useState('');
-    
     return (
       <div className="space-y-4">
         <Field>
@@ -355,7 +242,6 @@ export const StrengthMeterOnly: Story = {
             placeholder="Type to see strength"
           />
         </Field>
-        
         {password && (
           <div className="space-y-2">
             <PasswordProStrength value={password} />
@@ -373,11 +259,9 @@ export const StrengthMeterOnly: Story = {
   },
 };
 
-// Composite - Only requirements
 export const RequirementsOnly: Story = {
   render: () => {
     const [password, setPassword] = useState('');
-    
     return (
       <div className="space-y-4">
         <Field>
@@ -388,7 +272,6 @@ export const RequirementsOnly: Story = {
             placeholder="Type to see requirements"
           />
         </Field>
-        
         <PasswordProRequirements value={password} />
       </div>
     );
