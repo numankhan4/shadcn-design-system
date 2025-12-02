@@ -71,7 +71,7 @@ export const PaginationProPageSize = React.forwardRef<
         value={pageSize?.toString()}
         onValueChange={(value) => onPageSizeChange?.(parseInt(value))}
       >
-        <SelectTrigger className="w-[80px]">
+        <SelectTrigger>
           <SelectValue placeholder={pageSize}>
             {showLabel ? pageSize : `${pageSize}/page`}
           </SelectValue>
