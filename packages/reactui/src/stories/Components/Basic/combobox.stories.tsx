@@ -472,34 +472,7 @@ const AllSizesCombobox = () => {
                 })}
             </div>
 
-            <div className="space-y-3 pt-4 border-t border-border">
-                <p className="text-sm font-medium">Usage Example</p>
-                <div className="rounded-md bg-muted/50 p-4">
-                    <pre className="text-xs text-muted-foreground overflow-x-auto">
-{`// Apply size classes directly to Button trigger and Command elements
-<Popover>
-  <PopoverTrigger asChild>
-    <Button className="h-7 text-[length:var(--font-size-paragraph)]">
-      Select...
-    </Button>
-  </PopoverTrigger>
-  <PopoverContent>
-    <Command>
-      <CommandInput className="h-7 text-[length:var(--font-size-paragraph)]" />
-      <CommandItem className="h-7 text-[length:var(--font-size-paragraph)]">
-        Item
-      </CommandItem>
-    </Command>
-  </PopoverContent>
-</Popover>`}
-                    </pre>
-                </div>
-                <p className="text-xs text-muted-foreground">
-                    Apply height and font size classes to the Button trigger, CommandInput, and CommandItem components. 
-                    Use custom CSS variables for consistent typography: <code className="text-xs bg-muted px-1 py-0.5 rounded">--font-size-paragraph</code> (16px) for xs, 
-                    and <code className="text-xs bg-muted px-1 py-0.5 rounded">--font-size-lead</code> (20px) for sm/md/lg sizes.
-                </p>
-            </div>
+
         </div>
     );
 };
@@ -512,6 +485,198 @@ export const AllSizes: Story = {
                 story: 
                     'Combobox component in four different sizes: xs (28px), sm (32px), md (36px), and lg (40px). Each size maintains proper text alignment, icon scaling, and accessibility. Apply size classes directly to the Button trigger and Command components for consistent sizing across all elements.',
             },
+            source: {
+                code: `// ============================================
+// Imports
+// ============================================
+import * as React from 'react';
+import { Button } from '@/components/ui/Button';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { Command, CommandInput, CommandList, CommandEmpty, CommandGroup, CommandItem } from '@/components/ui/command';
+import { ChevronsUpDownIcon, CheckIcon } from '@c4/shad-icons';
+import { cn } from '@/utils/cn';
+
+
+// ============================================
+// Extra Small (xs) - 28px height
+// ============================================
+const [open, setOpen] = React.useState(false);
+const [value, setValue] = React.useState('');
+
+<Popover open={open} onOpenChange={setOpen}>
+  <PopoverTrigger asChild>
+    <Button 
+      variant="outline" 
+      role="combobox"
+      aria-expanded={open}
+      className="h-7 text-xs justify-between"
+    >
+      {value ? frameworks.find((item) => item.value === value)?.label : 'Select framework...'}
+      <ChevronsUpDownIcon className="ml-2 size-3 shrink-0 opacity-50" />
+    </Button>
+  </PopoverTrigger>
+  <PopoverContent className="w-full p-0">
+    <Command>
+      <CommandInput placeholder="Search framework..." className="h-7 text-xs" />
+      <CommandList>
+        <CommandEmpty className="text-xs py-4">No framework found.</CommandEmpty>
+        <CommandGroup>
+          {frameworks.map((item) => (
+            <CommandItem
+              key={item.value}
+              value={item.value}
+              onSelect={(currentValue) => {
+                setValue(currentValue === value ? '' : currentValue);
+                setOpen(false);
+              }}
+              className="h-7 text-xs"
+            >
+              {item.label}
+              <CheckIcon className={cn('ml-auto size-3', value === item.value ? 'opacity-100' : 'opacity-0')} />
+            </CommandItem>
+          ))}
+        </CommandGroup>
+      </CommandList>
+    </Command>
+  </PopoverContent>
+</Popover>
+
+
+// ============================================
+// Small (sm) - 32px height
+// ============================================
+const [open, setOpen] = React.useState(false);
+const [value, setValue] = React.useState('');
+
+<Popover open={open} onOpenChange={setOpen}>
+  <PopoverTrigger asChild>
+    <Button 
+      variant="outline" 
+      role="combobox"
+      aria-expanded={open}
+      className="h-8 text-sm justify-between"
+    >
+      {value ? frameworks.find((item) => item.value === value)?.label : 'Select framework...'}
+      <ChevronsUpDownIcon className="ml-2 size-3.5 shrink-0 opacity-50" />
+    </Button>
+  </PopoverTrigger>
+  <PopoverContent className="w-full p-0">
+    <Command>
+      <CommandInput placeholder="Search framework..." className="h-8 text-sm" />
+      <CommandList>
+        <CommandEmpty className="text-sm py-4">No framework found.</CommandEmpty>
+        <CommandGroup>
+          {frameworks.map((item) => (
+            <CommandItem
+              key={item.value}
+              value={item.value}
+              onSelect={(currentValue) => {
+                setValue(currentValue === value ? '' : currentValue);
+                setOpen(false);
+              }}
+              className="h-8 text-sm"
+            >
+              {item.label}
+              <CheckIcon className={cn('ml-auto size-3.5', value === item.value ? 'opacity-100' : 'opacity-0')} />
+            </CommandItem>
+          ))}
+        </CommandGroup>
+      </CommandList>
+    </Command>
+  </PopoverContent>
+</Popover>
+
+
+// ============================================
+// Medium (md) - 36px height (Default)
+// ============================================
+const [open, setOpen] = React.useState(false);
+const [value, setValue] = React.useState('');
+
+<Popover open={open} onOpenChange={setOpen}>
+  <PopoverTrigger asChild>
+    <Button 
+      variant="outline" 
+      role="combobox"
+      aria-expanded={open}
+      className="h-9 text-sm justify-between"
+    >
+      {value ? frameworks.find((item) => item.value === value)?.label : 'Select framework...'}
+      <ChevronsUpDownIcon className="ml-2 size-4 shrink-0 opacity-50" />
+    </Button>
+  </PopoverTrigger>
+  <PopoverContent className="w-full p-0">
+    <Command>
+      <CommandInput placeholder="Search framework..." className="h-9 text-sm" />
+      <CommandList>
+        <CommandEmpty className="text-sm py-4">No framework found.</CommandEmpty>
+        <CommandGroup>
+          {frameworks.map((item) => (
+            <CommandItem
+              key={item.value}
+              value={item.value}
+              onSelect={(currentValue) => {
+                setValue(currentValue === value ? '' : currentValue);
+                setOpen(false);
+              }}
+              className="h-9 text-sm"
+            >
+              {item.label}
+              <CheckIcon className={cn('ml-auto size-4', value === item.value ? 'opacity-100' : 'opacity-0')} />
+            </CommandItem>
+          ))}
+        </CommandGroup>
+      </CommandList>
+    </Command>
+  </PopoverContent>
+</Popover>
+
+
+// ============================================
+// Large (lg) - 40px height
+// ============================================
+const [open, setOpen] = React.useState(false);
+const [value, setValue] = React.useState('');
+
+<Popover open={open} onOpenChange={setOpen}>
+  <PopoverTrigger asChild>
+    <Button 
+      variant="outline" 
+      role="combobox"
+      aria-expanded={open}
+      className="h-10 text-sm justify-between"
+    >
+      {value ? frameworks.find((item) => item.value === value)?.label : 'Select framework...'}
+      <ChevronsUpDownIcon className="ml-2 size-4 shrink-0 opacity-50" />
+    </Button>
+  </PopoverTrigger>
+  <PopoverContent className="w-full p-0">
+    <Command>
+      <CommandInput placeholder="Search framework..." className="h-10 text-sm" />
+      <CommandList>
+        <CommandEmpty className="text-sm py-4">No framework found.</CommandEmpty>
+        <CommandGroup>
+          {frameworks.map((item) => (
+            <CommandItem
+              key={item.value}
+              value={item.value}
+              onSelect={(currentValue) => {
+                setValue(currentValue === value ? '' : currentValue);
+                setOpen(false);
+              }}
+              className="h-10 text-sm"
+            >
+              {item.label}
+              <CheckIcon className={cn('ml-auto size-4', value === item.value ? 'opacity-100' : 'opacity-0')} />
+            </CommandItem>
+          ))}
+        </CommandGroup>
+      </CommandList>
+    </Command>
+  </PopoverContent>
+</Popover>`,
+                type: 'code'
+            }
         },
     },
 };
