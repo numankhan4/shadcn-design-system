@@ -131,13 +131,13 @@ export const FABItem = React.forwardRef<HTMLButtonElement, FABItemProps>(
 
     const baseClasses = cn(
       "relative inline-flex items-center justify-center",
-      "font-medium shadow-md hover:shadow-lg",
+      "font-medium shadow-sm hover:shadow-lg",
       "transition-all duration-200 active:scale-95",
       "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
       "disabled:pointer-events-none disabled:opacity-50",
       sizeClasses[size],
       shapeClasses[shape],
-      variant ? variantClasses[variant] : "bg-white text-gray-900 hover:bg-gray-100",
+      variant ? variantClasses[variant] : "bg-background border border-border text-primary hover:bg-primary/90 hover:text-primary-foreground dark:text-primary-foreground",
       className
     )
 
@@ -152,7 +152,7 @@ export const FABItem = React.forwardRef<HTMLButtonElement, FABItemProps>(
     // Render as link if href provided
     if (href) {
       return (
-        <div className="">
+        <div className="overflow-visible">
           <Button
             asChild
             className={baseClasses}
@@ -176,7 +176,7 @@ export const FABItem = React.forwardRef<HTMLButtonElement, FABItemProps>(
 
     // Render as button
     return (
-      <div className="relative inline-flex items-center group">
+      <div className="relative inline-flex items-center group overflow-visible">
         <Button
           ref={ref}
           type="button"

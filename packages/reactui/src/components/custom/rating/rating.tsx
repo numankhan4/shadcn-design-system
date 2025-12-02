@@ -307,6 +307,7 @@ function RatingItem({
     const {
         value: current,
         editable,
+        hovered,
         setHovered,
         onChange,
         shape: parentShape,
@@ -350,10 +351,15 @@ function RatingItem({
         classNames = selectedClassName || "bg-accent rounded-lg";
     }
 
+
     return (
         <Comp
             data-slot="rating-item"
-            className={cn("relative inline-flex", editable && "cursor-pointer", isShapedItem && itemPadding, classNames)}
+            className={cn("relative inline-flex", 
+                editable && "cursor-pointer", 
+                isShapedItem && itemPadding,
+                (isShapedItem && isSentiment && hovered === index) && 'bg-accent rounded-lg', 
+                classNames)}
             data-rating-index={index}
             onMouseEnter={(e) => {
                 props?.onMouseEnter?.(e);
