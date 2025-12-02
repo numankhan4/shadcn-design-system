@@ -39,6 +39,7 @@ export * from './ui/slider';
 export * from './ui/toggle';
 export * from './ui/toggle-group';
 
+
 // Navigation & Interaction
 export * from './ui/breadcrumb';
 export * from './ui/command';
@@ -63,6 +64,7 @@ export * from './ui/resizable';
 export * from './ui/sheet';
 export * from './ui/sortable';
 export * from './ui/sonner';
+export * from './variants/copy-button/copy-button-pro';
 
 // Theme Components
 export * from './theme/ThemeSwitcher';
