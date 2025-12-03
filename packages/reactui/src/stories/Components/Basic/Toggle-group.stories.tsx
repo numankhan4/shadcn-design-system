@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { BoldIcon, ItalicIcon, UnderlineIcon, StarIcon, HeartIcon, BookmarkIcon } from "@c4/shad-icons";
+import { BoldIcon, ItalicIcon, UnderlineIcon, Star, Heart, Bookmark } from "@c4/shad-icons";
 
 import { ToggleGroup, ToggleGroupItem } from "../../../components/ui/toggle-group";
 
@@ -151,7 +151,7 @@ export const WithCustomColorAndSpacing: Story = {
         aria-label="Toggle star"
         className="data-[state=on]:bg-transparent data-[state=on]:*:[svg]:fill-yellow-500 data-[state=on]:*:[svg]:stroke-yellow-500"
       >
-        <StarIcon className="mr-2 h-4 w-4" />
+        <Star className="mr-2 h-4 w-4" />
         Star
       </ToggleGroupItem>
       <ToggleGroupItem
@@ -159,7 +159,7 @@ export const WithCustomColorAndSpacing: Story = {
         aria-label="Toggle heart"
         className="data-[state=on]:bg-transparent data-[state=on]:*:[svg]:fill-red-500 data-[state=on]:*:[svg]:stroke-red-500"
       >
-        <HeartIcon className="mr-2 h-4 w-4" />
+        <Heart className="mr-2 h-4 w-4" />
         Heart
       </ToggleGroupItem>
       <ToggleGroupItem
@@ -167,7 +167,7 @@ export const WithCustomColorAndSpacing: Story = {
         aria-label="Toggle bookmark"
         className="data-[state=on]:bg-transparent data-[state=on]:*:[svg]:fill-blue-500 data-[state=on]:*:[svg]:stroke-blue-500"
       >
-        <BookmarkIcon className="mr-2 h-4 w-4" />
+        <Bookmark className="mr-2 h-4 w-4" />
         Bookmark
       </ToggleGroupItem>
     </ToggleGroup>
