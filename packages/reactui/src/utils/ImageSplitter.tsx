@@ -107,7 +107,7 @@ export default function ImageSplitter({
 
             {/* Vertical divider line */}
             <div
-                className="absolute top-0 h-full w-[2px] bg-white z-20"
+                className="absolute top-0 h-full w-0.5 bg-white z-20"
                 style={{
                     left: `${dividerX}%`,
                     transform: "translateX(-50%)"
