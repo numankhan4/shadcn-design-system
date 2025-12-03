@@ -4,6 +4,55 @@
   /* Import Inter font */
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 
+  /* Define CSS variables for manager frame (sidebar, header, toolbar) */
+  :root {
+    --background: oklch(100.000% 0.00000 0);
+    --foreground: oklch(21.162% 0.09889 265.520);
+    --card: oklch(100.000% 0.00000 0);
+    --card-foreground: oklch(14.633% 0.06047 260.238);
+    --popover: oklch(100.000% 0.00000 0);
+    --popover-foreground: oklch(17.304% 0.00000 0);
+    --primary: oklch(42.992% 0.23059 265.610);
+    --muted: oklch(90.227% 0.04921 250.249);
+    --muted-foreground: oklch(49.970% 0.00000 0);
+    --accent: oklch(90.227% 0.04921 250.249);
+    --border: oklch(90.227% 0.04921 250.249);
+    --input: oklch(90.227% 0.04921 250.249);
+    --ring: oklch(53.053% 0.26069 266.477);
+  }
+
+  [data-theme="dark"] {
+    --background: oklch(17.304% 0.00000 0);
+    --foreground: oklch(98.510% 0.00000 0);
+    --card: oklch(21.779% 0.00000 0);
+    --card-foreground: oklch(97.015% 0.00000 0);
+    --popover: oklch(21.779% 0.00000 0);
+    --popover-foreground: oklch(97.015% 0.00000 0);
+    --primary: oklch(53.053% 0.26069 266.477);
+    --muted: oklch(25.796% 0.04645 270.547);
+    --muted-foreground: oklch(85.451% 0.00000 0);
+    --accent: oklch(31.454% 0.15675 266.110);
+    --border: oklch(26.032% 0.00000 0);
+    --input: oklch(100.000% 0.00000 0 / 0.251);
+    --ring: oklch(53.053% 0.26069 266.477);
+  }
+
+  [data-theme="highContrastDark"] {
+    --background: oklch(0.000% 0.00000 0);
+    --foreground: oklch(100.000% 0.00000 0);
+    --card: oklch(0.000% 0.00000 0);
+    --card-foreground: oklch(100.000% 0.00000 0);
+    --popover: oklch(0.000% 0.00000 0);
+    --popover-foreground: oklch(100.000% 0.00000 0);
+    --primary: oklch(100.000% 0.00000 0);
+    --muted: oklch(30.000% 0.00000 0);
+    --muted-foreground: oklch(90.000% 0.00000 0);
+    --accent: oklch(40.000% 0.00000 0);
+    --border: oklch(100.000% 0.00000 0);
+    --input: oklch(100.000% 0.00000 0);
+    --ring: oklch(100.000% 0.00000 0);
+  }
+
   /* Override ALL Storybook fonts with maximum specificity */
   *,
   *::before,
@@ -278,25 +327,51 @@
   /* Theme-aware background colors for Storybook UI */
   [data-theme="dark"] .sb-show-main,
   [data-theme="dark"] body {
-    background-color: hsl(222.2, 84%, 4.9%) !important;
-    color: hsl(210, 40%, 98%) !important;;
+    background-color: var(--background);
+    color: var(--foreground);;
   }
 
   [data-theme="highContrastDark"] .sb-show-main,
   [data-theme="highContrastDark"] body {
-    background-color: hsl(222.2, 84%, 4.9%) !important;
-    color: hsl(210, 40%, 98%) !important;;
+    background-color: var(--background);
+    color: var(--foreground);
   }
 
   /* Storybook sidebar theme */
   [data-theme="dark"] nav,
   [data-theme="dark"] [role="navigation"] {
-    background-color: hsl(222.2, 84%, 4.9%) !important;
+    background-color: var(--background);
   }
 
   [data-theme="highContrastDark"] nav,
   [data-theme="highContrastDark"] [role="navigation"] {
-    background-color: hsl(222.2, 84%, 4.9%) !important;
+    background-color: var(--background);
+  }
+
+  /* Sidebar item hover and active states - apply to all themes */
+  [role="navigation"] button:hover,
+  [role="navigation"] a:hover,
+  [data-theme="dark"] [role="navigation"] button:hover,
+  [data-theme="dark"] [role="navigation"] a:hover,
+  [data-theme="highContrastDark"] [role="navigation"] button:hover,
+  [data-theme="highContrastDark"] [role="navigation"] a:hover {
+    background-color: var(--accent) !important;
+  }
+
+  /* Sidebar active/selected item */
+  [role="navigation"] button[data-selected="true"],
+  [role="navigation"] a[data-selected="true"],
+  [role="navigation"] button[aria-current="page"],
+  [role="navigation"] a[aria-current="page"],
+  [data-theme="dark"] [role="navigation"] button[data-selected="true"],
+  [data-theme="dark"] [role="navigation"] a[data-selected="true"],
+  [data-theme="dark"] [role="navigation"] button[aria-current="page"],
+  [data-theme="dark"] [role="navigation"] a[aria-current="page"],
+  [data-theme="highContrastDark"] [role="navigation"] button[data-selected="true"],
+  [data-theme="highContrastDark"] [role="navigation"] a[data-selected="true"],
+  [data-theme="highContrastDark"] [role="navigation"] button[aria-current="page"],
+  [data-theme="highContrastDark"] [role="navigation"] a[aria-current="page"] {
+    background-color: var(--accent) !important;
   }
 
   /* Storybook toolbar theme */
@@ -309,32 +384,31 @@
   [data-theme="highContrastDark"] [role="toolbar"],
   [data-theme="highContrastDark"] header {
     background-color: hsl(0, 0%, 10%) !important;
-    border-color: hsl(210, 40%, 98%) !important;;
+    border-color: var(--foreground);;
   }
 
   /* Docs page container background */
   [data-theme="dark"] .sbdocs,
   [data-theme="dark"] .docs-story,
   [data-theme="dark"] .sb-main-padded {
-    background-color: hsl(222.2, 84%, 4.9%) !important;
-    color: hsl(210, 40%, 98%) !important;;
+    background-color: var(--background);
+    color: var(--foreground);;
   }
 
   [data-theme="highContrastDark"] .sbdocs,
   [data-theme="highContrastDark"] .docs-story,
   [data-theme="highContrastDark"] .sb-main-padded {
-    background-color: hsl(222.2, 84%, 4.9%) !important;
-    color: hsl(210, 40%, 98%) !important;;
+    background-color: var(--background);
+    color: var(--foreground);;
   }
 
   /* Override dynamic Storybook CSS classes for centered layout */
-  [data-theme="dark"] [class*="css-"] {
-    background: hsl(222.2, 84%, 4.9%) !important;
-    color: hsl(210, 40%, 98%) !important;;
-  }
+  /* [data-theme="dark"] [class*="css-"] {
+    background: var(--background);
+    color: var(--foreground);;
+  } */
 
   /* Apply dark theme to all common HTML elements */
-  [data-theme="dark"] div,
   [data-theme="dark"] section,
   [data-theme="dark"] article,
   [data-theme="dark"] aside,
@@ -346,14 +420,14 @@
   [data-theme="dark"] table,
   [data-theme="dark"] pre,
   [data-theme="dark"] code {
-    background: hsl(222.2, 84%, 4.9%) !important;
-    color: hsl(210, 40%, 98%) !important;;
+    background: var(--background);
+    color: var(--foreground);;
   }
 
-  [data-theme="highContrastDark"] [class*="css-"] {
-    background: hsl(222.2, 84%, 4.9%) !important;
-    color: hsl(210, 40%, 98%) !important;;
-  }
+  /* [data-theme="highContrastDark"] [class*="css-"] {
+    background: var(--background);
+    color: var(--foreground);;
+  } */
 
   /* Apply high contrast dark theme to all common HTML elements */
   [data-theme="highContrastDark"] div,
@@ -368,44 +442,51 @@
   [data-theme="highContrastDark"] table,
   [data-theme="highContrastDark"] pre,
   [data-theme="highContrastDark"] code,
+    [data-theme="dark"] p,
+
+  [data-theme="dark"] h1,
+
+  [data-theme="dark"] h2,
+
+  [data-theme="dark"] h3,
+
+  [data-theme="dark"] h4,
+
+  [data-theme="dark"] h5,
+
+  [data-theme="dark"] h6,
+
+  [data-theme="dark"] a,
+
+  [data-theme="dark"] svg,
     [data-theme="dark"] li,
   [data-theme="dark"] ul,
-  [data-theme="dark"] ol,
-  [data-theme="dark"] p,
-  /* [data-theme="dark"] span, */
-  [data-theme="dark"] h1,
-  [data-theme="dark"] h2, 
-  [data-theme="dark"] h3,
-  [data-theme="dark"] h4,
-  [data-theme="dark"] h5,
-  [data-theme="dark"] h6,
-  [data-theme="dark"] a,
-  [data-theme="dark"] svg {
-    background: hsl(222.2, 84%, 4.9%) !important;
-    color: hsl(210, 40%, 98%) !important;;
+  [data-theme="dark"] ol {
+    background: var(--background);
+    color: var(--foreground);;
   }
 
   /* Specifically target the centered container and story preview boxes */
   /* [data-theme="dark"] [class*="css-"][style*="justify-content: center"],
   [data-theme="dark"] [class*="css-"][style*="min-height: 100vh"] {
-    background-color: hsl(222.2, 84%, 4.9%) !important;
+    background-color: var(--background);
   } */
 
-  [data-theme="highContrastDark"] [class*="css-"][style*="justify-content: center"],
+  /* [data-theme="highContrastDark"] [class*="css-"][style*="justify-content: center"],
   [data-theme="highContrastDark"] [class*="css-"][style*="min-height: 100vh"] {
-    background-color: hsl(222.2, 84%, 4.9%) !important;
-  }
+    background-color: var(--background);
+  } */
 
   /* Story preview container (canvas box) */
   /* [data-theme="dark"] [class*="css-"][style*="position: relative"][style*="overflow: hidden"] {
-    background-color: hsl(222.2, 84%, 4.9%) !important;
+    background-color: var(--background);
     border-color: hsl(217.2, 32.6%, 27.5%) !important;
     box-shadow: rgba(255, 255, 255, 0.1) 0px 1px 3px 0px !important;
   } */
 
   [data-theme="highContrastDark"] [class*="css-"][style*="position: relative"][style*="overflow: hidden"] {
-    background-color: hsl(222.2, 84%, 4.9%) !important;
-    border-color: hsl(210, 40%, 98%) !important;;
+    background-color: var(--background);
+    border-color: var(--foreground);;
     box-shadow: rgba(255, 255, 255, 0.2) 0px 1px 3px 0px !important;
   }
 </style>

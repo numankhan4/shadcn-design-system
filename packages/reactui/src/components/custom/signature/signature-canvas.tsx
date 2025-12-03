@@ -50,8 +50,8 @@ export interface SignatureCanvasProps extends Omit<React.CanvasHTMLAttributes<HT
 export const SignatureCanvas = React.forwardRef<HTMLCanvasElement, SignatureCanvasProps>(
   (
     {
-      width = 560,
-      height = 300,
+      width = 480,
+      height = 302,
       backgroundColor = "transparent",
       throttleMs = 16, // ~60fps by default
       velocityBased = true, // Enable velocity-based strokes by default
