@@ -16,11 +16,11 @@ import {
 	AlertDialogDescription,
 	AlertDialogHeader,
 	AlertDialogTitle,
-} from "./alert-dialog";
+} from "src/components/ui/alert-dialog";
 import { Button } from "./Button";
 import { cn } from "../../utils/cn";
 
-import { Torus } from "@c4/shad-icons"
+import { Torus } from "@c4/shad-icons";
 
 export interface TourStep {
 	content: React.ReactNode;
