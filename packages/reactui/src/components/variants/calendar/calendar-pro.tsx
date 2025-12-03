@@ -263,7 +263,7 @@ const CalendarWithPresets = React.forwardRef<
         </div>
       )}
       <div>
-        <CalendarPro
+        <Calendar
           mode={mode}
           selected={selected}
           onSelect={onSelect}

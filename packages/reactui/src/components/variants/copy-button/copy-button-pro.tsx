@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { Button } from '@c4/reactui';
+import { Button } from '../../ui/Button';
 import { Copy, Check } from '@c4/shad-icons';
 
 // Simple class name utility for self-contained component
