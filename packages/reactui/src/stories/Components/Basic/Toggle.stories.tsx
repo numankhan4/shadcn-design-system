@@ -18,6 +18,7 @@ const meta: Meta<typeof Toggle> = {
   args: {
     children: <BoldIcon className="h-4 w-4" />,
     "aria-label": "Toggle bold",
+    className: "hover:bg-accent hover:text-foreground border-input",
   },
   parameters: {
     layout: "centered",
@@ -31,6 +32,44 @@ type Story = StoryObj<typeof Toggle>;
  * The default form of the toggle.
  */
 export const Default: Story = {};
+
+/**
+ * Add the `disabled` prop to prevent interactions with the toggle.
+ */
+export const Disabled: Story = {
+  args: {
+    disabled: true,
+  },
+};
+
+/**
+ * Toggle buttons in three different sizes: small (32px), default (36px), and large (40px).
+ * Each size maintains proper icon alignment and accessibility.
+ */
+export const Sizes: Story = {
+  render: () => (
+    <div className="flex items-center gap-4">
+      <div className='mr-2'>
+        <p className='mb-1'>Small</p>
+        <Toggle size="sm" aria-label="Toggle bold small" className="hover:bg-accent hover:text-foreground border-input">
+          <BoldIcon className="h-4 w-4" />
+        </Toggle>
+      </div>
+      <div className='mr-2'>
+        <p className='mb-1'>Default</p>
+        <Toggle size="default" aria-label="Toggle bold default" className="hover:bg-accent hover:text-foreground border-input">
+          <BoldIcon className="h-4 w-4" />
+        </Toggle>
+      </div>
+      <div className='mr-2'>
+        <p className='mb-1'>Large</p>
+        <Toggle size="lg" aria-label="Toggle bold large" className="hover:bg-accent hover:text-foreground border-input">
+          <BoldIcon className="h-4 w-4" />
+        </Toggle>
+      </div>
+    </div>
+  ),
+};
 
 /**
  * Use the `outline` variant for a distinct outline, emphasizing the boundary
@@ -50,38 +89,13 @@ export const Outline: Story = {
 export const WithText: Story = {
   render: (args) => (
     <Toggle {...args}>
-      <ItalicIcon className="mr-2 h-4 w-4" />
+      <ItalicIcon className="h-4 w-4" />
       Italic
     </Toggle>
   ),
   args: { ...Outline.args },
 };
 
-/**
- * Use the `sm` size for a smaller toggle, suitable for interfaces needing
- * compact elements without sacrificing usability.
- */
-export const Small: Story = {
-  args: {
-    size: "sm",
-  },
-};
 
-/**
- * Use the `lg` size for a larger toggle, offering better visibility and
- * easier interaction for users.
- */
-export const Large: Story = {
-  args: {
-    size: "lg",
-  },
-};
 
-/**
- * Add the `disabled` prop to prevent interactions with the toggle.
- */
-export const Disabled: Story = {
-  args: {
-    disabled: true,
-  },
-};
+
