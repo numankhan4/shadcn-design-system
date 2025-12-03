@@ -199,10 +199,26 @@ const CalendarWithPresets = React.forwardRef<
 }, ref) => {
   const sizeClass = size ? sizeVariants[size as keyof typeof sizeVariants] : '';
   const [selectedPreset, setSelectedPreset] = React.useState<string | null>(null);
+  const [month, setMonth] = React.useState<Date | undefined>(undefined);
 
   const handlePresetClick = (presetValue: string) => {
     setSelectedPreset(presetValue);
     const presetDate = getPresetDate(presetValue);
+    
+    // Navigate calendar to show the preset date range
+    if (presetDate) {
+      if (typeof presetDate === 'object' && 'from' in presetDate) {
+        // For range selections, navigate to the 'from' date
+        setMonth(presetDate.from);
+      } else if (presetDate instanceof Date) {
+        // For single date selections
+        setMonth(presetDate);
+      } else if (Array.isArray(presetDate) && presetDate.length > 0) {
+        // For multiple date selections
+        setMonth(presetDate[0]);
+      }
+    }
+    
     if (onSelect) {
       onSelect(presetDate);
     }
@@ -263,11 +279,13 @@ const CalendarWithPresets = React.forwardRef<
         </div>
       )}
       <div>
-        <CalendarPro
+        <Calendar
           mode={mode}
           selected={selected}
           onSelect={onSelect}
-           className={cn(sizeClass, calendarClassName)}
+          month={month}
+          onMonthChange={setMonth}
+          className={cn(sizeClass, calendarClassName)}
           {...props}
         />
       </div>

@@ -86,9 +86,9 @@ type Story = StoryObj<typeof ButtonGroup>;
 export const Default: Story = {
   render: (args) => (
     <ButtonGroup {...args}>
-      <Button variant="outline">CopyIcon</Button>
-      <Button variant="outline">PasteIcon</Button>
-      <Button variant="outline">CutIcon</Button>
+      <Button variant="outline" className="hover:bg-[var(--secondary)] active:bg-[var(--secondary)] hover:opacity-80 active:opacity-80">CopyIcon</Button>
+      <Button variant="outline" className="hover:bg-[var(--secondary)] active:bg-[var(--secondary)] hover:opacity-80 active:opacity-80">PasteIcon</Button>
+      <Button variant="outline" className="hover:bg-[var(--secondary)] active:bg-[var(--secondary)] hover:opacity-80 active:opacity-80">CutIcon</Button>
     </ButtonGroup>
   ),
 };
@@ -97,38 +97,52 @@ export const sizes: Story = {
   render: () => (
      <div className="flex flex-col items-start gap-8">
       <ButtonGroup>
-        <Button variant="outline" size="sm">
+        <Button variant="outline" className="h-[28px] px-2 py-1.5 text-xs gap-1 hover:bg-[var(--secondary)] active:bg-[var(--secondary)] hover:opacity-80 active:opacity-80">
+          Default
+        </Button>
+        <Button variant="outline" className="h-[28px] px-2 py-1.5 text-xs gap-1 hover:bg-[var(--secondary)] active:bg-[var(--secondary)] hover:opacity-80 active:opacity-80">
+          Button
+        </Button>
+        <Button variant="outline" className="h-[28px] px-2 py-1.5 text-xs gap-1 hover:bg-[var(--secondary)] active:bg-[var(--secondary)] hover:opacity-80 active:opacity-80">
+          Group
+        </Button>
+        <Button variant="outline" className="size-[28px] hover:bg-[var(--secondary)] active:bg-[var(--secondary)] hover:opacity-80 active:opacity-80">
+          <PlusIcon />
+        </Button>
+      </ButtonGroup>
+      <ButtonGroup>
+        <Button variant="outline" size="sm" className="hover:bg-[var(--secondary)] active:bg-[var(--secondary)] hover:opacity-80 active:opacity-80">
           Small
         </Button>
-        <Button variant="outline" size="sm">
+        <Button variant="outline" size="sm" className="hover:bg-[var(--secondary)] active:bg-[var(--secondary)] hover:opacity-80 active:opacity-80">
           Button
         </Button>
-        <Button variant="outline" size="sm">
+        <Button variant="outline" size="sm" className="hover:bg-[var(--secondary)] active:bg-[var(--secondary)] hover:opacity-80 active:opacity-80">
           Group
         </Button>
-        <Button variant="outline" size="icon-sm">
+        <Button variant="outline" size="icon-sm" className="hover:bg-[var(--secondary)] active:bg-[var(--secondary)] hover:opacity-80 active:opacity-80">
           <PlusIcon />
         </Button>
       </ButtonGroup>
       <ButtonGroup>
-        <Button variant="outline">Default</Button>
-        <Button variant="outline">Button</Button>
-        <Button variant="outline">Group</Button>
-        <Button variant="outline" size="icon">
+        <Button variant="outline" className="hover:bg-[var(--secondary)] active:bg-[var(--secondary)] hover:opacity-80 active:opacity-80">Default</Button>
+        <Button variant="outline" className="hover:bg-[var(--secondary)] active:bg-[var(--secondary)] hover:opacity-80 active:opacity-80">Button</Button>
+        <Button variant="outline" className="hover:bg-[var(--secondary)] active:bg-[var(--secondary)] hover:opacity-80 active:opacity-80">Group</Button>
+        <Button variant="outline" size="icon" className="hover:bg-[var(--secondary)] active:bg-[var(--secondary)] hover:opacity-80 active:opacity-80">
           <PlusIcon />
         </Button>
       </ButtonGroup>
       <ButtonGroup>
-        <Button variant="outline" size="lg">
+        <Button variant="outline" size="lg" className="hover:bg-[var(--secondary)] active:bg-[var(--secondary)] hover:opacity-80 active:opacity-80">
           Large
         </Button>
-        <Button variant="outline" size="lg">
+        <Button variant="outline" size="lg" className="hover:bg-[var(--secondary)] active:bg-[var(--secondary)] hover:opacity-80 active:opacity-80">
           Button
         </Button>
-        <Button variant="outline" size="lg">
+        <Button variant="outline" size="lg" className="hover:bg-[var(--secondary)] active:bg-[var(--secondary)] hover:opacity-80 active:opacity-80">
           Group
         </Button>
-        <Button variant="outline" size="icon-lg">
+        <Button variant="outline" size="icon-lg" className="hover:bg-[var(--secondary)] active:bg-[var(--secondary)] hover:opacity-80 active:opacity-80">
           <PlusIcon />
         </Button>
       </ButtonGroup>
@@ -142,10 +156,10 @@ export const sizes: Story = {
 export const Orientation: Story = {
   render: (args) => (
     <ButtonGroup {...args}>
-      <Button variant="outline" size="icon">
+      <Button variant="outline" size="icon" className="hover:bg-[var(--secondary)] active:bg-[var(--secondary)] hover:opacity-80 active:opacity-80">
         <PlusIcon />
       </Button>
-      <Button variant="outline" size="icon">
+      <Button variant="outline" size="icon" className="hover:bg-[var(--secondary)] active:bg-[var(--secondary)] hover:opacity-80 active:opacity-80">
         <MoreHorizontalIcon />
       </Button>
     </ButtonGroup>
@@ -162,27 +176,27 @@ export const Nested: Story = {
   render: () => (
     <ButtonGroup>
       <ButtonGroup>
-        <Button variant="outline" size="sm">
+        <Button variant="outline" size="sm" className="hover:bg-[var(--secondary)] active:bg-[var(--secondary)] hover:opacity-80 active:opacity-80">
           1
         </Button>
-        <Button variant="outline" size="sm">
+        <Button variant="outline" size="sm" className="hover:bg-[var(--secondary)] active:bg-[var(--secondary)] hover:opacity-80 active:opacity-80">
           2
         </Button>
-        <Button variant="outline" size="sm">
+        <Button variant="outline" size="sm" className="hover:bg-[var(--secondary)] active:bg-[var(--secondary)] hover:opacity-80 active:opacity-80">
           3
         </Button>
-        <Button variant="outline" size="sm">
+        <Button variant="outline" size="sm" className="hover:bg-[var(--secondary)] active:bg-[var(--secondary)] hover:opacity-80 active:opacity-80">
           4
         </Button>
-        <Button variant="outline" size="sm">
+        <Button variant="outline" size="sm" className="hover:bg-[var(--secondary)] active:bg-[var(--secondary)] hover:opacity-80 active:opacity-80">
           5
         </Button>
       </ButtonGroup>
       <ButtonGroup>
-        <Button variant="outline" size="sm" aria-label="Previous">
+        <Button variant="outline" size="sm" aria-label="Previous" className="hover:bg-[var(--secondary)] active:bg-[var(--secondary)] hover:opacity-80 active:opacity-80">
           <ArrowLeftIcon />
         </Button>
-        <Button variant="outline" size="sm" aria-label="Next">
+        <Button variant="outline" size="sm" aria-label="Next" className="hover:bg-[var(--secondary)] active:bg-[var(--secondary)] hover:opacity-80 active:opacity-80">
           <ArrowRightIcon />
         </Button>
       </ButtonGroup>
@@ -229,7 +243,7 @@ export const WithInput: Story = {
   render: () => (
     <ButtonGroup>
       <Input placeholder="Search..." />
-      <Button variant="outline" aria-label="Search">
+      <Button variant="outline" aria-label="Search" className="hover:bg-[var(--secondary)] active:bg-[var(--secondary)] hover:opacity-80 active:opacity-80">
         <SearchIcon />
       </Button>
   </ButtonGroup>
@@ -247,7 +261,7 @@ export const WithInputGroup: Story = {
       <TooltipProvider>
         <ButtonGroup className="[--radius:9999rem]">
           <ButtonGroup>
-            <Button variant="outline" size="icon">
+            <Button variant="outline" size="icon" className="hover:bg-[var(--secondary)] active:bg-[var(--secondary)] hover:opacity-80 active:opacity-80">
               <PlusIcon />
             </Button>
           </ButtonGroup>
@@ -291,10 +305,10 @@ export const WithInputGroup: Story = {
 export const WithDropdownMenu: Story = {
   render: () => (
     <ButtonGroup>
-      <Button variant="outline">FollowIcon</Button>
+      <Button variant="outline" className="px-2 py-2 hover:bg-[var(--secondary)] active:bg-[var(--secondary)] hover:opacity-80 active:opacity-80">FollowIcon</Button>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button variant="outline" className="!pl-2">
+          <Button variant="outline" className="!pl-2 !pr-2 hover:bg-[var(--secondary)] active:bg-[var(--secondary)] hover:opacity-80 active:opacity-80">
             <ChevronDownIcon />
           </Button>
         </DropdownMenuTrigger>
@@ -306,7 +320,7 @@ export const WithDropdownMenu: Story = {
           <DropdownMenuItem><ShareIcon />Share Conversation</DropdownMenuItem>
           <DropdownMenuItem> <CopyIcon />Copy Conversation</DropdownMenuItem>
           <DropdownMenuItem className="text-destructive focus:text-destructive">
-           <TrashIcon /> Delete Conversation
+            <TrashIcon className="text-destructive" /> Delete Conversation
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
@@ -344,7 +358,7 @@ export const WithSelect: Story = {
         <Input placeholder="10.00" pattern="[0-9]*" />
       </ButtonGroup>
       <ButtonGroup>
-        <Button aria-label="Send" size="icon" variant="outline">
+        <Button aria-label="Send" size="icon" variant="outline" className="hover:bg-[var(--secondary)] active:bg-[var(--secondary)] hover:opacity-80 active:opacity-80">
           <ArrowRightIcon />
         </Button>
       </ButtonGroup>
@@ -359,12 +373,12 @@ export const WithSelect: Story = {
 export const WithPopover: Story = {
   render: () => (
     <ButtonGroup>
-      <Button variant="outline">
+      <Button variant="outline" className="hover:bg-[var(--secondary)] active:bg-[var(--secondary)] hover:opacity-80 active:opacity-80">
         <BotIcon /> Copilot
       </Button>
       <Popover>
         <PopoverTrigger asChild>
-          <Button variant="outline" size="icon" aria-label="Open Popover">
+          <Button variant="outline" size="icon" aria-label="Open Popover" className="hover:bg-[var(--secondary)] active:bg-[var(--secondary)] hover:opacity-80 active:opacity-80">
             <ChevronDownIcon />
           </Button>
         </PopoverTrigger>
@@ -422,7 +436,7 @@ export const OtherVariations: Story = {
         <div className="flex flex-col items-center gap-4">
           <h3 className="text-sm font-medium text-muted-foreground">Variant 1: Split Button with Counter</h3>
           <ButtonGroup>
-            <Button variant="outline" className="gap-2">
+            <Button variant="outline" className="gap-2 hover:bg-[var(--secondary)] active:bg-[var(--secondary)] hover:opacity-80 active:opacity-80">
               <DownloadIcon className="size-4" />
               Download
             </Button>
@@ -439,7 +453,7 @@ export const OtherVariations: Story = {
           <ButtonGroup>
             <Button 
               variant="outline" 
-              className="gap-2"
+              className="gap-2 hover:bg-[var(--secondary)] active:bg-[var(--secondary)] hover:opacity-80 active:opacity-80"
               onClick={handleLike}
               aria-pressed={isLiked}
             >
@@ -463,7 +477,7 @@ export const OtherVariations: Story = {
             <ButtonGroup>
               <Tooltip>
                 <TooltipTrigger asChild>
-                  <Button variant="outline" size="icon">
+                  <Button variant="outline" size="icon" className="hover:bg-[var(--secondary)] active:bg-[var(--secondary)] hover:opacity-80 active:opacity-80">
                     <MousePointerClickIcon className="size-4" />
                   </Button>
                 </TooltipTrigger>
@@ -471,7 +485,7 @@ export const OtherVariations: Story = {
               </Tooltip>
               <Tooltip>
                 <TooltipTrigger asChild>
-                  <Button variant="outline" size="icon">
+                  <Button variant="outline" size="icon" className="hover:bg-[var(--secondary)] active:bg-[var(--secondary)] hover:opacity-80 active:opacity-80">
                     <SquareIcon className="size-4" />
                   </Button>
                 </TooltipTrigger>
@@ -479,7 +493,7 @@ export const OtherVariations: Story = {
               </Tooltip>
               <Tooltip>
                 <TooltipTrigger asChild>
-                  <Button variant="outline" size="icon">
+                  <Button variant="outline" size="icon" className="hover:bg-[var(--secondary)] active:bg-[var(--secondary)] hover:opacity-80 active:opacity-80">
                     <LassoIcon className="size-4" />
                   </Button>
                 </TooltipTrigger>
@@ -487,7 +501,7 @@ export const OtherVariations: Story = {
               </Tooltip>
               <Tooltip>
                 <TooltipTrigger asChild>
-                  <Button variant="outline" size="icon">
+                  <Button variant="outline" size="icon" className="hover:bg-[var(--secondary)] active:bg-[var(--secondary)] hover:opacity-80 active:opacity-80">
                     <CropIcon className="size-4" />
                   </Button>
                 </TooltipTrigger>
@@ -495,7 +509,7 @@ export const OtherVariations: Story = {
               </Tooltip>
               <Tooltip>
                 <TooltipTrigger asChild>
-                  <Button variant="outline" size="icon">
+                  <Button variant="outline" size="icon" className="hover:bg-[var(--secondary)] active:bg-[var(--secondary)] hover:opacity-80 active:opacity-80">
                     <FilesIcon className="size-4" />
                   </Button>
                 </TooltipTrigger>
@@ -503,7 +517,7 @@ export const OtherVariations: Story = {
               </Tooltip>
               <Tooltip>
                 <TooltipTrigger asChild>
-                  <Button variant="outline" size="icon">
+                  <Button variant="outline" size="icon" className="hover:bg-[var(--secondary)] active:bg-[var(--secondary)] hover:opacity-80 active:opacity-80">
                     <EllipsisIcon className="size-4" />
                   </Button>
                 </TooltipTrigger>
@@ -531,13 +545,13 @@ export const OtherVariations: Story = {
               <span className="text-xs">%</span>
             </div>
             <ButtonGroup>
-              <Button variant="outline" size="icon" onClick={handleZoomOut} aria-label="Zoom Out">
+              <Button variant="outline" size="icon" onClick={handleZoomOut} aria-label="Zoom Out" className="hover:bg-[var(--secondary)] active:bg-[var(--secondary)] hover:opacity-80 active:opacity-80">
                 <ZoomOutIcon className="size-4" />
               </Button>
-              <Button variant="outline" className="min-w-[4rem] font-mono text-sm">
+              <Button variant="outline" className="min-w-[4rem] font-mono text-sm hover:bg-[var(--secondary)] active:bg-[var(--secondary)] hover:opacity-80 active:opacity-80">
                 {zoom}%
               </Button>
-              <Button variant="outline" size="icon" onClick={handleZoomIn} aria-label="Zoom In">
+              <Button variant="outline" size="icon" onClick={handleZoomIn} aria-label="Zoom In" className="hover:bg-[var(--secondary)] active:bg-[var(--secondary)] hover:opacity-80 active:opacity-80">
                 <ZoomInIcon className="size-4" />
               </Button>
             </ButtonGroup>
@@ -550,7 +564,7 @@ export const OtherVariations: Story = {
           <ButtonGroup>
             <Button 
               variant="outline" 
-              className="gap-2"
+              className="gap-2 hover:bg-[var(--secondary)] active:bg-[var(--secondary)] hover:opacity-80 active:opacity-80"
               onClick={() => {
                 // User can customize this function
                 console.log('Live preview clicked');
@@ -563,6 +577,7 @@ export const OtherVariations: Story = {
               variant="outline" 
               size="icon" 
               aria-label="Open in new tab"
+              className="hover:bg-[var(--secondary)] active:bg-[var(--secondary)] hover:opacity-80 active:opacity-80"
               onClick={() => {
                 // User can customize this link
                 window.open('https://example.com', '_blank');
@@ -577,15 +592,15 @@ export const OtherVariations: Story = {
         <div className="flex flex-col items-center gap-4">
           <h3 className="text-sm font-medium text-muted-foreground">Variant 9: Action Group</h3>
           <ButtonGroup>
-            <Button variant="outline" className="gap-2">
+            <Button variant="outline" className="gap-2 hover:bg-[var(--secondary)] active:bg-[var(--secondary)] hover:opacity-80 active:opacity-80">
               <Edit2Icon className="size-4" />
               Edit
             </Button>
-            <Button variant="outline" className="gap-2">
+            <Button variant="outline" className="gap-2 hover:bg-[var(--secondary)] active:bg-[var(--secondary)] hover:opacity-80 active:opacity-80">
               <FilesIcon className="size-4" />
               Duplicate
             </Button>
-            <Button variant="outline" className="gap-2">
+            <Button variant="outline" className="gap-2 hover:bg-[var(--secondary)] active:bg-[var(--secondary)] hover:opacity-80 active:opacity-80">
               <TrashIcon className="size-4" />
               Delete
             </Button>
@@ -598,21 +613,21 @@ export const OtherVariations: Story = {
           <ButtonGroup>
             <Button 
               variant="ghost" 
-              className="gap-2"
+              className="gap-2 hover:bg-[var(--secondary)] active:bg-[var(--secondary)] hover:opacity-80 active:opacity-80"
             >
               <SettingsIcon className="size-4" />
               Settings
             </Button>
             <Button 
               variant="ghost" 
-              className="gap-2"
+              className="gap-2 hover:bg-[var(--secondary)] active:bg-[var(--secondary)] hover:opacity-80 active:opacity-80"
             >
               <BoxIcon className="size-4" />
               Dashboard
             </Button>
             <Button 
               variant="ghost" 
-              className="gap-2"
+              className="gap-2 hover:bg-[var(--secondary)] active:bg-[var(--secondary)] hover:opacity-80 active:opacity-80"
             >
               <NotebookTextIcon className="size-4" />
               Analytics

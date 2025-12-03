@@ -316,13 +316,23 @@ export const Small: Story = {
 />`,
       },
       description: {
-        story: 'Compact calendar perfect for tight spaces and sidebars.'
+        story: 'Compact calendar perfect for tight spaces and sidebars. Pass size md | lg accordingly.'
       }
     }
-  }
+  },
+  render: (args) => {
+    const [selectedDates, setSelectedDates] = React.useState<Date[] | undefined>([]); 
+    return (
+      <CalendarPro
+        {...args}
+        selected={selectedDates}
+        onSelect={setSelectedDates}
+      />
+    );
+  },
 };
 
-export const Large: Story = {
+export const CaptionLayout: Story = {
   args: {
     mode: 'single',
     size: 'lg',
@@ -343,7 +353,17 @@ export const Large: Story = {
         story: 'Large calendar with dropdown navigation for better visibility.'
       }
     }
-  }
+  },
+  render: (args) => {
+    const [selectedDates, setSelectedDates] = React.useState<Date[] | undefined>([]); 
+    return (
+      <CalendarPro
+        {...args}
+        selected={selectedDates}
+        onSelect={setSelectedDates}
+      />
+    );
+  },
 };
 
 export const MultipleSelection: Story = {
@@ -365,30 +385,20 @@ export const MultipleSelection: Story = {
         story: 'Select multiple individual dates for events or appointments.'
       }
     }
-  }
+  },
+  render: (args) => {
+    const [selectedDates, setSelectedDates] = React.useState<Date[] | undefined>([]); 
+    return (
+      <CalendarPro
+        {...args}
+        selected={selectedDates}
+        onSelect={setSelectedDates}
+      />
+    );
+  },
 };
 
-export const RangeSelection: Story = {
-  args: {
-    mode: 'range',
-    size: 'md',
-    className: 'border rounded-lg shadow-sm',
-  },
-  parameters: {
-    docs: {
-      source: {
-        code: `<CalendarPro 
-  mode="range" 
-  size="md" 
-  className="border rounded-lg shadow-sm"
-/>`,
-      },
-      description: {
-        story: 'Select a date range for bookings, reports, or filtering.'
-      }
-    }
-  }
-};
+
 
 // Interactive example with state
 export const WithSelection: Story = {
@@ -444,29 +454,6 @@ export const WithSelection: Story = {
   }
 };
 
-export const WithCustomStyling: Story = {
-  args: {
-    mode: 'single',
-    size: 'md',
-    className: 'border rounded-lg shadow-sm',
-  },
-  parameters: {
-    docs: {
-      source: {
-        code: `<CalendarPro 
-  mode="single" 
-  size="md" 
-  className="border rounded-lg shadow-sm"
-/>`,
-      },
-      description: {
-        story: 'Calendar with custom styling through className prop.'
-      }
-    }
-  }
-};
-
-
 export const WithPresetsRange: Story = {
   render: (args) => {
     const [dateRange, setDateRange] = React.useState<DateRange | undefined>({
@@ -507,6 +494,159 @@ export const WithPresetsRange: Story = {
   },
   args: {
     size: 'md',
+  },
+  parameters: {
+    docs: {
+      source: {
+        code: `const [dateRange, setDateRange] = useState<DateRange | undefined>({
+  from: new Date(),
+  to: new Date(new Date().setDate(new Date().getDate() + 7)),
+});
+
+const handleSelect = (date: any) => {
+  if (date && typeof date === 'object' && 'from' in date && 'to' in date) {
+    setDateRange(date as DateRange);
+  } else if (date instanceof Date) {
+    setDateRange({ from: date, to: date });
+  } else {
+    setDateRange(date);
+  }
+};
+
+<CalendarWithPresets
+  mode="range"
+  selected={dateRange}
+  onSelect={handleSelect}
+  size="md"
+  className="border rounded-lg shadow-sm p-4"
+  calendarClassName="p-0"
+/>`,
+      },
+      description: {
+        story: 'Range selection calendar with preset date ranges. Perfect for date range filters and reports.'
+      }
+    }
+  }
+};
+
+export const WithPresets: Story = {
+  render: (args) => {
+    const [dateRange, setDateRange] = React.useState<DateRange | undefined>({
+      from: new Date(),
+      to: new Date(new Date().setDate(new Date().getDate() + 7)),
+    });
+
+    const handleSelect = (date: any) => {
+      // Handle range selection from presets
+      if (date && typeof date === 'object' && 'from' in date && 'to' in date) {
+        setDateRange(date as DateRange);
+      } else if (date instanceof Date) {
+        // Single date selected, use it as both from and to
+        setDateRange({ from: date, to: date });
+      } else {
+        setDateRange(date);
+      }
+    };
+
+    return (
+      <div>
+        <CalendarWithPresets
+          {...args}
+          mode="range"
+          selected={dateRange}
+          onSelect={handleSelect}
+          size="md"
+          numberOfMonths={2}
+          className="border rounded-lg shadow-sm p-4"
+          calendarClassName="p-0"
+        />
+        <div style={{ marginTop: '1rem', fontSize: '0.875rem' }}>
+          Selected: {dateRange?.from && dateRange?.to
+            ? `${dateRange.from instanceof Date ? dateRange.from.toLocaleDateString() : ''} - ${dateRange.to instanceof Date ? dateRange.to.toLocaleDateString() : ''}`
+            : 'None'}
+        </div>
+      </div>
+    );
+  },
+  args: {
+    size: 'md',
+  },
+  parameters: {
+    docs: {
+      source: {
+        code: `const [dateRange, setDateRange] = useState<DateRange | undefined>({
+  from: new Date(),
+  to: new Date(new Date().setDate(new Date().getDate() + 7)),
+});
+
+const handleSelect = (date: any) => {
+  if (date && typeof date === 'object' && 'from' in date && 'to' in date) {
+    setDateRange(date as DateRange);
+  } else if (date instanceof Date) {
+    setDateRange({ from: date, to: date });
+  } else {
+    setDateRange(date);
+  }
+};
+
+<CalendarWithPresets
+  mode="range"
+  selected={dateRange}
+  onSelect={handleSelect}
+  size="md"
+  className="border rounded-lg shadow-sm p-4"
+  calendarClassName="p-0"
+/>`,
+      },
+      description: {
+        story: 'Range selection calendar with preset date ranges. Perfect for date range filters and reports.'
+      }
+    }
+  }
+};
+
+export const WithCaptionLayoutPresets: Story = {
+  render: (args) => {
+    const [dateRange, setDateRange] = React.useState<DateRange | undefined>({
+      from: new Date(),
+      to: new Date(new Date().setDate(new Date().getDate() + 7)),
+    });
+
+    const handleSelect = (date: any) => {
+      // Handle range selection from presets
+      if (date && typeof date === 'object' && 'from' in date && 'to' in date) {
+        setDateRange(date as DateRange);
+      } else if (date instanceof Date) {
+        // Single date selected, use it as both from and to
+        setDateRange({ from: date, to: date });
+      } else {
+        setDateRange(date);
+      }
+    };
+
+    return (
+      <div>
+        <CalendarWithPresets
+          {...args}
+          mode="range"
+          selected={dateRange}
+          onSelect={handleSelect}
+          size="md"
+          className="border rounded-lg shadow-sm p-4"
+          calendarClassName="p-0"
+          captionLayout={args.captionLayout}
+        />
+        <div style={{ marginTop: '1rem', fontSize: '0.875rem' }}>
+          Selected: {dateRange?.from && dateRange?.to
+            ? `${dateRange.from instanceof Date ? dateRange.from.toLocaleDateString() : ''} - ${dateRange.to instanceof Date ? dateRange.to.toLocaleDateString() : ''}`
+            : 'None'}
+        </div>
+      </div>
+    );
+  },
+  args: {
+    size: 'md',
+    captionLayout: 'dropdown',
   },
   parameters: {
     docs: {
