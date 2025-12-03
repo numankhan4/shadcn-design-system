@@ -115,7 +115,7 @@ export const PaginationProInfo = React.forwardRef<
   };
 
   return (
-    <div ref={ref} className={cn('text-sm text-muted-foreground whitespace-nowrap', className)} {...props}>
+    <div ref={ref} className={cn('text-sm text-muted-foreground', className)} {...props}>
       {getInfoText()}
     </div>
   );
