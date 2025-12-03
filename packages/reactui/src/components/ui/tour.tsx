@@ -16,7 +16,7 @@ import {
 	AlertDialogDescription,
 	AlertDialogHeader,
 	AlertDialogTitle,
-} from "src/components/ui/alert-dialog";
+} from "./alert-dialog";
 import { Button } from "./Button";
 import { cn } from "../../utils/cn";
 
