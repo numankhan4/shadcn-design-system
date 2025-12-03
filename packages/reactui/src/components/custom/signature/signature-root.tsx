@@ -416,7 +416,7 @@ export const SignatureRoot = React.forwardRef<SignatureRootRef, SignatureRootPro
       <SignatureContextProvider value={contextValue}>
         <div
           className={cn(
-            "flex flex-col w-full rounded-lg border border-border max-w-lg",
+            "flex flex-col w-full rounded-lg border border-border max-w-md",
             disabled && "opacity-50 pointer-events-none",
             className
           )}

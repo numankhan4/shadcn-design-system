@@ -3,7 +3,7 @@
 import * as React from "react"
 import { cn } from "../../../utils/cn"
 import { useSignatureContext, SignatureFile } from "./signature-context"
-import { Upload, Image, X, ZoomIn } from "@c4/shad-icons"
+import { UploadIcon, ImageIcon, X, ZoomIn } from "@c4/shad-icons"
 import { Button } from "../../ui/Button"
 import { useFileUpload, formatBytes } from "../../../hooks/use-file-upload"
 
@@ -30,8 +30,8 @@ export interface SignatureUploadProps extends React.HTMLAttributes<HTMLDivElemen
 
 export const SignatureUpload = React.forwardRef<HTMLDivElement, SignatureUploadProps>(
   ({ 
-    width = 560, 
-    height = 298,
+    width = 480, 
+    height = 302,
     responsive = true,
     maintainAspectRatio = true,
     className,
@@ -181,7 +181,7 @@ export const SignatureUpload = React.forwardRef<HTMLDivElement, SignatureUploadP
             onDragOver={uploadActions.handleDragOver}
             onDrop={uploadActions.handleDrop}
             className={cn(
-              "relative rounded-lg p-6 sm:p-8 text-center transition-colors bg-white dark:bg-transparent border border-dashed",
+              "relative rounded-lg text-center transition-colors bg-card border border-dashed flex items-center justify-center",
               uploadState.isDragging
                 ? "border-primary bg-primary/5"
                 : "border-border hover:border-primary/50",
@@ -190,10 +190,9 @@ export const SignatureUpload = React.forwardRef<HTMLDivElement, SignatureUploadP
             )}
             style={{ 
               width: responsive ? '100%' : dimensions.width,
-              height: dimensions.height, 
-              display: 'flex', 
-              alignItems: 'center', 
-              justifyContent: 'center' 
+              height: dimensions.height,
+              minHeight: dimensions.height,
+              padding: dimensions.height < 250 ? '1rem' : '1.5rem',
             }}
           >
             <input
@@ -204,17 +203,35 @@ export const SignatureUpload = React.forwardRef<HTMLDivElement, SignatureUploadP
               className="sr-only"
             />
 
-          <div className="flex flex-col items-center gap-4">
-            <div className="w-16 h-16 rounded-full bg-secondary flex items-center justify-center">
-              <Image className="w-5 h-5 sm:w-6 sm:h-6 text-muted-foreground" />
+          <div className={cn(
+            "flex flex-col items-center w-full",
+            dimensions.height < 250 ? "gap-2" : "gap-4"
+          )}>
+            <div className={cn(
+              "rounded-full bg-secondary flex items-center justify-center shrink-0",
+              dimensions.height < 250 ? "w-10 h-10" : "w-16 h-16"
+            )}>
+              <ImageIcon className={cn(
+                "text-muted-foreground",
+                dimensions.height < 250 ? "w-4 h-4" : "w-5 h-5 sm:w-6 sm:h-6"
+              )} />
             </div>
 
-            <div className="space-y-1 sm:space-y-2">
-              <h3 className="text-base font-semibold mb-1.5">Upload signature</h3>
-              <p className="text-sm text-muted-foreground font-normal mb-1.5">
+            <div className={cn(
+              "w-full px-2",
+              dimensions.height < 250 ? "space-y-1" : "space-y-1 sm:space-y-2"
+            )}>
+              <h3 className={cn(
+                "font-semibold bg-transparent!",
+                dimensions.height < 250 ? "text-sm mb-1" : "text-base mb-1.5"
+              )}>Upload signature</h3>
+              <p className={cn(
+                "text-muted-foreground font-normal bg-transparent!",
+                dimensions.height < 250 ? "text-xs mb-1" : "text-sm mb-1.5"
+              )}>
                 {dropzoneText}
               </p>
-              <p className="text-xs text-muted-foreground font-normal">
+              <p className="text-xs text-muted-foreground font-normal bg-transparent!">
                 {acceptedFormats.map(f => f.split("/")[1].toUpperCase()).join(", ")} up to{" "}
                 {formatBytes(maxFileSize)} each (max {maxFiles} files)
               </p>
@@ -223,12 +240,19 @@ export const SignatureUpload = React.forwardRef<HTMLDivElement, SignatureUploadP
             <Button
               type="button"
               variant={uploadButtonVariant}
-              size="sm"
+              size={dimensions.height < 250 ? "sm" : "sm"}
               onClick={uploadActions.openFileDialog}
               disabled={disabled}
-              className={cn("h-9 w-38 bg-primary text-primary-foreground dark:bg-primary dark:text-primary-foreground border border-primary dark:border-border cursor-pointer hover:bg-primary/90 hover:border-primary/90 hover:text-primary-foreground px-4 py-2", uploadButtonClassName)}
+              className={cn(
+                "bg-primary text-primary-foreground dark:bg-primary dark:text-primary-foreground border-0 cursor-pointer hover:bg-primary/90 hover:border-primary/90 hover:text-primary-foreground shrink-0",
+                dimensions.height < 250 ? "h-8 px-3 py-1.5 text-xs" : "h-9 px-4 py-2",
+                uploadButtonClassName
+              )}
             >
-              <Upload className="w-4 h-4 mr-2" />
+              <UploadIcon className={cn(
+                "mr-2",
+                dimensions.height < 250 ? "w-3 h-3" : "w-4 h-4"
+              )} />
               Select Images
             </Button>
           </div>
@@ -260,7 +284,7 @@ export const SignatureUpload = React.forwardRef<HTMLDivElement, SignatureUploadP
                 type="button"
                 variant="outline"
                 size="sm"
-                className="cursor-pointer px-2 py-1.5 text-xs font-medium"
+                className="cursor-pointer px-2 py-1.5 text-xs font-medium border-0"
                 onClick={clearAll}
                 disabled={disabled}
               >

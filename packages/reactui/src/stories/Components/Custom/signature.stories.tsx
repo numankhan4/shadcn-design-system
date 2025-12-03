@@ -44,47 +44,9 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 /**
- * Interactive playground to test all signature configurations
- */
-export const Playground: Story = {
-  render: (args) => {
-    return (
-      <div className="">
-        <SignatureRoot {...args}>
-          <SignatureTabs />
-          <SignatureCanvas />
-          <SignatureUpload />
-          <SignatureToolbar />
-        </SignatureRoot>
-      </div>
-    )
-  },
-    parameters: {
-    docs: {
-      description: {
-        story: 'Play around with the props below to test different configurations of the Signature component.',
-      },
-      source: {
-        code: `import * as React from "react";
-      export default function Basic() {
-        return (
-          <SignatureRoot>
-            <SignatureTabs />
-            <SignatureCanvas />
-            <SignatureUpload />
-            <SignatureToolbar />
-          </SignatureRoot>
-        );
-      }`,
-      },
-    },
-  },
-}
-
-/**
  * Complete signature component with tabs (Draw/Upload modes)
  */
-export const WithTabs: Story = {
+export const Default: Story = {
   render: () => {
     return (
       <div className="">
@@ -119,166 +81,6 @@ export default function WithTabs() {
       <SignatureCanvas />
       <SignatureUpload />
       <SignatureToolbar />
-    </SignatureRoot>
-  );
-}`,
-      },
-    },
-  },
-}
-
-/**
- * Draw mode only - no tabs, just canvas and toolbar
- */
-export const DrawModeOnly: Story = {
-  render: () => {
-    return (
-      <div className="">
-        <SignatureRoot defaultMode="draw" showTabs={false}>
-          <SignatureCanvas width={600} height={300} />
-          <SignatureToolbar />
-        </SignatureRoot>
-      </div>
-    )
-  },
-  parameters: {
-    docs: {
-      description: {
-        story: 'Draw mode only without tabs - perfect for simple signature capture.',
-      },
-      source: {
-        code: `import * as React from "react";
-import {
-  SignatureRoot,
-  SignatureCanvas,
-  SignatureToolbar,
-} from "@c4/reactui";
-
-export default function DrawModeOnly() {
-  return (
-    <SignatureRoot defaultMode="draw" showTabs={false}>
-      <SignatureCanvas width={600} height={300} />
-      <SignatureToolbar />
-    </SignatureRoot>
-  );
-}`,
-      },
-    },
-  },
-}
-
-/**
- * Custom styling - Complete showcase of all styling possibilities
- */
-export const CustomStyling: Story = {
-  render: () => {
-    return (
-      <div className="w-full max-w-4xl space-y-8">
-        <div className="space-y-2">
-          <h2 className="text-2xl font-bold">Complete Styling Showcase</h2>
-          <p className="text-sm text-muted-foreground">
-            Demonstrates all available styling props for tabs, canvas, toolbar, and upload areas
-          </p>
-        </div>
-
-        <SignatureRoot 
-          defaultMode="draw" 
-          defaultStrokeColor="#8B5CF6" 
-          defaultStrokeWidth={5}
-        >
-          {/* Styled Tabs Container - Custom Underline Colors */}
-          <SignatureTabs 
-            labels={{ draw: "✍️ Draw Signature", upload: "📤 Upload Image" }}
-            containerClassName="bg-gradient-to-r from-purple-50 to-pink-50 dark:from-purple-950/30 dark:to-pink-950/30"
-            tabClassName="text-base font-semibold data-[state=active]:border-purple-500 data-[state=active]:text-purple-700 dark:data-[state=active]:border-purple-400 dark:data-[state=active]:text-purple-300"
-          />
-
-          {/* Styled Canvas Container */}
-          <SignatureCanvas 
-            width={800} 
-            height={450} 
-            backgroundColor="#FEFCE8"
-            containerClassName="bg-gradient-to-b from-blue-50 to-indigo-50 dark:from-blue-950/20 dark:to-indigo-950/20 p-8"
-            borderClassName="border-4 border-dashed border-purple-300 dark:border-purple-700 rounded-2xl  hover:border-purple-400 transition-colors duration-200"
-          />
-
-          {/* Styled Upload Area */}
-          <SignatureUpload 
-            width={900}
-            height={450}
-            containerClassName="bg-gradient-to-b from-blue-50 to-indigo-50 dark:from-blue-950/20 dark:to-indigo-950/20 p-8"
-            dropzoneClassName="border-4 border-dashed border-blue-400 dark:border-blue-600 rounded-2xl hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-all duration-200 shadow-xl"
-            dropzoneText="Drop your signature image here or click the button below"
-            uploadButtonVariant="default"
-            uploadButtonClassName="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-semibold px-8 py-3 rounded-xl shadow-lg transform hover:scale-105 transition-all duration-200"
-          />
-
-          {/* Styled Toolbar */}
-          <SignatureToolbar
-            colors={["#000000", "#8B5CF6", "#EC4899", "#10B981", "#F59E0B", "#EF4444", "#3B82F6"]}
-            strokeWidths={[2, 3, 4, 5, 6, 8, 10, 12]}
-            containerClassName="bg-purple-50 dark:bg-purple-900/20 border-t border-purple-200 rounded-b-lg py-3 px-4  flex justify-center gap-4 shadow-inner"
-            buttonVariant="outline"
-            buttonSize="default"
-            buttonClassName=""
-            acceptButtonVariant="default"
-            acceptButtonClassName=""
-            iconClassName="text-red-500 dark:text-ring-400"
-          />
-        </SignatureRoot>
-      </div>
-    )
-  },
-  parameters: {
-    docs: {
-      description: {
-        story: 'Demonstrates all available styling props for complete customization.',
-      },
-      source: {
-        code: `import * as React from "react";
-import {
-  SignatureRoot,
-  SignatureTabs,
-  SignatureCanvas,
-  SignatureUpload,
-  SignatureToolbar,
-} from "@c4/reactui";
-
-export default function CustomStyling() {
-  return (
-    <SignatureRoot 
-      defaultMode="draw" 
-      defaultStrokeColor="#8B5CF6" 
-      defaultStrokeWidth={5}
-    >
-      <SignatureTabs 
-        labels={{ draw: "✍️ Draw Signature", upload: "📤 Upload Image" }}
-        containerClassName="bg-gradient-to-r from-purple-50 to-pink-50 dark:from-purple-950/30 dark:to-pink-950/30"
-        tabClassName="text-base font-semibold data-[state=active]:border-purple-500 data-[state=active]:text-purple-700"
-      />
-
-      <SignatureCanvas 
-        width={800} 
-        height={450} 
-        backgroundColor="#FEFCE8"
-        containerClassName="bg-gradient-to-b from-blue-50 to-indigo-50 p-8"
-        borderClassName="border-4 border-dashed border-purple-300 rounded-2xl hover:border-purple-400 transition-colors"
-      />
-
-      <SignatureUpload 
-        width={900}
-        height={450}
-        containerClassName="bg-gradient-to-b from-blue-50 to-indigo-50 p-8"
-        dropzoneClassName="border-4 border-dashed border-blue-400 rounded-2xl hover:bg-blue-50 transition-all shadow-xl"
-        dropzoneText="Drop your signature image here or click the button below"
-        uploadButtonClassName="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-semibold px-8 py-3 rounded-xl shadow-lg"
-      />
-
-      <SignatureToolbar
-        colors={["#000000", "#8B5CF6", "#EC4899", "#10B981", "#F59E0B", "#EF4444", "#3B82F6"]}
-        strokeWidths={[2, 3, 4, 5, 6, 8, 10, 12]}
-        containerClassName="bg-purple-50 dark:bg-purple-900/20 border-t border-purple-200 rounded-b-lg py-3 px-4"
-      />
     </SignatureRoot>
   );
 }`,
@@ -334,150 +136,17 @@ export default function Disabled() {
 }
 
 /**
- * Custom toolbar - showing granular control over toolbar actions
+ * Compact size for mobile or small spaces
  */
-export const CustomizableToolbar: Story = {
+export const CompactSize: Story = {
   render: () => {
     return (
-      <div className="space-y-8">
-        <div>
-          <h3 className="text-sm font-semibold mb-2">Only Clear & Download</h3>
-          <div className="">
-            <SignatureRoot defaultMode="draw">
-              <SignatureCanvas />
-              <SignatureToolbar 
-                showColorPicker={false}
-                showStrokeWidth={false}
-                showUndo={false}
-                showRedo={false}
-                showClear={true}
-                showDownload={true}
-              />
-            </SignatureRoot>
-          </div>
-        </div>
-
-        <div>
-          <h3 className="text-sm font-semibold mb-2">Drawing Tools Only (No Undo/Redo)</h3>
-          <div className="">
-            <SignatureRoot defaultMode="draw">
-              <SignatureCanvas />
-              <SignatureToolbar 
-                showColorPicker={true}
-                showStrokeWidth={true}
-                showUndo={false}
-                showRedo={false}
-                showClear={true}
-                showDownload={true}
-              />
-            </SignatureRoot>
-          </div>
-        </div>
-
-        <div>
-          <h3 className="text-sm font-semibold mb-2">Read-only Mode (Download Only)</h3>
-          <div className="">
-            <SignatureRoot defaultMode="draw">
-              <SignatureCanvas />
-              <SignatureToolbar 
-                showColorPicker={false}
-                showStrokeWidth={false}
-                showUndo={false}
-                showRedo={false}
-                showClear={false}
-                showDownload={true}
-              />
-            </SignatureRoot>
-          </div>
-        </div>
-      </div>
-    )
-  },
-  parameters: {
-    docs: {
-      description: {
-        story: 'Control which toolbar buttons are visible for different use cases.',
-      },
-      source: {
-        code: `import * as React from "react";
-import {
-  SignatureRoot,
-  SignatureCanvas,
-  SignatureToolbar,
-} from "@c4/reactui";
-
-// Only Clear & Download
-export function MinimalToolbar() {
-  return (
-    <SignatureRoot defaultMode="draw">
-      <SignatureCanvas />
-      <SignatureToolbar 
-        showColorPicker={false}
-        showStrokeWidth={false}
-        showUndo={false}
-        showRedo={false}
-        showClear={true}
-        showDownload={true}
-      />
-    </SignatureRoot>
-  );
-}
-
-// Drawing Tools Only (No Undo/Redo)
-export function DrawingToolsOnly() {
-  return (
-    <SignatureRoot defaultMode="draw">
-      <SignatureCanvas />
-      <SignatureToolbar 
-        showColorPicker={true}
-        showStrokeWidth={true}
-        showUndo={false}
-        showRedo={false}
-        showClear={true}
-        showDownload={true}
-      />
-    </SignatureRoot>
-  );
-}
-
-// Read-only Mode (Download Only)
-export function ReadOnlyMode() {
-  return (
-    <SignatureRoot defaultMode="draw">
-      <SignatureCanvas />
-      <SignatureToolbar 
-        showColorPicker={false}
-        showStrokeWidth={false}
-        showUndo={false}
-        showRedo={false}
-        showClear={false}
-        showDownload={true}
-      />
-    </SignatureRoot>
-  );
-}`,
-      },
-    },
-  },
-}
-
-/**
- * Upload with file restrictions
- */
-export const RestrictedUpload: Story = {
-  render: () => {
-    return (
-      <div className="">
-        <SignatureRoot
-          defaultMode="upload"
-          maxFiles={1}
-          maxFileSize={1 * 1024 * 1024} // 1MB
-          acceptedFormats={["image/png", "image/jpeg"]}
-        >
+      <div className="w-full max-w-md">
+        <SignatureRoot defaultMode="draw">
           <SignatureTabs />
-          <SignatureCanvas />
-          <SignatureUpload />
-          <SignatureToolbar showColorPicker={false} showStrokeWidth={false} />
+          <SignatureCanvas width={400} height={200} />
+          <SignatureUpload width={400} height={200} />
+          <SignatureToolbar strokeWidths={[1, 2, 3]} />
         </SignatureRoot>
       </div>
     )
@@ -485,7 +154,7 @@ export const RestrictedUpload: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Restrict file uploads with size and format limitations.',
+        story: 'Compact version optimized for mobile or small spaces.',
       },
       source: {
         code: `import * as React from "react";
@@ -497,18 +166,13 @@ import {
   SignatureToolbar,
 } from "@c4/reactui";
 
-export default function RestrictedUpload() {
+export default function CompactSize() {
   return (
-    <SignatureRoot
-      defaultMode="upload"
-      maxFiles={1}
-      maxFileSize={1 * 1024 * 1024} // 1MB
-      acceptedFormats={["image/png", "image/jpeg"]}
-    >
+    <SignatureRoot defaultMode="draw">
       <SignatureTabs />
-      <SignatureCanvas />
+      <SignatureCanvas width={400} height={200} />
       <SignatureUpload />
-      <SignatureToolbar showColorPicker={false} showStrokeWidth={false} />
+      <SignatureToolbar strokeWidths={[1, 2, 3]} />
     </SignatureRoot>
   );
 }`,
@@ -516,6 +180,47 @@ export default function RestrictedUpload() {
     },
   },
 }
+
+/**
+ * Draw mode only - no tabs, just canvas and toolbar
+ */
+export const DrawModeOnly: Story = {
+  render: () => {
+    return (
+      <div className="">
+        <SignatureRoot defaultMode="draw" showTabs={false}>
+          <SignatureCanvas width={600} height={300} />
+          <SignatureToolbar />
+        </SignatureRoot>
+      </div>
+    )
+  },
+  parameters: {
+    docs: {
+      description: {
+        story: 'Draw mode only without tabs - perfect for simple signature capture.',
+      },
+      source: {
+        code: `import * as React from "react";
+import {
+  SignatureRoot,
+  SignatureCanvas,
+  SignatureToolbar,
+} from "@c4/reactui";
+
+export default function DrawModeOnly() {
+  return (
+    <SignatureRoot defaultMode="draw" showTabs={false}>
+      <SignatureCanvas width={600} height={300} />
+      <SignatureToolbar />
+    </SignatureRoot>
+  );
+}`,
+      },
+    },
+  },
+}
+
 
 
 /**
@@ -575,12 +280,6 @@ export const FormIntegration: Story = {
             <SignatureRoot
               value={formData.signature}
               onChange={(value) => setFormData({ ...formData, signature: value })}
-              showAcceptButton={true}
-              acceptButtonLabel="Accept"
-              onAccept={(dataUrl) => {
-                console.log("Signature accepted:", dataUrl.substring(0, 50) + "...")
-                setFormData({ ...formData, signature: dataUrl })
-              }}
             >
               <SignatureTabs />
               <SignatureCanvas />
@@ -588,9 +287,6 @@ export const FormIntegration: Story = {
               <SignatureToolbar />
             </SignatureRoot>
           </div>
-          <p className="text-xs text-gray-500 mt-2">
-            Draw your signature and click "Accept" to confirm before submitting
-          </p>
         </div>
 
         <button
@@ -697,53 +393,6 @@ export default function FormIntegration() {
   },
 }
 
-
-
-/**
- * Compact size for mobile or small spaces
- */
-export const CompactSize: Story = {
-  render: () => {
-    return (
-      <div className="w-full max-w-md">
-        <SignatureRoot defaultMode="draw">
-          <SignatureTabs />
-          <SignatureCanvas width={400} height={200} />
-          <SignatureUpload />
-          <SignatureToolbar strokeWidths={[1, 2, 3]} />
-        </SignatureRoot>
-      </div>
-    )
-  },
-  parameters: {
-    docs: {
-      description: {
-        story: 'Compact version optimized for mobile or small spaces.',
-      },
-      source: {
-        code: `import * as React from "react";
-import {
-  SignatureRoot,
-  SignatureTabs,
-  SignatureCanvas,
-  SignatureUpload,
-  SignatureToolbar,
-} from "@c4/reactui";
-
-export default function CompactSize() {
-  return (
-    <SignatureRoot defaultMode="draw">
-      <SignatureTabs />
-      <SignatureCanvas width={400} height={200} />
-      <SignatureUpload />
-      <SignatureToolbar strokeWidths={[1, 2, 3]} />
-    </SignatureRoot>
-  );
-}`,
-      },
-    },
-  },
-}
 /**
  * With event callbacks for tracking user interactions
  */
@@ -866,5 +515,119 @@ export default function WithCallbacks() {
   },
 }
 
+/**
+ * Custom styling - Complete showcase of all styling possibilities
+ */
+export const CustomStyling: Story = {
+  render: () => {
+    return (
+      <div className="w-full max-w-4xl space-y-8">
+        <div className="space-y-2">
+          <h2 className="text-2xl font-bold">Complete Styling Showcase</h2>
+          <p className="text-sm text-muted-foreground">
+            Demonstrates all available styling props for tabs, canvas, toolbar, and upload areas
+          </p>
+        </div>
 
+        <SignatureRoot 
+          defaultMode="draw" 
+          defaultStrokeColor="#8B5CF6" 
+          defaultStrokeWidth={5}
+        >
+          {/* Styled Tabs Container - Custom Underline Colors */}
+          <SignatureTabs 
+            labels={{ draw: "✍️ Draw Signature", upload: "📤 Upload Image" }}
+            containerClassName="bg-gradient-to-r from-purple-50 to-pink-50 dark:from-purple-950/30 dark:to-pink-950/30"
+            tabClassName="text-base font-semibold data-[state=active]:border-purple-500 data-[state=active]:text-purple-700 dark:data-[state=active]:border-purple-400 dark:data-[state=active]:text-purple-300"
+          />
+
+          {/* Styled Canvas Container */}
+          <SignatureCanvas 
+            backgroundColor="#FEFCE8"
+            containerClassName="bg-gradient-to-b from-blue-50 to-indigo-50 dark:from-blue-950/20 dark:to-indigo-950/20 p-8"
+            borderClassName="border-4 border-dashed border-purple-300 dark:border-purple-700 rounded-2xl  hover:border-purple-400 transition-colors duration-200"
+          />
+
+          {/* Styled Upload Area */}
+          <SignatureUpload 
+            containerClassName="bg-gradient-to-b from-blue-50 to-indigo-50 dark:from-blue-950/20 dark:to-indigo-950/20 p-8"
+            dropzoneClassName="border-4 border-dashed border-blue-400 dark:border-blue-600 rounded-2xl hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-all duration-200 shadow-xl"
+            dropzoneText="Drop your signature image here or click the button below"
+            uploadButtonVariant="default"
+            uploadButtonClassName="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-semibold px-8 py-3 rounded-xl shadow-lg transform hover:scale-105 transition-all duration-200"
+          />
+
+          {/* Styled Toolbar */}
+          <SignatureToolbar
+            colors={["#000000", "#8B5CF6", "#EC4899", "#10B981", "#F59E0B", "#EF4444", "#3B82F6"]}
+            strokeWidths={[2, 3, 4, 5, 6, 8, 10, 12]}
+            containerClassName="bg-purple-50 dark:bg-purple-900/20 border-t border-purple-200 rounded-b-lg py-3 px-4  flex justify-center gap-4 shadow-inner"
+            buttonVariant="outline"
+            buttonSize="default"
+            buttonClassName=""
+            acceptButtonVariant="default"
+            acceptButtonClassName=""
+            iconClassName="text-red-500 dark:text-ring-400"
+          />
+        </SignatureRoot>
+      </div>
+    )
+  },
+  parameters: {
+    docs: {
+      description: {
+        story: 'Demonstrates all available styling props for complete customization.',
+      },
+      source: {
+        code: `import * as React from "react";
+import {
+  SignatureRoot,
+  SignatureTabs,
+  SignatureCanvas,
+  SignatureUpload,
+  SignatureToolbar,
+} from "@c4/reactui";
+
+export default function CustomStyling() {
+  return (
+    <SignatureRoot 
+      defaultMode="draw" 
+      defaultStrokeColor="#8B5CF6" 
+      defaultStrokeWidth={5}
+    >
+      <SignatureTabs 
+        labels={{ draw: "✍️ Draw Signature", upload: "📤 Upload Image" }}
+        containerClassName="bg-gradient-to-r from-purple-50 to-pink-50 dark:from-purple-950/30 dark:to-pink-950/30"
+        tabClassName="text-base font-semibold data-[state=active]:border-purple-500 data-[state=active]:text-purple-700"
+      />
+
+      <SignatureCanvas 
+        width={800} 
+        height={450} 
+        backgroundColor="#FEFCE8"
+        containerClassName="bg-gradient-to-b from-blue-50 to-indigo-50 p-8"
+        borderClassName="border-4 border-dashed border-purple-300 rounded-2xl hover:border-purple-400 transition-colors"
+      />
+
+      <SignatureUpload 
+        width={900}
+        height={450}
+        containerClassName="bg-gradient-to-b from-blue-50 to-indigo-50 p-8"
+        dropzoneClassName="border-4 border-dashed border-blue-400 rounded-2xl hover:bg-blue-50 transition-all shadow-xl"
+        dropzoneText="Drop your signature image here or click the button below"
+        uploadButtonClassName="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-semibold px-8 py-3 rounded-xl shadow-lg"
+      />
+
+      <SignatureToolbar
+        colors={["#000000", "#8B5CF6", "#EC4899", "#10B981", "#F59E0B", "#EF4444", "#3B82F6"]}
+        strokeWidths={[2, 3, 4, 5, 6, 8, 10, 12]}
+        containerClassName="bg-purple-50 dark:bg-purple-900/20 border-t border-purple-200 rounded-b-lg py-3 px-4"
+      />
+    </SignatureRoot>
+  );
+}`,
+      },
+    },
+  },
+}
 
