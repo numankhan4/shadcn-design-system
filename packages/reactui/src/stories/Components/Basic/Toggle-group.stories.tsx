@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { BoldIcon, ItalicIcon, UnderlineIcon} from "@c4/shad-icons";
+import { BoldIcon, ItalicIcon, UnderlineIcon, Star, Heart, Bookmark } from "@c4/shad-icons";
 
 import { ToggleGroup, ToggleGroupItem } from "../../../components/ui/toggle-group";
 
@@ -15,7 +15,7 @@ const meta = {
       options: ["multiple", "single"],
       control: { type: "radio" },
     },
-    variant:{
+    variant: {
       options: ["default", "outline"],
       control: { type: "radio" },
     },
@@ -32,13 +32,13 @@ const meta = {
   },
   render: (args) => (
     <ToggleGroup {...args}>
-      <ToggleGroupItem value="bold" aria-label="Toggle bold" className='hover:bg-accent'>
+      <ToggleGroupItem value="bold" aria-label="Toggle bold" className='hover:bg-accent hover:text-foreground border-input'>
         <BoldIcon className="h-4 w-4" />
       </ToggleGroupItem>
-      <ToggleGroupItem value="italic" aria-label="Toggle italic" className='hover:bg-accent'>
+      <ToggleGroupItem value="italic" aria-label="Toggle italic" className='hover:bg-accent hover:text-foreground border-input'>
         <ItalicIcon className="h-4 w-4" />
       </ToggleGroupItem>
-      <ToggleGroupItem value="underline" aria-label="Toggle underline" className='hover:bg-accent'>
+      <ToggleGroupItem value="underline" aria-label="Toggle underline" className='hover:bg-accent hover:text-foreground border-input'>
         <UnderlineIcon className="h-4 w-4" />
       </ToggleGroupItem>
     </ToggleGroup>
@@ -56,6 +56,68 @@ type Story = StoryObj<typeof meta>;
  * The default form of the toggle group.
  */
 export const Default: Story = {};
+
+/**
+ * Add the `disabled` prop to a button to prevent interactions.
+ */
+export const Disabled: Story = {
+  args: {
+    disabled: true,
+  },
+};
+
+/**
+ * Toggle group in three different sizes: small (32px), default (36px), and large (40px).
+ * Each size maintains proper icon alignment and accessibility.
+ */
+export const Sizes: Story = {
+  render: () => (
+    <div className="flex flex-col items-start gap-4">
+      <div className='mb-2'>
+        <p className='mb-1'>Small</p>
+        <ToggleGroup type="multiple" size="sm">
+          <ToggleGroupItem value="bold" aria-label="Toggle bold" className="hover:bg-accent hover:text-foreground border-input">
+            <BoldIcon className="h-4 w-4" />
+          </ToggleGroupItem>
+          <ToggleGroupItem value="italic" aria-label="Toggle italic" className="hover:bg-accent hover:text-foreground border-input">
+            <ItalicIcon className="h-4 w-4" />
+          </ToggleGroupItem>
+          <ToggleGroupItem value="underline" aria-label="Toggle underline" className="hover:bg-accent hover:text-foreground border-input">
+            <UnderlineIcon className="h-4 w-4" />
+          </ToggleGroupItem>
+        </ToggleGroup>
+      </div>
+      <div className='mb-2'>
+        <p className='mb-1'>Default</p>
+        <ToggleGroup type="multiple" size="default">
+          <ToggleGroupItem value="bold" aria-label="Toggle bold" className="hover:bg-accent hover:text-foreground border-input">
+            <BoldIcon className="h-4 w-4" />
+          </ToggleGroupItem>
+          <ToggleGroupItem value="italic" aria-label="Toggle italic" className="hover:bg-accent hover:text-foreground border-input">
+            <ItalicIcon className="h-4 w-4" />
+          </ToggleGroupItem>
+          <ToggleGroupItem value="underline" aria-label="Toggle underline" className="hover:bg-accent hover:text-foreground border-input">
+            <UnderlineIcon className="h-4 w-4" />
+          </ToggleGroupItem>
+        </ToggleGroup>
+      </div>
+      <div>
+        <p className='mb-1'>Large</p>
+        <ToggleGroup type="multiple" size="lg">
+          <ToggleGroupItem value="bold" aria-label="Toggle bold" className="hover:bg-accent hover:text-foreground border-input">
+            <BoldIcon className="h-4 w-4" />
+          </ToggleGroupItem>
+          <ToggleGroupItem value="italic" aria-label="Toggle italic" className="hover:bg-accent hover:text-foreground border-input">
+            <ItalicIcon className="h-4 w-4" />
+          </ToggleGroupItem>
+          <ToggleGroupItem value="underline" aria-label="Toggle underline" className="hover:bg-accent hover:text-foreground border-input">
+            <UnderlineIcon className="h-4 w-4" />
+          </ToggleGroupItem>
+        </ToggleGroup>
+      </div>
+    </div>
+  ),
+};
 
 /**
  * Use the `outline` variant to emphasizing the individuality of each button
@@ -78,30 +140,36 @@ export const Single: Story = {
 };
 
 /**
- * Use the `sm` size for a compact version of the button group, featuring
- * smaller buttons for spaces with limited real estate.
+ * Toggle group with custom colored icons that fill and change stroke color when active.
+ * This example shows multiple selection with outline variant and custom spacing.
  */
-export const Small: Story = {
-  args: {
-    size: "sm",
-  },
-};
-
-/**
- * Use the `lg` size for a more prominent version of the button group, featuring
- * larger buttons for emphasis.
- */
-export const Large: Story = {
-  args: {
-    size: "lg",
-  },
-};
-
-/**
- * Add the `disabled` prop to a button to prevent interactions.
- */
-export const Disabled: Story = {
-  args: {
-    disabled: true,
-  },
+export const WithCustomColorAndSpacing: Story = {
+  render: () => (
+    <ToggleGroup type="multiple" variant="outline" spacing={2} size="sm">
+      <ToggleGroupItem
+        value="star"
+        aria-label="Toggle star"
+        className="data-[state=on]:bg-transparent data-[state=on]:*:[svg]:fill-yellow-500 data-[state=on]:*:[svg]:stroke-yellow-500"
+      >
+        <Star className="mr-2 h-4 w-4" />
+        Star
+      </ToggleGroupItem>
+      <ToggleGroupItem
+        value="heart"
+        aria-label="Toggle heart"
+        className="data-[state=on]:bg-transparent data-[state=on]:*:[svg]:fill-red-500 data-[state=on]:*:[svg]:stroke-red-500"
+      >
+        <Heart className="mr-2 h-4 w-4" />
+        Heart
+      </ToggleGroupItem>
+      <ToggleGroupItem
+        value="bookmark"
+        aria-label="Toggle bookmark"
+        className="data-[state=on]:bg-transparent data-[state=on]:*:[svg]:fill-blue-500 data-[state=on]:*:[svg]:stroke-blue-500"
+      >
+        <Bookmark className="mr-2 h-4 w-4" />
+        Bookmark
+      </ToggleGroupItem>
+    </ToggleGroup>
+  ),
 };
