@@ -239,20 +239,19 @@ export const SignatureUpload = React.forwardRef<HTMLDivElement, SignatureUploadP
 
             <Button
               type="button"
-              variant={uploadButtonVariant}
+              variant="default"
               size={dimensions.height < 250 ? "sm" : "sm"}
               onClick={uploadActions.openFileDialog}
               disabled={disabled}
               className={cn(
-                "bg-primary text-primary-foreground dark:bg-primary dark:text-primary-foreground border-0 cursor-pointer hover:bg-primary/90 hover:border-primary/90 hover:text-primary-foreground shrink-0",
+                "bg-primary text-primary-foreground dark:bg-primary dark:text-primary-foreground cursor-pointer hover:bg-primary/90 hover:border-primary/90 hover:text-primary-foreground shrink-0",
                 dimensions.height < 250 ? "h-8 px-3 py-1.5 text-xs" : "h-9 px-4 py-2",
                 uploadButtonClassName
               )}
             >
               <UploadIcon className={cn(
-                "mr-2",
                 dimensions.height < 250 ? "w-3 h-3" : "w-4 h-4"
-              )} />
+              )} strokeWidth={2} />
               Select Images
             </Button>
           </div>
