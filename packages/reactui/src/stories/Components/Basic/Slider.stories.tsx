@@ -374,12 +374,12 @@ export const VolumeControl: Story = {
     };
 
     return (
-      <Card className="w-full max-w-[800px]">
-        <CardHeader>
+      <Card className="w-full max-w-[800px] py-4 md:py-6">
+        <CardHeader className="px-4 md:px-6">
           <CardTitle className="text-base">Audio Control</CardTitle>
           <CardDescription>Adjust volume level</CardDescription>
         </CardHeader>
-        <CardContent className="space-y-4">
+        <CardContent className="space-y-4 px-4 md:px-6">
           <div className="flex items-center gap-4">
             <span className="text-2xl">{getVolumeIcon(volume[0])}</span>
             <Slider
@@ -413,12 +413,12 @@ export const SettingsPanel: Story = {
     const [saturation, setSaturation] = React.useState([60]);
 
     return (
-      <Card className="w-full max-w-[800px]">
-        <CardHeader>
+      <Card className="w-full max-w-[800px] py-4 md:py-6">
+        <CardHeader className="px-4 md:px-6">
           <CardTitle>Image Settings</CardTitle>
           <CardDescription>Adjust image display properties</CardDescription>
         </CardHeader>
-        <CardContent className="space-y-6">
+        <CardContent className="space-y-6 px-4 md:px-6">
           <div className="space-y-2">
             <div className="flex items-center justify-between">
               <Label htmlFor="brightness">Brightness</Label>
@@ -493,12 +493,12 @@ export const PriceRangeFilter: Story = {
     const [priceRange, setPriceRange] = React.useState([200, 800]);
 
     return (
-      <Card className="w-full max-w-[800px]">
-        <CardHeader>
+      <Card className="w-full max-w-[800px] py-4 md:py-6">
+        <CardHeader className="px-4 md:px-6">
           <CardTitle className="text-base">Filter by Price</CardTitle>
           <CardDescription>Select your price range</CardDescription>
         </CardHeader>
-        <CardContent className="space-y-4">
+        <CardContent className="space-y-4 px-4 md:px-6">
           <Slider
             value={priceRange}
             onValueChange={setPriceRange}
@@ -509,11 +509,11 @@ export const PriceRangeFilter: Story = {
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Label className="text-xs text-muted-foreground">Min:</Label>
-              <Badge variant="secondary">${priceRange[0]}</Badge>
+              <Badge variant="default">${priceRange[0]}</Badge>
             </div>
             <div className="flex items-center gap-2">
               <Label className="text-xs text-muted-foreground">Max:</Label>
-              <Badge variant="secondary">${priceRange[1]}</Badge>
+              <Badge variant="default">${priceRange[1]}</Badge>
             </div>
           </div>
           <Button className="w-full" size="sm">Apply Filter</Button>
@@ -546,7 +546,7 @@ export const VerticalOrientation: Story = {
             orientation="vertical"
             className="h-full"
           />
-          <span className="text-xs text-muted-foreground">{value1[0]}%</span>
+          <span className="text-xs text-muted-foreground min-w-[33px] text-center">{value1[0]}%</span>
         </div>
 
         <div className="flex flex-col items-center gap-2 h-[300px]">
@@ -557,7 +557,7 @@ export const VerticalOrientation: Story = {
             orientation="vertical"
             className="h-full"
           />
-          <span className="text-xs text-muted-foreground">{value2[0]}%</span>
+          <span className="text-xs text-muted-foreground min-w-[33px] text-center">{value2[0]}%</span>
         </div>
 
         <div className="flex flex-col items-center gap-2 h-[300px]">
@@ -568,7 +568,7 @@ export const VerticalOrientation: Story = {
             orientation="vertical"
             className="h-full"
           />
-          <span className="text-xs text-muted-foreground">{value3[0]}%</span>
+          <span className="text-xs text-muted-foreground min-w-[33px] text-center">{value3[0]}%</span>
         </div>
       </div>
     );
@@ -586,6 +586,7 @@ export const WithCustomMarks: Story = {
   render: () => {
     const [value, setValue] = React.useState([3]);
     const marks = ['Very Low', 'Low', 'Medium', 'High', 'Very High'];
+    const transform = ['0', '-11', '0', '16', '0'];
 
     return (
       <div className="w-full max-w-[800px] space-y-4">
@@ -602,9 +603,15 @@ export const WithCustomMarks: Story = {
         />
         <div className="flex justify-between text-xs text-muted-foreground px-1">
           {marks.map((mark, index) => (
-            <span key={index} className={value[0] === index ? 'text-primary font-medium' : ''}>
-              {mark}
-            </span>
+              <span
+                  key={index}
+                  className={`inline-block ${value[0] === index ? 'text-primary font-medium' : ''}`}
+                  style={{
+                    transform: transform[index] !== '0' ? `translateX(${transform[index]}px)` : undefined
+                  }}
+              >
+                {mark}
+              </span>
           ))}
         </div>
       </div>
@@ -626,12 +633,12 @@ export const WithValueCommit: Story = {
     const [changeCount, setChangeCount] = React.useState(0);
 
     return (
-      <Card className="w-full max-w-[800px]">
-        <CardHeader>
+      <Card className="w-full max-w-[800px] py-4 md:py-6">
+        <CardHeader className="px-4 md:px-6">
           <CardTitle className="text-base">Value Change Events</CardTitle>
           <CardDescription>Demonstrating onValueChange vs onValueCommit</CardDescription>
         </CardHeader>
-        <CardContent className="space-y-4">
+        <CardContent className="space-y-4 px-4 md:px-6">
           <div className="space-y-2">
             <Slider
               value={value}
@@ -655,7 +662,7 @@ export const WithValueCommit: Story = {
             </div>
             <div className="flex justify-between">
               <span className="text-muted-foreground">Changes fired:</span>
-              <Badge variant="secondary">{changeCount}</Badge>
+              <Badge variant="default">{changeCount}</Badge>
             </div>
           </div>
         </CardContent>
@@ -692,12 +699,12 @@ export const TemperatureControl: Story = {
     };
 
     return (
-      <Card className="w-full max-w-[800px]">
-        <CardHeader>
+      <Card className="w-full max-w-[800px] py-4 md:py-6">
+        <CardHeader className="px-4 md:px-6">
           <CardTitle className="text-base">Thermostat</CardTitle>
           <CardDescription>Set your desired temperature</CardDescription>
         </CardHeader>
-        <CardContent className="space-y-4">
+        <CardContent className="space-y-4 px-4 md:px-6">
           <div className="text-center">
             <div className={`text-4xl font-bold ${getTempColor(temp[0])}`}>
               {temp[0]}°F
@@ -742,12 +749,12 @@ export const TimelineControl: Story = {
     };
 
     return (
-      <Card className="w-full max-w-[800px]">
-        <CardHeader>
+      <Card className="w-full max-w-[800px] py-4 md:py-6">
+        <CardHeader className="px-4 md:px-6">
           <CardTitle className="text-base">Video Player</CardTitle>
           <CardDescription>Sample media timeline control</CardDescription>
         </CardHeader>
-        <CardContent className="space-y-4">
+        <CardContent className="space-y-4 px-4 md:px-6">
           <Slider
             value={position}
             onValueChange={setPosition}
@@ -756,7 +763,7 @@ export const TimelineControl: Story = {
             step={1}
           />
           <div className="flex items-center justify-between text-sm">
-            <span className="text-muted-foreground">{formatTime(position[0])}</span>
+            <span className="text-muted-foreground min-w-[60px] text-left">{formatTime(position[0])}</span>
             <div className="flex gap-2">
               <Button size="icon" variant="outline" onClick={() => setPosition([Math.max(0, position[0] - 10)])}>
                 ⏮
@@ -768,7 +775,7 @@ export const TimelineControl: Story = {
                 ⏭
               </Button>
             </div>
-            <span className="text-muted-foreground">{formatTime(totalDuration)}</span>
+            <span className="text-muted-foreground min-w-[60px] text-right">{formatTime(totalDuration)}</span>
           </div>
         </CardContent>
       </Card>
@@ -798,12 +805,12 @@ const ColorVariantCard: React.FC<{ variant: ColorVariant }> = ({ variant }) => {
   const [showCode, setShowCode] = React.useState(false);
 
   return (
-    <Card className="w-full">
-      <CardHeader>
+    <Card className="w-full py-4 md:py-6">
+      <CardHeader className="px-4 md:px-6">
         <CardTitle className="text-base">{variant.name}</CardTitle>
         <CardDescription>{variant.description}</CardDescription>
       </CardHeader>
-      <CardContent className="space-y-6">
+      <CardContent className="space-y-6 px-4 md:px-6">
         {/* Live Demo */}
         <div className="space-y-3">
           <Label className="text-xs font-medium text-muted-foreground">Live Demo</Label>
@@ -988,7 +995,7 @@ export default function DestructiveSlider() {
     ];
 
     return (
-      <div className="w-full space-y-8">
+      <div className="w-full space-y-8 px-4 md:px-6">
         {/* Overview Section */}
         <div className="space-y-3 p-4 bg-muted/30 rounded-lg border">
           <h3 className="font-semibold">Color Variations Guide</h3>
@@ -1018,11 +1025,11 @@ export default function DestructiveSlider() {
         </div>
 
         {/* Implementation Best Practices */}
-        <Card>
-          <CardHeader>
+        <Card className="w-full py-4 md:py-6">
+          <CardHeader className="px-4 md:px-6">
             <CardTitle className="text-base">Implementation Best Practices</CardTitle>
           </CardHeader>
-          <CardContent className="space-y-4">
+          <CardContent className="space-y-4 px-4 md:px-6">
             <div className="space-y-3 text-sm">
               <div>
                 <h4 className="font-semibold mb-2">1. Using with className Prop</h4>
