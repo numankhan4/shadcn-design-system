@@ -231,7 +231,7 @@ export const SignatureToolbar = React.forwardRef<HTMLDivElement, SignatureToolba
                     disabled={disabled}
                   >
                     <SelectTrigger 
-                      className="bg-white  cursor-pointer px-2.5 py-0.5 hover:bg-white dark:hover:bg-card hover:text-foreground" 
+                      className="bg-white  cursor-pointer hover:bg-white  hover:text-foreground max-w-xs !h-7 px-2.5 py-0.5 text-xs" 
                       aria-label="Select stroke width" 
                       style={{height: 32}}
                     >
@@ -256,9 +256,8 @@ export const SignatureToolbar = React.forwardRef<HTMLDivElement, SignatureToolba
                     <Button
                       type="button"
                       variant={buttonVariant}
-                      size={buttonSize}
                       disabled={disabled}
-                      className={cn("gap-2 px-2.5 py-2.5 rounded-md cursor-pointer hover:bg-background hover:text-foreground", buttonClassName)}
+                      className={cn("gap-2 rounded-md cursor-pointer hover:bg-background hover:text-foreground max-w-xs !h-7 px-2.5 py-0.5 text-xs", buttonClassName)}
                       aria-label="Select color"
                     >
                       Color
@@ -334,12 +333,11 @@ export const SignatureToolbar = React.forwardRef<HTMLDivElement, SignatureToolba
                 <Button
                   type="button"
                   variant={buttonVariant}
-                  size={buttonSize}
                   onClick={undo}
                   disabled={disabled || !canUndoAction}
                   aria-label="Undo last stroke"
                   title="Undo (Ctrl+Z)"
-                  className={cn("cursor-pointer", buttonClassName)}
+                  className={cn("cursor-pointer h-7 w-7 px-2 py-1 text-xs", buttonClassName)}
                 >
                   <Undo2 className={cn("w-4 h-4", iconClassName)} />
                 </Button>
@@ -354,7 +352,7 @@ export const SignatureToolbar = React.forwardRef<HTMLDivElement, SignatureToolba
                   disabled={disabled || !canRedoAction}
                   aria-label="Redo last stroke"
                   title="Redo (Ctrl+Y)"
-                  className={cn("cursor-pointer", buttonClassName)}
+                  className={cn("cursor-pointer h-7 w-7 px-2 py-1 text-xs", buttonClassName)}
                 >
                   <Redo2 className={cn("w-4 h-4", iconClassName)} />
                 </Button>
@@ -371,7 +369,7 @@ export const SignatureToolbar = React.forwardRef<HTMLDivElement, SignatureToolba
               disabled={disabled || isCanvasEmpty}
               aria-label={mode === "draw" ? "Clear canvas" : "Clear uploads"}
               title="Clear"
-              className={cn("cursor-pointer", buttonClassName)}
+              className={cn("cursor-pointer h-7 w-7 px-2 py-1 text-xs", buttonClassName)}
             >
               <Trash2 className={cn("w-4 h-4", iconClassName)} />
             </Button>
@@ -387,7 +385,8 @@ export const SignatureToolbar = React.forwardRef<HTMLDivElement, SignatureToolba
               title={isAccepted ? "Signature accepted" : acceptButtonLabel}
               className={cn(
                 isAccepted && "bg-green-600 hover:bg-green-700 cursor-pointer",
-                acceptButtonClassName
+                acceptButtonClassName,
+                "h-7 w-7 px-2 py-1 text-xs"
               )}
             >
               <Check className={cn("w-4 h-4 mr-1", iconClassName)} />
@@ -405,7 +404,7 @@ export const SignatureToolbar = React.forwardRef<HTMLDivElement, SignatureToolba
                   disabled={disabled || isCanvasEmpty}
                   aria-label="Download signature"
                   title="Download"
-                  className={cn("cursor-pointer", buttonClassName)}
+                  className={cn("cursor-pointer h-7 w-7 px-2 py-1 text-xs", buttonClassName)}
                 >
                   <Download className={cn("w-4 h-4", iconClassName)} />
                 </Button>
