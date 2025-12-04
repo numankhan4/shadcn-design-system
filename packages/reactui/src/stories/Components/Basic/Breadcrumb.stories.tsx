@@ -109,8 +109,8 @@ export const Playground: Story = {
       switch (args.separator) {
         case 'slash':
           return (
-            <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
-              <path fillRule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clipRule="evenodd" transform="rotate(15)" />
+            <svg xmlns="http://www.w3.org/2000/svg" width="5" height="12" viewBox="0 0 5 12" fill="none">
+              <path fillRule="evenodd" clipRule="evenodd" d="M4.07597 0.0225696C4.30519 0.098978 4.42908 0.346743 4.35267 0.575968L0.852668 11.076C0.77626 11.3052 0.528495 11.4291 0.299269 11.3527C0.0700442 11.2763 -0.0538382 11.0285 0.0225702 10.7993L3.52257 0.299269C3.59898 0.0700437 3.84674 -0.0538388 4.07597 0.0225696Z" fill="#636363"/>
             </svg>
           );
         case 'dot':
@@ -154,10 +154,15 @@ export const Playground: Story = {
       </svg>
     );
 
-    const FolderIcon = () => (
-      <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-        <path d="M2 6a2 2 0 012-2h5l2 2h5a2 2 0 012 2v6a2 2 0 01-2 2H4a2 2 0 01-2-2V6z" />
-      </svg>
+    const FolderIcon = (props: React.SVGProps<SVGSVGElement>) => (
+        <svg
+            className={`w-4 h-4 ${props.className ?? ""}`}
+            fill="currentColor"
+            viewBox="0 0 20 20"
+            {...props}
+        >
+          <path d="M2 6a2 2 0 012-2h5l2 2h5a2 2 0 012 2v6a2 2 0 01-2 2H4a2 2 0 01-2-2V6z" />
+        </svg>
     );
 
     type BreadcrumbItemType = {
@@ -192,12 +197,12 @@ export const Playground: Story = {
                 {item.isEllipsis ? (
                   <BreadcrumbEllipsis />
                 ) : item.isCurrent ? (
-                  <BreadcrumbPage className="flex items-center gap-1.5">
-                    {args.showIcons && <FolderIcon />}
+                  <BreadcrumbPage className="flex items-center gap-1.5 text-primary">
+                    {args.showIcons && <FolderIcon className="text-primary" />}
                     {item.label}
                   </BreadcrumbPage>
                 ) : (
-                  <BreadcrumbLink href={item.href} className={`flex items-center gap-1.5 ${getLinkColorClasses()}`}>
+                  <BreadcrumbLink href={item.href} className={`flex items-center gap-1.5 text-muted-foreground hover:text-primary ${getLinkColorClasses()}`}>
                     {args.showHome && index === 0 && <HomeIcon />}
                     {args.showIcons && index > 0 && <FolderIcon />}
                     {item.label}
@@ -379,15 +384,15 @@ export const Default: Story = {
     <Breadcrumb>
       <BreadcrumbList>
         <BreadcrumbItem>
-          <BreadcrumbLink href="/">Home</BreadcrumbLink>
+          <BreadcrumbLink href="/" className="text-muted-foreground hover:text-primary">Home</BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator />
         <BreadcrumbItem>
-          <BreadcrumbLink href="/components">Components</BreadcrumbLink>
+          <BreadcrumbLink href="/components" className="text-muted-foreground hover:text-primary">Components</BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator />
         <BreadcrumbItem>
-          <BreadcrumbPage>Breadcrumb</BreadcrumbPage>
+          <BreadcrumbPage className="text-primary">Breadcrumb</BreadcrumbPage>
         </BreadcrumbItem>
       </BreadcrumbList>
     </Breadcrumb>
@@ -440,23 +445,23 @@ export const CustomSeparator: Story = {
         <Breadcrumb>
           <BreadcrumbList>
             <BreadcrumbItem>
-              <BreadcrumbLink href="/">Home</BreadcrumbLink>
+              <BreadcrumbLink href="/" className="text-muted-foreground hover:text-primary">Home</BreadcrumbLink>
             </BreadcrumbItem>
             <BreadcrumbSeparator>
-              <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
-                <path fillRule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clipRule="evenodd" transform="rotate(15)" />
+              <svg xmlns="http://www.w3.org/2000/svg" width="5" height="12" viewBox="0 0 5 12" fill="none">
+                <path fillRule="evenodd" clipRule="evenodd" d="M4.07597 0.0225696C4.30519 0.098978 4.42908 0.346743 4.35267 0.575968L0.852668 11.076C0.77626 11.3052 0.528495 11.4291 0.299269 11.3527C0.0700442 11.2763 -0.0538382 11.0285 0.0225702 10.7993L3.52257 0.299269C3.59898 0.0700437 3.84674 -0.0538388 4.07597 0.0225696Z" fill="#636363"/>
               </svg>
             </BreadcrumbSeparator>
             <BreadcrumbItem>
-              <BreadcrumbLink href="/components">Components</BreadcrumbLink>
+              <BreadcrumbLink href="/components" className="text-muted-foreground hover:text-primary">Components</BreadcrumbLink>
             </BreadcrumbItem>
             <BreadcrumbSeparator>
-              <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
-                <path fillRule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clipRule="evenodd" transform="rotate(15)" />
+              <svg xmlns="http://www.w3.org/2000/svg" width="5" height="12" viewBox="0 0 5 12" fill="none">
+                <path fillRule="evenodd" clipRule="evenodd" d="M4.07597 0.0225696C4.30519 0.098978 4.42908 0.346743 4.35267 0.575968L0.852668 11.076C0.77626 11.3052 0.528495 11.4291 0.299269 11.3527C0.0700442 11.2763 -0.0538382 11.0285 0.0225702 10.7993L3.52257 0.299269C3.59898 0.0700437 3.84674 -0.0538388 4.07597 0.0225696Z" fill="#636363"/>
               </svg>
             </BreadcrumbSeparator>
             <BreadcrumbItem>
-              <BreadcrumbPage>Breadcrumb</BreadcrumbPage>
+              <BreadcrumbPage className="text-primary">Breadcrumb</BreadcrumbPage>
             </BreadcrumbItem>
           </BreadcrumbList>
         </Breadcrumb>
@@ -467,19 +472,19 @@ export const CustomSeparator: Story = {
         <Breadcrumb>
           <BreadcrumbList>
             <BreadcrumbItem>
-              <BreadcrumbLink href="/">Home</BreadcrumbLink>
+              <BreadcrumbLink href="/" className="text-muted-foreground hover:text-primary">Home</BreadcrumbLink>
             </BreadcrumbItem>
             <BreadcrumbSeparator>
               <span className="text-muted-foreground">•</span>
             </BreadcrumbSeparator>
             <BreadcrumbItem>
-              <BreadcrumbLink href="/components">Components</BreadcrumbLink>
+              <BreadcrumbLink href="/components" className="text-muted-foreground hover:text-primary">Components</BreadcrumbLink>
             </BreadcrumbItem>
             <BreadcrumbSeparator>
               <span className="text-muted-foreground">•</span>
             </BreadcrumbSeparator>
             <BreadcrumbItem>
-              <BreadcrumbPage>Breadcrumb</BreadcrumbPage>
+              <BreadcrumbPage className="text-primary">Breadcrumb</BreadcrumbPage>
             </BreadcrumbItem>
           </BreadcrumbList>
         </Breadcrumb>
@@ -490,7 +495,7 @@ export const CustomSeparator: Story = {
         <Breadcrumb>
           <BreadcrumbList>
             <BreadcrumbItem>
-              <BreadcrumbLink href="/">Home</BreadcrumbLink>
+              <BreadcrumbLink href="/" className="text-muted-foreground hover:text-primary">Home</BreadcrumbLink>
             </BreadcrumbItem>
             <BreadcrumbSeparator>
               <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
@@ -498,7 +503,7 @@ export const CustomSeparator: Story = {
               </svg>
             </BreadcrumbSeparator>
             <BreadcrumbItem>
-              <BreadcrumbLink href="/components">Components</BreadcrumbLink>
+              <BreadcrumbLink href="/components" className="text-muted-foreground hover:text-primary">Components</BreadcrumbLink>
             </BreadcrumbItem>
             <BreadcrumbSeparator>
               <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
@@ -506,7 +511,7 @@ export const CustomSeparator: Story = {
               </svg>
             </BreadcrumbSeparator>
             <BreadcrumbItem>
-              <BreadcrumbPage>Breadcrumb</BreadcrumbPage>
+              <BreadcrumbPage className="text-primary">Breadcrumb</BreadcrumbPage>
             </BreadcrumbItem>
           </BreadcrumbList>
         </Breadcrumb>
@@ -621,7 +626,7 @@ export const WithIcons: Story = {
     <Breadcrumb>
       <BreadcrumbList>
         <BreadcrumbItem>
-          <BreadcrumbLink href="/" className="flex items-center gap-1.5">
+          <BreadcrumbLink href="/" className="flex items-center gap-1.5 text-muted-foreground hover:text-primary">
             <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
               <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z" />
             </svg>
@@ -630,7 +635,7 @@ export const WithIcons: Story = {
         </BreadcrumbItem>
         <BreadcrumbSeparator />
         <BreadcrumbItem>
-          <BreadcrumbLink href="/components" className="flex items-center gap-1.5">
+          <BreadcrumbLink href="/components" className="flex items-center gap-1.5 text-muted-foreground hover:text-primary">
             <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
               <path d="M2 6a2 2 0 012-2h5l2 2h5a2 2 0 012 2v6a2 2 0 01-2 2H4a2 2 0 01-2-2V6z" />
             </svg>
@@ -639,8 +644,8 @@ export const WithIcons: Story = {
         </BreadcrumbItem>
         <BreadcrumbSeparator />
         <BreadcrumbItem>
-          <BreadcrumbPage className="flex items-center gap-1.5">
-            <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+          <BreadcrumbPage className="flex items-center gap-1.5 text-primary">
+            <svg className="w-4 h-4 text-primary" fill="currentColor" viewBox="0 0 20 20">
               <path fillRule="evenodd" d="M4 4a2 2 0 00-2 2v8a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2H4zm2 2a1 1 0 000 2h8a1 1 0 100-2H6zm0 3a1 1 0 000 2h4a1 1 0 100-2H6z" clipRule="evenodd" />
             </svg>
             Breadcrumb
@@ -709,7 +714,7 @@ export const CollapsedEllipsis: Story = {
     <Breadcrumb>
       <BreadcrumbList>
         <BreadcrumbItem>
-          <BreadcrumbLink href="/">Home</BreadcrumbLink>
+          <BreadcrumbLink href="/" className="text-muted-foreground hover:text-primary">Home</BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator />
         <BreadcrumbItem>
@@ -717,15 +722,15 @@ export const CollapsedEllipsis: Story = {
         </BreadcrumbItem>
         <BreadcrumbSeparator />
         <BreadcrumbItem>
-          <BreadcrumbLink href="/components">Components</BreadcrumbLink>
+          <BreadcrumbLink href="/components" className="text-muted-foreground hover:text-primary">Components</BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator />
         <BreadcrumbItem>
-          <BreadcrumbLink href="/components/ui">UI</BreadcrumbLink>
+          <BreadcrumbLink href="/components/ui" className="text-muted-foreground hover:text-primary">UI</BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator />
         <BreadcrumbItem>
-          <BreadcrumbPage>Breadcrumb</BreadcrumbPage>
+          <BreadcrumbPage className="text-primary">Breadcrumb</BreadcrumbPage>
         </BreadcrumbItem>
       </BreadcrumbList>
     </Breadcrumb>
@@ -787,15 +792,15 @@ export const Sizes: Story = {
         <Breadcrumb>
           <BreadcrumbList className="text-xs gap-1">
             <BreadcrumbItem>
-              <BreadcrumbLink href="/">Home</BreadcrumbLink>
+              <BreadcrumbLink href="/" className="text-muted-foreground hover:text-primary">Home</BreadcrumbLink>
             </BreadcrumbItem>
             <BreadcrumbSeparator />
             <BreadcrumbItem>
-              <BreadcrumbLink href="/components">Components</BreadcrumbLink>
+              <BreadcrumbLink href="/components" className="text-muted-foreground hover:text-primary">Components</BreadcrumbLink>
             </BreadcrumbItem>
             <BreadcrumbSeparator />
             <BreadcrumbItem>
-              <BreadcrumbPage>Breadcrumb</BreadcrumbPage>
+              <BreadcrumbPage className="text-primary">Breadcrumb</BreadcrumbPage>
             </BreadcrumbItem>
           </BreadcrumbList>
         </Breadcrumb>
@@ -806,15 +811,15 @@ export const Sizes: Story = {
         <Breadcrumb>
           <BreadcrumbList>
             <BreadcrumbItem>
-              <BreadcrumbLink href="/">Home</BreadcrumbLink>
+              <BreadcrumbLink href="/" className="text-muted-foreground hover:text-primary">Home</BreadcrumbLink>
             </BreadcrumbItem>
             <BreadcrumbSeparator />
             <BreadcrumbItem>
-              <BreadcrumbLink href="/components">Components</BreadcrumbLink>
+              <BreadcrumbLink href="/components" className="text-muted-foreground hover:text-primary">Components</BreadcrumbLink>
             </BreadcrumbItem>
             <BreadcrumbSeparator />
             <BreadcrumbItem>
-              <BreadcrumbPage>Breadcrumb</BreadcrumbPage>
+              <BreadcrumbPage className="text-primary">Breadcrumb</BreadcrumbPage>
             </BreadcrumbItem>
           </BreadcrumbList>
         </Breadcrumb>
@@ -825,15 +830,15 @@ export const Sizes: Story = {
         <Breadcrumb>
           <BreadcrumbList className="text-base gap-3">
             <BreadcrumbItem>
-              <BreadcrumbLink href="/">Home</BreadcrumbLink>
+              <BreadcrumbLink href="/" className="text-muted-foreground hover:text-primary">Home</BreadcrumbLink>
             </BreadcrumbItem>
             <BreadcrumbSeparator />
             <BreadcrumbItem>
-              <BreadcrumbLink href="/components">Components</BreadcrumbLink>
+              <BreadcrumbLink href="/components" className="text-muted-foreground hover:text-primary">Components</BreadcrumbLink>
             </BreadcrumbItem>
             <BreadcrumbSeparator />
             <BreadcrumbItem>
-              <BreadcrumbPage>Breadcrumb</BreadcrumbPage>
+              <BreadcrumbPage className="text-primary">Breadcrumb</BreadcrumbPage>
             </BreadcrumbItem>
           </BreadcrumbList>
         </Breadcrumb>
@@ -925,31 +930,31 @@ export const LongPath: Story = {
         <Breadcrumb>
           <BreadcrumbList>
             <BreadcrumbItem>
-              <BreadcrumbLink href="/">Home</BreadcrumbLink>
+              <BreadcrumbLink href="/" className="text-muted-foreground hover:text-primary">Home</BreadcrumbLink>
             </BreadcrumbItem>
             <BreadcrumbSeparator />
             <BreadcrumbItem>
-              <BreadcrumbLink href="/products">Products</BreadcrumbLink>
+              <BreadcrumbLink href="/products" className="text-muted-foreground hover:text-primary">Products</BreadcrumbLink>
             </BreadcrumbItem>
             <BreadcrumbSeparator />
             <BreadcrumbItem>
-              <BreadcrumbLink href="/products/electronics">Electronics</BreadcrumbLink>
+              <BreadcrumbLink href="/products/electronics" className="text-muted-foreground hover:text-primary">Electronics</BreadcrumbLink>
             </BreadcrumbItem>
             <BreadcrumbSeparator />
             <BreadcrumbItem>
-              <BreadcrumbLink href="/products/electronics/computers">Computers</BreadcrumbLink>
+              <BreadcrumbLink href="/products/electronics/computers" className="text-muted-foreground hover:text-primary">Computers</BreadcrumbLink>
             </BreadcrumbItem>
             <BreadcrumbSeparator />
             <BreadcrumbItem>
-              <BreadcrumbLink href="/products/electronics/computers/laptops">Laptops</BreadcrumbLink>
+              <BreadcrumbLink href="/products/electronics/computers/laptops" className="text-muted-foreground hover:text-primary">Laptops</BreadcrumbLink>
             </BreadcrumbItem>
             <BreadcrumbSeparator />
             <BreadcrumbItem>
-              <BreadcrumbLink href="/products/electronics/computers/laptops/gaming">Gaming</BreadcrumbLink>
+              <BreadcrumbLink href="/products/electronics/computers/laptops/gaming" className="text-muted-foreground hover:text-primary">Gaming</BreadcrumbLink>
             </BreadcrumbItem>
             <BreadcrumbSeparator />
             <BreadcrumbItem>
-              <BreadcrumbPage>High Performance Gaming Laptop</BreadcrumbPage>
+              <BreadcrumbPage className="text-primary">High Performance Gaming Laptop</BreadcrumbPage>
             </BreadcrumbItem>
           </BreadcrumbList>
         </Breadcrumb>
@@ -960,7 +965,7 @@ export const LongPath: Story = {
         <Breadcrumb>
           <BreadcrumbList>
             <BreadcrumbItem>
-              <BreadcrumbLink href="/">Home</BreadcrumbLink>
+              <BreadcrumbLink href="/" className="text-muted-foreground hover:text-primary">Home</BreadcrumbLink>
             </BreadcrumbItem>
             <BreadcrumbSeparator />
             <BreadcrumbItem>
@@ -968,15 +973,15 @@ export const LongPath: Story = {
             </BreadcrumbItem>
             <BreadcrumbSeparator />
             <BreadcrumbItem>
-              <BreadcrumbLink href="/products/electronics/computers/laptops">Laptops</BreadcrumbLink>
+              <BreadcrumbLink href="/products/electronics/computers/laptops" className="text-muted-foreground hover:text-primary">Laptops</BreadcrumbLink>
             </BreadcrumbItem>
             <BreadcrumbSeparator />
             <BreadcrumbItem>
-              <BreadcrumbLink href="/products/electronics/computers/laptops/gaming">Gaming</BreadcrumbLink>
+              <BreadcrumbLink href="/products/electronics/computers/laptops/gaming" className="text-muted-foreground hover:text-primary">Gaming</BreadcrumbLink>
             </BreadcrumbItem>
             <BreadcrumbSeparator />
             <BreadcrumbItem>
-              <BreadcrumbPage>High Performance Gaming Laptop</BreadcrumbPage>
+              <BreadcrumbPage className="text-primary">High Performance Gaming Laptop</BreadcrumbPage>
             </BreadcrumbItem>
           </BreadcrumbList>
         </Breadcrumb>
@@ -1092,7 +1097,7 @@ export const Interactive: Story = {
               <React.Fragment key={index}>
                 <BreadcrumbItem>
                   {index === currentPath.length - 1 ? (
-                    <BreadcrumbPage>{item}</BreadcrumbPage>
+                    <BreadcrumbPage className="text-primary">{item}</BreadcrumbPage>
                   ) : (
                     <BreadcrumbLink 
                       href="#" 
@@ -1100,7 +1105,7 @@ export const Interactive: Story = {
                         e.preventDefault();
                         navigateToLevel(index);
                       }}
-                      className="cursor-pointer"
+                      className="cursor-pointer text-muted-foreground hover:text-primary"
                     >
                       {item}
                     </BreadcrumbLink>
@@ -1194,23 +1199,23 @@ export const MobileResponsive: Story = {
         <Breadcrumb>
           <BreadcrumbList className="hidden sm:flex">
             <BreadcrumbItem>
-              <BreadcrumbLink href="/">Home</BreadcrumbLink>
+              <BreadcrumbLink href="/" className="text-muted-foreground hover:text-primary">Home</BreadcrumbLink>
             </BreadcrumbItem>
             <BreadcrumbSeparator />
             <BreadcrumbItem>
-              <BreadcrumbLink href="/products">Products</BreadcrumbLink>
+              <BreadcrumbLink href="/products" className="text-muted-foreground hover:text-primary">Products</BreadcrumbLink>
             </BreadcrumbItem>
             <BreadcrumbSeparator />
             <BreadcrumbItem>
-              <BreadcrumbLink href="/products/electronics">Electronics</BreadcrumbLink>
+              <BreadcrumbLink href="/products/electronics" className="text-muted-foreground hover:text-primary">Electronics</BreadcrumbLink>
             </BreadcrumbItem>
             <BreadcrumbSeparator />
             <BreadcrumbItem>
-              <BreadcrumbLink href="/products/electronics/laptops">Laptops</BreadcrumbLink>
+              <BreadcrumbLink href="/products/electronics/laptops" className="text-muted-foreground hover:text-primary">Laptops</BreadcrumbLink>
             </BreadcrumbItem>
             <BreadcrumbSeparator />
             <BreadcrumbItem>
-              <BreadcrumbPage>Gaming Laptop</BreadcrumbPage>
+              <BreadcrumbPage className="text-primary">Gaming Laptop</BreadcrumbPage>
             </BreadcrumbItem>
           </BreadcrumbList>
         </Breadcrumb>
@@ -1225,11 +1230,11 @@ export const MobileResponsive: Story = {
             </BreadcrumbItem>
             <BreadcrumbSeparator />
             <BreadcrumbItem>
-              <BreadcrumbLink href="/products/electronics/laptops">Laptops</BreadcrumbLink>
+              <BreadcrumbLink href="/products/electronics/laptops" className="text-muted-foreground hover:text-primary">Laptops</BreadcrumbLink>
             </BreadcrumbItem>
             <BreadcrumbSeparator />
             <BreadcrumbItem>
-              <BreadcrumbPage>Gaming Laptop</BreadcrumbPage>
+              <BreadcrumbPage className="text-primary">Gaming Laptop</BreadcrumbPage>
             </BreadcrumbItem>
           </BreadcrumbList>
         </Breadcrumb>
@@ -1307,7 +1312,7 @@ export const ChevronsSeparatorWithIcons: Story = {
     <Breadcrumb>
       <BreadcrumbList>
         <BreadcrumbItem>
-          <BreadcrumbLink href="#">
+          <BreadcrumbLink href="#" className="text-muted-foreground hover:text-primary">
             <HouseIcon className="size-4" />
             <span className="sr-only">Home</span>
           </BreadcrumbLink>
@@ -1316,7 +1321,7 @@ export const ChevronsSeparatorWithIcons: Story = {
           <ChevronsRightIcon />
         </BreadcrumbSeparator>
         <BreadcrumbItem>
-          <BreadcrumbLink href="#" className="flex items-center gap-2">
+          <BreadcrumbLink href="#" className="flex items-center gap-2 text-muted-foreground hover:text-primary">
             <FolderIcon className="size-4" />
             Documents
           </BreadcrumbLink>
@@ -1325,8 +1330,8 @@ export const ChevronsSeparatorWithIcons: Story = {
           <ChevronsRightIcon />
         </BreadcrumbSeparator>
         <BreadcrumbItem>
-          <BreadcrumbPage className="flex items-center gap-2">
-            <FileIcon className="inline size-4" />
+          <BreadcrumbPage className="flex items-center gap-2 text-primary">
+            <FileIcon className="inline size-4 text-primary" />
             Add Document
           </BreadcrumbPage>
         </BreadcrumbItem>
@@ -1392,14 +1397,14 @@ export const OutlinedBreadcrumb: Story = {
     <Breadcrumb>
       <BreadcrumbList className="h-8 gap-2 rounded-md border border-ring px-3 text-sm">
         <BreadcrumbItem>
-          <BreadcrumbLink href="#">
+          <BreadcrumbLink href="#" className="text-muted-foreground hover:text-primary">
             <HouseIcon className="size-4" />
             <span className="sr-only">Home</span>
           </BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator />
         <BreadcrumbItem>
-          <BreadcrumbLink href="#">Documents</BreadcrumbLink>
+          <BreadcrumbLink href="#" className="text-muted-foreground hover:text-primary">Documents</BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator />
         <BreadcrumbItem>

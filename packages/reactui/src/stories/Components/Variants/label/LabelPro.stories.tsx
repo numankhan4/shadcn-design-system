@@ -1,78 +1,101 @@
+/**
+ * Label Pro Component Stories
+ *
+ * Enhanced label component that extends shadcn Label with required indicator support and error handling.
+ *
+ * Features Covered:
+ * - Required indicator: Configurable asterisks with customizable count, color, and position
+ * - Error state: Built-in error message display with accessibility
+ * - Flexible positioning: Place required indicators at start or end of label text
+ * - Color variants: Multiple color options (destructive, primary, muted, accent)
+ * - Spacing control: Adjustable gap (none, xs, sm, md, lg)
+ * - Accessibility: Full ARIA support and screen reader compatibility
+ * - Form integration: Works seamlessly with input fields via htmlFor
+ *
+ * Controls Available:
+ * - required: boolean
+ * - requiredCount: 1-5
+ * - requiredPosition: 'start' | 'end'
+ * - requiredColor: 'destructive' | 'primary' | 'muted' | 'accent'
+ * - gap: 'none' | 'xs' | 'sm' | 'md' | 'lg'
+ * - error: string
+ */
+
 import type { Meta, StoryObj } from '@storybook/react';
 import { LabelPro } from '../../../../components/variants/label/label-pro';
 
-const meta: Meta<typeof LabelPro> = {
+interface LabelProStoryProps {
+  children: string;
+  required?: boolean;
+  requiredCount?: number;
+  requiredPosition?: 'start' | 'end';
+  requiredColor?: 'destructive' | 'primary' | 'muted' | 'accent';
+  gap?: 'none' | 'xs' | 'sm' | 'md' | 'lg';
+  error?: string;
+  htmlFor?: string;
+}
+
+const meta: Meta<LabelProStoryProps> = {
   title: 'Variants/Label Pro',
   component: LabelPro,
   parameters: {
+    layout: 'centered',
     docs: {
       description: {
-        component: `
-Enhanced label component that extends shadcn Label with required indicator support and error handling.
-
-## Features
-
-- **Required Indicator**: Configurable asterisk(s) with customizable count, color, and position
-- **Error State**: Built-in error message display with accessibility
-- **Flexible Positioning**: Place required indicators at start or end of label text
-- **Color Variants**: Multiple color options for required indicators
-- **Spacing Control**: Adjustable gap between label text and indicators
-- **Accessibility**: Full ARIA support and screen reader compatibility
-
-## Usage
-
-\`\`\`tsx
-// Basic required label
-<LabelPro required>Email Address</LabelPro>
-
-// Multiple indicators with custom styling
-<LabelPro 
-  required 
-  requiredCount={2} 
-  requiredPosition="start" 
-  requiredColor="primary"
-  gap="md"
->
-  Password
-</LabelPro>
-
-// With error state
-<LabelPro required error="This field is required">
-  Phone Number
-</LabelPro>
-\`\`\`
-        `
+        component: 'Enhanced label component with required indicator support, error handling, and flexible positioning. Built on shadcn/ui Label with additional features for form field validation and customization.'
       }
     }
   },
+  tags: ['autodocs'],
+  args: {
+    children: 'Label',
+    required: false,
+    requiredCount: 1,
+    requiredPosition: 'end',
+    requiredColor: 'destructive',
+    gap: 'sm',
+  },
   argTypes: {
+    children: {
+      control: { type: 'text' },
+      description: 'Label text content',
+    },
     required: {
       control: { type: 'boolean' },
-      description: 'Show required indicator'
+      description: 'Show required indicator',
+      defaultValue: false,
     },
     requiredCount: {
       control: { type: 'number', min: 1, max: 5 },
-      description: 'Number of asterisks to display'
+      description: 'Number of asterisks to display',
+      defaultValue: 1,
     },
     requiredPosition: {
       control: { type: 'select' },
       options: ['start', 'end'],
-      description: 'Position of required indicator relative to label text'
+      description: 'Position of required indicator relative to label text',
+      defaultValue: 'end',
     },
     requiredColor: {
       control: { type: 'select' },
       options: ['destructive', 'primary', 'muted', 'accent'],
-      description: 'Color of required indicator'
+      description: 'Color of required indicator',
+      defaultValue: 'destructive',
     },
     gap: {
       control: { type: 'select' },
       options: ['none', 'xs', 'sm', 'md', 'lg'],
-      description: 'Gap between label text and required indicator'
+      description: 'Gap between label text and required indicator',
+      defaultValue: 'sm',
     },
     error: {
       control: { type: 'text' },
-      description: 'Error message to display'
-    }
+      description: 'Error message to display',
+    },
+    htmlFor: {
+      control: { type: 'text' },
+      description: 'ID of associated form element',
+    },
   },
   decorators: [
     (Story) => (
@@ -84,20 +107,86 @@ Enhanced label component that extends shadcn Label with required indicator suppo
 };
 
 export default meta;
-type Story = StoryObj<typeof LabelPro>;
+type Story = StoryObj<typeof meta>;
+
+// Interactive Playground
+export const Playground: Story = {
+  render: (args) => (
+    <div className="space-y-4">
+      <div>
+        <h3 className="text-lg font-semibold mb-2">Label Pro Playground</h3>
+        <p className="text-sm text-muted-foreground mb-4">
+          Experiment with different label configurations using the controls below.
+        </p>
+      </div>
+
+      <LabelPro
+        {...args}
+      />
+
+      <div className="text-xs text-muted-foreground">
+        <p className="font-medium mb-1">Current Configuration:</p>
+        <ul className="space-y-0.5">
+          <li>Required: <span className="font-medium">{args.required ? 'Yes' : 'No'}</span></li>
+          {args.required && (
+            <>
+              <li>Required Count: <span className="font-medium">{args.requiredCount}</span></li>
+              <li>Position: <span className="font-medium">{args.requiredPosition}</span></li>
+              <li>Color: <span className="font-medium">{args.requiredColor}</span></li>
+              <li>Gap: <span className="font-medium">{args.gap}</span></li>
+            </>
+          )}
+          {args.error && <li>Error: <span className="font-medium">{args.error}</span></li>}
+        </ul>
+      </div>
+    </div>
+  ),
+  args: {
+    children: 'Email Address',
+    required: true,
+  },
+  parameters: {
+    docs: {
+      description: {
+        story: 'Interactive playground to experiment with all LabelPro features and customization options.'
+      },
+      source: {
+        code: `import { LabelPro } from '@c4/reactui';
+
+function App() {
+  return (
+    <LabelPro 
+      required
+      requiredCount={1}
+      requiredPosition="end"
+      requiredColor="destructive"
+      gap="sm"
+    >
+      Email Address
+    </LabelPro>
+  );
+}`,
+      },
+    },
+  },
+};
 
 // Basic label without required indicator
 export const Default: Story = {
   args: {
     children: 'Email Address',
+    required: false,
   },
   parameters: {
     docs: {
-      description: {
-        story: 'Basic label without any additional features.',
+      source: {
+        code: `<LabelPro>Email Address</LabelPro>`,
       },
-    },
-  },
+      description: {
+        story: 'Basic label without any required indicator or styling.'
+      }
+    }
+  }
 };
 
 // Required label with default settings
@@ -108,11 +197,14 @@ export const Required: Story = {
   },
   parameters: {
     docs: {
-      description: {
-        story: 'Label with required indicator using default settings (single asterisk at the end).',
+      source: {
+        code: `<LabelPro required>Email Address</LabelPro>`,
       },
-    },
-  },
+      description: {
+        story: 'Label with required indicator using default settings (single asterisk at the end).'
+      }
+    }
+  }
 };
 
 // Multiple required indicators
@@ -124,11 +216,14 @@ export const MultipleIndicators: Story = {
   },
   parameters: {
     docs: {
-      description: {
-        story: 'Label with multiple required indicators (asterisks).',
+      source: {
+        code: `<LabelPro required requiredCount={3}>Password</LabelPro>`,
       },
-    },
-  },
+      description: {
+        story: 'Label with multiple required indicators (three asterisks).'
+      }
+    }
+  }
 };
 
 // Required indicator at start
@@ -140,11 +235,14 @@ export const RequiredAtStart: Story = {
   },
   parameters: {
     docs: {
-      description: {
-        story: 'Label with required indicator positioned at the start of the text.',
+      source: {
+        code: `<LabelPro required requiredPosition="start">Full Name</LabelPro>`,
       },
-    },
-  },
+      description: {
+        story: 'Label with required indicator positioned at the start of the text.'
+      }
+    }
+  }
 };
 
 // Different colors for required indicator
@@ -159,11 +257,17 @@ export const ColorVariants: Story = {
   ),
   parameters: {
     docs: {
-      description: {
-        story: 'Different color options for the required indicator.',
+      source: {
+        code: `<LabelPro required requiredColor="destructive">Destructive</LabelPro>
+<LabelPro required requiredColor="primary">Primary</LabelPro>
+<LabelPro required requiredColor="muted">Muted</LabelPro>
+<LabelPro required requiredColor="accent">Accent</LabelPro>`,
       },
-    },
-  },
+      description: {
+        story: 'Different color options for the required indicator: destructive, primary, muted, and accent.'
+      }
+    }
+  }
 };
 
 // Different gap sizes
@@ -179,11 +283,18 @@ export const GapVariants: Story = {
   ),
   parameters: {
     docs: {
-      description: {
-        story: 'Different spacing options between label text and required indicator.',
+      source: {
+        code: `<LabelPro required gap="none">No Gap</LabelPro>
+<LabelPro required gap="xs">Extra Small Gap</LabelPro>
+<LabelPro required gap="sm">Small Gap</LabelPro>
+<LabelPro required gap="md">Medium Gap</LabelPro>
+<LabelPro required gap="lg">Large Gap</LabelPro>`,
       },
-    },
-  },
+      description: {
+        story: 'Different spacing options between label text and required indicator.'
+      }
+    }
+  }
 };
 
 // With error state
@@ -195,15 +306,18 @@ export const WithError: Story = {
   },
   parameters: {
     docs: {
-      description: {
-        story: 'Label with error state displaying an error message.',
+      source: {
+        code: `<LabelPro required error="This field is required">Phone Number</LabelPro>`,
       },
-    },
-  },
+      description: {
+        story: 'Label with error state displaying an error message below the label.'
+      }
+    }
+  }
 };
 
-// Complex example with all features
-export const ComplexExample: Story = {
+// Advanced example with all features
+export const AdvancedExample: Story = {
   args: {
     children: 'Confirm Password',
     required: true,
@@ -215,43 +329,55 @@ export const ComplexExample: Story = {
   },
   parameters: {
     docs: {
-      description: {
-        story: 'Example showcasing multiple features: custom count, position, color, gap, and error state.',
+      source: {
+        code: `<LabelPro 
+  required 
+  requiredCount={2} 
+  requiredPosition="start" 
+  requiredColor="primary" 
+  gap="md" 
+  error="Passwords do not match"
+>
+  Confirm Password
+</LabelPro>`,
       },
-    },
-  },
+      description: {
+        story: 'Example showcasing multiple features: custom count, position, color, gap, and error state.'
+      }
+    }
+  }
 };
 
-// Form integration example
+// Form integration example - Real-world usage
 export const FormIntegration: Story = {
   render: () => (
     <div className="space-y-6 max-w-md">
       <div className="space-y-2">
         <LabelPro htmlFor="email" required>Email Address</LabelPro>
-        <input 
-          id="email" 
-          type="email" 
-          className="w-full px-3 py-2 border border-input rounded-md" 
+        <input
+          id="email"
+          type="email"
+          className="w-full px-3 py-2 border border-input rounded-md"
           placeholder="Enter your email"
         />
       </div>
-      
+
       <div className="space-y-2">
         <LabelPro htmlFor="password" required requiredCount={2} requiredColor="primary">Password</LabelPro>
-        <input 
-          id="password" 
-          type="password" 
-          className="w-full px-3 py-2 border border-input rounded-md" 
+        <input
+          id="password"
+          type="password"
+          className="w-full px-3 py-2 border border-input rounded-md"
           placeholder="Enter your password"
         />
       </div>
-      
+
       <div className="space-y-2">
         <LabelPro htmlFor="phone" required error="Invalid phone number format">Phone Number</LabelPro>
-        <input 
-          id="phone" 
-          type="tel" 
-          className="w-full px-3 py-2 border border-destructive rounded-md" 
+        <input
+          id="phone"
+          type="tel"
+          className="w-full px-3 py-2 border border-destructive rounded-md"
           placeholder="Enter your phone"
         />
       </div>
@@ -259,9 +385,29 @@ export const FormIntegration: Story = {
   ),
   parameters: {
     docs: {
-      description: {
-        story: 'Real-world form integration example with various label configurations.',
+      source: {
+        code: `<div className="space-y-2">
+  <LabelPro htmlFor="email" required>Email Address</LabelPro>
+  <input id="email" type="email" placeholder="..." />
+</div>
+
+<div className="space-y-2">
+  <LabelPro htmlFor="password" required requiredCount={2} requiredColor="primary">
+    Password
+  </LabelPro>
+  <input id="password" type="password" placeholder="..." />
+</div>
+
+<div className="space-y-2">
+  <LabelPro htmlFor="phone" required error="Invalid phone number format">
+    Phone Number
+  </LabelPro>
+  <input id="phone" type="tel" placeholder="..." />
+</div>`,
       },
-    },
-  },
+      description: {
+        story: 'Real-world form integration example with various label configurations and input field combinations.'
+      }
+    }
+  }
 };

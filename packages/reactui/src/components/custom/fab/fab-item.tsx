@@ -137,7 +137,7 @@ export const FABItem = React.forwardRef<HTMLButtonElement, FABItemProps>(
       "disabled:pointer-events-none disabled:opacity-50",
       sizeClasses[size],
       shapeClasses[shape],
-      variant ? variantClasses[variant] : "bg-background border border-border text-primary hover:bg-primary/90 hover:text-primary-foreground dark:text-primary-foreground",
+      variant ? variantClasses[variant] : "bg-background dark:bg-background hover:bg-accent dark:hover:bg-accent border border-border dark:border-border text-primary hover:text-primary/70",
       className
     )
 
@@ -155,6 +155,8 @@ export const FABItem = React.forwardRef<HTMLButtonElement, FABItemProps>(
         <div className="overflow-visible">
           <Button
             asChild
+            size="icon"
+            variant="outline"
             className={baseClasses}
             role="menuitem"
             aria-label={label}
@@ -180,6 +182,8 @@ export const FABItem = React.forwardRef<HTMLButtonElement, FABItemProps>(
         <Button
           ref={ref}
           type="button"
+          size="icon"
+          variant="outline"
           onClick={handleClick}
           onKeyDown={handleKeyDown}
           disabled={disabled}

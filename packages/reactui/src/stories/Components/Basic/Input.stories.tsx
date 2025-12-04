@@ -412,22 +412,6 @@ export const Sizes: Story = {
             Height: 40px • Padding: 16px • Font: 16px
           </p>
         </div>
-
-        <div className="space-y-3 pt-4 border-t border-border">
-          <p className="text-sm font-medium">Usage Example</p>
-          <div className="rounded-md bg-muted/50 p-4">
-            <code className="text-xs font-mono block space-y-1">
-              <div className="text-muted-foreground">{'// Import the Input component'}</div>
-              <div>{'import { Input } from "@/components/ui/Input";'}</div>
-              <div className="h-2"></div>
-              <div className="text-muted-foreground">{'// Use with className for custom sizes'}</div>
-              <div>{'<Input className="h-7 px-2 py-1 text-xs" placeholder="Extra small" />'}</div>
-              <div>{'<Input className="h-8 px-3 py-1.5 text-sm" placeholder="Small" />'}</div>
-              <div>{'<Input placeholder="Medium (default)" />'}</div>
-              <div>{'<Input className="h-10 px-4 py-2 text-base" placeholder="Large" />'}</div>
-            </code>
-          </div>
-        </div>
       </div>
     </div>
   ),
@@ -880,6 +864,201 @@ export const FileInput: Story = {
       description: {
         story:
           "File input variants with different accept types and multiple file selection. Spacing increases from 4 (16px) to 8 (32px) on larger screens for better visual separation.",
+      },
+    },
+  },
+};
+
+export const FileInputWithBrowseButton: Story = {
+  render: () => {
+    const [fileName1, setFileName1] = React.useState("");
+    const [fileName2, setFileName2] = React.useState("");
+    const [fileName3, setFileName3] = React.useState("");
+    const [fileName4, setFileName4] = React.useState("");
+    const [fileName5, setFileName5] = React.useState("");
+
+    const fileInputRef1 = React.useRef<HTMLInputElement>(null);
+    const fileInputRef2 = React.useRef<HTMLInputElement>(null);
+    const fileInputRef3 = React.useRef<HTMLInputElement>(null);
+    const fileInputRef4 = React.useRef<HTMLInputElement>(null);
+    const fileInputRef5 = React.useRef<HTMLInputElement>(null);
+
+    const handleFileChange = (
+      e: React.ChangeEvent<HTMLInputElement>,
+      setFileName: React.Dispatch<React.SetStateAction<string>>
+    ) => {
+      const file = e.target.files?.[0];
+      if (file) {
+        setFileName(file.name);
+      }
+    };
+
+    return (
+      <div className="w-full max-w-96 space-y-4">
+        <div className="space-y-4 px-4">
+          <div className="space-y-2">
+            <Label className="text-sm">Extra Small (XS)</Label>
+            <div className="relative">
+              <Input
+                type="text"
+                value={fileName1}
+                placeholder="Select File"
+                readOnly
+                className="h-7 px-2 py-1 text-xs pr-24 cursor-pointer"
+                onClick={() => fileInputRef1.current?.click()}
+              />
+              <Button
+                type="button"
+                className="absolute right-1 top-1/2 -translate-y-1/2 h-[calc(100%-0.25rem)] px-2 text-xs font-medium rounded-md py-0.5"
+                onClick={() => fileInputRef1.current?.click()}
+                variant="secondary"
+                size="sm"
+              >
+                Browse File
+              </Button>
+              <Input
+                ref={fileInputRef1}
+                type="file"
+                className="hidden"
+                onChange={(e) => handleFileChange(e, setFileName1)}
+              />
+            </div>
+          </div>
+
+          <div className="space-y-2">
+            <Label className="text-sm">Small (SM)</Label>
+            <div className="relative">
+              <Input
+                type="text"
+                value={fileName2}
+                placeholder="Select File"
+                readOnly
+                className="h-8 px-3 py-1.5 text-sm pr-28 cursor-pointer"
+                onClick={() => fileInputRef2.current?.click()}
+              />
+              <Button
+                type="button"
+                className="absolute right-1 top-1/2 -translate-y-1/2 h-[calc(100%-0.25rem)] px-3 text-sm font-medium rounded-md py-0.5"
+                onClick={() => fileInputRef2.current?.click()}
+                variant="secondary"
+                size="sm"
+              >
+                Browse File
+              </Button>
+              <Input
+                ref={fileInputRef2}
+                type="file"
+                className="hidden"
+                onChange={(e) => handleFileChange(e, setFileName2)}
+              />
+            </div>
+          </div>
+
+          <div className="space-y-2">
+            <Label className="text-sm">Medium (MD) - Default</Label>
+            <div className="relative">
+              <Input
+                type="text"
+                value={fileName3}
+                placeholder="Select File"
+                readOnly
+                className="pr-32 cursor-pointer py-2"
+                onClick={() => fileInputRef3.current?.click()}
+              />
+              <Button
+                type="button"
+                className="absolute right-1 top-1/2 -translate-y-1/2 h-[calc(100%-0.25rem)] text-sm font-medium rounded-md py-1 px-2"
+                onClick={() => fileInputRef3.current?.click()}
+                variant="secondary"
+                size="sm"
+              >
+                Browse File
+              </Button>
+              <Input
+                ref={fileInputRef3}
+                type="file"
+                className="hidden"
+                onChange={(e) => handleFileChange(e, setFileName3)}
+              />
+            </div>
+          </div>
+
+          <div className="space-y-2">
+            <Label className="text-sm">Large (LG)</Label>
+            <div className="relative">
+              <Input
+                type="text"
+                value={fileName4}
+                placeholder="Select File"
+                readOnly
+                className="h-10 px-4 py-2 text-base pr-32 cursor-pointer"
+                onClick={() => fileInputRef4.current?.click()}
+              />
+               <Button
+                type="button"
+                className="absolute right-1 top-1/2 -translate-y-1/2 h-[calc(100%-0.25rem)] text-sm font-medium rounded-md py-1 px-2"
+                onClick={() => fileInputRef3.current?.click()}
+                variant="secondary"
+                size="sm"
+              >
+                Browse File
+              </Button>
+              <Input
+                ref={fileInputRef4}
+                type="file"
+                className="hidden"
+                onChange={(e) => handleFileChange(e, setFileName4)}
+              />
+            </div>
+          </div>
+
+          <div className="space-y-2">
+            <Label className="text-sm">With Custom Text & Multiple Files</Label>
+            <div className="relative">
+              <Input
+                type="text"
+                value={fileName5}
+                placeholder="Type here"
+                readOnly
+                className="pr-32 cursor-pointer bg-muted/30"
+                onClick={() => fileInputRef5.current?.click()}
+              />
+              <Button
+                type="button"
+                className="absolute right-1 top-1/2 -translate-y-1/2 h-[calc(100%-0.25rem)] text-sm font-medium rounded-md py-1 px-2"
+                onClick={() => fileInputRef3.current?.click()}
+                variant="secondary"
+                size="sm"
+              >
+                Browse File
+              </Button>
+              <Input
+                ref={fileInputRef5}
+                type="file"
+                multiple
+                accept="image/*"
+                className="hidden"
+                onChange={(e) => {
+                  const files = e.target.files;
+                  if (files && files.length > 0) {
+                    const fileNames = Array.from(files)
+                      .map((f) => f.name)
+                      .join(", ");
+                    setFileName5(fileNames);
+                  }
+                }}
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "Custom file input with a 'Browse File' button integrated inside the input field, matching the Figma design. The button is positioned absolutely within the input container with proper spacing and adapts to all input sizes (XS, SM, MD, LG). The button uses subtle styling with hover effects and the input shows the selected file name. Both the input field and button are clickable to open the file browser. Supports single and multiple file selection.",
       },
     },
   },
