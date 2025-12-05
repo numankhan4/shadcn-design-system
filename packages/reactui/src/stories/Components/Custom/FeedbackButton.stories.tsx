@@ -184,7 +184,7 @@ const FeedbackRating: React.FC<{
             editable={editable}
             size="md"
             mode="sentiment"
-            shapeClassFilled="text-primary dark:text-white fill-accent"
+            shapeClassFilled="text-primary dark:text-accent fill-accent"
             shapeClassEmpty="text-muted-foreground"
             onChange={onChange}
             isShapedItem
