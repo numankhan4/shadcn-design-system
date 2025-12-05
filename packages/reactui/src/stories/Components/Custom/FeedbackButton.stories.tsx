@@ -66,7 +66,7 @@ export const FeedbackWidgetOne: Story = {
                                     className="flex gap-5"
                                     value={rating ?? 0}
                                     editable
-                                    size="lg"
+                                    size="md"
                                     mode="sentiment"
                                     shapeClassFilled="text-primary dark:text-white fill-accent"
                                     shapeClassEmpty="text-muted-foreground"
@@ -133,7 +133,7 @@ const FeedbackWidgetOne: React.FC = () => {
                                 className="flex gap-5"
                                 value={rating ?? 0}
                                 editable
-                                size="lg"
+                                size="md"
                                 mode="sentiment"
                                 shapeClassFilled="text-primary dark:text-white fill-accent"
                                 shapeClassEmpty="text-muted-foreground"
@@ -182,9 +182,9 @@ const FeedbackRating: React.FC<{
             className={className}
             value={value}
             editable={editable}
-            size="lg"
+            size="md"
             mode="sentiment"
-            shapeClassFilled="text-primary dark:text-white fill-accent"
+            shapeClassFilled="text-primary dark:text-accent fill-accent"
             shapeClassEmpty="text-muted-foreground"
             onChange={onChange}
             isShapedItem
@@ -336,7 +336,7 @@ const FeedbackRating: React.FC<{
         className={className}
         value={value}
         editable={editable}
-        size="lg"
+        size="md"
         mode="sentiment"
         shapeClassFilled="text-primary dark:text-white fill-accent"
         shapeClassEmpty="text-muted-foreground"
