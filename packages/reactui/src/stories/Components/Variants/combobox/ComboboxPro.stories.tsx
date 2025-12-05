@@ -1,6 +1,7 @@
 import * as React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { ComboboxPro, ComboboxProItem } from '../../../../components/variants/combobox/combobox-pro';
+import { ComboboxPro, type ComboboxProOption, type ComboboxProGroup } from '../../../../components/variants/combobox/combobox-pro';
+import { User, Mail, Phone, MapPin, Building2, Code, Database, Cloud } from '@c4/shad-icons';
 
 const meta: Meta<typeof ComboboxPro> = {
   title: 'Variants/ComboboxPro',
@@ -9,53 +10,13 @@ const meta: Meta<typeof ComboboxPro> = {
     layout: 'centered',
     docs: {
       description: {
-        component: 'Enhanced combobox with avatar support and multi-select functionality. Supports single-select with avatars and multi-select with checkboxes.',
+        component: 'Advanced multi-select combobox with animations, grouping, search, and responsive design. Perfect for forms and complex selection scenarios.',
       },
-    },
-  },
-  argTypes: {
-    mode: {
-      control: 'radio',
-      options: ['single', 'multi'],
-      description: 'Selection mode',
-    },
-    withAvatar: {
-      control: 'boolean',
-      description: 'Show avatars/icons in items',
-    },
-    size: {
-      control: 'select',
-      options: ['sm', 'md', 'lg'],
-      description: 'Size variant',
-    },
-    placeholder: {
-      control: 'text',
-      description: 'Trigger placeholder text',
-    },
-    searchPlaceholder: {
-      control: 'text',
-      description: 'Search input placeholder',
-    },
-    emptyText: {
-      control: 'text',
-      description: 'Text shown when no results',
-    },
-    maxSelected: {
-      control: 'number',
-      description: 'Maximum items that can be selected (multi-select only)',
-    },
-    showSelectedCount: {
-      control: 'boolean',
-      description: 'Show count of selected items',
-    },
-    disabled: {
-      control: 'boolean',
-      description: 'Disable the combobox',
     },
   },
   decorators: [
     (Story) => (
-      <div style={{ padding: '2rem', minWidth: '400px' }}>
+      <div>
         <Story />
       </div>
     ),
@@ -66,337 +27,360 @@ export default meta;
 type Story = StoryObj<typeof ComboboxPro>;
 
 // Sample data
-const frameworks: ComboboxProItem[] = [
-  { value: 'next', label: 'Next.js', avatar: 'https://ui.shadcn.com/avatars/01.png' },
-  { value: 'react', label: 'React', avatar: 'https://ui.shadcn.com/avatars/02.png' },
-  { value: 'vue', label: 'Vue.js', avatar: 'https://ui.shadcn.com/avatars/03.png' },
-  { value: 'nuxt', label: 'Nuxt.js', avatar: 'https://ui.shadcn.com/avatars/04.png' },
-  { value: 'angular', label: 'Angular', avatar: 'https://ui.shadcn.com/avatars/05.png' },
+const frameworks: ComboboxProOption[] = [
+  { value: 'next', label: 'Next.js', icon: Code },
+  { value: 'react', label: 'React', icon: Code },
+  { value: 'vue', label: 'Vue.js', icon: Code },
+  { value: 'angular', label: 'Angular', icon: Code },
+  { value: 'svelte', label: 'Svelte', icon: Code },
 ];
 
-const users: ComboboxProItem[] = [
-  { value: 'shadcn', label: 'shadcn', description: 'Design Engineer', avatar: 'https://ui.shadcn.com/avatars/01.png' },
-  { value: 'leerob', label: 'leerob', description: 'VP of Product', avatar: 'https://ui.shadcn.com/avatars/02.png' },
-  { value: 'evilrabbit', label: 'evilrabbit', description: 'Software Engineer', avatar: 'https://ui.shadcn.com/avatars/03.png' },
-  { value: 'john', label: 'John Doe', description: 'Product Manager', avatar: 'https://ui.shadcn.com/avatars/04.png' },
-  { value: 'jane', label: 'Jane Smith', description: 'UX Designer', avatar: 'https://ui.shadcn.com/avatars/05.png' },
+const teamMembers: ComboboxProOption[] = [
+  { value: 'john', label: 'John Doe', icon: User },
+  { value: 'jane', label: 'Jane Smith', icon: User },
+  { value: 'bob', label: 'Bob Johnson', icon: User },
+  { value: 'alice', label: 'Alice Williams', icon: User },
+  { value: 'charlie', label: 'Charlie Brown', icon: User },
+  { value: 'diana', label: 'Diana Prince', icon: User },
 ];
 
-const languages: ComboboxProItem[] = [
-  { value: 'javascript', label: 'JavaScript', group: 'Web' },
-  { value: 'typescript', label: 'TypeScript', group: 'Web' },
-  { value: 'python', label: 'Python', group: 'Backend' },
-  { value: 'java', label: 'Java', group: 'Backend' },
-  { value: 'go', label: 'Go', group: 'Backend' },
-  { value: 'rust', label: 'Rust', group: 'Systems' },
-  { value: 'cpp', label: 'C++', group: 'Systems' },
+const teamWithAvatars: ComboboxProOption[] = [
+  { 
+    value: 'john', 
+    label: 'John Doe',
+    avatar: 'https://i.pravatar.cc/150?img=12'
+  },
+  { 
+    value: 'jane', 
+    label: 'Jane Smith',
+    avatar: 'https://i.pravatar.cc/150?img=5'
+  },
+  { 
+    value: 'bob', 
+    label: 'Bob Johnson',
+    avatar: 'https://i.pravatar.cc/150?img=33'
+  },
+  { 
+    value: 'alice', 
+    label: 'Alice Williams',
+    avatar: 'https://i.pravatar.cc/150?img=9'
+  },
+  { 
+    value: 'charlie', 
+    label: 'Charlie Brown',
+    avatar: 'https://i.pravatar.cc/150?img=68'
+  },
+  { 
+    value: 'diana', 
+    label: 'Diana Prince',
+    avatar: 'https://i.pravatar.cc/150?img=47'
+  },
+];
+
+const technologies: ComboboxProGroup[] = [
+  {
+    heading: 'Frontend',
+    options: [
+      { value: 'react', label: 'React', icon: Code },
+      { value: 'vue', label: 'Vue.js', icon: Code },
+      { value: 'angular', label: 'Angular', icon: Code },
+    ],
+  },
+  {
+    heading: 'Backend',
+    options: [
+      { value: 'node', label: 'Node.js', icon: Database },
+      { value: 'python', label: 'Python', icon: Database },
+      { value: 'java', label: 'Java', icon: Database },
+    ],
+  },
+  {
+    heading: 'Cloud',
+    options: [
+      { value: 'aws', label: 'AWS', icon: Cloud },
+      { value: 'azure', label: 'Azure', icon: Cloud },
+      { value: 'gcp', label: 'Google Cloud', icon: Cloud },
+    ],
+  },
+];
+
+const styledOptions: ComboboxProOption[] = [
+  { 
+    value: 'error', 
+    label: 'Error State', 
+    icon: Mail,
+    style: { badgeColor: '#ef4444', iconColor: '#fff' }
+  },
+  { 
+    value: 'success', 
+    label: 'Success State', 
+    icon: Phone,
+    style: { badgeColor: '#10b981', iconColor: '#fff' }
+  },
+  { 
+    value: 'warning', 
+    label: 'Warning State', 
+    icon: MapPin,
+    style: { badgeColor: '#f59e0b', iconColor: '#fff' }
+  },
+  { 
+    value: 'gradient', 
+    label: 'Gradient Badge', 
+    icon: Building2,
+    style: { gradient: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)' }
+  },
 ];
 
 /**
- * Default single-select combobox without avatars
+ * Basic multi-select with default settings
  */
 export const Default: Story = {
-  render: (args) => {
-    const [value, setValue] = React.useState<string>('');
+  render: () => {
+    const [value, setValue] = React.useState<string[]>(['john', 'jane']);
     
     return (
       <ComboboxPro
-        {...args}
-        value={value}
-        onValueChange={(newValue) => {
-          console.log('Value changed:', newValue);
-          setValue(newValue as string);
-        }}
+        options={teamMembers}
+        onValueChange={setValue}
+        placeholder="Select team members..."
+        defaultValue={['john', 'jane']}
+        variant="secondary"
       />
     );
   },
-  args: {
-    items: languages,
-    placeholder: 'Select language...',
-    searchPlaceholder: 'Search languages...',
-    emptyText: 'No language found.',
-  },
 };
-
-/**
- * Single-select combobox with avatar images
- */
-export const WithAvatar: Story = {
-  render: (args) => {
-    const [value, setValue] = React.useState<string>('');
-    
-    return (
-      <ComboboxPro
-        {...args}
-        value={value}
-        onValueChange={(newValue) => setValue(newValue as string)}
-      />
-    );
-  },
-  args: {
-    items: frameworks,
-    withAvatar: true,
-    placeholder: 'Select framework...',
-    searchPlaceholder: 'Search frameworks...',
-    emptyText: 'No framework found.',
-  },
-};
-
-/**
- * Single-select combobox with avatars and descriptions
- */
-export const WithAvatarAndDescription: Story = {
-  render: (args) => {
-    const [value, setValue] = React.useState<string>('');
-    
-    return (
-      <ComboboxPro
-        {...args}
-        value={value}
-        onValueChange={(newValue) => setValue(newValue as string)}
-      />
-    );
-  },
-  args: {
-    items: users,
-    withAvatar: true,
-    placeholder: 'Select user...',
-    searchPlaceholder: 'Search users...',
-    emptyText: 'No user found.',
-  },
-};
-
-/**
- * Multi-select combobox with checkboxes
- */
-export const MultiSelect: Story = {
-  render: (args) => {
-    const [value, setValue] = React.useState<string[]>([]);
-    
-    return (
-      <ComboboxPro
-        {...args}
-        value={value}
-        onValueChange={(newValue) => {
-          console.log('Multi-select changed:', newValue);
-          setValue(newValue as string[]);
-        }}
-      />
-    );
-  },
-  args: {
-    items: languages,
-    mode: 'multi',
-    placeholder: 'Select languages...',
-    searchPlaceholder: 'Search languages...',
-    emptyText: 'No language found.',
-    showSelectedCount: true,
-  },
-};
-
-/**
- * Multi-select with avatars
- */
-export const MultiSelectWithAvatar: Story = {
-  render: (args) => {
-    const [value, setValue] = React.useState<string[]>([]);
-    
-    return (
-      <ComboboxPro
-        {...args}
-        value={value}
-        onValueChange={(newValue) => setValue(newValue as string[])}
-      />
-    );
-  },
-  args: {
-    items: frameworks,
-    mode: 'multi',
-    withAvatar: true,
-    placeholder: 'Select frameworks...',
-    searchPlaceholder: 'Search frameworks...',
-    emptyText: 'No framework found.',
-    showSelectedCount: true,
-  },
-};
-
-/**
- * Multi-select with maximum selection limit
- */
-export const MaxSelection: Story = {
-  render: (args) => {
-    const [value, setValue] = React.useState<string[]>([]);
-    
-    return (
-      <ComboboxPro
-        {...args}
-        value={value}
-        onValueChange={(newValue) => setValue(newValue as string[])}
-      />
-    );
-  },
-  args: {
-    items: frameworks,
-    mode: 'multi',
-    withAvatar: true,
-    maxSelected: 3,
-    placeholder: 'Select up to 3 frameworks...',
-    searchPlaceholder: 'Search frameworks...',
-    emptyText: 'No framework found.',
-    showSelectedCount: true,
-  },
-};
-
-/**
- * Grouped items with categories
- */
-export const WithGroups: Story = {
-  render: (args) => {
-    const [value, setValue] = React.useState<string>('');
-    
-    return (
-      <ComboboxPro
-        {...args}
-        value={value}
-        onValueChange={(newValue) => setValue(newValue as string)}
-      />
-    );
-  },
-  args: {
-    items: languages,
-    placeholder: 'Select language...',
-    searchPlaceholder: 'Search languages...',
-    emptyText: 'No language found.',
-  },
-};
-
-/**
- * Small size variant
- */
-export const SmallSize: Story = {
-  render: (args) => {
-    const [value, setValue] = React.useState<string>('');
-    
-    return (
-      <ComboboxPro
-        {...args}
-        value={value}
-        onValueChange={(newValue) => setValue(newValue as string)}
-      />
-    );
-  },
-  args: {
-    items: frameworks,
-    withAvatar: true,
-    size: 'sm',
-    placeholder: 'Select framework...',
-    searchPlaceholder: 'Search...',
-  },
-};
-
-/**
- * Large size variant
- */
-export const LargeSize: Story = {
-  render: (args) => {
-    const [value, setValue] = React.useState<string>('');
-    
-    return (
-      <ComboboxPro
-        {...args}
-        value={value}
-        onValueChange={(newValue) => setValue(newValue as string)}
-      />
-    );
-  },
-  args: {
-    items: frameworks,
-    withAvatar: true,
-    size: 'lg',
-    placeholder: 'Select framework...',
-    searchPlaceholder: 'Search...',
-  },
-};
-
-/**
- * All size variants comparison
- */
-export const AllSizes: Story = {
-  render: () => (
-    <div className="flex flex-col gap-4">
-      <ComboboxPro
-        items={frameworks}
-        withAvatar
-        size="sm"
-        placeholder="Small"
-        searchPlaceholder="Search..."
-      />
-      <ComboboxPro
-        items={frameworks}
-        withAvatar
-        size="md"
-        placeholder="Medium (Default)"
-        searchPlaceholder="Search..."
-      />
-      <ComboboxPro
-        items={frameworks}
-        withAvatar
-        size="lg"
-        placeholder="Large"
-        searchPlaceholder="Search..."
-      />
-    </div>
-  ),
-};
-
 /**
  * Disabled state
  */
 export const Disabled: Story = {
-  render: (args) => {
-    const [value, setValue] = React.useState<string>('');
+  render: () => {
+    const [value, setValue] = React.useState<string[]>(['react', 'vue']);
     
     return (
       <ComboboxPro
-        {...args}
-        value={value}
-        onValueChange={(newValue) => setValue(newValue as string)}
+        options={frameworks}
+        onValueChange={setValue}
+        placeholder="Disabled..."
+        defaultValue={['react', 'vue']}
+        disabled
+        variant="secondary"
       />
     );
   },
-  args: {
-    items: frameworks,
-    withAvatar: true,
-    disabled: true,
-    placeholder: 'Select framework...',
+};
+/**
+ * With avatars for user selection
+ */
+export const WithAvatars: Story = {
+  render: () => {
+    const [value, setValue] = React.useState<string[]>(['john', 'jane', 'alice']);
+    
+    return (
+      <ComboboxPro
+        options={teamWithAvatars}
+        onValueChange={setValue}
+        placeholder="Select team members..."
+        defaultValue={['john', 'jane', 'alice']}
+        variant="secondary"
+      />
+    );
   },
 };
 
 /**
- * With error state
+ * Organized options in groups
  */
-export const WithError: Story = {
-  args: {
-    items: frameworks,
-    withAvatar: true,
-    placeholder: 'Select framework...',
-    error: 'Please select a framework',
+export const WithGroups: Story = {
+  render: () => {
+    const [value, setValue] = React.useState<string[]>([]);
+    
+    return (
+      <ComboboxPro
+        options={technologies}
+        onValueChange={setValue}
+        placeholder="Select technologies..."
+      />
+    );
   },
 };
 
 /**
- * Create new item option
+ * Custom badge colors and gradients
  */
-export const WithCreateNew: Story = {
-  args: {
-    items: users,
-    withAvatar: true,
-    placeholder: 'Select or create user...',
-    searchPlaceholder: 'Search users...',
-    emptyText: 'No user found.',
-    allowCreate: true,
-    onCreateNew: (value: string) => {
-      alert(`Create new user: ${value}`);
-    },
+export const CustomStyling: Story = {
+  render: () => {
+    const [value, setValue] = React.useState<string[]>(['success', 'gradient']);
+    
+    return (
+      <ComboboxPro
+        options={styledOptions}
+        onValueChange={setValue}
+        placeholder="Select status..."
+        defaultValue={['success', 'gradient']}
+        maxCount={3}
+      />
+    );
+  },
+};
+
+/**
+ * With bounce animation on badges
+ */
+export const WithAnimations: Story = {
+  render: () => {
+    const [value, setValue] = React.useState<string[]>(['react', 'vue']);
+    
+    return (
+      <ComboboxPro
+        options={frameworks}
+        onValueChange={setValue}
+        placeholder="Select with animations..."
+        defaultValue={['react', 'vue']}
+        animation={0.3}
+        animationConfig={{
+          badgeAnimation: 'bounce',
+          popoverAnimation: 'scale',
+          duration: 0.3,
+        }}
+        variant="secondary"
+      />
+    );
+  },
+};
+
+/**
+ * Limit maximum displayed badges
+ */
+export const MaxCount: Story = {
+  render: () => {
+    const [value, setValue] = React.useState<string[]>(['john', 'jane', 'bob', 'alice']);
+    
+    return (
+      <ComboboxPro
+        options={teamMembers}
+        onValueChange={setValue}
+        placeholder="Max 2 badges shown..."
+        defaultValue={['john', 'jane', 'bob', 'alice']}
+        maxCount={2}
+        variant="secondary"
+      />
+    );
+  },
+};
+
+/**
+ * Responsive behavior for different screen sizes
+ */
+export const ResponsiveMode: Story = {
+  render: () => {
+    const [value, setValue] = React.useState<string[]>(['react', 'vue', 'angular']);
+    
+    return (
+      <ComboboxPro
+        options={frameworks}
+        onValueChange={setValue}
+        placeholder="Responsive design..."
+        defaultValue={['react', 'vue', 'angular']}
+        responsive={{
+          mobile: { maxCount: 1, compactMode: true },
+          tablet: { maxCount: 2, compactMode: false },
+          desktop: { maxCount: 4, compactMode: false },
+        }}
+        variant="secondary"
+      />
+    );
+  },
+};
+
+
+/**
+ * Single line with horizontal scroll
+ */
+export const SingleLine: Story = {
+  render: () => {
+    const [value, setValue] = React.useState<string[]>(['john', 'jane', 'bob', 'alice', 'charlie']);
+    
+    return (
+      <ComboboxPro
+        options={teamMembers}
+        onValueChange={setValue}
+        placeholder="Single line scroll..."
+        defaultValue={['john', 'jane', 'bob', 'alice', 'charlie']}
+        singleLine
+        variant="secondary"
+      />
+    );
+  },
+};
+
+/**
+ * Auto-close popover after selection
+ */
+export const CloseOnSelect: Story = {
+  render: () => {
+    const [value, setValue] = React.useState<string[]>([]);
+    
+    return (
+      <ComboboxPro
+        options={frameworks}
+        onValueChange={setValue}
+        placeholder="Closes after each selection..."
+        closeOnSelect
+        variant="secondary"
+      />
+    );
+  },
+};
+
+/**
+ * Different style variants
+ */
+export const Variants: Story = {
+  render: () => {
+    const variants = ['default', 'secondary', 'destructive', 'inverted'] as const;
+    
+    return (
+      <div className="space-y-4">
+        {variants.map((variant) => {
+          const [value, setValue] = React.useState<string[]>(['react', 'vue']);
+          
+          return (
+            <div key={variant} className="space-y-2">
+              <label className="text-sm font-medium capitalize">{variant}</label>
+              <ComboboxPro
+                options={frameworks}
+                onValueChange={setValue}
+                placeholder={`${variant} variant`}
+                defaultValue={['react', 'vue']}
+                variant={variant}
+              />
+            </div>
+          );
+        })}
+      </div>
+    );
+  },
+};
+/**
+ * With custom empty indicator
+ */
+export const CustomEmptyState: Story = {
+  render: () => {
+    const [value, setValue] = React.useState<string[]>([]);
+    
+    return (
+      <ComboboxPro
+        options={frameworks}
+        onValueChange={setValue}
+        placeholder="Search for options..."
+        emptyIndicator={
+          <div className="py-6 text-center text-sm text-muted-foreground">
+            <p>😕 No results found</p>
+            <p className="text-xs mt-1">Try a different search term</p>
+          </div>
+        }
+        variant="secondary"
+      />
+    );
   },
 };
