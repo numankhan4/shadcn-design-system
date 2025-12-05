@@ -139,7 +139,7 @@ export const Spacing: Story = {
  */
 export const Orientation: Story = {
   render: () => (
-    <div className="flex justify-center">
+    <div className="py-4">
       <Carousel
         opts={{
           align: "start",
@@ -147,12 +147,12 @@ export const Orientation: Story = {
         orientation="vertical"
         className="w-full max-w-xs"
       >
-        <CarouselContent className="-mt-1 h-[450px]">
+        <CarouselContent className="-mt-1 h-[200px]">
           {Array.from({ length: 5 }).map((_, index) => (
-            <CarouselItem key={index} className="pt-1">
+            <CarouselItem key={index} className="pt-1 md:basis-1/2">
               <div className="p-1">
                 <Card>
-                  <CardContent className="flex h-24 w-28 items-center justify-center p-6">
+                  <CardContent className="flex items-center justify-center p-6 px-6">
                     <span className="text-3xl font-semibold">{index + 1}</span>
                   </CardContent>
                 </Card>
@@ -160,10 +160,8 @@ export const Orientation: Story = {
             </CarouselItem>
           ))}
         </CarouselContent>
-        <div className="flex justify-center gap-2 pt-4">
-          <CarouselPrevious />
-          <CarouselNext />
-        </div>
+        <CarouselPrevious />
+        <CarouselNext />
       </Carousel>
     </div>
   ),
