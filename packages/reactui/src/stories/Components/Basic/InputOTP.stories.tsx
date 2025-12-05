@@ -13,8 +13,9 @@ import {
 import { z } from "zod"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Button } from '../../../components/ui/Button';
-import { useId } from 'react';
+import { useId, useEffect, useState } from 'react';
 import { Label } from '../../../components/ui/label'
+import { DotIcon } from 'lucide-react'
 
 import {
   Form,
@@ -308,7 +309,6 @@ export const OTPForm: Story = {
 
 
 export const InputOTPResend: Story = {
-
   render: (_args: InputOTPStoryArgs) => {
     const id = useId()
     return (
@@ -330,5 +330,175 @@ export const InputOTPResend: Story = {
       </p>
     </div>
     );
+  },
+};
+
+export const InputOTPWithResendTimer: Story = {
+  render: (_args: InputOTPStoryArgs) => {
+    const [timeLeft, setTimeLeft] = useState(30)
+    const id = useId()
+
+    useEffect(() => {
+      if (timeLeft > 0) {
+        const timer = setTimeout(() => {
+          setTimeLeft(prev => prev - 1)
+        }, 1000)
+
+        return () => clearTimeout(timer)
+      }
+    }, [timeLeft])
+
+    const formatTime = (seconds: number) => {
+      const mins = Math.floor(seconds / 60)
+      const secs = seconds % 60
+
+      return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`
+    }
+
+    const handleResend = () => {
+      setTimeLeft(60)
+    }
+
+    return (
+      <div className='space-y-3'>
+        <Label htmlFor={id}>Input OTP with resend timer</Label>
+        <InputOTP id={id} maxLength={4}>
+          <InputOTPGroup>
+            <InputOTPSlot index={0} />
+            <InputOTPSlot index={1} />
+            <InputOTPSlot index={2} />
+            <InputOTPSlot index={3} />
+          </InputOTPGroup>
+        </InputOTP>
+        <p className='text-muted-foreground text-xs'>
+          {timeLeft > 0 ? (
+            `Resend available in ${formatTime(timeLeft)}`
+          ) : (
+            <a
+              href='#'
+              onClick={e => {
+                e.preventDefault()
+                handleResend()
+              }}
+              className='hover:text-primary underline'
+            >
+              Resend code
+            </a>
+          )}
+        </p>
+      </div>
+    )
+  },
+};
+
+export const InputOTPOutlined: Story = {
+  render: (_args: InputOTPStoryArgs) => {
+    const id = useId()
+
+    return (
+      <div className='space-y-3'>
+        <Label htmlFor={id}>Input OTP outlined</Label>
+        <InputOTP id={id} maxLength={4}>
+          <InputOTPGroup className='gap-2 *:data-[slot=input-otp-slot]:rounded-md *:data-[slot=input-otp-slot]:border'>
+            <InputOTPSlot index={0} />
+            <InputOTPSlot index={1} />
+            <InputOTPSlot index={2} />
+            <InputOTPSlot index={3} />
+          </InputOTPGroup>
+        </InputOTP>
+      </div>
+    )
+  },
+};
+
+export const InputOTPFilled: Story = {
+  render: (_args: InputOTPStoryArgs) => {
+    const id = useId()
+
+    return (
+      <div className='space-y-3'>
+        <Label htmlFor={id}>Input OTP filled</Label>
+        <InputOTP id={id} maxLength={4}>
+          <InputOTPGroup className='*:data-[slot=input-otp-slot]:bg-muted gap-2 *:data-[slot=input-otp-slot]:rounded-md *:data-[slot=input-otp-slot]:border *:data-[slot=input-otp-slot]:border-transparent *:data-[slot=input-otp-slot]:shadow-none'>
+            <InputOTPSlot index={0} />
+            <InputOTPSlot index={1} />
+            <InputOTPSlot index={2} />
+            <InputOTPSlot index={3} />
+          </InputOTPGroup>
+        </InputOTP>
+      </div>
+    )
+  },
+};
+
+export const InputOTPMinimal: Story = {
+  render: (_args: InputOTPStoryArgs) => {
+    const id = useId()
+
+    return (
+      <div className='space-y-3'>
+        <Label htmlFor={id}>Input OTP minimal</Label>
+        <InputOTP id={id} maxLength={4}>
+          <InputOTPGroup className='gap-2 *:data-[active=true]:ring-0 *:data-[slot=input-otp-slot]:rounded-none *:data-[slot=input-otp-slot]:border-0 *:data-[slot=input-otp-slot]:border-b-2 *:data-[slot=input-otp-slot]:shadow-none *:dark:data-[slot=input-otp-slot]:bg-transparent'>
+            <InputOTPSlot index={0} />
+            <InputOTPSlot index={1} />
+            <InputOTPSlot index={2} />
+            <InputOTPSlot index={3} />
+          </InputOTPGroup>
+        </InputOTP>
+      </div>
+    )
+  },
+};
+
+export const InputOTPOutlinedGrouped: Story = {
+  render: (_args: InputOTPStoryArgs) => {
+    const id = useId()
+
+    return (
+      <div className='space-y-3'>
+        <Label htmlFor={id}>Input OTP Outline Grouped</Label>
+        <InputOTP id={id} maxLength={6}>
+          <InputOTPGroup className='gap-2 *:data-[slot=input-otp-slot]:rounded-md *:data-[slot=input-otp-slot]:border'>
+            <InputOTPSlot index={0} />
+            <InputOTPSlot index={1} />
+            <InputOTPSlot index={2} />
+          </InputOTPGroup>
+          <InputOTPSeparator />
+          <InputOTPGroup className='gap-2 *:data-[slot=input-otp-slot]:rounded-md *:data-[slot=input-otp-slot]:border'>
+            <InputOTPSlot index={3} />
+            <InputOTPSlot index={4} />
+            <InputOTPSlot index={5} />
+          </InputOTPGroup>
+        </InputOTP>
+      </div>
+    )
+  },
+};
+
+export const InputOTPCustomSeparator: Story = {
+  render: (_args: InputOTPStoryArgs) => {
+    const id = useId()
+
+    return (
+      <div className='space-y-3'>
+        <Label htmlFor={id}>Input OTP Custom Separator</Label>
+        <InputOTP id={id} maxLength={6}>
+          <InputOTPGroup>
+            <InputOTPSlot index={0} />
+            <InputOTPSlot index={1} />
+            <InputOTPSlot index={2} />
+          </InputOTPGroup>
+          <div role='separator' className='text-muted-foreground'>
+            <DotIcon />
+          </div>
+          <InputOTPGroup>
+            <InputOTPSlot index={3} />
+            <InputOTPSlot index={4} />
+            <InputOTPSlot index={5} />
+          </InputOTPGroup>
+        </InputOTP>
+      </div>
+    )
   },
 };
