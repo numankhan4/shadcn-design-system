@@ -3,95 +3,161 @@
 "@c4/reactui": minor
 ---
 
-feat(variants): add ComboboxPro with avatar and multi-select support
+feat(variants): add ComboboxPro with advanced multi-select features
 
 # ComboboxPro Component
 
-A comprehensive enhanced combobox component with advanced features for better user experience.
+A comprehensive multi-select combobox component with advanced features including animations, responsive design, and rich customization options.
 
 ## Features
 
-### Avatar Support
-- Display avatar images or icons with items
-- Automatic fallback to initials
-- Three size variants (sm: 24px, md: 32px, lg: 40px)
-- Support for image URLs and icon components
+### Multi-Select with Visual Feedback
+- Badge-based display of selected items
+- Configurable max count display (remaining items shown as "+N more")
+- Individual badge removal with X button
+- Clear all functionality
+- "Select All" option with visual checkbox
 
-### Multi-Select Mode
-- Checkbox-based multi-selection
-- Visual selected items display with chips/badges
-- "Select All" functionality
-- Selected count indicator
-- Maximum selection limit
-- Clear all button
+### Avatar & Icon Support
+- Display avatar images with selected items
+- Icon component support
+- Custom avatar/icon per option
+- Automatic fallback handling
+
+### Advanced Animations
+- Badge animations (bounce, pulse, wiggle, fade, slide)
+- Popover animations (scale, slide, fade, flip)
+- Option hover animations (highlight, scale, glow)
+- Configurable duration and delay
+- Toggle animation on/off with wand icon
 
 ### Search & Filter
 - Built-in search functionality
-- Async search support via onSearch prop
-- Real-time filtering
+- Real-time filtering across options
 - Custom empty state message
+- Searchable can be disabled
+- Screen reader announcements for search results
 
 ### Grouping
-- Organize items into categories
+- Organize options into categories
 - Visual group headers
 - Maintains groups during search
+- Group-based filtering
 
-### Create New Items
-- Allow users to create new items
-- Custom creation callback
-- "Create user" option in dropdown
-- Validation support
+### Responsive Design
+- Mobile-optimized popover (95vw width, proper touch scrolling)
+- Tablet and desktop configurations
+- Per-device maxCount, hideIcons, compactMode settings
+- Auto-adjusting layout (single-line or wrap)
+- Collision detection and padding for mobile
 
-### Size Variants
-- Small (sm): Compact for dense layouts
-- Medium (md): Default comfortable size
-- Large (lg): Prominent for important selections
+### Customization
+- Style variants (default, secondary, destructive, inverted)
+- Custom badge colors and gradients per option
+- Icon color customization
+- Auto-size or fixed-width modes
+- Min/max width constraints
+- Custom popover className
+
+### Advanced Features
+- Imperative ref methods (reset, getSelectedValues, setSelectedValues, clear, focus)
+- Duplicate option detection and auto-deduplication
+- Reset on defaultValue change (React Hook Form compatible)
+- Close on select option
+- Disabled state support
+- Modal popover option
 
 ### Accessibility
 - Full keyboard navigation (↑↓ arrows, Enter, Esc, Space)
-- Proper ARIA attributes (role, aria-selected, aria-checked)
-- Focus management and focus trap
-- Screen reader announcements
+- Comprehensive ARIA attributes (role, aria-selected, aria-multiselectable, aria-label)
+- Live region announcements (polite and assertive)
+- Screen reader support for selection changes
+- Focus management with visual indicators
+- Proper labeling and descriptions
 
 ## API Example
 
 ```tsx
-// Single-select with avatars
+// Basic multi-select
 <ComboboxPro
-  items={frameworks}
-  withAvatar
-  placeholder="Select framework..."
-  onValueChange={(value) => console.log(value)}
+  options={frameworks}
+  onValueChange={(values) => console.log(values)}
+  placeholder="Select frameworks..."
 />
 
-// Multi-select with max limit
+// With avatars and icons
 <ComboboxPro
-  items={languages}
-  mode="multi"
-  maxSelected={3}
-  showSelectedCount
-  placeholder="Select up to 3 languages..."
+  options={[
+    { 
+      value: 'react', 
+      label: 'React', 
+      avatar: 'https://example.com/react.png',
+      icon: ReactIcon 
+    },
+    // ...more options
+  ]}
   onValueChange={(values) => console.log(values)}
 />
 
-// With async search
+// Multi-select with animations
 <ComboboxPro
-  items={users}
-  withAvatar
-  onSearch={async (query) => {
-    const results = await fetchUsers(query);
-    return results;
+  options={languages}
+  onValueChange={(values) => console.log(values)}
+  animation={0.5}
+  animationConfig={{
+    badgeAnimation: 'bounce',
+    popoverAnimation: 'scale',
+    optionHoverAnimation: 'highlight',
+    duration: 0.3,
+    delay: 0.1
   }}
-  placeholder="Search users..."
 />
 
-// With create new
+// Responsive with custom config
 <ComboboxPro
-  items={users}
-  allowCreate
-  onCreateNew={(value) => createUser(value)}
-  placeholder="Select or create user..."
+  options={items}
+  responsive={{
+    mobile: { maxCount: 2, compactMode: true },
+    tablet: { maxCount: 4 },
+    desktop: { maxCount: 6 }
+  }}
+  onValueChange={(values) => console.log(values)}
 />
+
+// With groups
+<ComboboxPro
+  options={[
+    {
+      heading: 'Frontend',
+      options: [
+        { value: 'react', label: 'React' },
+        { value: 'vue', label: 'Vue' }
+      ]
+    },
+    {
+      heading: 'Backend',
+      options: [
+        { value: 'node', label: 'Node.js' },
+        { value: 'python', label: 'Python' }
+      ]
+    }
+  ]}
+  onValueChange={(values) => console.log(values)}
+/>
+
+// With imperative ref methods
+const comboboxRef = useRef<ComboboxProRef>(null);
+
+<ComboboxPro
+  ref={comboboxRef}
+  options={items}
+  onValueChange={(values) => console.log(values)}
+/>
+
+// Later use: comboboxRef.current?.reset()
+// comboboxRef.current?.setSelectedValues(['value1', 'value2'])
+// comboboxRef.current?.clear()
+// comboboxRef.current?.focus()
 ```
 
 ## Component Structure
@@ -101,22 +167,51 @@ A comprehensive enhanced combobox component with advanced features for better us
 - Stories: `packages/reactui/src/stories/Components/Variants/combobox/ComboboxPro.stories.tsx`
 - Docs: `packages/reactui/src/stories/Components/Variants/combobox/ComboboxPro-docs.mdx`
 
-## Documentation
+## Key Props
 
-Comprehensive Storybook stories and MDX documentation included:
-- 15+ interactive stories
-- Complete props reference
-- Usage examples for all features
-- Accessibility guidelines
-- Best practices
+### Core Props
+- `options`: Array of options or groups to display
+- `onValueChange`: Callback with selected values array
+- `defaultValue`: Initial selected values
+- `placeholder`: Trigger placeholder text
+- `variant`: Style variant (default, secondary, destructive, inverted)
+
+### Display Props
+- `maxCount`: Max badges to display (default: 3, remaining shown as "+N more")
+- `autoSize`: Auto-grow/shrink with content
+- `singleLine`: Badges in single line with horizontal scroll
+- `minWidth` / `maxWidth`: Size constraints
+
+### Animation Props
+- `animation`: Duration in seconds for effects
+- `animationConfig`: Detailed animation settings (badge, popover, hover)
+
+### Feature Toggles
+- `searchable`: Enable/disable search (default: true)
+- `hideSelectAll`: Hide "Select All" option
+- `modalPopover`: Modal behavior for popover
+- `disabled`: Disable component
+- `closeOnSelect`: Auto-close after selection
+
+### Responsive Props
+- `responsive`: Boolean or object with mobile/tablet/desktop configs
+  - `maxCount`: Per-device badge limit
+  - `hideIcons`: Hide icons on specific devices
+  - `compactMode`: Compact styling
+
+### Advanced Props
+- `deduplicateOptions`: Auto-remove duplicate values
+- `resetOnDefaultValueChange`: Reset on defaultValue change (for forms)
+- `emptyIndicator`: Custom empty state content
+- `popoverClassName`: Custom popover styles
 
 ## Use Cases
 
-- User selection with avatars
-- Framework/language selection
-- Multi-tag selection
-- Team member selection
-- Category filtering
-- Dynamic search with API
-- Create-on-the-fly items
+- Multi-tag/category selection
+- Team member selection with avatars
+- Framework/language/tool selection
+- Filter selections with visual feedback
+- Form inputs requiring multiple selections
+- Responsive multi-select needs
+- Animated, interactive selections
     
