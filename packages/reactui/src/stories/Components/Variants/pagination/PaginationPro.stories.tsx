@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { PaginationPro, PaginationProWithInput, PaginationProPageSize, PaginationProInfo } from './../../../../components/variants/pagination/pagination-pro';
+// PaginationProWithInput
+import { PaginationPro,  PaginationProPageSize, PaginationProInfo } from './../../../../components/variants/pagination/pagination-pro';
 import { useState } from 'react';
 
 const meta: Meta<typeof PaginationPro> = {
@@ -90,7 +91,7 @@ export const PageInfoAndSize: Story = {
         pageSize={pageSize}
         totalItems={totalItems}
         onPageSizeChange={handlePageSizeChange}
-        showPageInfo
+        // showPageInfo
         showPageSize
         pageSizes={[10, 20, 50]}
         siblingCount={1}
@@ -153,15 +154,16 @@ export const PageInput: Story = {
     };
     
     return (
-      <PaginationProWithInput
-        currentPage={currentPage}
-        totalPages={totalPages}
-        onPageChange={setCurrentPage}
-        pageSize={pageSize}
-        totalItems={totalItems}
-        onPageSizeChange={handlePageSizeChange}
-        pageSizes={[10, 20, 50]}
-      />
+      <></>
+      // <PaginationProWithInput
+      //   currentPage={currentPage}
+      //   totalPages={totalPages}
+      //   onPageChange={setCurrentPage}
+      //   pageSize={pageSize}
+      //   totalItems={totalItems}
+      //   onPageSizeChange={handlePageSizeChange}
+      //   pageSizes={[10, 20, 50]}
+      // />
     );
   },
   parameters: {
