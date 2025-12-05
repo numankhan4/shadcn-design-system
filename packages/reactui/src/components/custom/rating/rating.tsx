@@ -19,6 +19,7 @@ interface RatingItemProps extends React.HTMLAttributes<HTMLDivElement> {
     shape?: ShapeComponent;
     children?: React.ReactNode;
     __index?: number;
+    strokeWidth?: number;
 }
 
 interface ReactElementWithChildren extends React.ReactElement {
@@ -257,12 +258,14 @@ function RatingIcon({
     shapeClassFilled,
     shape,
     size,
+    strokeWidth
 }: {
     filledPercent: number;
     shapeClassEmpty?: string;
     shapeClassFilled?: string;
     shape?: ShapeComponent;
     size: Size;
+    strokeWidth:number;
 }) {
     const Icon = shape || Star;
 
@@ -275,6 +278,7 @@ function RatingIcon({
                     sizeMap[size].star,
                     shapeClassEmpty
                 )}
+                strokeWidth={strokeWidth}
             />
             <div
                 className="absolute inset-0 overflow-hidden"
@@ -287,6 +291,7 @@ function RatingIcon({
                         sizeMap[size].star,
                         shapeClassFilled
                     )}
+                    strokeWidth={strokeWidth}
                 />
             </div>
         </div>
@@ -347,7 +352,7 @@ function RatingItem({
 
     const Comp = asChild ? Slot : "div";
     let classNames = "";
-    if(isShapedItem && isSentiment && selectedIndex === index) {
+    if (isShapedItem && isSentiment && selectedIndex === index) {
         classNames = selectedClassName || "bg-accent rounded-lg";
     }
 
@@ -355,10 +360,10 @@ function RatingItem({
     return (
         <Comp
             data-slot="rating-item"
-            className={cn("relative inline-flex", 
-                editable && "cursor-pointer", 
+            className={cn("relative inline-flex",
+                editable && "cursor-pointer",
                 isShapedItem && itemPadding,
-                (isShapedItem && isSentiment && hovered === index) && 'bg-accent rounded-lg', 
+                (isShapedItem && isSentiment && hovered === index) && 'bg-accent rounded-lg',
                 classNames)}
             data-rating-index={index}
             onMouseEnter={(e) => {
@@ -426,6 +431,7 @@ function RatingItem({
                 shape={shape || childShape || parentShape}
                 shapeClassEmpty={shapeClassEmpty}
                 shapeClassFilled={shapeClassFilled}
+                strokeWidth={props.strokeWidth || 1.5}
             />
         </Comp>
     );
