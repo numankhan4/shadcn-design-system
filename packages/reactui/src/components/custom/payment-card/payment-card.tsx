@@ -29,43 +29,43 @@ const paymentCardVariants = cva(
       {
         variant: "horizontal",
         size: "sm",
-        className: "w-[280px] h-[176px] rounded-xl",
+        className: "w-[280px] rounded-md",
       },
       {
         variant: "horizontal",
         size: "md",
-        className: "w-[324px] h-[200px] rounded-xl",
+        className: "w-[324px] rounded-md",
       },
       {
         variant: "horizontal",
         size: "lg",
-        className: "w-[360px] h-[225px] rounded-2xl",
+        className: "w-[360px] rounded-md",
       },
       {
         variant: "horizontal",
         size: "xl",
-        className: "w-[400px] h-[250px] rounded-2xl",
+        className: "w-[400px] rounded-md",
       },
       // Vertical sizes
       {
         variant: "vertical",
         size: "sm",
-        className: "w-[150px] h-[220px] rounded-xl",
+        className: "w-[150px] rounded-md",
       },
       {
         variant: "vertical",
         size: "md",
-        className: "w-[196px] h-[268px] rounded-xl",
+        className: "w-[196px]  rounded-md",
       },
       {
         variant: "vertical",
         size: "lg",
-        className: "w-[240px] h-[400px] rounded-2xl",
+        className: "w-[240px]  rounded-md",
       },
       {
         variant: "vertical",
         size: "xl",
-        className: "w-[260px] h-[440px] rounded-2xl",
+        className: "w-[260px]  rounded-md",
       },
     ],
     defaultVariants: {
@@ -329,7 +329,7 @@ export const PaymentCard = React.forwardRef<HTMLDivElement, PaymentCardProps>(
                   </div>
                 </div>
                 {/* Bottom row */}
-                <div className="flex items-center justify-between">
+                <div className="flex items-end justify-between">
                   {/* Program Name */}
                   {programName && (
                     <div className={cn(
