@@ -86,7 +86,7 @@ export const Playground: Story = {
     hideLogo: false,
     maskCVV: false,
     maskValidity: false,
-    cardColor:"bg-neutral-800"
+    cardColor:"bg-[#242424]"
   },
 }
 
@@ -109,7 +109,7 @@ export const HorizontalCard: Story = {
         size="md"
         cardStatus="success"
         cardStatusText="Active"
-        cardColor="bg-neutral-800"
+        cardColor="bg-[#242424]"
       />
     </div>
   ),
@@ -134,7 +134,7 @@ export const VerticalCard: Story = {
         size="md"
         cardStatus="success"
         cardStatusText="Active"
-        cardColor="bg-neutral-800"
+        cardColor="bg-[#242424]"
       />
     </div>
   ),
@@ -157,7 +157,7 @@ export const Sizes: Story = {
           size="sm"
           cardStatus="success"
           cardStatusText="Active"
-          cardColor="bg-neutral-800"
+          cardColor="bg-[#242424]"
         />
       </div>
       
@@ -172,7 +172,7 @@ export const Sizes: Story = {
           size="md"
           cardStatus="success"
           cardStatusText="Active"
-          cardColor="bg-neutral-800"
+          cardColor="bg-[#242424]"
         />
       </div>
       
@@ -187,7 +187,7 @@ export const Sizes: Story = {
           size="lg"
           cardStatus="success"
           cardStatusText="Active"
-          cardColor="bg-neutral-800"
+          cardColor="bg-[#242424]"
         />
       </div>
       
@@ -202,7 +202,7 @@ export const Sizes: Story = {
           size="xl"
           cardStatus="success"
           cardStatusText="Active"
-          cardColor="bg-neutral-800"
+          cardColor="bg-[#242424]"
         />
       </div>
     </div>
@@ -224,7 +224,7 @@ export const MaskTypes: Story = {
           cvv="123"
           cardMaskType="none"
           size="sm"
-          cardColor="bg-neutral-800"
+          cardColor="bg-[#242424]"
         />
       </div>
       
@@ -237,7 +237,7 @@ export const MaskTypes: Story = {
           cvv="123"
           cardMaskType="partial"
           size="sm"
-          cardColor="bg-neutral-800"
+          cardColor="bg-[#242424]"
         />
       </div>
       
@@ -250,7 +250,7 @@ export const MaskTypes: Story = {
           cvv="123"
           cardMaskType="last-four"
           size="sm"
-          cardColor="bg-neutral-800"
+          cardColor="bg-[#242424]"
         />
       </div>
       
@@ -263,7 +263,7 @@ export const MaskTypes: Story = {
           cvv="123"
           cardMaskType="full"
           size="sm"
-          cardColor="bg-neutral-800"
+          cardColor="bg-[#242424]"
         />
       </div>
       
@@ -277,7 +277,7 @@ export const MaskTypes: Story = {
           cardMaskType="custom"
           cardMaskCustomRange="6-11"
           size="sm"
-          cardColor="bg-neutral-800"
+          cardColor="bg-[#242424]"
         />
       </div>
     </div>
@@ -300,7 +300,7 @@ export const StatusVariants: Story = {
           cardStatus="success"
           cardStatusText="Active"
           size="sm"
-          cardColor="bg-neutral-800"
+          cardColor="bg-[#242424]"
         />
       </div>
       
@@ -314,7 +314,7 @@ export const StatusVariants: Story = {
           cardStatus="warning"
           cardStatusText="Expiring Soon"
           size="sm"
-          cardColor="bg-neutral-800"
+          cardColor="bg-[#242424]"
         />
       </div>
       
@@ -328,7 +328,7 @@ export const StatusVariants: Story = {
           cardStatus="error"
           cardStatusText="Blocked"
           size="sm"
-          cardColor="bg-neutral-800"
+          cardColor="bg-[#242424]"
         />
       </div>
       
@@ -342,7 +342,7 @@ export const StatusVariants: Story = {
           cardStatus="info"
           cardStatusText="Pending"
           size="sm"
-          cardColor="bg-neutral-800"
+          cardColor="bg-[#242424]"
         />
       </div>
     </div>
@@ -364,7 +364,7 @@ export const MaskedData: Story = {
           cvv="123"
           maskCVV={true}
           size="sm"
-          cardColor="bg-neutral-800"
+          cardColor="bg-[#242424]"
         />
       </div>
       
@@ -377,7 +377,7 @@ export const MaskedData: Story = {
           cvv="123"
           maskValidity={true}
           size="sm"
-          cardColor="bg-neutral-800"
+          cardColor="bg-[#242424]"
         />
       </div>
       
@@ -392,7 +392,7 @@ export const MaskedData: Story = {
           maskCVV={true}
           maskValidity={true}
           size="sm"
-          cardColor="bg-neutral-800"
+          cardColor="bg-[#242424]"
         />
       </div>
     </div>
