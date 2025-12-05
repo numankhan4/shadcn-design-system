@@ -9,11 +9,16 @@ const meta: Meta<typeof ComboboxPro> = {
   parameters: {
     layout: 'centered',
     docs: {
+      page: () => {
+        // This will be replaced by the MDX file
+        return null;
+      },
       description: {
         component: 'Advanced multi-select combobox with animations, grouping, search, and responsive design. Perfect for forms and complex selection scenarios.',
       },
     },
   },
+  // tags: ['autodocs'],
   decorators: [
     (Story) => (
       <div>
@@ -36,12 +41,12 @@ const frameworks: ComboboxProOption[] = [
 ];
 
 const teamMembers: ComboboxProOption[] = [
-  { value: 'john', label: 'John Doe', icon: User },
-  { value: 'jane', label: 'Jane Smith', icon: User },
-  { value: 'bob', label: 'Bob Johnson', icon: User },
-  { value: 'alice', label: 'Alice Williams', icon: User },
-  { value: 'charlie', label: 'Charlie Brown', icon: User },
-  { value: 'diana', label: 'Diana Prince', icon: User },
+  { value: 'john', label: 'John Doe' },
+  { value: 'jane', label: 'Jane Smith' },
+  { value: 'bob', label: 'Bob Johnson' },
+  { value: 'alice', label: 'Alice Williams' },
+  { value: 'charlie', label: 'Charlie Brown' },
+  { value: 'diana', label: 'Diana Prince' },
 ];
 
 const teamWithAvatars: ComboboxProOption[] = [
@@ -169,6 +174,35 @@ export const Disabled: Story = {
   },
 };
 /**
+ * Different style variants
+ */
+export const Variants: Story = {
+  render: () => {
+    const variants = ['default', 'secondary', 'destructive', 'inverted'] as const;
+    
+    return (
+      <div className="space-y-4">
+        {variants.map((variant) => {
+          const [value, setValue] = React.useState<string[]>(['react', 'vue']);
+          
+          return (
+            <div key={variant} className="space-y-2">
+              <label className="text-sm font-medium capitalize">{variant}</label>
+              <ComboboxPro
+                options={frameworks}
+                onValueChange={setValue}
+                placeholder={`${variant} variant`}
+                defaultValue={['react', 'vue']}
+                variant={variant}
+              />
+            </div>
+          );
+        })}
+      </div>
+    );
+  },
+};
+/**
  * With avatars for user selection
  */
 export const WithAvatars: Story = {
@@ -181,6 +215,29 @@ export const WithAvatars: Story = {
         onValueChange={setValue}
         placeholder="Select team members..."
         defaultValue={['john', 'jane', 'alice']}
+        variant="secondary"
+      />
+    );
+  },
+};
+/**
+ * Responsive behavior for different screen sizes
+ */
+export const ResponsiveMode: Story = {
+  render: () => {
+    const [value, setValue] = React.useState<string[]>(['react', 'vue', 'angular']);
+    
+    return (
+      <ComboboxPro
+        options={frameworks}
+        onValueChange={setValue}
+        placeholder="Responsive design..."
+        defaultValue={['react', 'vue', 'angular']}
+        responsive={{
+          mobile: { maxCount: 1, compactMode: true },
+          tablet: { maxCount: 2, compactMode: false },
+          desktop: { maxCount: 4, compactMode: false },
+        }}
         variant="secondary"
       />
     );
@@ -199,25 +256,7 @@ export const WithGroups: Story = {
         options={technologies}
         onValueChange={setValue}
         placeholder="Select technologies..."
-      />
-    );
-  },
-};
-
-/**
- * Custom badge colors and gradients
- */
-export const CustomStyling: Story = {
-  render: () => {
-    const [value, setValue] = React.useState<string[]>(['success', 'gradient']);
-    
-    return (
-      <ComboboxPro
-        options={styledOptions}
-        onValueChange={setValue}
-        placeholder="Select status..."
-        defaultValue={['success', 'gradient']}
-        maxCount={3}
+        variant="secondary"
       />
     );
   },
@@ -269,31 +308,6 @@ export const MaxCount: Story = {
 };
 
 /**
- * Responsive behavior for different screen sizes
- */
-export const ResponsiveMode: Story = {
-  render: () => {
-    const [value, setValue] = React.useState<string[]>(['react', 'vue', 'angular']);
-    
-    return (
-      <ComboboxPro
-        options={frameworks}
-        onValueChange={setValue}
-        placeholder="Responsive design..."
-        defaultValue={['react', 'vue', 'angular']}
-        responsive={{
-          mobile: { maxCount: 1, compactMode: true },
-          tablet: { maxCount: 2, compactMode: false },
-          desktop: { maxCount: 4, compactMode: false },
-        }}
-        variant="secondary"
-      />
-    );
-  },
-};
-
-
-/**
  * Single line with horizontal scroll
  */
 export const SingleLine: Story = {
@@ -331,36 +345,6 @@ export const CloseOnSelect: Story = {
     );
   },
 };
-
-/**
- * Different style variants
- */
-export const Variants: Story = {
-  render: () => {
-    const variants = ['default', 'secondary', 'destructive', 'inverted'] as const;
-    
-    return (
-      <div className="space-y-4">
-        {variants.map((variant) => {
-          const [value, setValue] = React.useState<string[]>(['react', 'vue']);
-          
-          return (
-            <div key={variant} className="space-y-2">
-              <label className="text-sm font-medium capitalize">{variant}</label>
-              <ComboboxPro
-                options={frameworks}
-                onValueChange={setValue}
-                placeholder={`${variant} variant`}
-                defaultValue={['react', 'vue']}
-                variant={variant}
-              />
-            </div>
-          );
-        })}
-      </div>
-    );
-  },
-};
 /**
  * With custom empty indicator
  */
@@ -380,6 +364,24 @@ export const CustomEmptyState: Story = {
           </div>
         }
         variant="secondary"
+      />
+    );
+  },
+};
+/**
+ * Custom badge colors and gradients
+ */
+export const CustomStyling: Story = {
+  render: () => {
+    const [value, setValue] = React.useState<string[]>(['success', 'gradient']);
+    
+    return (
+      <ComboboxPro
+        options={styledOptions}
+        onValueChange={setValue}
+        placeholder="Select status..."
+        defaultValue={['success', 'gradient']}
+        maxCount={3}
       />
     );
   },

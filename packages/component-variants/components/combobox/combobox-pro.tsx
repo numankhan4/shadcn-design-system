@@ -808,10 +808,10 @@ export const ComboboxPro = React.forwardRef<ComboboxProRef, ComboboxProProps>(
 								getAllOptions().length
 							} options selected. ${placeholder}`}
 							className={cn(
-								"flex p-1 rounded-md border min-h-10 h-auto items-center justify-between bg-inherit hover:bg-inherit [&_svg]:pointer-events-auto",
+								"flex py-2 px-3 rounded-md border h-auto items-center justify-between bg-inherit hover:bg-inherit [&_svg]:pointer-events-auto",
 								autoSize ? "w-auto" : "w-full",
 								responsiveSettings.compactMode && "min-h-8 text-sm",
-								screenSize === "mobile" && "min-h-12 text-base",
+								screenSize === "mobile" && "text-base",
 								disabled && "opacity-50 cursor-not-allowed",
 								className
 							)}
@@ -859,7 +859,7 @@ export const ComboboxPro = React.forwardRef<ComboboxProRef, ComboboxProProps>(
 													<Badge
 														key={value}
 														className={cn(
-                              "border-0 rounded-lg",
+							  "border-0 rounded-lg",
 															getBadgeAnimationClass(),
 															comboboxProVariants({ variant }),
 															customStyle?.gradient &&
@@ -892,9 +892,9 @@ export const ComboboxPro = React.forwardRef<ComboboxProRef, ComboboxProProps>(
 														) : IconComponent && !responsiveSettings.hideIcons ? (
 															<IconComponent
 																className={cn(
-																	"h-4 w-4 mr-2",
+																	"h-2 w-2 mr-2",
 																	responsiveSettings.compactMode &&
-																		"h-3 w-3 mr-1",
+																		"h-1 w-1 mr-1",
 																	customStyle?.iconColor && "text-current"
 																)}
 																{...(customStyle?.iconColor && {
@@ -1019,7 +1019,7 @@ export const ComboboxPro = React.forwardRef<ComboboxProRef, ComboboxProProps>(
 						className={cn(
 							"w-auto p-0",
 							getPopoverAnimationClass(),
-							screenSize === "mobile" && "w-[85vw] max-w-[280px]",
+							screenSize === "mobile" && "w-[calc(100vw-2rem)] max-w-full mx-auto",
 							screenSize === "tablet" && "w-[70vw] max-w-md",
 							screenSize === "desktop" && "min-w-[300px]",
 							popoverClassName
@@ -1027,11 +1027,15 @@ export const ComboboxPro = React.forwardRef<ComboboxProRef, ComboboxProProps>(
 						style={{
 							animationDuration: `${animationConfig?.duration || animation}s`,
 							animationDelay: `${animationConfig?.delay || 0}s`,
-							maxWidth: `min(${widthConstraints.maxWidth}, 85vw)`,
-							maxHeight: screenSize === "mobile" ? "70vh" : "60vh",
-							touchAction: "manipulation",
+							width: screenSize === "mobile" ? "calc(100vw - 2rem)" : "auto",
+							maxWidth: screenSize === "mobile" ? "calc(100vw - 2rem)" : `min(${widthConstraints.maxWidth}, 85vw)`,
+							touchAction: "pan-y",
 						}}
-						align="start"
+						align={screenSize === "mobile" ? "center" : "start"}
+						side={screenSize === "mobile" ? "bottom" : undefined}
+						sideOffset={screenSize === "mobile" ? 5 : undefined}
+						avoidCollisions={screenSize === "mobile"}
+						collisionPadding={screenSize === "mobile" ? 10 : undefined}
 						onEscapeKeyDown={() => setIsPopoverOpen(false)}>
 						<Command>
 							{searchable && (
@@ -1042,6 +1046,7 @@ export const ComboboxPro = React.forwardRef<ComboboxProRef, ComboboxProProps>(
 									onValueChange={setSearchValue}
 									aria-label="Search through available options"
 									aria-describedby={`${multiSelectId}-search-help`}
+									className={cn(screenSize === "mobile" && "text-base")}
 								/>
 							)}
 							{searchable && (
@@ -1051,10 +1056,13 @@ export const ComboboxPro = React.forwardRef<ComboboxProRef, ComboboxProProps>(
 							)}
 							<CommandList
 								className={cn(
-									"max-h-[40vh] overflow-y-auto multiselect-scrollbar",
-									screenSize === "mobile" && "max-h-[50vh]",
-									"overscroll-behavior-y-contain"
-								)}>
+									"overflow-y-auto multiselect-scrollbar",
+									screenSize === "mobile" ? "max-h-[calc(80vh-120px)] min-h-[200px]" : "max-h-[40vh]",
+									"overscroll-behavior-y-contain touch-pan-y"
+								)}
+								style={{
+									WebkitOverflowScrolling: "touch",
+								}}>
 								<CommandEmpty>
 									{emptyIndicator || "No results found."}
 								</CommandEmpty>{" "}
