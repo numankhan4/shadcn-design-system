@@ -25,10 +25,10 @@ type Story = StoryObj<typeof Skeleton>;
 export const Default: Story = {
   render: (args) => (
     <div className="flex items-center space-x-4">
-      <Skeleton {...args} className="h-12 w-12 rounded-full" />
+      <Skeleton {...args} className="h-12 w-12 rounded-full bg-secondary" />
       <div className="space-y-2">
-        <Skeleton {...args} className="h-4 w-[250px]" />
-        <Skeleton {...args} className="h-4 w-[200px]" />
+        <Skeleton {...args} className="h-4 w-[250px] bg-secondary" />
+        <Skeleton {...args} className="h-4 w-[200px] bg-secondary" />
       </div>
     </div>
   ),
@@ -37,10 +37,10 @@ export const Default: Story = {
 export const Card: Story = {
   render: (args) => (
     <div className="flex flex-col space-y-3">
-        <Skeleton {...args} className="h-[125px] w-[250px] rounded-xl"/>
+        <Skeleton {...args} className="h-[125px] w-[250px] rounded-xl bg-secondary"/>
         <div className="space-y-2">
-          <Skeleton {...args} className="h-4 w-[250px]" />
-          <Skeleton {...args} className="h-4 w-[200px]" />
+          <Skeleton {...args} className="h-4 w-[250px] bg-secondary" />
+          <Skeleton {...args} className="h-4 w-[200px] bg-secondary" />
         </div>
     </div>
   ),
