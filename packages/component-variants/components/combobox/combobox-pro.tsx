@@ -1,595 +1,1238 @@
-import * as React from 'react';
-import { 
-  Command,
-  CommandEmpty,
-  CommandGroup,
-  CommandInput,
-  CommandItem,
-  CommandList,
-  CommandSeparator,
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-  Button,
-  Checkbox,
-  Avatar,
-  AvatarImage,
-  AvatarFallback,
-  Badge,
-} from '@c4/reactui';
-import { Check, ChevronsUpDown, X, Plus } from '@c4/shad-icons';
+import * as React from "react";
+import { cva, type VariantProps } from "class-variance-authority";
+import {
+	Check,
+	ChevronsUpDownIcon,
+	XIcon,
+	WandSparkles,
+} from "@c4/shad-icons";
 
-// Simple class name utility for self-contained component
-function cn(...classes: (string | boolean | null | undefined)[]): string {
-  return classes.filter(Boolean).join(' ');
+import { cn } from "@c4/reactui";
+import { Separator } from "@c4/reactui";
+import { Button } from "@c4/reactui";
+import { Badge } from "@c4/reactui";
+import { Avatar, AvatarFallback, AvatarImage } from "@c4/reactui";
+import {
+	Popover,
+	PopoverContent,
+	PopoverTrigger,
+} from "@c4/reactui";
+import {
+	Command,
+	CommandEmpty,
+	CommandGroup,
+	CommandInput,
+	CommandItem,
+	CommandList,
+	CommandSeparator,
+} from "@c4/reactui";
+
+/**
+ * Animation types and configurations
+ */
+export interface AnimationConfig {
+	/** Badge animation type */
+	badgeAnimation?: "bounce" | "pulse" | "wiggle" | "fade" | "slide" | "none";
+	/** Popover animation type */
+	popoverAnimation?: "scale" | "slide" | "fade" | "flip" | "none";
+	/** Option hover animation type */
+	optionHoverAnimation?: "highlight" | "scale" | "glow" | "none";
+	/** Animation duration in seconds */
+	duration?: number;
+	/** Animation delay in seconds */
+	delay?: number;
 }
 
-// Size variant styles
-const sizeVariants = {
-  sm: "h-8 text-xs",
-  md: "h-9 text-sm", 
-  lg: "h-11 text-base",
-} as const;
-
-const avatarSizeVariants = {
-  sm: "h-4 w-4",
-  md: "h-6 w-6",
-  lg: "h-8 w-8",
-} as const;
-
-// Item data interface
-export interface ComboboxProItem {
-  value: string;
-  label: string;
-  avatar?: string | React.ReactNode; // URL, icon component, or React element
-  description?: string;
-  disabled?: boolean;
-  group?: string;
-}
-
-// Main component props
-export interface ComboboxProProps {
-  // Mode
-  mode?: 'single' | 'multi';
-  
-  // Data
-  items: ComboboxProItem[];
-  value?: string | string[];
-  onValueChange?: (value: string | string[]) => void;
-  
-  // Display
-  withAvatar?: boolean;
-  placeholder?: string;
-  searchPlaceholder?: string;
-  emptyText?: string;
-  
-  // Multi-select specific
-  maxSelected?: number;
-  showSelectedCount?: boolean;
-  allowSelectAll?: boolean;
-  
-  // Create new functionality
-  allowCreate?: boolean;
-  createLabel?: string;
-  onCreateNew?: (searchValue: string) => void;
-  
-  // Async search
-  onSearch?: (searchValue: string) => void;
-  isLoading?: boolean;
-  
-  // Styling
-  size?: keyof typeof sizeVariants;
-  className?: string;
-  triggerClassName?: string;
-  contentClassName?: string;
-  
-  // State
-  disabled?: boolean;
-  error?: string;
-  
-  // Accessibility
-  'aria-label'?: string;
-}
-
-
-export const ComboboxPro = React.forwardRef<
-  HTMLButtonElement, 
-  ComboboxProProps
->((props, ref) => {
-  const {
-    mode = 'single',
-    items,
-    value,
-    onValueChange,
-    withAvatar = false,
-    placeholder = 'Select item...',
-    searchPlaceholder = 'Search...',
-    emptyText = 'No results found.',
-    maxSelected,
-    showSelectedCount = true,
-    allowSelectAll = false,
-    allowCreate = false,
-    createLabel = 'Create',
-    onCreateNew,
-    onSearch,
-    isLoading = false,
-    size = 'md',
-    className,
-    triggerClassName,
-    contentClassName,
-    disabled = false,
-    error,
-    'aria-label': ariaLabel,
-  } = props;
-
-  const [open, setOpen] = React.useState(false);
-  const [searchValue, setSearchValue] = React.useState('');
-  const isMulti = mode === 'multi';
-
-  // Normalize value to array for easier handling
-  const selectedValues = React.useMemo(() => {
-    if (isMulti) {
-      return Array.isArray(value) ? value : value ? [value] : [];
-    }
-    return value ? [value as string] : [];
-  }, [value, isMulti]);
-
-  // Group items by group property
-  const groupedItems = React.useMemo(() => {
-    const groups: Record<string, ComboboxProItem[]> = { __default: [] };
-    
-    items.forEach(item => {
-      const groupName = item.group || '__default';
-      if (!groups[groupName]) {
-        groups[groupName] = [];
-      }
-      groups[groupName].push(item);
-    });
-    
-    return groups;
-  }, [items]);
-
-  // Handle selection
-  const handleSelect = React.useCallback((itemValue: string) => {
-    console.log('handleSelect called with:', itemValue);
-    
-    if (isMulti) {
-      const newValues = selectedValues.includes(itemValue)
-        ? selectedValues.filter(v => v !== itemValue)
-        : maxSelected && selectedValues.length >= maxSelected
-          ? selectedValues
-          : [...selectedValues, itemValue];
-      
-      console.log('Multi-select new values:', newValues);
-      onValueChange?.(newValues);
-    } else {
-      console.log('Single-select value:', itemValue);
-      onValueChange?.(itemValue);
-      setOpen(false);
-    }
-  }, [isMulti, selectedValues, maxSelected, onValueChange]);
-
-  // Handle select all
-  const handleSelectAll = React.useCallback(() => {
-    if (!isMulti) return;
-    
-    const allValues = items.filter(item => !item.disabled).map(item => item.value);
-    const allSelected = allValues.every(v => selectedValues.includes(v));
-    
-    if (allSelected) {
-      onValueChange?.([]);
-    } else {
-      const newValues = maxSelected 
-        ? allValues.slice(0, maxSelected)
-        : allValues;
-      onValueChange?.(newValues);
-    }
-  }, [isMulti, items, selectedValues, maxSelected, onValueChange]);
-
-  // Handle search
-  const handleSearch = React.useCallback((value: string) => {
-    setSearchValue(value);
-    onSearch?.(value);
-  }, [onSearch]);
-
-  // Handle create new
-  const handleCreateNew = React.useCallback(() => {
-    if (onCreateNew && searchValue) {
-      onCreateNew(searchValue);
-      setSearchValue('');
-      setOpen(false);
-    }
-  }, [onCreateNew, searchValue]);
-
-  // Remove selected item (for multi-select chips)
-  const handleRemoveItem = React.useCallback((itemValue: string, e: React.MouseEvent) => {
-    e.stopPropagation();
-    if (isMulti) {
-      const newValues = selectedValues.filter(v => v !== itemValue);
-      onValueChange?.(newValues);
-    }
-  }, [isMulti, selectedValues, onValueChange]);
-
-  // Get selected items for display
-  const selectedItems = React.useMemo(() => {
-    return items.filter(item => selectedValues.includes(item.value));
-  }, [items, selectedValues]);
-
-  // Render avatar/icon
-  const renderAvatar = React.useCallback((item: ComboboxProItem) => {
-    if (!withAvatar || !item.avatar) return null;
-
-    // If avatar is a string (URL or initials)
-    if (typeof item.avatar === 'string') {
-      // Check if it's a URL
-      if (item.avatar.startsWith('http') || item.avatar.startsWith('/')) {
-        return (
-          <Avatar className={avatarSizeVariants[size]}>
-            <AvatarImage src={item.avatar} alt={item.label} />
-            <AvatarFallback>{item.label.substring(0, 2).toUpperCase()}</AvatarFallback>
-          </Avatar>
-        );
-      }
-      // Otherwise treat as initials
-      return (
-        <Avatar className={avatarSizeVariants[size]}>
-          <AvatarFallback>{item.avatar}</AvatarFallback>
-        </Avatar>
-      );
-    }
-
-    // If avatar is a React element (icon)
-    return <div className="flex items-center justify-center">{item.avatar}</div>;
-  }, [withAvatar, size]);
-
-  // Render trigger content
-  const renderTriggerContent = () => {
-    if (isMulti && selectedItems.length > 0) {
-      const displayItems = selectedItems.slice(0, 2);
-      const remainingCount = selectedItems.length - 2;
-
-      return (
-        <div className="flex items-center gap-1 flex-1 flex-wrap">
-          {displayItems.map(item => (
-            <Badge
-              key={item.value}
-              variant="secondary"
-              className="gap-1"
-            >
-              {withAvatar && renderAvatar(item)}
-              <span className="max-w-[100px] truncate">{item.label}</span>
-              <Button
-                type="button"
-                onClick={(e) => handleRemoveItem(item.value, e)}
-                className="ml-1 rounded-full hover:bg-muted"
-              >
-                <X className="h-2 w-2" />
-              </Button>
-            </Badge>
-          ))}
-          {remainingCount > 0 && showSelectedCount && (
-            <Badge variant="secondary">+{remainingCount} more</Badge>
-          )}
-        </div>
-      );
-    }
-
-    if (!isMulti && selectedItems.length > 0) {
-      const item = selectedItems[0];
-      return (
-        <div className="flex items-center gap-2 flex-1">
-          {withAvatar && renderAvatar(item)}
-          <span className="truncate">{item.label}</span>
-        </div>
-      );
-    }
-
-    return <span className="text-muted-foreground">{placeholder}</span>;
-  };
-
-  const allSelected = isMulti && items.filter(i => !i.disabled).every(i => selectedValues.includes(i.value));
-
-  return (
-    <div className={cn("w-full", className)}>
-      <Popover open={open} onOpenChange={setOpen}>
-        <PopoverTrigger asChild>
-          <Button
-            ref={ref}
-            variant="outline"
-            role="combobox"
-            aria-expanded={open}
-            aria-label={ariaLabel || 'Select items'}
-            aria-invalid={!!error}
-            disabled={disabled}
-            className={cn(
-              "w-full justify-between",
-              sizeVariants[size],
-              error && "border-destructive focus:ring-destructive/20",
-              triggerClassName
-            )}
-          >
-            {renderTriggerContent()}
-            <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
-          </Button>
-        </PopoverTrigger>
-        
-        <PopoverContent 
-          className={cn("w-[--radix-popover-trigger-width] p-0", contentClassName)} 
-          align="start"
-        >
-          <Command shouldFilter={!onSearch} loop>
-            <CommandInput
-              placeholder={searchPlaceholder}
-              value={searchValue}
-              onValueChange={handleSearch}
-            />
-            <CommandList>
-              <CommandEmpty>
-                {isLoading ? (
-                  <div className="py-6 text-center text-sm">Loading...</div>
-                ) : (
-                  <div className="py-6 text-center text-sm">
-                    {emptyText}
-                    {allowCreate && searchValue && (
-                      <Button
-                        onClick={handleCreateNew}
-                        className="mt-2 flex items-center justify-center gap-2 w-full text-primary hover:underline"
-                      >
-                        <Plus className="h-4 w-4" />
-                        {createLabel} "{searchValue}"
-                      </Button>
-                    )}
-                  </div>
-                )}
-              </CommandEmpty>
-
-              {/* Select All option for multi-select */}
-              {isMulti && allowSelectAll && items.length > 0 && (
-                <>
-                  <CommandItem
-                    onSelect={handleSelectAll}
-                    className="cursor-pointer"
-                  >
-                    <div className="flex items-center gap-2 flex-1">
-                      <Checkbox
-                        checked={allSelected}
-                        onCheckedChange={handleSelectAll}
-                        aria-label="Select all"
-                      />
-                      <span className="font-medium">Select All</span>
-                    </div>
-                  </CommandItem>
-                  <CommandSeparator />
-                </>
-              )}
-
-              {/* Render grouped items */}
-              {Object.entries(groupedItems).map(([groupName, groupItems]) => {
-                if (groupItems.length === 0) return null;
-
-                return (
-                  <CommandGroup
-                    key={groupName}
-                    heading={groupName !== '__default' ? groupName : undefined}
-                  >
-                    {groupItems.map((item) => {
-                      const isSelected = selectedValues.includes(item.value);
-                      const searchableValue = `${item.value}-${item.label}`.toLowerCase();
-                      
-                      return (
-                        <CommandItem
-                          key={item.value}
-                          value={searchableValue}
-                          keywords={[item.label, item.description || '', item.value]}
-                          disabled={item.disabled}
-                          onSelect={() => handleSelect(item.value)}
-                          className={cn(
-                            "cursor-pointer",
-                            item.disabled && "opacity-50 cursor-not-allowed"
-                          )}
-                        >
-                          <div className="flex items-center gap-2 flex-1">
-                            {/* Multi-select checkbox */}
-                            {isMulti && (
-                              <div className="[&_svg]:text-primary-foreground!">
-                                <Checkbox
-                                  checked={isSelected}
-                                  disabled={item.disabled}
-                                  aria-label={`Select ${item.label}`}
-                                  onClick={(e) => e.stopPropagation()}
-                                  onCheckedChange={() => handleSelect(item.value)}
-                                />
-                              </div>
-                            )}
-
-                            {/* Avatar/Icon */}
-                            {withAvatar && renderAvatar(item)}
-
-                            {/* Label and description */}
-                            <div className="flex flex-col flex-1 min-w-0">
-                              <span className="truncate">{item.label}</span>
-                              {item.description && (
-                                <span className="text-xs text-muted-foreground truncate">
-                                  {item.description}
-                                </span>
-                              )}
-                            </div>
-
-                            {/* Single-select check mark */}
-                            {!isMulti && isSelected && (
-                              <Check className="h-4 w-4" />
-                            )}
-                          </div>
-                        </CommandItem>
-                      );
-                    })}
-                  </CommandGroup>
-                );
-              })}
-
-              {/* Create new option at bottom */}
-              {allowCreate && searchValue && items.length > 0 && (
-                <>
-                  <CommandSeparator />
-                  <CommandGroup>
-                    <CommandItem
-                      onSelect={handleCreateNew}
-                      className="cursor-pointer text-primary"
-                    >
-                      <Plus className="mr-2 h-4 w-4" />
-                      {createLabel} "{searchValue}"
-                    </CommandItem>
-                  </CommandGroup>
-                </>
-              )}
-            </CommandList>
-          </Command>
-        </PopoverContent>
-      </Popover>
-
-      {/* Error message */}
-      {error && (
-        <p 
-          id="combobox-pro-error"
-          className="text-destructive text-sm mt-1.5"
-          role="alert"
-          aria-live="polite"
-        >
-          {error}
-        </p>
-      )}
-    </div>
-  );
+/**
+ * Variants for the combobox-pro component to handle different styles.
+ * Uses class-variance-authority (cva) to define different styles based on "variant" prop.
+ */
+const comboboxProVariants = cva("m-1 transition-all duration-300 ease-in-out", {
+	variants: {
+		variant: {
+			default: "border-foreground/10 text-foreground bg-card hover:bg-card/80",
+			secondary:
+				"border-foreground/10 bg-secondary text-secondary-foreground hover:bg-secondary/80",
+			destructive:
+				"border-transparent bg-destructive text-destructive-foreground hover:bg-destructive/80",
+			inverted: "inverted",
+		},
+		badgeAnimation: {
+			bounce: "hover:-translate-y-1 hover:scale-110",
+			pulse: "hover:animate-pulse",
+			wiggle: "hover:animate-wiggle",
+			fade: "hover:opacity-80",
+			slide: "hover:translate-x-1",
+			none: "",
+		},
+	},
+	defaultVariants: {
+		variant: "default",
+		badgeAnimation: "bounce",
+	},
 });
 
-ComboboxPro.displayName = "ComboboxPro";
+/**
+ * Option interface for ComboboxPro component
+ */
+interface ComboboxProOption {
+	/** The text to display for the option. */
+	label: string;
+	/** The unique value associated with the option. */
+	value: string;
+	/** Optional icon component to display alongside the option. */
+	icon?: React.ComponentType<{ className?: string }>;
+	/** Optional avatar image URL to display instead of icon */
+	avatar?: string;
+	/** Whether this option is disabled */
+	disabled?: boolean;
+	/** Custom styling for the option */
+	style?: {
+		/** Custom badge color */
+		badgeColor?: string;
+		/** Custom icon color */
+		iconColor?: string;
+		/** Gradient background for badge */
+		gradient?: string;
+	};
+}
 
-// Usage Examples:
-//
-// Single Select (Basic):
-// const [value, setValue] = React.useState('');
-// <ComboboxPro
-//   items={[
-//     { value: 'react', label: 'React' },
-//     { value: 'vue', label: 'Vue' },
-//     { value: 'angular', label: 'Angular' }
-//   ]}
-//   value={value}
-//   onValueChange={setValue}
-//   placeholder="Select framework..."
-// />
-//
-// Single Select with Avatar:
-// <ComboboxPro
-//   mode="single"
-//   withAvatar
-//   items={[
-//     { value: '1', label: 'John Doe', avatar: 'https://github.com/shadcn.png' },
-//     { value: '2', label: 'Jane Smith', avatar: 'JS' }
-//   ]}
-//   value={value}
-//   onValueChange={setValue}
-// />
-//
-// Multi-Select (Basic):
-// const [values, setValues] = React.useState<string[]>([]);
-// <ComboboxPro
-//   mode="multi"
-//   items={[
-//     { value: 'react', label: 'React' },
-//     { value: 'vue', label: 'Vue' },
-//     { value: 'angular', label: 'Angular' }
-//   ]}
-//   value={values}
-//   onValueChange={setValues}
-//   placeholder="Select frameworks..."
-// />
-//
-// Multi-Select with Avatar and Max Selection:
-// <ComboboxPro
-//   mode="multi"
-//   withAvatar
-//   maxSelected={3}
-//   showSelectedCount
-//   items={[
-//     { value: '1', label: 'John Doe', avatar: 'https://github.com/shadcn.png', description: 'Developer' },
-//     { value: '2', label: 'Jane Smith', avatar: 'JS', description: 'Designer' }
-//   ]}
-//   value={values}
-//   onValueChange={setValues}
-// />
-//
-// With Groups:
-// <ComboboxPro
-//   items={[
-//     { value: 'react', label: 'React', group: 'Frontend' },
-//     { value: 'vue', label: 'Vue', group: 'Frontend' },
-//     { value: 'node', label: 'Node.js', group: 'Backend' },
-//     { value: 'express', label: 'Express', group: 'Backend' }
-//   ]}
-//   value={value}
-//   onValueChange={setValue}
-// />
-//
-// With Create New:
-// <ComboboxPro
-//   allowCreate
-//   createLabel="Create"
-//   onCreateNew={(searchValue) => {
-//     const newItem = { value: searchValue.toLowerCase(), label: searchValue };
-//     setItems([...items, newItem]);
-//     setValue(newItem.value);
-//   }}
-//   items={items}
-//   value={value}
-//   onValueChange={setValue}
-// />
-//
-// With Async Search:
-// const [isLoading, setIsLoading] = React.useState(false);
-// const [searchResults, setSearchResults] = React.useState([]);
-// <ComboboxPro
-//   isLoading={isLoading}
-//   onSearch={async (searchValue) => {
-//     setIsLoading(true);
-//     const results = await fetchData(searchValue);
-//     setSearchResults(results);
-//     setIsLoading(false);
-//   }}
-//   items={searchResults}
-//   value={value}
-//   onValueChange={setValue}
-// />
-//
-// With Select All (Multi-Select):
-// <ComboboxPro
-//   mode="multi"
-//   allowSelectAll
-//   items={items}
-//   value={values}
-//   onValueChange={setValues}
-// />
-//
-// Size Variants:
-// <ComboboxPro size="sm" items={items} value={value} onValueChange={setValue} />
-// <ComboboxPro size="md" items={items} value={value} onValueChange={setValue} />
-// <ComboboxPro size="lg" items={items} value={value} onValueChange={setValue} />
-//
-// With Error State:
-// <ComboboxPro
-//   items={items}
-//   value={value}
-//   onValueChange={setValue}
-//   error="Please select at least one item"
-// />
-//
-// Disabled Items:
-// <ComboboxPro
-//   items={[
-//     { value: 'react', label: 'React' },
-//     { value: 'vue', label: 'Vue', disabled: true },
-//     { value: 'angular', label: 'Angular' }
-//   ]}
-//   value={value}
-//   onValueChange={setValue}
-// />
+/**
+ * Group interface for organizing options
+ */
+interface ComboboxProGroup {
+	/** Group heading */
+	heading: string;
+	/** Options in this group */
+	options: ComboboxProOption[];
+}
+
+/**
+ * Props for ComboboxPro component
+ */
+interface ComboboxProProps
+	extends Omit<
+			React.ButtonHTMLAttributes<HTMLButtonElement>,
+			"animationConfig"
+		>,
+		VariantProps<typeof comboboxProVariants> {
+	/**
+	 * An array of option objects or groups to be displayed in the combobox-pro component.
+	 */
+	options: ComboboxProOption[] | ComboboxProGroup[];
+	/**
+	 * Callback function triggered when the selected values change.
+	 * Receives an array of the new selected values.
+	 */
+	onValueChange: (value: string[]) => void;
+
+	/** The default selected values when the component mounts. */
+	defaultValue?: string[];
+
+	/**
+	 * Placeholder text to be displayed when no values are selected.
+	 * Optional, defaults to "Select options".
+	 */
+	placeholder?: string;
+
+	/**
+	 * Animation duration in seconds for the visual effects (e.g., bouncing badges).
+	 * Optional, defaults to 0 (no animation).
+	 */
+	animation?: number;
+
+	/**
+	 * Advanced animation configuration for different component parts.
+	 * Optional, allows fine-tuning of various animation effects.
+	 */
+	animationConfig?: AnimationConfig;
+
+	/**
+	 * Maximum number of items to display. Extra selected items will be summarized.
+	 * Optional, defaults to 3.
+	 */
+	maxCount?: number;
+
+	/**
+	 * The modality of the popover. When set to true, interaction with outside elements
+	 * will be disabled and only popover content will be visible to screen readers.
+	 * Optional, defaults to false.
+	 */
+	modalPopover?: boolean;
+
+	/**
+	 * If true, renders the multi-select component as a child of another component.
+	 * Optional, defaults to false.
+	 */
+	asChild?: boolean;
+
+	/**
+	 * Additional class names to apply custom styles to the multi-select component.
+	 * Optional, can be used to add custom styles.
+	 */
+	className?: string;
+
+	/**
+	 * If true, disables the select all functionality.
+	 * Optional, defaults to false.
+	 */
+	hideSelectAll?: boolean;
+
+	/**
+	 * If true, shows search functionality in the popover.
+	 * If false, hides the search input completely.
+	 * Optional, defaults to true.
+	 */
+	searchable?: boolean;
+
+	/**
+	 * Custom empty state message when no options match search.
+	 * Optional, defaults to "No results found."
+	 */
+	emptyIndicator?: React.ReactNode;
+
+	/**
+	 * If true, allows the component to grow and shrink with its content.
+	 * If false, uses fixed width behavior.
+	 * Optional, defaults to false.
+	 */
+	autoSize?: boolean;
+
+	/**
+	 * If true, shows badges in a single line with horizontal scroll.
+	 * If false, badges wrap to multiple lines.
+	 * Optional, defaults to false.
+	 */
+	singleLine?: boolean;
+
+	/**
+	 * Custom CSS class for the popover content.
+	 * Optional, can be used to customize popover appearance.
+	 */
+	popoverClassName?: string;
+
+	/**
+	 * If true, disables the component completely.
+	 * Optional, defaults to false.
+	 */
+	disabled?: boolean;
+
+	/**
+	 * Responsive configuration for different screen sizes.
+	 * Allows customizing maxCount and other properties based on viewport.
+	 * Can be boolean true for default responsive behavior or an object for custom configuration.
+	 */
+	responsive?:
+		| boolean
+		| {
+				/** Configuration for mobile devices (< 640px) */
+				mobile?: {
+					maxCount?: number;
+					hideIcons?: boolean;
+					compactMode?: boolean;
+				};
+				/** Configuration for tablet devices (640px - 1024px) */
+				tablet?: {
+					maxCount?: number;
+					hideIcons?: boolean;
+					compactMode?: boolean;
+				};
+				/** Configuration for desktop devices (> 1024px) */
+				desktop?: {
+					maxCount?: number;
+					hideIcons?: boolean;
+					compactMode?: boolean;
+				};
+		  };
+
+	/**
+	 * Minimum width for the component.
+	 * Optional, defaults to auto-sizing based on content.
+	 * When set, component will not shrink below this width.
+	 */
+	minWidth?: string;
+
+	/**
+	 * Maximum width for the component.
+	 * Optional, defaults to 100% of container.
+	 * Component will not exceed container boundaries.
+	 */
+	maxWidth?: string;
+
+	/**
+	 * If true, automatically removes duplicate options based on their value.
+	 * Optional, defaults to false (shows warning in dev mode instead).
+	 */
+	deduplicateOptions?: boolean;
+
+	/**
+	 * If true, the component will reset its internal state when defaultValue changes.
+	 * Useful for React Hook Form integration and form reset functionality.
+	 * Optional, defaults to true.
+	 */
+	resetOnDefaultValueChange?: boolean;
+
+	/**
+	 * If true, automatically closes the popover after selecting an option.
+	 * Useful for single-selection-like behavior or mobile UX.
+	 * Optional, defaults to false.
+	 */
+	closeOnSelect?: boolean;
+}
+
+/**
+ * Imperative methods exposed through ref
+ */
+export interface ComboboxProRef {
+	/**
+	 * Programmatically reset the component to its default value
+	 */
+	reset: () => void;
+	/**
+	 * Get current selected values
+	 */
+	getSelectedValues: () => string[];
+	/**
+	 * Set selected values programmatically
+	 */
+	setSelectedValues: (values: string[]) => void;
+	/**
+	 * Clear all selected values
+	 */
+	clear: () => void;
+	/**
+	 * Focus the component
+	 */
+	focus: () => void;
+}
+
+export const ComboboxPro = React.forwardRef<ComboboxProRef, ComboboxProProps>(
+	(
+		{
+			options,
+			onValueChange,
+			variant,
+			defaultValue = [],
+			placeholder = "Select options",
+			animation = 0,
+			animationConfig,
+			maxCount = 3,
+			modalPopover = false,
+			asChild = false,
+			className,
+			hideSelectAll = false,
+			searchable = true,
+			emptyIndicator,
+			autoSize = false,
+			singleLine = false,
+			popoverClassName,
+			disabled = false,
+			responsive,
+			minWidth,
+			maxWidth,
+			deduplicateOptions = false,
+			resetOnDefaultValueChange = true,
+			closeOnSelect = false,
+			...props
+		},
+		ref
+	) => {
+		const [selectedValues, setSelectedValues] =
+			React.useState<string[]>(defaultValue);
+		const [isPopoverOpen, setIsPopoverOpen] = React.useState(false);
+		const [isAnimating, setIsAnimating] = React.useState(false);
+		const [searchValue, setSearchValue] = React.useState("");
+
+		const [politeMessage, setPoliteMessage] = React.useState("");
+		const [assertiveMessage, setAssertiveMessage] = React.useState("");
+		const prevSelectedCount = React.useRef(selectedValues.length);
+		const prevIsOpen = React.useRef(isPopoverOpen);
+		const prevSearchValue = React.useRef(searchValue);
+
+		const announce = React.useCallback(
+			(message: string, priority: "polite" | "assertive" = "polite") => {
+				if (priority === "assertive") {
+					setAssertiveMessage(message);
+					setTimeout(() => setAssertiveMessage(""), 100);
+				} else {
+					setPoliteMessage(message);
+					setTimeout(() => setPoliteMessage(""), 100);
+				}
+			},
+			[]
+		);
+
+		const multiSelectId = React.useId();
+		const listboxId = `${multiSelectId}-listbox`;
+		const triggerDescriptionId = `${multiSelectId}-description`;
+		const selectedCountId = `${multiSelectId}-count`;
+
+		const prevDefaultValueRef = React.useRef<string[]>(defaultValue);
+
+		const isGroupedOptions = React.useCallback(
+			(
+				opts: ComboboxProOption[] | ComboboxProGroup[]
+			): opts is ComboboxProGroup[] => {
+				return opts.length > 0 && "heading" in opts[0];
+			},
+			[]
+		);
+
+		const arraysEqual = React.useCallback(
+			(a: string[], b: string[]): boolean => {
+				if (a.length !== b.length) return false;
+				const sortedA = [...a].sort();
+				const sortedB = [...b].sort();
+				return sortedA.every((val, index) => val === sortedB[index]);
+			},
+			[]
+		);
+
+		const resetToDefault = React.useCallback(() => {
+			setSelectedValues(defaultValue);
+			setIsPopoverOpen(false);
+			setSearchValue("");
+			onValueChange(defaultValue);
+		}, [defaultValue, onValueChange]);
+
+		const buttonRef = React.useRef<HTMLButtonElement>(null);
+
+		React.useImperativeHandle(
+			ref,
+			() => ({
+				reset: resetToDefault,
+				getSelectedValues: () => selectedValues,
+				setSelectedValues: (values: string[]) => {
+					setSelectedValues(values);
+					onValueChange(values);
+				},
+				clear: () => {
+					setSelectedValues([]);
+					onValueChange([]);
+				},
+				focus: () => {
+					if (buttonRef.current) {
+						buttonRef.current.focus();
+						const originalOutline = buttonRef.current.style.outline;
+						const originalOutlineOffset = buttonRef.current.style.outlineOffset;
+						buttonRef.current.style.outline = "2px solid hsl(var(--ring))";
+						buttonRef.current.style.outlineOffset = "2px";
+						setTimeout(() => {
+							if (buttonRef.current) {
+								buttonRef.current.style.outline = originalOutline;
+								buttonRef.current.style.outlineOffset = originalOutlineOffset;
+							}
+						}, 1000);
+					}
+				},
+			}),
+			[resetToDefault, selectedValues, onValueChange]
+		);
+
+		const [screenSize, setScreenSize] = React.useState<
+			"mobile" | "tablet" | "desktop"
+		>("desktop");
+
+		React.useEffect(() => {
+			if (typeof window === "undefined") return;
+			const handleResize = () => {
+				const width = window.innerWidth;
+				if (width < 640) {
+					setScreenSize("mobile");
+				} else if (width < 1024) {
+					setScreenSize("tablet");
+				} else {
+					setScreenSize("desktop");
+				}
+			};
+			handleResize();
+			window.addEventListener("resize", handleResize);
+			return () => {
+				if (typeof window !== "undefined") {
+					window.removeEventListener("resize", handleResize);
+				}
+			};
+		}, []);
+
+		const getResponsiveSettings = () => {
+			if (!responsive) {
+				return {
+					maxCount: maxCount,
+					hideIcons: false,
+					compactMode: false,
+				};
+			}
+			if (responsive === true) {
+				const defaultResponsive = {
+					mobile: { maxCount: 2, hideIcons: false, compactMode: true },
+					tablet: { maxCount: 4, hideIcons: false, compactMode: false },
+					desktop: { maxCount: 6, hideIcons: false, compactMode: false },
+				};
+				const currentSettings = defaultResponsive[screenSize];
+				return {
+					maxCount: currentSettings?.maxCount ?? maxCount,
+					hideIcons: currentSettings?.hideIcons ?? false,
+					compactMode: currentSettings?.compactMode ?? false,
+				};
+			}
+			const currentSettings = responsive[screenSize];
+			return {
+				maxCount: currentSettings?.maxCount ?? maxCount,
+				hideIcons: currentSettings?.hideIcons ?? false,
+				compactMode: currentSettings?.compactMode ?? false,
+			};
+		};
+
+		const responsiveSettings = getResponsiveSettings();
+
+		const getBadgeAnimationClass = () => {
+			if (animationConfig?.badgeAnimation) {
+				switch (animationConfig.badgeAnimation) {
+					case "bounce":
+						return isAnimating
+							? "animate-bounce"
+							: "hover:-translate-y-1 hover:scale-110";
+					case "pulse":
+						return "hover:animate-pulse";
+					case "wiggle":
+						return "hover:animate-wiggle";
+					case "fade":
+						return "hover:opacity-80";
+					case "slide":
+						return "hover:translate-x-1";
+					case "none":
+						return "";
+					default:
+						return "";
+				}
+			}
+			return isAnimating ? "animate-bounce" : "";
+		};
+
+		const getPopoverAnimationClass = () => {
+			if (animationConfig?.popoverAnimation) {
+				switch (animationConfig.popoverAnimation) {
+					case "scale":
+						return "animate-scaleIn";
+					case "slide":
+						return "animate-slideInDown";
+					case "fade":
+						return "animate-fadeIn";
+					case "flip":
+						return "animate-flipIn";
+					case "none":
+						return "";
+					default:
+						return "";
+				}
+			}
+			return "";
+		};
+
+		const getAllOptions = React.useCallback((): ComboboxProOption[] => {
+			if (options.length === 0) return [];
+			let allOptions: ComboboxProOption[];
+			if (isGroupedOptions(options)) {
+				allOptions = options.flatMap((group) => group.options);
+			} else {
+				allOptions = options;
+			}
+			const valueSet = new Set<string>();
+			const duplicates: string[] = [];
+			const uniqueOptions: ComboboxProOption[] = [];
+			allOptions.forEach((option) => {
+				if (valueSet.has(option.value)) {
+					duplicates.push(option.value);
+					if (!deduplicateOptions) {
+						uniqueOptions.push(option);
+					}
+				} else {
+					valueSet.add(option.value);
+					uniqueOptions.push(option);
+				}
+			});
+			if (process.env.NODE_ENV === "development" && duplicates.length > 0) {
+				const action = deduplicateOptions
+					? "automatically removed"
+					: "detected";
+				console.warn(
+					`ComboboxPro: Duplicate option values ${action}: ${duplicates.join(
+						", "
+					)}. ` +
+						`${
+							deduplicateOptions
+								? "Duplicates have been removed automatically."
+								: "This may cause unexpected behavior. Consider setting 'deduplicateOptions={true}' or ensure all option values are unique."
+						}`
+				);
+			}
+			return deduplicateOptions ? uniqueOptions : allOptions;
+		}, [options, deduplicateOptions, isGroupedOptions]);
+
+		const getOptionByValue = React.useCallback(
+			(value: string): ComboboxProOption | undefined => {
+				const option = getAllOptions().find((option) => option.value === value);
+				if (!option && process.env.NODE_ENV === "development") {
+					console.warn(
+						`ComboboxPro: Option with value "${value}" not found in options list`
+					);
+				}
+				return option;
+			},
+			[getAllOptions]
+		);
+
+		const filteredOptions = React.useMemo(() => {
+			if (!searchable || !searchValue) return options;
+			if (options.length === 0) return [];
+			if (isGroupedOptions(options)) {
+				return options
+					.map((group) => ({
+						...group,
+						options: group.options.filter(
+							(option) =>
+								option.label
+									.toLowerCase()
+									.includes(searchValue.toLowerCase()) ||
+								option.value.toLowerCase().includes(searchValue.toLowerCase())
+						),
+					}))
+					.filter((group) => group.options.length > 0);
+			}
+			return options.filter(
+				(option) =>
+					option.label.toLowerCase().includes(searchValue.toLowerCase()) ||
+					option.value.toLowerCase().includes(searchValue.toLowerCase())
+			);
+		}, [options, searchValue, searchable, isGroupedOptions]);
+
+		const handleInputKeyDown = (
+			event: React.KeyboardEvent<HTMLInputElement>
+		) => {
+			if (event.key === "Enter") {
+				setIsPopoverOpen(true);
+			} else if (event.key === "Backspace" && !event.currentTarget.value) {
+				const newSelectedValues = [...selectedValues];
+				newSelectedValues.pop();
+				setSelectedValues(newSelectedValues);
+				onValueChange(newSelectedValues);
+			}
+		};
+
+		const toggleOption = (optionValue: string) => {
+			if (disabled) return;
+			const option = getOptionByValue(optionValue);
+			if (option?.disabled) return;
+			const newSelectedValues = selectedValues.includes(optionValue)
+				? selectedValues.filter((value) => value !== optionValue)
+				: [...selectedValues, optionValue];
+			setSelectedValues(newSelectedValues);
+			onValueChange(newSelectedValues);
+			if (closeOnSelect) {
+				setIsPopoverOpen(false);
+			}
+		};
+
+		const handleClear = () => {
+			if (disabled) return;
+			setSelectedValues([]);
+			onValueChange([]);
+		};
+
+		const handleTogglePopover = () => {
+			if (disabled) return;
+			setIsPopoverOpen((prev) => !prev);
+		};
+
+		const clearExtraOptions = () => {
+			if (disabled) return;
+			const newSelectedValues = selectedValues.slice(
+				0,
+				responsiveSettings.maxCount
+			);
+			setSelectedValues(newSelectedValues);
+			onValueChange(newSelectedValues);
+		};
+
+		const toggleAll = () => {
+			if (disabled) return;
+			const allOptions = getAllOptions().filter((option) => !option.disabled);
+			if (selectedValues.length === allOptions.length) {
+				handleClear();
+			} else {
+				const allValues = allOptions.map((option) => option.value);
+				setSelectedValues(allValues);
+				onValueChange(allValues);
+			}
+
+			if (closeOnSelect) {
+				setIsPopoverOpen(false);
+			}
+		};
+
+		React.useEffect(() => {
+			if (!resetOnDefaultValueChange) return;
+			const prevDefaultValue = prevDefaultValueRef.current;
+			if (!arraysEqual(prevDefaultValue, defaultValue)) {
+				if (!arraysEqual(selectedValues, defaultValue)) {
+					setSelectedValues(defaultValue);
+				}
+				prevDefaultValueRef.current = [...defaultValue];
+			}
+		}, [defaultValue, selectedValues, arraysEqual, resetOnDefaultValueChange]);
+
+		const getWidthConstraints = () => {
+			const defaultMinWidth = screenSize === "mobile" ? "0px" : "200px";
+			const effectiveMinWidth = minWidth || defaultMinWidth;
+			const effectiveMaxWidth = maxWidth || "100%";
+			return {
+				minWidth: effectiveMinWidth,
+				maxWidth: effectiveMaxWidth,
+				width: autoSize ? "auto" : "100%",
+			};
+		};
+
+		const widthConstraints = getWidthConstraints();
+
+		React.useEffect(() => {
+			if (!isPopoverOpen) {
+				setSearchValue("");
+			}
+		}, [isPopoverOpen]);
+
+		React.useEffect(() => {
+			const selectedCount = selectedValues.length;
+			const allOptions = getAllOptions();
+			const totalOptions = allOptions.filter((opt) => !opt.disabled).length;
+			if (selectedCount !== prevSelectedCount.current) {
+				const diff = selectedCount - prevSelectedCount.current;
+				if (diff > 0) {
+					const addedItems = selectedValues.slice(-diff);
+					const addedLabels = addedItems
+						.map(
+							(value) => allOptions.find((opt) => opt.value === value)?.label
+						)
+						.filter(Boolean);
+
+					if (addedLabels.length === 1) {
+						announce(
+							`${addedLabels[0]} selected. ${selectedCount} of ${totalOptions} options selected.`
+						);
+					} else {
+						announce(
+							`${addedLabels.length} options selected. ${selectedCount} of ${totalOptions} total selected.`
+						);
+					}
+				} else if (diff < 0) {
+					announce(
+						`Option removed. ${selectedCount} of ${totalOptions} options selected.`
+					);
+				}
+				prevSelectedCount.current = selectedCount;
+			}
+
+			if (isPopoverOpen !== prevIsOpen.current) {
+				if (isPopoverOpen) {
+					announce(
+						`Dropdown opened. ${totalOptions} options available. Use arrow keys to navigate.`
+					);
+				} else {
+					announce("Dropdown closed.");
+				}
+				prevIsOpen.current = isPopoverOpen;
+			}
+
+			if (
+				searchValue !== prevSearchValue.current &&
+				searchValue !== undefined
+			) {
+				if (searchValue && isPopoverOpen) {
+					const filteredCount = allOptions.filter(
+						(opt) =>
+							opt.label.toLowerCase().includes(searchValue.toLowerCase()) ||
+							opt.value.toLowerCase().includes(searchValue.toLowerCase())
+					).length;
+
+					announce(
+						`${filteredCount} option${
+							filteredCount === 1 ? "" : "s"
+						} found for "${searchValue}"`
+					);
+				}
+				prevSearchValue.current = searchValue;
+			}
+		}, [selectedValues, isPopoverOpen, searchValue, announce, getAllOptions]);
+
+		return (
+			<>
+				<div className="sr-only">
+					<div aria-live="polite" aria-atomic="true" role="status">
+						{politeMessage}
+					</div>
+					<div aria-live="assertive" aria-atomic="true" role="alert">
+						{assertiveMessage}
+					</div>
+				</div>
+
+				<Popover
+					open={isPopoverOpen}
+					onOpenChange={setIsPopoverOpen}
+					modal={modalPopover}>
+					<div id={triggerDescriptionId} className="sr-only">
+						Multi-select dropdown. Use arrow keys to navigate, Enter to select,
+						and Escape to close.
+					</div>
+					<div id={selectedCountId} className="sr-only" aria-live="polite">
+						{selectedValues.length === 0
+							? "No options selected"
+							: `${selectedValues.length} option${
+									selectedValues.length === 1 ? "" : "s"
+							  } selected: ${selectedValues
+									.map((value) => getOptionByValue(value)?.label)
+									.filter(Boolean)
+									.join(", ")}`}
+					</div>
+
+					<PopoverTrigger asChild>
+						<Button
+							ref={buttonRef}
+							{...props}
+							onClick={handleTogglePopover}
+							disabled={disabled}
+							role="combobox"
+							aria-expanded={isPopoverOpen}
+							aria-haspopup="listbox"
+							aria-controls={isPopoverOpen ? listboxId : undefined}
+							aria-describedby={`${triggerDescriptionId} ${selectedCountId}`}
+							aria-label={`Multi-select: ${selectedValues.length} of ${
+								getAllOptions().length
+							} options selected. ${placeholder}`}
+							className={cn(
+								"flex p-1 rounded-md border min-h-10 h-auto items-center justify-between bg-inherit hover:bg-inherit [&_svg]:pointer-events-auto",
+								autoSize ? "w-auto" : "w-full",
+								responsiveSettings.compactMode && "min-h-8 text-sm",
+								screenSize === "mobile" && "min-h-12 text-base",
+								disabled && "opacity-50 cursor-not-allowed",
+								className
+							)}
+							style={{
+								...widthConstraints,
+								maxWidth: `min(${widthConstraints.maxWidth}, 100%)`,
+							}}>
+							{selectedValues.length > 0 ? (
+								<div className="flex justify-between items-center w-full">
+									<div
+										className={cn(
+											"flex items-center gap-1",
+											singleLine
+												? "overflow-x-auto multiselect-singleline-scroll"
+												: "flex-wrap",
+											responsiveSettings.compactMode && "gap-0.5"
+										)}
+										style={
+											singleLine
+												? {
+														paddingBottom: "4px",
+												  }
+												: {}
+										}>
+										{selectedValues
+											.slice(0, responsiveSettings.maxCount)
+											.map((value) => {
+												const option = getOptionByValue(value);
+												const IconComponent = option?.icon;
+												const customStyle = option?.style;
+												if (!option) {
+													return null;
+												}
+												const badgeStyle: React.CSSProperties = {
+													animationDuration: `${animation}s`,
+													...(customStyle?.badgeColor && {
+														backgroundColor: customStyle.badgeColor,
+													}),
+													...(customStyle?.gradient && {
+														background: customStyle.gradient,
+														color: "white",
+													}),
+												};
+												return (
+													<Badge
+														key={value}
+														className={cn(
+                              "border-0 rounded-lg",
+															getBadgeAnimationClass(),
+															comboboxProVariants({ variant }),
+															customStyle?.gradient &&
+																"text-white border-transparent",
+															responsiveSettings.compactMode &&
+																"text-xs px-1.5 py-0.5",
+															screenSize === "mobile" &&
+																"max-w-[120px] truncate",
+															singleLine && "shrink-0 whitespace-nowrap",
+															"[&>svg]:pointer-events-auto"
+														)}
+														style={{
+															...badgeStyle,
+															animationDuration: `${
+																animationConfig?.duration || animation
+															}s`,
+															animationDelay: `${animationConfig?.delay || 0}s`,
+														}}>
+														{option.avatar && !responsiveSettings.hideIcons ? (
+															<Avatar
+																className={cn(
+																	"h-5 w-5 mr-2",
+																	responsiveSettings.compactMode && "h-4 w-4 mr-1"
+																)}>
+																<AvatarImage src={option.avatar} alt={option.label} />
+																<AvatarFallback className="text-xs">
+																	{option.label.charAt(0).toUpperCase()}
+																</AvatarFallback>
+															</Avatar>
+														) : IconComponent && !responsiveSettings.hideIcons ? (
+															<IconComponent
+																className={cn(
+																	"h-4 w-4 mr-2",
+																	responsiveSettings.compactMode &&
+																		"h-3 w-3 mr-1",
+																	customStyle?.iconColor && "text-current"
+																)}
+																{...(customStyle?.iconColor && {
+																	style: { color: customStyle.iconColor },
+																})}
+															/>
+														) : null}
+														<span
+															className={cn(
+																screenSize === "mobile" && "truncate"
+															)}>
+															{option.label}
+														</span>
+														<div
+															role="button"
+															tabIndex={0}
+															onClick={(event) => {
+																event.stopPropagation();
+																toggleOption(value);
+															}}
+															onKeyDown={(event) => {
+																if (
+																	event.key === "Enter" ||
+																	event.key === " "
+																) {
+																	event.preventDefault();
+																	event.stopPropagation();
+																	toggleOption(value);
+																}
+															}}
+															aria-label={`Remove ${option.label} from selection`}
+															className="cursor-pointer hover:bg-white/20 rounded-sm p-0.5 -m-0.5 focus:outline-none focus:ring-1 focus:ring-white/50">
+															<XIcon
+																className={cn(
+																	"h-3 w-3",
+																	responsiveSettings.compactMode &&
+																		"h-2.5 w-2.5"
+																)}
+															/>
+														</div>
+													</Badge>
+												);
+											})
+											.filter(Boolean)}
+										{selectedValues.length > responsiveSettings.maxCount && (
+											<Badge
+												className={cn(
+													"bg-transparent text-foreground border-foreground/1 hover:bg-transparent border-0 rounded-lg",
+													getBadgeAnimationClass(),
+													comboboxProVariants({ variant }),
+													responsiveSettings.compactMode &&
+														"text-xs px-1.5 py-0.5",
+													singleLine && "shrink-0 whitespace-nowrap",
+													"[&>svg]:pointer-events-auto"
+												)}
+												style={{
+													animationDuration: `${
+														animationConfig?.duration || animation
+													}s`,
+													animationDelay: `${animationConfig?.delay || 0}s`,
+												}}>
+												{`+ ${
+													selectedValues.length - responsiveSettings.maxCount
+												} more`}
+												<XIcon
+													className={cn(
+														"ml-2 h-4 w-4 cursor-pointer",
+														responsiveSettings.compactMode && "ml-1 h-3 w-3"
+													)}
+													onClick={(event) => {
+														event.stopPropagation();
+														clearExtraOptions();
+													}}
+												/>
+											</Badge>
+										)}
+									</div>
+									<div className="flex items-center justify-between">
+										<div
+											role="button"
+											tabIndex={0}
+											onClick={(event) => {
+												event.stopPropagation();
+												handleClear();
+											}}
+											onKeyDown={(event) => {
+												if (event.key === "Enter" || event.key === " ") {
+													event.preventDefault();
+													event.stopPropagation();
+													handleClear();
+												}
+											}}
+											aria-label={`Clear all ${selectedValues.length} selected options`}
+											className="flex items-center justify-center h-4 w-4 mx-2 cursor-pointer text-muted-foreground hover:text-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-1 rounded-sm">
+											<XIcon className="h-4 w-4" />
+										</div>
+										<Separator
+											orientation="vertical"
+											className="flex min-h-6 h-full"
+										/>
+										<ChevronsUpDownIcon
+											className="h-4 mx-2 cursor-pointer text-muted-foreground"
+											aria-hidden="true"
+										/>
+									</div>
+								</div>
+							) : (
+								<div className="flex items-center justify-between w-full mx-auto">
+									<span className="text-sm text-muted-foreground mx-3">
+										{placeholder}
+									</span>
+									<ChevronsUpDownIcon className="h-4 cursor-pointer text-muted-foreground mx-2" />
+								</div>
+							)}
+						</Button>
+					</PopoverTrigger>
+					<PopoverContent
+						id={listboxId}
+						role="listbox"
+						aria-multiselectable="true"
+						aria-label="Available options"
+						className={cn(
+							"w-auto p-0",
+							getPopoverAnimationClass(),
+							screenSize === "mobile" && "w-[85vw] max-w-[280px]",
+							screenSize === "tablet" && "w-[70vw] max-w-md",
+							screenSize === "desktop" && "min-w-[300px]",
+							popoverClassName
+						)}
+						style={{
+							animationDuration: `${animationConfig?.duration || animation}s`,
+							animationDelay: `${animationConfig?.delay || 0}s`,
+							maxWidth: `min(${widthConstraints.maxWidth}, 85vw)`,
+							maxHeight: screenSize === "mobile" ? "70vh" : "60vh",
+							touchAction: "manipulation",
+						}}
+						align="start"
+						onEscapeKeyDown={() => setIsPopoverOpen(false)}>
+						<Command>
+							{searchable && (
+								<CommandInput
+									placeholder="Search options..."
+									onKeyDown={handleInputKeyDown}
+									value={searchValue}
+									onValueChange={setSearchValue}
+									aria-label="Search through available options"
+									aria-describedby={`${multiSelectId}-search-help`}
+								/>
+							)}
+							{searchable && (
+								<div id={`${multiSelectId}-search-help`} className="sr-only">
+									Type to filter options. Use arrow keys to navigate results.
+								</div>
+							)}
+							<CommandList
+								className={cn(
+									"max-h-[40vh] overflow-y-auto multiselect-scrollbar",
+									screenSize === "mobile" && "max-h-[50vh]",
+									"overscroll-behavior-y-contain"
+								)}>
+								<CommandEmpty>
+									{emptyIndicator || "No results found."}
+								</CommandEmpty>{" "}
+								{!hideSelectAll && !searchValue && (
+									<CommandGroup>
+										<CommandItem
+											key="all"
+											onSelect={toggleAll}
+											role="option"
+											aria-selected={
+												selectedValues.length ===
+												getAllOptions().filter((opt) => !opt.disabled).length
+											}
+											aria-label={`Select all ${
+												getAllOptions().length
+											} options`}
+											className="cursor-pointer">
+											<div
+												className={cn(
+													"flex h-4 w-4 items-center justify-center rounded border border-primary",
+													selectedValues.length ===
+														getAllOptions().filter((opt) => !opt.disabled)
+															.length
+														? "bg-primary text-primary-foreground"
+														: "opacity-50 [&_svg]:invisible"
+												)}
+												aria-hidden="true">
+												<Check className="h-4 w-4 text-primary-foreground" strokeWidth={1.5} />
+											</div>
+											<span>
+												(Select All
+												{getAllOptions().length > 20
+													? ` - ${getAllOptions().length} options`
+													: ""}
+												)
+											</span>
+										</CommandItem>
+									</CommandGroup>
+								)}
+								{isGroupedOptions(filteredOptions) ? (
+									filteredOptions.map((group) => (
+										<CommandGroup key={group.heading} heading={group.heading}>
+											{group.options.map((option) => {
+												const isSelected = selectedValues.includes(
+													option.value
+												);
+												return (
+													<CommandItem
+														key={option.value}
+														onSelect={() => toggleOption(option.value)}
+														role="option"
+														aria-selected={isSelected}
+														aria-disabled={option.disabled}
+														aria-label={`${option.label}${
+															isSelected ? ", selected" : ", not selected"
+														}${option.disabled ? ", disabled" : ""}`}
+														className={cn(
+															"cursor-pointer",
+															option.disabled && "opacity-50 cursor-not-allowed"
+														)}
+														disabled={option.disabled}>
+														<div
+															className={cn(
+																"flex h-4 w-4 items-center justify-center rounded border border-primary",
+																isSelected
+																	? "bg-primary text-primary-foreground"
+																	: "opacity-50 [&_svg]:invisible"
+															)}
+															aria-hidden="true">
+															<Check className="h-4 w-4 text-primary-foreground" strokeWidth={1.5} />
+														</div>
+														{option.avatar ? (
+															<Avatar className="h-5 w-5">
+																<AvatarImage src={option.avatar} alt={option.label} />
+																<AvatarFallback className="text-xs">
+																	{option.label.charAt(0).toUpperCase()}
+																</AvatarFallback>
+															</Avatar>
+														) : option.icon ? (
+															<option.icon
+																className="h-4 w-4 text-muted-foreground"
+																aria-hidden="true"
+															/>
+														) : null}
+														<span>{option.label}</span>
+													</CommandItem>
+												);
+											})}
+										</CommandGroup>
+									))
+								) : (
+									<CommandGroup>
+										{filteredOptions.map((option) => {
+											const isSelected = selectedValues.includes(option.value);
+											return (
+												<CommandItem
+													key={option.value}
+													onSelect={() => toggleOption(option.value)}
+													role="option"
+													aria-selected={isSelected}
+													aria-disabled={option.disabled}
+													aria-label={`${option.label}${
+														isSelected ? ", selected" : ", not selected"
+													}${option.disabled ? ", disabled" : ""}`}
+													className={cn(
+														"cursor-pointer",
+														option.disabled && "opacity-50 cursor-not-allowed"
+													)}
+													disabled={option.disabled}>
+													<div
+														className={cn(
+															"flex h-4 w-4 items-center justify-center rounded border border-primary",
+															isSelected
+																? "bg-primary text-primary-foreground"
+																: "opacity-50 [&_svg]:invisible"
+														)}
+														aria-hidden="true">
+														<Check className="h-4 w-4 text-primary-foreground" strokeWidth={1.5} />
+													</div>
+													{option.avatar ? (
+														<Avatar className="h-5 w-5">
+															<AvatarImage src={option.avatar} alt={option.label} />
+															<AvatarFallback className="text-xs">
+																{option.label.charAt(0).toUpperCase()}
+															</AvatarFallback>
+														</Avatar>
+													) : option.icon ? (
+														<option.icon
+															className="h-4 w-4 text-muted-foreground"
+															aria-hidden="true"
+														/>
+													) : null}
+													<span>{option.label}</span>
+												</CommandItem>
+											);
+										})}
+									</CommandGroup>
+								)}
+								<CommandSeparator />
+								<CommandGroup>
+									<div className="flex items-center justify-between">
+										{selectedValues.length > 0 && (
+											<>
+												<CommandItem
+													onSelect={handleClear}
+													className="flex-1 justify-center cursor-pointer">
+													Clear
+												</CommandItem>
+												<Separator
+													orientation="vertical"
+													className="flex min-h-6 h-full"
+												/>
+											</>
+										)}
+										<CommandItem
+											onSelect={() => setIsPopoverOpen(false)}
+											className="flex-1 justify-center cursor-pointer max-w-full">
+											Close
+										</CommandItem>
+									</div>
+								</CommandGroup>
+							</CommandList>
+						</Command>
+					</PopoverContent>
+					{animation > 0 && selectedValues.length > 0 && (
+						<WandSparkles
+							className={cn(
+								"cursor-pointer my-2 text-foreground bg-background w-3 h-3",
+								isAnimating ? "" : "text-muted-foreground"
+							)}
+							onClick={() => setIsAnimating(!isAnimating)}
+						/>
+					)}
+				</Popover>
+			</>
+		);
+	}
+);
+
+ComboboxPro.displayName = "ComboboxPro";
+export type { ComboboxProOption, ComboboxProGroup, ComboboxProProps };
