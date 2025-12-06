@@ -1,6 +1,6 @@
 import * as React from 'react';
-import { Button } from '../../ui/Button';
-import { Copy, Check } from '@c4/shad-icons';
+import { Button } from '@c4/reactui';
+import { CopyIcon, CircleCheck } from '@c4/shad-icons';
 
 // Simple class name utility for self-contained component
 function cn(...classes: (string | boolean | null | undefined)[]): string {
@@ -9,10 +9,10 @@ function cn(...classes: (string | boolean | null | undefined)[]): string {
 
 // Size variant styles matching button sizes
 const sizeVariants = {
-  xs: "h-7 px-2 text-xs gap-1",
-  sm: "h-8 px-2.5 text-xs gap-1.5",
-  md: "h-9 px-3 text-sm gap-2", 
-  lg: "h-11 px-4 text-base gap-2.5",
+  xs: "py-1.5 px-2 text-xs gap-1",
+  sm: "py-1.5 px-3 text-sm gap-1.5",
+  md: "py-2 px-4 text-sm gap-2", 
+  lg: "py-2.5 px-6 text-sm gap-2.5",
 } as const;
 
 // Icon size based on button size
@@ -149,7 +149,7 @@ export const CopyButtonPro = React.forwardRef<HTMLButtonElement, CopyButtonProPr
       iconPosition = 'end',
       gap,
       iconColor,
-      textColor,
+      textColor = 'text-secondary-foreground',
       copiedDuration = 2000,
       onCopySuccess,
       onCopyError,
@@ -170,7 +170,7 @@ export const CopyButtonPro = React.forwardRef<HTMLButtonElement, CopyButtonProPr
       onClick?.(e);
     };
 
-    const Icon = copied ? Check : Copy;
+    const Icon = copied ? CircleCheck : CopyIcon ;
     const displayLabel = copied ? copiedLabel : label;
     
     // Determine gap class (custom gap overrides size default)
@@ -198,6 +198,7 @@ export const CopyButtonPro = React.forwardRef<HTMLButtonElement, CopyButtonProPr
               iconColor
             )}
             style={iconColor && !iconColor.startsWith('text-') ? { color: iconColor } : undefined}
+            strokeWidth={1.5}
           />
         )}
         
@@ -215,6 +216,7 @@ export const CopyButtonPro = React.forwardRef<HTMLButtonElement, CopyButtonProPr
               iconColor
             )}
             style={iconColor && !iconColor.startsWith('text-') ? { color: iconColor } : undefined}
+            strokeWidth={1.5}
           />
         )}
       </Button>
