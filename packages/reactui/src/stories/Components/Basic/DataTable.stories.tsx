@@ -91,9 +91,8 @@ import {
   PaginationContent,
   PaginationItem,
   PaginationEllipsis,
-} from "../../../components/ui/pagination";
-// PaginationProWithInput
-import { PaginationProGroup, PaginationProInfo, PaginationProNavigation, PaginationProPageSize } from '../../../components/variants/pagination/pagination-pro';
+} from "../../../components/ui/pagination"; 
+import { PaginationProGroup, PaginationProInfo, PaginationProNavigation, PaginationProPageSize,PaginationProWithInput } from '../../../components/variants/pagination/pagination-pro';
 import { Button } from "../../../components/ui/Button";
 import { Input } from "../../../components/ui/Input";
 import {
@@ -831,15 +830,15 @@ function DataTableDemo({
             </div>
           )}
           <div className="order-1 sm:order-2">
-            {/* <PaginationProWithInput
+            <PaginationProWithInput
               currentPage={table.getState().pagination.pageIndex + 1}
               totalPages={table.getPageCount()}
-              // onPageChange={page => table.setPageIndex(page - 1)}
+              onPageChange={page => table.setPageIndex(page - 1)}
               pageSize={table.getState().pagination.pageSize}
               totalItems={table.getFilteredRowModel().rows.length}
               pageSizes={[3, 5, 10, 20, 50]}
-              // onPageSizeChange={size => table.setPageSize(size)}
-            /> */}
+              onPageSizeChange={size => table.setPageSize(size)}
+            />
           </div>
         </div>
       )}
