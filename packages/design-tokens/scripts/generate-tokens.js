@@ -158,7 +158,10 @@ function generateOutputs({ defaultLight, defaultDark, hcLight, hcDark }) {
         const name = key.replace(/^--/, '');
         // Find the prefix for mapping - use Tailwind v4 conventions
         let twPrefix = '';
-        if (name.startsWith('color-') || name.startsWith('colors-')) {
+        if (name.startsWith('opacity-')) {
+          // Opacity tokens: --opacity-primary-10 -> --color-opacity-primary-10
+          twPrefix = '--color-' + name;
+        } else if (name.startsWith('color-') || name.startsWith('colors-')) {
           twPrefix = '--' + name;
         } else if (name.startsWith('spacing-')) {
           twPrefix = '--' + name;
@@ -195,7 +198,7 @@ function generateOutputs({ defaultLight, defaultDark, hcLight, hcDark }) {
     return out;
   }
 
-  // Helper to filter and normalize
+  // Helper to filter and normalize (EXCLUDES opacity tokens for JS exports)
   function filterAndNormalize(tokens) {
     if (!tokens || typeof tokens !== 'object') return {};
     const filtered = Object.fromEntries(
@@ -211,6 +214,20 @@ function generateOutputs({ defaultLight, defaultDark, hcLight, hcDark }) {
     return normalized;
   }
 
+  // Helper to filter and normalize for CSS (INCLUDES opacity tokens)
+  function filterAndNormalizeForCSS(tokens) {
+    if (!tokens || typeof tokens !== 'object') return {};
+    // For CSS output, INCLUDE opacity tokens
+    const normalized = {};
+    for (const [key, value] of Object.entries(tokens)) {
+      let cleanKey = key.replace(/^--+/, '');
+      cleanKey = cleanKey.replace(/\s+/g, '-');
+      const normKey = `--${normalizeCssVarName(cleanKey)}`;
+      normalized[normKey] = value;
+    }
+    return normalized;
+  }
+
   // Destructure arguments for clarity and avoid ReferenceError
   const args = arguments[0] || {};
   const _defaultLight = args.defaultLight || {};
@@ -218,15 +235,16 @@ function generateOutputs({ defaultLight, defaultDark, hcLight, hcDark }) {
   const _hcLight = args.hcLight || {};
   const _hcDark = args.hcDark || {};
   let themeCss = '';
-  themeCss += themeBlock(filterAndNormalize(_defaultLight), filterAndNormalize(_defaultDark));
+  // Use filterAndNormalizeForCSS for theme blocks to include opacity tokens
+  themeCss += themeBlock(filterAndNormalizeForCSS(_defaultLight), filterAndNormalizeForCSS(_defaultDark));
   // Insert high contrast blocks before @theme inline
   let hcCss = '';
   hcCss += '\n[data-theme="highContrast"] {\n';
-  hcCss += Object.entries(filterAndNormalize(_hcLight)).map(([key, value]) => `  ${key}: ${value};`).join('\n');
+  hcCss += Object.entries(filterAndNormalizeForCSS(_hcLight)).map(([key, value]) => `  ${key}: ${value};`).join('\n');
   hcCss += '\n}\n';
   if (_hcDark && Object.keys(_hcDark).length > 0) {
     hcCss += '[data-theme="highContrastDark"] {\n';
-    hcCss += Object.entries(filterAndNormalize(_hcDark)).map(([key, value]) => {
+    hcCss += Object.entries(filterAndNormalizeForCSS(_hcDark)).map(([key, value]) => {
       const keyName = key.replace(/-dark$/, '');
       return `  ${keyName}: ${value};`;
     }).join('\n');
@@ -306,11 +324,11 @@ function generateOutputs({ defaultLight, defaultDark, hcLight, hcDark }) {
 
   // CSS Custom Properties for both modes
   // This function now expects: { defaultLight, defaultDark, hcLight, hcDark }
-  // Defensive: filter and normalize all theme objects
-  const safeDefaultLight = filterAndNormalize(defaultLight || {});
-  const safeDefaultDark = filterAndNormalize(defaultDark || {});
-  const safeHCLight = filterAndNormalize(hcLight || {});
-  const safeHCDark = filterAndNormalize(hcDark || {});
+  // Defensive: filter and normalize all theme objects (WITH opacity tokens for CSS)
+  const safeDefaultLight = filterAndNormalizeForCSS(defaultLight || {});
+  const safeDefaultDark = filterAndNormalizeForCSS(defaultDark || {});
+  const safeHCLight = filterAndNormalizeForCSS(hcLight || {});
+  const safeHCDark = filterAndNormalizeForCSS(hcDark || {});
   const cssDefaultLight = Object.entries(safeDefaultLight)
     .map(([key, value]) => `  ${key}: ${value};`)
     .join('\n');
@@ -645,12 +663,12 @@ function run() {
 
   // Extract Default theme
   const defaultTheme = findThemeModes('Default');
-  const defaultLight = buildTokens([...defaultTheme.lightVars, ...effectVars.light]);
-  const defaultDark = buildTokens([...defaultTheme.darkVars, ...effectVars.dark]);
+  const defaultLight = buildTokens([...defaultTheme.lightVars, ...modeVars.light, ...effectVars.light]);
+  const defaultDark = buildTokens([...defaultTheme.darkVars, ...modeVars.dark, ...effectVars.dark]);
   // Extract High Contrast theme
   const hcTheme = findThemeModes('High Contrast');
-  const hcLight = buildTokens([...hcTheme.lightVars, ...effectVars.light]);
-  const hcDark = buildTokens([...hcTheme.darkVars, ...effectVars.dark]);
+  const hcLight = buildTokens([...hcTheme.lightVars, ...modeVars.light, ...effectVars.light]);
+  const hcDark = buildTokens([...hcTheme.darkVars, ...modeVars.dark, ...effectVars.dark]);
 
   // Add custom tokens if any
   let customVars = [];

@@ -12,7 +12,7 @@
         "overrides": [
           {
             "find": "text-primary",
-            "replace": "text-warning",
+            "replace": "text-opacity-neutral-99",
             "reason": "WCAG AA compliant link color"
           }
         ]

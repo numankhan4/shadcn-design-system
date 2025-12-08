@@ -1,5 +1,5 @@
 {
-  "timestamp": "2025-12-08T06:09:22.430Z",
+  "timestamp": "2025-12-08T11:16:38.167Z",
   "summary": {
     "totalComponents": 1,
     "totalChanges": 1,
@@ -12,11 +12,11 @@
       "variant": "variant/link",
       "method": "PARTIAL",
       "original": "text-primary underline-offset-4 hover:underline",
-      "updated": "text-warning underline-offset-4 hover:underline",
+      "updated": "text-opacity-neutral-99 underline-offset-4 hover:underline",
       "partialReplacements": [
         {
           "find": "text-primary",
-          "replace": "text-warning",
+          "replace": "text-opacity-neutral-99",
           "reason": "WCAG AA compliant link color"
         }
       ],
