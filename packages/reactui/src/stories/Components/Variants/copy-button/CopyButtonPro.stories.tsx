@@ -250,17 +250,17 @@ export const CodeBlockWithCopy: Story = {
 
       return (
         <div className="relative w-96">
-          <p>
+          <p className='mb-3'>
             Code block example with inline copy functionality.
             Shows how to integrate copy feature hook into complex UI patterns
           </p>
 
-          <pre className="bg-slate-900 text-slate-50 p-4 rounded-lg overflow-x-auto">
+          <pre className="bg-gray-400 text-slate-900 p-4 rounded-lg overflow-x-auto">
             <code className="text-sm">{codeSnippet}</code>
           </pre>
           <Button
             onClick={() => copyToClipboard(codeSnippet)}
-            className=""
+            className="mt-4"
           >
             {copied ? 'Copied!' : 'Copy'}
           </Button>
