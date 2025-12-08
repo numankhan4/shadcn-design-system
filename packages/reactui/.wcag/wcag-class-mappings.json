@@ -1,0 +1,22 @@
+{
+  "_comment": "WCAG Class Override Mappings - Flexible Mode",
+  "_description": "Structure: component > variant > variantKey > override config",
+  "_lastUpdated": "2025-12-06",
+  "button": {
+    "variant": {
+
+      "link": {
+        "_method": "PARTIAL_REPLACEMENT",
+        "_description": "Link button - primary color for text",
+        "_actualClasses": "text-primary underline-offset-4 hover:underline",
+        "overrides": [
+          {
+            "find": "text-primary",
+            "replace": "text-warning",
+            "reason": "WCAG AA compliant link color"
+          }
+        ]
+      }
+    }
+  }
+}
