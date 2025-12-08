@@ -71,7 +71,7 @@ export const PaginationProPageSize = React.forwardRef<
         value={pageSize?.toString()}
         onValueChange={(value) => onPageSizeChange?.(parseInt(value))}
       >
-        <SelectTrigger>
+        <SelectTrigger className="font-medium">
           <SelectValue placeholder={pageSize}>
             {showLabel ? pageSize : `${pageSize}/page`}
           </SelectValue>
@@ -114,9 +114,25 @@ export const PaginationProInfo = React.forwardRef<
     return `Page ${currentPage} of ${totalPages}`;
   };
 
+  // Helper function to style numbers with foreground color
+  const styleNumbersInText = (text: string) => {
+    // Split text by numbers and wrap numbers in spans
+    const parts = text.split(/(\d+)/);
+    return parts.map((part, index) => {
+      const isNumber = /^\d+$/.test(part);
+      return isNumber ? (
+        <span key={index} className="text-foreground font-medium">
+          {part}
+        </span>
+      ) : (
+        part
+      );
+    });
+  };
+
   return (
     <div ref={ref} className={cn('text-sm text-muted-foreground whitespace-nowrap', className)} {...props}>
-      {getInfoText()}
+      {styleNumbersInText(getInfoText())}
     </div>
   );
 });
@@ -491,7 +507,7 @@ export const PaginationProWithInput = React.forwardRef<
               onChange={(e) => handleInputChange(e.target.value)}
               onBlur={handleInputBlur}
               onKeyPress={handleInputKeyPress}
-              className="w-12 text-center border rounded"
+              className="w-10 text-center border rounded-lg"
             />
             <PaginationNext 
               onClick={handleNext}
@@ -529,7 +545,7 @@ export const PaginationProWithInput = React.forwardRef<
                 onChange={(e) => handleInputChange(e.target.value)}
                 onBlur={handleInputBlur}
                 onKeyPress={handleInputKeyPress}
-                className="w-12 text-center border rounded"
+                className="w-10 text-center border rounded-lg"
               />
               <PaginationNext 
                 onClick={handleNext}
