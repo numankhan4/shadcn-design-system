@@ -18,6 +18,66 @@
               }
             },
             {
+              "name": "opacity/neutral/10",
+              "type": "color",
+              "isAlias": false,
+              "value": "#1434CB1A"
+            },
+            {
+              "name": "opacity/neutral/20",
+              "type": "color",
+              "isAlias": false,
+              "value": "#1434CB33"
+            },
+            {
+              "name": "opacity/neutral/30",
+              "type": "color",
+              "isAlias": false,
+              "value": "#1434CB4D"
+            },
+            {
+              "name": "opacity/neutral/40",
+              "type": "color",
+              "isAlias": false,
+              "value": "#1434CB66"
+            },
+            {
+              "name": "opacity/neutral/50",
+              "type": "color",
+              "isAlias": false,
+              "value": "#1434CB80"
+            },
+            {
+              "name": "opacity/neutral/60",
+              "type": "color",
+              "isAlias": false,
+              "value": "#1434CB99"
+            },
+            {
+              "name": "opacity/neutral/70",
+              "type": "color",
+              "isAlias": false,
+              "value": "#1434CBB3"
+            },
+            {
+              "name": "opacity/neutral/80",
+              "type": "color",
+              "isAlias": false,
+              "value": "#1434CBCC"
+            },
+            {
+              "name": "opacity/neutral/90",
+              "type": "color",
+              "isAlias": false,
+              "value": "#1434CBE6"
+            },
+            {
+              "name": "opacity/neutral/99",
+              "type": "color",
+              "isAlias": false,
+              "value": "#1434CBFC"
+            },
+            {
               "name": "opacity/primary/10",
               "type": "color",
               "isAlias": false,
@@ -96,60 +156,6 @@
               "value": "#86899799"
             },
             {
-              "name": "opacity/neutral/10",
-              "type": "color",
-              "isAlias": false,
-              "value": "#1434CB1A"
-            },
-            {
-              "name": "opacity/neutral/20",
-              "type": "color",
-              "isAlias": false,
-              "value": "#1434CB33"
-            },
-            {
-              "name": "opacity/neutral/30",
-              "type": "color",
-              "isAlias": false,
-              "value": "#1434CB4D"
-            },
-            {
-              "name": "opacity/neutral/40",
-              "type": "color",
-              "isAlias": false,
-              "value": "#1434CB66"
-            },
-            {
-              "name": "opacity/neutral/50",
-              "type": "color",
-              "isAlias": false,
-              "value": "#1434CB80"
-            },
-            {
-              "name": "opacity/neutral/60",
-              "type": "color",
-              "isAlias": false,
-              "value": "#1434CB99"
-            },
-            {
-              "name": "opacity/neutral/70",
-              "type": "color",
-              "isAlias": false,
-              "value": "#1434CBB3"
-            },
-            {
-              "name": "opacity/neutral/80",
-              "type": "color",
-              "isAlias": false,
-              "value": "#1434CBCC"
-            },
-            {
-              "name": "opacity/neutral/90",
-              "type": "color",
-              "isAlias": false,
-              "value": "#1434CBE6"
-            },
-            {
               "name": "opacity/primary/20",
               "type": "color",
               "isAlias": false,
@@ -216,6 +222,30 @@
               "value": "#22973F99"
             },
             {
+              "name": "opacity/success/70",
+              "type": "color",
+              "isAlias": false,
+              "value": "#22973FB3"
+            },
+            {
+              "name": "opacity/success/80",
+              "type": "color",
+              "isAlias": false,
+              "value": "#22973FCC"
+            },
+            {
+              "name": "opacity/success/90",
+              "type": "color",
+              "isAlias": false,
+              "value": "#1D5E2EE6"
+            },
+            {
+              "name": "opacity/success/99",
+              "type": "color",
+              "isAlias": false,
+              "value": "#1D5E2EFC"
+            },
+            {
               "name": "opacity/warning/10",
               "type": "color",
               "isAlias": false,
@@ -276,6 +306,12 @@
               "value": "#9E132EE6"
             },
             {
+              "name": "opacity/destructive/99",
+              "type": "color",
+              "isAlias": false,
+              "value": "#9E132EFC"
+            },
+            {
               "name": "opacity/warning/20",
               "type": "color",
               "isAlias": false,
@@ -306,40 +342,88 @@
               "value": "#F97C0099"
             },
             {
+              "name": "opacity/warning/70",
+              "type": "color",
+              "isAlias": false,
+              "value": "#F97C00B3"
+            },
+            {
+              "name": "opacity/warning/80",
+              "type": "color",
+              "isAlias": false,
+              "value": "#F97C00CC"
+            },
+            {
+              "name": "opacity/warning/90",
+              "type": "color",
+              "isAlias": false,
+              "value": "#F97C00E6"
+            },
+            {
+              "name": "opacity/warning/99",
+              "type": "color",
+              "isAlias": false,
+              "value": "#F97C00FC"
+            },
+            {
               "name": "opacity/info/10",
               "type": "color",
               "isAlias": false,
-              "value": "#098AC01A"
+              "value": "#096E9B1A"
             },
             {
               "name": "opacity/info/20",
               "type": "color",
               "isAlias": false,
-              "value": "#098AC033"
+              "value": "#096E9B33"
             },
             {
               "name": "opacity/info/30",
               "type": "color",
               "isAlias": false,
-              "value": "#098AC04D"
+              "value": "#096E9B4D"
             },
             {
               "name": "opacity/info/40",
               "type": "color",
               "isAlias": false,
-              "value": "#098AC066"
+              "value": "#096E9B66"
             },
             {
               "name": "opacity/info/50",
               "type": "color",
               "isAlias": false,
-              "value": "#098AC080"
+              "value": "#096E9B80"
             },
             {
               "name": "opacity/info/60",
               "type": "color",
               "isAlias": false,
-              "value": "#098AC099"
+              "value": "#096E9B99"
+            },
+            {
+              "name": "opacity/info/70",
+              "type": "color",
+              "isAlias": false,
+              "value": "#096E9BB3"
+            },
+            {
+              "name": "opacity/info/80",
+              "type": "color",
+              "isAlias": false,
+              "value": "#096E9BCC"
+            },
+            {
+              "name": "opacity/info/90",
+              "type": "color",
+              "isAlias": false,
+              "value": "#096E9BE6"
+            },
+            {
+              "name": "opacity/info/99",
+              "type": "color",
+              "isAlias": false,
+              "value": "#096E9BFC"
             },
             {
               "name": "opacity/white/10",
@@ -456,6 +540,15 @@
               "value": {
                 "collection": "🚀 Theme",
                 "name": "theme/primary_alt"
+              }
+            },
+            {
+              "name": "theme/primary_subtle",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "🚀 Theme",
+                "name": "theme/primary_subtle"
               }
             },
             {
@@ -791,12 +884,6 @@
               }
             },
             {
-              "name": "shadow/default",
-              "type": "color",
-              "isAlias": false,
-              "value": "#00000033"
-            },
-            {
               "name": "border radius/xs",
               "type": "number",
               "isAlias": true,
@@ -804,6 +891,12 @@
                 "collection": "🚀 Theme",
                 "name": "border radius/xs"
               }
+            },
+            {
+              "name": "shadow/default",
+              "type": "color",
+              "isAlias": false,
+              "value": "#00000033"
             },
             {
               "name": "custom/transparent",
@@ -2422,84 +2515,6 @@
               }
             },
             {
-              "name": "opacity/primary/10",
-              "type": "color",
-              "isAlias": false,
-              "value": "#FAFAFA1A"
-            },
-            {
-              "name": "opacity/accent/10",
-              "type": "color",
-              "isAlias": false,
-              "value": "#C7E2FF1A"
-            },
-            {
-              "name": "opacity/accent/20",
-              "type": "color",
-              "isAlias": false,
-              "value": "#C7E2FF33"
-            },
-            {
-              "name": "opacity/accent/30",
-              "type": "color",
-              "isAlias": false,
-              "value": "#C7E2FF4D"
-            },
-            {
-              "name": "opacity/accent/40",
-              "type": "color",
-              "isAlias": false,
-              "value": "#C7E2FF66"
-            },
-            {
-              "name": "opacity/accent/50",
-              "type": "color",
-              "isAlias": false,
-              "value": "#C7E2FF80"
-            },
-            {
-              "name": "opacity/accent/60",
-              "type": "color",
-              "isAlias": false,
-              "value": "#C7E2FF99"
-            },
-            {
-              "name": "opacity/secondary/10",
-              "type": "color",
-              "isAlias": false,
-              "value": "#8689971A"
-            },
-            {
-              "name": "opacity/secondary/20",
-              "type": "color",
-              "isAlias": false,
-              "value": "#86899733"
-            },
-            {
-              "name": "opacity/secondary/30",
-              "type": "color",
-              "isAlias": false,
-              "value": "#8689974D"
-            },
-            {
-              "name": "opacity/secondary/40",
-              "type": "color",
-              "isAlias": false,
-              "value": "#86899766"
-            },
-            {
-              "name": "opacity/secondary/50",
-              "type": "color",
-              "isAlias": false,
-              "value": "#86899780"
-            },
-            {
-              "name": "opacity/secondary/60",
-              "type": "color",
-              "isAlias": false,
-              "value": "#86899799"
-            },
-            {
               "name": "opacity/neutral/10",
               "type": "color",
               "isAlias": false,
@@ -2552,6 +2567,90 @@
               "type": "color",
               "isAlias": false,
               "value": "#C7E2FFE6"
+            },
+            {
+              "name": "opacity/neutral/99",
+              "type": "color",
+              "isAlias": false,
+              "value": "#C7E2FFFC"
+            },
+            {
+              "name": "opacity/primary/10",
+              "type": "color",
+              "isAlias": false,
+              "value": "#FAFAFA1A"
+            },
+            {
+              "name": "opacity/accent/10",
+              "type": "color",
+              "isAlias": false,
+              "value": "#0D227F1A"
+            },
+            {
+              "name": "opacity/accent/20",
+              "type": "color",
+              "isAlias": false,
+              "value": "#0D227F33"
+            },
+            {
+              "name": "opacity/accent/30",
+              "type": "color",
+              "isAlias": false,
+              "value": "#0D227F4D"
+            },
+            {
+              "name": "opacity/accent/40",
+              "type": "color",
+              "isAlias": false,
+              "value": "#0D227F66"
+            },
+            {
+              "name": "opacity/accent/50",
+              "type": "color",
+              "isAlias": false,
+              "value": "#0D227F80"
+            },
+            {
+              "name": "opacity/accent/60",
+              "type": "color",
+              "isAlias": false,
+              "value": "#0D227F99"
+            },
+            {
+              "name": "opacity/secondary/10",
+              "type": "color",
+              "isAlias": false,
+              "value": "#8689971A"
+            },
+            {
+              "name": "opacity/secondary/20",
+              "type": "color",
+              "isAlias": false,
+              "value": "#86899733"
+            },
+            {
+              "name": "opacity/secondary/30",
+              "type": "color",
+              "isAlias": false,
+              "value": "#8689974D"
+            },
+            {
+              "name": "opacity/secondary/40",
+              "type": "color",
+              "isAlias": false,
+              "value": "#86899766"
+            },
+            {
+              "name": "opacity/secondary/50",
+              "type": "color",
+              "isAlias": false,
+              "value": "#86899780"
+            },
+            {
+              "name": "opacity/secondary/60",
+              "type": "color",
+              "isAlias": false,
+              "value": "#86899799"
             },
             {
               "name": "opacity/primary/20",
@@ -2620,6 +2719,30 @@
               "value": "#57D17599"
             },
             {
+              "name": "opacity/success/70",
+              "type": "color",
+              "isAlias": false,
+              "value": "#57D175B3"
+            },
+            {
+              "name": "opacity/success/80",
+              "type": "color",
+              "isAlias": false,
+              "value": "#57D175CC"
+            },
+            {
+              "name": "opacity/success/90",
+              "type": "color",
+              "isAlias": false,
+              "value": "#57D175E6"
+            },
+            {
+              "name": "opacity/success/99",
+              "type": "color",
+              "isAlias": false,
+              "value": "#57D175FC"
+            },
+            {
               "name": "opacity/warning/10",
               "type": "color",
               "isAlias": false,
@@ -2680,6 +2803,12 @@
               "value": "#FDA4A8E6"
             },
             {
+              "name": "opacity/destructive/99",
+              "type": "color",
+              "isAlias": false,
+              "value": "#FDA4A8E6"
+            },
+            {
               "name": "opacity/warning/20",
               "type": "color",
               "isAlias": false,
@@ -2708,6 +2837,30 @@
               "type": "color",
               "isAlias": false,
               "value": "#FA9E3A99"
+            },
+            {
+              "name": "opacity/warning/70",
+              "type": "color",
+              "isAlias": false,
+              "value": "#FA9E3AB3"
+            },
+            {
+              "name": "opacity/warning/80",
+              "type": "color",
+              "isAlias": false,
+              "value": "#FA9E3ACC"
+            },
+            {
+              "name": "opacity/warning/90",
+              "type": "color",
+              "isAlias": false,
+              "value": "#FA9E3AE6"
+            },
+            {
+              "name": "opacity/warning/99",
+              "type": "color",
+              "isAlias": false,
+              "value": "#FA9E3AFC"
             },
             {
               "name": "opacity/info/10",
@@ -2744,6 +2897,30 @@
               "type": "color",
               "isAlias": false,
               "value": "#3FC2F199"
+            },
+            {
+              "name": "opacity/info/70",
+              "type": "color",
+              "isAlias": false,
+              "value": "#3FC2F1B3"
+            },
+            {
+              "name": "opacity/info/80",
+              "type": "color",
+              "isAlias": false,
+              "value": "#3FC2F1CC"
+            },
+            {
+              "name": "opacity/info/90",
+              "type": "color",
+              "isAlias": false,
+              "value": "#3FC2F1E6"
+            },
+            {
+              "name": "opacity/info/99",
+              "type": "color",
+              "isAlias": false,
+              "value": "#3FC2F1FC"
             },
             {
               "name": "opacity/white/10",
@@ -2860,6 +3037,15 @@
               "value": {
                 "collection": "🚀 Theme",
                 "name": "theme/primary_alt-dark"
+              }
+            },
+            {
+              "name": "theme/primary_subtle",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "🚀 Theme",
+                "name": "theme/primary_subtle-dark"
               }
             },
             {
@@ -3195,12 +3381,6 @@
               }
             },
             {
-              "name": "shadow/default",
-              "type": "color",
-              "isAlias": false,
-              "value": "#00000033"
-            },
-            {
               "name": "border radius/xs",
               "type": "number",
               "isAlias": true,
@@ -3208,6 +3388,12 @@
                 "collection": "🚀 Theme",
                 "name": "border radius/xs"
               }
+            },
+            {
+              "name": "shadow/default",
+              "type": "color",
+              "isAlias": false,
+              "value": "#00000033"
             },
             {
               "name": "custom/transparent",
@@ -7448,22 +7634,10 @@
               }
             },
             {
-              "name": "typography/font-family/font-family-dark",
-              "type": "string",
-              "isAlias": true,
-              "value": {
-                "collection": "☀️  Mode",
-                "name": "font family/font-family"
-              }
-            },
-            {
-              "name": "typography/font-family/font-family-gourmet",
-              "type": "string",
-              "isAlias": true,
-              "value": {
-                "collection": "☀️  Mode",
-                "name": "font family/font-family"
-              }
+              "name": "typography/font-size/xxs",
+              "type": "number",
+              "isAlias": false,
+              "value": 10
             },
             {
               "name": "typography/font-size/xs",
@@ -7544,16 +7718,46 @@
               "value": 128
             },
             {
-              "name": "typography/line-height/xs",
-              "type": "number",
-              "isAlias": false,
-              "value": 16
-            },
-            {
               "name": "typography/font-weight/light",
               "type": "number",
               "isAlias": false,
               "value": 300
+            },
+            {
+              "name": "typography/font-weight/regular",
+              "type": "number",
+              "isAlias": false,
+              "value": 400
+            },
+            {
+              "name": "typography/font-weight/medium",
+              "type": "number",
+              "isAlias": false,
+              "value": 500
+            },
+            {
+              "name": "typography/font-weight/semi bold",
+              "type": "number",
+              "isAlias": false,
+              "value": 600
+            },
+            {
+              "name": "typography/font-weight/bold",
+              "type": "number",
+              "isAlias": false,
+              "value": 700
+            },
+            {
+              "name": "typography/line-height/xxs",
+              "type": "number",
+              "isAlias": false,
+              "value": 14
+            },
+            {
+              "name": "typography/line-height/xs",
+              "type": "number",
+              "isAlias": false,
+              "value": 16
             },
             {
               "name": "typography/line-height/sm",
@@ -7628,28 +7832,22 @@
               "value": 0
             },
             {
-              "name": "typography/font-weight/regular",
-              "type": "number",
-              "isAlias": false,
-              "value": 400
+              "name": "typography/font-family/font-family-dark",
+              "type": "string",
+              "isAlias": true,
+              "value": {
+                "collection": "☀️  Mode",
+                "name": "font family/font-family"
+              }
             },
             {
-              "name": "typography/font-weight/medium",
-              "type": "number",
-              "isAlias": false,
-              "value": 500
-            },
-            {
-              "name": "typography/font-weight/semi bold",
-              "type": "number",
-              "isAlias": false,
-              "value": 600
-            },
-            {
-              "name": "typography/font-weight/bold",
-              "type": "number",
-              "isAlias": false,
-              "value": 700
+              "name": "typography/font-family/font-family-gourmet",
+              "type": "string",
+              "isAlias": true,
+              "value": {
+                "collection": "☀️  Mode",
+                "name": "font family/font-family"
+              }
             },
             {
               "name": "opacity/opacity-0",
@@ -8222,6 +8420,24 @@
               "value": "#F4F4F699"
             },
             {
+              "name": "opacity/secondary/70",
+              "type": "color",
+              "isAlias": false,
+              "value": "#F4F4F6B3"
+            },
+            {
+              "name": "opacity/secondary/80",
+              "type": "color",
+              "isAlias": false,
+              "value": "#F4F4F6CC"
+            },
+            {
+              "name": "opacity/secondary/90",
+              "type": "color",
+              "isAlias": false,
+              "value": "#F4F4F6E6"
+            },
+            {
               "name": "opacity/success/10",
               "type": "color",
               "isAlias": false,
@@ -8261,37 +8477,55 @@
               "name": "opacity/info/10",
               "type": "color",
               "isAlias": false,
-              "value": "#098AC01A"
+              "value": "#096E9B1A"
             },
             {
               "name": "opacity/info/20",
               "type": "color",
               "isAlias": false,
-              "value": "#098AC033"
+              "value": "#096E9B33"
             },
             {
               "name": "opacity/info/30",
               "type": "color",
               "isAlias": false,
-              "value": "#098AC04D"
+              "value": "#096E9B4D"
             },
             {
               "name": "opacity/info/40",
               "type": "color",
               "isAlias": false,
-              "value": "#098AC066"
+              "value": "#096E9B66"
             },
             {
               "name": "opacity/info/50",
               "type": "color",
               "isAlias": false,
-              "value": "#098AC080"
+              "value": "#096E9B80"
             },
             {
               "name": "opacity/info/60",
               "type": "color",
               "isAlias": false,
-              "value": "#098AC099"
+              "value": "#096E9B99"
+            },
+            {
+              "name": "opacity/info/70",
+              "type": "color",
+              "isAlias": false,
+              "value": "#096E9BB3"
+            },
+            {
+              "name": "opacity/info/80",
+              "type": "color",
+              "isAlias": false,
+              "value": "#096E9BCC"
+            },
+            {
+              "name": "opacity/info/90",
+              "type": "color",
+              "isAlias": false,
+              "value": "#096E9BE6"
             },
             {
               "name": "opacity/destructive/10",
@@ -8515,11 +8749,29 @@
               "isAlias": true,
               "value": {
                 "collection": "💨 Tailwind",
-                "name": "colors/neutral/25"
+                "name": "colors/neutral/600"
               }
             },
             {
               "name": "theme/primary_alt-dark",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "💨 Tailwind",
+                "name": "colors/neutral/250"
+              }
+            },
+            {
+              "name": "theme/primary_subtle",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "💨 Tailwind",
+                "name": "colors/neutral/25"
+              }
+            },
+            {
+              "name": "theme/primary_subtle-dark",
               "type": "color",
               "isAlias": true,
               "value": {
@@ -10401,6 +10653,24 @@
               "value": "#F4F4F699"
             },
             {
+              "name": "opacity/secondary/70",
+              "type": "color",
+              "isAlias": false,
+              "value": "#F4F4F6B3"
+            },
+            {
+              "name": "opacity/secondary/80",
+              "type": "color",
+              "isAlias": false,
+              "value": "#F4F4F6CC"
+            },
+            {
+              "name": "opacity/secondary/90",
+              "type": "color",
+              "isAlias": false,
+              "value": "#F4F4F6E6"
+            },
+            {
               "name": "opacity/success/10",
               "type": "color",
               "isAlias": false,
@@ -10471,6 +10741,24 @@
               "type": "color",
               "isAlias": false,
               "value": "#3FC2F199"
+            },
+            {
+              "name": "opacity/info/70",
+              "type": "color",
+              "isAlias": false,
+              "value": "#3FC2F1B3"
+            },
+            {
+              "name": "opacity/info/80",
+              "type": "color",
+              "isAlias": false,
+              "value": "#3FC2F1CC"
+            },
+            {
+              "name": "opacity/info/90",
+              "type": "color",
+              "isAlias": false,
+              "value": "#3FC2F1E6"
             },
             {
               "name": "opacity/destructive/10",
@@ -10694,11 +10982,29 @@
               "isAlias": true,
               "value": {
                 "collection": "💨 Tailwind",
-                "name": "colors/neutral/50"
+                "name": "colors/neutral/700"
               }
             },
             {
               "name": "theme/primary_alt-dark",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "💨 Tailwind",
+                "name": "colors/neutral/200"
+              }
+            },
+            {
+              "name": "theme/primary_subtle",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "💨 Tailwind",
+                "name": "colors/neutral/50"
+              }
+            },
+            {
+              "name": "theme/primary_subtle-dark",
               "type": "color",
               "isAlias": true,
               "value": {
@@ -12398,6 +12704,86 @@
         {
           "name": "Style",
           "variables": [
+            {
+              "name": "Tailwind/2XS/Light",
+              "type": "typography",
+              "isAlias": false,
+              "value": {
+                "fontSize": 10,
+                "fontFamily": "Inter",
+                "fontWeight": "Light",
+                "lineHeight": 14,
+                "lineHeightUnit": "PIXELS",
+                "letterSpacing": 0,
+                "letterSpacingUnit": "PERCENT",
+                "textCase": "ORIGINAL",
+                "textDecoration": "NONE"
+              }
+            },
+            {
+              "name": "Tailwind/2XS/Regular",
+              "type": "typography",
+              "isAlias": false,
+              "value": {
+                "fontSize": 10,
+                "fontFamily": "Inter",
+                "fontWeight": "Regular",
+                "lineHeight": 14,
+                "lineHeightUnit": "PIXELS",
+                "letterSpacing": 0,
+                "letterSpacingUnit": "PERCENT",
+                "textCase": "ORIGINAL",
+                "textDecoration": "NONE"
+              }
+            },
+            {
+              "name": "Tailwind/2XS/Medium",
+              "type": "typography",
+              "isAlias": false,
+              "value": {
+                "fontSize": 10,
+                "fontFamily": "Inter",
+                "fontWeight": "Medium",
+                "lineHeight": 14,
+                "lineHeightUnit": "PIXELS",
+                "letterSpacing": 0,
+                "letterSpacingUnit": "PERCENT",
+                "textCase": "ORIGINAL",
+                "textDecoration": "NONE"
+              }
+            },
+            {
+              "name": "Tailwind/2XS/Semi Bold",
+              "type": "typography",
+              "isAlias": false,
+              "value": {
+                "fontSize": 10,
+                "fontFamily": "Inter",
+                "fontWeight": "Semi Bold",
+                "lineHeight": 14,
+                "lineHeightUnit": "PIXELS",
+                "letterSpacing": 0,
+                "letterSpacingUnit": "PERCENT",
+                "textCase": "ORIGINAL",
+                "textDecoration": "NONE"
+              }
+            },
+            {
+              "name": "Tailwind/2XS/Bold",
+              "type": "typography",
+              "isAlias": false,
+              "value": {
+                "fontSize": 10,
+                "fontFamily": "Inter",
+                "fontWeight": "Bold",
+                "lineHeight": 14,
+                "lineHeightUnit": "PIXELS",
+                "letterSpacing": 0,
+                "letterSpacingUnit": "PERCENT",
+                "textCase": "ORIGINAL",
+                "textDecoration": "NONE"
+              }
+            },
             {
               "name": "Tailwind/XS/Light",
               "type": "typography",
@@ -14946,8 +15332,8 @@
                     "type": "DROP_SHADOW",
                     "color": {
                       "r": 9,
-                      "g": 138,
-                      "b": 192,
+                      "g": 110,
+                      "b": 155,
                       "a": 0.2
                     },
                     "offset": {
@@ -14970,8 +15356,8 @@
                     "type": "DROP_SHADOW",
                     "color": {
                       "r": 9,
-                      "g": 138,
-                      "b": 192,
+                      "g": 110,
+                      "b": 155,
                       "a": 0.2
                     },
                     "offset": {
@@ -14985,8 +15371,8 @@
                     "type": "DROP_SHADOW",
                     "color": {
                       "r": 9,
-                      "g": 138,
-                      "b": 192,
+                      "g": 110,
+                      "b": 155,
                       "a": 0.2
                     },
                     "offset": {
@@ -15009,8 +15395,8 @@
                     "type": "DROP_SHADOW",
                     "color": {
                       "r": 9,
-                      "g": 138,
-                      "b": 192,
+                      "g": 110,
+                      "b": 155,
                       "a": 0.2
                     },
                     "offset": {
@@ -15024,8 +15410,8 @@
                     "type": "DROP_SHADOW",
                     "color": {
                       "r": 9,
-                      "g": 138,
-                      "b": 192,
+                      "g": 110,
+                      "b": 155,
                       "a": 0.2
                     },
                     "offset": {
@@ -15048,8 +15434,8 @@
                     "type": "DROP_SHADOW",
                     "color": {
                       "r": 9,
-                      "g": 138,
-                      "b": 192,
+                      "g": 110,
+                      "b": 155,
                       "a": 0.2
                     },
                     "offset": {
@@ -15063,8 +15449,8 @@
                     "type": "DROP_SHADOW",
                     "color": {
                       "r": 9,
-                      "g": 138,
-                      "b": 192,
+                      "g": 110,
+                      "b": 155,
                       "a": 0.2
                     },
                     "offset": {
@@ -15087,8 +15473,8 @@
                     "type": "DROP_SHADOW",
                     "color": {
                       "r": 9,
-                      "g": 138,
-                      "b": 192,
+                      "g": 110,
+                      "b": 155,
                       "a": 0.2
                     },
                     "offset": {
@@ -15102,8 +15488,8 @@
                     "type": "DROP_SHADOW",
                     "color": {
                       "r": 9,
-                      "g": 138,
-                      "b": 192,
+                      "g": 110,
+                      "b": 155,
                       "a": 0.2
                     },
                     "offset": {
@@ -15126,8 +15512,8 @@
                     "type": "DROP_SHADOW",
                     "color": {
                       "r": 9,
-                      "g": 138,
-                      "b": 192,
+                      "g": 110,
+                      "b": 155,
                       "a": 0.2
                     },
                     "offset": {
@@ -15150,8 +15536,8 @@
                     "type": "DROP_SHADOW",
                     "color": {
                       "r": 9,
-                      "g": 138,
-                      "b": 192,
+                      "g": 110,
+                      "b": 155,
                       "a": 0.2
                     },
                     "offset": {
@@ -16450,7 +16836,44 @@
               }
             },
             {
-              "name": "Fixed Secure Grids/1920 ~ 2560 Expanded",
+              "name": "Fixed Secure Grids/1920 ~ 2560 Expanded (24px)",
+              "type": "grid",
+              "isAlias": false,
+              "value": {
+                "layoutGrids": [
+                  {
+                    "pattern": "COLUMNS",
+                    "sectionSize": 77,
+                    "color": {
+                      "r": 255,
+                      "g": 0,
+                      "b": 0,
+                      "a": 0.1
+                    },
+                    "alignment": "MIN",
+                    "gutterSize": 24,
+                    "offset": 304,
+                    "count": 16
+                  },
+                  {
+                    "pattern": "COLUMNS",
+                    "sectionSize": 280,
+                    "color": {
+                      "r": 255,
+                      "g": 0,
+                      "b": 0,
+                      "a": 0.2
+                    },
+                    "alignment": "MIN",
+                    "gutterSize": 20,
+                    "offset": 0,
+                    "count": 1
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Fixed Secure Grids/1920 ~ 2560 Expanded (32px)",
               "type": "grid",
               "isAlias": false,
               "value": {
@@ -16476,7 +16899,7 @@
                       "r": 255,
                       "g": 0,
                       "b": 0,
-                      "a": 0.1
+                      "a": 0.2
                     },
                     "alignment": "MIN",
                     "gutterSize": 20,
