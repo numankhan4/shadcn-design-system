@@ -322,45 +322,45 @@ export const Events: Story = {
  * Note: To use plugins like Autoplay, install embla-carousel-autoplay:
  * pnpm add embla-carousel-autoplay
  */
-export const Plugins: Story = {
-  render: () => {
-    // Example with Autoplay plugin (requires embla-carousel-autoplay package):
-    // import Autoplay from "embla-carousel-autoplay"
-    // const plugin = React.useRef(Autoplay({ delay: 2000, stopOnInteraction: true }))
+// export const Plugins: Story = {
+//   render: () => {
+//     // Example with Autoplay plugin (requires embla-carousel-autoplay package):
+//     // import Autoplay from "embla-carousel-autoplay"
+//     // const plugin = React.useRef(Autoplay({ delay: 2000, stopOnInteraction: true }))
     
-    return (
-      <Carousel
-        // plugins={[plugin.current]}
-        className="w-full max-w-xs"
-        // onMouseEnter={plugin.current.stop}
-        // onMouseLeave={plugin.current.reset}
-      >
-        <CarouselContent>
-          {Array.from({ length: 5 }).map((_, index) => (
-            <CarouselItem key={index}>
-              <div className="p-1">
-                <Card>
-                  <CardContent className="flex aspect-square items-center justify-center p-6">
-                    <span className="text-4xl font-semibold">{index + 1}</span>
-                  </CardContent>
-                </Card>
-              </div>
-            </CarouselItem>
-          ))}
-        </CarouselContent>
-        <CarouselPrevious />
-        <CarouselNext />
-      </Carousel>
-    );
-  },
-  parameters: {
-    docs: {
-      description: {
-        story: 'Add plugins like Autoplay to the carousel using the plugins prop. Install embla-carousel-autoplay to enable autoplay functionality. See Embla Carousel docs for all available plugins.'
-      }
-    }
-  }
-};
+//     return (
+//       <Carousel
+//         // plugins={[plugin.current]}
+//         className="w-full max-w-xs"
+//         // onMouseEnter={plugin.current.stop}
+//         // onMouseLeave={plugin.current.reset}
+//       >
+//         <CarouselContent>
+//           {Array.from({ length: 5 }).map((_, index) => (
+//             <CarouselItem key={index}>
+//               <div className="p-1">
+//                 <Card>
+//                   <CardContent className="flex aspect-square items-center justify-center p-6">
+//                     <span className="text-4xl font-semibold">{index + 1}</span>
+//                   </CardContent>
+//                 </Card>
+//               </div>
+//             </CarouselItem>
+//           ))}
+//         </CarouselContent>
+//         <CarouselPrevious />
+//         <CarouselNext />
+//       </Carousel>
+//     );
+//   },
+//   parameters: {
+//     docs: {
+//       description: {
+//         story: 'Add plugins like Autoplay to the carousel using the plugins prop. Install embla-carousel-autoplay to enable autoplay functionality. See Embla Carousel docs for all available plugins.'
+//       }
+//     }
+//   }
+// };
 
 export const ShouldNavigate: Story = {
   name: "when clicking next/previous buttons, should navigate through slides",
