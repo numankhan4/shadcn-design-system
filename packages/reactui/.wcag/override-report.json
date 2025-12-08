@@ -1,9 +1,9 @@
 {
-  "timestamp": "2025-12-08T11:16:38.167Z",
+  "timestamp": "2025-12-08T12:10:33.436Z",
   "summary": {
-    "totalComponents": 1,
-    "totalChanges": 1,
-    "successfulComponents": 1,
+    "totalComponents": 2,
+    "totalChanges": 2,
+    "successfulComponents": 2,
     "skippedComponents": 0
   },
   "details": [
@@ -11,13 +11,27 @@
       "component": "button",
       "variant": "variant/link",
       "method": "PARTIAL",
-      "original": "text-primary underline-offset-4 hover:underline",
+      "original": "text-opacity-neutral-99 underline-offset-4 hover:underline",
       "updated": "text-opacity-neutral-99 underline-offset-4 hover:underline",
+      "partialReplacements": [],
+      "status": "✅ Applied"
+    },
+    {
+      "component": "alert",
+      "variant": "variant/destructive",
+      "method": "PARTIAL",
+      "original": "text-destructive bg-card [&>svg]:text-current *:data-[slot=a",
+      "updated": "text-opacity-destructive-99 bg-card [&>svg]:text-current *:d",
       "partialReplacements": [
         {
-          "find": "text-primary",
-          "replace": "text-opacity-neutral-99",
-          "reason": "WCAG AA compliant link color"
+          "find": "text-destructive",
+          "replace": "text-opacity-destructive-99",
+          "reason": "WCAG AAA compliant link color"
+        },
+        {
+          "find": "*:data-[slot=alert-description]:text-destructive/90",
+          "replace": "*:data-[slot=alert-description]:text-opacity-destructive-99",
+          "reason": "WCAG AAA compliant link color"
         }
       ],
       "status": "✅ Applied"
