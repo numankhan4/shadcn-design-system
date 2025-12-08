@@ -20,7 +20,7 @@ import { Label } from '../../../components/ui/label';
  */
 const meta: Meta<typeof SheetContent> = {
   title: "Components/Basic/Sheet",
-  component: Sheet,
+  component: SheetContent,
   tags: ["autodocs"],
   argTypes: {
     side: {
@@ -38,7 +38,7 @@ const meta: Meta<typeof SheetContent> = {
       <SheetTrigger asChild>
         <Button variant="outline">Open</Button>
       </SheetTrigger>
-      <SheetContent>
+      <SheetContent side={args.side}>
         <SheetHeader>
           <SheetTitle>Edit profile</SheetTitle>
           <SheetDescription>
