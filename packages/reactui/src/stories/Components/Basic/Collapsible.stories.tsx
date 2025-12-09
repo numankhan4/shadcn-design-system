@@ -95,7 +95,7 @@ export const Default: Story = {
 export const Disabled: Story = {
   render: () => (
     <div className="w-full w-[350px]">
-      <Collapsible disabled>
+      <Collapsible className="w-[350px]" disabled>
         <CollapsibleTrigger 
           className="flex h-9 w-full items-center justify-between rounded-lg border border-[var(--input)] px-4 py-2 text-sm font-semibold text-[var(--foreground)] shadow-[0_1px_2px_0_rgba(20,52,203,0.05)] opacity-50 cursor-not-allowed"
         >
