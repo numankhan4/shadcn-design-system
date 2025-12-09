@@ -94,7 +94,7 @@ export const Default: Story = {
  */
 export const Disabled: Story = {
   render: () => (
-    <div className="w-full max-w-md">
+    <div className="w-full w-[350px]">
       <Collapsible disabled>
         <CollapsibleTrigger 
           className="flex h-9 w-full items-center justify-between rounded-lg border border-[var(--input)] px-4 py-2 text-sm font-semibold text-[var(--foreground)] shadow-[0_1px_2px_0_rgba(20,52,203,0.05)] opacity-50 cursor-not-allowed"
@@ -126,10 +126,8 @@ export const Bordered: Story = {
   render: () => {
     const [openFolders, setOpenFolders] = React.useState<Record<string, boolean>>({
       root: true,
-      src: false,
       components: false,
       utils: false,
-      assets: false,
     });
 
     const toggleFolder = (key: string) => {
@@ -137,10 +135,10 @@ export const Bordered: Story = {
     };
 
     return (
-      <div className="w-full max-w-md rounded-lg border border-[var(--border)]">
+      <div className="w-[350px] rounded-lg border border-[var(--border)]">
         <Collapsible open={openFolders.root} onOpenChange={() => toggleFolder('root')}>
           <CollapsibleTrigger 
-            className="flex h-8 w-full items-center justify-between rounded-t-lg border-b border-[var(--border)] px-4 py-2 text-sm font-medium hover:bg-[color-mix(in_srgb,var(--accent)_50%,transparent)] transition-colors"
+            className="flex h-8 w-full items-center justify-between px-4 py-2 text-sm font-medium hover:bg-[color-mix(in_srgb,var(--accent)_50%,transparent)] transition-colors"
           >
             <div className="flex items-center gap-2">
               <Folder className="h-4 w-4" />
@@ -149,94 +147,45 @@ export const Bordered: Story = {
             <ChevronDown className={`h-4 w-4 transition-transform ${openFolders.root ? 'rotate-180' : ''}`} />
           </CollapsibleTrigger>
           <CollapsibleContent>
-            <div className="border-b border-[var(--border)]">
-              <Collapsible open={openFolders.src} onOpenChange={() => toggleFolder('src')}>
-                <CollapsibleTrigger 
-                  className="flex h-8 w-full items-center justify-between px-4 py-2 pl-8 text-sm hover:bg-[color-mix(in_srgb,var(--accent)_50%,transparent)] transition-colors"
-                >
-                  <div className="flex items-center gap-2">
-                    <Folder className="h-4 w-4" />
-                    <span>src</span>
-                  </div>
-                  <ChevronDown className={`h-4 w-4 transition-transform ${openFolders.src ? 'rotate-180' : ''}`} />
-                </CollapsibleTrigger>
-                <CollapsibleContent>
-                  <Collapsible open={openFolders.components} onOpenChange={() => toggleFolder('components')}>
-                    <CollapsibleTrigger 
-                      className="flex h-8 w-full items-center justify-between px-4 py-2 pl-12 text-sm hover:bg-[color-mix(in_srgb,var(--accent)_50%,transparent)] transition-colors"
-                    >
-                      <div className="flex items-center gap-2">
-                        <Folder className="h-4 w-4" />
-                        <span>components</span>
-                      </div>
-                      <ChevronDown className={`h-4 w-4 transition-transform ${openFolders.components ? 'rotate-180' : ''}`} />
-                    </CollapsibleTrigger>
-                    <CollapsibleContent>
-                      <div className="flex h-8 items-center px-4 py-2 pl-16 text-sm hover:bg-[color-mix(in_srgb,var(--accent)_50%,transparent)]">
-                        <div className="flex items-center gap-2">
-                          <Folder className="h-4 w-4" />
-                          <span>Button.tsx</span>
-                        </div>
-                      </div>
-                      <div className="flex h-8 items-center px-4 py-2 pl-16 text-sm hover:bg-[color-mix(in_srgb,var(--accent)_50%,transparent)]">
-                        <div className="flex items-center gap-2">
-                          <Folder className="h-4 w-4" />
-                          <span>Input.tsx</span>
-                        </div>
-                      </div>
-                    </CollapsibleContent>
-                  </Collapsible>
-                  
-                  <Collapsible open={openFolders.utils} onOpenChange={() => toggleFolder('utils')}>
-                    <CollapsibleTrigger 
-                      className="flex h-8 w-full items-center justify-between px-4 py-2 pl-12 text-sm hover:bg-[color-mix(in_srgb,var(--accent)_50%,transparent)] transition-colors"
-                    >
-                      <div className="flex items-center gap-2">
-                        <Folder className="h-4 w-4" />
-                        <span>utils</span>
-                      </div>
-                      <ChevronDown className={`h-4 w-4 transition-transform ${openFolders.utils ? 'rotate-180' : ''}`} />
-                    </CollapsibleTrigger>
-                    <CollapsibleContent>
-                      <div className="flex h-8 items-center px-4 py-2 pl-16 text-sm hover:bg-[color-mix(in_srgb,var(--accent)_50%,transparent)]">
-                        <div className="flex items-center gap-2">
-                          <Folder className="h-4 w-4" />
-                          <span>helpers.ts</span>
-                        </div>
-                      </div>
-                    </CollapsibleContent>
-                  </Collapsible>
-                </CollapsibleContent>
-              </Collapsible>
-            </div>
-
-            <div className="border-b border-[var(--border)]">
-              <Collapsible open={openFolders.assets} onOpenChange={() => toggleFolder('assets')}>
-                <CollapsibleTrigger 
-                  className="flex h-8 w-full items-center justify-between px-4 py-2 pl-8 text-sm hover:bg-[color-mix(in_srgb,var(--accent)_50%,transparent)] transition-colors"
-                >
-                  <div className="flex items-center gap-2">
-                    <Folder className="h-4 w-4" />
-                    <span>assets</span>
-                  </div>
-                  <ChevronDown className={`h-4 w-4 transition-transform ${openFolders.assets ? 'rotate-180' : ''}`} />
-                </CollapsibleTrigger>
-                <CollapsibleContent>
-                  <div className="flex h-8 items-center px-4 py-2 pl-12 text-sm hover:bg-[color-mix(in_srgb,var(--accent)_50%,transparent)]">
-                    <div className="flex items-center gap-2">
-                      <Folder className="h-4 w-4" />
-                      <span>logo.svg</span>
-                    </div>
-                  </div>
-                </CollapsibleContent>
-              </Collapsible>
-            </div>
+            <Collapsible open={openFolders.components} onOpenChange={() => toggleFolder('components')}>
+              <CollapsibleTrigger 
+                className="flex h-8 w-full items-center justify-between px-4 py-2 pl-8 text-sm hover:bg-[color-mix(in_srgb,var(--accent)_50%,transparent)] transition-colors"
+              >
+                <div className="flex items-center gap-2">
+                  <Folder className="h-4 w-4" />
+                  <span>components</span>
+                </div>
+                <ChevronDown className={`h-4 w-4 transition-transform ${openFolders.components ? 'rotate-180' : ''}`} />
+              </CollapsibleTrigger>
+              <CollapsibleContent>
+                <div className="flex h-8 items-center px-4 py-2 pl-12 text-sm hover:bg-[color-mix(in_srgb,var(--accent)_50%,transparent)]">
+                  <span>Button.tsx</span>
+                </div>
+                <div className="flex h-8 items-center px-4 py-2 pl-12 text-sm hover:bg-[color-mix(in_srgb,var(--accent)_50%,transparent)]">
+                  <span>Input.tsx</span>
+                </div>
+              </CollapsibleContent>
+            </Collapsible>
+            
+            <Collapsible open={openFolders.utils} onOpenChange={() => toggleFolder('utils')}>
+              <CollapsibleTrigger 
+                className="flex h-8 w-full items-center justify-between px-4 py-2 pl-8 text-sm hover:bg-[color-mix(in_srgb,var(--accent)_50%,transparent)] transition-colors"
+              >
+                <div className="flex items-center gap-2">
+                  <Folder className="h-4 w-4" />
+                  <span>utils</span>
+                </div>
+                <ChevronDown className={`h-4 w-4 transition-transform ${openFolders.utils ? 'rotate-180' : ''}`} />
+              </CollapsibleTrigger>
+              <CollapsibleContent>
+                <div className="flex h-8 items-center px-4 py-2 pl-12 text-sm hover:bg-[color-mix(in_srgb,var(--accent)_50%,transparent)]">
+                  <span>helpers.ts</span>
+                </div>
+              </CollapsibleContent>
+            </Collapsible>
 
             <div className="flex h-8 items-center px-4 py-2 pl-8 text-sm hover:bg-[color-mix(in_srgb,var(--accent)_50%,transparent)]">
-              <div className="flex items-center gap-2">
-                <Folder className="h-4 w-4" />
-                <span>package.json</span>
-              </div>
+              <span>package.json</span>
             </div>
           </CollapsibleContent>
         </Collapsible>
@@ -246,7 +195,7 @@ export const Bordered: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Bordered variant with folder structure showing nested collapsibles. Features folder icons, chevron indicators, and no shadows. Main trigger is 32px height with border and radius.'
+        story: 'Bordered variant with folder structure showing nested collapsibles. Features folder icons for parent folders, chevron indicators, and no shadows. Main trigger is 32px height.'
       }
     }
   }
@@ -259,7 +208,6 @@ export const BorderedWithCheckbox: Story = {
   render: () => {
     const [openFolders, setOpenFolders] = React.useState<Record<string, boolean>>({
       root: true,
-      src: false,
       components: false,
     });
 
@@ -276,10 +224,10 @@ export const BorderedWithCheckbox: Story = {
     };
 
     return (
-      <div className="w-full max-w-md rounded-lg border border-[var(--border)]">
+      <div className="w-[350px] rounded-lg border border-[var(--border)]">
         <Collapsible open={openFolders.root} onOpenChange={() => toggleFolder('root')}>
           <CollapsibleTrigger 
-            className="flex h-8 w-full items-center justify-between rounded-t-lg border-b border-[var(--border)] px-4 py-2 text-sm font-medium hover:bg-[color-mix(in_srgb,var(--accent)_50%,transparent)] transition-colors"
+            className="flex h-8 w-full items-center justify-between px-4 py-2 text-sm font-medium hover:bg-[color-mix(in_srgb,var(--accent)_50%,transparent)] transition-colors"
           >
             <div className="flex items-center gap-2">
               <Folder className="h-4 w-4" />
@@ -288,74 +236,47 @@ export const BorderedWithCheckbox: Story = {
             <ChevronDown className={`h-4 w-4 transition-transform ${openFolders.root ? 'rotate-180' : ''}`} />
           </CollapsibleTrigger>
           <CollapsibleContent>
-            <div className="border-b border-[var(--border)]">
-              <Collapsible open={openFolders.src} onOpenChange={() => toggleFolder('src')}>
-                <CollapsibleTrigger 
-                  className="flex h-8 w-full items-center justify-between px-4 py-2 pl-8 text-sm hover:bg-[color-mix(in_srgb,var(--accent)_50%,transparent)] transition-colors"
-                >
-                  <div className="flex items-center gap-2">
-                    <Folder className="h-4 w-4" />
-                    <span>src</span>
-                  </div>
-                  <ChevronDown className={`h-4 w-4 transition-transform ${openFolders.src ? 'rotate-180' : ''}`} />
-                </CollapsibleTrigger>
-                <CollapsibleContent>
-                  <Collapsible open={openFolders.components} onOpenChange={() => toggleFolder('components')}>
-                    <CollapsibleTrigger 
-                      className="flex h-8 w-full items-center justify-between px-4 py-2 pl-12 text-sm hover:bg-[color-mix(in_srgb,var(--accent)_50%,transparent)] transition-colors"
-                    >
-                      <div className="flex items-center gap-2">
-                        <Folder className="h-4 w-4" />
-                        <span>components</span>
-                      </div>
-                      <ChevronDown className={`h-4 w-4 transition-transform ${openFolders.components ? 'rotate-180' : ''}`} />
-                    </CollapsibleTrigger>
-                    <CollapsibleContent>
-                      <div className="flex h-8 items-center justify-between px-4 py-2 pl-16 text-sm hover:bg-[color-mix(in_srgb,var(--accent)_50%,transparent)]">
-                        <div className="flex items-center gap-2">
-                          <Folder className="h-4 w-4" />
-                          <span>Button.tsx</span>
-                        </div>
-                        <Checkbox 
-                          checked={selectedItems.includes('Button.tsx')}
-                          onCheckedChange={() => toggleSelection('Button.tsx')}
-                          className="border-[var(--input)] shadow-[0_1px_2px_0_rgba(20,52,203,0.05)]"
-                        />
-                      </div>
-                      <div className="flex h-8 items-center justify-between px-4 py-2 pl-16 text-sm hover:bg-[color-mix(in_srgb,var(--accent)_50%,transparent)]">
-                        <div className="flex items-center gap-2">
-                          <Folder className="h-4 w-4" />
-                          <span>Input.tsx</span>
-                        </div>
-                        <Checkbox 
-                          checked={selectedItems.includes('Input.tsx')}
-                          onCheckedChange={() => toggleSelection('Input.tsx')}
-                          className="border-[var(--input)] shadow-[0_1px_2px_0_rgba(20,52,203,0.05)]"
-                        />
-                      </div>
-                    </CollapsibleContent>
-                  </Collapsible>
-                  
-                  <div className="flex h-8 items-center justify-between px-4 py-2 pl-12 text-sm hover:bg-[color-mix(in_srgb,var(--accent)_50%,transparent)]">
-                    <div className="flex items-center gap-2">
-                      <Folder className="h-4 w-4" />
-                      <span>App.tsx</span>
-                    </div>
-                    <Checkbox 
-                      checked={selectedItems.includes('App.tsx')}
-                      onCheckedChange={() => toggleSelection('App.tsx')}
-                      className="border-[var(--input)] shadow-[0_1px_2px_0_rgba(20,52,203,0.05)]"
-                    />
-                  </div>
-                </CollapsibleContent>
-              </Collapsible>
+            <Collapsible open={openFolders.components} onOpenChange={() => toggleFolder('components')}>
+              <CollapsibleTrigger 
+                className="flex h-8 w-full items-center justify-between px-4 py-2 pl-8 text-sm hover:bg-[color-mix(in_srgb,var(--accent)_50%,transparent)] transition-colors"
+              >
+                <div className="flex items-center gap-2">
+                  <Folder className="h-4 w-4" />
+                  <span>components</span>
+                </div>
+                <ChevronDown className={`h-4 w-4 transition-transform ${openFolders.components ? 'rotate-180' : ''}`} />
+              </CollapsibleTrigger>
+              <CollapsibleContent>
+                <div className="flex h-8 items-center justify-between px-4 py-2 pl-12 text-sm hover:bg-[color-mix(in_srgb,var(--accent)_50%,transparent)]">
+                  <span>Button.tsx</span>
+                  <Checkbox 
+                    checked={selectedItems.includes('Button.tsx')}
+                    onCheckedChange={() => toggleSelection('Button.tsx')}
+                    className="border-[var(--input)] shadow-[0_1px_2px_0_rgba(20,52,203,0.05)]"
+                  />
+                </div>
+                <div className="flex h-8 items-center justify-between px-4 py-2 pl-12 text-sm hover:bg-[color-mix(in_srgb,var(--accent)_50%,transparent)]">
+                  <span>Input.tsx</span>
+                  <Checkbox 
+                    checked={selectedItems.includes('Input.tsx')}
+                    onCheckedChange={() => toggleSelection('Input.tsx')}
+                    className="border-[var(--input)] shadow-[0_1px_2px_0_rgba(20,52,203,0.05)]"
+                  />
+                </div>
+              </CollapsibleContent>
+            </Collapsible>
+            
+            <div className="flex h-8 items-center justify-between px-4 py-2 pl-8 text-sm hover:bg-[color-mix(in_srgb,var(--accent)_50%,transparent)]">
+              <span>App.tsx</span>
+              <Checkbox 
+                checked={selectedItems.includes('App.tsx')}
+                onCheckedChange={() => toggleSelection('App.tsx')}
+                className="border-[var(--input)] shadow-[0_1px_2px_0_rgba(20,52,203,0.05)]"
+              />
             </div>
 
             <div className="flex h-8 items-center justify-between px-4 py-2 pl-8 text-sm hover:bg-[color-mix(in_srgb,var(--accent)_50%,transparent)]">
-              <div className="flex items-center gap-2">
-                <Folder className="h-4 w-4" />
-                <span>package.json</span>
-              </div>
+              <span>package.json</span>
               <Checkbox 
                 checked={selectedItems.includes('package.json')}
                 onCheckedChange={() => toggleSelection('package.json')}
@@ -364,10 +285,7 @@ export const BorderedWithCheckbox: Story = {
             </div>
 
             <div className="flex h-8 items-center justify-between px-4 py-2 pl-8 text-sm hover:bg-[color-mix(in_srgb,var(--accent)_50%,transparent)]">
-              <div className="flex items-center gap-2">
-                <Folder className="h-4 w-4" />
-                <span>README.md</span>
-              </div>
+              <span>README.md</span>
               <Checkbox 
                 checked={selectedItems.includes('README.md')}
                 onCheckedChange={() => toggleSelection('README.md')}
@@ -378,7 +296,7 @@ export const BorderedWithCheckbox: Story = {
         </Collapsible>
 
         {selectedItems.length > 0 && (
-          <div className="border-t border-[var(--border)] px-4 py-2 text-xs text-muted-foreground">
+          <div className="px-4 py-2 text-xs text-muted-foreground">
             Selected: {selectedItems.join(', ')}
           </div>
         )}
@@ -388,7 +306,7 @@ export const BorderedWithCheckbox: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Bordered variant with checkboxes for file selection. Inside elements have checkboxes instead of chevron icons. No shadows on elements, only on checkboxes.'
+        story: 'Bordered variant with checkboxes for file selection. Leaf elements have checkboxes instead of folder icons. No shadows on elements, only on checkboxes.'
       }
     }
   }
