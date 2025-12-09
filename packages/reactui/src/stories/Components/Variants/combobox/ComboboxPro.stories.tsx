@@ -154,6 +154,37 @@ export const Default: Story = {
     );
   },
 };
+
+/**
+ * Different sizes: sm, md (default), lg, xl
+ */
+export const Sizes: Story = {
+  render: () => {
+    const sizes = ['sm', 'md', 'lg', 'xl'] as const;
+    
+    return (
+      <div className="space-y-4">
+        {sizes.map((size) => {
+          const [value, setValue] = React.useState<string[]>(['react', 'vue']);
+          
+          return (
+            <div key={size} className="space-y-2">
+              <label className="text-sm font-medium uppercase">{size}</label>
+              <ComboboxPro
+                options={frameworks}
+                onValueChange={setValue}
+                placeholder={`Size: ${size}`}
+                defaultValue={['react', 'vue']}
+                variant="secondary"
+                size={size}
+              />
+            </div>
+          );
+        })}
+      </div>
+    );
+  },
+};
 /**
  * Disabled state
  */
