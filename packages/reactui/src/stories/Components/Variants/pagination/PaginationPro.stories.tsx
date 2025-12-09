@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { PaginationPro, PaginationProWithInput, PaginationProPageSize, PaginationProInfo } from './../../../../components/variants/pagination/pagination-pro';
+import { PaginationPro,PaginationProWithInput,  PaginationProPageSize, PaginationProInfo } from './../../../../components/variants/pagination/pagination-pro';
 import { useState } from 'react';
 
 const meta: Meta<typeof PaginationPro> = {
