@@ -3,6 +3,7 @@ import { Label } from "../../../components/ui/label";
 import { Input } from "../../../components/ui/Input";
 import { Checkbox } from "../../../components/ui/checkbox";
 import { Textarea } from "../../../components/ui/textarea";
+import { InfoIcon } from "lucide-react";
 
 const meta: Meta<typeof Label> = {
 	title: "Components/Basic/Label",
@@ -65,9 +66,7 @@ export const LabelWithIcon: Story = {
 		<div className="flex flex-col gap-2 w-72">
 			<Label htmlFor="email-icon" className="flex items-center gap-1">
 				Email address
-				<svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 11 11" fill="none">
-					<path d="M5.375 10.375C8.13642 10.375 10.375 8.13642 10.375 5.375C10.375 2.61358 8.13642 0.375 5.375 0.375C2.61358 0.375 0.375 2.61358 0.375 5.375C0.375 8.13642 2.61358 10.375 5.375 10.375Z" stroke="#636363" strokeWidth="0.75" strokeLinecap="round" strokeLinejoin="round"/>
-				</svg>
+				<InfoIcon className="w-3.5 h-3.5" />
 			</Label>
 			<Input id="email-icon" type="email" placeholder="you@example.com" />
 		</div>
