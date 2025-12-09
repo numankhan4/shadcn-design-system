@@ -197,7 +197,7 @@ export const Playground: Story = {
                 {item.isEllipsis ? (
                   <BreadcrumbEllipsis />
                 ) : item.isCurrent ? (
-                  <BreadcrumbPage className="flex items-center gap-1.5 text-primary">
+                  <BreadcrumbPage className="flex items-center gap-1.5 text-opacity-neutral-99">
                     {args.showIcons && <FolderIcon className="text-primary" />}
                     {item.label}
                   </BreadcrumbPage>
