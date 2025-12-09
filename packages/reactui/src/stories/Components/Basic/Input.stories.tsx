@@ -896,35 +896,6 @@ export const FileInputWithBrowseButton: Story = {
     return (
       <div className="w-full max-w-96 space-y-4">
         <div className="space-y-4 px-4">
-          {/* <div className="space-y-2">
-            <Label className="text-sm">Extra Small (XS)</Label>
-            <div className="relative">
-              <Input
-                type="text"
-                value={fileName1}
-                placeholder="Select File"
-                readOnly
-                className="h-7 px-2 py-1 text-xs pr-24 cursor-pointer"
-                onClick={() => fileInputRef1.current?.click()}
-              />
-              <Button
-                type="button"
-                className="absolute right-1 top-1/2 -translate-y-1/2 px-2 text-xs font-medium rounded-md py-1.5 h-5"
-                onClick={() => fileInputRef1.current?.click()}
-                variant="secondary"
-                size="sm"
-              >
-                Browse File
-              </Button>
-              <Input
-                ref={fileInputRef1}
-                type="file"
-                className="hidden"
-                onChange={(e) => handleFileChange(e, setFileName1)}
-              />
-            </div>
-          </div> */}
-
           <div className="space-y-2">
             <Label className="text-sm">Small (SM)</Label>
             <div className="relative">
