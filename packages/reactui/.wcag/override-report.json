@@ -1,0 +1,64 @@
+{
+  "timestamp": "2025-12-09T12:04:51.124Z",
+  "summary": {
+    "totalComponents": 2,
+    "totalChanges": 4,
+    "successfulComponents": 2,
+    "skippedComponents": 0
+  },
+  "details": [
+    {
+      "component": "button",
+      "variant": "variant/link",
+      "method": "PARTIAL",
+      "original": "text-primary underline-offset-4 hover:underline",
+      "updated": "text-opacity-neutral-99 underline-offset-4 hover:underline",
+      "partialReplacements": [
+        {
+          "find": "text-primary",
+          "replace": "text-opacity-neutral-99",
+          "reason": "WCAG AAA compliant link color"
+        }
+      ],
+      "status": "✅ Applied"
+    },
+    {
+      "component": "button",
+      "variant": "variant/outline",
+      "method": "FULL",
+      "original": "border bg-background shadow-xs hover:bg-accent hover:text-ac",
+      "updated": "border text-opacity-neutral-99 bg-background shadow-xs hover",
+      "fullReplacements": 1,
+      "status": "✅ Applied"
+    },
+    {
+      "component": "button",
+      "variant": "variant/ghost",
+      "method": "FULL",
+      "original": "hover:bg-accent hover:text-accent-foreground dark:hover:bg-a",
+      "updated": "hover:bg-accent text-opacity-neutral-99 hover:text-opacity-n",
+      "fullReplacements": 1,
+      "status": "✅ Applied"
+    },
+    {
+      "component": "alert",
+      "variant": "variant/destructive",
+      "method": "PARTIAL",
+      "original": "text-destructive bg-card [&>svg]:text-current *:data-[slot=a",
+      "updated": "text-opacity-destructive-99 bg-card [&>svg]:text-current *:d",
+      "partialReplacements": [
+        {
+          "find": "text-destructive",
+          "replace": "text-opacity-destructive-99",
+          "reason": "WCAG AAA compliant link color"
+        },
+        {
+          "find": "*:data-[slot=alert-description]:text-destructive/90",
+          "replace": "*:data-[slot=alert-description]:text-opacity-destructive-99",
+          "reason": "WCAG AAA compliant link color"
+        }
+      ],
+      "status": "✅ Applied"
+    }
+  ]
+}

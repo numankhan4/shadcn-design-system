@@ -262,8 +262,8 @@ export const ConfirmationDialog: Story = {
             </DialogTrigger>
             <DialogContent showCloseButton={false} className="sm:max-w-sm">
                 <DialogHeader className="text-left">
-                    <div className="mb-2 flex h-10 w-10 items-center justify-center rounded-full bg-red-100">
-                        <AlertTriangleIcon className="h-5 w-5 text-red-600"/>
+                    <div className="mb-2 flex h-10 w-10 items-center justify-center rounded-full bg-opacity-destructive-10">
+                        <AlertTriangleIcon className="h-5 w-5 text-opacity-destructive-99"/>
                     </div>
                     <DialogTitle className="text-lg">Delete Account?</DialogTitle>
                     <DialogDescription className="text-sm">

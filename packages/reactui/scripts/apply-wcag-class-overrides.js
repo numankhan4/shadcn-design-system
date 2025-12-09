@@ -342,29 +342,41 @@ function applyWCAGMappingsToComponent(filePath, componentName, componentMappings
     );
 
     if (replaced) {
-      newCVACode = replaced;
-      changesApplied++;
+      // Only count as change if there were actual replacements
+      const hasActualChanges = result.type === 'FULL' || result.appliedCount > 0;
+      
+      if (hasActualChanges) {
+        newCVACode = replaced;
+        changesApplied++;
 
-      details.push({
-        component: componentName,
-        variant: `variant/${variantValue}`,
-        method: result.type,
-        original: result.before.substring(0, 60),
-        updated: result.after.substring(0, 60),
-        fullReplacements: result.type === 'FULL' ? 1 : undefined,
-        partialReplacements: result.replacements,
-        status: '✅ Applied'
-      });
-
-      // Log summary
-      if (result.type === 'FULL') {
-        console.log(`   ✅ ${variantValue} (FULL)`);
-        console.log(`      "${result.before.substring(0, 50)}..." → "${result.after.substring(0, 50)}..."`);
-      } else {
-        console.log(`   ✅ ${variantValue} (PARTIAL - ${result.appliedCount} classes)`);
-        result.replacements.forEach(r => {
-          console.log(`      • "${r.find}" → "${r.replace}" ${r.reason ? `(${r.reason})` : ''}`);
+        details.push({
+          component: componentName,
+          variant: `variant/${variantValue}`,
+          method: result.type,
+          original: result.before.substring(0, 60),
+          updated: result.after.substring(0, 60),
+          fullReplacements: result.type === 'FULL' ? 1 : undefined,
+          partialReplacements: result.replacements,
+          status: '✅ Applied'
         });
+
+        // Log summary
+        if (result.type === 'FULL') {
+          console.log(`   ✅ ${variantValue} (FULL)`);
+          console.log(`      "${result.before.substring(0, 50)}..." → "${result.after.substring(0, 50)}..."`);
+        } else {
+          console.log(`   ✅ ${variantValue} (PARTIAL - ${result.appliedCount} classes)`);
+          result.replacements.forEach(r => {
+            console.log(`      • "${r.find}" → "${r.replace}" ${r.reason ? `(${r.reason})` : ''}`);
+          });
+        }
+      } else {
+        details.push({
+          component: componentName,
+          variant: `variant/${variantValue}`,
+          status: '⚠️ No matching classes found to replace'
+        });
+        console.log(`   ⚠️  ${variantValue}: no matching classes found`);
       }
     } else {
       details.push({
