@@ -91,8 +91,8 @@ import {
   PaginationContent,
   PaginationItem,
   PaginationEllipsis,
-} from "../../../components/ui/pagination";
-import { PaginationProGroup, PaginationProInfo, PaginationProNavigation, PaginationProPageSize, PaginationProWithInput } from '../../../components/variants/pagination/pagination-pro';
+} from "../../../components/ui/pagination"; 
+import { PaginationProGroup, PaginationProInfo, PaginationProNavigation, PaginationProPageSize,PaginationProWithInput } from '../../../components/variants/pagination/pagination-pro';
 import { Button } from "../../../components/ui/Button";
 import { Input } from "../../../components/ui/Input";
 import {
