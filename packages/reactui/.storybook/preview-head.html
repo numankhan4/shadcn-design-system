@@ -56,22 +56,26 @@
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
   }
 
-  /* Dark theme backgrounds for preview iframe - ONLY target Storybook elements */
+  /* ============================================
+     DARK MODE FIXES - Preview Iframe (Story Content Area)
+     ============================================ */
+
+  /* Base background and text colors for preview iframe */
   [data-theme="dark"] body,
   [data-theme="dark"] #storybook-root,
   [data-theme="dark"] #storybook-docs {
-    background-color: var(--background);
-    color: var(--foreground);
+    background-color: var(--background) !important;
+    color: var(--foreground) !important;
   }
 
   [data-theme="highContrastDark"] body,
   [data-theme="highContrastDark"] #storybook-root,
   [data-theme="highContrastDark"] #storybook-docs {
-    background-color: hsl(0, 0%, 0%) !important;
-    color: hsl(0, 0%, 100%) !important;
+    background-color: var(--background) !important;
+    color: var(--foreground) !important;
   }
 
-  /* Target only Storybook wrapper elements, not components */
+  /* Docs wrapper and content - FIX */
   [data-theme="dark"] .sbdocs-wrapper,
   [data-theme="dark"] .sbdocs-content,
   [data-theme="dark"] .sbdocs-content .docblock-argstable,
@@ -82,8 +86,8 @@
   [data-theme="dark"] .sbdocs-preview,
   [data-theme="dark"] .sbdocs-preview>div,
   [data-theme="dark"] .sb-show-main {
-    background-color: var(--background);
-    color: var(--foreground);
+    background-color: var(--background) !important;
+    color: var(--foreground) !important;
   }
 
   [data-theme="highContrastDark"] .sbdocs-wrapper,
@@ -92,8 +96,150 @@
   [data-theme="highContrastDark"] .sbdocs-preview,
   [data-theme="highContrastDark"] .sbdocs-preview>div,
   [data-theme="highContrastDark"] .sb-show-main {
-    background-color: hsl(0, 0%, 0%) !important;
-    color: hsl(0, 0%, 100%) !important;
+    background-color: var(--background) !important;
+    color: var(--foreground) !important;
+  }
+
+  /* Docs headings - FIX for headings visibility */
+  [data-theme="dark"] .sbdocs h1,
+  [data-theme="dark"] .sbdocs h2,
+  [data-theme="dark"] .sbdocs h3,
+  [data-theme="dark"] .sbdocs h4,
+  [data-theme="dark"] .sbdocs h5,
+  [data-theme="dark"] .sbdocs h6,
+  [data-theme="dark"] .sbdocs-title,
+  [data-theme="dark"] .sbdocs-h1,
+  [data-theme="dark"] .sbdocs-h2,
+  [data-theme="dark"] .sbdocs-h3 {
+    color: var(--foreground) !important;
+    border-color: var(--border) !important;
+  }
+
+  [data-theme="highContrastDark"] .sbdocs h1,
+  [data-theme="highContrastDark"] .sbdocs h2,
+  [data-theme="highContrastDark"] .sbdocs h3,
+  [data-theme="highContrastDark"] .sbdocs h4,
+  [data-theme="highContrastDark"] .sbdocs h5,
+  [data-theme="highContrastDark"] .sbdocs h6,
+  [data-theme="highContrastDark"] .sbdocs-title,
+  [data-theme="highContrastDark"] .sbdocs-h1,
+  [data-theme="highContrastDark"] .sbdocs-h2,
+  [data-theme="highContrastDark"] .sbdocs-h3 {
+    color: var(--foreground) !important;
+    border-color: var(--border) !important;
+  }
+
+  /* Docs paragraphs and text - FIX */
+  [data-theme="dark"] .sbdocs p,
+  [data-theme="dark"] .sbdocs span,
+  [data-theme="dark"] .sbdocs li,
+  [data-theme="dark"] .sbdocs a,
+  [data-theme="dark"] .sbdocs-p {
+    color: var(--muted-foreground) !important;
+  }
+
+  [data-theme="highContrastDark"] .sbdocs p,
+  [data-theme="highContrastDark"] .sbdocs span,
+  [data-theme="highContrastDark"] .sbdocs li,
+  [data-theme="highContrastDark"] .sbdocs a,
+  [data-theme="highContrastDark"] .sbdocs-p {
+    color: var(--muted-foreground) !important;
+  }
+
+  /* Links - FIX */
+  [data-theme="dark"] a {
+    color: var(--primary) !important;
+  }
+
+  [data-theme="dark"] a:hover {
+    color: var(--foreground) !important;
+  }
+
+  [data-theme="highContrastDark"] a {
+    color: var(--primary) !important;
+  }
+
+  [data-theme="highContrastDark"] a:hover {
+    color: var(--foreground) !important;
+  }
+
+  /* Tables - FIX for table visibility */
+  [data-theme="dark"] table,
+  [data-theme="dark"] thead,
+  [data-theme="dark"] tbody,
+  [data-theme="dark"] tr,
+  [data-theme="dark"] th,
+  [data-theme="dark"] td,
+  [data-theme="dark"] .docblock-argstable {
+    color: var(--foreground) !important;
+    border-color: var(--border) !important;
+    background-color: transparent !important;
+  }
+
+  [data-theme="dark"] th {
+    background-color: var(--muted) !important;
+  }
+
+  [data-theme="dark"] tbody tr:nth-child(even) {
+    background-color: var(--muted) !important;
+  }
+
+  [data-theme="highContrastDark"] table,
+  [data-theme="highContrastDark"] thead,
+  [data-theme="highContrastDark"] tbody,
+  [data-theme="highContrastDark"] tr,
+  [data-theme="highContrastDark"] th,
+  [data-theme="highContrastDark"] td,
+  [data-theme="highContrastDark"] .docblock-argstable {
+    color: var(--foreground) !important;
+    border-color: var(--border) !important;
+    background-color: transparent !important;
+  }
+
+  [data-theme="highContrastDark"] th {
+    background-color: var(--muted) !important;
+  }
+
+  [data-theme="highContrastDark"] tbody tr:nth-child(even) {
+    background-color: var(--muted) !important;
+  }
+
+  /* Code blocks - FIX */
+  [data-theme="dark"] pre,
+  [data-theme="dark"] code {
+    background-color: var(--muted) !important;
+    color: var(--foreground) !important;
+  }
+
+  [data-theme="highContrastDark"] pre,
+  [data-theme="highContrastDark"] code {
+    background-color: var(--muted) !important;
+    color: var(--foreground) !important;
+  }
+
+  /* Table of Contents - FIX */
+  [data-theme="dark"] .toc-wrapper,
+  [data-theme="dark"] .toc-wrapper h3,
+  [data-theme="dark"] .toc-wrapper a,
+  [data-theme="dark"] .toc-wrapper li {
+    color: var(--muted-foreground) !important;
+    background-color: transparent !important;
+  }
+
+  [data-theme="dark"] .toc-wrapper a:hover {
+    color: var(--foreground) !important;
+  }
+
+  [data-theme="highContrastDark"] .toc-wrapper,
+  [data-theme="highContrastDark"] .toc-wrapper h3,
+  [data-theme="highContrastDark"] .toc-wrapper a,
+  [data-theme="highContrastDark"] .toc-wrapper li {
+    color: var(--muted-foreground) !important;
+    background-color: transparent !important;
+  }
+
+  [data-theme="highContrastDark"] .toc-wrapper a:hover {
+    color: var(--foreground) !important;
   }
 </style>
 
