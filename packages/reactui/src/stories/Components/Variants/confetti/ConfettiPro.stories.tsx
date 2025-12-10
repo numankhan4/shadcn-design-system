@@ -697,6 +697,7 @@ const RealWorldExampleStory: React.FC = () => {
                 options={{
                   particleCount: 100,
                   spread: 70,
+                  origin: { y: 0.6 }
                 }}
                 onClick={handleSubmit}
               >
@@ -802,6 +803,7 @@ export default function ContactFormWithConfetti() {
             options={{
               particleCount: 100,
               spread: 70,
+              origin: { y: 0.6 }
             }}
             onClick={handleSubmit}
           >
