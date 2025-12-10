@@ -81,5 +81,22 @@
         ]
       }
     }
+  },
+  "progress": {
+    "base": {
+      "Progress": {
+        "_method": "DIRECT_CLASS_REPLACEMENT",
+        "_description": "Progress component - replace indicator color using data-slot targeting",
+        "_actualClasses": "bg-primary (indicator)",
+        "overrides": [
+          {
+            "find": "bg-primary",
+            "replace": "bg-primary-alt",
+            "reason": "WCAG AAA compliant indicator color",
+            "dataSlot": "progress-indicator"
+          }
+        ]
+      }
+    }
   }
 }

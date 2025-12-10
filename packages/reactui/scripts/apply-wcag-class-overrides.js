@@ -277,6 +277,154 @@ function replaceCVAClasses(cvaCode, variantType, variantValue, newClasses) {
   return newCode;
 }
 
+/**
+ * Replace classes directly in className attributes (for non-CVA components)
+ * Supports data-slot targeting for precise element selection
+ * Handles both cn() calls and direct className strings
+ */
+function replaceDirectClasses(content, replacements) {
+  let modified = content;
+  let replacedCount = 0;
+  const replacementDetails = [];
+
+  for (const { find, replace, reason, dataSlot } of replacements) {
+    let replaced = false;
+
+    if (dataSlot) {
+      // APPROACH 1: Target direct className with data-slot
+      // Pattern: data-slot="progress-indicator" className="bg-primary ..."
+      // or: className="bg-primary ..." ... data-slot="progress-indicator"
+      const directClassPattern = new RegExp(
+        `(<[^>]*data-slot\\s*=\\s*["']${escapeRegex(dataSlot)}["'][^>]*className\\s*=\\s*["'])([^"']*)(["'][^>]*>)`,
+        's'
+      );
+
+      let directMatch = modified.match(directClassPattern);
+      if (!directMatch) {
+        // Try reverse order: className before data-slot
+        const reversePattern = new RegExp(
+          `(<[^>]*className\\s*=\\s*["'])([^"']*)([^>]*data-slot\\s*=\\s*["']${escapeRegex(dataSlot)}["'][^>]*>)`,
+          's'
+        );
+        directMatch = modified.match(reversePattern);
+      }
+
+      if (directMatch) {
+        const classString = directMatch[2];
+        if (classString.includes(find)) {
+          const newClassString = classString.replace(
+            new RegExp(`\\b${escapeRegex(find)}\\b`),
+            replace
+          );
+
+          if (newClassString !== classString) {
+            const oldFull = directMatch[0];
+            const newFull = oldFull.replace(classString, newClassString);
+            modified = modified.replace(oldFull, newFull);
+            replacedCount++;
+            replaced = true;
+            replacementDetails.push({
+              find,
+              replace,
+              reason: reason || '',
+              dataSlot: dataSlot,
+              type: 'direct-className'
+            });
+          }
+        }
+      }
+
+      // APPROACH 2: cn() calls within data-slot element
+      if (!replaced) {
+        const cnCallPattern = /cn\s*\(\s*([^)]+?)\s*\)/gs;
+        let match;
+        const matches = [];
+
+        while ((match = cnCallPattern.exec(content)) !== null) {
+          matches.push({
+            full: match[0],
+            content: match[1],
+            index: match.index,
+            endIndex: match.index + match[0].length
+          });
+        }
+
+        // Process cn() matches
+        for (const matchObj of matches) {
+          const cnContent = matchObj.content;
+
+          // Check if this cn() is within the right data-slot element
+          const beforeCn = content.substring(Math.max(0, matchObj.index - 200), matchObj.index);
+          const hasDataSlot = new RegExp(`data-slot\\s*=\\s*["']${escapeRegex(dataSlot)}["']`).test(beforeCn);
+          
+          if (!hasDataSlot) continue;
+
+          // Check if this cn() call contains the class string we're looking for
+          if (cnContent.includes(find)) {
+            const stringPattern = new RegExp(`["']([^"']*${escapeRegex(find)}[^"']*)["']`, 'g');
+            const newCnContent = cnContent.replace(stringPattern, (stringMatch, classString) => {
+              const newClassString = classString.replace(
+                new RegExp(`\\b${escapeRegex(find)}\\b`),
+                replace
+              );
+              return stringMatch.replace(classString, newClassString);
+            });
+
+            if (newCnContent !== cnContent) {
+              const oldCall = matchObj.full;
+              const newCall = oldCall.replace(cnContent, newCnContent);
+              modified = modified.replace(oldCall, newCall);
+              replacedCount++;
+              replacementDetails.push({
+                find,
+                replace,
+                reason: reason || '',
+                dataSlot: dataSlot,
+                type: 'cn-call'
+              });
+              break;
+            }
+          }
+        }
+      }
+    } else {
+      // No data-slot targeting - replace in all cn() calls
+      const cnCallPattern = /cn\s*\(\s*([^)]+?)\s*\)/gs;
+      let match;
+
+      while ((match = cnCallPattern.exec(content)) !== null) {
+        const cnContent = match[1];
+        
+        if (cnContent.includes(find)) {
+          const stringPattern = new RegExp(`["']([^"']*${escapeRegex(find)}[^"']*)["']`, 'g');
+          const newCnContent = cnContent.replace(stringPattern, (stringMatch, classString) => {
+            const newClassString = classString.replace(
+              new RegExp(`\\b${escapeRegex(find)}\\b`),
+              replace
+            );
+            return stringMatch.replace(classString, newClassString);
+          });
+
+          if (newCnContent !== cnContent) {
+            const oldCall = match[0];
+            const newCall = oldCall.replace(cnContent, newCnContent);
+            modified = modified.replace(oldCall, newCall);
+            replacedCount++;
+            replacementDetails.push({
+              find,
+              replace,
+              reason: reason || '',
+              type: 'cn-call'
+            });
+          }
+        }
+      }
+    }
+  }
+
+  return { modified, replacedCount, replacementDetails };
+}
+
 // ============================================================================
 // Component Processing
 // ============================================================================
@@ -290,11 +438,23 @@ function applyWCAGMappingsToComponent(filePath, componentName, componentMappings
 
   // Extract CVA config
   const cvaConfig = extractCVAConfig(content);
-  if (!cvaConfig) {
-    console.log(`   ⚠️  No CVA config found`);
+  
+  if (cvaConfig) {
+    // Process as CVA component (with variants)
+    return processAsCVAComponent(content, originalContent, filePath, componentName, componentMappings, cvaConfig);
+  } else if (componentMappings.base) {
+    // Process as non-CVA component (direct class replacements)
+    return processAsNonCVAComponent(content, originalContent, filePath, componentName, componentMappings);
+  } else {
+    console.log(`   ⚠️  No CVA config or base mappings found`);
     return { changes: 0, details: [] };
   }
+}
 
+/**
+ * Process CVA-based components with variants
+ */
+function processAsCVAComponent(content, originalContent, filePath, componentName, componentMappings, cvaConfig) {
   // DEBUG: Log the CVA code snippet to understand structure
   // fs.writeFileSync(path.join(__dirname, '../.wcag/debug-cva.js'), cvaConfig.cvaCode, 'utf8');
   
@@ -400,6 +560,63 @@ function applyWCAGMappingsToComponent(filePath, componentName, componentMappings
 
     // Write updated file
     fs.writeFileSync(filePath, content, 'utf8');
+  }
+
+  return { changes: changesApplied, details };
+}
+
+/**
+ * Process non-CVA components with direct class replacements
+ */
+function processAsNonCVAComponent(content, originalContent, filePath, componentName, componentMappings) {
+  let modifiedContent = content;
+  let changesApplied = 0;
+  const details = [];
+
+  // Process base class replacements
+  for (const [targetFunction, baseConfig] of Object.entries(componentMappings.base || {})) {
+    if (targetFunction.startsWith('_')) continue;
+
+    const overrides = baseConfig.overrides || [];
+    if (overrides.length === 0) continue;
+
+    const result = replaceDirectClasses(modifiedContent, overrides);
+    
+    if (result.replacedCount > 0) {
+      modifiedContent = result.modified;
+      changesApplied += result.replacedCount;
+
+      result.replacementDetails.forEach(detail => {
+        details.push({
+          component: componentName,
+          location: targetFunction,
+          method: 'DIRECT_CLASS',
+          find: detail.find,
+          replace: detail.replace,
+          reason: detail.reason,
+          status: '✅ Applied'
+        });
+
+        console.log(`   ✅ ${targetFunction}`);
+        console.log(`      • "${detail.find}" → "${detail.replace}" ${detail.reason ? `(${detail.reason})` : ''}`);
+      });
+    } else {
+      details.push({
+        component: componentName,
+        location: targetFunction,
+        status: '⚠️ No matching classes found'
+      });
+    }
+  }
+
+  // Write changes
+  if (changesApplied > 0) {
+    // Create backup
+    const backupFile = path.join(BACKUP_DIR, `${componentName}.backup.tsx`);
+    fs.writeFileSync(backupFile, originalContent, 'utf8');
+
+    // Write updated file
+    fs.writeFileSync(filePath, modifiedContent, 'utf8');
   }
 
   return { changes: changesApplied, details };
