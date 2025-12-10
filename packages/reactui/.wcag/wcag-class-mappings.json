@@ -49,5 +49,21 @@
         ]
       }
     }
+  },
+  "empty": {
+    "variant": {
+      "icon": {
+        "_method": "PARTIAL_REPLACEMENT",
+        "_description": "alert - destructive color for text",
+        "_actualClasses": "bg-muted",
+        "overrides": [
+          {
+            "find": "bg-muted",
+            "replace": "bg-accent",
+            "reason": "WCAG AAA compliant icon background color"
+          }
+        ]
+      }
+    }
   }
 }
