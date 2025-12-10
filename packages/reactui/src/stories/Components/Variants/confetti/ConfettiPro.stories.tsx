@@ -611,3 +611,213 @@ export default function EmojiConfetti() {
     },
   },
 };
+
+const RealWorldExampleStory: React.FC = () => {
+  const [formSubmitted, setFormSubmitted] = React.useState(false);
+  const [formData, setFormData] = React.useState({
+    name: '',
+    email: '',
+    message: '',
+  });
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    
+    // Simulate form submission
+    if (formData.name && formData.email && formData.message) {
+      setFormSubmitted(true);
+      // Reset form after 3 seconds
+      setTimeout(() => {
+        setFormSubmitted(false);
+        setFormData({ name: '', email: '', message: '' });
+      }, 3000);
+    }
+  };
+
+  return (
+    <div className="relative min-h-screen bg-background flex items-center justify-center p-8">
+      <div className="w-full max-w-md">
+        {!formSubmitted ? (
+          <div className="bg-card border rounded-lg shadow-lg p-6 space-y-6">
+            <div className="text-center space-y-2">
+              <h2 className="text-2xl font-bold">Contact Us</h2>
+              <p className="text-sm text-muted-foreground">
+                Fill out the form below and we'll get back to you soon.
+              </p>
+            </div>
+            
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <div className="space-y-2">
+                <label htmlFor="name" className="text-sm font-medium">
+                  Name
+                </label>
+                <input
+                  id="name"
+                  type="text"
+                  value={formData.name}
+                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                  className="w-full px-3 py-2 border rounded-md bg-background"
+                  placeholder="Enter your name"
+                  required
+                />
+              </div>
+              
+              <div className="space-y-2">
+                <label htmlFor="email" className="text-sm font-medium">
+                  Email
+                </label>
+                <input
+                  id="email"
+                  type="email"
+                  value={formData.email}
+                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                  className="w-full px-3 py-2 border rounded-md bg-background"
+                  placeholder="Enter your email"
+                  required
+                />
+              </div>
+              
+              <div className="space-y-2">
+                <label htmlFor="message" className="text-sm font-medium">
+                  Message
+                </label>
+                <textarea
+                  id="message"
+                  value={formData.message}
+                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                  className="w-full px-3 py-2 border rounded-md bg-background min-h-[100px]"
+                  placeholder="Enter your message"
+                  required
+                />
+              </div>
+              
+              <ConfettiPro
+                variant="default"
+                className="w-full"
+                options={{
+                  particleCount: 100,
+                  spread: 70,
+                }}
+                onClick={handleSubmit}
+              >
+                Submit Message
+              </ConfettiPro>
+            </form>
+          </div>
+        ) : (
+          <div className="bg-card border rounded-lg shadow-lg p-8 text-center space-y-4 animate-in fade-in slide-in-from-bottom-4">
+            <div className="flex justify-center">
+              <div className="w-16 h-16 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center">
+                <svg
+                  className="w-8 h-8 text-green-600 dark:text-green-400"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M5 13l4 4L19 7"
+                  />
+                </svg>
+              </div>
+            </div>
+            <h3 className="text-2xl font-bold text-green-600 dark:text-green-400">
+              Success! 🎉
+            </h3>
+            <p className="text-muted-foreground">
+              Your message has been sent successfully. We'll get back to you soon!
+            </p>
+            <p className="text-sm text-muted-foreground">
+              Form will reset in a moment...
+            </p>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
+
+export const RealWorldExample: Story = {
+  render: () => <RealWorldExampleStory />,
+  parameters: {
+    docs: {
+      description: {
+        story: 'Real-world example: A contact form that triggers confetti celebration when submitted successfully. This is the most common use case - celebrating user actions like form submissions, purchases, achievements, or successful operations.',
+      },
+      source: {
+        code: `import * as React from "react";
+import { ConfettiPro } from "@c4/reactui";
+
+export default function ContactFormWithConfetti() {
+  const [formSubmitted, setFormSubmitted] = React.useState(false);
+  const [formData, setFormData] = React.useState({
+    name: '',
+    email: '',
+    message: '',
+  });
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    
+    if (formData.name && formData.email && formData.message) {
+      setFormSubmitted(true);
+      // Reset form after 3 seconds
+      setTimeout(() => {
+        setFormSubmitted(false);
+        setFormData({ name: '', email: '', message: '' });
+      }, 3000);
+    }
+  };
+
+  return (
+    <div className="w-full max-w-md mx-auto">
+      {!formSubmitted ? (
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <input
+            type="text"
+            value={formData.name}
+            onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+            placeholder="Name"
+            required
+          />
+          <input
+            type="email"
+            value={formData.email}
+            onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+            placeholder="Email"
+            required
+          />
+          <textarea
+            value={formData.message}
+            onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+            placeholder="Message"
+            required
+          />
+          
+          <ConfettiPro
+            variant="default"
+            className="w-full"
+            options={{
+              particleCount: 100,
+              spread: 70,
+            }}
+            onClick={handleSubmit}
+          >
+            Submit Message
+          </ConfettiPro>
+        </form>
+      ) : (
+        <div className="text-center space-y-4">
+          <h3 className="text-2xl font-bold text-green-600">Success! 🎉</h3>
+          <p>Your message has been sent successfully!</p>
+        </div>
+      )}
+    </div>
+  );
+}`,
+      },
+    },
+  },
+};
