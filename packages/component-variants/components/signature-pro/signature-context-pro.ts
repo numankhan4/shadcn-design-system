@@ -11,6 +11,20 @@ export interface SignatureFile {
   size: number
 }
 
+export interface Point {
+  x: number
+  y: number
+  pressure?: number
+}
+
+export interface Stroke {
+  id: string
+  points: Point[]
+  color: string
+  width: number
+  timestamp: number
+}
+
 interface SignatureContextType {
   // Mode management
   mode: SignatureMode
@@ -24,6 +38,16 @@ interface SignatureContextType {
   setStrokeColor: (color: string) => void
   strokeWidth: number
   setStrokeWidth: (width: number) => void
+  
+  // Stroke management
+  strokes: Stroke[]
+  currentStroke: Stroke | null
+  addPointToCurrentStroke: (point: Point) => void
+  finishCurrentStroke: () => void
+  startNewStroke: () => void
+  updateAllStrokesColor: (color: string) => void
+  updateAllStrokesWidth: (width: number) => void
+  redrawCanvas: () => void
   
   // Signature data
   signature: SignatureValue
