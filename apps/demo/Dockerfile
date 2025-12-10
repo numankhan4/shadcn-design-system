@@ -65,11 +65,13 @@ COPY --from=shad-icons /u/c4-design-system/packages/shad-icons ./packages/shad-i
 COPY --from=reactui /u/c4-design-system/packages/reactui ./packages/reactui
 COPY ../../apps/demo ./apps/demo
 
-# 🔥 FIX: Add peer deps needed during Demo build (Next.js build uses ReactUI)
-RUN pnpm add embla-carousel-react recharts vaul react-resizable-panels next-themes sonner --workspace-root
+# Install react-use and other missing deps
+RUN pnpm add react-use --workspace-root
 
 RUN pnpm install --filter demo --no-frozen-lockfile
-RUN pnpm --filter demo run build
+
+# Build with experimental features - fail if build fails
+RUN NODE_OPTIONS="--max-old-space-size=4096" pnpm --filter demo run build
 
 
 # ============================
@@ -99,6 +101,6 @@ COPY --from=design-tokens /u/c4-design-system/packages/design-tokens ./packages/
 # Install ONLY production deps for demo app
 RUN pnpm install --filter demo --prod --no-frozen-lockfile
 
-EXPOSE 3500
+EXPOSE 3000
 
-CMD ["pnpm", "--filter", "demo", "run", "start", "-p", "3500", "-H", "0.0.0.0"]
+CMD ["pnpm", "--filter", "demo", "run", "start", "-p", "3000", "-H", "0.0.0.0"]
