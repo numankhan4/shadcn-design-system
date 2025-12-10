@@ -5,7 +5,7 @@ import {
   SignatureUpload,
   SignatureToolbar,
   SignatureTabs,
-} from '@c4/reactui';
+} from '@/app/c4-variants/signature';
 
 interface InteractiveSignatureProps {
   propValues?: Record<string, any>;
@@ -31,7 +31,7 @@ export function InteractiveSignature({
   const defaultStrokeWidth = propValues.defaultStrokeWidth || 2;
 
   return (
-    <div className="w-full max-w-2xl mx-auto">
+    <div className="">
       <SignatureRoot 
         disabled={disabled}
         defaultMode={defaultMode as 'draw' | 'upload'}
