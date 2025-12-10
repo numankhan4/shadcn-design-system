@@ -30,7 +30,7 @@ COPY --from=builder /u/c4-design-system/packages/design-tokens ./
 # Install production deps (optional safety)
 RUN npm install --omit=dev || true
 
-EXPOSE 3101
+EXPOSE 3001
 
 # ✅ Run from your actual path
 CMD ["node", "explorer/server.js"]
