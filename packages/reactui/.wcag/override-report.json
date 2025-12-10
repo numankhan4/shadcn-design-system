@@ -1,32 +1,22 @@
 {
-  "timestamp": "2025-12-10T13:35:53.411Z",
+  "timestamp": "2025-12-10T16:45:15.428Z",
   "summary": {
-    "totalComponents": 3,
+    "totalComponents": 5,
     "totalChanges": 3,
     "successfulComponents": 2,
-    "skippedComponents": 1
+    "skippedComponents": 3
   },
   "details": [
     {
       "component": "button",
       "variant": "variant/link",
-      "method": "PARTIAL",
-      "original": "text-primary underline-offset-4 hover:underline",
-      "updated": "text-opacity-neutral-99 underline-offset-4 hover:underline",
-      "partialReplacements": [
-        {
-          "find": "text-primary",
-          "replace": "text-opacity-neutral-99",
-          "reason": "WCAG AAA compliant link color"
-        }
-      ],
-      "status": "✅ Applied"
+      "status": "⚠️ No matching classes found to replace"
     },
     {
       "component": "button",
       "variant": "variant/outline",
       "method": "FULL",
-      "original": "border bg-background shadow-xs hover:bg-accent hover:text-ac",
+      "original": "border text-opacity-neutral-99 bg-background shadow-xs hover",
       "updated": "border text-opacity-neutral-99 bg-background shadow-xs hover",
       "fullReplacements": 1,
       "status": "✅ Applied"
@@ -35,28 +25,33 @@
       "component": "button",
       "variant": "variant/ghost",
       "method": "FULL",
-      "original": "hover:bg-accent hover:text-accent-foreground dark:hover:bg-a",
+      "original": "hover:bg-accent text-opacity-neutral-99 hover:text-opacity-n",
       "updated": "hover:bg-accent text-opacity-neutral-99 hover:text-opacity-n",
       "fullReplacements": 1,
       "status": "✅ Applied"
     },
     {
       "component": "alert",
-      "variant": "variant/destructive"
+      "variant": "variant/destructive",
+      "status": "⚠️ No matching classes found to replace"
     },
     {
       "component": "empty",
       "variant": "variant/icon",
-      "method": "PARTIAL",
-      "original": "bg-muted text-foreground flex size-10 shrink-0 items-center ",
-      "updated": "bg-accent text-foreground flex size-10 shrink-0 items-center",
-      "partialReplacements": [
-        {
-          "find": "bg-muted",
-          "replace": "bg-accent",
-          "reason": "WCAG AAA compliant icon background color"
-        }
-      ],
+      "status": "⚠️ No matching classes found to replace"
+    },
+    {
+      "component": "toggle",
+      "variant": "variant/outline",
+      "status": "⚠️ No matching classes found to replace"
+    },
+    {
+      "component": "progress",
+      "location": "Progress",
+      "method": "DIRECT_CLASS",
+      "find": "bg-primary",
+      "replace": "bg-primary-alt",
+      "reason": "WCAG AAA compliant indicator color",
       "status": "✅ Applied"
     }
   ]
