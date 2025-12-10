@@ -691,11 +691,11 @@ export const BadgeGroup: Story = {
                 <div className="flex items-center justify-center gap-6">
                     {/* Small variant - Primary */}
                     <div className="inline-flex items-center gap-2 rounded-sm bg-muted/60 p-1">
-                        <Badge className="bg-accent text-primary border-0 text-xs font-semibold px-1.5 py-0.5 rounded-sm">
+                        <Badge className="bg-muted/60 text-primary border-0 text-xs font-semibold px-1.5 py-0.5 rounded-sm">
                             Badge
                         </Badge>
                         <span className="font-medium text-xs text-theme-foreground text-primary">New feature</span>
-                        <Badge className="bg-accent text-primary border-0 text-xs font-semibold px-1.5 py-0.5 rounded-sm">
+                        <Badge className="bg-muted/60 text-primary border-0 text-xs font-semibold px-1.5 py-0.5 rounded-sm">
                             Badge
                         </Badge>
                     </div>
@@ -705,11 +705,11 @@ export const BadgeGroup: Story = {
                 <div className="flex items-center justify-center gap-6">
                     {/* Medium variant - Primary */}
                     <div className="inline-flex items-center gap-2 rounded-sm bg-muted/60 p-1">
-                        <Badge className="bg-accent text-primary border-0 text-xs font-semibold px-3 py-1 rounded-sm">
+                        <Badge className="bg-muted/60 text-primary border-0 text-xs font-semibold px-3 py-1 rounded-sm">
                             Badge
                         </Badge>
                         <span className="font-medium text-sm text-theme-foreground text-primary">New feature</span>
-                        <Badge className="bg-accent text-primary border-0 text-xs font-semibold px-3 py-1 rounded-sm">
+                        <Badge className="bg-muted/60 text-primary border-0 text-xs font-semibold px-3 py-1 rounded-sm">
                             Badge
                         </Badge>
                     </div>
