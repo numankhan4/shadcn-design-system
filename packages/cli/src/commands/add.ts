@@ -71,8 +71,19 @@ export async function addCommand(componentName: string, options: any) {
     spinner.text = 'Installing component...';
     
     // Determine target directory - always use variants alias
-    const targetDir = await resolveAlias(config.aliases.variants);
-    await fs.ensureDir(targetDir);
+    const baseTargetDir = await resolveAlias(config.aliases.variants);
+    await fs.ensureDir(baseTargetDir);
+    
+    // Determine if component should be in a subdirectory
+    // Multi-file components (more than 1 file) get their own directory
+    const isMultiFile = component.files.length > 1;
+    const targetDir = isMultiFile 
+      ? path.join(baseTargetDir, componentName)
+      : baseTargetDir;
+    
+    if (isMultiFile) {
+      await fs.ensureDir(targetDir);
+    }
     
     // Install component files
     for (const file of component.files) {
@@ -119,7 +130,10 @@ export async function addCommand(componentName: string, options: any) {
     console.log('\n' + chalk.bold('Usage:'));
     console.log(chalk.dim('Import the component in your file:'));
     const variantsPath = config.aliases.variants.replace('@/', '');
-    console.log(chalk.cyan(`import { ${getComponentExportName(componentName)} } from '@/${variantsPath}/${component.files[0].name.replace('.tsx', '')}';`));
+    const importPath = isMultiFile 
+      ? `@/${variantsPath}/${componentName}`
+      : `@/${variantsPath}/${component.files[0].name.replace('.tsx', '')}`;
+    console.log(chalk.cyan(`import { ${getComponentExportName(componentName)} } from '${importPath}';`));
     
     if (component.meta?.usage) {
       console.log('\n' + chalk.bold('Example:'));

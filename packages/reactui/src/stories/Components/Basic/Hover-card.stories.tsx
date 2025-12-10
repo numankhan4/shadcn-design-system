@@ -56,6 +56,46 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {};
 
 /**
+ * Profile Card Preview - NextJS Example
+ * Displays a compact profile card with avatar, title, description, and metadata.
+ * Features responsive design with dark mode support and design tokens.
+ */
+export const ProfileCard: Story = {
+  render: () => (
+    <HoverCard>
+      <HoverCardTrigger asChild>
+        <span className="font-medium text-primary cursor-pointer">@nextjs</span>
+      </HoverCardTrigger>
+      <HoverCardContent 
+        side="bottom"
+        sideOffset={8}
+        className="w-[334px] h-[116px] border rounded-md p-4 dark:bg-slate-950 shadow-md overflow-hidden"
+      >
+        <div className="flex gap-4 items-start h-full">
+          <Avatar className="h-8 w-8 flex-shrink-0 mt-0.5">
+            <AvatarImage src="https://github.com/nextjs.png" alt="@nextjs" />
+            <AvatarFallback>NJ</AvatarFallback>
+          </Avatar>
+          <div className="flex-1 min-w-0 flex flex-col justify-start gap-1">
+            <h4 className="font-semibold text-sm leading-tight text-foreground">@nextjs</h4>
+            <p className="font-normal text-sm leading-tight text-foreground line-clamp-2">
+              The React Framework – created and
+            </p>
+            <p  className="font-normal text-sm leading-tight text-foreground line-clamp-2">maintained by @vercel.</p>
+            <div className="flex items-center gap-1.5 pt-0.5">
+              <CalendarIcon className="h-4 w-4 stroke-card-foreground flex-shrink-0" />
+              <span className="font-normal text-xs leading-tight text-muted-foreground">
+                Joined December 2024
+              </span>
+            </div>
+          </div>
+        </div>
+      </HoverCardContent>
+    </HoverCard>
+  ),
+};
+
+/**
  * Use the `openDelay` and `closeDelay` props to control the delay before the
  * hover card opens and closes.
  */
