@@ -65,5 +65,21 @@
         ]
       }
     }
+  },
+  "toggle":{
+    "variant": {
+      "outline": {
+        "_method": "PARTIAL_REPLACEMENT",
+        "_description": "toggle - hover background color",
+        "_actualClasses": "hover:bg-accent",
+        "overrides": [
+          {
+            "find": "hover:bg-accent",
+            "replace": "hover:bg-muted",
+            "reason": "WCAG AAA compliant icon background color"
+          }
+        ]
+      }
+    }
   }
 }
