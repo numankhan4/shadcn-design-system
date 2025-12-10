@@ -1,13 +1,9 @@
 "use client"
 
 import * as React from "react"
-import { useSignatureContext } from "./signature-context"
-import { Tabs, TabsList, TabsTrigger } from "@c4/reactui"
-
-// Simple class name utility for self-contained component
-function cn(...classes: (string | boolean | null | undefined)[]): string {
-  return classes.filter(Boolean).join(' ');
-}
+import { cn } from "../../../utils/cn"
+import { useSignatureContext } from "./signature-context-pro"
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@c4/reactui"
 
 export interface SignatureTabsProps extends React.HTMLAttributes<HTMLDivElement> {
   /** Custom labels for tabs */
@@ -114,6 +110,9 @@ export const SignatureTabs = React.forwardRef<HTMLDivElement, SignatureTabsProps
               {labels.upload || "Upload"}
             </TabsTrigger>
           </TabsList>
+          {/* Hidden content panels required for proper ARIA relationships */}
+          <TabsContent value="draw" className="hidden" aria-hidden="true" />
+          <TabsContent value="upload" className="hidden" aria-hidden="true" />
         </Tabs>
       </div>
     )

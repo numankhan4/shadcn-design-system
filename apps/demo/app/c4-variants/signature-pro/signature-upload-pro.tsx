@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { useSignatureContext, SignatureFile } from "./signature-context"
+import { useSignatureContext, SignatureFile } from "./signature-context-pro"
 import { UploadIcon, ImageIcon, X, ZoomIn } from "@c4/shad-icons"
 import { Button } from "@c4/reactui"
 import { useFileUpload, formatBytes } from "@c4/reactui"

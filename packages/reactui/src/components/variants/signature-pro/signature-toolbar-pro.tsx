@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { useSignatureContext } from "./signature-context"
+import { useSignatureContext } from "./signature-context-pro"
 import { Trash2, Undo2, Download, Palette, Redo2, Check, ChevronDown } from "@c4/shad-icons"
 import { Button } from "@c4/reactui"
 import { Input } from "@c4/reactui"
@@ -114,9 +114,9 @@ export const SignatureToolbar = React.forwardRef<HTMLDivElement, SignatureToolba
     const {
       mode,
       strokeColor,
-      setStrokeColor,
       strokeWidth,
-      setStrokeWidth,
+      updateAllStrokesColor,
+      updateAllStrokesWidth,
       clear,
       undo,
       redo,
@@ -136,15 +136,15 @@ export const SignatureToolbar = React.forwardRef<HTMLDivElement, SignatureToolba
     const canUndoAction = canUndo()
     const canRedoAction = canRedo()
 
-    // Memoize color change handler
+    // Memoize color change handler - applies to all strokes
     const handleColorChange = React.useCallback((color: string) => {
-      setStrokeColor(color)
-    }, [setStrokeColor])
+      updateAllStrokesColor(color)
+    }, [updateAllStrokesColor])
 
-    // Memoize stroke width change handler
+    // Memoize stroke width change handler - applies to all strokes
     const handleStrokeWidthChange = React.useCallback((width: string) => {
-      setStrokeWidth(Number(width))
-    }, [setStrokeWidth])
+      updateAllStrokesWidth(Number(width))
+    }, [updateAllStrokesWidth])
 
     // Memoize hex color validation and change
     const handleHexColorChange = React.useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
@@ -235,7 +235,7 @@ export const SignatureToolbar = React.forwardRef<HTMLDivElement, SignatureToolba
                     disabled={disabled}
                   >
                     <SelectTrigger 
-                      className="bg-white  cursor-pointer hover:bg-white  hover:text-foreground max-w-xs !h-7 px-2.5 py-0.5 text-xs" 
+                      className="bg-white  cursor-pointer hover:bg-white  hover:text-foreground max-w-xs h-7! px-2.5 py-0.5 text-xs" 
                       aria-label="Select stroke width" 
                       style={{height: 32}}
                     >
@@ -261,7 +261,7 @@ export const SignatureToolbar = React.forwardRef<HTMLDivElement, SignatureToolba
                       type="button"
                       variant={buttonVariant}
                       disabled={disabled}
-                      className={cn("gap-2 rounded-md cursor-pointer hover:bg-background hover:text-foreground max-w-xs !h-7 px-2.5 py-0.5 text-xs", buttonClassName)}
+                      className={cn("gap-2 rounded-md cursor-pointer hover:bg-background hover:text-foreground max-w-xs h-7! px-2.5 py-0.5 text-xs", buttonClassName)}
                       aria-label="Select color"
                     >
                       Color

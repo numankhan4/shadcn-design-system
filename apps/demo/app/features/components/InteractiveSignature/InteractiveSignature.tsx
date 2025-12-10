@@ -5,7 +5,7 @@ import {
   SignatureUpload,
   SignatureToolbar,
   SignatureTabs,
-} from '@/app/c4-variants/signature';
+} from '@/app/c4-variants/signature-pro';
 
 interface InteractiveSignatureProps {
   propValues?: Record<string, any>;
