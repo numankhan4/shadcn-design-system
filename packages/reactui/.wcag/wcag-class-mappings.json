@@ -98,5 +98,22 @@
         ]
       }
     }
+  },
+  "table": {
+    "base": {
+      "TableRow": {
+        "_method": "DIRECT_CLASS_REPLACEMENT",
+        "_description": "Table row - replace hover background color using data-slot targeting",
+        "_actualClasses": "hover:bg-muted/50",
+        "overrides": [
+          {
+            "find": "hover:bg-muted/50",
+            "replace": "hover:bg-opacity-accent-60",
+            "reason": "WCAG AAA compliant hover background color",
+            "dataSlot": "table-row"
+          }
+        ]
+      }
+    }
   }
 }

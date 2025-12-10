@@ -1,9 +1,9 @@
 {
-  "timestamp": "2025-12-10T16:45:15.428Z",
+  "timestamp": "2025-12-10T17:13:57.173Z",
   "summary": {
-    "totalComponents": 5,
-    "totalChanges": 3,
-    "successfulComponents": 2,
+    "totalComponents": 6,
+    "totalChanges": 4,
+    "successfulComponents": 3,
     "skippedComponents": 3
   },
   "details": [
@@ -52,6 +52,15 @@
       "find": "bg-primary",
       "replace": "bg-primary-alt",
       "reason": "WCAG AAA compliant indicator color",
+      "status": "✅ Applied"
+    },
+    {
+      "component": "table",
+      "location": "TableRow",
+      "method": "DIRECT_CLASS",
+      "find": "hover:bg-muted/50",
+      "replace": "hover:bg-opacity-accent-60",
+      "reason": "WCAG AAA compliant hover background color",
       "status": "✅ Applied"
     }
   ]
