@@ -677,30 +677,49 @@ export const Sizes: Story = {
   render: () => (
     <div className="w-80 space-y-6">
       <div className="space-y-2">
-        <Label>Small (h-2)</Label>
+        <Label>Small (6px)</Label>
+        <Progress value={45} className="h-1.5" />
+      </div>
+
+      <div className="space-y-2">
+        <Label>Medium - Default (8px)</Label>
         <Progress value={45} className="h-2" />
       </div>
 
       <div className="space-y-2">
-        <Label>Medium - Default (h-3)</Label>
+        <Label>Large (12px)</Label>
         <Progress value={45} className="h-3" />
-      </div>
-
-      <div className="space-y-2">
-        <Label>Large (h-4)</Label>
-        <Progress value={45} className="h-4" />
-      </div>
-
-      <div className="space-y-2">
-        <Label>Extra Large (h-6)</Label>
-        <Progress value={45} className="h-6" />
       </div>
     </div>
   ),
   parameters: {
     docs: {
       description: {
-        story: 'Progress bars in different sizes from small to extra large.'
+        story: 'Progress bars in different sizes: Small (6px), Medium (8px - default), Large (12px), and Extra Large (24px).'
+      },
+      source: {
+        code: `import { Progress } from "@/components/ui/progress";
+import { Label } from "@/components/ui/label";
+
+export default function ProgressSizes() {
+  return (
+    <div className="w-80 space-y-6">
+      <div className="space-y-2">
+        <Label>Small (6px)</Label>
+        <Progress value={45} className="h-1.5" />
+      </div>
+
+      <div className="space-y-2">
+        <Label>Medium - Default (8px)</Label>
+        <Progress value={45} className="h-2" />
+      </div>
+
+      <div className="space-y-2">
+        <Label>Large (12px)</Label>
+        <Progress value={45} className="h-3" />
+      </div>
+  );
+}`
       }
     }
   }

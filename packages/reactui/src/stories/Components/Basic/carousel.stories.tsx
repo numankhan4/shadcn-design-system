@@ -38,28 +38,126 @@ type Story = StoryObj<typeof meta>;
  */
 export const Default: Story = {
   render: () => (
-    <Carousel className="w-full max-w-xs">
+    <Carousel className="w-full max-w-[350px]">
       <CarouselContent>
         {Array.from({ length: 5 }).map((_, index) => (
           <CarouselItem key={index}>
-            <div className="p-1">
-              <Card>
-                <CardContent className="flex aspect-square items-center justify-center p-6">
-                  <span className="text-4xl font-semibold">{index + 1}</span>
-                </CardContent>
-              </Card>
-            </div>
+            <Card className="w-[326px] h-[374px] rounded-[14px] border-[var(--border)]">
+              <CardContent className="flex items-center justify-center p-6 h-full">
+                <span className="text-4xl font-semibold">{index + 1}</span>
+              </CardContent>
+            </Card>
           </CarouselItem>
         ))}
       </CarouselContent>
-      <CarouselPrevious />
-      <CarouselNext />
+      <CarouselPrevious className="text-[var(--card-foreground)]" />
+      <CarouselNext className="text-[var(--card-foreground)]" />
     </Carousel>
   ),
   parameters: {
     docs: {
       description: {
-        story: 'A basic carousel showcasing 5 slides with navigation controls.'
+        story: 'A basic carousel showcasing 5 slides with navigation controls. Each card is 326x374px with 14px border radius.'
+      },
+      source: {
+        code: `import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
+import { Card, CardContent } from "@/components/ui/card";
+
+export default function CarouselDemo() {
+  return (
+    <Carousel className="w-full max-w-[350px]">
+      <CarouselContent>
+        {Array.from({ length: 5 }).map((_, index) => (
+          <CarouselItem key={index}>
+            <Card className="w-[326px] h-[374px] rounded-[14px] border-[var(--border)]">
+              <CardContent className="flex items-center justify-center p-6 h-full">
+                <span className="text-4xl font-semibold">{index + 1}</span>
+              </CardContent>
+            </Card>
+          </CarouselItem>
+        ))}
+      </CarouselContent>
+      <CarouselPrevious className="text-[var(--card-foreground)]" />
+      <CarouselNext className="text-[var(--card-foreground)]" />
+    </Carousel>
+  );
+}`
+      }
+    }
+  }
+};
+
+/**
+ * Carousel with 2 cards per view.
+ */
+export const TwoCards: Story = {
+  render: () => (
+    <Carousel
+      opts={{
+        align: "start",
+      }}
+      className="w-full max-w-[382px]"
+    >
+      <CarouselContent className="-ml-3">
+        {Array.from({ length: 5 }).map((_, index) => (
+          <CarouselItem key={index} className="pl-3 basis-1/2">
+            <Card className="w-[179px] h-[227px] rounded-[14px] border-[var(--border)]">
+              <CardContent className="flex items-center justify-center p-6 h-full">
+                <span className="text-3xl font-semibold">{index + 1}</span>
+              </CardContent>
+            </Card>
+          </CarouselItem>
+        ))}
+      </CarouselContent>
+      <CarouselPrevious className="text-[var(--card-foreground)]" />
+      <CarouselNext className="text-[var(--card-foreground)]" />
+    </Carousel>
+  ),
+  parameters: {
+    docs: {
+      description: {
+        story: 'Carousel showing 2 cards at a time. Each card is 179x227px with 12px spacing between cards and 14px border radius.'
+      },
+      source: {
+        code: `import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
+import { Card, CardContent } from "@/components/ui/card";
+
+export default function CarouselTwoCards() {
+  return (
+    <Carousel
+      opts={{
+        align: "start",
+      }}
+      className="w-full max-w-[382px]"
+    >
+      <CarouselContent className="-ml-3">
+        {Array.from({ length: 5 }).map((_, index) => (
+          <CarouselItem key={index} className="pl-3 basis-1/2">
+            <Card className="w-[179px] h-[227px] rounded-[14px] border-[var(--border)]">
+              <CardContent className="flex items-center justify-center p-6 h-full">
+                <span className="text-3xl font-semibold">{index + 1}</span>
+              </CardContent>
+            </Card>
+          </CarouselItem>
+        ))}
+      </CarouselContent>
+      <CarouselPrevious className="text-[var(--card-foreground)]" />
+      <CarouselNext className="text-[var(--card-foreground)]" />
+    </Carousel>
+  );
+}`
       }
     }
   }
@@ -74,29 +172,62 @@ export const Sizes: Story = {
       opts={{
         align: "start",
       }}
-      className="w-full max-w-sm"
+      className="w-full max-w-[375px]"
     >
-      <CarouselContent>
+      <CarouselContent className="-ml-6">
         {Array.from({ length: 5 }).map((_, index) => (
-          <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/3">
-            <div className="p-1">
-              <Card>
-                <CardContent className="flex aspect-square items-center justify-center p-6">
-                  <span className="text-3xl font-semibold">{index + 1}</span>
-                </CardContent>
-              </Card>
-            </div>
+          <CarouselItem key={index} className="pl-6 basis-1/3">
+            <Card className="w-[109px] h-[157px] rounded-[14px] border-[var(--border)]">
+              <CardContent className="flex items-center justify-center p-6 h-full">
+                <span className="text-2xl font-semibold">{index + 1}</span>
+              </CardContent>
+            </Card>
           </CarouselItem>
         ))}
       </CarouselContent>
-      <CarouselPrevious />
-      <CarouselNext />
+      <CarouselPrevious className="text-[var(--card-foreground)]" />
+      <CarouselNext className="text-[var(--card-foreground)]" />
     </Carousel>
   ),
   parameters: {
     docs: {
       description: {
-        story: 'Use the basis utility class to set item sizes. This example shows 50% on medium screens and 33% on larger screens.'
+        story: 'Carousel showing 3 cards at a time. Each card is 109x157px with 24px spacing between cards and 14px border radius.'
+      },
+      source: {
+        code: `import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
+import { Card, CardContent } from "@/components/ui/card";
+
+export default function CarouselThreeCards() {
+  return (
+    <Carousel
+      opts={{
+        align: "start",
+      }}
+      className="w-full max-w-[375px]"
+    >
+      <CarouselContent className="-ml-6">
+        {Array.from({ length: 5 }).map((_, index) => (
+          <CarouselItem key={index} className="pl-6 basis-1/3">
+            <Card className="w-[109px] h-[157px] rounded-[14px] border-[var(--border)]">
+              <CardContent className="flex items-center justify-center p-6 h-full">
+                <span className="text-2xl font-semibold">{index + 1}</span>
+              </CardContent>
+            </Card>
+          </CarouselItem>
+        ))}
+      </CarouselContent>
+      <CarouselPrevious className="text-[var(--card-foreground)]" />
+      <CarouselNext className="text-[var(--card-foreground)]" />
+    </Carousel>
+  );
+}`
       }
     }
   }
@@ -139,29 +270,31 @@ export const Spacing: Story = {
  */
 export const Orientation: Story = {
   render: () => (
-    <Carousel
-      opts={{
-        align: "start",
-      }}
-      orientation="vertical"
-      className="w-full max-w-xs"
-    >
-      <CarouselContent className="-mt-1 h-[200px]">
-        {Array.from({ length: 5 }).map((_, index) => (
-          <CarouselItem key={index} className="pt-1 md:basis-1/2">
-            <div className="p-1">
-              <Card>
-                <CardContent className="flex items-center justify-center p-6">
-                  <span className="text-3xl font-semibold">{index + 1}</span>
-                </CardContent>
-              </Card>
-            </div>
-          </CarouselItem>
-        ))}
-      </CarouselContent>
-      <CarouselPrevious />
-      <CarouselNext />
-    </Carousel>
+    <div className="py-4">
+      <Carousel
+        opts={{
+          align: "start",
+        }}
+        orientation="vertical"
+        className="w-full max-w-xs"
+      >
+        <CarouselContent className="-mt-1 h-[200px]">
+          {Array.from({ length: 5 }).map((_, index) => (
+            <CarouselItem key={index} className="pt-1 md:basis-1/2">
+              <div className="p-1">
+                <Card>
+                  <CardContent className="flex items-center justify-center p-6 px-6">
+                    <span className="text-3xl font-semibold">{index + 1}</span>
+                  </CardContent>
+                </Card>
+              </div>
+            </CarouselItem>
+          ))}
+        </CarouselContent>
+        <CarouselPrevious />
+        <CarouselNext />
+      </Carousel>
+    </div>
   ),
   parameters: {
     docs: {
@@ -320,45 +453,45 @@ export const Events: Story = {
  * Note: To use plugins like Autoplay, install embla-carousel-autoplay:
  * pnpm add embla-carousel-autoplay
  */
-export const Plugins: Story = {
-  render: () => {
-    // Example with Autoplay plugin (requires embla-carousel-autoplay package):
-    // import Autoplay from "embla-carousel-autoplay"
-    // const plugin = React.useRef(Autoplay({ delay: 2000, stopOnInteraction: true }))
+// export const Plugins: Story = {
+//   render: () => {
+//     // Example with Autoplay plugin (requires embla-carousel-autoplay package):
+//     // import Autoplay from "embla-carousel-autoplay"
+//     // const plugin = React.useRef(Autoplay({ delay: 2000, stopOnInteraction: true }))
     
-    return (
-      <Carousel
-        // plugins={[plugin.current]}
-        className="w-full max-w-xs"
-        // onMouseEnter={plugin.current.stop}
-        // onMouseLeave={plugin.current.reset}
-      >
-        <CarouselContent>
-          {Array.from({ length: 5 }).map((_, index) => (
-            <CarouselItem key={index}>
-              <div className="p-1">
-                <Card>
-                  <CardContent className="flex aspect-square items-center justify-center p-6">
-                    <span className="text-4xl font-semibold">{index + 1}</span>
-                  </CardContent>
-                </Card>
-              </div>
-            </CarouselItem>
-          ))}
-        </CarouselContent>
-        <CarouselPrevious />
-        <CarouselNext />
-      </Carousel>
-    );
-  },
-  parameters: {
-    docs: {
-      description: {
-        story: 'Add plugins like Autoplay to the carousel using the plugins prop. Install embla-carousel-autoplay to enable autoplay functionality. See Embla Carousel docs for all available plugins.'
-      }
-    }
-  }
-};
+//     return (
+//       <Carousel
+//         // plugins={[plugin.current]}
+//         className="w-full max-w-xs"
+//         // onMouseEnter={plugin.current.stop}
+//         // onMouseLeave={plugin.current.reset}
+//       >
+//         <CarouselContent>
+//           {Array.from({ length: 5 }).map((_, index) => (
+//             <CarouselItem key={index}>
+//               <div className="p-1">
+//                 <Card>
+//                   <CardContent className="flex aspect-square items-center justify-center p-6">
+//                     <span className="text-4xl font-semibold">{index + 1}</span>
+//                   </CardContent>
+//                 </Card>
+//               </div>
+//             </CarouselItem>
+//           ))}
+//         </CarouselContent>
+//         <CarouselPrevious />
+//         <CarouselNext />
+//       </Carousel>
+//     );
+//   },
+//   parameters: {
+//     docs: {
+//       description: {
+//         story: 'Add plugins like Autoplay to the carousel using the plugins prop. Install embla-carousel-autoplay to enable autoplay functionality. See Embla Carousel docs for all available plugins.'
+//       }
+//     }
+//   }
+// };
 
 export const ShouldNavigate: Story = {
   name: "when clicking next/previous buttons, should navigate through slides",

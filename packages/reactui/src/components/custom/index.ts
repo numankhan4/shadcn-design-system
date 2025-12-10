@@ -39,17 +39,7 @@ export {default as ReactPhoneNumberInput} from "./phone-input/phone-input";
 export type {PhoneNumberInputProps} from "./phone-input/phone-input";
 export {CountrySelect} from "./phone-input/phone-input";
 export {Flag} from "./phone-input/phone-input";
-export * from "./signature";
-
-// Payment Card
-export {PaymentCard} from "./payment-card";
-export type {
-    PaymentCardProps,
-    PaymentCardVariant,
-    PaymentCardSize,
-    PaymentCardMaskType,
-    PaymentCardStatus
-} from "./payment-card";
+export * from "../variants/signature-pro";
 
 // Color Picker
 export * from "./color-picker";
