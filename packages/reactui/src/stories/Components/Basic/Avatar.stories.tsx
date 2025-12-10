@@ -262,7 +262,7 @@ export default function DefaultAvatar() {
 const AvatarWithFallbackComponent = () => (
   <Avatar>
     <AvatarImage src="https://broken-link-example.com/avatar.jpg" alt="Broken Image" />
-    <AvatarFallback>AB</AvatarFallback>
+    <AvatarFallback className='dark:bg-theme-muted'>AB</AvatarFallback>
   </Avatar>
 );
 
@@ -282,7 +282,7 @@ export default function AvatarWithFallback() {
   return (
     <Avatar>
       <AvatarImage src="https://broken-link-example.com/avatar.jpg" alt="Broken Image" />
-      <AvatarFallback>AB</AvatarFallback>
+      <AvatarFallback className='dark:bg-theme-muted'>AB</AvatarFallback>
     </Avatar>
   );
 }`,
