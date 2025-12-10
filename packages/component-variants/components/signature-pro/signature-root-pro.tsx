@@ -1,13 +1,19 @@
 "use client"
 
 import * as React from "react"
-import { cn } from "../../../utils/cn"
 import { 
   SignatureContextProvider, 
   SignatureMode, 
   SignatureValue,
-  SignatureFile 
-} from "./signature-context"
+  SignatureFile,
+  Stroke,
+  Point
+} from "./signature-context-pro"
+
+// Simple class name utility for self-contained component
+function cn(...classes: (string | boolean | null | undefined)[]): string {
+  return classes.filter(Boolean).join(' ');
+}
 
 export interface SignatureRootRef {
   /** Clear the signature (canvas or uploaded files) */
@@ -134,9 +140,13 @@ export const SignatureRoot = React.forwardRef<SignatureRootRef, SignatureRootPro
     // Upload state
     const [uploadedFiles, setUploadedFiles] = React.useState<SignatureFile[]>([])
 
+    // Stroke management
+    const [strokes, setStrokes] = React.useState<Stroke[]>([])
+    const [currentStroke, setCurrentStroke] = React.useState<Stroke | null>(null)
+    
     // Drawing history for undo/redo (with max limit to prevent memory issues)
-    const [drawingHistory, setDrawingHistory] = React.useState<ImageData[]>([])
-    const [redoHistory, setRedoHistory] = React.useState<ImageData[]>([])
+    const [strokeHistory, setStrokeHistory] = React.useState<Stroke[][]>([])
+    const [redoHistory, setRedoHistory] = React.useState<Stroke[][]>([])
     const maxHistorySize = 50 // Prevent memory leaks with large histories
 
     // Acceptance state
@@ -157,24 +167,13 @@ export const SignatureRoot = React.forwardRef<SignatureRootRef, SignatureRootPro
     }, [isControlledValue, onChange])
 
     const isEmpty = React.useCallback(() => {
-      if (mode === "draw" && canvasRef.current) {
-        const ctx = canvasRef.current.getContext("2d")
-        if (!ctx) return true
-        
-        // Optimized: check only alpha channel (4th byte) every 4 pixels for performance
-        const pixelData = ctx.getImageData(0, 0, canvasRef.current.width, canvasRef.current.height)
-        const data = pixelData.data
-        
-        // Sample every 4th pixel for performance (check alpha channel)
-        for (let i = 3; i < data.length; i += 16) {
-          if (data[i] !== 0) return false
-        }
-        return true
+      if (mode === "draw") {
+        return strokes.length === 0
       } else if (mode === "upload") {
         return uploadedFiles.length === 0
       }
       return true
-    }, [mode, uploadedFiles])
+    }, [mode, strokes, uploadedFiles])
 
     const clear = React.useCallback(() => {
       // Call onBeforeClear and check if it returns false to cancel
@@ -187,7 +186,10 @@ export const SignatureRoot = React.forwardRef<SignatureRootRef, SignatureRootPro
         if (ctx) {
           const wasEmpty = isEmpty()
           ctx.clearRect(0, 0, canvasRef.current.width, canvasRef.current.height)
-          setDrawingHistory([])
+          setStrokes([])
+          setCurrentStroke(null)
+          setStrokeHistory([])
+          setRedoHistory([])
           handleSignatureChange(null)
           
           // Call callbacks
@@ -215,84 +217,188 @@ export const SignatureRoot = React.forwardRef<SignatureRootRef, SignatureRootPro
       }
     }, [mode, handleSignatureChange, onBeforeClear, onClear, onEmpty, isEmpty])
 
-    const saveToHistory = React.useCallback(() => {
-      if (canvasRef.current) {
-        const ctx = canvasRef.current.getContext("2d")
-        if (ctx) {
-          const imageData = ctx.getImageData(0, 0, canvasRef.current.width, canvasRef.current.height)
-          setDrawingHistory(prev => {
-            const newHistory = [...prev, imageData]
-            // Limit history size to prevent memory issues
-            if (newHistory.length > maxHistorySize) {
-              return newHistory.slice(-maxHistorySize)
-            }
-            return newHistory
-          })
-          // Clear redo history when new stroke is made
-          setRedoHistory([])
+    // Redraw canvas from strokes
+    const redrawCanvas = React.useCallback(() => {
+      if (!canvasRef.current) return
+      const ctx = canvasRef.current.getContext("2d")
+      if (!ctx) return
+      
+      // Clear canvas
+      ctx.clearRect(0, 0, canvasRef.current.width, canvasRef.current.height)
+      
+      // Redraw all strokes
+      strokes.forEach(stroke => {
+        if (stroke.points.length < 2) return
+        
+        ctx.strokeStyle = stroke.color
+        ctx.lineWidth = stroke.width
+        ctx.lineCap = "round"
+        ctx.lineJoin = "round"
+        
+        ctx.beginPath()
+        ctx.moveTo(stroke.points[0].x, stroke.points[0].y)
+        
+        for (let i = 1; i < stroke.points.length; i++) {
+          ctx.lineTo(stroke.points[i].x, stroke.points[i].y)
         }
+        
+        ctx.stroke()
+      })
+    }, [strokes])
+
+    // Start a new stroke
+    const startNewStroke = React.useCallback(() => {
+      const newStroke: Stroke = {
+        id: `stroke-${Date.now()}-${Math.random()}`,
+        points: [],
+        color: strokeColor,
+        width: strokeWidth,
+        timestamp: Date.now()
       }
-    }, [maxHistorySize])
+      setCurrentStroke(newStroke)
+    }, [strokeColor, strokeWidth])
+
+    // Add point to current stroke
+    const addPointToCurrentStroke = React.useCallback((point: Point) => {
+      setCurrentStroke(prev => {
+        if (!prev) return null
+        return {
+          ...prev,
+          points: [...prev.points, point]
+        }
+      })
+    }, [])
+
+    // Finish current stroke and add to history
+    const finishCurrentStroke = React.useCallback(() => {
+      if (!currentStroke || currentStroke.points.length === 0) {
+        setCurrentStroke(null)
+        return
+      }
+      
+      // Add stroke to strokes array
+      setStrokes(prev => [...prev, currentStroke])
+      
+      // Save to history for undo
+      setStrokeHistory(prev => {
+        const newHistory = [...prev, [...strokes, currentStroke]]
+        // Limit history size to prevent memory issues
+        if (newHistory.length > maxHistorySize) {
+          return newHistory.slice(-maxHistorySize)
+        }
+        return newHistory
+      })
+      
+      // Clear redo history when new stroke is made
+      setRedoHistory([])
+      
+      // Clear current stroke
+      setCurrentStroke(null)
+      
+      // Notify that canvas is not empty
+      if (strokes.length === 0 && currentStroke.points.length > 0) {
+        onNotEmpty?.()
+      }
+    }, [currentStroke, strokes, maxHistorySize, onNotEmpty])
+
+    // Update all strokes with new color
+    const updateAllStrokesColor = React.useCallback((color: string) => {
+      setStrokes(prev => prev.map(stroke => ({ ...stroke, color })))
+      setStrokeColor(color)
+    }, [])
+
+    // Update all strokes with new width
+    const updateAllStrokesWidth = React.useCallback((width: number) => {
+      setStrokes(prev => prev.map(stroke => ({ ...stroke, width })))
+      setStrokeWidth(width)
+    }, [])
+
+    const saveToHistory = React.useCallback(() => {
+      // History is now saved in finishCurrentStroke
+      // Keep this for backward compatibility
+    }, [])
 
     const undo = React.useCallback(() => {
-      if (mode === "draw" && canvasRef.current && drawingHistory.length > 0) {
-        const ctx = canvasRef.current.getContext("2d")
-        if (ctx) {
-          // Save current state to redo history
-          const currentState = ctx.getImageData(0, 0, canvasRef.current.width, canvasRef.current.height)
-          setRedoHistory(prev => [...prev, currentState])
+      if (mode === "draw" && strokeHistory.length > 0) {
+        // Save current state to redo history
+        setRedoHistory(prev => [...prev, strokes])
+        
+        // Remove the current state from undo history and restore previous
+        setStrokeHistory(prev => {
+          const newHistory = prev.slice(0, -1)
+          const previousState = newHistory[newHistory.length - 1]
           
-          // Remove the current state from undo history
-          setDrawingHistory(prev => {
-            const newHistory = prev.slice(0, -1)
-            const previousState = newHistory[newHistory.length - 1]
-            
-            if (previousState) {
-              ctx.putImageData(previousState, 0, 0)
-            } else {
-              ctx.clearRect(0, 0, canvasRef.current!.width, canvasRef.current!.height)
-              // Canvas is now empty after undo
-              onEmpty?.()
-            }
-            
-            return newHistory
-          })
+          if (previousState) {
+            setStrokes(previousState)
+          } else {
+            setStrokes([])
+            // Canvas is now empty after undo
+            onEmpty?.()
+          }
           
-          // Call onUndo callback
-          onUndo?.()
-        }
+          return newHistory
+        })
+        
+        // Call onUndo callback
+        onUndo?.()
       }
-    }, [mode, drawingHistory, onUndo, onEmpty])
+    }, [mode, strokeHistory, strokes, onUndo, onEmpty])
 
     const redo = React.useCallback(() => {
-      if (mode === "draw" && canvasRef.current && redoHistory.length > 0) {
-        const ctx = canvasRef.current.getContext("2d")
-        if (ctx) {
-          // Get the last redo state
-          const nextState = redoHistory[redoHistory.length - 1]
-          
-          // Apply it to canvas
-          ctx.putImageData(nextState, 0, 0)
-          
-          // Move it back to undo history
-          setDrawingHistory(prev => [...prev, nextState])
-          
-          // Remove from redo history
-          setRedoHistory(prev => prev.slice(0, -1))
-          
-          // Call onRedo callback
-          onRedo?.()
-        }
+      if (mode === "draw" && redoHistory.length > 0) {
+        // Get the last redo state
+        const nextState = redoHistory[redoHistory.length - 1]
+        
+        // Apply it
+        setStrokes(nextState)
+        
+        // Move it back to undo history
+        setStrokeHistory(prev => [...prev, nextState])
+        
+        // Remove from redo history
+        setRedoHistory(prev => prev.slice(0, -1))
+        
+        // Call onRedo callback
+        onRedo?.()
       }
     }, [mode, redoHistory, onRedo])
 
     const canUndo = React.useCallback(() => {
-      return mode === "draw" && drawingHistory.length > 0
-    }, [mode, drawingHistory])
+      return mode === "draw" && strokeHistory.length > 0
+    }, [mode, strokeHistory])
 
     const canRedo = React.useCallback(() => {
       return mode === "draw" && redoHistory.length > 0
     }, [mode, redoHistory])
+    
+    // Redraw canvas whenever strokes change
+    React.useEffect(() => {
+      if (!canvasRef.current) return
+      const ctx = canvasRef.current.getContext("2d")
+      if (!ctx) return
+      
+      // Clear canvas
+      ctx.clearRect(0, 0, canvasRef.current.width, canvasRef.current.height)
+      
+      // Redraw all strokes
+      strokes.forEach(stroke => {
+        if (stroke.points.length < 2) return
+        
+        ctx.strokeStyle = stroke.color
+        ctx.lineWidth = stroke.width
+        ctx.lineCap = "round"
+        ctx.lineJoin = "round"
+        
+        ctx.beginPath()
+        ctx.moveTo(stroke.points[0].x, stroke.points[0].y)
+        
+        for (let i = 1; i < stroke.points.length; i++) {
+          ctx.lineTo(stroke.points[i].x, stroke.points[i].y)
+        }
+        
+        ctx.stroke()
+      })
+    }, [strokes])
 
     const save = React.useCallback(async (): Promise<string | null> => {
       // Call onBeforeSave and check if it returns false to cancel
@@ -357,6 +463,14 @@ export const SignatureRoot = React.forwardRef<SignatureRootRef, SignatureRootPro
         setStrokeColor,
         strokeWidth,
         setStrokeWidth,
+        strokes,
+        currentStroke,
+        addPointToCurrentStroke,
+        finishCurrentStroke,
+        startNewStroke,
+        updateAllStrokesColor,
+        updateAllStrokesWidth,
+        redrawCanvas,
         signature,
         setSignature: handleSignatureChange,
         uploadedFiles,
@@ -387,6 +501,14 @@ export const SignatureRoot = React.forwardRef<SignatureRootRef, SignatureRootPro
         isDrawing,
         strokeColor,
         strokeWidth,
+        strokes,
+        currentStroke,
+        addPointToCurrentStroke,
+        finishCurrentStroke,
+        startNewStroke,
+        updateAllStrokesColor,
+        updateAllStrokesWidth,
+        redrawCanvas,
         signature,
         handleSignatureChange,
         uploadedFiles,

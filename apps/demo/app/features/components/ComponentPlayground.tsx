@@ -80,6 +80,7 @@ import {InteractiveFAB} from "@/app/features/components/InteractiveFAB/Interacti
 import {generateFABCode} from "@/app/features/components/InteractiveFAB/generateFABCode";
 import {InteractiveCopyButton} from "@/app/features/components/InteractiveCopyButton/InteractiveCopyButton";
 import {generateCopyButtonCode} from "@/app/features/components/InteractiveCopyButton/generateCopyButtonCode";
+import { InteractivePaymentCard } from './InteractivePaymentCard/InteractivePaymentCard';
 
 const DynamicInteractiveCombobox = dynamic(
     () => import('./InteractiveCombobox/InteractiveCombobox').then(mod => ({default: mod.InteractiveCombobox})),
@@ -1037,6 +1038,71 @@ const playgroundConfigs: PlaygroundConfig[] = [
             //     defaultValue: 2,
             //     description: 'Default stroke width'
             // }
+        ]
+    },
+    {
+        name: 'PaymentCard',
+        component: InteractivePaymentCard,
+        children: false,
+        props: [
+            {
+                name: 'variant',
+                type: 'select',
+                options: ['horizontal', 'vertical'],
+                defaultValue: 'horizontal',
+                description: 'Card layout orientation'
+            },
+            {
+                name: 'size',
+                type: 'select',
+                options: ['sm', 'md', 'lg', 'xl'],
+                defaultValue: 'md',
+                description: 'Card size'
+            },
+            {
+                name: 'cardMaskType',
+                type: 'select',
+                options: ['full', 'partial', 'last-four', 'custom', 'cvv', 'none'],
+                defaultValue: 'partial',
+                description: 'Card number masking type'
+            },
+            {
+                name: 'cardStatus',
+                type: 'select',
+                options: ['success', 'warning', 'error', 'info', 'default'],
+                defaultValue: 'success',
+                description: 'Card status variant'
+            },
+            {
+                name: 'maskCVV',
+                type: 'boolean',
+                defaultValue: false,
+                description: 'Mask CVV number'
+            },
+            {
+                name: 'maskValidity',
+                type: 'boolean',
+                defaultValue: false,
+                description: 'Mask expiry date'
+            },
+            {
+                name: 'hideStatus',
+                type: 'boolean',
+                defaultValue: false,
+                description: 'Hide status badge'
+            },
+            {
+                name: 'hideLogo',
+                type: 'boolean',
+                defaultValue: false,
+                description: 'Hide brand logo'
+            },
+            {
+                name: 'cardColor',
+                type: 'string',
+                defaultValue: 'bg-gradient-to-br from-blue-600 to-purple-600',
+                description: 'Tailwind background color class'
+            }
         ]
     },
     {

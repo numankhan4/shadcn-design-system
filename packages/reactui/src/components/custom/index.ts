@@ -39,7 +39,7 @@ export {default as ReactPhoneNumberInput} from "./phone-input/phone-input";
 export type {PhoneNumberInputProps} from "./phone-input/phone-input";
 export {CountrySelect} from "./phone-input/phone-input";
 export {Flag} from "./phone-input/phone-input";
-export * from "./signature";
+export * from "../variants/signature-pro";
 
 // Color Picker
 export * from "./color-picker";
