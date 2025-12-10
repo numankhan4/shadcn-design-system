@@ -73,6 +73,8 @@ export * from './variants/input/password-pro';
 export * from './variants/pagination/pagination-pro';
 export * from './variants/tour/tour-pro';
 export * from './variants/copy-button/copy-button-pro';
+export * from './variants/payment-card/payment-card-pro';
+export * from './variants/signature-pro';
 
 // Theme Components
 export * from './theme/ThemeSwitcher';
