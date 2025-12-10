@@ -6,10 +6,10 @@ import {
   SignatureCanvas,
   SignatureUpload,
   SignatureToolbar,
-} from "../../../../components/variants/signature"
+} from "../../../../components/variants/signature-pro"
 
 const meta: Meta<typeof SignatureRoot> = {
-  title: 'Variants/Signature',
+  title: 'Variants/SignaturePro',
   component: SignatureRoot,
   tags: ["autodocs"],
   parameters: {
