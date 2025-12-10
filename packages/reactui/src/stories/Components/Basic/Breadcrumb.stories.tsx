@@ -144,7 +144,7 @@ export const Playground: Story = {
         case 'muted':
           return 'text-muted-foreground hover:text-muted-foreground/80';
         default:
-          return 'transition-colors hover:text-foreground';
+          return 'transition-colors hover:text-primary';
       }
     };
 
@@ -307,7 +307,7 @@ export default function BreadcrumbPlayground({
       case 'muted':
         return 'text-muted-foreground hover:text-muted-foreground/80';
       default:
-        return 'transition-colors hover:text-foreground';
+        return 'transition-colors hover:text-primary';
     }
   };
 
