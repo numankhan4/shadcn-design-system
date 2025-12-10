@@ -78,10 +78,9 @@ import {InteractiveSignature} from "@/app/features/components/InteractiveSignatu
 import {generateSignatureCode} from "@/app/features/components/InteractiveSignature/generateSignatureCode";
 import {InteractiveFAB} from "@/app/features/components/InteractiveFAB/InteractiveFAB";
 import {generateFABCode} from "@/app/features/components/InteractiveFAB/generateFABCode";
-import {InteractivePaymentCard} from "@/app/features/components/InteractivePaymentCard/InteractivePaymentCard";
-import {generatePaymentCardCode} from "@/app/features/components/InteractivePaymentCard/generatePaymentCardCode";
 import {InteractiveCopyButton} from "@/app/features/components/InteractiveCopyButton/InteractiveCopyButton";
 import {generateCopyButtonCode} from "@/app/features/components/InteractiveCopyButton/generateCopyButtonCode";
+import { InteractivePaymentCard } from './InteractivePaymentCard/InteractivePaymentCard';
 
 const DynamicInteractiveCombobox = dynamic(
     () => import('./InteractiveCombobox/InteractiveCombobox').then(mod => ({default: mod.InteractiveCombobox})),
@@ -1101,7 +1100,7 @@ const playgroundConfigs: PlaygroundConfig[] = [
             {
                 name: 'cardColor',
                 type: 'string',
-                defaultValue: 'bg-neutral-800',
+                defaultValue: 'bg-gradient-to-br from-blue-600 to-purple-600',
                 description: 'Tailwind background color class'
             }
         ]
@@ -1617,19 +1616,6 @@ export function ComponentPlayground() {
                                         menuItemCount={propValues.menuItemCount}
                                     />
                                 }
-                                {selectedConfig?.name === "PaymentCard" &&
-                                    <InteractivePaymentCard
-                                        variant={propValues.variant}
-                                        size={propValues.size}
-                                        cardMaskType={propValues.cardMaskType}
-                                        cardStatus={propValues.cardStatus}
-                                        maskCVV={propValues.maskCVV}
-                                        maskValidity={propValues.maskValidity}
-                                        hideStatus={propValues.hideStatus}
-                                        hideLogo={propValues.hideLogo}
-                                        cardColor={propValues.cardColor}
-                                    />
-                                }
                                 {selectedConfig?.name === "CopyButton" &&
                                     <InteractiveCopyButton
                                         propValues={propValues}
@@ -1884,13 +1870,6 @@ export function ComponentPlayground() {
                             />
                         }
                         {
-                            selectedConfig.name === "PaymentCard" && <CodeBlock
-                                code={generatePaymentCardCode(propValues)}
-                                title={`${selectedConfig.name} Component`}
-                                showCopy={true}
-                            />
-                        }
-                        {
                             selectedConfig.name === "CopyButton" && <CodeBlock
                                 code={generateCopyButtonCode(propValues)}
                                 title={`${selectedConfig.name} Component`}
@@ -1898,7 +1877,7 @@ export function ComponentPlayground() {
                             />
                         }
                         {
-                            selectedConfig.name !== "InputOTP" && selectedConfig.name !== "AlertDialog" && selectedConfig.name !== "Avatar" && selectedConfig.name !== "AvatarGroup" && selectedConfig.name !== "Accordion" && selectedConfig.name !== "DropdownMenu" && selectedConfig.name !== "Checkbox" && selectedConfig.name !== "ContextMenu" && selectedConfig.name !== "Badge" && selectedConfig.name !== "Card" && selectedConfig.name !== "Select" && selectedConfig.name !== "Textarea" && selectedConfig.name !== "Dialog" && selectedConfig.name !== "Calendar" && selectedConfig.name !== "Combobox" && selectedConfig.name !== "Menubar" && selectedConfig.name !== "Pagination" && selectedConfig.name !== "Spinner" && selectedConfig.name !== "RadioGroup" && selectedConfig.name !== "Tabs" && selectedConfig.name !== "Table" && selectedConfig.name !== "Signature" && selectedConfig.name !== "FAB" && selectedConfig.name !== "PaymentCard" && selectedConfig.name !== "CopyButton" && selectedConfig.name !== "Table" &&
+                            selectedConfig.name !== "InputOTP" && selectedConfig.name !== "AlertDialog" && selectedConfig.name !== "Avatar" && selectedConfig.name !== "AvatarGroup" && selectedConfig.name !== "Accordion" && selectedConfig.name !== "DropdownMenu" && selectedConfig.name !== "Checkbox" && selectedConfig.name !== "ContextMenu" && selectedConfig.name !== "Badge" && selectedConfig.name !== "Card" && selectedConfig.name !== "Select" && selectedConfig.name !== "Textarea" && selectedConfig.name !== "Dialog" && selectedConfig.name !== "Calendar" && selectedConfig.name !== "Combobox" && selectedConfig.name !== "Menubar" && selectedConfig.name !== "Pagination" && selectedConfig.name !== "Spinner" && selectedConfig.name !== "RadioGroup" && selectedConfig.name !== "Tabs" && selectedConfig.name !== "Table" && selectedConfig.name !== "Signature" && selectedConfig.name !== "FAB" && selectedConfig.name !== "CopyButton" && selectedConfig.name !== "Table" &&
                             <CodeBlock
                                 code={selectedConfig.children && childrenText ?
                                     `<${selectedConfig.name}${Object.entries(propValues).filter(([_, value]) => value !== undefined && value !== '').map(([key, value]) =>

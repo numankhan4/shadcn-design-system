@@ -1,4 +1,4 @@
-export function generatePaymentCardCode(props: any): string {
+export function generatePaymentCardCode(props: Record<string, any>): string {
   const {
     variant = 'horizontal',
     size = 'md',
@@ -8,32 +8,69 @@ export function generatePaymentCardCode(props: any): string {
     maskValidity = false,
     hideStatus = false,
     hideLogo = false,
-    cardColor = 'bg-neutral-800',
+    cardColor = 'bg-gradient-to-br from-blue-600 to-purple-600'
   } = props;
 
-  const propsString = [
-    `brandLogo="https://webcomponents-qa.mycardplace.com/assets/images/i2c_logo_white.svg"`,
-    `cardNumber="5400225544662234"`,
-    `accountHolderName="Stephen Diamond"`,
-    `cardBalance="$2,345.09"`,
-    `validity="06/25"`,
-    `cvv="123"`,
-    `programName="Consumer Cashback Signature"`,
-    variant !== 'horizontal' ? `variant="${variant}"` : null,
-    size !== 'md' ? `size="${size}"` : null,
-    cardMaskType !== 'partial' ? `cardMaskType="${cardMaskType}"` : null,
-    cardStatus !== 'success' ? `cardStatus="${cardStatus}"` : null,
-    `cardStatusText="Active"`,
-    hideStatus ? `hideStatus={${hideStatus}}` : null,
-    hideLogo ? `hideLogo={${hideLogo}}` : null,
-    maskCVV ? `maskCVV={${maskCVV}}` : null,
-    maskValidity ? `maskValidity={${maskValidity}}` : null,
-    cardColor !== 'bg-neutral-800' ? `cardColor="${cardColor}"` : null,
-  ]
-    .filter(Boolean)
-    .join('\n  ');
+  const imports = `import { 
+  PaymentCardProGroup,
+  PaymentCardProHeader,
+  PaymentCardProNumber,
+  PaymentCardProHolder,
+  PaymentCardProValidity,
+  PaymentCardProCVV
+} from '@/components/payment-card-pro';`;
 
-  return `<PaymentCard
-  ${propsString}
-/>`;
+  const propsArray: string[] = [];
+  
+  if (variant !== 'horizontal') propsArray.push(`variant="${variant}"`);
+  if (size !== 'md') propsArray.push(`size="${size}"`);
+  if (cardMaskType !== 'partial') propsArray.push(`cardMaskType="${cardMaskType}"`);
+  if (maskCVV) propsArray.push('maskCVV={true}');
+  if (maskValidity) propsArray.push('maskValidity={true}');
+  if (hideStatus) propsArray.push('hideStatus={true}');
+  if (hideLogo) propsArray.push('hideLogo={true}');
+  if (cardColor !== 'bg-gradient-to-br from-blue-600 to-purple-600') {
+    propsArray.push(`cardColor="${cardColor}"`);
+  }
+
+  const groupProps = propsArray.length > 0 
+    ? `\n  ${propsArray.join('\n  ')}\n`
+    : '';
+
+  const headerBlock = `    <PaymentCardProHeader 
+      brandLogo="https://upload.wikimedia.org/wikipedia/commons/5/5e/Visa_Inc._logo.svg"
+      cardStatus="${cardStatus}"
+      cardStatusText="${cardStatus.charAt(0).toUpperCase() + cardStatus.slice(1)}"
+    />`;
+
+  const cvvBlock = maskCVV ? '' : `      {!maskCVV && (
+        <div>
+          <div className="text-xs opacity-70 mb-1">CVV</div>
+          <PaymentCardProCVV cvv="123" />
+        </div>
+      )}
+`;
+
+  return `${imports}
+
+export function PaymentCardExample() {
+  return (
+    <PaymentCardProGroup${groupProps}>
+${headerBlock}
+      <div className="space-y-3">
+        <PaymentCardProNumber cardNumber="4532015112830366" />
+        <div className="flex justify-between items-end">
+          <div>
+            <div className="text-xs opacity-70 mb-1">Card Holder</div>
+            <PaymentCardProHolder accountHolderName="John Doe" />
+          </div>
+          <div>
+            <div className="text-xs opacity-70 mb-1">Expires</div>
+            <PaymentCardProValidity validity="12/25" />
+          </div>
+${cvvBlock}        </div>
+      </div>
+    </PaymentCardProGroup>
+  );
+}`;
 }
