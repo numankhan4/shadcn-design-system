@@ -1101,7 +1101,7 @@ const playgroundConfigs: PlaygroundConfig[] = [
             {
                 name: 'cardColor',
                 type: 'string',
-                defaultValue: 'bg-neutral-800',
+                defaultValue: 'bg-gradient-to-br from-blue-600 to-purple-600',
                 description: 'Tailwind background color class'
             }
         ]
