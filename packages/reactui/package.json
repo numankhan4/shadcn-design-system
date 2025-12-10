@@ -20,7 +20,8 @@
     "dist"
   ],
   "scripts": {
-    "build": "npm run typecheck && tsc && npx postcss ./src/index.css -o ./dist/src/index.css --env production  && npx postcss ./src/components/customizer/shepherd.css -o ./dist/src/components/customizer/shepherd.css --env production && npm run storybook:build",
+    "build": "npm run typecheck && tsc && npx postcss ./src/index.css -o ./dist/src/index.css --env production && npx postcss ./src/components/customizer/shepherd.css -o ./dist/src/components/customizer/shepherd.css --env production && node scripts/add-use-client.js",
+    "build:full": "npm run build && npm run storybook:build",
     "dev": "concurrently \"npm run dev:ts\" \"npm run dev:css\"",
     "dev:ts": "tsc --watch",
     "dev:css": "npx postcss ./src/index.css -o ./dist/index.css --watch",
