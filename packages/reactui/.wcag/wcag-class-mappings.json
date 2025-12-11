@@ -1,0 +1,44 @@
+{
+  "_comment": "WCAG Class Override Mappings - Flexible Mode",
+  "_description": "Structure: component > variant > variantKey > override config",
+  "_lastUpdated": "2025-12-06",
+  "button": {
+    "variant": {
+
+      "link": {
+        "_method": "PARTIAL_REPLACEMENT",
+        "_description": "Link button - primary color for text",
+        "_actualClasses": "text-primary",
+        "overrides": [
+          {
+            "find": "text-primary",
+            "replace": "text-opacity-neutral-99",
+            "reason": "WCAG AAA compliant link color"
+          }
+        ]
+      }
+    }
+  },
+  "alert": {
+    "variant": {
+
+      "destructive": {
+        "_method": "PARTIAL_REPLACEMENT",
+        "_description": "alert - destructive color for text",
+        "_actualClasses": "text-destructive",
+        "overrides": [
+          {
+            "find": "text-destructive",
+            "replace": "text-opacity-destructive-99",
+            "reason": "WCAG AAA compliant link color"
+          },
+          {
+            "find": "*:data-[slot=alert-description]:text-destructive/90",
+            "replace": "*:data-[slot=alert-description]:text-opacity-destructive-99",
+            "reason": "WCAG AAA compliant link color"
+          }
+        ]
+      }
+    }
+  }
+}
