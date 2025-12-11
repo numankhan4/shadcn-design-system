@@ -4,18 +4,12 @@
   (where stories are rendered)
 -->
 <script>
-  // CommonJS polyfill for browser compatibility
-  if (typeof window !== 'undefined' && typeof window.require === 'undefined') {
-    window.require = function (moduleId) {
-      console.warn('require() called for:', moduleId,
-        '- Module will be loaded via dynamic import');
-      return {};
-    };
+  if (typeof window !== 'undefined' && !window.require) {
+    window.require = function(m) { console.warn('require:', m); return {}; };
   }
-
-  if (typeof window !== 'undefined' && typeof window.global === 'undefined') {
-    window.global = window;
-  }
+</script>
+<script>
+  if (typeof window !== 'undefined' && !window.global) window.global = window;
 </script>
 
 <style>
@@ -247,55 +241,20 @@
 </style>
 
 <script>
-  // Theme initialization for preview iframe
-  (function () {
-    if (typeof window === 'undefined' || typeof document === 'undefined') return;
-
-    function applyTheme(theme, textSize) {
-      document.documentElement.setAttribute('data-theme', theme);
-      if (textSize) document.documentElement.style.fontSize = textSize + 'px';
-      
-      const isDark = theme === 'dark' || theme === 'highContrastDark';
-      document.documentElement.classList.toggle('dark', isDark);
-
-      try {
-        window.parent.postMessage({
-          type: 'STORYBOOK_THEME_CHANGE',
-          theme: theme,
-          textSize: textSize || '16'
-        }, '*');
-      } catch (e) { /* Silent fail */ }
-    }
-
-    function handleGlobalsUpdate(data) {
-      const globals = data.globals;
-      if (globals && globals.theme) {
-        applyTheme(globals.theme, globals.textSize);
-      }
-    }
-
-    function initializeTheme() {
-      try {
-        const channel = window.__STORYBOOK_ADDONS_CHANNEL__;
-        if (channel) {
-          channel.on('globalsUpdated', handleGlobalsUpdate);
-          channel.emit('getGlobals');
-        }
-      } catch (e) { /* API not ready */ }
-    }
-
-    function handleParentMessage(event) {
-      if (event.data && event.data.type === 'STORYBOOK_THEME_APPLY') {
-        applyTheme(event.data.theme, event.data.textSize);
-      }
-    }
-
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', initializeTheme);
-    } else {
-      initializeTheme();
-    }
-
-    window.addEventListener('message', handleParentMessage);
+  window.pvTheme = function(t, s) {
+    document.documentElement.setAttribute('data-theme', t); if (s) document.documentElement.style.fontSize = s + 'px';
+    document.documentElement.classList.toggle('dark', t === 'dark' || t === 'highContrastDark');
+    try { window.parent.postMessage({type: 'STORYBOOK_THEME_CHANGE', theme: t, textSize: s || '16'}, '*'); } catch (e) {}
+  };
+</script>
+<script>
+  (function() {
+    var c = window.__STORYBOOK_ADDONS_CHANNEL__;
+    if (c) { c.on('globalsUpdated', function(d) { if (d.globals && d.globals.theme) window.pvTheme(d.globals.theme, d.globals.textSize); }); c.emit('getGlobals'); }
   })();
+</script>
+<script>
+  window.addEventListener('message', function(e) {
+    if (e.data && e.data.type === 'STORYBOOK_THEME_APPLY') window.pvTheme(e.data.theme, e.data.textSize);
+  });
 </script>
