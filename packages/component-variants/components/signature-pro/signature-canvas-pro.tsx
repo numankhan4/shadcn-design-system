@@ -1,8 +1,12 @@
 "use client"
 
 import * as React from "react"
-import { cn } from "../../../utils/cn"
-import { useSignatureContext } from "./signature-context"
+import { useSignatureContext } from "./signature-context-pro"
+
+// Simple class name utility for self-contained component
+function cn(...classes: (string | boolean | null | undefined)[]): string {
+  return classes.filter(Boolean).join(' ');
+}
 
 // Throttle helper function
 function throttle<T extends (...args: any[]) => any>(
@@ -74,7 +78,12 @@ export const SignatureCanvas = React.forwardRef<HTMLCanvasElement, SignatureCanv
       strokeWidth,
       mode,
       disabled,
-      saveToHistory,
+      strokes,
+      currentStroke,
+      startNewStroke,
+      addPointToCurrentStroke,
+      finishCurrentStroke,
+      redrawCanvas,
       onDrawStart,
       onDrawEnd,
       onNotEmpty,
@@ -250,10 +259,15 @@ export const SignatureCanvas = React.forwardRef<HTMLCanvasElement, SignatureCanv
       setLastPosition(coords)
       lastTimeRef.current = Date.now()
       velocityRef.current = 0
-      isFirstPointRef.current = true // Mark this as the first point
+      isFirstPointRef.current = true
       
-      // Start a new path but don't draw anything yet
-      // This prevents the initial dot issue
+      // Start a new stroke in context
+      startNewStroke()
+      
+      // Add first point
+      addPointToCurrentStroke({ x: coords.x, y: coords.y })
+      
+      // Start a new path
       context.beginPath()
       context.moveTo(coords.x, coords.y)
       
@@ -304,15 +318,12 @@ export const SignatureCanvas = React.forwardRef<HTMLCanvasElement, SignatureCanv
               return
             }
             
-            // Apply velocity-based width if enabled
-            if (velocityBased) {
-              // Slower = thicker, faster = thinner
-              const velocityMultiplier = Math.max(
-                minVelocity,
-                Math.min(maxVelocity, maxVelocity - velocityRef.current * 10)
-              )
-              context.lineWidth = strokeWidth * velocityMultiplier
-            }
+            // Add point to current stroke
+            addPointToCurrentStroke({ x: pending.x, y: pending.y })
+            
+            // Don't apply velocity-based width during drawing
+            // The canvas will be redrawn from strokes with constant width
+            // This ensures consistency between live drawing and redrawn strokes
             
             // Use quadratic curve for smooth lines instead of straight lineTo
             // Calculate midpoint between last position and current position
@@ -359,8 +370,8 @@ export const SignatureCanvas = React.forwardRef<HTMLCanvasElement, SignatureCanv
         // Reset lineWidth to original
         context.lineWidth = strokeWidth
         
-        // Save current canvas state to history for undo
-        saveToHistory()
+        // Finish current stroke and save to history
+        finishCurrentStroke()
         
         // Call onDrawEnd callback
         onDrawEnd?.()

@@ -1,29 +1,33 @@
 "use client"
 
 import * as React from "react"
-import { cn } from "../../../utils/cn"
-import { useSignatureContext } from "./signature-context"
+import { useSignatureContext } from "./signature-context-pro"
 import { Trash2, Undo2, Download, Palette, Redo2, Check, ChevronDown } from "@c4/shad-icons"
-import { Button } from "../../ui/Button"
-import { Input } from "../../ui/Input"
+import { Button } from "@c4/reactui"
+import { Input } from "@c4/reactui"
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "../../ui/select"
+} from "@c4/reactui"
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from "../../ui/popover"
+} from "@c4/reactui"
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "../../ui/dropdown-menu"
+} from "@c4/reactui"
+
+// Simple class name utility for self-contained component
+function cn(...classes: (string | boolean | null | undefined)[]): string {
+  return classes.filter(Boolean).join(' ');
+}
 
 /**
  * SignatureToolbar component provides configurable action buttons for the signature component.
@@ -110,9 +114,9 @@ export const SignatureToolbar = React.forwardRef<HTMLDivElement, SignatureToolba
     const {
       mode,
       strokeColor,
-      setStrokeColor,
       strokeWidth,
-      setStrokeWidth,
+      updateAllStrokesColor,
+      updateAllStrokesWidth,
       clear,
       undo,
       redo,
@@ -132,15 +136,15 @@ export const SignatureToolbar = React.forwardRef<HTMLDivElement, SignatureToolba
     const canUndoAction = canUndo()
     const canRedoAction = canRedo()
 
-    // Memoize color change handler
+    // Memoize color change handler - applies to all strokes
     const handleColorChange = React.useCallback((color: string) => {
-      setStrokeColor(color)
-    }, [setStrokeColor])
+      updateAllStrokesColor(color)
+    }, [updateAllStrokesColor])
 
-    // Memoize stroke width change handler
+    // Memoize stroke width change handler - applies to all strokes
     const handleStrokeWidthChange = React.useCallback((width: string) => {
-      setStrokeWidth(Number(width))
-    }, [setStrokeWidth])
+      updateAllStrokesWidth(Number(width))
+    }, [updateAllStrokesWidth])
 
     // Memoize hex color validation and change
     const handleHexColorChange = React.useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
