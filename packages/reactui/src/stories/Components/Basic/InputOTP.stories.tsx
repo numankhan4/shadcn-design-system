@@ -623,6 +623,37 @@ export const InputOTPOutlined: Story = {
       </div>
     )
   },
+  parameters: {
+    docs: {
+      source: {
+        code: `import { useId } from "react";
+import {
+  InputOTP,
+  InputOTPGroup,
+  InputOTPSlot,
+} from "@/components/ui/input-otp";
+import { Label } from "@/components/ui/label";
+
+export default function InputOTPOutlined() {
+  const id = useId();
+
+  return (
+    <div className="space-y-3">
+      <Label htmlFor={id}>Input OTP outlined</Label>
+      <InputOTP id={id} maxLength={4}>
+        <InputOTPGroup className="gap-2 *:data-[slot=input-otp-slot]:rounded-md *:data-[slot=input-otp-slot]:border">
+          <InputOTPSlot index={0} />
+          <InputOTPSlot index={1} />
+          <InputOTPSlot index={2} />
+          <InputOTPSlot index={3} />
+        </InputOTPGroup>
+      </InputOTP>
+    </div>
+  );
+}`
+      }
+    }
+  },
 };
 
 export const InputOTPFilled: Story = {
@@ -643,6 +674,37 @@ export const InputOTPFilled: Story = {
       </div>
     )
   },
+  parameters: {
+    docs: {
+      source: {
+        code: `import { useId } from "react";
+import {
+  InputOTP,
+  InputOTPGroup,
+  InputOTPSlot,
+} from "@/components/ui/input-otp";
+import { Label } from "@/components/ui/label";
+
+export default function InputOTPFilled() {
+  const id = useId();
+
+  return (
+    <div className="space-y-3">
+      <Label htmlFor={id}>Input OTP filled</Label>
+      <InputOTP id={id} maxLength={4}>
+        <InputOTPGroup className="*:data-[slot=input-otp-slot]:bg-muted gap-2 *:data-[slot=input-otp-slot]:rounded-md *:data-[slot=input-otp-slot]:border *:data-[slot=input-otp-slot]:border-transparent *:data-[slot=input-otp-slot]:shadow-none">
+          <InputOTPSlot index={0} />
+          <InputOTPSlot index={1} />
+          <InputOTPSlot index={2} />
+          <InputOTPSlot index={3} />
+        </InputOTPGroup>
+      </InputOTP>
+    </div>
+  );
+}`
+      }
+    }
+  },
 };
 
 export const InputOTPMinimal: Story = {
@@ -662,6 +724,37 @@ export const InputOTPMinimal: Story = {
         </InputOTP>
       </div>
     )
+  },
+  parameters: {
+    docs: {
+      source: {
+        code: `import { useId } from "react";
+import {
+  InputOTP,
+  InputOTPGroup,
+  InputOTPSlot,
+} from "@/components/ui/input-otp";
+import { Label } from "@/components/ui/label";
+
+export default function InputOTPMinimal() {
+  const id = useId();
+
+  return (
+    <div className="space-y-3">
+      <Label htmlFor={id}>Input OTP minimal</Label>
+      <InputOTP id={id} maxLength={4}>
+        <InputOTPGroup className="gap-2 *:data-[active=true]:ring-0 *:data-[slot=input-otp-slot]:rounded-none *:data-[slot=input-otp-slot]:border-0 *:data-[slot=input-otp-slot]:border-b-2 *:data-[slot=input-otp-slot]:shadow-none *:dark:data-[slot=input-otp-slot]:bg-transparent">
+          <InputOTPSlot index={0} />
+          <InputOTPSlot index={1} />
+          <InputOTPSlot index={2} />
+          <InputOTPSlot index={3} />
+        </InputOTPGroup>
+      </InputOTP>
+    </div>
+  );
+}`
+      }
+    }
   },
 };
 
@@ -687,6 +780,43 @@ export const InputOTPOutlinedGrouped: Story = {
         </InputOTP>
       </div>
     )
+  },
+  parameters: {
+    docs: {
+      source: {
+        code: `import { useId } from "react";
+import {
+  InputOTP,
+  InputOTPGroup,
+  InputOTPSeparator,
+  InputOTPSlot,
+} from "@/components/ui/input-otp";
+import { Label } from "@/components/ui/label";
+
+export default function InputOTPOutlinedGrouped() {
+  const id = useId();
+
+  return (
+    <div className="space-y-3">
+      <Label htmlFor={id}>Input OTP Outline Grouped</Label>
+      <InputOTP id={id} maxLength={6}>
+        <InputOTPGroup className="gap-2 *:data-[slot=input-otp-slot]:rounded-md *:data-[slot=input-otp-slot]:border">
+          <InputOTPSlot index={0} />
+          <InputOTPSlot index={1} />
+          <InputOTPSlot index={2} />
+        </InputOTPGroup>
+        <InputOTPSeparator />
+        <InputOTPGroup className="gap-2 *:data-[slot=input-otp-slot]:rounded-md *:data-[slot=input-otp-slot]:border">
+          <InputOTPSlot index={3} />
+          <InputOTPSlot index={4} />
+          <InputOTPSlot index={5} />
+        </InputOTPGroup>
+      </InputOTP>
+    </div>
+  );
+}`
+      }
+    }
   },
 };
 
@@ -714,5 +844,44 @@ export const InputOTPCustomSeparator: Story = {
         </InputOTP>
       </div>
     )
+  },
+  parameters: {
+    docs: {
+      source: {
+        code: `import { useId } from "react";
+import {
+  InputOTP,
+  InputOTPGroup,
+  InputOTPSlot,
+} from "@/components/ui/input-otp";
+import { Label } from "@/components/ui/label";
+import { DotIcon } from "lucide-react";
+
+export default function InputOTPCustomSeparator() {
+  const id = useId();
+
+  return (
+    <div className="space-y-3">
+      <Label htmlFor={id}>Input OTP Custom Separator</Label>
+      <InputOTP id={id} maxLength={6}>
+        <InputOTPGroup>
+          <InputOTPSlot index={0} />
+          <InputOTPSlot index={1} />
+          <InputOTPSlot index={2} />
+        </InputOTPGroup>
+        <div role="separator" className="text-muted-foreground">
+          <DotIcon />
+        </div>
+        <InputOTPGroup>
+          <InputOTPSlot index={3} />
+          <InputOTPSlot index={4} />
+          <InputOTPSlot index={5} />
+        </InputOTPGroup>
+      </InputOTP>
+    </div>
+  );
+}`
+      }
+    }
   },
 };

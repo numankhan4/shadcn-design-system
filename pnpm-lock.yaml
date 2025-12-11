@@ -156,6 +156,9 @@ importers:
 
   apps/demo:
     dependencies:
+      '@c4/component-variants':
+        specifier: workspace:*
+        version: link:../../packages/component-variants
       '@c4/design-tokens':
         specifier: workspace:*
         version: link:../../packages/design-tokens
