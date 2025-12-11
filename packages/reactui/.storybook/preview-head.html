@@ -236,28 +236,33 @@
   window.pvTheme = function(t, s) {
     document.documentElement.setAttribute('data-theme', t);
     if (s) document.documentElement.style.fontSize = s + 'px';
-    var isDark = t === 'dark' || t === 'highContrastDark';
-    document.documentElement.classList.toggle('dark', isDark);
-    try {
-      window.parent.postMessage({
-        type: 'STORYBOOK_THEME_CHANGE',
-        theme: t,
-        textSize: s || '16'
-      }, '*');
-    } catch (e) {}
   };
 </script>
 <script>
+  window.pvTheme.toggle = function(t) {
+    var isDark = t === 'dark' || t === 'highContrastDark';
+    document.documentElement.classList.toggle('dark', isDark);
+  };
+</script>
+<script>
+  window.pvTheme.notify = function(t, s) {
+    try { window.parent.postMessage({type: 'STORYBOOK_THEME_CHANGE', theme: t, textSize: s || '16'}, '*'); }
+    catch (e) {}
+  };
+</script>
+<script>
+  var origPvTheme = window.pvTheme;
+  window.pvTheme = function(t, s) { origPvTheme(t, s); window.pvTheme.toggle(t); window.pvTheme.notify(t, s); };
+</script>
+<script>
   (function() {
-    var c = window.__STORYBOOK_ADDONS_CHANNEL__;
-    if (c) {
-      c.on('globalsUpdated', function(d) {
-        if (d.globals && d.globals.theme) {
-          window.pvTheme(d.globals.theme, d.globals.textSize);
-        }
-      });
-      c.emit('getGlobals');
-    }
+    var c = window.__STORYBOOK_ADDONS_CHANNEL__; if (!c) return;
+    c.on('globalsUpdated', function(d) { if (d.globals && d.globals.theme) window.pvTheme(d.globals.theme, d.globals.textSize); });
+  })();
+</script>
+<script>
+  (function() {
+    var c = window.__STORYBOOK_ADDONS_CHANNEL__; if (c) c.emit('getGlobals');
   })();
 </script>
 <script>
