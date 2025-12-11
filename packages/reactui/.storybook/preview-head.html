@@ -1,15 +1,18 @@
+<!--
+  Storybook Preview Customization
+  This file contains styles and scripts for the Storybook preview iframe
+  (where stories are rendered)
+-->
 <script>
-  // Polyfill for CommonJS require in browser environment
-  // This fixes "require is not defined" errors from components using require()
+  // CommonJS polyfill for browser compatibility
   if (typeof window !== 'undefined' && typeof window.require === 'undefined') {
     window.require = function (moduleId) {
-      console.warn('require() called for:', moduleId, '- Module will be loaded via dynamic import');
-      // Return a proxy that will be resolved by the bundler
+      console.warn('require() called for:', moduleId,
+        '- Module will be loaded via dynamic import');
       return {};
     };
   }
 
-  // Ensure global is defined for CommonJS compatibility
   if (typeof window !== 'undefined' && typeof window.global === 'undefined') {
     window.global = window;
   }
@@ -244,69 +247,55 @@
 </style>
 
 <script>
+  // Theme initialization for preview iframe
   (function () {
-    // Only run in browser environment
     if (typeof window === 'undefined' || typeof document === 'undefined') return;
-
-    // Initialize theme immediately when page loads
-    // This ensures docs pages get themed before any story decorator runs
-    function initializeTheme() {
-      try {
-        // Check for stored globals in Storybook
-        const channel = window.__STORYBOOK_ADDONS_CHANNEL__;
-        if (channel) {
-          // Listen for global updates
-          channel.on('globalsUpdated', function (data) {
-            const globals = data.globals;
-            if (globals && globals.theme) {
-              applyTheme(globals.theme, globals.textSize);
-            }
-          });
-
-          // Try to get current globals
-          channel.emit('getGlobals');
-        }
-      } catch (e) {
-        // Storybook API not ready yet
-      }
-    }
 
     function applyTheme(theme, textSize) {
       document.documentElement.setAttribute('data-theme', theme);
-      if (textSize) {
-        document.documentElement.style.fontSize = textSize + 'px';
-      }
+      if (textSize) document.documentElement.style.fontSize = textSize + 'px';
+      
+      const isDark = theme === 'dark' || theme === 'highContrastDark';
+      document.documentElement.classList.toggle('dark', isDark);
 
-      if (theme === 'dark' || theme === 'highContrastDark') {
-        document.documentElement.classList.add('dark');
-      } else {
-        document.documentElement.classList.remove('dark');
-      }
-
-      // Notify parent frame
       try {
         window.parent.postMessage({
           type: 'STORYBOOK_THEME_CHANGE',
           theme: theme,
           textSize: textSize || '16'
         }, '*');
-      } catch (e) {
-        // Silent fail
+      } catch (e) { /* Silent fail */ }
+    }
+
+    function handleGlobalsUpdate(data) {
+      const globals = data.globals;
+      if (globals && globals.theme) {
+        applyTheme(globals.theme, globals.textSize);
       }
     }
 
-    // Start initialization
+    function initializeTheme() {
+      try {
+        const channel = window.__STORYBOOK_ADDONS_CHANNEL__;
+        if (channel) {
+          channel.on('globalsUpdated', handleGlobalsUpdate);
+          channel.emit('getGlobals');
+        }
+      } catch (e) { /* API not ready */ }
+    }
+
+    function handleParentMessage(event) {
+      if (event.data && event.data.type === 'STORYBOOK_THEME_APPLY') {
+        applyTheme(event.data.theme, event.data.textSize);
+      }
+    }
+
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', initializeTheme);
     } else {
       initializeTheme();
     }
 
-    // Also listen for messages from parent (in case parent changes first)
-    window.addEventListener('message', function (event) {
-      if (event.data && event.data.type === 'STORYBOOK_THEME_APPLY') {
-        applyTheme(event.data.theme, event.data.textSize);
-      }
-    });
+    window.addEventListener('message', handleParentMessage);
   })();
 </script>
