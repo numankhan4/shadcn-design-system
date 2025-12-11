@@ -68,6 +68,15 @@ const BadgePlaygroundComponent = () => (
                     <BadgeCheckIcon className="pr-1" size={18} />
                     Verified
                 </Badge>
+
+                <Badge
+                    variant="outline"
+                    className="rounded-full text-primary-alt"
+                >
+                    <BadgeCheckIcon size={18} />
+                    Badge WCAG
+                </Badge>
+
                 <Badge className="h-5 min-w-5 rounded-full px-1 font-mono tabular-nums">
                     8
                 </Badge>

@@ -58,6 +58,9 @@ FROM node:20-alpine AS storybook-builder
 RUN npm install -g pnpm
 WORKDIR /app
 
+# Increase Node.js heap size to prevent out-of-memory errors during Storybook build
+ENV NODE_OPTIONS="--max-old-space-size=6144"
+
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json ./
 # Copy workspace dependencies required by @c4/reactui
 COPY --from=design-tokens /app/packages/design-tokens ./packages/design-tokens
