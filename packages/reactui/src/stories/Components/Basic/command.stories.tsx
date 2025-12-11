@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
+import { useState } from 'react';
 
 import {
   Command,
@@ -8,7 +9,17 @@ import {
   CommandItem,
   CommandList,
   CommandSeparator,
+  CommandShortcut,
 } from "../../../components/ui/command";
+import {
+  CalendarIcon,
+  SmileIcon,
+  CalculatorIcon,
+  UserIcon,
+  CreditCardIcon,
+  SettingsIcon,
+  XIcon,
+} from "@c4/shad-icons";
 import { expect, userEvent, within } from "@storybook/test";
 
 /**
@@ -19,28 +30,82 @@ const meta: Meta<typeof Command> = {
   component: Command,
   tags: ["autodocs"],
   argTypes: {},
-  args: {
-    className: "rounded-lg w-96 border shadow-md",
+  args: {},
+  render: (args) => {
+    const [searchValue, setSearchValue] = useState('');
+    
+    return (
+      <Command 
+        {...args} 
+        className="w-[508px] h-[376px] bg-[var(--background)] rounded-[8px] border border-[var(--input)]"
+        style={{
+          boxShadow: 'var(--shadow-default-lg)',
+        }}
+      >
+        <div className="relative">
+          <CommandInput 
+            className="h-[44px] px-3 py-3 text-[var(--muted-foreground)] placeholder:text-[var(--muted-foreground)] [&>svg]:text-[#000823]" 
+            placeholder="Type a command or search..."
+            value={searchValue}
+            onValueChange={setSearchValue}
+          />
+          {searchValue && (
+            <button
+              onClick={() => setSearchValue('')}
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors"
+              aria-label="Clear search"
+            >
+              <XIcon className="size-4" />
+            </button>
+          )}
+        </div>
+        <CommandList className="max-h-[calc(376px-44px)]">
+          <CommandEmpty>No results found.</CommandEmpty>
+          <CommandGroup 
+            heading="Suggestions"
+            className="[&_[cmdk-group-heading]]:text-[var(--muted-foreground)] [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-[6px]"
+          >
+            <CommandItem className="h-[44px] px-2 py-3 text-[var(--foreground)] data-[selected=true]:bg-[var(--muted)]/60 [&_svg]:text-[var(--card-foreground)]">
+              <CalendarIcon />
+              <span>Calendar</span>
+            </CommandItem>
+            <CommandItem className="h-[44px] px-2 py-3 text-[var(--foreground)] data-[selected=true]:bg-[var(--muted)]/60 [&_svg]:text-[var(--card-foreground)]">
+              <SmileIcon />
+              <span>Search Emoji</span>
+            </CommandItem>
+            <CommandItem 
+              disabled 
+              className="h-[44px] px-2 py-3 text-[var(--foreground)] opacity-50 data-[selected=true]:bg-[var(--muted)]/60 [&_svg]:text-[var(--card-foreground)]"
+            >
+              <CalculatorIcon />
+              <span>Calculator</span>
+            </CommandItem>
+          </CommandGroup>
+          <CommandSeparator />
+          <CommandGroup 
+            heading="Settings"
+            className="[&_[cmdk-group-heading]]:text-[var(--muted-foreground)] [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-[6px]"
+          >
+            <CommandItem className="h-[44px] px-2 py-3 text-[var(--foreground)] data-[selected=true]:bg-[var(--muted)]/60 [&_svg]:text-[var(--card-foreground)]">
+              <UserIcon />
+              <span>Profile</span>
+              <CommandShortcut>⌘P</CommandShortcut>
+            </CommandItem>
+            <CommandItem className="h-[44px] px-2 py-3 text-[var(--foreground)] data-[selected=true]:bg-[var(--muted)]/60 [&_svg]:text-[var(--card-foreground)]">
+              <CreditCardIcon />
+              <span>Billing</span>
+              <CommandShortcut>⌘B</CommandShortcut>
+            </CommandItem>
+            <CommandItem className="h-[44px] px-2 py-3 text-[var(--foreground)] data-[selected=true]:bg-[var(--muted)]/60 [&_svg]:text-[var(--card-foreground)]">
+              <SettingsIcon />
+              <span>Settings</span>
+              <CommandShortcut>⌘S</CommandShortcut>
+            </CommandItem>
+          </CommandGroup>
+        </CommandList>
+      </Command>
+    );
   },
-  render: (args) => (
-    <Command {...args}>
-      <CommandInput placeholder="Type a command or search..." />
-      <CommandList>
-        <CommandEmpty>No results found.</CommandEmpty>
-        <CommandGroup heading="Suggestions">
-          <CommandItem>Calendar</CommandItem>
-          <CommandItem>Search Emoji</CommandItem>
-          <CommandItem disabled>Calculator</CommandItem>
-        </CommandGroup>
-        <CommandSeparator />
-        <CommandGroup heading="Settings">
-          <CommandItem>Profile</CommandItem>
-          <CommandItem>Billing</CommandItem>
-          <CommandItem>Settings</CommandItem>
-        </CommandGroup>
-      </CommandList>
-    </Command>
-  ),
   parameters: {
     layout: "centered",
   },
