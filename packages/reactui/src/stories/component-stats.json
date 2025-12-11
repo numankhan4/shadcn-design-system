@@ -1,9 +1,9 @@
 {
   "summary": {
-    "ui": 54,
-    "variants": 7,
-    "custom": 10,
-    "totalComponents": 71,
+    "ui": 55,
+    "variants": 9,
+    "custom": 9,
+    "totalComponents": 73,
     "hooks": 8
   },
   "components": {
@@ -67,12 +67,13 @@
     "variants": [
       "avatar-pro",
       "calendar-pro",
+      "combobox-pro",
       "copy-button-pro",
       "label-pro",
       "pagination-pro",
       "password-pro",
-      "tour-pro",
-      "sidebar-pro"
+      "payment-card-pro",
+      "tour-pro"
     ],
     "custom": [
       "color-picker",
@@ -81,7 +82,6 @@
       "file-tree",
       "inline-edit",
       "multi-step",
-      "payment-card",
       "phone-input",
       "rating",
       "signature"
@@ -97,5 +97,5 @@
     "useObjectCookie",
     "useShiki"
   ],
-  "generatedAt": "2025-12-04T13:48:36.719Z"
+  "generatedAt": "2025-12-10T10:09:48.197Z"
 }

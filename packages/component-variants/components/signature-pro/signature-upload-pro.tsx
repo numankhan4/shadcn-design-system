@@ -1,11 +1,15 @@
 "use client"
 
 import * as React from "react"
-import { cn } from "../../../utils/cn"
-import { useSignatureContext, SignatureFile } from "./signature-context"
+import { useSignatureContext, SignatureFile } from "./signature-context-pro"
 import { UploadIcon, ImageIcon, X, ZoomIn } from "@c4/shad-icons"
-import { Button } from "../../ui/Button"
-import { useFileUpload, formatBytes } from "../../../hooks/use-file-upload"
+import { Button } from "@c4/reactui"
+import { useFileUpload, formatBytes } from "@c4/reactui"
+
+// Simple class name utility for self-contained component
+function cn(...classes: (string | boolean | null | undefined)[]): string {
+  return classes.filter(Boolean).join(' ');
+}
 
 export interface SignatureUploadProps extends React.HTMLAttributes<HTMLDivElement> {
   /** Upload area width */

@@ -421,6 +421,63 @@ export const Sizes: Story = {
         story:
           "Input component in four different sizes: xs (28px), sm (32px), md (36px - default), and lg (40px). Each size maintains proper text alignment and accessibility. Use the `className` prop with Tailwind utilities to control the input size. All sizes are fully responsive and maintain consistent padding ratios.",
       },
+      source: {
+        code: `import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+
+export default function InputSizes() {
+  return (
+    <div className="w-full max-w-96 space-y-4">
+      <div className="space-y-2">
+        <Label className="text-sm font-medium">Extra Small (xs)</Label>
+        <Input 
+          className="h-7 px-2 py-1 text-xs"
+          placeholder="Extra small input..." 
+          aria-label="Extra small input"
+        />
+        <p className="text-xs text-muted-foreground">
+          Height: 28px • Padding: 8px • Font: 12px
+        </p>
+      </div>
+
+      <div className="space-y-2">
+        <Label className="text-sm font-medium">Small (sm)</Label>
+        <Input 
+          className="h-8 px-3 py-1.5 text-sm"
+          placeholder="Small input..." 
+          aria-label="Small input"
+        />
+        <p className="text-xs text-muted-foreground">
+          Height: 32px • Padding: 12px • Font: 14px
+        </p>
+      </div>
+
+      <div className="space-y-2">
+        <Label className="text-sm font-medium">Medium (md) - Default</Label>
+        <Input 
+          placeholder="Medium input..." 
+          aria-label="Medium input"
+        />
+        <p className="text-xs text-muted-foreground">
+          Height: 36px • Padding: 12px • Font: 14px (responsive 16px mobile)
+        </p>
+      </div>
+
+      <div className="space-y-2">
+        <Label className="text-sm font-medium">Large (lg)</Label>
+        <Input 
+          className="h-10 px-4 py-2 text-base"
+          placeholder="Large input..." 
+          aria-label="Large input"
+        />
+        <p className="text-xs text-muted-foreground">
+          Height: 40px • Padding: 16px • Font: 16px
+        </p>
+      </div>
+    </div>
+  );
+}`
+      },
     },
   },
 };
