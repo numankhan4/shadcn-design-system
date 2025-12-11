@@ -16,6 +16,15 @@
             "reason": "WCAG AAA compliant link color"
           }
         ]
+      },
+      "outline": {
+        "_method": "FULL_REPLACEMENT",
+        "wcag": "border text-opacity-neutral-99 bg-background shadow-xs hover:text-opacity-neutral-99 hover:bg-accent hover:text-opacity-neutral-99 dark:bg-input/30 dark:border-input dark:hover:bg-input/50"  
+      },
+      "ghost":{
+        "_method": "FULL_REPLACEMENT",
+        "wcag": "hover:bg-accent text-opacity-neutral-99 hover:text-opacity-neutral-99 dark:hover:text-opacity-neutral-99"
+        
       }
     }
   },
@@ -25,7 +34,7 @@
       "destructive": {
         "_method": "PARTIAL_REPLACEMENT",
         "_description": "alert - destructive color for text",
-        "_actualClasses": "text-destructive",
+        "_actualClasses": "",
         "overrides": [
           {
             "find": "text-destructive",
@@ -36,6 +45,72 @@
             "find": "*:data-[slot=alert-description]:text-destructive/90",
             "replace": "*:data-[slot=alert-description]:text-opacity-destructive-99",
             "reason": "WCAG AAA compliant link color"
+          }
+        ]
+      }
+    }
+  },
+  "empty": {
+    "variant": {
+      "icon": {
+        "_method": "PARTIAL_REPLACEMENT",
+        "_description": "alert - destructive color for text",
+        "_actualClasses": "bg-muted",
+        "overrides": [
+          {
+            "find": "bg-muted",
+            "replace": "bg-accent",
+            "reason": "WCAG AAA compliant icon background color"
+          }
+        ]
+      }
+    }
+  },
+  "toggle":{
+    "variant": {
+      "outline": {
+        "_method": "PARTIAL_REPLACEMENT",
+        "_description": "toggle - hover background color",
+        "_actualClasses": "hover:bg-accent",
+        "overrides": [
+          {
+            "find": "hover:bg-accent",
+            "replace": "hover:bg-muted",
+            "reason": "WCAG AAA compliant icon background color"
+          }
+        ]
+      }
+    }
+  },
+  "progress": {
+    "base": {
+      "Progress": {
+        "_method": "DIRECT_CLASS_REPLACEMENT",
+        "_description": "Progress component - replace indicator color using data-slot targeting",
+        "_actualClasses": "bg-primary (indicator)",
+        "overrides": [
+          {
+            "find": "bg-primary",
+            "replace": "bg-primary-alt",
+            "reason": "WCAG AAA compliant indicator color",
+            "dataSlot": "progress-indicator"
+          }
+        ]
+      }
+    }
+  },
+  "table": {
+    "base": {
+      "TableRow": {
+        "_method": "DIRECT_CLASS_REPLACEMENT",
+        "_description": "Table row - replace hover background color using data-slot targeting",
+        "_actualClasses": "hover:bg-muted/50",
+        "overrides": [
+          {
+            "find": "hover:bg-muted/50",
+            "replace": "hover:bg-opacity-accent-60",
+            "reason": "WCAG AAA compliant hover background color",
+            "dataSlot": "table-row"
           }
         ]
       }

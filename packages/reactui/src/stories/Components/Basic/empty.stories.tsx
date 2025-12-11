@@ -45,7 +45,7 @@ export const Default: Story = {
     <Empty {...args}>
       <EmptyHeader>
         <EmptyMedia variant="icon">
-          <FolderCode className='text-primary'/>
+          <FolderCode className='text-opacity-neutral-99 '/>
         </EmptyMedia>
         <EmptyTitle>No Projects Yet</EmptyTitle>
         <EmptyDescription>
