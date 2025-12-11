@@ -786,75 +786,28 @@
 </style>
 
 <script>
-  // Theme synchronization for Storybook manager frame
-  (function() {
-    if (typeof window === 'undefined' || typeof document === 'undefined') return;
-    
-    function handleThemeMessage(event) {
-      if (!event.data || event.data.type !== 'STORYBOOK_THEME_CHANGE') return;
-      
-      const theme = event.data.theme;
-      const textSize = event.data.textSize;
-      applyThemeToManager(theme, textSize);
-      applyThemeToPreview(theme, textSize);
-    }
-
-    function applyThemeToManager(theme, textSize) {
-      document.documentElement.setAttribute('data-theme', theme);
-      if (textSize) document.documentElement.style.fontSize = textSize + 'px';
-      
-      const isDark = theme === 'dark' || theme === 'highContrastDark';
-      document.documentElement.classList.toggle('dark', isDark);
-    }
-
-    function applyThemeToPreview(theme, textSize) {
-      const iframe = document.querySelector('#storybook-preview-iframe');
-      if (!iframe || !iframe.contentDocument) return;
-      
-      try {
-        iframe.contentDocument.documentElement.setAttribute('data-theme', theme);
-        if (textSize) iframe.contentDocument.documentElement.style.fontSize = textSize + 'px';
-        
-        const isDark = theme === 'dark' || theme === 'highContrastDark';
-        iframe.contentDocument.documentElement.classList.toggle('dark', isDark);
-      } catch (e) { /* Cross-origin restriction */ }
-    }
-
-    window.addEventListener('message', handleThemeMessage);
-
-    function handleGlobalsUpdate(data) {
-      const globals = data.globals;
-      if (!globals || !globals.theme) return;
-      
-      const theme = globals.theme;
-      const textSize = globals.textSize || '16';
-      applyThemeToManager(theme, textSize);
-      applyThemeToPreview(theme, textSize);
-    }
-
-    function setupStorybookChannel() {
-      const channel = window.__STORYBOOK_ADDONS_CHANNEL__;
-      if (channel) {
-        channel.on('globalsUpdated', handleGlobalsUpdate);
-        return true;
-      }
-      return false;
-    }
-
-    function monitorThemeChanges() {
-      try {
-        const checkAPI = setInterval(function() {
-          if (setupStorybookChannel()) clearInterval(checkAPI);
-        }, 100);
-        setTimeout(function() { clearInterval(checkAPI); }, 10000);
-      } catch (e) { /* Failed to monitor */ }
-    }
-
-    // Start monitoring when page loads
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', monitorThemeChanges);
-    } else {
-      monitorThemeChanges();
-    }
-  })();
+  window.sbTheme = window.sbTheme || {};
+</script>
+<script>
+  window.sbTheme.applyToManager = function(t, s) {
+    document.documentElement.setAttribute('data-theme', t);
+    if (s) document.documentElement.style.fontSize = s + 'px';
+    document.documentElement.classList.toggle('dark', t === 'dark' || t === 'highContrastDark');
+  };
+</script>
+<script>
+  window.sbTheme.applyToPreview = function(t, s) {
+    var i = document.querySelector('#storybook-preview-iframe'); if (!i || !i.contentDocument) return;
+    try { i.contentDocument.documentElement.setAttribute('data-theme', t); if (s) i.contentDocument.documentElement.style.fontSize = s + 'px'; i.contentDocument.documentElement.classList.toggle('dark', t === 'dark' || t === 'highContrastDark'); } catch (e) {}
+  };
+</script>
+<script>
+  window.addEventListener('message', function(e) {
+    if (e.data && e.data.type === 'STORYBOOK_THEME_CHANGE') { window.sbTheme.applyToManager(e.data.theme, e.data.textSize); window.sbTheme.applyToPreview(e.data.theme, e.data.textSize); }
+  });
+</script>
+<script>
+  setInterval(function() {
+    var c = window.__STORYBOOK_ADDONS_CHANNEL__; if (c) c.on('globalsUpdated', function(d) { if (d.globals && d.globals.theme) { window.sbTheme.applyToManager(d.globals.theme, d.globals.textSize || '16'); window.sbTheme.applyToPreview(d.globals.theme, d.globals.textSize || '16'); } });
+  }, 100);
 </script>
