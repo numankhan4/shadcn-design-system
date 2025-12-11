@@ -1,9 +1,9 @@
 {
   "summary": {
     "ui": 55,
-    "variants": 9,
-    "custom": 9,
-    "totalComponents": 73,
+    "variants": 7,
+    "custom": 10,
+    "totalComponents": 72,
     "hooks": 8
   },
   "components": {
@@ -72,7 +72,6 @@
       "label-pro",
       "pagination-pro",
       "password-pro",
-      "payment-card-pro",
       "tour-pro"
     ],
     "custom": [
@@ -97,5 +96,5 @@
     "useObjectCookie",
     "useShiki"
   ],
-  "generatedAt": "2025-12-10T10:09:48.197Z"
+  "generatedAt": "2025-12-08T12:11:07.450Z"
 }
