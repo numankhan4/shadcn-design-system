@@ -242,15 +242,30 @@
 
 <script>
   window.pvTheme = function(t, s) {
-    document.documentElement.setAttribute('data-theme', t); if (s) document.documentElement.style.fontSize = s + 'px';
-    document.documentElement.classList.toggle('dark', t === 'dark' || t === 'highContrastDark');
-    try { window.parent.postMessage({type: 'STORYBOOK_THEME_CHANGE', theme: t, textSize: s || '16'}, '*'); } catch (e) {}
+    document.documentElement.setAttribute('data-theme', t);
+    if (s) document.documentElement.style.fontSize = s + 'px';
+    var isDark = t === 'dark' || t === 'highContrastDark';
+    document.documentElement.classList.toggle('dark', isDark);
+    try {
+      window.parent.postMessage({
+        type: 'STORYBOOK_THEME_CHANGE',
+        theme: t,
+        textSize: s || '16'
+      }, '*');
+    } catch (e) {}
   };
 </script>
 <script>
   (function() {
     var c = window.__STORYBOOK_ADDONS_CHANNEL__;
-    if (c) { c.on('globalsUpdated', function(d) { if (d.globals && d.globals.theme) window.pvTheme(d.globals.theme, d.globals.textSize); }); c.emit('getGlobals'); }
+    if (c) {
+      c.on('globalsUpdated', function(d) {
+        if (d.globals && d.globals.theme) {
+          window.pvTheme(d.globals.theme, d.globals.textSize);
+        }
+      });
+      c.emit('getGlobals');
+    }
   })();
 </script>
 <script>
