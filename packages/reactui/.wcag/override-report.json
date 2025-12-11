@@ -1,0 +1,67 @@
+{
+  "timestamp": "2025-12-10T17:13:57.173Z",
+  "summary": {
+    "totalComponents": 6,
+    "totalChanges": 4,
+    "successfulComponents": 3,
+    "skippedComponents": 3
+  },
+  "details": [
+    {
+      "component": "button",
+      "variant": "variant/link",
+      "status": "⚠️ No matching classes found to replace"
+    },
+    {
+      "component": "button",
+      "variant": "variant/outline",
+      "method": "FULL",
+      "original": "border text-opacity-neutral-99 bg-background shadow-xs hover",
+      "updated": "border text-opacity-neutral-99 bg-background shadow-xs hover",
+      "fullReplacements": 1,
+      "status": "✅ Applied"
+    },
+    {
+      "component": "button",
+      "variant": "variant/ghost",
+      "method": "FULL",
+      "original": "hover:bg-accent text-opacity-neutral-99 hover:text-opacity-n",
+      "updated": "hover:bg-accent text-opacity-neutral-99 hover:text-opacity-n",
+      "fullReplacements": 1,
+      "status": "✅ Applied"
+    },
+    {
+      "component": "alert",
+      "variant": "variant/destructive",
+      "status": "⚠️ No matching classes found to replace"
+    },
+    {
+      "component": "empty",
+      "variant": "variant/icon",
+      "status": "⚠️ No matching classes found to replace"
+    },
+    {
+      "component": "toggle",
+      "variant": "variant/outline",
+      "status": "⚠️ No matching classes found to replace"
+    },
+    {
+      "component": "progress",
+      "location": "Progress",
+      "method": "DIRECT_CLASS",
+      "find": "bg-primary",
+      "replace": "bg-primary-alt",
+      "reason": "WCAG AAA compliant indicator color",
+      "status": "✅ Applied"
+    },
+    {
+      "component": "table",
+      "location": "TableRow",
+      "method": "DIRECT_CLASS",
+      "find": "hover:bg-muted/50",
+      "replace": "hover:bg-opacity-accent-60",
+      "reason": "WCAG AAA compliant hover background color",
+      "status": "✅ Applied"
+    }
+  ]
+}
