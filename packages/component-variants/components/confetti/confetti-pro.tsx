@@ -341,3 +341,130 @@ export const ConfettiPro = React.forwardRef<HTMLButtonElement, ConfettiProProps>
 
 ConfettiPro.displayName = 'ConfettiPro';
 
+// ============================================
+// USAGE EXAMPLES
+// ============================================
+
+// 1. Basic Confetti Button (simplest usage):
+// <ConfettiPro>Celebrate! 🎉</ConfettiPro>
+
+// 2. Confetti with Custom Options:
+// <ConfettiPro
+//   options={{
+//     particleCount: 100,
+//     spread: 70,
+//     colors: ['#ff0000', '#00ff00', '#0000ff']
+//   }}
+// >
+//   Custom Confetti
+// </ConfettiPro>
+
+// 3. Confetti with Size and Variant:
+// <ConfettiPro 
+//   size="lg"
+//   variant="default"
+//   options={{ particleCount: 150, spread: 90 }}
+// >
+//   Large Button
+// </ConfettiPro>
+
+// 4. Confetti with Emoji Shapes:
+// <ConfettiPro
+//   options={{
+//     particleCount: 50,
+//     shapes: ['🎉', '⭐', '💫', '✨'],
+//     scalar: 2
+//   }}
+// >
+//   Emoji Celebration
+// </ConfettiPro>
+
+// 5. Confetti from Custom Origin (not from button):
+// <ConfettiPro
+//   fireFromButton={false}
+//   options={{
+//     origin: { x: 0.5, y: 0.5 },
+//     particleCount: 100
+//   }}
+// >
+//   Center Confetti
+// </ConfettiPro>
+
+// 6. Form Submit with Confetti:
+// const handleSubmit = (e: FormEvent) => {
+//   e.preventDefault();
+//   // Form logic here
+// };
+// 
+// <ConfettiPro
+//   variant="default"
+//   className="w-full"
+//   onClick={handleSubmit}
+//   options={{ particleCount: 100, spread: 70 }}
+// >
+//   Submit Form
+// </ConfettiPro>
+
+// 7. Confetti with Callbacks:
+// <ConfettiPro
+//   onFire={() => console.log('Confetti started!')}
+//   onComplete={() => console.log('Animation complete!')}
+//   onConfettiError={(err) => console.error('Error:', err)}
+// >
+//   Tracked Confetti
+// </ConfettiPro>
+
+// 8. Using the Hook for Custom Implementations:
+// const MyCustomComponent = () => {
+//   const { fire, isAnimating, canvasRef } = useConfetti({
+//     options: { particleCount: 75, spread: 80 }
+//   });
+// 
+//   return (
+//     <>
+//       <canvas 
+//         ref={canvasRef} 
+//         className="pointer-events-none fixed inset-0 z-50" 
+//       />
+//       <button 
+//         onClick={() => fire()} 
+//         disabled={isAnimating}
+//       >
+//         Custom Trigger
+//       </button>
+//     </>
+//   );
+// };
+
+// 9. Stars Effect:
+// <ConfettiPro
+//   options={{
+//     particleCount: 80,
+//     spread: 360,
+//     shapes: ['star', 'circle'],
+//     colors: ['#FFD700', '#FFA500', '#FF69B4'],
+//     scalar: 1.5
+//   }}
+// >
+//   Starry Effect ⭐
+// </ConfettiPro>
+
+// 10. Achievement Celebration Pattern:
+// const handleAchievement = async () => {
+//   await saveAchievement();
+//   // Confetti fires automatically on click
+// };
+// 
+// <ConfettiPro
+//   variant="default"
+//   size="lg"
+//   onClick={handleAchievement}
+//   options={{
+//     particleCount: 150,
+//     spread: 90,
+//     origin: { y: 0.6 }
+//   }}
+// >
+//   Unlock Achievement 🏆
+// </ConfettiPro>
+
