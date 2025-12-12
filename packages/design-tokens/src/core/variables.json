@@ -369,61 +369,61 @@
               "name": "opacity/info/10",
               "type": "color",
               "isAlias": false,
-              "value": "#096E9B1A"
+              "value": "#0B5D811A"
             },
             {
               "name": "opacity/info/20",
               "type": "color",
               "isAlias": false,
-              "value": "#096E9B33"
+              "value": "#0B5D8133"
             },
             {
               "name": "opacity/info/30",
               "type": "color",
               "isAlias": false,
-              "value": "#096E9B4D"
+              "value": "#0B5D814D"
             },
             {
               "name": "opacity/info/40",
               "type": "color",
               "isAlias": false,
-              "value": "#096E9B66"
+              "value": "#0B5D8166"
             },
             {
               "name": "opacity/info/50",
               "type": "color",
               "isAlias": false,
-              "value": "#096E9B80"
+              "value": "#0B5D8180"
             },
             {
               "name": "opacity/info/60",
               "type": "color",
               "isAlias": false,
-              "value": "#096E9B99"
+              "value": "#0B5D8199"
             },
             {
               "name": "opacity/info/70",
               "type": "color",
               "isAlias": false,
-              "value": "#096E9BB3"
+              "value": "#0B5D81B3"
             },
             {
               "name": "opacity/info/80",
               "type": "color",
               "isAlias": false,
-              "value": "#096E9BCC"
+              "value": "#0B5D81CC"
             },
             {
               "name": "opacity/info/90",
               "type": "color",
               "isAlias": false,
-              "value": "#096E9BE6"
+              "value": "#0B5D81E6"
             },
             {
               "name": "opacity/info/99",
               "type": "color",
               "isAlias": false,
-              "value": "#096E9BFC"
+              "value": "#0B5D81FC"
             },
             {
               "name": "opacity/white/10",
@@ -603,6 +603,15 @@
               "value": {
                 "collection": "🚀 Theme",
                 "name": "theme/accent"
+              }
+            },
+            {
+              "name": "theme/accent_alt",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "🚀 Theme",
+                "name": "theme/accent_alt"
               }
             },
             {
@@ -864,263 +873,6 @@
               "value": {
                 "collection": "🚀 Theme",
                 "name": "theme/sidebar-ring"
-              }
-            },
-            {
-              "name": "font family/font-family",
-              "type": "string",
-              "isAlias": true,
-              "value": {
-                "collection": "🚀 Theme",
-                "name": "font family/font-sans"
-              }
-            },
-            {
-              "name": "border radius/none",
-              "type": "number",
-              "isAlias": true,
-              "value": {
-                "name": "Corner/None"
-              }
-            },
-            {
-              "name": "border radius/xs",
-              "type": "number",
-              "isAlias": true,
-              "value": {
-                "collection": "🚀 Theme",
-                "name": "border radius/xs"
-              }
-            },
-            {
-              "name": "shadow/default",
-              "type": "color",
-              "isAlias": false,
-              "value": "#00000033"
-            },
-            {
-              "name": "custom/transparent",
-              "type": "color",
-              "isAlias": false,
-              "value": "#FFFFFF00"
-            },
-            {
-              "name": "custom/backdrop-overlay",
-              "type": "color",
-              "isAlias": false,
-              "value": "#3C3A4099"
-            },
-            {
-              "name": "custom/shadow",
-              "type": "color",
-              "isAlias": false,
-              "value": "#0000001A"
-            },
-            {
-              "name": "custom/background-input-30",
-              "type": "color",
-              "isAlias": true,
-              "value": {
-                "collection": "☀️  Mode",
-                "name": "theme/background"
-              }
-            },
-            {
-              "name": "custom/input-dark",
-              "type": "color",
-              "isAlias": false,
-              "value": "#FFFFFF00"
-            },
-            {
-              "name": "custom/alpha-50",
-              "type": "color",
-              "isAlias": false,
-              "value": "#FFFFFF80"
-            },
-            {
-              "name": "custom/white",
-              "type": "color",
-              "isAlias": true,
-              "value": {
-                "collection": "💨 Tailwind",
-                "name": "colors/base/white"
-              }
-            },
-            {
-              "name": "custom/black",
-              "type": "color",
-              "isAlias": true,
-              "value": {
-                "collection": "💨 Tailwind",
-                "name": "colors/base/black"
-              }
-            },
-            {
-              "name": "custom/logo colors/logo color 1",
-              "type": "color",
-              "isAlias": false,
-              "value": "#F97C00"
-            },
-            {
-              "name": "custom/logo colors/logo color 2",
-              "type": "color",
-              "isAlias": false,
-              "value": "#000823"
-            },
-            {
-              "name": "custom/logo colors/logo color 3",
-              "type": "color",
-              "isAlias": false,
-              "value": "#1434CB"
-            },
-            {
-              "name": "custom/border_alt",
-              "type": "color",
-              "isAlias": true,
-              "value": {
-                "collection": "🚀 Theme",
-                "name": "custom/border_alt"
-              }
-            },
-            {
-              "name": "shadow/primary",
-              "type": "color",
-              "isAlias": true,
-              "value": {
-                "collection": "☀️  Mode",
-                "name": "opacity/neutral/10"
-              }
-            },
-            {
-              "name": "shadow/secondary",
-              "type": "color",
-              "isAlias": true,
-              "value": {
-                "collection": "☀️  Mode",
-                "name": "shadow/default"
-              }
-            },
-            {
-              "name": "shadow/accent",
-              "type": "color",
-              "isAlias": false,
-              "value": "#1434CB1A"
-            },
-            {
-              "name": "shadow/info",
-              "type": "color",
-              "isAlias": true,
-              "value": {
-                "collection": "☀️  Mode",
-                "name": "opacity/info/20"
-              }
-            },
-            {
-              "name": "shadow/success",
-              "type": "color",
-              "isAlias": true,
-              "value": {
-                "collection": "☀️  Mode",
-                "name": "opacity/success/20"
-              }
-            },
-            {
-              "name": "shadow/warning",
-              "type": "color",
-              "isAlias": true,
-              "value": {
-                "collection": "☀️  Mode",
-                "name": "opacity/warning/20"
-              }
-            },
-            {
-              "name": "shadow/destructive",
-              "type": "color",
-              "isAlias": true,
-              "value": {
-                "collection": "☀️  Mode",
-                "name": "opacity/destructive/20"
-              }
-            },
-            {
-              "name": "border radius/sm",
-              "type": "number",
-              "isAlias": true,
-              "value": {
-                "collection": "🚀 Theme",
-                "name": "border radius/sm"
-              }
-            },
-            {
-              "name": "border radius/md",
-              "type": "number",
-              "isAlias": true,
-              "value": {
-                "collection": "🚀 Theme",
-                "name": "border radius/md"
-              }
-            },
-            {
-              "name": "border radius/lg",
-              "type": "number",
-              "isAlias": true,
-              "value": {
-                "collection": "🚀 Theme",
-                "name": "border radius/lg"
-              }
-            },
-            {
-              "name": "border radius/xl",
-              "type": "number",
-              "isAlias": true,
-              "value": {
-                "collection": "🚀 Theme",
-                "name": "border radius/xl"
-              }
-            },
-            {
-              "name": "border radius/rounded",
-              "type": "number",
-              "isAlias": true,
-              "value": {
-                "collection": "🚀 Theme",
-                "name": "border radius/rounded"
-              }
-            },
-            {
-              "name": "custom/primary-light-gradient",
-              "type": "color",
-              "isAlias": true,
-              "value": {
-                "collection": "🚀 Theme",
-                "name": "custom/primary-light-gradient"
-              }
-            },
-            {
-              "name": "custom/accent_alt",
-              "type": "color",
-              "isAlias": true,
-              "value": {
-                "collection": "🚀 Theme",
-                "name": "custom/accent_alt"
-              }
-            },
-            {
-              "name": "custom/shadow/sm-shadow_alt",
-              "type": "color",
-              "isAlias": true,
-              "value": {
-                "collection": "☀️  Mode",
-                "name": "theme/muted"
-              }
-            },
-            {
-              "name": "typography/h1",
-              "type": "number",
-              "isAlias": true,
-              "value": {
-                "collection": "💨 Tailwind",
-                "name": "typography/font-size/4xl"
               }
             },
             {
@@ -2348,6 +2100,263 @@
               }
             },
             {
+              "name": "font family/font-family",
+              "type": "string",
+              "isAlias": true,
+              "value": {
+                "collection": "🚀 Theme",
+                "name": "font family/font-sans"
+              }
+            },
+            {
+              "name": "border radius/none",
+              "type": "number",
+              "isAlias": true,
+              "value": {
+                "name": "Corner/None"
+              }
+            },
+            {
+              "name": "border radius/xs",
+              "type": "number",
+              "isAlias": true,
+              "value": {
+                "collection": "🚀 Theme",
+                "name": "border radius/xs"
+              }
+            },
+            {
+              "name": "shadow/default",
+              "type": "color",
+              "isAlias": false,
+              "value": "#00000033"
+            },
+            {
+              "name": "custom/transparent",
+              "type": "color",
+              "isAlias": false,
+              "value": "#FFFFFF00"
+            },
+            {
+              "name": "custom/backdrop-overlay",
+              "type": "color",
+              "isAlias": false,
+              "value": "#3C3A4099"
+            },
+            {
+              "name": "custom/shadow",
+              "type": "color",
+              "isAlias": false,
+              "value": "#0000001A"
+            },
+            {
+              "name": "custom/background-input-30",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "☀️  Mode",
+                "name": "theme/background"
+              }
+            },
+            {
+              "name": "custom/input-dark",
+              "type": "color",
+              "isAlias": false,
+              "value": "#FFFFFF00"
+            },
+            {
+              "name": "custom/alpha-50",
+              "type": "color",
+              "isAlias": false,
+              "value": "#FFFFFF80"
+            },
+            {
+              "name": "custom/white",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "💨 Tailwind",
+                "name": "colors/base/white"
+              }
+            },
+            {
+              "name": "custom/black",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "💨 Tailwind",
+                "name": "colors/base/black"
+              }
+            },
+            {
+              "name": "custom/logo colors/logo color 1",
+              "type": "color",
+              "isAlias": false,
+              "value": "#F97C00"
+            },
+            {
+              "name": "custom/logo colors/logo color 2",
+              "type": "color",
+              "isAlias": false,
+              "value": "#000823"
+            },
+            {
+              "name": "custom/logo colors/logo color 3",
+              "type": "color",
+              "isAlias": false,
+              "value": "#1434CB"
+            },
+            {
+              "name": "custom/border_alt",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "🚀 Theme",
+                "name": "custom/border_alt"
+              }
+            },
+            {
+              "name": "shadow/primary",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "☀️  Mode",
+                "name": "opacity/neutral/10"
+              }
+            },
+            {
+              "name": "shadow/secondary",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "☀️  Mode",
+                "name": "shadow/default"
+              }
+            },
+            {
+              "name": "shadow/accent",
+              "type": "color",
+              "isAlias": false,
+              "value": "#1434CB1A"
+            },
+            {
+              "name": "shadow/info",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "☀️  Mode",
+                "name": "opacity/info/20"
+              }
+            },
+            {
+              "name": "shadow/success",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "☀️  Mode",
+                "name": "opacity/success/20"
+              }
+            },
+            {
+              "name": "shadow/warning",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "☀️  Mode",
+                "name": "opacity/warning/20"
+              }
+            },
+            {
+              "name": "shadow/destructive",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "☀️  Mode",
+                "name": "opacity/destructive/20"
+              }
+            },
+            {
+              "name": "border radius/sm",
+              "type": "number",
+              "isAlias": true,
+              "value": {
+                "collection": "🚀 Theme",
+                "name": "border radius/sm"
+              }
+            },
+            {
+              "name": "border radius/md",
+              "type": "number",
+              "isAlias": true,
+              "value": {
+                "collection": "🚀 Theme",
+                "name": "border radius/md"
+              }
+            },
+            {
+              "name": "border radius/lg",
+              "type": "number",
+              "isAlias": true,
+              "value": {
+                "collection": "🚀 Theme",
+                "name": "border radius/lg"
+              }
+            },
+            {
+              "name": "border radius/xl",
+              "type": "number",
+              "isAlias": true,
+              "value": {
+                "collection": "🚀 Theme",
+                "name": "border radius/xl"
+              }
+            },
+            {
+              "name": "border radius/rounded",
+              "type": "number",
+              "isAlias": true,
+              "value": {
+                "collection": "🚀 Theme",
+                "name": "border radius/rounded"
+              }
+            },
+            {
+              "name": "custom/primary-light-gradient",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "🚀 Theme",
+                "name": "custom/primary-light-gradient"
+              }
+            },
+            {
+              "name": "custom/accent_alt",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "🚀 Theme",
+                "name": "custom/accent_alt"
+              }
+            },
+            {
+              "name": "custom/shadow/sm-shadow_alt",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "☀️  Mode",
+                "name": "theme/muted"
+              }
+            },
+            {
+              "name": "typography/h1",
+              "type": "number",
+              "isAlias": true,
+              "value": {
+                "collection": "💨 Tailwind",
+                "name": "typography/font-size/4xl"
+              }
+            },
+            {
               "name": "typography/h2",
               "type": "number",
               "isAlias": true,
@@ -3103,6 +3112,15 @@
               }
             },
             {
+              "name": "theme/accent_alt",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "🚀 Theme",
+                "name": "theme/accent_alt-dark"
+              }
+            },
+            {
               "name": "theme/accent-foreground",
               "type": "color",
               "isAlias": true,
@@ -3361,257 +3379,6 @@
               "value": {
                 "collection": "🚀 Theme",
                 "name": "theme/sidebar-ring-dark"
-              }
-            },
-            {
-              "name": "font family/font-family",
-              "type": "string",
-              "isAlias": true,
-              "value": {
-                "collection": "🚀 Theme",
-                "name": "font family/font-sans"
-              }
-            },
-            {
-              "name": "border radius/none",
-              "type": "number",
-              "isAlias": true,
-              "value": {
-                "name": "Corner/None"
-              }
-            },
-            {
-              "name": "border radius/xs",
-              "type": "number",
-              "isAlias": true,
-              "value": {
-                "collection": "🚀 Theme",
-                "name": "border radius/xs"
-              }
-            },
-            {
-              "name": "shadow/default",
-              "type": "color",
-              "isAlias": false,
-              "value": "#00000033"
-            },
-            {
-              "name": "custom/transparent",
-              "type": "color",
-              "isAlias": false,
-              "value": "#3C3A4000"
-            },
-            {
-              "name": "custom/backdrop-overlay",
-              "type": "color",
-              "isAlias": false,
-              "value": "#3C3A40CC"
-            },
-            {
-              "name": "custom/shadow",
-              "type": "color",
-              "isAlias": false,
-              "value": "#0000004D"
-            },
-            {
-              "name": "custom/background-input-30",
-              "type": "color",
-              "isAlias": false,
-              "value": "#FFFFFF0D"
-            },
-            {
-              "name": "custom/input-dark",
-              "type": "color",
-              "isAlias": false,
-              "value": "#FFFFFF26"
-            },
-            {
-              "name": "custom/alpha-50",
-              "type": "color",
-              "isAlias": false,
-              "value": "#0A0A0A80"
-            },
-            {
-              "name": "custom/white",
-              "type": "color",
-              "isAlias": true,
-              "value": {
-                "collection": "💨 Tailwind",
-                "name": "colors/base/black"
-              }
-            },
-            {
-              "name": "custom/black",
-              "type": "color",
-              "isAlias": true,
-              "value": {
-                "collection": "💨 Tailwind",
-                "name": "colors/base/white"
-              }
-            },
-            {
-              "name": "custom/logo colors/logo color 1",
-              "type": "color",
-              "isAlias": false,
-              "value": "#FFFFFF"
-            },
-            {
-              "name": "custom/logo colors/logo color 2",
-              "type": "color",
-              "isAlias": false,
-              "value": "#FFFFFF"
-            },
-            {
-              "name": "custom/logo colors/logo color 3",
-              "type": "color",
-              "isAlias": false,
-              "value": "#FFFFFF"
-            },
-            {
-              "name": "custom/border_alt",
-              "type": "color",
-              "isAlias": true,
-              "value": {
-                "collection": "🚀 Theme",
-                "name": "custom/border_alt-dark"
-              }
-            },
-            {
-              "name": "shadow/primary",
-              "type": "color",
-              "isAlias": false,
-              "value": "#1434CB33"
-            },
-            {
-              "name": "shadow/secondary",
-              "type": "color",
-              "isAlias": true,
-              "value": {
-                "collection": "☀️  Mode",
-                "name": "shadow/default"
-              }
-            },
-            {
-              "name": "shadow/accent",
-              "type": "color",
-              "isAlias": false,
-              "value": "#1434CB1A"
-            },
-            {
-              "name": "shadow/info",
-              "type": "color",
-              "isAlias": true,
-              "value": {
-                "collection": "☀️  Mode",
-                "name": "opacity/info/20"
-              }
-            },
-            {
-              "name": "shadow/success",
-              "type": "color",
-              "isAlias": true,
-              "value": {
-                "collection": "☀️  Mode",
-                "name": "opacity/success/20"
-              }
-            },
-            {
-              "name": "shadow/warning",
-              "type": "color",
-              "isAlias": true,
-              "value": {
-                "collection": "☀️  Mode",
-                "name": "opacity/warning/20"
-              }
-            },
-            {
-              "name": "shadow/destructive",
-              "type": "color",
-              "isAlias": true,
-              "value": {
-                "collection": "☀️  Mode",
-                "name": "opacity/destructive/20"
-              }
-            },
-            {
-              "name": "border radius/sm",
-              "type": "number",
-              "isAlias": true,
-              "value": {
-                "collection": "🚀 Theme",
-                "name": "border radius/sm"
-              }
-            },
-            {
-              "name": "border radius/md",
-              "type": "number",
-              "isAlias": true,
-              "value": {
-                "collection": "🚀 Theme",
-                "name": "border radius/md"
-              }
-            },
-            {
-              "name": "border radius/lg",
-              "type": "number",
-              "isAlias": true,
-              "value": {
-                "collection": "🚀 Theme",
-                "name": "border radius/lg"
-              }
-            },
-            {
-              "name": "border radius/xl",
-              "type": "number",
-              "isAlias": true,
-              "value": {
-                "collection": "🚀 Theme",
-                "name": "border radius/xl"
-              }
-            },
-            {
-              "name": "border radius/rounded",
-              "type": "number",
-              "isAlias": true,
-              "value": {
-                "collection": "🚀 Theme",
-                "name": "border radius/rounded"
-              }
-            },
-            {
-              "name": "custom/primary-light-gradient",
-              "type": "color",
-              "isAlias": true,
-              "value": {
-                "collection": "🚀 Theme",
-                "name": "custom/primary-light-gradient-dark"
-              }
-            },
-            {
-              "name": "custom/accent_alt",
-              "type": "color",
-              "isAlias": true,
-              "value": {
-                "collection": "🚀 Theme",
-                "name": "custom/accent_alt-dark"
-              }
-            },
-            {
-              "name": "custom/shadow/sm-shadow_alt",
-              "type": "color",
-              "isAlias": true,
-              "value": {
-                "collection": "💨 Tailwind",
-                "name": "colors/gray dark mode/800"
-              }
-            },
-            {
-              "name": "typography/h1",
-              "type": "number",
-              "isAlias": true,
-              "value": {
-                "collection": "💨 Tailwind",
-                "name": "typography/font-size/4xl"
               }
             },
             {
@@ -4431,6 +4198,257 @@
               "value": "#D9F2F5"
             },
             {
+              "name": "font family/font-family",
+              "type": "string",
+              "isAlias": true,
+              "value": {
+                "collection": "🚀 Theme",
+                "name": "font family/font-sans"
+              }
+            },
+            {
+              "name": "border radius/none",
+              "type": "number",
+              "isAlias": true,
+              "value": {
+                "name": "Corner/None"
+              }
+            },
+            {
+              "name": "border radius/xs",
+              "type": "number",
+              "isAlias": true,
+              "value": {
+                "collection": "🚀 Theme",
+                "name": "border radius/xs"
+              }
+            },
+            {
+              "name": "shadow/default",
+              "type": "color",
+              "isAlias": false,
+              "value": "#00000033"
+            },
+            {
+              "name": "custom/transparent",
+              "type": "color",
+              "isAlias": false,
+              "value": "#3C3A4000"
+            },
+            {
+              "name": "custom/backdrop-overlay",
+              "type": "color",
+              "isAlias": false,
+              "value": "#3C3A40CC"
+            },
+            {
+              "name": "custom/shadow",
+              "type": "color",
+              "isAlias": false,
+              "value": "#0000004D"
+            },
+            {
+              "name": "custom/background-input-30",
+              "type": "color",
+              "isAlias": false,
+              "value": "#FFFFFF0D"
+            },
+            {
+              "name": "custom/input-dark",
+              "type": "color",
+              "isAlias": false,
+              "value": "#FFFFFF26"
+            },
+            {
+              "name": "custom/alpha-50",
+              "type": "color",
+              "isAlias": false,
+              "value": "#0A0A0A80"
+            },
+            {
+              "name": "custom/white",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "💨 Tailwind",
+                "name": "colors/base/black"
+              }
+            },
+            {
+              "name": "custom/black",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "💨 Tailwind",
+                "name": "colors/base/white"
+              }
+            },
+            {
+              "name": "custom/logo colors/logo color 1",
+              "type": "color",
+              "isAlias": false,
+              "value": "#FFFFFF"
+            },
+            {
+              "name": "custom/logo colors/logo color 2",
+              "type": "color",
+              "isAlias": false,
+              "value": "#FFFFFF"
+            },
+            {
+              "name": "custom/logo colors/logo color 3",
+              "type": "color",
+              "isAlias": false,
+              "value": "#FFFFFF"
+            },
+            {
+              "name": "custom/border_alt",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "🚀 Theme",
+                "name": "custom/border_alt-dark"
+              }
+            },
+            {
+              "name": "shadow/primary",
+              "type": "color",
+              "isAlias": false,
+              "value": "#1434CB33"
+            },
+            {
+              "name": "shadow/secondary",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "☀️  Mode",
+                "name": "shadow/default"
+              }
+            },
+            {
+              "name": "shadow/accent",
+              "type": "color",
+              "isAlias": false,
+              "value": "#1434CB1A"
+            },
+            {
+              "name": "shadow/info",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "☀️  Mode",
+                "name": "opacity/info/20"
+              }
+            },
+            {
+              "name": "shadow/success",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "☀️  Mode",
+                "name": "opacity/success/20"
+              }
+            },
+            {
+              "name": "shadow/warning",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "☀️  Mode",
+                "name": "opacity/warning/20"
+              }
+            },
+            {
+              "name": "shadow/destructive",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "☀️  Mode",
+                "name": "opacity/destructive/20"
+              }
+            },
+            {
+              "name": "border radius/sm",
+              "type": "number",
+              "isAlias": true,
+              "value": {
+                "collection": "🚀 Theme",
+                "name": "border radius/sm"
+              }
+            },
+            {
+              "name": "border radius/md",
+              "type": "number",
+              "isAlias": true,
+              "value": {
+                "collection": "🚀 Theme",
+                "name": "border radius/md"
+              }
+            },
+            {
+              "name": "border radius/lg",
+              "type": "number",
+              "isAlias": true,
+              "value": {
+                "collection": "🚀 Theme",
+                "name": "border radius/lg"
+              }
+            },
+            {
+              "name": "border radius/xl",
+              "type": "number",
+              "isAlias": true,
+              "value": {
+                "collection": "🚀 Theme",
+                "name": "border radius/xl"
+              }
+            },
+            {
+              "name": "border radius/rounded",
+              "type": "number",
+              "isAlias": true,
+              "value": {
+                "collection": "🚀 Theme",
+                "name": "border radius/rounded"
+              }
+            },
+            {
+              "name": "custom/primary-light-gradient",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "🚀 Theme",
+                "name": "custom/primary-light-gradient-dark"
+              }
+            },
+            {
+              "name": "custom/accent_alt",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "🚀 Theme",
+                "name": "custom/accent_alt-dark"
+              }
+            },
+            {
+              "name": "custom/shadow/sm-shadow_alt",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "💨 Tailwind",
+                "name": "colors/gray dark mode/800"
+              }
+            },
+            {
+              "name": "typography/h1",
+              "type": "number",
+              "isAlias": true,
+              "value": {
+                "collection": "💨 Tailwind",
+                "name": "typography/font-size/4xl"
+              }
+            },
+            {
               "name": "typography/h2",
               "type": "number",
               "isAlias": true,
@@ -4600,16 +4618,16 @@
               "value": "#FFFFFF"
             },
             {
-              "name": "colors/neutral/25",
-              "type": "color",
-              "isAlias": false,
-              "value": "#F4FAFF"
-            },
-            {
               "name": "colors/base/black",
               "type": "color",
               "isAlias": false,
               "value": "#000000"
+            },
+            {
+              "name": "colors/neutral/25",
+              "type": "color",
+              "isAlias": false,
+              "value": "#F4FAFF"
             },
             {
               "name": "colors/neutral/50",
@@ -8875,7 +8893,7 @@
               "isAlias": true,
               "value": {
                 "collection": "💨 Tailwind",
-                "name": "colors/neutral/100"
+                "name": "colors/neutral/50"
               }
             },
             {
@@ -8885,6 +8903,24 @@
               "value": {
                 "collection": "💨 Tailwind",
                 "name": "colors/neutral/800"
+              }
+            },
+            {
+              "name": "theme/accent_alt",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "💨 Tailwind",
+                "name": "colors/neutral/50"
+              }
+            },
+            {
+              "name": "theme/accent_alt-dark",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "💨 Tailwind",
+                "name": "colors/gray dark mode/750"
               }
             },
             {
@@ -11118,6 +11154,24 @@
               "value": {
                 "collection": "💨 Tailwind",
                 "name": "colors/neutral/900"
+              }
+            },
+            {
+              "name": "theme/accent_alt",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "💨 Tailwind",
+                "name": "colors/neutral/100"
+              }
+            },
+            {
+              "name": "theme/accent_alt-dark",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "💨 Tailwind",
+                "name": "colors/gray dark mode/800"
               }
             },
             {
@@ -13906,279 +13960,6 @@
               }
             },
             {
-              "name": "Blurs/Glass Blur",
-              "type": "effect",
-              "isAlias": false,
-              "value": {
-                "effects": [
-                  {
-                    "type": "BACKGROUND_BLUR",
-                    "radius": 40
-                  },
-                  {
-                    "type": "LAYER_BLUR",
-                    "radius": 20
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Blurs/Glass Texture Effect",
-              "type": "effect",
-              "isAlias": false,
-              "value": {
-                "effects": [
-                  {
-                    "type": "BACKGROUND_BLUR",
-                    "radius": 6
-                  },
-                  {
-                    "type": "TEXTURE",
-                    "radius": 6
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Blurs/card-bg-blur",
-              "type": "effect",
-              "isAlias": false,
-              "value": {
-                "effects": [
-                  {
-                    "type": "BACKGROUND_BLUR",
-                    "radius": 8
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Glass/Component Glass",
-              "type": "effect",
-              "isAlias": false,
-              "value": {
-                "effects": [
-                  {
-                    "type": "GLASS",
-                    "radius": 6
-                  },
-                  {
-                    "type": "DROP_SHADOW",
-                    "color": {
-                      "r": 20,
-                      "g": 52,
-                      "b": 203,
-                      "a": 0.1
-                    },
-                    "offset": {
-                      "x": 0,
-                      "y": 1
-                    },
-                    "radius": 3,
-                    "spread": 0
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Glass/Glass Effect Light",
-              "type": "effect",
-              "isAlias": false,
-              "value": {
-                "effects": [
-                  {
-                    "type": "GLASS",
-                    "radius": 6
-                  },
-                  {
-                    "type": "DROP_SHADOW",
-                    "color": {
-                      "r": 20,
-                      "g": 52,
-                      "b": 203,
-                      "a": 0.05
-                    },
-                    "offset": {
-                      "x": 0,
-                      "y": 1
-                    },
-                    "radius": 2,
-                    "spread": 0
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Glass/Glass Effect Medium",
-              "type": "effect",
-              "isAlias": false,
-              "value": {
-                "effects": [
-                  {
-                    "type": "GLASS",
-                    "radius": 10
-                  },
-                  {
-                    "type": "DROP_SHADOW",
-                    "color": {
-                      "r": 20,
-                      "g": 52,
-                      "b": 203,
-                      "a": 0.1
-                    },
-                    "offset": {
-                      "x": 0,
-                      "y": 1
-                    },
-                    "radius": 3,
-                    "spread": 0
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Glass/Glass Effect Hard",
-              "type": "effect",
-              "isAlias": false,
-              "value": {
-                "effects": [
-                  {
-                    "type": "GLASS",
-                    "radius": 20
-                  },
-                  {
-                    "type": "DROP_SHADOW",
-                    "color": {
-                      "r": 20,
-                      "g": 52,
-                      "b": 203,
-                      "a": 0.05
-                    },
-                    "offset": {
-                      "x": 0,
-                      "y": 1
-                    },
-                    "radius": 3,
-                    "spread": 0
-                  },
-                  {
-                    "type": "DROP_SHADOW",
-                    "color": {
-                      "r": 0,
-                      "g": 0,
-                      "b": 0,
-                      "a": 0.1
-                    },
-                    "offset": {
-                      "x": 2,
-                      "y": 0
-                    },
-                    "radius": 30,
-                    "spread": 0
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Glass/Shape Glass Effect",
-              "type": "effect",
-              "isAlias": false,
-              "value": {
-                "effects": [
-                  {
-                    "type": "INNER_SHADOW",
-                    "color": {
-                      "r": 242,
-                      "g": 242,
-                      "b": 242,
-                      "a": 1
-                    },
-                    "offset": {
-                      "x": 0,
-                      "y": 0
-                    },
-                    "radius": 16,
-                    "spread": 0
-                  },
-                  {
-                    "type": "INNER_SHADOW",
-                    "color": {
-                      "r": 255,
-                      "g": 255,
-                      "b": 255,
-                      "a": 0.5
-                    },
-                    "offset": {
-                      "x": 0,
-                      "y": 0
-                    },
-                    "radius": 3,
-                    "spread": 0
-                  },
-                  {
-                    "type": "INNER_SHADOW",
-                    "color": {
-                      "r": 255,
-                      "g": 255,
-                      "b": 255,
-                      "a": 1
-                    },
-                    "offset": {
-                      "x": -1,
-                      "y": -1
-                    },
-                    "radius": 0.5,
-                    "spread": -1
-                  },
-                  {
-                    "type": "INNER_SHADOW",
-                    "color": {
-                      "r": 255,
-                      "g": 255,
-                      "b": 255,
-                      "a": 1
-                    },
-                    "offset": {
-                      "x": 1,
-                      "y": 1
-                    },
-                    "radius": 0.5,
-                    "spread": -1
-                  },
-                  {
-                    "type": "INNER_SHADOW",
-                    "color": {
-                      "r": 38,
-                      "g": 38,
-                      "b": 38,
-                      "a": 1
-                    },
-                    "offset": {
-                      "x": -1,
-                      "y": -1
-                    },
-                    "radius": 0,
-                    "spread": -0.5
-                  },
-                  {
-                    "type": "INNER_SHADOW",
-                    "color": {
-                      "r": 51,
-                      "g": 51,
-                      "b": 51,
-                      "a": 1
-                    },
-                    "offset": {
-                      "x": 1,
-                      "y": 1
-                    },
-                    "radius": 0,
-                    "spread": -0.5
-                  }
-                ]
-              }
-            },
-            {
               "name": "Light/bg-blur/none",
               "type": "effect",
               "isAlias": false,
@@ -15331,9 +15112,9 @@
                   {
                     "type": "DROP_SHADOW",
                     "color": {
-                      "r": 9,
-                      "g": 110,
-                      "b": 155,
+                      "r": 11,
+                      "g": 93,
+                      "b": 129,
                       "a": 0.2
                     },
                     "offset": {
@@ -15355,9 +15136,9 @@
                   {
                     "type": "DROP_SHADOW",
                     "color": {
-                      "r": 9,
-                      "g": 110,
-                      "b": 155,
+                      "r": 11,
+                      "g": 93,
+                      "b": 129,
                       "a": 0.2
                     },
                     "offset": {
@@ -15370,9 +15151,9 @@
                   {
                     "type": "DROP_SHADOW",
                     "color": {
-                      "r": 9,
-                      "g": 110,
-                      "b": 155,
+                      "r": 11,
+                      "g": 93,
+                      "b": 129,
                       "a": 0.2
                     },
                     "offset": {
@@ -15394,9 +15175,9 @@
                   {
                     "type": "DROP_SHADOW",
                     "color": {
-                      "r": 9,
-                      "g": 110,
-                      "b": 155,
+                      "r": 11,
+                      "g": 93,
+                      "b": 129,
                       "a": 0.2
                     },
                     "offset": {
@@ -15409,9 +15190,9 @@
                   {
                     "type": "DROP_SHADOW",
                     "color": {
-                      "r": 9,
-                      "g": 110,
-                      "b": 155,
+                      "r": 11,
+                      "g": 93,
+                      "b": 129,
                       "a": 0.2
                     },
                     "offset": {
@@ -15433,9 +15214,9 @@
                   {
                     "type": "DROP_SHADOW",
                     "color": {
-                      "r": 9,
-                      "g": 110,
-                      "b": 155,
+                      "r": 11,
+                      "g": 93,
+                      "b": 129,
                       "a": 0.2
                     },
                     "offset": {
@@ -15448,9 +15229,9 @@
                   {
                     "type": "DROP_SHADOW",
                     "color": {
-                      "r": 9,
-                      "g": 110,
-                      "b": 155,
+                      "r": 11,
+                      "g": 93,
+                      "b": 129,
                       "a": 0.2
                     },
                     "offset": {
@@ -15472,9 +15253,9 @@
                   {
                     "type": "DROP_SHADOW",
                     "color": {
-                      "r": 9,
-                      "g": 110,
-                      "b": 155,
+                      "r": 11,
+                      "g": 93,
+                      "b": 129,
                       "a": 0.2
                     },
                     "offset": {
@@ -15487,9 +15268,9 @@
                   {
                     "type": "DROP_SHADOW",
                     "color": {
-                      "r": 9,
-                      "g": 110,
-                      "b": 155,
+                      "r": 11,
+                      "g": 93,
+                      "b": 129,
                       "a": 0.2
                     },
                     "offset": {
@@ -15511,9 +15292,9 @@
                   {
                     "type": "DROP_SHADOW",
                     "color": {
-                      "r": 9,
-                      "g": 110,
-                      "b": 155,
+                      "r": 11,
+                      "g": 93,
+                      "b": 129,
                       "a": 0.2
                     },
                     "offset": {
@@ -15535,9 +15316,9 @@
                   {
                     "type": "DROP_SHADOW",
                     "color": {
-                      "r": 9,
-                      "g": 110,
-                      "b": 155,
+                      "r": 11,
+                      "g": 93,
+                      "b": 129,
                       "a": 0.2
                     },
                     "offset": {
@@ -16374,6 +16155,279 @@
                     },
                     "radius": 3,
                     "spread": 0
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Blurs/Glass Blur",
+              "type": "effect",
+              "isAlias": false,
+              "value": {
+                "effects": [
+                  {
+                    "type": "BACKGROUND_BLUR",
+                    "radius": 40
+                  },
+                  {
+                    "type": "LAYER_BLUR",
+                    "radius": 20
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Blurs/Glass Texture Effect",
+              "type": "effect",
+              "isAlias": false,
+              "value": {
+                "effects": [
+                  {
+                    "type": "BACKGROUND_BLUR",
+                    "radius": 6
+                  },
+                  {
+                    "type": "TEXTURE",
+                    "radius": 6
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Blurs/card-bg-blur",
+              "type": "effect",
+              "isAlias": false,
+              "value": {
+                "effects": [
+                  {
+                    "type": "BACKGROUND_BLUR",
+                    "radius": 8
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Glass/Component Glass",
+              "type": "effect",
+              "isAlias": false,
+              "value": {
+                "effects": [
+                  {
+                    "type": "GLASS",
+                    "radius": 6
+                  },
+                  {
+                    "type": "DROP_SHADOW",
+                    "color": {
+                      "r": 20,
+                      "g": 52,
+                      "b": 203,
+                      "a": 0.1
+                    },
+                    "offset": {
+                      "x": 0,
+                      "y": 1
+                    },
+                    "radius": 3,
+                    "spread": 0
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Glass/Glass Effect Light",
+              "type": "effect",
+              "isAlias": false,
+              "value": {
+                "effects": [
+                  {
+                    "type": "GLASS",
+                    "radius": 6
+                  },
+                  {
+                    "type": "DROP_SHADOW",
+                    "color": {
+                      "r": 20,
+                      "g": 52,
+                      "b": 203,
+                      "a": 0.05
+                    },
+                    "offset": {
+                      "x": 0,
+                      "y": 1
+                    },
+                    "radius": 2,
+                    "spread": 0
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Glass/Glass Effect Medium",
+              "type": "effect",
+              "isAlias": false,
+              "value": {
+                "effects": [
+                  {
+                    "type": "GLASS",
+                    "radius": 10
+                  },
+                  {
+                    "type": "DROP_SHADOW",
+                    "color": {
+                      "r": 20,
+                      "g": 52,
+                      "b": 203,
+                      "a": 0.1
+                    },
+                    "offset": {
+                      "x": 0,
+                      "y": 1
+                    },
+                    "radius": 3,
+                    "spread": 0
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Glass/Glass Effect Hard",
+              "type": "effect",
+              "isAlias": false,
+              "value": {
+                "effects": [
+                  {
+                    "type": "GLASS",
+                    "radius": 20
+                  },
+                  {
+                    "type": "DROP_SHADOW",
+                    "color": {
+                      "r": 20,
+                      "g": 52,
+                      "b": 203,
+                      "a": 0.05
+                    },
+                    "offset": {
+                      "x": 0,
+                      "y": 1
+                    },
+                    "radius": 3,
+                    "spread": 0
+                  },
+                  {
+                    "type": "DROP_SHADOW",
+                    "color": {
+                      "r": 0,
+                      "g": 0,
+                      "b": 0,
+                      "a": 0.1
+                    },
+                    "offset": {
+                      "x": 2,
+                      "y": 0
+                    },
+                    "radius": 30,
+                    "spread": 0
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Glass/Shape Glass Effect",
+              "type": "effect",
+              "isAlias": false,
+              "value": {
+                "effects": [
+                  {
+                    "type": "INNER_SHADOW",
+                    "color": {
+                      "r": 242,
+                      "g": 242,
+                      "b": 242,
+                      "a": 1
+                    },
+                    "offset": {
+                      "x": 0,
+                      "y": 0
+                    },
+                    "radius": 16,
+                    "spread": 0
+                  },
+                  {
+                    "type": "INNER_SHADOW",
+                    "color": {
+                      "r": 255,
+                      "g": 255,
+                      "b": 255,
+                      "a": 0.5
+                    },
+                    "offset": {
+                      "x": 0,
+                      "y": 0
+                    },
+                    "radius": 3,
+                    "spread": 0
+                  },
+                  {
+                    "type": "INNER_SHADOW",
+                    "color": {
+                      "r": 255,
+                      "g": 255,
+                      "b": 255,
+                      "a": 1
+                    },
+                    "offset": {
+                      "x": -1,
+                      "y": -1
+                    },
+                    "radius": 0.5,
+                    "spread": -1
+                  },
+                  {
+                    "type": "INNER_SHADOW",
+                    "color": {
+                      "r": 255,
+                      "g": 255,
+                      "b": 255,
+                      "a": 1
+                    },
+                    "offset": {
+                      "x": 1,
+                      "y": 1
+                    },
+                    "radius": 0.5,
+                    "spread": -1
+                  },
+                  {
+                    "type": "INNER_SHADOW",
+                    "color": {
+                      "r": 38,
+                      "g": 38,
+                      "b": 38,
+                      "a": 1
+                    },
+                    "offset": {
+                      "x": -1,
+                      "y": -1
+                    },
+                    "radius": 0,
+                    "spread": -0.5
+                  },
+                  {
+                    "type": "INNER_SHADOW",
+                    "color": {
+                      "r": 51,
+                      "g": 51,
+                      "b": 51,
+                      "a": 1
+                    },
+                    "offset": {
+                      "x": 1,
+                      "y": 1
+                    },
+                    "radius": 0,
+                    "spread": -0.5
                   }
                 ]
               }
