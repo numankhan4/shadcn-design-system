@@ -160,6 +160,9 @@ function generateOutputs({ defaultLight, defaultDark, hcLight, hcDark }) {
         let twPrefix = '';
         if (name.startsWith('color-') || name.startsWith('colors-')) {
           twPrefix = '--' + name;
+        } else if (name.startsWith('opacity-')) {
+          // Opacity tokens get --color- prefix
+          twPrefix = '--color-' + name;
         } else if (name.startsWith('spacing-')) {
           twPrefix = '--' + name;
         } else if (name.startsWith('font-size-')) {
@@ -198,9 +201,8 @@ function generateOutputs({ defaultLight, defaultDark, hcLight, hcDark }) {
   // Helper to filter and normalize
   function filterAndNormalize(tokens) {
     if (!tokens || typeof tokens !== 'object') return {};
-    const filtered = Object.fromEntries(
-      Object.entries(tokens).filter(([key]) => !key.replace(/^--/, '').startsWith('opacity-'))
-    );
+    // Keep all tokens including opacity tokens
+    const filtered = Object.fromEntries(Object.entries(tokens));
     const normalized = {};
     for (const [key, value] of Object.entries(filtered)) {
       let cleanKey = key.replace(/^--+/, '');
@@ -643,14 +645,20 @@ function run() {
     return tokens;
   }
 
+  // Filter opacity tokens from Mode collection
+  // Only include tokens matching pattern: opacity/{color}/{level}
+  const opacityTokenPattern = /^opacity\/[^\/]+\/\d+$/;
+  const opacityLight = modeVars.light.filter(v => opacityTokenPattern.test(v.name));
+  const opacityDark = modeVars.dark.filter(v => opacityTokenPattern.test(v.name));
+
   // Extract Default theme
   const defaultTheme = findThemeModes('Default');
-  const defaultLight = buildTokens([...defaultTheme.lightVars, ...effectVars.light]);
-  const defaultDark = buildTokens([...defaultTheme.darkVars, ...effectVars.dark]);
+  const defaultLight = buildTokens([...defaultTheme.lightVars, ...effectVars.light, ...opacityLight]);
+  const defaultDark = buildTokens([...defaultTheme.darkVars, ...effectVars.dark, ...opacityDark]);
   // Extract High Contrast theme
   const hcTheme = findThemeModes('High Contrast');
-  const hcLight = buildTokens([...hcTheme.lightVars, ...effectVars.light]);
-  const hcDark = buildTokens([...hcTheme.darkVars, ...effectVars.dark]);
+  const hcLight = buildTokens([...hcTheme.lightVars, ...effectVars.light, ...opacityLight]);
+  const hcDark = buildTokens([...hcTheme.darkVars, ...effectVars.dark, ...opacityDark]);
 
   // Add custom tokens if any
   let customVars = [];
