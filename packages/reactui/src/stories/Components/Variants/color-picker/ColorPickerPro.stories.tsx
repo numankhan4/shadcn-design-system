@@ -5,24 +5,23 @@
 
 import * as React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
-// Removed unused import 'fn'
+// Pro components (current implementation)
 import {
-  ColorPicker,
-  ColorPickerSelection,
-  ColorPickerEyeDropper,
-  ColorPickerHue,
-  ColorPickerAlpha,
-  ColorPickerOutput,
-  ColorPickerFormat,
-} from "../../../components/custom/color-picker";
-import {
+  ProColorPicker,
+  ProColorPickerSelection,
+  ProColorPickerEyeDropper,
+  ProColorPickerHue,
+  ProColorPickerAlpha,
+  ProColorPickerOutput,
+  ProColorPickerFormat,
+  // New components (recommended)
   ColorPickerForSmall,
   ColorPickerPopover,
-} from "../../../components/custom/color-picker/color-picker";
+} from "../../../../../../component-variants/components/color-picker";
 
 const meta: Meta = {
-  title: "Components/Custom/Color Picker",
-  component: ColorPicker,
+  title: "Variants/Color Picker",
+  component: ProColorPicker,
   tags: ["autodocs"],
   parameters: {
     layout: "centered",
@@ -113,7 +112,7 @@ export default function DefaultColorPicker() {
   },
   render: () => (
     <div style={{ width: 334 }}>
-      <ColorPicker
+      <ProColorPicker
        showAlpha={false}
         showCopyButton={false}
         showInput={false}
@@ -122,20 +121,20 @@ export default function DefaultColorPicker() {
         defaultValue="#522424"
         className="w-full rounded-md border bg-background p-4 shadow-sm"
       >
-        <ColorPickerSelection className="aspect-square w-full overflow-hidden rounded-md border" />
+        <ProColorPickerSelection className="aspect-square w-full overflow-hidden rounded-md border" />
         <div className="flex items-center gap-4">
-          <ColorPickerEyeDropper />
+          <ProColorPickerEyeDropper />
           <div className="grid w-full gap-1">
-            <ColorPickerHue />
-            <ColorPickerAlpha />
+            <ProColorPickerHue />
+            <ProColorPickerAlpha />
           </div>
         </div>
         <div className="flex items-center gap-2">
-          <ColorPickerOutput />
-          <ColorPickerFormat />
+          <ProColorPickerOutput />
+          <ProColorPickerFormat />
         </div>
-      </ColorPicker>
-    </div>
+      </ProColorPicker>
+    </div>  
   ),
 };
 

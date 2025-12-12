@@ -9,19 +9,7 @@
 
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
-import { cn } from "../../../utils/cn";
-import { Input } from "../../ui/Input";
-import { Button } from "../../ui/Button";
-import { Label } from "../../ui/label";
-import { Popover, PopoverContent, PopoverTrigger } from "../../ui/popover";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "../../ui/tabs";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "../../ui/select";
+import { cn, Input, Button, Label, Popover, PopoverContent, PopoverTrigger, Tabs, TabsContent, TabsList, TabsTrigger } from "@c4/reactui";
 import { DropletIcon, CopyIcon, CheckIcon } from "@c4/shad-icons";
 import {
   rgbToHex,
@@ -29,8 +17,6 @@ import {
   rgbToHsv,
   hslToRgb,
   hsvToRgb,
-  hslToHsv,
-  hsvToHsl,
   parseColor,
   clamp,
   round,
@@ -39,7 +25,7 @@ import {
   hslToString,
   type RGB,
   type HSV,
-} from "./color-utils";
+} from "./color-utils-pro";
 
 // ============================================================================
 // Context
@@ -64,18 +50,6 @@ const ColorPickerContext = React.createContext<ColorPickerContextValue | undefin
   undefined
 );
 
-const useColorPickerContext = () => {
-  const context = React.useContext(ColorPickerContext);
-  if (!context) {
-    throw new Error("ColorPicker components must be used within ColorPicker");
-  }
-  return context;
-};
-
-// ============================================================================
-// CVA Variants
-// ============================================================================
-
 const colorPickerVariants = cva(
   "flex flex-col p-4",
   {
@@ -91,10 +65,6 @@ const colorPickerVariants = cva(
     },
   }
 );
-
-// ============================================================================
-// Types
-// ============================================================================
 
 export interface ColorPickerProps extends VariantProps<typeof colorPickerVariants> {
   /** Current color value in HEX format */
@@ -183,11 +153,6 @@ function useCopyToClipboard(timeout = 2000) {
 
   return { copied, copy };
 }
-
-// ============================================================================
-// Shadcn-Style Composable Components
-// ============================================================================
-
 /**
  * ColorPickerRoot - Main container with context provider
  */
@@ -262,500 +227,6 @@ export const ColorPickerRoot = React.forwardRef<HTMLDivElement, ColorPickerRootP
   }
 );
 ColorPickerRoot.displayName = "ColorPickerRoot";
-
-/**
- * ColorPickerSelection - 2D Saturation/Lightness area
- */
-export interface ColorPickerSelectionProps extends React.HTMLAttributes<HTMLDivElement> {}
-
-export const ColorPickerSelection = React.memo(
-  React.forwardRef<HTMLDivElement, ColorPickerSelectionProps>(({
-    className,
-    ...props
-  }, ref) => {
-    const containerRef = React.useRef<HTMLDivElement>(null);
-    const [isDragging, setIsDragging] = React.useState(false);
-    const [position, setPosition] = React.useState({ x: 0, y: 0 });
-
-    // Use HSV from main ColorPicker logic
-    const { hue, saturation, lightness, setSaturation, setLightness } = useColorPickerContext();
-    // Convert HSL to HSV for pointer position
-    const hsv = React.useMemo(() => {
-      // hslToHsv expects h,s,l in [0-360,0-100,0-100]
-      return hslToHsv({ h: hue, s: saturation, l: lightness });
-    }, [hue, saturation, lightness]);
-
-    // Pointer position: x = saturation (0-100), y = value (0-100)
-    React.useEffect(() => {
-      if (isDragging) return;
-      setPosition({ x: hsv.s / 100, y: 1 - hsv.v / 100 });
-    }, [hsv.s, hsv.v, isDragging]);
-
-    const handlePointerMove = React.useCallback((event: PointerEvent) => {
-      if (!(isDragging && containerRef.current)) return;
-      const rect = containerRef.current.getBoundingClientRect();
-      const x = clamp((event.clientX - rect.left) / rect.width, 0, 1);
-      const y = clamp((event.clientY - rect.top) / rect.height, 0, 1);
-      setPosition({ x, y });
-      // Convert x/y to HSV
-      const newS = x * 100;
-      const newV = 100 - y * 100;
-      // Convert HSV to HSL for context setters
-      const hsl = hsvToHsl({ h: hue, s: newS, v: newV });
-      setSaturation(hsl.s);
-      setLightness(hsl.l);
-    }, [isDragging, setSaturation, setLightness, hue]);
-
-    React.useEffect(() => {
-      const handlePointerUp = () => setIsDragging(false);
-      if (isDragging) {
-        globalThis.addEventListener("pointermove", handlePointerMove);
-        globalThis.addEventListener("pointerup", handlePointerUp);
-      }
-      return () => {
-        globalThis.removeEventListener("pointermove", handlePointerMove);
-        globalThis.removeEventListener("pointerup", handlePointerUp);
-      };
-    }, [isDragging, handlePointerMove]);
-
-    // Use HSV for background
-    const backgroundColor = React.useMemo(() => {
-      const rgb = hsvToRgb({ h: hue, s: 100, v: 100 });
-      return rgbToHex(rgb);
-    }, [hue]);
-
-    // Detect dark mode using a CSS class on body or via window.matchMedia
-    const isDark = globalThis.window !== undefined &&
-      (document.body.classList.contains('dark') ||
-        globalThis.window.matchMedia('(prefers-color-scheme: dark)').matches);
-
-    // Vibrant gradient for dark mode (matches reference)
-    const darkBg = `linear-gradient(to top, rgba(40,40,60,0.8), transparent), linear-gradient(to right, #fff, ${backgroundColor})`;
-    const lightBg = `linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, ${backgroundColor})`;
-
-    // Add a subtle box shadow for depth in dark mode
-    const extraStyle = isDark ? {
-      boxShadow: '0 2px 16px 0 rgba(0,0,0,0.6), 0 0 0 1px #222',
-      border: '1px solid #333',
-    } : {};
-
-    return (
-      <div
-        ref={node => {
-          containerRef.current = node;
-          if (typeof ref === "function") ref(node);
-          else if (ref) ref.current = node;
-        }}
-        className={cn("relative cursor-crosshair rounded", className)}
-        onPointerDown={e => {
-          e.preventDefault();
-          setIsDragging(true);
-          handlePointerMove(e.nativeEvent);
-        }}
-        style={{
-          background: isDark ? darkBg : lightBg,
-          ...extraStyle
-        }}
-        {...props}
-      >
-        <div
-          className="pointer-events-none absolute h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white"
-          style={{
-            left: `${position.x * 100}%`,
-            top: `${position.y * 100}%`,
-            boxShadow: isDark ? "0 0 0 2px #222, 0 0 0 4px #fff2" : "0 0 0 1px rgba(0,0,0,0.5)"
-          }}
-        />
-      </div>
-    );
-  })
-);
-ColorPickerSelection.displayName = "ColorPickerSelection";
-
-/**
- * ColorPickerHue - Hue slider
- */
-export interface ColorPickerHueProps extends React.HTMLAttributes<HTMLDivElement> {}
-
-export const ColorPickerHue = React.forwardRef<HTMLDivElement, ColorPickerHueProps>(
-  ({ className, ...props }, ref) => {
-    const sliderRef = React.useRef<HTMLDivElement>(null);
-    const [isDragging, setIsDragging] = React.useState(false);
-    const { hue, setHue } = useColorPickerContext();
-
-    const handleMove = React.useCallback(
-      (clientX: number) => {
-        if (!sliderRef.current) return;
-        const rect = sliderRef.current.getBoundingClientRect();
-        const x = clamp(clientX - rect.left, 0, rect.width);
-        const newHue = round((x / rect.width) * 360);
-        setHue(newHue);
-      },
-      [setHue]
-    );
-
-    const handlePointerDown = React.useCallback(
-      (e: React.PointerEvent) => {
-        setIsDragging(true);
-        handleMove(e.clientX);
-      },
-      [handleMove]
-    );
-
-    React.useEffect(() => {
-      if (!isDragging) return;
-
-      const handlePointerMove = (e: PointerEvent) => handleMove(e.clientX);
-      const handlePointerUp = () => setIsDragging(false);
-
-      globalThis.window.addEventListener("pointermove", handlePointerMove);
-      globalThis.window.addEventListener("pointerup", handlePointerUp);
-
-      return () => {
-        globalThis.window.removeEventListener("pointermove", handlePointerMove);
-        globalThis.window.removeEventListener("pointerup", handlePointerUp);
-      };
-    }, [isDragging, handleMove]);
-
-    return (
-      <div ref={ref} className={cn("relative flex h-4 w-full touch-none", className)} {...props}>
-        <div
-          ref={sliderRef}
-          className="relative my-0.5 h-3 w-full grow rounded-full bg-[linear-gradient(90deg,#FF0000,#FFFF00,#00FF00,#00FFFF,#0000FF,#FF00FF,#FF0000)]"
-          onPointerDown={handlePointerDown}
-        >
-          <div
-            className="absolute block h-4 w-4 -translate-x-1/2 -translate-y-[2px] rounded-full border border-primary/50 bg-background shadow transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
-            style={{ left: `calc(${(hue / 360) * 98}% + 2%)` }}
-          />
-        </div>
-      </div>
-    );
-  }
-);
-ColorPickerHue.displayName = "ColorPickerHue";
-
-/**
- * ColorPickerAlpha - Alpha/Opacity slider
- */
-export interface ColorPickerAlphaProps extends React.HTMLAttributes<HTMLDivElement> {}
-
-export const ColorPickerAlpha = React.forwardRef<HTMLDivElement, ColorPickerAlphaProps>(
-  ({ className, ...props }, ref) => {
-    const sliderRef = React.useRef<HTMLDivElement>(null);
-    const [isDragging, setIsDragging] = React.useState(false);
-    const { alpha, setAlpha, hue, saturation, lightness } = useColorPickerContext();
-
-    const color = React.useMemo(() => {
-      return hslToRgb({ h: hue, s: saturation, l: lightness });
-    }, [hue, saturation, lightness]);
-
-    const handleMove = React.useCallback(
-      (clientX: number) => {
-        if (!sliderRef.current) return;
-        const rect = sliderRef.current.getBoundingClientRect();
-        const x = clamp(clientX - rect.left, 0, rect.width);
-        const newAlpha = round((x / rect.width) * 100);
-        setAlpha(newAlpha);
-      },
-      [setAlpha]
-    );
-
-    const handlePointerDown = React.useCallback(
-      (e: React.PointerEvent) => {
-        setIsDragging(true);
-        handleMove(e.clientX);
-      },
-      [handleMove]
-    );
-
-    React.useEffect(() => {
-      if (!isDragging) return;
-
-      const handlePointerMove = (e: PointerEvent) => handleMove(e.clientX);
-      const handlePointerUp = () => setIsDragging(false);
-
-      globalThis.window.addEventListener("pointermove", handlePointerMove);
-      globalThis.window.addEventListener("pointerup", handlePointerUp);
-
-      return () => {
-        globalThis.window.removeEventListener("pointermove", handlePointerMove);
-        globalThis.window.removeEventListener("pointerup", handlePointerUp);
-      };
-    }, [isDragging, handleMove]);
-
-    return (
-      <div ref={ref} className={cn("relative flex h-4 w-full touch-none", className)} {...props}>
-        <div
-          ref={sliderRef}
-          className="relative my-0.5 h-3 w-full grow rounded-full"
-          style={{
-            background: `url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAMUlEQVQ4T2NkYGAQYcAP3uCTZhw1gGGYhAGBZIA/nYDCgBDAm9BGDWAAJyRCgLaBCAAgXwixzAS0pgAAAABJRU5ErkJggg==") left center`,
-          }}
-          onPointerDown={handlePointerDown}
-        >
-          <div
-            className="absolute inset-0 rounded-full"
-            style={{
-              background: `linear-gradient(to right, transparent, rgb(${color.r}, ${color.g}, ${color.b}))`,
-            }}
-          />
-          <div
-            className="absolute block h-4 w-4 -translate-x-1/2 -translate-y-[2px] rounded-full border border-primary/50 bg-background shadow transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
-            style={{ left: `${alpha}%` }}
-          />
-        </div>
-      </div>
-    );
-  }
-);
-ColorPickerAlpha.displayName = "ColorPickerAlpha";
-
-/**
- * ColorPickerEyeDropper - EyeDropper tool button
- */
-export interface ColorPickerEyeDropperProps extends React.ComponentProps<typeof Button> {}
-
-export const ColorPickerEyeDropper = React.forwardRef<HTMLButtonElement, ColorPickerEyeDropperProps>(
-  ({ className, ...props }, ref) => {
-    const { setHue, setSaturation, setLightness, setAlpha } = useColorPickerContext();
-
-    const handleEyeDropper = async () => {
-      try {
-        // @ts-expect-error - EyeDropper API is experimental
-        const eyeDropper = new globalThis.window.EyeDropper();
-        const result = await eyeDropper.open();
-        const color = parseColor(result.sRGBHex);
-        if (color) {
-          const hsl = rgbToHsl(color.rgb);
-          setHue(hsl.h);
-          setSaturation(hsl.s);
-          setLightness(hsl.l);
-          setAlpha(100);
-        }
-      } catch (error) {
-        console.error("EyeDropper failed:", error);
-      }
-    };
-
-    return (
-      <Button
-        ref={ref}
-        className={cn("shrink-0 text-muted-foreground", className)}
-        onClick={handleEyeDropper}
-        size="icon"
-        variant="outline"
-        type="button"
-        {...props}
-      >
-        <DropletIcon className="h-4 w-4" />
-      </Button>
-    );
-  }
-);
-ColorPickerEyeDropper.displayName = "ColorPickerEyeDropper";
-
-/**
- * ColorPickerOutput - Format selector dropdown
- */
-export interface ColorPickerOutputProps extends React.ComponentProps<typeof SelectTrigger> {}
-
-const formats = ["hex", "rgb", "hsl"] as const;
-
-export const ColorPickerOutput = React.forwardRef<HTMLButtonElement, ColorPickerOutputProps>(
-  ({ className, ...props }, ref) => {
-    const { format, setFormat } = useColorPickerContext();
-
-    return (
-      <Select onValueChange={(v) => setFormat(v as typeof format)} value={format}>
-        <SelectTrigger ref={ref} className={cn("h-8 w-20 shrink-0 text-xs", className)} {...props}>
-          <SelectValue placeholder="Mode" />
-        </SelectTrigger>
-        <SelectContent>
-          {formats.map((fmt) => (
-            <SelectItem className="text-xs" key={fmt} value={fmt}>
-              {fmt.toUpperCase()}
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
-    );
-  }
-);
-ColorPickerOutput.displayName = "ColorPickerOutput";
-
-/**
- * ColorPickerFormat - Color value display/input based on selected format
- */
-export interface ColorPickerFormatProps extends React.HTMLAttributes<HTMLDivElement> {}
-
-const PercentageInput = ({ className, ...props }: React.ComponentProps<typeof Input>) => {
-  return (
-    <div className="relative">
-      <Input
-        readOnly
-        type="text"
-        {...props}
-        className={cn(
-          "h-8 w-[3.25rem] rounded-l-none   px-2 text-xs shadow-none",
-          className
-        )}
-      />
-      <span className="absolute right-2 top-1/2 -translate-y-1/2 text-xs text-muted-foreground">
-        %
-      </span>
-    </div>
-  );
-};
-
-export const ColorPickerFormat = React.forwardRef<HTMLDivElement, ColorPickerFormatProps>(
-  ({ className, ...props }, ref) => {
-    const { hue, saturation, lightness, alpha, format } = useColorPickerContext();
-
-    const color = React.useMemo(() => {
-      return hslToRgb({ h: hue, s: saturation, l: lightness });
-    }, [hue, saturation, lightness]);
-
-    if (format === "hex") {
-      const hex = rgbToHex(color);
-      return (
-        <div
-          ref={ref}
-          className={cn(
-            "relative -space-x-px flex w-full items-center rounded-md shadow-sm",
-            className
-          )}
-          {...props}
-        >
-          <Input
-            className="h-8 rounded-r-none   px-2 text-xs shadow-none"
-            readOnly
-            type="text"
-            value={hex}
-          />
-          <PercentageInput value={round(alpha)} />
-        </div>
-      );
-    }
-
-    if (format === "rgb") {
-      const rgb = [color.r, color.g, color.b].map((value) => Math.round(value));
-      return (
-        <div
-          ref={ref}
-          className={cn("-space-x-px flex items-center rounded-md shadow-sm", className)}
-          {...props}
-        >
-          {rgb.map((value, index) => (
-            <Input
-              className={cn(
-                "h-8 rounded-r-none   px-2 text-xs shadow-none",
-                index && "rounded-l-none"
-              )}
-              key={`rgb-${index}-${value}`}
-              readOnly
-              type="text"
-              value={value}
-            />
-          ))}
-          <PercentageInput value={round(alpha)} />
-        </div>
-      );
-    }
-
-    if (format === "hsl") {
-      const hsl = [hue, saturation, lightness].map((value) => Math.round(value));
-      return (
-        <div
-          ref={ref}
-          className={cn("-space-x-px flex items-center rounded-md shadow-sm", className)}
-          {...props}
-        >
-          {hsl.map((value, index) => (
-            <Input
-              className={cn(
-                "h-8 rounded-r-none   px-2 text-xs shadow-none",
-                index && "rounded-l-none"
-              )}
-              key={`hsl-${index}-${value}`}
-              readOnly
-              type="text"
-              value={value}
-            />
-          ))}
-          <PercentageInput value={round(alpha)} />
-        </div>
-      );
-    }
-
-    return null;
-  }
-);
-ColorPickerFormat.displayName = "ColorPickerFormat";
-
-/**
- * ColorPickerSwatches - Predefined color palette
- */
-export interface ColorPickerSwatchesProps extends React.HTMLAttributes<HTMLDivElement> {
-  colors: string[];
-  columns?: number;
-}
-
-export const ColorPickerSwatches = React.forwardRef<HTMLDivElement, ColorPickerSwatchesProps>(
-  ({ colors, columns = 8, className, ...props }, ref) => {
-    const context = useColorPickerContext();
-    
-    // Get current color in hex format
-    const currentHex = React.useMemo(() => {
-      const rgb = hslToRgb({ h: context.hue, s: context.saturation, l: context.lightness });
-      return rgbToHex(rgb);
-    }, [context.hue, context.saturation, context.lightness]);
-
-    const handleSwatchClick = (color: string) => {
-      const parsed = parseColor(color);
-      if (parsed) {
-        const hsl = rgbToHsl(parsed.rgb);
-        context.setHue(hsl.h);
-        context.setSaturation(hsl.s);
-        context.setLightness(hsl.l);
-        context.setAlpha(100);
-      }
-    };
-
-    return (
-      <div ref={ref} className={cn("space-y-2", className)} {...props}>
-        <div 
-          className="grid gap-2" 
-          style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}
-        >
-          {colors.map((color) => {
-            const isSelected = currentHex.toLowerCase() === color.toLowerCase();
-            return (
-              <button
-                key={color}
-                type="button"
-                onClick={() => handleSwatchClick(color)}
-                className={cn(
-                  "aspect-square w-full rounded-md border-2 transition-all hover:scale-110",
-                  isSelected
-                    ? "border-primary ring-2 ring-primary/20"
-                    : "border-transparent hover:border-border"
-                )}
-                style={{ backgroundColor: color }}
-                aria-label={`Select color ${color}`}
-                title={color}
-              />
-            );
-          })}
-        </div>
-      </div>
-    );
-  }
-);
-ColorPickerSwatches.displayName = "ColorPickerSwatches";
-
-// ============================================================================
-// ColorArea Component (Saturation/Value Selector)
 // ============================================================================
 
 const ColorArea = React.forwardRef<HTMLDivElement, ColorAreaProps>(
@@ -1554,7 +1025,7 @@ ColorPickerForSmall.displayName = "ColorPickerForSmall";
 
 
 
-export const ColorPicker = React.forwardRef<HTMLDivElement, ColorPickerProps>(
+export const ColorPickerBeta = React.forwardRef<HTMLDivElement, ColorPickerProps>(
   (
     {
       value,
@@ -1853,7 +1324,7 @@ export const ColorPicker = React.forwardRef<HTMLDivElement, ColorPickerProps>(
     );
   }
 );
-ColorPicker.displayName = "ColorPicker";
+ColorPickerBeta.displayName = "ColorPickerBeta";
 
 // ============================================================================
 // ColorPickerPopover Component (Trigger + Popover)
@@ -1910,7 +1381,7 @@ export const ColorPickerPopover = React.forwardRef<HTMLButtonElement, ColorPicke
           </Button>
         </PopoverTrigger>
         <PopoverContent side={side} align={align} className="w-auto p-0">
-          <ColorPicker
+          <ColorPickerBeta
             value={hexValue}
             onChange={(newValue) => {
               setHexValue(newValue);
@@ -1930,3 +1401,6 @@ ColorPickerPopover.displayName = "ColorPickerPopover";
 // ============================================================================
 
 export { ColorArea, ColorSlider };
+
+// Alias for backward compatibility
+export { ColorPickerBeta as ColorPicker };
