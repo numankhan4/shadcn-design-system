@@ -90,8 +90,8 @@ export const SignatureTabs = React.forwardRef<HTMLDivElement, SignatureTabsProps
               disabled={disabled}
               className={cn(
                 "bg-transparent rounded-none border-0 border-b-2 border-transparent cursor-pointer text-base font-medium",
-                "data-[state=active]:border-primary data-[state=active]:text-primary! data-[state=active]:shadow-none data-[state=active]:bg-transparent",
-                "dark:data-[state=active]:border-primary dark:data-[state=active]:text-primary! dark:data-[state=active]:bg-transparent",
+                "data-[state=active]:border-primary-alt data-[state=active]:text-primary-alt! data-[state=active]:shadow-none data-[state=active]:bg-transparent",
+                "dark:data-[state=active]:border-primary-alt dark:data-[state=active]:text-primary-alt! dark:data-[state=active]:bg-transparent",
                 "px-2 py-1  font-medium text-base",
                 "transition-colors whitespace-nowrap",
                 tabClassName
@@ -104,8 +104,8 @@ export const SignatureTabs = React.forwardRef<HTMLDivElement, SignatureTabsProps
               disabled={disabled}
               className={cn(
                 "bg-transparent rounded-none border-0 border-b-2 border-transparent cursor-pointer text-base font-medium",
-                "data-[state=active]:border-primary data-[state=active]:text-primary! data-[state=active]:shadow-none data-[state=active]:bg-transparent",
-                "dark:data-[state=active]:border-primary dark:data-[state=active]:text-primary! dark:data-[state=active]:bg-transparent",
+                "data-[state=active]:border-primary-alt data-[state=active]:text-primary-alt! data-[state=active]:shadow-none data-[state=active]:bg-transparent",
+                "dark:data-[state=active]:border-primary-alt dark:data-[state=active]:text-primary-alt! dark:data-[state=active]:bg-transparent",
                 "px-2 py-1 font-medium text-base",
                 "transition-colors whitespace-nowrap",
                 tabClassName
