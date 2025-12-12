@@ -43,7 +43,6 @@ export * from "../variants/signature-pro";
 // Color Picker
 export * from "./color-picker";
 export * from "./color-picker/color-picker-field";
-export * from "./confetti";
 export * from "./file-tree";
 
 // FAB (Floating Action Button)
