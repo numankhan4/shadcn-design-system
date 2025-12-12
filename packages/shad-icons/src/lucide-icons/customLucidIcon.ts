@@ -1,5 +1,5 @@
 // Auto-generated export file for custom Lucide icons
-// Generated at: 2025-12-01T11:02:40.220Z
+// Generated at: 2025-12-12T08:24:43.840Z
 // Total icons: 1511
 export * from "lucide-react";
 export { AArrowDownIcon } from "../customLucidIcons/AArrowDownIcon";

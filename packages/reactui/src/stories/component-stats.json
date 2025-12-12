@@ -1,9 +1,9 @@
 {
   "summary": {
     "ui": 55,
-    "variants": 8,
-    "custom": 10,
-    "totalComponents": 73,
+    "variants": 17,
+    "custom": 7,
+    "totalComponents": 79,
     "hooks": 8
   },
   "components": {
@@ -68,11 +68,19 @@
       "avatar-pro",
       "calendar-pro",
       "combobox-pro",
+      "confetti-pro",
       "copy-button-pro",
       "label-pro",
       "pagination-pro",
       "password-pro",
+      "payment-card-pro",
+      "rating-pro",
       "sidebar-pro",
+      "signature-canvas-pro",
+      "signature-root-pro",
+      "signature-tabs-pro",
+      "signature-toolbar-pro",
+      "signature-upload-pro",
       "tour-pro"
     ],
     "custom": [
@@ -82,9 +90,7 @@
       "file-tree",
       "inline-edit",
       "multi-step",
-      "phone-input",
-      "rating",
-      "signature"
+      "phone-input"
     ]
   },
   "hooks": [
@@ -97,5 +103,5 @@
     "useObjectCookie",
     "useShiki"
   ],
-  "generatedAt": "2025-12-10T17:01:00.324Z"
+  "generatedAt": "2025-12-12T10:24:20.093Z"
 }

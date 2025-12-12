@@ -4,27 +4,13 @@
   "_lastUpdated": "2025-12-06",
   "button": {
     "variant": {
-
-      "link": {
-        "_method": "PARTIAL_REPLACEMENT",
-        "_description": "Link button - primary color for text",
-        "_actualClasses": "text-primary",
-        "overrides": [
-          {
-            "find": "text-primary",
-            "replace": "text-opacity-neutral-99",
-            "reason": "WCAG AAA compliant link color"
-          }
-        ]
-      },
       "outline": {
         "_method": "FULL_REPLACEMENT",
-        "wcag": "border text-opacity-neutral-99 bg-background shadow-xs hover:text-opacity-neutral-99 hover:bg-accent hover:text-opacity-neutral-99 dark:bg-input/30 dark:border-input dark:hover:bg-input/50"  
+        "wcag": "border bg-background shadow-xs hover:bg-accent hover:text-accent-foreground dark:border-input dark:hover:bg-accent"  
       },
       "ghost":{
         "_method": "FULL_REPLACEMENT",
-        "wcag": "hover:bg-accent text-opacity-neutral-99 hover:text-opacity-neutral-99 dark:hover:text-opacity-neutral-99"
-        
+        "wcag": "hover:bg-accent text-accent hover:text-accent dark:hover:text-accent"
       }
     }
   },
