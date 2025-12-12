@@ -143,7 +143,7 @@ const TourContent: React.FC<TourContentProps> = ({
 
   return (
     <Card className={cn("w-80 max-w-[90vw] shadow-xl border p-0 overflow-hidden", className)}>
-      <CardContent className='bg-accent/50 p-0' >
+      <CardContent className='bg-accent/40 p-0' >
         <div className={cn('flex justify-end pt-2 pr-2', !step.illustration && 'pb-3')}>
           <BaseButton
             variant="ghost"
@@ -151,7 +151,7 @@ const TourContent: React.FC<TourContentProps> = ({
             onClick={onSkip}
             className="h-8 w-8 ring-0"
           >
-            <XIcon />
+            <XIcon size={8} stroke='1' />
           </BaseButton>
         </div>
         {
@@ -177,8 +177,8 @@ const TourContent: React.FC<TourContentProps> = ({
       <CardContent className="pt-0 pb-4">
         <div className="flex items-center justify-between gap-2">
           <div className="flex gap-2">
-            <div className="text-xs text-muted-foreground whitespace-nowrap">
-              {currentStep + 1} / {totalSteps}
+            <div className="text-normal text-primary whitespace-nowrap">
+              {currentStep + 1} of {totalSteps}
             </div>
           </div>
           <div className="flex gap-2">
@@ -187,7 +187,7 @@ const TourContent: React.FC<TourContentProps> = ({
                 variant="outline"
                 size="sm"
                 onClick={onBack}
-                className="h-8"
+                className="px-6 py-2.5"
               >
                 Back
               </BaseButton>
@@ -196,7 +196,7 @@ const TourContent: React.FC<TourContentProps> = ({
               <BaseButton
                 size="sm"
                 onClick={onNext}
-                className="h-8"
+                className="bg-primary px-6 py-2.5 shadow-sm"
               >
                 Next
               </BaseButton>
@@ -205,7 +205,7 @@ const TourContent: React.FC<TourContentProps> = ({
               <BaseButton
                 size="sm"
                 onClick={onFinish}
-                className="h-8"
+                className="px-6 py-2.5"
               >
                 Finish
               </BaseButton>
@@ -463,6 +463,7 @@ export interface SimpleTourProps {
   descriptionClassName?: string;
   badgeClassName?: string;
   progressClassName?: string;
+  cardContentClassName?: string;
 }
 
 // Pagination Dots Component
@@ -563,13 +564,13 @@ const TitleWithDots: React.FC<TitleWithDotsProps> = ({
 
 // Default illustration component with decorative circles
 export const DefaultIllustration = () => (
-  <div className=" w-full h-64 flex items-center justify-center overflow-hidden">
-    <div className="relative w-full h-full bg-card ">
+  <div className=" w-full h-64 flex items-center justify-center overflow-hidden ">
+    <div className="relative w-full h-full bg-sidebar dark:bg-card ">
       {/* Large circle - left */}
       <div className="absolute -left-11 top-3 w-52 h-52 rounded-full bg-accent" />
 
       {/* Main circle - center */}
-      <div className="shadow-xl absolute left-[150px] top-35 -translate-x-1/2 -translate-y-1/2 w-48 h-48 rounded-full" style={{background:"var(--custom-border-alt)"}} />
+      <div className="shadow-lg absolute left-[150px] top-35 -translate-x-1/2 -translate-y-1/2 w-48 h-48 rounded-full" style={{background:"var(--custom-border-alt)"}} />
 
       {/* Small circle - top right */}
       <div className="shadow-lg absolute -right-7 -top-9 w-44 h-44 rounded-full" style={{background:"var(--custom-border-alt)"}} />
@@ -610,6 +611,7 @@ export const SimpleTour = React.forwardRef<HTMLDivElement, SimpleTourProps>(
       descriptionClassName="",
       badgeClassName="",
       progressClassName="",
+      cardContentClassName=""
     },
     ref
   ) => {
@@ -692,7 +694,7 @@ export const SimpleTour = React.forwardRef<HTMLDivElement, SimpleTourProps>(
               }
 
               {/* Content Area */}
-              <div className="p-8 space-y-6">
+              <div className={cn("p-8 space-y-6",cardContentClassName)}>
                 {/* Badge */}
                 {currentContent.badge && (
                   <div className="flex justify-start">
