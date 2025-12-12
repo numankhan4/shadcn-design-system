@@ -76,6 +76,7 @@ export * from './variants/copy-button/copy-button-pro';
 export * from './variants/payment-card/payment-card-pro';
 export * from './variants/signature-pro';
 
+export * from './variants/sidebar/sidebar-pro';
 // Theme Components
 export * from './theme/ThemeSwitcher';
 
