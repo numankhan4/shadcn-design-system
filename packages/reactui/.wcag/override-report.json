@@ -1,23 +1,18 @@
 {
-  "timestamp": "2025-12-10T17:13:57.173Z",
+  "timestamp": "2025-12-12T11:39:32.273Z",
   "summary": {
     "totalComponents": 6,
-    "totalChanges": 4,
-    "successfulComponents": 3,
-    "skippedComponents": 3
+    "totalChanges": 3,
+    "successfulComponents": 2,
+    "skippedComponents": 4
   },
   "details": [
-    {
-      "component": "button",
-      "variant": "variant/link",
-      "status": "⚠️ No matching classes found to replace"
-    },
     {
       "component": "button",
       "variant": "variant/outline",
       "method": "FULL",
       "original": "border text-opacity-neutral-99 bg-background shadow-xs hover",
-      "updated": "border text-opacity-neutral-99 bg-background shadow-xs hover",
+      "updated": "border bg-background shadow-xs hover:bg-accent hover:text-ac",
       "fullReplacements": 1,
       "status": "✅ Applied"
     },
@@ -26,7 +21,7 @@
       "variant": "variant/ghost",
       "method": "FULL",
       "original": "hover:bg-accent text-opacity-neutral-99 hover:text-opacity-n",
-      "updated": "hover:bg-accent text-opacity-neutral-99 hover:text-opacity-n",
+      "updated": "hover:bg-accent text-accent hover:text-accent dark:hover:tex",
       "fullReplacements": 1,
       "status": "✅ Applied"
     },
@@ -57,11 +52,7 @@
     {
       "component": "table",
       "location": "TableRow",
-      "method": "DIRECT_CLASS",
-      "find": "hover:bg-muted/50",
-      "replace": "hover:bg-opacity-accent-60",
-      "reason": "WCAG AAA compliant hover background color",
-      "status": "✅ Applied"
+      "status": "⚠️ No matching classes found"
     }
   ]
 }
