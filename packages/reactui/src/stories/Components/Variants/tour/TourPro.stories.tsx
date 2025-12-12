@@ -4,6 +4,7 @@ import { TourPro, TourStep, SimpleTour, SimpleTourStep, DefaultIllustration } fr
 import { Button } from '@c4/reactui';
 import Illustrate from "./Illustration";
 import TourSvg from "./Tour";
+import Illustration2 from './Illustration2';
 
 
 const meta: Meta<typeof TourPro> = {
@@ -319,7 +320,7 @@ export const CompleteTour: Story = {
               </Button>
             </div>
             <p className="text-sm text-muted-foreground mt-4">
-              Current Step: {currentStep + 1} / {tourSteps.length}
+              Current Step: {currentStep + 1} of {tourSteps.length}
             </p>
           </div>
         </div>
@@ -335,8 +336,10 @@ export const CompleteTour: Story = {
           onStepChange={setCurrentStep}
           showSpotlight={true}
           size="lg"
+          titleClassName='text-gray-950'
+          descriptionClassName='text-md text-muted-foreground font-normal'
           onComplete={handleTourComplete}
-          className='w-[375px]'
+          className='w-[375px] shadow-lg '
         />
 
       </div>
@@ -430,7 +433,7 @@ export const BasicTour: Story = {
           steps={steps}
           open={tourOpen}
           onOpenChange={setTourOpen}
-          className='w-[375px]'
+          className='w-[375px] shadow-lg'
         />
       </div>
     );
@@ -629,7 +632,7 @@ export const WithoutSpotlight: Story = {
           open={tourOpen}
           onOpenChange={setTourOpen}
           showSpotlight={false}
-          className='w-[375px]'
+          className='w-[375px] shadow-lg '
         />
       </div>
     );
@@ -1161,8 +1164,9 @@ export const SimpleTourAnnouncement: Story = {
             console.log('Announcement snoozed!');
             setShowAnnouncement(false);
           }}
+          descriptionClassName='text-md text-muted-foreground font-normal'
           snoozeLabel='Snooze'
-          snoozeButtonClassName='px-0 dark:hover:bg-transparent hover:bg-transparent'
+          snoozeButtonClassName='px-0 text-primary hover:text-primary/60 dark:hover:bg-transparent hover:bg-transparent'
           isShowIllustration
         />
       </div>
@@ -1222,7 +1226,7 @@ export const SimpleTourAnnouncement: Story = {
  */
 const Illustration = () => (
   <div className='p-3'>
-     <TourSvg className='object-contain' width={490} height={334} />
+     <Illustration2 className='object-contain' width={490} height={334} />
   </div>
 )
 export const SimpleTourSearchTemplate: Story = {
@@ -1275,8 +1279,9 @@ export const SimpleTourSearchTemplate: Story = {
             console.log('Announcement snoozed!');
             setShowAnnouncement(false);
           }}
+          titleClassName='text-gray-950'
           snoozeLabel='Close'
-          snoozeButtonClassName='px-0 dark:hover:bg-transparent hover:bg-transparent'
+          snoozeButtonClassName='px-0 text-primary hover:text-primary/60 dark:hover:bg-transparent hover:bg-transparent'
           isShowIllustration
         />
       </div>
@@ -1366,7 +1371,7 @@ export const SimpleTourSearchTemplate: Story = {
  */
 
 const SimpleTourSliderContentContainer = () => (
-  <div className="p-6 rounded-lg bg-accent/50">
+  <div className="p-6 rounded-lg bg-accent/20">
     <h2 className="text-xl font-semibold mb-4">
       What are you looking for?
     </h2>
@@ -1442,6 +1447,9 @@ export const SimpleTourAnnouncementSlider: Story = {
             console.log('Announcement snoozed!');
             setShowAnnouncement(false);
           }}
+          cardContentClassName="px-6"
+          titleClassName='text-gray-950'
+          descriptionClassName='text-md text-muted-foreground font-normal'
           isPaginationDots={false}
           snoozeLabel='Close'
           dotsInline={true}
@@ -1568,13 +1576,16 @@ export const SimpleTourAnnouncementWithActions: Story = {
             console.log('Announcement completed!');
             setShowAnnouncement(false);
           }}
+          cardContentClassName="px-6"
+          titleClassName='text-gray-950'
+          descriptionClassName='text-md text-muted-foreground font-normal'
           onSnooze={() => {
             console.log('Announcement snoozed!');
             setShowAnnouncement(false);
           }}
           isPaginationDots={false}
           snoozeLabel='Show me later'
-          snoozeButtonClassName='px-0 dark:hover:bg-transparent hover:bg-transparent'
+          snoozeButtonClassName='px-0 text-primary hover:text-primary/60 dark:hover:bg-transparent hover:bg-transparent'
           dotsInline={true}
 
         />
@@ -1726,9 +1737,11 @@ export const SimpleTourWithProgressBar: Story = {
             console.log('Announcement snoozed!');
             setShowAnnouncement(false);
           }}
+          titleClassName='text-gray-950'
+          descriptionClassName='text-md font-normal text-muted-foreground'
           isPaginationDots={false}
           snoozeLabel='Show me later'
-          snoozeButtonClassName='px-0 dark:hover:bg-transparent hover:bg-transparent'
+          snoozeButtonClassName='px-0 text-primary hover:text-primary/60 dark:hover:bg-transparent hover:bg-transparent'
           isProgressBar
           isShowIllustration
         />
