@@ -4,8 +4,6 @@
   (sidebar, toolbar, and navigation)
 -->
 <style>
-
-
   /* Import Inter font */
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 
@@ -24,6 +22,8 @@
     --border: oklch(90.227% 0.04921 250.249);
     --input: oklch(90.227% 0.04921 250.249);
     --ring: oklch(53.053% 0.26069 266.477);
+    --shadow-default-sm: 0px 1px 2px -1px oklch(42.992% 0.23059 265.610 / 0.100), 0px 1px 3px 0px oklch(42.992% 0.23059 265.610 / 0.100);
+    --shadow-default-lg: 0px 4px 6px -4px oklch(42.992% 0.23059 265.610 / 0.100), 0px 10px 15px -3px oklch(42.992% 0.23059 265.610 / 0.100);
   }
 
   [data-theme="dark"] {
@@ -82,13 +82,32 @@
       "Helvetica Neue", Arial, sans-serif !important;
   }
 
+  /* Brand logo - swap in dark mode */
+  [data-theme="light"] img[src*="i2c-logo"],
+  [data-theme="light"] img[alt*="C4 Design"] {
+    content: url('./i2c-logo.svg') !important;
+  }
+
+  [data-theme="dark"] img[src*="i2c-logo"],
+  [data-theme="dark"] img[alt*="C4 Design"] {
+    content: url("https://webcomponents-qa.mycardplace.com/assets/images/i2c_logo_white.svg") !important;
+    filter: brightness(1.2) !important;
+  }
+
+  [data-theme="highContrastDark"] img[src*="i2c-logo"],
+  [data-theme="highContrastDark"] img[alt*="C4 Design"] {
+    content: url('./i2c-logo-dark.svg') !important;
+    filter: brightness(1.5) contrast(1.2) !important;
+  }
+
   /* Target specific Storybook UI elements */
   body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
     /* font-size: 16px !important; */
   }
+
   /* Hide default component icons */
-  [data-nodetype="component"] svg[type="component"] ,
+  [data-nodetype="component"] svg[type="component"],
   [data-nodetype="group"] svg[type="group"] {
     display: none !important;
   }
@@ -99,8 +118,9 @@
     align-items: center;
   }
 
-  [data-nodetype="component"] button > div:first-child::after {
-    content: '📦'; /* Default component icon */
+  [data-nodetype="component"] button>div:first-child::after {
+    content: '📦';
+    /* Default component icon */
     font-size: 14px;
     margin-left: 4px;
     margin-right: 4px;
@@ -108,225 +128,225 @@
   }
 
   /* Specific component icons */
-  [data-item-id*="accordion"] button > div:first-child::after {
+  [data-item-id*="accordion"] button>div:first-child::after {
     content: '📂';
   }
 
-  [data-item-id*="alert"] button > div:first-child::after {
+  [data-item-id*="alert"] button>div:first-child::after {
     content: '🔔';
   }
 
-  [data-item-id*="avatar"] button > div:first-child::after {
+  [data-item-id*="avatar"] button>div:first-child::after {
     content: '🖼️';
   }
 
-  [data-item-id*="badge"] button > div:first-child::after {
+  [data-item-id*="badge"] button>div:first-child::after {
     content: '🏷️';
   }
 
-  [data-item-id*="breadcrumb"] button > div:first-child::after {
+  [data-item-id*="breadcrumb"] button>div:first-child::after {
     content: '🍞';
   }
 
-  [data-item-id*="button"] button > div:first-child::after {
+  [data-item-id*="button"] button>div:first-child::after {
     content: '🔘';
   }
 
-  [data-item-id*="card"] button > div:first-child::after {
+  [data-item-id*="card"] button>div:first-child::after {
     content: '🃏';
   }
 
-  [data-item-id*="checkbox"] button > div:first-child::after {
+  [data-item-id*="checkbox"] button>div:first-child::after {
     content: '☑️';
   }
 
-  [data-item-id*="combobox"] button > div:first-child::after {
+  [data-item-id*="combobox"] button>div:first-child::after {
     content: '🔍';
   }
 
-  [data-item-id*="dialog"] button > div:first-child::after {
+  [data-item-id*="dialog"] button>div:first-child::after {
     content: '💬';
   }
 
-  [data-item-id*="input"] button > div:first-child::after {
+  [data-item-id*="input"] button>div:first-child::after {
     content: '📝';
   }
 
-  [data-item-id*="form"] button > div:first-child::after {
+  [data-item-id*="form"] button>div:first-child::after {
     content: '📋';
   }
 
-  [data-item-id*="hover-card"] button > div:first-child::after {
+  [data-item-id*="hover-card"] button>div:first-child::after {
     content: '🃏';
   }
 
-  [data-item-id*="kbd"] button > div:first-child::after {
+  [data-item-id*="kbd"] button>div:first-child::after {
     content: '⌨️';
   }
 
-  [data-item-id*="menubar"] button > div:first-child::after,
-  [data-item-id*="menu"] button > div:first-child::after {
+  [data-item-id*="menubar"] button>div:first-child::after,
+  [data-item-id*="menu"] button>div:first-child::after {
     content: '🍔';
   }
 
-  [data-item-id*="navigation"] button > div:first-child::after {
+  [data-item-id*="navigation"] button>div:first-child::after {
     content: '🧭';
   }
 
-  [data-item-id*="pagination"] button > div:first-child::after {
+  [data-item-id*="pagination"] button>div:first-child::after {
     content: '⬅️';
   }
 
-  [data-item-id*="popover"] button > div:first-child::after {
+  [data-item-id*="popover"] button>div:first-child::after {
     content: '🎯';
   }
 
-  [data-item-id*="progress"] button > div:first-child::after {
+  [data-item-id*="progress"] button>div:first-child::after {
     content: '🔄';
   }
 
-  [data-item-id*="radiogroup"] button > div:first-child::after,
-  [data-item-id*="radio-group"] button > div:first-child::after {
+  [data-item-id*="radiogroup"] button>div:first-child::after,
+  [data-item-id*="radio-group"] button>div:first-child::after {
     content: '🔘';
   }
 
-  [data-item-id*="scrollarea"] button > div:first-child::after,
-  [data-item-id*="scroll-area"] button > div:first-child::after {
+  [data-item-id*="scrollarea"] button>div:first-child::after,
+  [data-item-id*="scroll-area"] button>div:first-child::after {
     content: '📜';
   }
 
-  [data-item-id*="select"] button > div:first-child::after {
+  [data-item-id*="select"] button>div:first-child::after {
     content: '🔽';
   }
 
-  [data-item-id*="separator"] button > div:first-child::after {
+  [data-item-id*="separator"] button>div:first-child::after {
     content: '🔲';
   }
 
-  [data-item-id*="sidebar"] button > div:first-child::after {
+  [data-item-id*="sidebar"] button>div:first-child::after {
     content: '📱';
   }
 
-  [data-item-id*="skeleton"] button > div:first-child::after {
+  [data-item-id*="skeleton"] button>div:first-child::after {
     content: '🎭';
   }
 
-  [data-item-id*="slider"] button > div:first-child::after {
+  [data-item-id*="slider"] button>div:first-child::after {
     content: '🎚️';
   }
 
-  [data-item-id*="spinner"] button > div:first-child::after {
+  [data-item-id*="spinner"] button>div:first-child::after {
     content: '⏳';
   }
 
-  [data-item-id*="switch"] button > div:first-child::after {
+  [data-item-id*="switch"] button>div:first-child::after {
     content: '🔄';
   }
 
-  [data-item-id*="table"] button > div:first-child::after {
+  [data-item-id*="table"] button>div:first-child::after {
     content: '📊';
   }
 
-  [data-item-id*="datatable"] button > div:first-child::after,
-  [data-item-id*="data-table"] button > div:first-child::after {
+  [data-item-id*="datatable"] button>div:first-child::after,
+  [data-item-id*="data-table"] button>div:first-child::after {
     content: '📊';
   }
 
-  [data-item-id*="tabs"] button > div:first-child::after {
+  [data-item-id*="tabs"] button>div:first-child::after {
     content: '📑';
   }
 
-  [data-item-id*="textarea"] button > div:first-child::after {
+  [data-item-id*="textarea"] button>div:first-child::after {
     content: '📄';
   }
 
-  [data-item-id*="toast"] button > div:first-child::after {
+  [data-item-id*="toast"] button>div:first-child::after {
     content: '⚠️';
   }
 
-  [data-item-id*="toggle"] button > div:first-child::after {
+  [data-item-id*="toggle"] button>div:first-child::after {
     content: '🔘';
   }
 
-  [data-item-id*="tooltip"] button > div:first-child::after {
+  [data-item-id*="tooltip"] button>div:first-child::after {
     content: 'ℹ️';
   }
 
-  [data-item-id*="calendar"] button > div:first-child::after {
+  [data-item-id*="calendar"] button>div:first-child::after {
     content: '📅';
   }
 
-  [data-item-id*="datepicker"] button > div:first-child::after,
-  [data-item-id*="date-picker"] button > div:first-child::after {
+  [data-item-id*="datepicker"] button>div:first-child::after,
+  [data-item-id*="date-picker"] button>div:first-child::after {
     content: '📅';
   }
 
-  [data-item-id*="multistep"] button > div:first-child::after,
-  [data-item-id*="multi-step"] button > div:first-child::after {
+  [data-item-id*="multistep"] button>div:first-child::after,
+  [data-item-id*="multi-step"] button>div:first-child::after {
     content: '🪜';
   }
 
-  [data-item-id*="sheet"] button > div:first-child::after {
+  [data-item-id*="sheet"] button>div:first-child::after {
     content: '🪟';
   }
 
-  [data-item-id*="drawer"] button > div:first-child::after {
+  [data-item-id*="drawer"] button>div:first-child::after {
     content: '🎪';
   }
 
-  [data-item-id*="collapsible"] button > div:first-child::after {
+  [data-item-id*="collapsible"] button>div:first-child::after {
     content: '📂';
   }
 
-  [data-item-id*="command"] button > div:first-child::after {
+  [data-item-id*="command"] button>div:first-child::after {
     content: '⌘';
   }
 
-  [data-item-id*="context-menu"] button > div:first-child::after {
+  [data-item-id*="context-menu"] button>div:first-child::after {
     content: '📋';
   }
 
-  [data-item-id*="dropdown"] button > div:first-child::after {
+  [data-item-id*="dropdown"] button>div:first-child::after {
     content: '🔽';
   }
 
-  [data-item-id*="label"] button > div:first-child::after {
+  [data-item-id*="label"] button>div:first-child::after {
     content: '🏷️';
   }
 
-  [data-item-id*="fab"] button > div:first-child::after {
+  [data-item-id*="fab"] button>div:first-child::after {
     content: '🎯';
   }
 
-  [data-item-id*="signature"] button > div:first-child::after {
+  [data-item-id*="signature"] button>div:first-child::after {
     content: '✍️';
   }
 
-  [data-item-id*="confetti"] button > div:first-child::after {
+  [data-item-id*="confetti"] button>div:first-child::after {
     content: '🎉';
   }
 
-  [data-item-id*="color-picker"] button > div:first-child::after,
-  [data-item-id*="colorpicker"] button > div:first-child::after {
+  [data-item-id*="color-picker"] button>div:first-child::after,
+  [data-item-id*="colorpicker"] button>div:first-child::after {
     content: '🎨';
   }
 
-  [data-item-id*="phone"] button > div:first-child::after {
+  [data-item-id*="phone"] button>div:first-child::after {
     content: '📞';
   }
 
-  [data-item-id*="multistep"] button > div:first-child::after,
-  [data-item-id*="multi-step"] button > div:first-child::after {
+  [data-item-id*="multistep"] button>div:first-child::after,
+  [data-item-id*="multi-step"] button>div:first-child::after {
     content: '🪜';
   }
 
-  [data-item-id*="inline-edit"] button > div:first-child::after,
-  [data-item-id*="inlineedit"] button > div:first-child::after {
+  [data-item-id*="inline-edit"] button>div:first-child::after,
+  [data-item-id*="inlineedit"] button>div:first-child::after {
     content: '✏️';
   }
 
-  [data-item-id*="file-tree"] button > div:first-child::after,
-  [data-item-id*="filetree"] button > div:first-child::after {
+  [data-item-id*="file-tree"] button>div:first-child::after,
+  [data-item-id*="filetree"] button>div:first-child::after {
     content: '🌳';
   }
 
@@ -339,6 +359,24 @@
   [data-theme="dark"] .sb-show-main {
     background-color: var(--background) !important;
     color: var(--foreground) !important;
+  }
+
+  .sb-bar[data-test-id="sb-preview-toolbar"] {
+    background-color: var(--background) !important;
+  }
+
+    [data-testid="tooltip"]{
+    background-color: var(--background) !important;
+    box-shadow:var(--shadow-default-lg) !important;
+  }
+     [data-testid="tooltip"] button span{
+    color: var(--foreground) !important;
+  }
+      [data-testid="tooltip"] a span{
+    color: var(--foreground) !important;
+  }
+     [data-theme="dark"] [data-testid="tooltip"] button span code{
+    background-color: var(--background) !important;
   }
 
   [data-theme="highContrastDark"] body,
@@ -789,48 +827,48 @@
   window.sbTheme = window.sbTheme || {};
 </script>
 <script>
-  window.sbTheme.applyToManager = function(t, s) {
+  window.sbTheme.applyToManager = function (t, s) {
     document.documentElement.setAttribute('data-theme', t);
     if (s) document.documentElement.style.fontSize = s + 'px';
   };
 </script>
 <script>
-  window.sbTheme.toggleManager = function(t) {
+  window.sbTheme.toggleManager = function (t) {
     document.documentElement.classList.toggle('dark', t === 'dark' || t === 'highContrastDark');
   };
 </script>
 <script>
   var origApply = window.sbTheme.applyToManager;
-  window.sbTheme.applyToManager = function(t, s) { origApply(t, s); window.sbTheme.toggleManager(t); };
+  window.sbTheme.applyToManager = function (t, s) { origApply(t, s); window.sbTheme.toggleManager(t); };
 </script>
 <script>
-  window.sbTheme.applyToPreview = function(t, s) {
+  window.sbTheme.applyToPreview = function (t, s) {
     var i = document.querySelector('#storybook-preview-iframe');
-    if (!i || !i.contentDocument) return; try { i.contentDocument.documentElement.setAttribute('data-theme', t); } catch (e) {}
+    if (!i || !i.contentDocument) return; try { i.contentDocument.documentElement.setAttribute('data-theme', t); } catch (e) { }
   };
 </script>
 <script>
-  window.sbTheme.setPreviewSize = function(i, s) {
-    if (s) try { i.contentDocument.documentElement.style.fontSize = s + 'px'; } catch (e) {}
+  window.sbTheme.setPreviewSize = function (i, s) {
+    if (s) try { i.contentDocument.documentElement.style.fontSize = s + 'px'; } catch (e) { }
   };
 </script>
 <script>
-  window.sbTheme.togglePreview = function(i, t) {
-    try { i.contentDocument.documentElement.classList.toggle('dark', t === 'dark' || t === 'highContrastDark'); } catch (e) {}
+  window.sbTheme.togglePreview = function (i, t) {
+    try { i.contentDocument.documentElement.classList.toggle('dark', t === 'dark' || t === 'highContrastDark'); } catch (e) { }
   };
 </script>
 <script>
   var origPreview = window.sbTheme.applyToPreview;
-  window.sbTheme.applyToPreview = function(t, s) { origPreview(t, s); var i = document.querySelector('#storybook-preview-iframe'); if (i) { window.sbTheme.setPreviewSize(i, s); window.sbTheme.togglePreview(i, t); } };
+  window.sbTheme.applyToPreview = function (t, s) { origPreview(t, s); var i = document.querySelector('#storybook-preview-iframe'); if (i) { window.sbTheme.setPreviewSize(i, s); window.sbTheme.togglePreview(i, t); } };
 </script>
 <script>
-  window.addEventListener('message', function(e) {
+  window.addEventListener('message', function (e) {
     if (e.data && e.data.type === 'STORYBOOK_THEME_CHANGE') { window.sbTheme.applyToManager(e.data.theme, e.data.textSize); window.sbTheme.applyToPreview(e.data.theme, e.data.textSize); }
   });
 </script>
 <script>
-  setInterval(function() {
+  setInterval(function () {
     var c = window.__STORYBOOK_ADDONS_CHANNEL__; if (!c) return;
-    c.on('globalsUpdated', function(d) { if (d.globals && d.globals.theme) { var ts = d.globals.textSize || '16'; window.sbTheme.applyToManager(d.globals.theme, ts); window.sbTheme.applyToPreview(d.globals.theme, ts); } });
+    c.on('globalsUpdated', function (d) { if (d.globals && d.globals.theme) { var ts = d.globals.textSize || '16'; window.sbTheme.applyToManager(d.globals.theme, ts); window.sbTheme.applyToPreview(d.globals.theme, ts); } });
   }, 100);
 </script>

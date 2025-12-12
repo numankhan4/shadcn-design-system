@@ -5,7 +5,7 @@
 -->
 <script>
   if (typeof window !== 'undefined' && !window.require) {
-    window.require = function(m) { console.warn('require:', m); return {}; };
+    window.require = function (m) { console.warn('require:', m); return {}; };
   }
 </script>
 <script>
@@ -63,6 +63,23 @@
   [data-theme="dark"] #storybook-docs {
     background-color: var(--background) !important;
     color: var(--foreground) !important;
+  }
+  [data-testid="tooltip"]{
+    background-color: var(--background) !important;
+    box-shadow:var(--shadow-default-sm) !important;
+  }
+  
+  .sb-bar[data-test-id="sb-preview-toolbar"] {
+    background-color: var(--background) !important;
+  }
+     [data-testid="tooltip"] button span{
+    color: var(--foreground) !important;
+  }
+       [data-testid="tooltip"] a span{
+    color: var(--foreground) !important;
+  }
+      [data-theme="dark"] [data-testid="tooltip"] button span code{
+    background-color: var(--background) !important;
   }
 
   [data-theme="highContrastDark"] body,
@@ -233,40 +250,40 @@
 </style>
 
 <script>
-  window.pvTheme = function(t, s) {
+  window.pvTheme = function (t, s) {
     document.documentElement.setAttribute('data-theme', t);
     if (s) document.documentElement.style.fontSize = s + 'px';
   };
 </script>
 <script>
-  window.pvTheme.toggle = function(t) {
+  window.pvTheme.toggle = function (t) {
     var isDark = t === 'dark' || t === 'highContrastDark';
     document.documentElement.classList.toggle('dark', isDark);
   };
 </script>
 <script>
-  window.pvTheme.notify = function(t, s) {
-    try { window.parent.postMessage({type: 'STORYBOOK_THEME_CHANGE', theme: t, textSize: s || '16'}, '*'); }
-    catch (e) {}
+  window.pvTheme.notify = function (t, s) {
+    try { window.parent.postMessage({ type: 'STORYBOOK_THEME_CHANGE', theme: t, textSize: s || '16' }, '*'); }
+    catch (e) { }
   };
 </script>
 <script>
   var origPvTheme = window.pvTheme;
-  window.pvTheme = function(t, s) { origPvTheme(t, s); window.pvTheme.toggle(t); window.pvTheme.notify(t, s); };
+  window.pvTheme = function (t, s) { origPvTheme(t, s); window.pvTheme.toggle(t); window.pvTheme.notify(t, s); };
 </script>
 <script>
-  (function() {
+  (function () {
     var c = window.__STORYBOOK_ADDONS_CHANNEL__; if (!c) return;
-    c.on('globalsUpdated', function(d) { if (d.globals && d.globals.theme) window.pvTheme(d.globals.theme, d.globals.textSize); });
+    c.on('globalsUpdated', function (d) { if (d.globals && d.globals.theme) window.pvTheme(d.globals.theme, d.globals.textSize); });
   })();
 </script>
 <script>
-  (function() {
+  (function () {
     var c = window.__STORYBOOK_ADDONS_CHANNEL__; if (c) c.emit('getGlobals');
   })();
 </script>
 <script>
-  window.addEventListener('message', function(e) {
+  window.addEventListener('message', function (e) {
     if (e.data && e.data.type === 'STORYBOOK_THEME_APPLY') window.pvTheme(e.data.theme, e.data.textSize);
   });
 </script>
