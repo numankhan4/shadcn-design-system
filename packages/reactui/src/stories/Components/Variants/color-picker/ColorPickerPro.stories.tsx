@@ -14,14 +14,14 @@ import {
   ColorPickerAlpha,
   ColorPickerOutput,
   ColorPickerFormat,
-} from "../../../components/custom/color-picker";
+} from "../../../../components/variants/color-picker";
 import {
   ColorPickerForSmall,
   ColorPickerPopover,
-} from "../../../components/custom/color-picker/color-picker";
+} from "../../../../components/variants/color-picker/color-picker";
 
 const meta: Meta = {
-  title: "Components/Custom/Color Picker",
+  title: "Variants/Color Picker",
   component: ColorPicker,
   tags: ["autodocs"],
   parameters: {

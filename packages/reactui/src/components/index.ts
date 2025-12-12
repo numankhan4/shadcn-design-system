@@ -85,3 +85,6 @@ export * from './custom';
 
 // Theme Customizer
 export { default as ThemeCustomizer } from './customizer';
+
+export * from "./variants/color-picker";
+export * from "./variants/color-picker/color-picker-field";

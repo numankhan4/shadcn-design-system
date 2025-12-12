@@ -15,15 +15,15 @@ import {
   useRef,
   useState,
 } from 'react';
-import { Button } from '../../../components/ui/Button';
-import { Input } from '../../../components/ui/Input';
+import { Button } from '../../ui/Button';
+import { Input } from '../../ui/Input';
 import {
   Select, 
   SelectContent, 
   SelectItem, 
   SelectTrigger, 
   SelectValue, 
-} from '../../../components/ui/select';
+} from '../../ui/select';
 import { cn } from '../../../utils/cn';
 
 // Utility functions for color conversion
