@@ -86,6 +86,8 @@ html {
    Docs Wrapper & Layout
    ============================================ */
 
+
+
 .sbdocs-wrapper .sbdocs-content{
   padding: var(--docs-padding) !important;
   max-width: var(--docs-max-width) !important;
@@ -99,6 +101,10 @@ html {
 .sbdocs-preview .sb-bar{
   box-shadow: none !important;
   border-bottom: 1px solid var(--border) !important;
+}
+.sbdocs-preview .sb-bar button{
+
+  color: var(--foreground) !important;
 }
 .innerZoomElementWrapper .sb-story{
   padding: 0 !important;
@@ -561,13 +567,16 @@ div[class*="css-"][class*="khkg"] {
    ============================================ */
 
 /* All text elements in dark mode */
-[data-theme="dark"] .sbdocs *,
+/* [data-theme="dark"] .sbdocs *, */
 [data-theme="dark"] .sbdocs h1,
 [data-theme="dark"] .sbdocs h2,
 [data-theme="dark"] .sbdocs h3,
 [data-theme="dark"] .sbdocs h4,
 [data-theme="dark"] .sbdocs h5,
 [data-theme="dark"] .sbdocs h6,
+[data-theme="dark"] .sbdocs p,
+[data-theme="dark"] .sbdocs ul,
+[data-theme="dark"] .sbdocs li,
 [data-theme="dark"] .sbdocs-h1,
 [data-theme="dark"] .sbdocs-h2,
 [data-theme="dark"] .sbdocs-h3,
