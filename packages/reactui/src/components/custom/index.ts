@@ -21,7 +21,6 @@ export type {
     MultiStepContentProps
 } from "./multi-step/multi-step-panel";
 
-export {Rating, RatingItem} from "./rating/rating";
 export {MultiStepFooter} from "./multi-step/multi-step-footer";
 export type {MultiStepFooterProps} from "./multi-step/multi-step-footer";
 
