@@ -149,7 +149,7 @@ export const WithCustomColorAndSpacing: Story = {
       <ToggleGroupItem
         value="star"
         aria-label="Toggle star"
-        className="data-[state=on]:bg-transparent data-[state=on]:*:[svg]:fill-yellow-500 data-[state=on]:*:[svg]:stroke-yellow-500"
+        className="data-[state=on]:bg-transparent data-[state=on]:*:[svg]:fill-yellow-500 data-[state=on]:*:[svg]:stroke-yellow-500 hover:bg-accent"
       >
         <Star className="mr-2 h-4 w-4" />
         Star
@@ -157,7 +157,7 @@ export const WithCustomColorAndSpacing: Story = {
       <ToggleGroupItem
         value="heart"
         aria-label="Toggle heart"
-        className="data-[state=on]:bg-transparent data-[state=on]:*:[svg]:fill-red-500 data-[state=on]:*:[svg]:stroke-red-500"
+        className="data-[state=on]:bg-transparent data-[state=on]:*:[svg]:fill-red-500 data-[state=on]:*:[svg]:stroke-red-500 hover:bg-accent"
       >
         <Heart className="mr-2 h-4 w-4" />
         Heart
@@ -165,7 +165,7 @@ export const WithCustomColorAndSpacing: Story = {
       <ToggleGroupItem
         value="bookmark"
         aria-label="Toggle bookmark"
-        className="data-[state=on]:bg-transparent data-[state=on]:*:[svg]:fill-blue-500 data-[state=on]:*:[svg]:stroke-blue-500"
+        className="data-[state=on]:bg-transparent data-[state=on]:*:[svg]:fill-blue-500 data-[state=on]:*:[svg]:stroke-blue-500 hover:bg-accent"
       >
         <Bookmark className="mr-2 h-4 w-4" />
         Bookmark
