@@ -137,15 +137,8 @@ import {
   SignatureTabs,
   ConfettiButton,
   Tree,
-  ColorPicker,
   Folder,
   File,
-  ColorPickerSelection,
-  ColorPickerEyeDropper,
-  ColorPickerHue,
-  ColorPickerAlpha,
-  ColorPickerOutput,
-  ColorPickerFormat,
   FABRoot,
   FABTrigger,
   FABMenu,
@@ -2461,42 +2454,6 @@ const componentData: ComponentInfo[] = [
           }
         },
         children: 'Emoji Party 🎊'
-      }
-    ]
-  },
-  {
-    name: 'ColorPicker',
-    category: 'Input',
-    description: 'Advanced color picker with multiple formats, eye dropper, and C4 design system integration',
-    component: ColorPicker,
-    examples: [
-      {
-        name: 'Default',
-        props: {
-          defaultValue: '#522424',
-          className: 'w-full rounded-md border bg-background p-4 shadow-sm',
-          showAlpha: false,
-          showCopyButton: false,
-          showInput: false,
-          showFormatSwitch: false,
-          showEyeDropper: false
-        },
-        children: (
-          <>
-            <ColorPickerSelection className="aspect-square w-full overflow-hidden rounded-md border" />
-            <div className="flex items-center gap-4">
-              <ColorPickerEyeDropper />
-              <div className="grid w-full gap-1">
-                <ColorPickerHue />
-                <ColorPickerAlpha />
-              </div>
-            </div>
-            <div className="flex items-center gap-2">
-              <ColorPickerOutput />
-              <ColorPickerFormat />
-            </div>
-          </>
-        )
       }
     ]
   },

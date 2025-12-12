@@ -20,7 +20,8 @@
   },
   "include": [
     "src/**/*",
-    "scripts/**/*"
+    "scripts/**/*",
+    "src/types/react.d.ts"
   ],
   "exclude": [
     "node_modules",
