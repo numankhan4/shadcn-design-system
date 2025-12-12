@@ -133,11 +133,11 @@ export const FABItem = React.forwardRef<HTMLButtonElement, FABItemProps>(
       "relative inline-flex items-center justify-center",
       "font-medium shadow-default-sm!",
       "transition-all duration-200 active:scale-95",
-      "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+      "focus-visible:outline-none focus-visible:shadow-ring",
       "disabled:pointer-events-none disabled:opacity-50",
       sizeClasses[size],
       shapeClasses[shape],
-      variant ? variantClasses[variant] : "bg-background dark:bg-background hover:bg-accent dark:hover:bg-accent border border-border dark:border-border text-primary-alt  shadow-default-sm!",
+      variant ? variantClasses[variant] : "bg-background dark:bg-background hover:bg-accent dark:hover:bg-accent border border-border dark:border-border text-primary-alt hover:text-primary-alt  shadow-default-sm!",
       className
     )
 
