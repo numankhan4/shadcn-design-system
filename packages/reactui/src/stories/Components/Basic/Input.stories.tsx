@@ -958,15 +958,43 @@ export const FileInputWithBrowseButton: Story = {
             <div className="relative">
               <Input
                 type="text"
-                value={fileName2}
+                value={fileName1}
                 placeholder="Select File"
                 readOnly
                 className="h-7 px-3 py-1.5 text-sm pr-28 cursor-pointer"
-                onClick={() => fileInputRef2.current?.click()}
+                onClick={() => fileInputRef1.current?.click()}
               />
               <Button
                 type="button"
                 className="absolute right-1 top-1/2 -translate-y-1/2 px-2 text-xs font-medium rounded-md py-1.5 h-5"
+                onClick={() => fileInputRef1.current?.click()}
+                variant="secondary"
+              >
+                Browse File
+              </Button>
+              <Input
+                ref={fileInputRef1}
+                type="file"
+                className="hidden"
+                onChange={(e) => handleFileChange(e, setFileName1)}
+              />
+            </div>
+          </div>
+
+          <div className="space-y-2">
+            <Label className="text-sm">Medium (MD)</Label>
+            <div className="relative">
+              <Input
+                type="text"
+                value={fileName2}
+                placeholder="Select File"
+                readOnly
+                className="pr-32 cursor-pointer py-1 h-8"
+                onClick={() => fileInputRef2.current?.click()}
+              />
+              <Button
+                type="button"
+                className="absolute right-1 top-1/2 -translate-y-1/2 text-xs font-medium rounded-md py-1.5 px-2 h-6"
                 onClick={() => fileInputRef2.current?.click()}
                 variant="secondary"
               >
@@ -982,43 +1010,15 @@ export const FileInputWithBrowseButton: Story = {
           </div>
 
           <div className="space-y-2">
-            <Label className="text-sm">Medium (MD)</Label>
+            <Label className="text-sm">Large (LG)</Label>
             <div className="relative">
               <Input
                 type="text"
                 value={fileName3}
                 placeholder="Select File"
                 readOnly
-                className="pr-32 cursor-pointer py-1 h-8"
-                onClick={() => fileInputRef3.current?.click()}
-              />
-              <Button
-                type="button"
-                className="absolute right-1 top-1/2 -translate-y-1/2 text-xs font-medium rounded-md py-1.5 px-2 h-6"
-                onClick={() => fileInputRef3.current?.click()}
-                variant="secondary"
-              >
-                Browse File
-              </Button>
-              <Input
-                ref={fileInputRef3}
-                type="file"
-                className="hidden"
-                onChange={(e) => handleFileChange(e, setFileName3)}
-              />
-            </div>
-          </div>
-
-          <div className="space-y-2">
-            <Label className="text-sm">Large (LG)</Label>
-            <div className="relative">
-              <Input
-                type="text"
-                value={fileName4}
-                placeholder="Select File"
-                readOnly
                 className="h-9 px-4 py-1 text-base pr-32 cursor-pointer"
-                onClick={() => fileInputRef4.current?.click()}
+                onClick={() => fileInputRef3.current?.click()}
               />
               <Button
                 type="button"
@@ -1029,10 +1029,10 @@ export const FileInputWithBrowseButton: Story = {
                 Browse File
               </Button>
               <Input
-                ref={fileInputRef4}
+                ref={fileInputRef3}
                 type="file"
                 className="hidden"
-                onChange={(e) => handleFileChange(e, setFileName4)}
+                onChange={(e) => handleFileChange(e, setFileName3)}
               />
             </div>
           </div>
@@ -1051,7 +1051,7 @@ export const FileInputWithBrowseButton: Story = {
               <Button
                 type="button"
                 className="absolute right-1 top-1/2 -translate-y-1/2 text-xs font-medium rounded-md py-1.5 px-2 h-8"
-                onClick={() => fileInputRef3.current?.click()}
+                onClick={() => fileInputRef4.current?.click()}
                 variant="secondary"
               >
                 Browse File
@@ -1069,27 +1069,27 @@ export const FileInputWithBrowseButton: Story = {
             <div className="relative">
               <Input
                 type="text"
-                value={fileName3}
+                value={fileName5}
                 placeholder="Select File"
                 readOnly
                 className="pr-32 cursor-pointer py-1 h-8"
-                onClick={() => fileInputRef3.current?.click()}
+                onClick={() => fileInputRef5.current?.click()}
                 disabled
               />
               <Button
                 type="button"
                 className="absolute right-1 top-1/2 -translate-y-1/2 text-xs font-medium rounded-md py-1.5 px-2 h-6"
-                onClick={() => fileInputRef3.current?.click()}
+                onClick={() => fileInputRef5.current?.click()}
                 variant="secondary"
                 disabled
               >
                 Browse File
               </Button>
               <Input
-                ref={fileInputRef3}
+                ref={fileInputRef5}
                 type="file"
                 className="hidden"
-                onChange={(e) => handleFileChange(e, setFileName3)}
+                onChange={(e) => handleFileChange(e, setFileName5)}
               />
             </div>
           </div>
