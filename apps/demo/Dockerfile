@@ -119,6 +119,6 @@ COPY --from=demo-builder /u/c4-design-system/packages/component-variants ./packa
 # Install ONLY production deps for demo app
 RUN pnpm install --filter demo --prod --no-frozen-lockfile
 
-EXPOSE 3000
+EXPOSE 3500
 
-CMD ["pnpm", "--filter", "demo", "run", "start", "-p", "3000", "-H", "0.0.0.0"]
+CMD ["pnpm", "--filter", "demo", "run", "start", "-p", "3500", "-H", "0.0.0.0"]
