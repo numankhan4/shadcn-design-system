@@ -631,3 +631,153 @@ export default function CustomStyling() {
   },
 }
 
+/**
+ * With tabs - Complete signature component with tabs (Draw/Upload modes)
+ */
+export const WithTabs: Story = {
+  render: () => {
+    return (
+      <div className="">
+        <SignatureRoot defaultMode="draw">
+          <SignatureTabs />
+          <SignatureCanvas />
+          <SignatureUpload />
+          <SignatureToolbar />
+        </SignatureRoot>
+      </div>
+    )
+  },
+  parameters: {
+    docs: {
+      description: {
+        story: 'Complete signature component with tabs for switching between Draw and Upload modes.',
+      },
+    },
+  },
+}
+
+/**
+ * Restricted upload - Upload only with file type restrictions
+ */
+export const RestrictedUpload: Story = {
+  render: () => {
+    return (
+      <div className="">
+        <SignatureRoot defaultMode="upload">
+          <SignatureUpload 
+            acceptedFormats={["image/png", "image/jpeg"]}
+            maxFileSize={2 * 1024 * 1024}
+            dropzoneText="Upload PNG or JPEG only (max 2MB)"
+          />
+          <SignatureToolbar />
+        </SignatureRoot>
+      </div>
+    )
+  },
+  parameters: {
+    docs: {
+      description: {
+        story: 'Upload mode with file type and size restrictions.',
+      },
+    },
+  },
+}
+
+/**
+ * Customizable toolbar - Signature component with customizable toolbar options
+ */
+export const CustomizableToolbar: Story = {
+  render: () => {
+    return (
+      <div className="">
+        <SignatureRoot defaultMode="draw" defaultStrokeColor="#3B82F6" defaultStrokeWidth={3}>
+          <SignatureTabs />
+          <SignatureCanvas />
+          <SignatureUpload />
+          <SignatureToolbar 
+            colors={["#000000", "#3B82F6", "#EF4444", "#10B981"]}
+            strokeWidths={[2, 4, 6, 8]}
+            containerClassName="bg-blue-50 dark:bg-blue-950/20"
+          />
+        </SignatureRoot>
+      </div>
+    )
+  },
+  parameters: {
+    docs: {
+      description: {
+        story: 'Signature component with customizable toolbar options (colors and stroke widths).',
+      },
+    },
+  },
+}
+
+/**
+ * Interactive Playground - Full featured interactive example
+ */
+export const Playground: Story = {
+  render: () => {
+    const [strokeColor, setStrokeColor] = React.useState("#000000")
+    const [strokeWidth, setStrokeWidth] = React.useState(3)
+    const [defaultMode, setDefaultMode] = React.useState<"draw" | "upload">("draw")
+
+    return (
+      <div className="space-y-4">
+        <div className="p-4 bg-gray-50 dark:bg-gray-900 rounded-lg space-y-4">
+          <div className="space-y-2">
+            <label className="block text-sm font-medium">Stroke Color</label>
+            <input
+              type="color"
+              value={strokeColor}
+              onChange={(e) => setStrokeColor(e.target.value)}
+              className="w-16 h-10 rounded border"
+            />
+          </div>
+
+          <div className="space-y-2">
+            <label className="block text-sm font-medium">Stroke Width: {strokeWidth}</label>
+            <input
+              type="range"
+              min="1"
+              max="10"
+              value={strokeWidth}
+              onChange={(e) => setStrokeWidth(Number(e.target.value))}
+              className="w-full"
+            />
+          </div>
+
+          <div className="space-y-2">
+            <label className="block text-sm font-medium">Default Mode</label>
+            <select
+              value={defaultMode}
+              onChange={(e) => setDefaultMode(e.target.value as "draw" | "upload")}
+              className="w-full px-3 py-2 border rounded-md"
+            >
+              <option value="draw">Draw</option>
+              <option value="upload">Upload</option>
+            </select>
+          </div>
+        </div>
+
+        <SignatureRoot 
+          defaultMode={defaultMode}
+          defaultStrokeColor={strokeColor}
+          defaultStrokeWidth={strokeWidth}
+        >
+          <SignatureTabs />
+          <SignatureCanvas />
+          <SignatureUpload />
+          <SignatureToolbar />
+        </SignatureRoot>
+      </div>
+    )
+  },
+  parameters: {
+    docs: {
+      description: {
+        story: 'Interactive playground to experiment with all signature component features.',
+      },
+    },
+  },
+}
+
