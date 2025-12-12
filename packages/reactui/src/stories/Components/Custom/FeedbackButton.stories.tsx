@@ -15,7 +15,7 @@ import {
     Angry,
 } from "@c4/shad-icons";
 import { cn } from "../../../utils/cn";
-import { Rating, RatingItem } from "../../../components/custom/rating/rating";
+import { RatingPro, RatingItemPro } from "../../../components/variants/rating/rating-pro";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
@@ -62,7 +62,7 @@ export const FeedbackWidgetOne: Story = {
                                 <Textarea onChange={(e) => setFeedback(e?.target?.value)} className="w-full h-32" placeholder="Your feedback..." />
                             </div>
                             <div className="flex justify-between border-muted/60 w-full items-center px-4 py-3 bg-muted/60">
-                                <Rating
+                                <RatingPro
                                     className="flex gap-5"
                                     value={rating ?? 0}
                                     editable
@@ -73,11 +73,11 @@ export const FeedbackWidgetOne: Story = {
                                     onChange={(value) => setRating(value)}
                                     isShapedItem
                                 >
-                                    <RatingItem shape={Angry} />
-                                    <RatingItem shape={Frown} />
-                                    <RatingItem shape={Meh} />
-                                    <RatingItem shape={Smile} />
-                                </Rating>
+                                    <RatingItemPro shape={Angry} />
+                                    <RatingItemPro shape={Frown} />
+                                    <RatingItemPro shape={Meh} />
+                                    <RatingItemPro shape={Smile} />
+                                </RatingPro>
                                 <Button size={"sm"} className="cursor-pointer" onClick={handleSubmit}>Send</Button>
                             </div>
 
@@ -92,7 +92,7 @@ export const FeedbackWidgetOne: Story = {
             source: {
                 code: `'use client'
 import React from "react";
-import { Button, Textarea, Rating, RatingItem } from "@c4/reactui";
+import { Button, Textarea, RatingPro, RatingItemPro } from "@c4/reactui";
 import {
     Popover,
     PopoverContent,
@@ -129,7 +129,7 @@ const FeedbackWidgetOne: React.FC = () => {
                             <Textarea onChange={(e) => setFeedback(e?.target?.value)} className="w-full h-32" placeholder="Your feedback..." />
                         </div>
                         <div className="flex justify-between border-muted/60 w-full items-center px-4 py-3 bg-muted/60">
-                            <Rating
+                            <RatingPro
                                 className="flex gap-5"
                                 value={rating ?? 0}
                                 editable
@@ -140,11 +140,11 @@ const FeedbackWidgetOne: React.FC = () => {
                                 onChange={(value) => setRating(value)}
                                 isShapedItem
                             >
-                                <RatingItem shape={Angry} />
-                                <RatingItem shape={Frown} />
-                                <RatingItem shape={Meh} />
-                                <RatingItem shape={Smile} />
-                            </Rating>
+                                <RatingItemPro shape={Angry} />
+                                <RatingItemPro shape={Frown} />
+                                <RatingItemPro shape={Meh} />
+                                <RatingItemPro shape={Smile} />
+                            </RatingPro>
                             <Button size={"sm"} className="cursor-pointer" onClick={handleSubmit}>Send</Button>
                         </div>
                     </div>
@@ -177,7 +177,7 @@ const FeedbackRating: React.FC<{
     selectedClassName,
     itemPadding
 }) => (
-        <Rating
+        <RatingPro
             label={label}
             className={className}
             value={value}
@@ -191,11 +191,11 @@ const FeedbackRating: React.FC<{
             selectedClassName={selectedClassName}
             itemPadding={itemPadding}
         >
-            <RatingItem shape={Angry} />
-            <RatingItem shape={Frown} />
-            <RatingItem shape={Meh} />
-            <RatingItem shape={Smile} />
-        </Rating>
+            <RatingItemPro shape={Angry} />
+            <RatingItemPro shape={Frown} />
+            <RatingItemPro shape={Meh} />
+            <RatingItemPro shape={Smile} />
+        </RatingPro>
     );
 
 export const FeedbackWidgetTwo: Story = {
@@ -291,7 +291,7 @@ export const FeedbackWidgetTwo: Story = {
             source: {
                 code: `'use client'
 import React from "react";
-import { Button, Textarea, Rating, RatingItem } from "@c4/reactui";
+import { Button, Textarea, RatingPro, RatingItemPro } from "@c4/reactui";
 import {
     Smile,
     Frown,
@@ -331,7 +331,7 @@ const FeedbackRating: React.FC<{
     selectedClassName,
     itemPadding
 }) => (
-    <Rating
+    <RatingPro
         label={label}
         className={className}
         value={value}
@@ -345,11 +345,11 @@ const FeedbackRating: React.FC<{
         selectedClassName={selectedClassName}
         itemPadding={itemPadding}
     >
-        <RatingItem shape={Angry} />
-        <RatingItem shape={Frown} />
-        <RatingItem shape={Meh} />
-        <RatingItem shape={Smile} />
-    </Rating>
+        <RatingItemPro shape={Angry} />
+        <RatingItemPro shape={Frown} />
+        <RatingItemPro shape={Meh} />
+        <RatingItemPro shape={Smile} />
+    </RatingPro>
 );
 
 const FeedbackWidgetTwo: React.FC = () => {
@@ -541,7 +541,7 @@ export const FeedbackWithReactHookForm: Story = {
                                     {/* Footer */}
                                     <div className="flex justify-between w-full items-center border-t px-4 py-3 bg-muted/60">
                                         <div className="space-y-2">
-                                            <Rating
+                                            <RatingPro
                                                 className="flex gap-4 justify-center"
                                                 value={ratingValue}
                                                 editable
@@ -551,11 +551,11 @@ export const FeedbackWithReactHookForm: Story = {
                                                 isShapedItem
                                                 onChange={(value) => setValue("rating", value, { shouldValidate: true })}
                                             >
-                                                <RatingItem shape={Angry} />
-                                                <RatingItem shape={Frown} />
-                                                <RatingItem shape={Meh} />
-                                                <RatingItem shape={Smile} />
-                                            </Rating>
+                                                <RatingItemPro shape={Angry} />
+                                                <RatingItemPro shape={Frown} />
+                                                <RatingItemPro shape={Meh} />
+                                                <RatingItemPro shape={Smile} />
+                                            </RatingPro>
                                             {errors.rating && (
                                                 <p className="text-xs text-destructive text-center">
                                                     {errors.rating.message}
@@ -587,7 +587,7 @@ export const FeedbackWithReactHookForm: Story = {
             source: {
                 code: `'use client'
 import React from "react";
-import { Button, Textarea, Rating, RatingItem } from "@c4/reactui";
+import { Button, Textarea, RatingPro, RatingItemPro } from "@c4/reactui";
 import {
     Popover,
     PopoverContent,
@@ -700,7 +700,7 @@ const FeedbackWithReactHookForm: React.FC = () => {
                                 {/* Footer */}
                                 <div className="flex justify-between w-full items-center border-t px-4 py-3 bg-muted/60">
                                     <div className="space-y-2">
-                                        <Rating
+                                        <RatingPro
                                             className="flex gap-4 justify-center"
                                             value={ratingValue}
                                             editable
@@ -710,11 +710,11 @@ const FeedbackWithReactHookForm: React.FC = () => {
                                             isShapedItem
                                             onChange={(value) => setValue("rating", value, { shouldValidate: true })}
                                         >
-                                            <RatingItem shape={Angry} />
-                                            <RatingItem shape={Frown} />
-                                            <RatingItem shape={Meh} />
-                                            <RatingItem shape={Smile} />
-                                        </Rating>
+                                            <RatingItemPro shape={Angry} />
+                                            <RatingItemPro shape={Frown} />
+                                            <RatingItemPro shape={Meh} />
+                                            <RatingItemPro shape={Smile} />
+                                        </RatingPro>
                                         {errors.rating && (
                                             <p className="text-xs text-destructive text-center">
                                                 {errors.rating.message}
