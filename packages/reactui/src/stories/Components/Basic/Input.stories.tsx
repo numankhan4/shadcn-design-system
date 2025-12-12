@@ -27,17 +27,17 @@ import {
 
 interface InputPlaygroundProps {
   type:
-    | "text"
-    | "email"
-    | "password"
-    | "number"
-    | "tel"
-    | "url"
-    | "search"
-    | "date"
-    | "time"
-    | "file"
-    | "color";
+  | "text"
+  | "email"
+  | "password"
+  | "number"
+  | "tel"
+  | "url"
+  | "search"
+  | "date"
+  | "time"
+  | "file"
+  | "color";
   placeholder: string;
   disabled: boolean;
   required: boolean;
@@ -368,9 +368,9 @@ export const Sizes: Story = {
       <div className="space-y-4 px-4">
         <div className="space-y-2">
           <Label className="text-sm font-medium">Extra Small (xs)</Label>
-          <Input 
+          <Input
             className="h-7 px-2 py-1 text-xs"
-            placeholder="Extra small input..." 
+            placeholder="Extra small input..."
             aria-label="Extra small input"
           />
           <p className="text-xs text-muted-foreground">
@@ -380,9 +380,9 @@ export const Sizes: Story = {
 
         <div className="space-y-2">
           <Label className="text-sm font-medium">Small (sm)</Label>
-          <Input 
+          <Input
             className="h-8 px-3 py-1.5 text-sm"
-            placeholder="Small input..." 
+            placeholder="Small input..."
             aria-label="Small input"
           />
           <p className="text-xs text-muted-foreground">
@@ -392,8 +392,8 @@ export const Sizes: Story = {
 
         <div className="space-y-2">
           <Label className="text-sm font-medium">Medium (md) - Default</Label>
-          <Input 
-            placeholder="Medium input..." 
+          <Input
+            placeholder="Medium input..."
             aria-label="Medium input"
           />
           <p className="text-xs text-muted-foreground">
@@ -403,9 +403,9 @@ export const Sizes: Story = {
 
         <div className="space-y-2">
           <Label className="text-sm font-medium">Large (lg)</Label>
-          <Input 
+          <Input
             className="h-10 px-4 py-2 text-base"
-            placeholder="Large input..." 
+            placeholder="Large input..."
             aria-label="Large input"
           />
           <p className="text-xs text-muted-foreground">
@@ -1020,7 +1020,7 @@ export const FileInputWithBrowseButton: Story = {
                 className="h-9 px-4 py-1 text-base pr-32 cursor-pointer"
                 onClick={() => fileInputRef4.current?.click()}
               />
-               <Button
+              <Button
                 type="button"
                 className="absolute right-1 top-1/2 -translate-y-1/2 text-xs font-medium rounded-md py-1.5 px-2 h-7"
                 onClick={() => fileInputRef3.current?.click()}
@@ -1037,7 +1037,7 @@ export const FileInputWithBrowseButton: Story = {
             </div>
           </div>
 
-                    <div className="space-y-2">
+          <div className="space-y-2">
             <Label className="text-sm">Extra Large (XL)</Label>
             <div className="relative">
               <Input
@@ -1048,7 +1048,7 @@ export const FileInputWithBrowseButton: Story = {
                 className="h-10 px-4 py-1 text-base pr-32 cursor-pointer"
                 onClick={() => fileInputRef4.current?.click()}
               />
-               <Button
+              <Button
                 type="button"
                 className="absolute right-1 top-1/2 -translate-y-1/2 text-xs font-medium rounded-md py-1.5 px-2 h-8"
                 onClick={() => fileInputRef3.current?.click()}
@@ -1061,6 +1061,35 @@ export const FileInputWithBrowseButton: Story = {
                 type="file"
                 className="hidden"
                 onChange={(e) => handleFileChange(e, setFileName4)}
+              />
+            </div>
+          </div>
+           <div className="space-y-2">
+            <Label className="text-sm">Disabled</Label>
+            <div className="relative">
+              <Input
+                type="text"
+                value={fileName3}
+                placeholder="Select File"
+                readOnly
+                className="pr-32 cursor-pointer py-1 h-8"
+                onClick={() => fileInputRef3.current?.click()}
+                disabled
+              />
+              <Button
+                type="button"
+                className="absolute right-1 top-1/2 -translate-y-1/2 text-xs font-medium rounded-md py-1.5 px-2 h-6"
+                onClick={() => fileInputRef3.current?.click()}
+                variant="secondary"
+                disabled
+              >
+                Browse File
+              </Button>
+              <Input
+                ref={fileInputRef3}
+                type="file"
+                className="hidden"
+                onChange={(e) => handleFileChange(e, setFileName3)}
               />
             </div>
           </div>
@@ -1662,10 +1691,9 @@ export const InputPasswordStrengthDemoVariant: Story = {
               key={index}
               className={`
                 h-full flex-1 rounded-full transition-all duration-500 ease-out
-                ${
-                  index < strengthScore
-                    ? getColor(strengthScore)
-                    : "bg-[var(--border)]"
+                ${index < strengthScore
+                  ? getColor(strengthScore)
+                  : "bg-[var(--border)]"
                 }
               `}
             />
@@ -1706,11 +1734,10 @@ export const InputPasswordStrengthDemoVariant: Story = {
                 </svg>
               )}
               <span
-                className={`text-xs ${
-                  req.met
+                className={`text-xs ${req.met
                     ? "text-green-600 dark:text-green-400"
                     : "text-[var(--muted-foreground)]"
-                }`}
+                  }`}
               >
                 {req.text}
                 <span className="sr-only">
