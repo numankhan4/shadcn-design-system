@@ -1,8 +1,8 @@
 import React, { useEffect } from "react";
 import type {Meta, StoryObj} from "@storybook/react";
-import {Rating, RatingItem} from "../../../components/custom/rating/rating";
+import {RatingPro, RatingItemPro} from "../../../../components/variants/rating/rating-pro";
 import {Star, Annoyed, Frown, Heart, Laugh, Meh, Smile, Flame, Shell} from "@c4/shad-icons";
-import { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider } from "../../../components/ui/tooltip";
+import { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider } from "../../../../components/ui/tooltip";
 
 // Optional custom shape example (simple circle SVG)
 const Circle: React.FC<React.SVGProps<SVGSVGElement>> = (props) => (
@@ -12,9 +12,9 @@ const Circle: React.FC<React.SVGProps<SVGSVGElement>> = (props) => (
 	</svg>
 );
 
-const meta: Meta<typeof Rating> = {
-	title: "Components/Custom/Rating",
-	component: Rating,
+const meta: Meta<typeof RatingPro> = {
+	title: "Variants/Rating Pro",
+	component: RatingPro,
 	tags: ["autodocs"],
 	parameters: {
 		layout: "centered",
@@ -71,7 +71,7 @@ export const Playground: Story = {
 		}, [args.value]);
 		return (
 			<div className="space-y-4 w-[280px]">
-				<Rating
+				<RatingPro
 					{...args}
 					value={val}
 					onChange={(next) => setVal(next)}
@@ -95,13 +95,13 @@ export const Playground: Story = {
       source: {
         code: `'use client'
 import React from "react";
-import {Rating, RatingItem, Tooltip, TooltipTrigger, TooltipContent, TooltipProvider} from "@c4/reactui";
+import {RatingPro, RatingItemPro, Tooltip, TooltipTrigger, TooltipContent, TooltipProvider} from "@c4/reactui";
 const RatingExample: React.FC = () => {
 	const [val, setVal] = React.useState<number>(2.5);	
 	
 	return (
 		<div className="space-y-4 w-[280px]">
-			<Rating	
+			<RatingPro	
 				value={val}
 				editable
 				showValue
@@ -127,9 +127,9 @@ export const Sizes: Story = {
 	render: () => {
 		return (
 			<div className="flex flex-col gap-4">
-				<Rating value={3.2} size="sm" showValue label="Small" />
-				<Rating value={3.2} size="md" showValue label="Medium" />
-				<Rating value={3.2} size="lg" showValue label="Large" />
+				<RatingPro value={3.2} size="sm" showValue label="Small" />
+				<RatingPro value={3.2} size="md" showValue label="Medium" />
+				<RatingPro value={3.2} size="lg" showValue label="Large" />
 			</div>
 		);
 	},
@@ -138,14 +138,14 @@ export const Sizes: Story = {
 		docs: {
 			source: {
 				code: `'use client'
-import {Rating} from "@c4/reactui";
+import {RatingPro} from "@c4/reactui";
 
 const RatingSizes = () => {
 	return (
 		<div className="flex flex-col gap-4">
-			<Rating value={3.2} size="sm" showValue label="Small" />
-			<Rating value={3.2} size="md" showValue label="Medium" />
-			<Rating value={3.2} size="lg" showValue label="Large" />
+			<RatingPro value={3.2} size="sm" showValue label="Small" />
+			<RatingPro value={3.2} size="md" showValue label="Medium" />
+			<RatingPro value={3.2} size="lg" showValue label="Large" />
 		</div>
 	);
 };
@@ -163,7 +163,7 @@ export const Editable: Story = {
 	render: () => {
 		const [val, setVal] = React.useState(4.1);
 		return (
-			<Rating
+			<RatingPro
 				value={val}
 				editable
 				showValue
@@ -179,12 +179,12 @@ export const Editable: Story = {
 			source: {
 				code: `'use client'
 import React from "react";
-import {Rating} from "@c4/reactui";
+import {RatingPro} from "@c4/reactui";
 
 const EditableRating: React.FC = () => {
 	const [val, setVal] = React.useState<number>(4.1);
 	return (
-		<Rating
+		<RatingPro
 			value={val}
 			editable
 			showValue
@@ -206,7 +206,7 @@ export const SentimentMode: Story = {
 	render: () => {
 		const [val, setVal] = React.useState(3);
 		return (
-			<Rating
+			<RatingPro
 				value={val}
 				max={5}
 				mode="sentiment"
@@ -222,12 +222,12 @@ export const SentimentMode: Story = {
 			source: {
 				code: `'use client'
 import React from "react";
-import {Rating} from "@c4/reactui";
+import {RatingPro} from "@c4/reactui";
 
 const SentimentRating: React.FC = () => {
 	const [val, setVal] = React.useState<number>(3);
 	return (
-		<Rating
+		<RatingPro
 			value={val}
 			max={5}
 			mode="sentiment"
@@ -248,13 +248,13 @@ const SentimentRating: React.FC = () => {
 export const CustomShape: Story = {
 	render: () => (
 		<div className="flex flex-col gap-6">
-			<Rating
+			<RatingPro
 				value={4.5}
 				showValue
 				label="Stars (Default)"
 				shapeClassFilled="text-violet-500 fill-violet-500"
 			/>
-			<Rating
+			<RatingPro
 				value={3.75}
 				showValue
 				label="Circle"
@@ -262,7 +262,7 @@ export const CustomShape: Story = {
 				shapeClassEmpty="text-muted-foreground/30"
 				shapeClassFilled="text-emerald-500 fill-emerald-500"
 			/>
-			<Rating
+			<RatingPro
 				value={3.25}
 				showValue
 				label="Heart"
@@ -270,7 +270,7 @@ export const CustomShape: Story = {
 				shapeClassEmpty={'text-red-200 fill-red-200'}
 				shapeClassFilled={'text-red-700 fill-red-700'}
 			/>
-			<Rating
+			<RatingPro
 				value={2.5}
 				showValue
 				label="Heat"
@@ -278,7 +278,7 @@ export const CustomShape: Story = {
 				shapeClassEmpty={'text-orange-300 fill-orange-200'}
 				shapeClassFilled={'text-orange-500 fill-orange-700'}
 			/>
-			<Rating
+			<RatingPro
 				value={2.5}
 				showValue
 				label="Shell"
@@ -295,7 +295,7 @@ export const CustomShape: Story = {
 	parameters: {
 		docs: {
 			source: {
-				code: `import {Rating} from "@c4/reactui";
+				code: `import {RatingPro} from "@c4/reactui";
 import {Heart, Flame, Shell} from "@c4/shad-icons";
 
 const Circle: React.FC<React.SVGProps<SVGSVGElement>> = (props) => (
@@ -308,13 +308,13 @@ const Circle: React.FC<React.SVGProps<SVGSVGElement>> = (props) => (
 const CustomShapeRating = () => {
 	return (
 		<div className="flex flex-col gap-6">
-			<Rating
+			<RatingPro
 				value={4.5}
 				showValue
 				label="Stars (Default)"
 				shapeClassFilled="text-violet-500 fill-violet-500"
 			/>
-			<Rating
+			<RatingPro
 				value={3.75}
 				showValue
 				label="Circle"
@@ -322,7 +322,7 @@ const CustomShapeRating = () => {
 				shapeClassEmpty="text-muted-foreground/30"
 				shapeClassFilled="text-emerald-500 fill-emerald-500"
 			/>
-			<Rating
+			<RatingPro
 				value={3.25}
 				showValue
 				label="Heart"
@@ -330,7 +330,7 @@ const CustomShapeRating = () => {
 				shapeClassEmpty="text-red-200 fill-red-200"
 				shapeClassFilled="text-red-700 fill-red-700"
 			/>
-			<Rating
+			<RatingPro
 				value={2.5}
 				showValue
 				label="Heat"
@@ -338,7 +338,7 @@ const CustomShapeRating = () => {
 				shapeClassEmpty="text-orange-300 fill-orange-200"
 				shapeClassFilled="text-orange-500 fill-orange-700"
 			/>
-			<Rating
+			<RatingPro
 				value={2.5}
 				showValue
 				label="Shell"
@@ -364,7 +364,7 @@ export const ControlledWithButtons: Story = {
 		const [val, setVal] = React.useState(2.4);
 		return (
 			<div className="space-y-3 w-[320px]">
-				<Rating value={val} showValue editable onChange={setVal} label="Controlled" />
+				<RatingPro value={val} showValue editable onChange={setVal} label="Controlled" />
 				<div className="flex flex-wrap gap-2 text-xs">
 					{[0, 1, 2, 3, 4, 5].map((n) => (
 						<button
@@ -400,13 +400,13 @@ export const ControlledWithButtons: Story = {
 			source: {
 				code: `'use client'
 import React from "react";
-import {Rating} from "@c4/reactui";
+import {RatingPro} from "@c4/reactui";
 
 const ControlledRating: React.FC = () => {
 	const [val, setVal] = React.useState<number>(2.4);
 	return (
 		<div className="space-y-3 w-[320px]">
-			<Rating value={val} showValue editable onChange={setVal} label="Controlled" />
+			<RatingPro value={val} showValue editable onChange={setVal} label="Controlled" />
 			<div className="flex flex-wrap gap-2 text-xs">
 				{[0, 1, 2, 3, 4, 5].map((n) => (
 					<button
@@ -446,16 +446,16 @@ const ControlledRating: React.FC = () => {
 /* -------------------------------------------------------------------------- */
 export const ReadOnly: Story = {
 	render: () => (
-		<Rating value={4.7} label="Read Only" showValue editable={false} />
+		<RatingPro value={4.7} label="Read Only" showValue editable={false} />
 	),
 	args: {},
 	parameters: {
 		docs: {
 			source: {
-				code: `import {Rating} from "@c4/reactui";
+				code: `import {RatingPro} from "@c4/reactui";
 
 const ReadOnlyRating = () => {
-	return <Rating value={4.7} label="Read Only" showValue editable={false} />;
+	return <RatingPro value={4.7} label="Read Only" showValue editable={false} />;
 };
 
 export default ReadOnlyRating;`,
@@ -471,13 +471,13 @@ export const CustomChildren: Story = {
 	render: () => {
 		const [val, setVal] = React.useState(0);
 		return (
-			<Rating value={val} max={5} editable onChange={setVal} label="Custom Items">
+			<RatingPro value={val} max={5} editable onChange={setVal} label="Custom Items">
 				{[...Array(5)].map((_, i) => (
-					<RatingItem key={i}>
+					<RatingItemPro key={i}>
 						<Star />
-					</RatingItem>
+					</RatingItemPro>
 				))}
-			</Rating>
+			</RatingPro>
 		);
 	},
 	args: {},
@@ -486,19 +486,19 @@ export const CustomChildren: Story = {
 			source: {
 				code: `'use client'
 import React from "react";
-import {Rating, RatingItem} from "@c4/reactui";
+import {RatingPro, RatingItemPro} from "@c4/reactui";
 import {Star} from "@c4/shad-icons";
 
 const CustomRatingItems: React.FC = () => {
 	const [val, setVal] = React.useState(0);
 	return (
-		<Rating value={val} max={5} editable onChange={setVal} label="Custom Items">
+		<RatingPro value={val} max={5} editable onChange={setVal} label="Custom Items">
 			{[...Array(5)].map((_, i) => (
-				<RatingItem key={i}>
+				<RatingItemPro key={i}>
 					<Star />
-				</RatingItem>
+				</RatingItemPro>
 			))}
-		</Rating>
+		</RatingPro>
 	);
 };`,
 			},
@@ -512,7 +512,7 @@ const CustomRatingItems: React.FC = () => {
 export const AccessibilityNotes: Story = {
 	render: () => (
 		<div className="max-w-md space-y-3 text-sm">
-			<Rating value={3.6} editable showValue label="A11y Demo" />
+			<RatingPro value={3.6} editable showValue label="A11y Demo" />
 			<ul className="list-disc list-inside space-y-1 text-muted-foreground">
 				<li>Uses role=\"radiogroup\" + radio items when editable.</li>
 				<li>Arrow keys move focus; Home/End jump; Space/Enter select.</li>
@@ -525,12 +525,12 @@ export const AccessibilityNotes: Story = {
 	parameters: {
 		docs: {
 			source: {
-				code: `import {Rating} from "@c4/reactui";
+				code: `import {RatingPro} from "@c4/reactui";
 
 const AccessibleRating = () => {
 	return (
 		<div className="max-w-md space-y-3 text-sm">
-			<Rating value={3.6} editable showValue label="A11y Demo" />
+			<RatingPro value={3.6} editable showValue label="A11y Demo" />
 			<ul className="list-disc list-inside space-y-1 text-muted-foreground">
 				<li>Uses role="radiogroup" + radio items when editable.</li>
 				<li>Arrow keys move focus; Home/End jump; Space/Enter select.</li>
@@ -555,7 +555,7 @@ export const SentimentIcons: Story = {
 		const [sentimentRating, setSentimentRating] = React.useState(3);
 		return (
 			<div className="space-y-4">
-				<Rating
+				<RatingPro
 					value={sentimentRating}
 					editable
 					mode="sentiment"
@@ -564,12 +564,12 @@ export const SentimentIcons: Story = {
 					shapeClassEmpty="fill-none"
 					label={"Sentiment"}
 				>
-					<RatingItem shape={Annoyed} />
-					<RatingItem shape={Meh} />
-					<RatingItem shape={Frown} />
-					<RatingItem shape={Laugh} />
-					<RatingItem shape={Smile} />
-				</Rating>
+					<RatingItemPro shape={Annoyed} />
+					<RatingItemPro shape={Meh} />
+					<RatingItemPro shape={Frown} />
+					<RatingItemPro shape={Laugh} />
+					<RatingItemPro shape={Smile} />
+				</RatingPro>
 				<p className="text-xs text-muted-foreground">Selected index: {sentimentRating}</p>
 			</div>
 		);
@@ -580,14 +580,14 @@ export const SentimentIcons: Story = {
 			source: {
 				code: `'use client'
 import React from "react";
-import {Rating, RatingItem} from "@c4/reactui";
+import {RatingPro, RatingItemPro} from "@c4/reactui";
 import {Annoyed, Meh, Frown, Laugh, Smile} from "@c4/shad-icons";
 
 const SentimentRating: React.FC = () => {
 	const [sentimentRating, setSentimentRating] = React.useState(3);
 	return (
 		<div className="space-y-4">
-			<Rating
+			<RatingPro
 				value={sentimentRating}
 				editable
 				mode="sentiment"
@@ -596,12 +596,12 @@ const SentimentRating: React.FC = () => {
 				shapeClassEmpty="fill-none"
 				label="Sentiment"
 			>
-				<RatingItem shape={Annoyed} />
-				<RatingItem shape={Meh} />
-				<RatingItem shape={Frown} />
-				<RatingItem shape={Laugh} />
-				<RatingItem shape={Smile} />
-			</Rating>
+				<RatingItemPro shape={Annoyed} />
+				<RatingItemPro shape={Meh} />
+				<RatingItemPro shape={Frown} />
+				<RatingItemPro shape={Laugh} />
+				<RatingItemPro shape={Smile} />
+			</RatingPro>
 			<p className="text-xs text-muted-foreground">Selected index: {sentimentRating}</p>
 		</div>
 	);
@@ -621,7 +621,7 @@ export const SentimentIconsWithTooltip: Story = {
 		return (
 			<TooltipProvider delayDuration={0}>
 				<div className="space-y-4">
-					<Rating
+					<RatingPro
 						value={sentimentTooltipRating}
 						editable
 						mode="sentiment"
@@ -632,35 +632,35 @@ export const SentimentIconsWithTooltip: Story = {
 					>
 						<Tooltip>
 							<TooltipTrigger asChild>
-								<RatingItem shape={Annoyed} />
+								<RatingItemPro shape={Annoyed} />
 							</TooltipTrigger>
 							<TooltipContent>Annoyed</TooltipContent>
 						</Tooltip>
 						<Tooltip>
 							<TooltipTrigger asChild>
-								<RatingItem shape={Meh} />
+								<RatingItemPro shape={Meh} />
 							</TooltipTrigger>
 							<TooltipContent>Meh</TooltipContent>
 						</Tooltip>
 						<Tooltip>
 							<TooltipTrigger asChild>
-								<RatingItem shape={Frown} />
+								<RatingItemPro shape={Frown} />
 							</TooltipTrigger>
 							<TooltipContent>Frown</TooltipContent>
 						</Tooltip>
 						<Tooltip>
 							<TooltipTrigger asChild>
-								<RatingItem shape={Laugh} />
+								<RatingItemPro shape={Laugh} />
 							</TooltipTrigger>
 							<TooltipContent>Laugh</TooltipContent>
 						</Tooltip>
 						<Tooltip>
 							<TooltipTrigger asChild>
-								<RatingItem shape={Smile} />
+								<RatingItemPro shape={Smile} />
 							</TooltipTrigger>
 							<TooltipContent>Smile</TooltipContent>
 						</Tooltip>
-					</Rating>
+					</RatingPro>
 					<p className="text-xs text-muted-foreground">Selected index: {sentimentTooltipRating}</p>
 				</div>
 			</TooltipProvider>
@@ -672,7 +672,7 @@ export const SentimentIconsWithTooltip: Story = {
 			source: {
 				code: `'use client'
 import React from "react";
-import {Rating, RatingItem, Tooltip, TooltipTrigger, TooltipContent, TooltipProvider} from "@c4/reactui";
+import {RatingPro, RatingItemPro, Tooltip, TooltipTrigger, TooltipContent, TooltipProvider} from "@c4/reactui";
 import {Annoyed, Meh, Frown, Laugh, Smile} from "@c4/shad-icons";
 
 const SentimentRatingWithTooltips: React.FC = () => {
@@ -680,7 +680,7 @@ const SentimentRatingWithTooltips: React.FC = () => {
 	return (
 		<TooltipProvider delayDuration={0}>
 			<div className="space-y-4">
-				<Rating
+				<RatingPro
 					value={sentimentTooltipRating}
 					editable
 					mode="sentiment"
@@ -691,35 +691,35 @@ const SentimentRatingWithTooltips: React.FC = () => {
 				>
 					<Tooltip>
 						<TooltipTrigger asChild>
-							<RatingItem shape={Annoyed} />
+							<RatingItemPro shape={Annoyed} />
 						</TooltipTrigger>
 						<TooltipContent>Annoyed</TooltipContent>
 					</Tooltip>
 					<Tooltip>
 						<TooltipTrigger asChild>
-							<RatingItem shape={Meh} />
+							<RatingItemPro shape={Meh} />
 						</TooltipTrigger>
 						<TooltipContent>Meh</TooltipContent>
 					</Tooltip>
 					<Tooltip>
 						<TooltipTrigger asChild>
-							<RatingItem shape={Frown} />
+							<RatingItemPro shape={Frown} />
 						</TooltipTrigger>
 						<TooltipContent>Frown</TooltipContent>
 					</Tooltip>
 					<Tooltip>
 						<TooltipTrigger asChild>
-							<RatingItem shape={Laugh} />
+							<RatingItemPro shape={Laugh} />
 						</TooltipTrigger>
 						<TooltipContent>Laugh</TooltipContent>
 					</Tooltip>
 					<Tooltip>
 						<TooltipTrigger asChild>
-							<RatingItem shape={Smile} />
+							<RatingItemPro shape={Smile} />
 						</TooltipTrigger>
 						<TooltipContent>Smile</TooltipContent>
 					</Tooltip>
-				</Rating>
+				</RatingPro>
 				<p className="text-xs text-muted-foreground">Selected index: {sentimentTooltipRating}</p>
 			</div>
 		</TooltipProvider>
@@ -729,5 +729,3 @@ const SentimentRatingWithTooltips: React.FC = () => {
 		},
 	},
 };
-
-

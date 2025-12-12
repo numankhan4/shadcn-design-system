@@ -12,9 +12,9 @@ services:
     networks:
       - design-net
     ports:
-      - "4101:4101"
+      - "3001:3001"
     environment:
-      - PORT=4101
+      - PORT=3001
     restart: unless-stopped
 
   shad-icons:
@@ -23,9 +23,9 @@ services:
     networks:
       - design-net
     ports:
-      - "4102:4102"
+      - "5502:5502"
     environment:
-      - PORT=4102
+      - PORT=5502
     restart: unless-stopped
     depends_on:
       - design-tokens
@@ -36,9 +36,9 @@ services:
     networks:
       - design-net
     ports:
-      - "4103:4103"
+      - "6006:6006"
     environment:
-      - PORT=4103
+      - PORT=6006
     restart: unless-stopped
     depends_on:
       - shad-icons
@@ -49,9 +49,9 @@ services:
     networks:
       - design-net
     ports:
-      - "4104:4104"
+      - "3500:3500"
     environment:
-      - PORT=4104
+      - PORT=3500
     restart: unless-stopped
     depends_on:
       - reactui

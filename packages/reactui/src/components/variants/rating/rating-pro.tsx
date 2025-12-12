@@ -1,10 +1,10 @@
 "use client";
 
 import * as React from "react";
-import { cn } from "../../../utils/cn";
 import { Star } from "@c4/shad-icons";
 import { Slot } from "@radix-ui/react-slot";
 
+import { cn } from "../../../utils/cn";
 /* -------------------------------------------------------
    Types
 ------------------------------------------------------- */
@@ -53,10 +53,10 @@ type RatingContextType = {
     itemPadding: string;
 };
 
-const RatingContext = React.createContext<RatingContextType | null>(null);
-const useRating = () => {
-    const ctx = React.useContext(RatingContext);
-    if (!ctx) throw new Error("Rating components must be inside <Rating/>");
+const RatingProContext = React.createContext<RatingContextType | null>(null);
+const useRatingPro = () => {
+    const ctx = React.useContext(RatingProContext);
+    if (!ctx) throw new Error("RatingPro components must be inside <RatingPro/>");
     return ctx;
 };
 
@@ -70,9 +70,9 @@ const sizeMap: Record<Size, { star: string; gap: string; text: string }> = {
 };
 
 /* -------------------------------------------------------
-   Rating Wrapper
+   RatingPro Wrapper
 ------------------------------------------------------- */
-type RatingProps = Omit<React.HTMLAttributes<HTMLDivElement>, "onChange"> & {
+type RatingProProps = Omit<React.HTMLAttributes<HTMLDivElement>, "onChange"> & {
     value: number;
     max?: number;
     size?: Size;
@@ -89,7 +89,7 @@ type RatingProps = Omit<React.HTMLAttributes<HTMLDivElement>, "onChange"> & {
     itemPadding?: string;
 };
 
-function Rating({
+const RatingPro = React.forwardRef<HTMLDivElement, RatingProProps>(({
     value,
     max = 5,
     size = "md",
@@ -107,7 +107,7 @@ function Rating({
     selectedClassName,
     itemPadding = "p-2",
     ...props
-}: RatingProps) {
+}, ref) => {
     const [hovered, setHovered] = React.useState<number | null>(null);
     const displayValue = editable && hovered !== null ? hovered : value;
     const [focusIndex, setFocusIndex] = React.useState<number>(() => (
@@ -142,7 +142,7 @@ function Rating({
     const autoItems = !children;
 
     return (
-        <RatingContext.Provider
+        <RatingProContext.Provider
             value={{
                 value: displayValue,
                 max,
@@ -167,6 +167,7 @@ function Rating({
             }}
         >
             <div
+                ref={ref}
                 data-slot="rating"
                 className={cn("flex items-center", sizeMap[size].gap, className)}
                 {...props}
@@ -197,7 +198,7 @@ function Rating({
                 >
                     {autoItems
                         ? Array.from({ length: max }, (_, i) => (
-                            <RatingItem key={i} __index={i} />
+                            <RatingItemPro key={i} __index={i} />
                         ))
                         : React.Children.map(children, (child, index) => {
                             if (!React.isValidElement(child)) return child;
@@ -245,14 +246,15 @@ function Rating({
                     </span>
                 )}
             </div>
-        </RatingContext.Provider>
+        </RatingProContext.Provider>
     );
-}
+});
+RatingPro.displayName = "RatingPro";
 
 /* -------------------------------------------------------
    Internal Icon
 ------------------------------------------------------- */
-function RatingIcon({
+function RatingProIcon({
     filledPercent,
     shapeClassEmpty,
     shapeClassFilled,
@@ -265,7 +267,7 @@ function RatingIcon({
     shapeClassFilled?: string;
     shape?: ShapeComponent;
     size: Size;
-    strokeWidth:number;
+    strokeWidth: number;
 }) {
     const Icon = shape || Star;
 
@@ -299,16 +301,24 @@ function RatingIcon({
 }
 
 /* -------------------------------------------------------
-   Rating Item
+   Rating Item Pro
 ------------------------------------------------------- */
-function RatingItem({
+interface RatingItemProProps extends React.HTMLAttributes<HTMLDivElement> {
+    shape?: ShapeComponent;
+    children?: React.ReactNode;
+    __index?: number;
+    strokeWidth?: number;
+    asChild?: boolean;
+}
+
+const RatingItemPro = React.forwardRef<HTMLDivElement, RatingItemProProps>(({
     shape,
     __index,
     children,
     asChild,
     ...props
-}: RatingItemProps & { asChild?: boolean }) {
-    const ctx = useRating();
+}, ref) => {
+    const ctx = useRatingPro();
     const {
         value: current,
         editable,
@@ -425,7 +435,7 @@ function RatingItem({
             }}
             {...props}
         >
-            <RatingIcon
+            <RatingProIcon
                 filledPercent={percent}
                 size={size}
                 shape={shape || childShape || parentShape}
@@ -435,6 +445,7 @@ function RatingItem({
             />
         </Comp>
     );
-}
+});
+RatingItemPro.displayName = "RatingItemPro";
 
-export { Rating, RatingItem };
+export { RatingPro, RatingItemPro };
