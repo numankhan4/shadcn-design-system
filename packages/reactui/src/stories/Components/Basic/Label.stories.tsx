@@ -40,26 +40,6 @@ export const InputWithLabel: Story = {
 	name: "Input with Label",
 };
 
-export const CheckboxWithLabel: Story = {
-	render: () => (
-		<div className="flex items-center space-x-2">
-			<Checkbox id="terms" />
-			<Label htmlFor="terms">Accept terms and conditions</Label>
-		</div>
-	),
-	name: "Checkbox with Label",
-};
-
-export const TextareaWithLabel: Story = {
-	render: () => (
-		<div className="flex flex-col gap-2 w-72">
-			<Label htmlFor="bio">Bio</Label>
-			<Textarea id="bio" placeholder="Tell us about yourself..." />
-		</div>
-	),
-	name: "Textarea with Label",
-};
-
 
 export const LabelWithIcon: Story = {
 	render: () => (
@@ -87,6 +67,26 @@ export const LabelWithRightText: Story = {
 	name: "Right Label",
 };
 
+export const TextareaWithLabel: Story = {
+	render: () => (
+		<div className="flex flex-col gap-2 w-72">
+			<Label htmlFor="bio">Bio</Label>
+			<Textarea id="bio" placeholder="Tell us about yourself..." />
+		</div>
+	),
+	name: "Textarea with Label",
+};
+
+export const CheckboxWithLabel: Story = {
+	render: () => (
+		<div className="flex items-center space-x-2">
+			<Checkbox id="terms" />
+			<Label htmlFor="terms">Accept terms and conditions</Label>
+		</div>
+	),
+	name: "Checkbox with Label",
+};
+
 export const CheckboxWithLabelAndHelper: Story = {
 	render: () => (
 		<div className="flex flex-col gap-1">
@@ -97,5 +97,5 @@ export const CheckboxWithLabelAndHelper: Story = {
 			<p className="text-xs text-muted-foreground ml-6">Save my login details for next time.</p>
 		</div>
 	),
-	name: "Checkbox with Label",
+	name: "Checkbox with Label and Helper Text",
 };
