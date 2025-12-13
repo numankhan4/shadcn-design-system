@@ -114,7 +114,6 @@ export const SignatureTabs = React.forwardRef<HTMLDivElement, SignatureTabsProps
               {labels.upload || "Upload"}
             </TabsTrigger>
           </TabsList>
-          
           {/* Hidden content panels required for proper ARIA relationships */}
           <TabsContent value="draw" className="hidden" aria-hidden="true" />
           <TabsContent value="upload" className="hidden" aria-hidden="true" />
