@@ -5,9 +5,10 @@
 
 import type { Meta, StoryObj } from '@storybook/react';
 import * as React from 'react';
-import { ConfettiPro, useConfetti, type ConfettiOptions } from '../../../../components/variants/confetti/confetti-pro';
+import { ConfettiPro } from '../../../../components/variants/confetti/confetti-pro';
 import { Button } from '../../../../components/ui/Button';
 import confetti from 'canvas-confetti';
+import { FallingFromTopButton } from '../../../../../../component-variants/components/confetti/confetti-pro';
 
 const meta: Meta = {
   title: "Variants/ConfettiPro",
@@ -307,6 +308,53 @@ export default function BasicConfetti() {
     <div className="relative min-h-screen bg-background flex items-center justify-center">
       <div className="relative">
         <ConfettiPro>Confetti 🎉</ConfettiPro>
+      </div>
+    </div>
+  );
+}`,
+      },
+    },
+  },
+};
+
+
+
+export const FallingFromTop: Story = {
+  render: () => (
+    <div className="relative min-h-screen bg-background flex items-center justify-center">
+      <div className="relative">
+        <FallingFromTopButton
+          duration={2000}
+          particleCount={5}
+          colors={['#4C7BFF', '#337FC2', '#FF69B4', '#71B771', '#D5AE08', '#F5B749', '#B964D1']}
+          shapes={['square', 'circle']}
+        >
+          Trigger Falling Confetti ⬇️
+        </FallingFromTopButton>
+      </div>
+    </div>
+  ),
+  parameters: {
+    docs: {
+      description: {
+        story: 'Confetti falls from the top of the screen with gravity, creating a rain-like effect with particles dropping downward continuously. Uses the FallingFromTopButton component.',
+      },
+      source: {
+        code: `import * as React from "react";
+import { FallingFromTopButton } from "@c4/reactui";
+
+export default function FallingFromTopConfetti() {
+  return (
+    <div className="relative min-h-screen bg-background flex items-center justify-center">
+      <div className="relative">
+        <FallingFromTopButton
+          duration={2000}
+          particleCount={5}
+          colors={['#4C7BFF', '#337FC2', '#FF69B4', '#71B771', '#D5AE08', '#F5B749', '#B964D1']}
+          shapes={['square', 'circle']}
+        >
+          Trigger Falling Confetti ⬇️
+        </FallingFromTopButton>
       </div>
     </div>
   );
@@ -697,7 +745,6 @@ const RealWorldExampleStory: React.FC = () => {
                 options={{
                   particleCount: 100,
                   spread: 70,
-                  origin: { y: 0.6 }
                 }}
                 onClick={handleSubmit}
               >
