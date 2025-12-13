@@ -40,9 +40,6 @@ export {CountrySelect} from "./phone-input/phone-input";
 export {Flag} from "./phone-input/phone-input";
 export * from "../variants/signature-pro";
 
-// Color Picker
-export * from "./color-picker";
-export * from "./color-picker/color-picker-field";
 export * from "./confetti";
 export * from "./file-tree";
 
