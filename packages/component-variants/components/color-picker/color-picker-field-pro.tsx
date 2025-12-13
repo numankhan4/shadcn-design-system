@@ -1,11 +1,7 @@
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 
-import { cn } from "../../../utils/cn";
-import { Popover, PopoverContent, PopoverTrigger } from "../../ui/popover";
-import { Button } from "../../ui/Button";
-import { Input } from "../../ui/Input";
-import { Label } from "../../ui/label";
+import { cn, Popover, PopoverContent, PopoverTrigger, Button, Input, Label } from "@c4/reactui";
 import {
   ColorPicker,
   type ColorPickerProps,

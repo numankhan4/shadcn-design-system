@@ -15,16 +15,7 @@ import {
   useRef,
   useState,
 } from 'react';
-import { Button } from '../../../components/ui/Button';
-import { Input } from '../../../components/ui/Input';
-import {
-  Select, 
-  SelectContent, 
-  SelectItem, 
-  SelectTrigger, 
-  SelectValue, 
-} from '../../../components/ui/select';
-import { cn } from '../../../utils/cn';
+import { Button, Input, Select, SelectContent, SelectItem, SelectTrigger, SelectValue, cn } from "@c4/reactui";
 
 // Utility functions for color conversion
 function hslToHsv({ h, s, l }: { h: number; s: number; l: number }) {
@@ -338,7 +329,7 @@ export const ColorPickerSelection = memo(
         {...props}
       >
         <div
-          className="pointer-events-none absolute h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white"
+          className={cn("pointer-events-none absolute h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white")}
           style={{
             left: `${position.x * 100}%`,
             top: `${position.y * 100}%`,
@@ -369,7 +360,12 @@ export const ColorPickerHue = ({
       value={[hue]}
       {...props}
     >
-      <Slider.Track className="relative my-0.5 h-3 w-full grow rounded-full bg-[linear-gradient(90deg,#FF0000,#FFFF00,#00FF00,#00FFFF,#0000FF,#FF00FF,#FF0000)]">
+      <Slider.Track 
+        className="relative my-0.5 h-3 w-full grow rounded-full"
+        style={{
+          background: 'linear-gradient(90deg, #FF0000, #FFFF00, #00FF00, #00FFFF, #0000FF, #FF00FF, #FF0000)'
+        }}
+      >
         <Slider.Range className="absolute h-full" />
       </Slider.Track>
       <Slider.Thumb className="block h-4 w-4 rounded-full border border-primary/50 bg-background shadow transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50" />
@@ -395,13 +391,11 @@ export const ColorPickerAlpha = ({
       {...props}
     >
       <Slider.Track
-        className="relative my-0.5 h-3 w-full grow rounded-full"
+        className="relative my-0.5 h-3 w-full grow rounded-full bg-gradient-to-r from-white to-black"
         style={{
-          background:
-            'url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAMUlEQVQ4T2NkYGAQYcAP3uCTZhw1gGGYhAGBZIA/nYDCgBDAm9BGDWAAJyRCgLaBCAAgXwixzAS0pgAAAABJRU5ErkJggg==") left center',
+          background: 'linear-gradient(90deg, rgba(255,255,255,1), rgba(0,0,0,1))',
         }}
       >
-        <div className="absolute inset-0 rounded-full bg-gradient-to-r from-transparent to-black/50" />
         <Slider.Range className="absolute h-full rounded-full bg-transparent" />
       </Slider.Track>
       <Slider.Thumb className="block h-4 w-4 rounded-full border border-primary/50 bg-background shadow transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50" />
@@ -448,6 +442,7 @@ export const ColorPickerEyeDropper = ({
   );
 };
 
+
 export type ColorPickerOutputProps = ComponentProps<typeof SelectTrigger>;
 
 const formats = ['hex', 'rgb', 'css', 'hsl'];
@@ -484,7 +479,7 @@ const PercentageInput = ({ className, ...props }: PercentageInputProps) => {
         type="text"
         {...props}
         className={cn(
-          'h-8 w-[3.25rem] rounded-l-none px-2 text-xs shadow-none',
+          'h-8 w-14 rounded-l-none px-2 text-xs shadow-none',
           'no-focus', // <-- this disables all focus outlines
           className
         )}
