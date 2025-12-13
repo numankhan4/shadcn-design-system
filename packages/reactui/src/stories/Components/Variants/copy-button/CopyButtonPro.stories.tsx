@@ -6,6 +6,7 @@ import { Button } from '@c4/reactui';
 const meta: Meta<typeof CopyButtonPro> = {
   title: 'Variants/CopyButtonPro',
   component: CopyButtonPro,
+   tags: ["autodocs"],
   parameters: {
     layout: 'centered',
     docs: {
@@ -136,10 +137,6 @@ export const AllVariants: Story = {
           <CopyButtonPro textToCopy="Secondary variant" variant="secondary" />
         </div>
         <div className='space-y-2'>
-          <div>Ghost</div>
-          <CopyButtonPro textToCopy="Ghost variant" variant="ghost" />
-        </div>
-        <div className='space-y-2'>
           <div>Link</div>
           <CopyButtonPro textToCopy="Link variant" variant="link" />
         </div>
@@ -149,20 +146,17 @@ export const AllVariants: Story = {
         <div className="flex flex-wrap gap-4">
           <CopyButtonPro
             textToCopy="Blue theme"
-            iconColor="text-blue-500"
-            textColor="text-blue-700"
+            textColor="text-blue-500"
             variant="outline"
           />
           <CopyButtonPro
             textToCopy="Green theme"
-            iconColor="text-green-500"
-            textColor="text-green-700"
+            textColor="text-green-500"
             variant="outline"
           />
           <CopyButtonPro
             textToCopy="Purple theme"
-            iconColor="text-purple-500"
-            textColor="text-purple-700"
+            textColor="text-purple-500"
             variant="outline"
           />
         </div>
@@ -218,7 +212,7 @@ export const MultipleCopyButtons: Story = {
       <div className="flex items-center gap-2">
         <span className="text-sm text-muted-foreground min-w-[100px]">Email:</span>
         <code className="bg-muted px-3 py-1 rounded text-sm flex-1">contact@example.com</code>
-        <CopyButtonPro textToCopy="contact@example.com" size="sm" variant="outline" />
+        <CopyButtonPro textToCopy="contact@example.com" size="sm" variant="outline" className=''/>
       </div>
       <div className="flex items-center gap-2">
         <span className="text-sm text-muted-foreground min-w-[100px]">API Key:</span>
