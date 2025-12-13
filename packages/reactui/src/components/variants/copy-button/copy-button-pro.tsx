@@ -9,10 +9,10 @@ function cn(...classes: (string | boolean | null | undefined)[]): string {
 
 // Size variant styles matching button sizes
 const sizeVariants = {
-  xs: "py-1.5 px-2 text-xs gap-1",
-  sm: "py-1.5 px-3 text-sm gap-1.5",
-  md: "py-2 px-4 text-sm gap-2", 
-  lg: "py-2.5 px-6 text-sm gap-2.5",
+  xs: "py-1.5 px-2 text-xs gap-1 h-7",
+  sm: "py-1.5 px-3 text-sm gap-1.5 h-8",
+  md: "py-2 px-4 text-sm gap-2 h-9", 
+  lg: "py-2.5 px-6 text-sm gap-2.5 h-10",
 } as const;
 
 // Icon size based on button size
@@ -66,7 +66,27 @@ export function useCopyToClipboard(
 
   const copyToClipboard = React.useCallback(async (text: string) => {
     try {
-      await navigator.clipboard.writeText(text);
+      // Check if Clipboard API is available
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        // Fallback for older browsers or non-secure contexts
+        const textArea = document.createElement('textarea');
+        textArea.value = text;
+        textArea.style.position = 'fixed';
+        textArea.style.left = '-999999px';
+        textArea.style.top = '-999999px';
+        document.body.appendChild(textArea);
+        textArea.focus();
+        textArea.select();
+        
+        try {
+          document.execCommand('copy');
+        } finally {
+          document.body.removeChild(textArea);
+        }
+      }
+      
       setCopied(true);
       onCopySuccess?.();
       
@@ -82,7 +102,6 @@ export function useCopyToClipboard(
     } catch (error) {
       onCopyError?.(error as Error);
       console.error('Failed to copy text:', error);
-      throw error;
     }
   }, [copiedDuration, onCopySuccess, onCopyError]);
 
@@ -124,9 +143,9 @@ export interface CopyButtonProProps
   iconPosition?: 'start' | 'end';
   /** Gap between icon and label */
   gap?: keyof typeof gapVariants;
-  /** Custom icon color (CSS color value or Tailwind class) */
+  /** Custom color for both icon and text (CSS color value or Tailwind class) */
   iconColor?: string;
-  /** Custom text color (CSS color value or Tailwind class) */
+  /** Custom color for both icon and text (CSS color value or Tailwind class) */
   textColor?: string;
   /** Duration to show "Copied" state in milliseconds */
   copiedDuration?: number;
@@ -149,7 +168,7 @@ export const CopyButtonPro = React.forwardRef<HTMLButtonElement, CopyButtonProPr
       iconPosition = 'end',
       gap,
       iconColor,
-      textColor = 'text-secondary-foreground',
+      textColor,
       copiedDuration = 2000,
       onCopySuccess,
       onCopyError,
@@ -175,6 +194,10 @@ export const CopyButtonPro = React.forwardRef<HTMLButtonElement, CopyButtonProPr
     
     // Determine gap class (custom gap overrides size default)
     const gapClass = gap ? gapVariants[gap] : '';
+    
+    // Use same color for both icon and text when custom color is provided
+    const effectiveIconColor = iconColor || textColor;
+    const effectiveTextColor = textColor || iconColor;
 
     return (
       <Button
@@ -195,16 +218,16 @@ export const CopyButtonPro = React.forwardRef<HTMLButtonElement, CopyButtonProPr
           <Icon 
             className={cn(
               iconSizeVariants[size],
-              iconColor
+              effectiveIconColor
             )}
-            style={iconColor && !iconColor.startsWith('text-') ? { color: iconColor } : undefined}
-            strokeWidth={1.5}
+            style={effectiveIconColor && !effectiveIconColor.startsWith('text-') ? { color: effectiveIconColor } : undefined}
+            strokeWidth={2}
           />
         )}
         
         <span 
-          className={cn(textColor)}
-          style={textColor && !textColor.startsWith('text-') ? { color: textColor } : undefined}
+          className={cn(effectiveTextColor)}
+          style={effectiveTextColor && !effectiveTextColor.startsWith('text-') ? { color: effectiveTextColor } : undefined}
         >
           {displayLabel}
         </span>
@@ -213,10 +236,10 @@ export const CopyButtonPro = React.forwardRef<HTMLButtonElement, CopyButtonProPr
           <Icon 
             className={cn(
               iconSizeVariants[size],
-              iconColor
+              effectiveIconColor
             )}
-            style={iconColor && !iconColor.startsWith('text-') ? { color: iconColor } : undefined}
-            strokeWidth={1.5}
+            style={effectiveIconColor && !effectiveIconColor.startsWith('text-') ? { color: effectiveIconColor } : undefined}
+            strokeWidth={2}
           />
         )}
       </Button>
