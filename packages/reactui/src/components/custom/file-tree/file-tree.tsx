@@ -109,7 +109,7 @@ const treeVariants = cva(
 );
 
 const itemVariants = cva(
-  "sb-unstyled flex items-center gap-1 rounded-md px-2 py-1.5 text-sm transition-colors hover:bg-sidebar-accent hover:text-accent-foreground cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 w-fit",
+  "sb-unstyled flex items-center gap-1 rounded-md px-2 py-1.5 text-sm transition-colors hover:bg-sidebar-accent hover:text-accent-foreground cursor-pointer focus-visible:shadow-ring w-fit",
   {
     variants: {
       selected: {
