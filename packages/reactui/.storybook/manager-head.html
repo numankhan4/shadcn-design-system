@@ -1,6 +1,9 @@
+<!--
+  Storybook Manager UI Customization
+  This file contains styles and scripts for the Storybook manager frame
+  (sidebar, toolbar, and navigation)
+-->
 <style>
-
-
   /* Import Inter font */
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 
@@ -19,6 +22,8 @@
     --border: oklch(90.227% 0.04921 250.249);
     --input: oklch(90.227% 0.04921 250.249);
     --ring: oklch(53.053% 0.26069 266.477);
+    --shadow-default-sm: 0px 1px 2px -1px oklch(42.992% 0.23059 265.610 / 0.100), 0px 1px 3px 0px oklch(42.992% 0.23059 265.610 / 0.100);
+    --shadow-default-lg: 0px 4px 6px -4px oklch(42.992% 0.23059 265.610 / 0.100), 0px 10px 15px -3px oklch(42.992% 0.23059 265.610 / 0.100);
   }
 
   [data-theme="dark"] {
@@ -73,7 +78,26 @@
   .sbdocs *,
   .sb-show-main,
   .sb-show-main * {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+      "Helvetica Neue", Arial, sans-serif !important;
+  }
+
+  /* Brand logo - swap in dark mode */
+  [data-theme="light"] img[src*="i2c-logo"],
+  [data-theme="light"] img[alt*="C4 Design"] {
+    content: url('./i2c-logo.svg') !important;
+  }
+
+  [data-theme="dark"] img[src*="i2c-logo"],
+  [data-theme="dark"] img[alt*="C4 Design"] {
+    content: url("https://webcomponents-qa.mycardplace.com/assets/images/i2c_logo_white.svg") !important;
+    filter: brightness(1.2) !important;
+  }
+
+  [data-theme="highContrastDark"] img[src*="i2c-logo"],
+  [data-theme="highContrastDark"] img[alt*="C4 Design"] {
+    content: url('./i2c-logo-dark.svg') !important;
+    filter: brightness(1.5) contrast(1.2) !important;
   }
 
   /* Target specific Storybook UI elements */
@@ -81,8 +105,9 @@
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
     /* font-size: 16px !important; */
   }
+
   /* Hide default component icons */
-  [data-nodetype="component"] svg[type="component"] ,
+  [data-nodetype="component"] svg[type="component"],
   [data-nodetype="group"] svg[type="group"] {
     display: none !important;
   }
@@ -93,8 +118,9 @@
     align-items: center;
   }
 
-  [data-nodetype="component"] button > div:first-child::after {
-    content: '📦'; /* Default component icon */
+  [data-nodetype="component"] button>div:first-child::after {
+    content: '📦';
+    /* Default component icon */
     font-size: 14px;
     margin-left: 4px;
     margin-right: 4px;
@@ -102,500 +128,747 @@
   }
 
   /* Specific component icons */
-  [data-item-id*="accordion"] button > div:first-child::after {
+  [data-item-id*="accordion"] button>div:first-child::after {
     content: '📂';
   }
 
-  [data-item-id*="alert"] button > div:first-child::after {
+  [data-item-id*="alert"] button>div:first-child::after {
     content: '🔔';
   }
 
-  [data-item-id*="avatar"] button > div:first-child::after {
+  [data-item-id*="avatar"] button>div:first-child::after {
     content: '🖼️';
   }
 
-  [data-item-id*="badge"] button > div:first-child::after {
+  [data-item-id*="badge"] button>div:first-child::after {
     content: '🏷️';
   }
 
-  [data-item-id*="breadcrumb"] button > div:first-child::after {
+  [data-item-id*="breadcrumb"] button>div:first-child::after {
     content: '🍞';
   }
 
-  [data-item-id*="button"] button > div:first-child::after {
+  [data-item-id*="button"] button>div:first-child::after {
     content: '🔘';
   }
 
-  [data-item-id*="card"] button > div:first-child::after {
+  [data-item-id*="card"] button>div:first-child::after {
     content: '🃏';
   }
 
-  [data-item-id*="checkbox"] button > div:first-child::after {
+  [data-item-id*="checkbox"] button>div:first-child::after {
     content: '☑️';
   }
 
-  [data-item-id*="combobox"] button > div:first-child::after {
+  [data-item-id*="combobox"] button>div:first-child::after {
     content: '🔍';
   }
 
-  [data-item-id*="dialog"] button > div:first-child::after {
+  [data-item-id*="dialog"] button>div:first-child::after {
     content: '💬';
   }
 
-  [data-item-id*="input"] button > div:first-child::after {
+  [data-item-id*="input"] button>div:first-child::after {
     content: '📝';
   }
 
-  [data-item-id*="form"] button > div:first-child::after {
+  [data-item-id*="form"] button>div:first-child::after {
     content: '📋';
   }
 
-  [data-item-id*="hover-card"] button > div:first-child::after {
+  [data-item-id*="hover-card"] button>div:first-child::after {
     content: '🃏';
   }
 
-  [data-item-id*="kbd"] button > div:first-child::after {
+  [data-item-id*="kbd"] button>div:first-child::after {
     content: '⌨️';
   }
 
-  [data-item-id*="menubar"] button > div:first-child::after,
-  [data-item-id*="menu"] button > div:first-child::after {
+  [data-item-id*="menubar"] button>div:first-child::after,
+  [data-item-id*="menu"] button>div:first-child::after {
     content: '🍔';
   }
 
-  [data-item-id*="navigation"] button > div:first-child::after {
+  [data-item-id*="navigation"] button>div:first-child::after {
     content: '🧭';
   }
 
-  [data-item-id*="pagination"] button > div:first-child::after {
+  [data-item-id*="pagination"] button>div:first-child::after {
     content: '⬅️';
   }
 
-  [data-item-id*="popover"] button > div:first-child::after {
+  [data-item-id*="popover"] button>div:first-child::after {
     content: '🎯';
   }
 
-  [data-item-id*="progress"] button > div:first-child::after {
+  [data-item-id*="progress"] button>div:first-child::after {
     content: '🔄';
   }
 
-  [data-item-id*="radiogroup"] button > div:first-child::after,
-  [data-item-id*="radio-group"] button > div:first-child::after {
+  [data-item-id*="radiogroup"] button>div:first-child::after,
+  [data-item-id*="radio-group"] button>div:first-child::after {
     content: '🔘';
   }
 
-  [data-item-id*="scrollarea"] button > div:first-child::after,
-  [data-item-id*="scroll-area"] button > div:first-child::after {
+  [data-item-id*="scrollarea"] button>div:first-child::after,
+  [data-item-id*="scroll-area"] button>div:first-child::after {
     content: '📜';
   }
 
-  [data-item-id*="select"] button > div:first-child::after {
+  [data-item-id*="select"] button>div:first-child::after {
     content: '🔽';
   }
 
-  [data-item-id*="separator"] button > div:first-child::after {
+  [data-item-id*="separator"] button>div:first-child::after {
     content: '🔲';
   }
 
-  [data-item-id*="sidebar"] button > div:first-child::after {
+  [data-item-id*="sidebar"] button>div:first-child::after {
     content: '📱';
   }
 
-  [data-item-id*="skeleton"] button > div:first-child::after {
+  [data-item-id*="skeleton"] button>div:first-child::after {
     content: '🎭';
   }
 
-  [data-item-id*="slider"] button > div:first-child::after {
+  [data-item-id*="slider"] button>div:first-child::after {
     content: '🎚️';
   }
 
-  [data-item-id*="spinner"] button > div:first-child::after {
+  [data-item-id*="spinner"] button>div:first-child::after {
     content: '⏳';
   }
 
-  [data-item-id*="switch"] button > div:first-child::after {
+  [data-item-id*="switch"] button>div:first-child::after {
     content: '🔄';
   }
 
-  [data-item-id*="table"] button > div:first-child::after {
+  [data-item-id*="table"] button>div:first-child::after {
     content: '📊';
   }
 
-  [data-item-id*="datatable"] button > div:first-child::after,
-  [data-item-id*="data-table"] button > div:first-child::after {
+  [data-item-id*="datatable"] button>div:first-child::after,
+  [data-item-id*="data-table"] button>div:first-child::after {
     content: '📊';
   }
 
-  [data-item-id*="tabs"] button > div:first-child::after {
+  [data-item-id*="tabs"] button>div:first-child::after {
     content: '📑';
   }
 
-  [data-item-id*="textarea"] button > div:first-child::after {
+  [data-item-id*="textarea"] button>div:first-child::after {
     content: '📄';
   }
 
-  [data-item-id*="toast"] button > div:first-child::after {
+  [data-item-id*="toast"] button>div:first-child::after {
     content: '⚠️';
   }
 
-  [data-item-id*="toggle"] button > div:first-child::after {
+  [data-item-id*="toggle"] button>div:first-child::after {
     content: '🔘';
   }
 
-  [data-item-id*="tooltip"] button > div:first-child::after {
+  [data-item-id*="tooltip"] button>div:first-child::after {
     content: 'ℹ️';
   }
 
-  [data-item-id*="calendar"] button > div:first-child::after {
+  [data-item-id*="calendar"] button>div:first-child::after {
     content: '📅';
   }
 
-  [data-item-id*="datepicker"] button > div:first-child::after,
-  [data-item-id*="date-picker"] button > div:first-child::after {
+  [data-item-id*="datepicker"] button>div:first-child::after,
+  [data-item-id*="date-picker"] button>div:first-child::after {
     content: '📅';
   }
 
-  [data-item-id*="multistep"] button > div:first-child::after,
-  [data-item-id*="multi-step"] button > div:first-child::after {
+  [data-item-id*="multistep"] button>div:first-child::after,
+  [data-item-id*="multi-step"] button>div:first-child::after {
     content: '🪜';
   }
 
-  [data-item-id*="sheet"] button > div:first-child::after {
+  [data-item-id*="sheet"] button>div:first-child::after {
     content: '🪟';
   }
 
-  [data-item-id*="drawer"] button > div:first-child::after {
+  [data-item-id*="drawer"] button>div:first-child::after {
     content: '🎪';
   }
 
-  [data-item-id*="collapsible"] button > div:first-child::after {
+  [data-item-id*="collapsible"] button>div:first-child::after {
     content: '📂';
   }
 
-  [data-item-id*="command"] button > div:first-child::after {
+  [data-item-id*="command"] button>div:first-child::after {
     content: '⌘';
   }
 
-  [data-item-id*="context-menu"] button > div:first-child::after {
+  [data-item-id*="context-menu"] button>div:first-child::after {
     content: '📋';
   }
 
-  [data-item-id*="dropdown"] button > div:first-child::after {
+  [data-item-id*="dropdown"] button>div:first-child::after {
     content: '🔽';
   }
 
-  [data-item-id*="label"] button > div:first-child::after {
+  [data-item-id*="label"] button>div:first-child::after {
     content: '🏷️';
   }
 
-  [data-item-id*="fab"] button > div:first-child::after {
+  [data-item-id*="fab"] button>div:first-child::after {
     content: '🎯';
   }
 
-  [data-item-id*="signature"] button > div:first-child::after {
+  [data-item-id*="signature"] button>div:first-child::after {
     content: '✍️';
   }
 
-  [data-item-id*="confetti"] button > div:first-child::after {
+  [data-item-id*="confetti"] button>div:first-child::after {
     content: '🎉';
   }
 
-  [data-item-id*="color-picker"] button > div:first-child::after,
-  [data-item-id*="colorpicker"] button > div:first-child::after {
+  [data-item-id*="color-picker"] button>div:first-child::after,
+  [data-item-id*="colorpicker"] button>div:first-child::after {
     content: '🎨';
   }
 
-  [data-item-id*="phone"] button > div:first-child::after {
+  [data-item-id*="phone"] button>div:first-child::after {
     content: '📞';
   }
 
-  [data-item-id*="multistep"] button > div:first-child::after,
-  [data-item-id*="multi-step"] button > div:first-child::after {
+  [data-item-id*="multistep"] button>div:first-child::after,
+  [data-item-id*="multi-step"] button>div:first-child::after {
     content: '🪜';
   }
 
-  [data-item-id*="inline-edit"] button > div:first-child::after,
-  [data-item-id*="inlineedit"] button > div:first-child::after {
+  [data-item-id*="inline-edit"] button>div:first-child::after,
+  [data-item-id*="inlineedit"] button>div:first-child::after {
     content: '✏️';
   }
 
-  [data-item-id*="file-tree"] button > div:first-child::after,
-  [data-item-id*="filetree"] button > div:first-child::after {
+  [data-item-id*="file-tree"] button>div:first-child::after,
+  [data-item-id*="filetree"] button>div:first-child::after {
     content: '🌳';
   }
 
-  /* Theme-aware background colors for Storybook UI */
-  [data-theme="dark"] .sb-show-main,
-  [data-theme="dark"] body {
-    background-color: var(--background);
-    color: var(--foreground);;
+  /* ============================================
+     DARK MODE FIXES - Manager UI (Sidebar, Toolbar, Navigation)
+     ============================================ */
+
+  /* Base background and text colors */
+  [data-theme="dark"] body,
+  [data-theme="dark"] .sb-show-main {
+    background-color: var(--background) !important;
+    color: var(--foreground) !important;
   }
 
-  [data-theme="highContrastDark"] .sb-show-main,
-  [data-theme="highContrastDark"] body {
-    background-color: var(--background);
-    color: var(--foreground);
+  .sb-bar[data-test-id="sb-preview-toolbar"] {
+    background-color: var(--background) !important;
   }
 
-  /* Storybook sidebar theme */
+    [data-testid="tooltip"]{
+    background-color: var(--background) !important;
+    box-shadow:var(--shadow-default-lg) !important;
+  }
+     [data-testid="tooltip"] button span{
+    color: var(--foreground) !important;
+  }
+      [data-testid="tooltip"] a span{
+    color: var(--foreground) !important;
+  }
+     [data-theme="dark"] [data-testid="tooltip"] button span code{
+    background-color: var(--background) !important;
+  }
+
+  [data-theme="highContrastDark"] body,
+  [data-theme="highContrastDark"] .sb-show-main {
+    background-color: var(--background) !important;
+    color: var(--foreground) !important;
+  }
+
+  /* Sidebar navigation background and text */
   [data-theme="dark"] nav,
-  [data-theme="dark"] [role="navigation"] {
-    background-color: var(--background);
+  [data-theme="dark"] [role="navigation"],
+  [data-theme="dark"] [data-nodetype] {
+    background-color: var(--background) !important;
+    color: var(--foreground) !important;
   }
 
   [data-theme="highContrastDark"] nav,
-  [data-theme="highContrastDark"] [role="navigation"] {
-    background-color: var(--background);
+  [data-theme="highContrastDark"] [role="navigation"],
+  [data-theme="highContrastDark"] [data-nodetype] {
+    background-color: var(--background) !important;
+    color: var(--foreground) !important;
   }
 
-  /* Sidebar item hover and active states - apply to all themes */
-  [role="navigation"] button:hover,
-  [role="navigation"] a:hover,
+  /* Sidebar item text color - FIX for text visibility with more specific selectors */
+  [data-theme="dark"] [role="navigation"] button,
+  [data-theme="dark"] [role="navigation"] a,
+  [data-theme="dark"] [role="navigation"] span,
+  [data-theme="dark"] [role="navigation"] div,
+  [data-theme="dark"] nav button,
+  [data-theme="dark"] nav a,
+  [data-theme="dark"] nav span,
+  [data-theme="dark"] nav [data-nodetype] button,
+  [data-theme="dark"] nav [data-nodetype] a,
+  [data-theme="dark"] [data-item-id] button,
+  [data-theme="dark"] [data-item-id] a,
+  [data-theme="dark"] [data-item-id] span {
+    color: var(--muted-foreground) !important;
+  }
+
+  [data-theme="highContrastDark"] [role="navigation"] button,
+  [data-theme="highContrastDark"] [role="navigation"] a,
+  [data-theme="highContrastDark"] [role="navigation"] span,
+  [data-theme="highContrastDark"] [role="navigation"] div,
+  [data-theme="highContrastDark"] nav button,
+  [data-theme="highContrastDark"] nav a,
+  [data-theme="highContrastDark"] nav span,
+  [data-theme="highContrastDark"] nav [data-nodetype] button,
+  [data-theme="highContrastDark"] nav [data-nodetype] a,
+  [data-theme="highContrastDark"] [data-item-id] button,
+  [data-theme="highContrastDark"] [data-item-id] a,
+  [data-theme="highContrastDark"] [data-item-id] span {
+    color: var(--muted-foreground) !important;
+  }
+
+  /* Sidebar item hover states - FIX for hover visibility */
   [data-theme="dark"] [role="navigation"] button:hover,
   [data-theme="dark"] [role="navigation"] a:hover,
-  [data-theme="highContrastDark"] [role="navigation"] button:hover,
-  [data-theme="highContrastDark"] [role="navigation"] a:hover {
-    background-color: var(--accent) !important;
+  [data-theme="dark"] nav button:hover,
+  [data-theme="dark"] nav a:hover,
+  [data-theme="dark"] [data-nodetype] button:hover,
+  [data-theme="dark"] [data-item-id] button:hover,
+  [data-theme="dark"] [data-item-id] a:hover {
+    background-color: var(--muted) !important;
+    color: var(--foreground) !important;
   }
 
-  /* Sidebar active/selected item */
-  [role="navigation"] button[data-selected="true"],
-  [role="navigation"] a[data-selected="true"],
-  [role="navigation"] button[aria-current="page"],
-  [role="navigation"] a[aria-current="page"],
+  [data-theme="dark"] [role="navigation"] button:hover *,
+  [data-theme="dark"] [role="navigation"] a:hover *,
+  [data-theme="dark"] nav button:hover *,
+  [data-theme="dark"] nav a:hover *,
+  [data-theme="dark"] [data-nodetype] button:hover *,
+  [data-theme="dark"] [data-item-id] button:hover *,
+  [data-theme="dark"] [data-item-id] a:hover * {
+    color: var(--foreground) !important;
+  }
+
+  [data-theme="highContrastDark"] [role="navigation"] button:hover,
+  [data-theme="highContrastDark"] [role="navigation"] a:hover,
+  [data-theme="highContrastDark"] nav button:hover,
+  [data-theme="highContrastDark"] nav a:hover,
+  [data-theme="highContrastDark"] [data-nodetype] button:hover,
+  [data-theme="highContrastDark"] [data-item-id] button:hover,
+  [data-theme="highContrastDark"] [data-item-id] a:hover {
+    background-color: var(--muted) !important;
+    color: var(--foreground) !important;
+  }
+
+  [data-theme="highContrastDark"] [role="navigation"] button:hover *,
+  [data-theme="highContrastDark"] [role="navigation"] a:hover *,
+  [data-theme="highContrastDark"] nav button:hover *,
+  [data-theme="highContrastDark"] nav a:hover *,
+  [data-theme="highContrastDark"] [data-nodetype] button:hover *,
+  [data-theme="highContrastDark"] [data-item-id] button:hover *,
+  [data-theme="highContrastDark"] [data-item-id] a:hover * {
+    color: var(--foreground) !important;
+  }
+
+  /* Sidebar active/selected item - FIX for active state */
   [data-theme="dark"] [role="navigation"] button[data-selected="true"],
   [data-theme="dark"] [role="navigation"] a[data-selected="true"],
   [data-theme="dark"] [role="navigation"] button[aria-current="page"],
   [data-theme="dark"] [role="navigation"] a[aria-current="page"],
+  [data-theme="dark"] [role="navigation"] [data-selected="true"],
+  [data-theme="dark"] nav button[data-selected="true"],
+  [data-theme="dark"] nav a[data-selected="true"],
+  [data-theme="dark"] [data-item-id] button[data-selected="true"],
+  [data-theme="dark"] [data-item-id] a[data-selected="true"] {
+    background-color: var(--accent) !important;
+    color: var(--foreground) !important;
+  }
+
+  [data-theme="dark"] [role="navigation"] button[data-selected="true"] *,
+  [data-theme="dark"] [role="navigation"] a[data-selected="true"] *,
+  [data-theme="dark"] [role="navigation"] button[aria-current="page"] *,
+  [data-theme="dark"] [role="navigation"] a[aria-current="page"] *,
+  [data-theme="dark"] nav button[data-selected="true"] *,
+  [data-theme="dark"] nav a[data-selected="true"] *,
+  [data-theme="dark"] [data-item-id] button[data-selected="true"] *,
+  [data-theme="dark"] [data-item-id] a[data-selected="true"] * {
+    color: var(--foreground) !important;
+  }
+
   [data-theme="highContrastDark"] [role="navigation"] button[data-selected="true"],
   [data-theme="highContrastDark"] [role="navigation"] a[data-selected="true"],
   [data-theme="highContrastDark"] [role="navigation"] button[aria-current="page"],
-  [data-theme="highContrastDark"] [role="navigation"] a[aria-current="page"] {
+  [data-theme="highContrastDark"] [role="navigation"] a[aria-current="page"],
+  [data-theme="highContrastDark"] [role="navigation"] [data-selected="true"],
+  [data-theme="highContrastDark"] nav button[data-selected="true"],
+  [data-theme="highContrastDark"] nav a[data-selected="true"],
+  [data-theme="highContrastDark"] [data-item-id] button[data-selected="true"],
+  [data-theme="highContrastDark"] [data-item-id] a[data-selected="true"] {
     background-color: var(--accent) !important;
+    color: var(--foreground) !important;
   }
 
-  /* Storybook toolbar theme */
+  [data-theme="highContrastDark"] [role="navigation"] button[data-selected="true"] *,
+  [data-theme="highContrastDark"] [role="navigation"] a[data-selected="true"] *,
+  [data-theme="highContrastDark"] [role="navigation"] button[aria-current="page"] *,
+  [data-theme="highContrastDark"] [role="navigation"] a[aria-current="page"] *,
+  [data-theme="highContrastDark"] nav button[data-selected="true"] *,
+  [data-theme="highContrastDark"] nav a[data-selected="true"] *,
+  [data-theme="highContrastDark"] [data-item-id] button[data-selected="true"] *,
+  [data-theme="highContrastDark"] [data-item-id] a[data-selected="true"] * {
+    color: var(--foreground) !important;
+  }
+
+  /* Toolbar (Top bar) - FIX for toolbar visibility */
   [data-theme="dark"] [role="toolbar"],
   [data-theme="dark"] header {
-    background-color: hsl(217.2, 32.6%, 17.5%) !important;
-    border-color: hsl(217.2, 32.6%, 27.5%) !important;
+    background-color: var(--card) !important;
+    border-color: var(--border) !important;
+    color: var(--foreground) !important;
   }
 
   [data-theme="highContrastDark"] [role="toolbar"],
   [data-theme="highContrastDark"] header {
-    background-color: hsl(0, 0%, 10%) !important;
-    border-color: var(--foreground);;
+    background-color: var(--card) !important;
+    border-color: var(--border) !important;
+    color: var(--foreground) !important;
   }
 
-  /* Docs page container background */
+  /* Toolbar buttons, icons and all text - FIX */
+  [data-theme="dark"] [role="toolbar"] button,
+  [data-theme="dark"] [role="toolbar"] svg,
+  [data-theme="dark"] [role="toolbar"] span,
+  [data-theme="dark"] [role="toolbar"] div,
+  [data-theme="dark"] [role="toolbar"] a,
+  [data-theme="dark"] header button,
+  [data-theme="dark"] header svg,
+  [data-theme="dark"] header span,
+  [data-theme="dark"] header div,
+  [data-theme="dark"] header a {
+    color: var(--muted-foreground) !important;
+  }
+
+  [data-theme="dark"] [role="toolbar"] button:hover,
+  [data-theme="dark"] [role="toolbar"] button:hover *,
+  [data-theme="dark"] [role="toolbar"] a:hover,
+  [data-theme="dark"] [role="toolbar"] a:hover *,
+  [data-theme="dark"] header button:hover,
+  [data-theme="dark"] header button:hover *,
+  [data-theme="dark"] header a:hover,
+  [data-theme="dark"] header a:hover * {
+    color: var(--foreground) !important;
+  }
+
+  [data-theme="highContrastDark"] [role="toolbar"] button,
+  [data-theme="highContrastDark"] [role="toolbar"] svg,
+  [data-theme="highContrastDark"] [role="toolbar"] span,
+  [data-theme="highContrastDark"] [role="toolbar"] div,
+  [data-theme="highContrastDark"] [role="toolbar"] a,
+  [data-theme="highContrastDark"] header button,
+  [data-theme="highContrastDark"] header svg,
+  [data-theme="highContrastDark"] header span,
+  [data-theme="highContrastDark"] header div,
+  [data-theme="highContrastDark"] header a {
+    color: var(--muted-foreground) !important;
+  }
+
+  [data-theme="highContrastDark"] [role="toolbar"] button:hover,
+  [data-theme="highContrastDark"] [role="toolbar"] button:hover *,
+  [data-theme="highContrastDark"] [role="toolbar"] a:hover,
+  [data-theme="highContrastDark"] [role="toolbar"] a:hover *,
+  [data-theme="highContrastDark"] header button:hover,
+  [data-theme="highContrastDark"] header button:hover *,
+  [data-theme="highContrastDark"] header a:hover,
+  [data-theme="highContrastDark"] header a:hover * {
+    color: var(--foreground) !important;
+  }
+
+  /* Docs page container background - FIX */
   [data-theme="dark"] .sbdocs,
   [data-theme="dark"] .docs-story,
   [data-theme="dark"] .sb-main-padded {
-    background-color: var(--background);
-    color: var(--foreground);;
+    background-color: var(--background) !important;
+    color: var(--foreground) !important;
   }
 
   [data-theme="highContrastDark"] .sbdocs,
   [data-theme="highContrastDark"] .docs-story,
   [data-theme="highContrastDark"] .sb-main-padded {
-    background-color: var(--background);
-    color: var(--foreground);;
+    background-color: var(--background) !important;
+    color: var(--foreground) !important;
   }
 
-  /* Override dynamic Storybook CSS classes for centered layout */
-  /* [data-theme="dark"] [class*="css-"] {
-    background: var(--background);
-    color: var(--foreground);;
+  /* Docs headings - FIX for headings visibility */
+  [data-theme="dark"] .sbdocs h1,
+  [data-theme="dark"] .sbdocs h2,
+  [data-theme="dark"] .sbdocs h3,
+  [data-theme="dark"] .sbdocs h4,
+  [data-theme="dark"] .sbdocs h5,
+  [data-theme="dark"] .sbdocs h6,
+  [data-theme="dark"] .sbdocs-title,
+  [data-theme="dark"] .sbdocs-h1,
+  [data-theme="dark"] .sbdocs-h2,
+  [data-theme="dark"] .sbdocs-h3 {
+    color: var(--foreground) !important;
+  }
+
+  [data-theme="highContrastDark"] .sbdocs h1,
+  [data-theme="highContrastDark"] .sbdocs h2,
+  [data-theme="highContrastDark"] .sbdocs h3,
+  [data-theme="highContrastDark"] .sbdocs h4,
+  [data-theme="highContrastDark"] .sbdocs h5,
+  [data-theme="highContrastDark"] .sbdocs h6,
+  [data-theme="highContrastDark"] .sbdocs-title,
+  [data-theme="highContrastDark"] .sbdocs-h1,
+  [data-theme="highContrastDark"] .sbdocs-h2,
+  [data-theme="highContrastDark"] .sbdocs-h3 {
+    color: var(--foreground) !important;
+  }
+
+  /* Docs paragraphs and text - FIX */
+  /* [data-theme="dark"] .sbdocs p,
+  [data-theme="dark"] .sbdocs span,
+  [data-theme="dark"] .sbdocs li,
+  [data-theme="dark"] .sbdocs-p {
+    color: var(--muted-foreground) !important;
   } */
 
-  /* Apply dark theme to all common HTML elements */
-  [data-theme="dark"] section,
-  [data-theme="dark"] article,
+  [data-theme="highContrastDark"] .sbdocs p,
+  [data-theme="highContrastDark"] .sbdocs span,
+  [data-theme="highContrastDark"] .sbdocs li,
+  [data-theme="highContrastDark"] .sbdocs-p {
+    color: var(--muted-foreground) !important;
+  }
+
+  /* Table of Contents - FIX */
+  [data-theme="dark"] .toc-wrapper,
+  [data-theme="dark"] .toc-wrapper a,
+  [data-theme="dark"] .toc-wrapper li {
+    color: var(--muted-foreground) !important;
+  }
+
+  [data-theme="dark"] .toc-wrapper a:hover {
+    color: var(--foreground) !important;
+  }
+
+  [data-theme="dark"] .toc-wrapper h3,
+  [data-theme="dark"] .toc-wrapper h4,
+  [data-theme="dark"] .toc-wrapper strong {
+    color: var(--foreground) !important;
+  }
+
+  [data-theme="highContrastDark"] .toc-wrapper,
+  [data-theme="highContrastDark"] .toc-wrapper a,
+  [data-theme="highContrastDark"] .toc-wrapper li {
+    color: var(--muted-foreground) !important;
+  }
+
+  [data-theme="highContrastDark"] .toc-wrapper a:hover {
+    color: var(--foreground) !important;
+  }
+
+  [data-theme="highContrastDark"] .toc-wrapper h3,
+  [data-theme="highContrastDark"] .toc-wrapper h4,
+  [data-theme="highContrastDark"] .toc-wrapper strong {
+    color: var(--foreground) !important;
+  }
+
+  /* On This Page sidebar - FIX */
+  [data-theme="dark"] [data-title="On this page"],
+  [data-theme="dark"] [data-title="On this page"] *,
   [data-theme="dark"] aside,
-  [data-theme="dark"] header,
-  [data-theme="dark"] footer,
-  [data-theme="dark"] main,
-  [data-theme="dark"] td,
-  [data-theme="dark"] th,
+  [data-theme="dark"] aside * {
+    color: var(--muted-foreground) !important;
+  }
+
+  [data-theme="dark"] aside h3,
+  [data-theme="dark"] aside strong {
+    color: var(--foreground) !important;
+  }
+
+  [data-theme="highContrastDark"] [data-title="On this page"],
+  [data-theme="highContrastDark"] [data-title="On this page"] *,
+  [data-theme="highContrastDark"] aside,
+  [data-theme="highContrastDark"] aside * {
+    color: var(--muted-foreground) !important;
+  }
+
+  [data-theme="highContrastDark"] aside h3,
+  [data-theme="highContrastDark"] aside strong {
+    color: var(--foreground) !important;
+  }
+
+  /* Tables - FIX for table visibility */
   [data-theme="dark"] table,
+  [data-theme="dark"] thead,
+  [data-theme="dark"] tbody,
+  [data-theme="dark"] tr,
+  [data-theme="dark"] th,
+  [data-theme="dark"] td {
+    color: var(--foreground) !important;
+    border-color: var(--border) !important;
+  }
+
+  [data-theme="dark"] th {
+    background-color: var(--muted) !important;
+    color: var(--foreground) !important;
+    font-weight: 600 !important;
+  }
+
+  [data-theme="dark"] tbody tr {
+    border-color: var(--border) !important;
+  }
+
+  [data-theme="dark"] tbody tr:hover {
+    background-color: var(--muted) !important;
+  }
+
+  [data-theme="highContrastDark"] table,
+  [data-theme="highContrastDark"] thead,
+  [data-theme="highContrastDark"] tbody,
+  [data-theme="highContrastDark"] tr,
+  [data-theme="highContrastDark"] th,
+  [data-theme="highContrastDark"] td {
+    color: var(--foreground) !important;
+    border-color: var(--border) !important;
+  }
+
+  [data-theme="highContrastDark"] th {
+    background-color: var(--muted) !important;
+    color: var(--foreground) !important;
+    font-weight: 600 !important;
+  }
+
+  [data-theme="highContrastDark"] tbody tr {
+    border-color: var(--border) !important;
+  }
+
+  [data-theme="highContrastDark"] tbody tr:hover {
+    background-color: var(--muted) !important;
+  }
+
+  /* Code blocks - FIX */
   [data-theme="dark"] pre,
   [data-theme="dark"] code {
-    background: var(--background);
-    color: var(--foreground);;
+    background-color: var(--muted) !important;
+    color: var(--foreground) !important;
   }
 
-  /* [data-theme="highContrastDark"] [class*="css-"] {
-    background: var(--background);
-    color: var(--foreground);;
-  } */
-
-  /* Apply high contrast dark theme to all common HTML elements */
-  [data-theme="highContrastDark"] div,
-  [data-theme="highContrastDark"] section,
-  [data-theme="highContrastDark"] article,
-  [data-theme="highContrastDark"] aside,
-  [data-theme="highContrastDark"] header,
-  [data-theme="highContrastDark"] footer,
-  [data-theme="highContrastDark"] main,
-  [data-theme="highContrastDark"] td,
-  [data-theme="highContrastDark"] th,
-  [data-theme="highContrastDark"] table,
   [data-theme="highContrastDark"] pre,
-  [data-theme="highContrastDark"] code,
-    [data-theme="dark"] p,
-
-  [data-theme="dark"] h1,
-
-  [data-theme="dark"] h2,
-
-  [data-theme="dark"] h3,
-
-  [data-theme="dark"] h4,
-
-  [data-theme="dark"] h5,
-
-  [data-theme="dark"] h6,
-
-  [data-theme="dark"] a,
-
-  [data-theme="dark"] svg,
-    [data-theme="dark"] li,
-  [data-theme="dark"] ul,
-  [data-theme="dark"] ol {
-    background: var(--background);
-    color: var(--foreground);;
+  [data-theme="highContrastDark"] code {
+    background-color: var(--muted) !important;
+    color: var(--foreground) !important;
   }
 
-  /* Specifically target the centered container and story preview boxes */
-  /* [data-theme="dark"] [class*="css-"][style*="justify-content: center"],
-  [data-theme="dark"] [class*="css-"][style*="min-height: 100vh"] {
-    background-color: var(--background);
-  } */
+  /* Preview area background - FIX */
+  [data-theme="dark"] .sb-show-main,
+  [data-theme="dark"] .sb-main-padded,
+  [data-theme="dark"] #storybook-preview-wrapper {
+    background-color: var(--background) !important;
+  }
 
-  /* [data-theme="highContrastDark"] [class*="css-"][style*="justify-content: center"],
-  [data-theme="highContrastDark"] [class*="css-"][style*="min-height: 100vh"] {
-    background-color: var(--background);
-  } */
+  [data-theme="highContrastDark"] .sb-show-main,
+  [data-theme="highContrastDark"] .sb-main-padded,
+  [data-theme="highContrastDark"] #storybook-preview-wrapper {
+    background-color: var(--background) !important;
+  }
 
-  /* Story preview container (canvas box) */
-  /* [data-theme="dark"] [class*="css-"][style*="position: relative"][style*="overflow: hidden"] {
-    background-color: var(--background);
-    border-color: hsl(217.2, 32.6%, 27.5%) !important;
-    box-shadow: rgba(255, 255, 255, 0.1) 0px 1px 3px 0px !important;
-  } */
+  /* Search input and form controls - FIX */
+  /* [data-theme="dark"] input,
+  [data-theme="dark"] input[type="text"],
+  [data-theme="dark"] input[type="search"], */
+  [data-theme="dark"] textarea,
+  [data-theme="dark"] select {
+    background-color: var(--input) !important;
+    color: var(--foreground) !important;
+    border-color: var(--border) !important;
+  }
 
-  [data-theme="highContrastDark"] [class*="css-"][style*="position: relative"][style*="overflow: hidden"] {
-    background-color: var(--background);
-    border-color: var(--foreground);;
-    box-shadow: rgba(255, 255, 255, 0.2) 0px 1px 3px 0px !important;
+  [data-theme="dark"] input::placeholder,
+  [data-theme="dark"] textarea::placeholder {
+    color: var(--muted-foreground) !important;
+  }
+
+  [data-theme="dark"] input:focus,
+  [data-theme="dark"] textarea:focus,
+  [data-theme="dark"] select:focus {
+    border-color: var(--ring) !important;
+    outline: none !important;
+  }
+
+  [data-theme="highContrastDark"] input,
+  [data-theme="highContrastDark"] input[type="text"],
+  [data-theme="highContrastDark"] input[type="search"],
+  [data-theme="highContrastDark"] textarea,
+  [data-theme="highContrastDark"] select {
+    background-color: var(--input) !important;
+    color: var(--foreground) !important;
+    border-color: var(--border) !important;
+  }
+
+  [data-theme="highContrastDark"] input::placeholder,
+  [data-theme="highContrastDark"] textarea::placeholder {
+    color: var(--muted-foreground) !important;
+  }
+
+  [data-theme="highContrastDark"] input:focus,
+  [data-theme="highContrastDark"] textarea:focus,
+  [data-theme="highContrastDark"] select:focus {
+    border-color: var(--ring) !important;
+    outline: none !important;
   }
 </style>
 
 <script>
-  (function() {
-    // Only run in browser environment
-    if (typeof window === 'undefined' || typeof document === 'undefined') return;
-    
-    // Listen for theme changes from preview iframe
-    window.addEventListener('message', function(event) {
-      if (event.data && event.data.type === 'STORYBOOK_THEME_CHANGE') {
-        const theme = event.data.theme;
-        const textSize = event.data.textSize;
-        
-        // Apply to manager frame
-        document.documentElement.setAttribute('data-theme', theme);
-        if (textSize) {
-          document.documentElement.style.fontSize = textSize + 'px';
-        }
-        
-        if (theme === 'dark' || theme === 'highContrastDark') {
-          document.documentElement.classList.add('dark');
-        } else {
-          document.documentElement.classList.remove('dark');
-        }
-        
-        // Also apply to preview iframe
-        const previewIframe = document.querySelector('#storybook-preview-iframe');
-        if (previewIframe && previewIframe.contentDocument) {
-          try {
-            previewIframe.contentDocument.documentElement.setAttribute('data-theme', theme);
-            if (textSize) {
-              previewIframe.contentDocument.documentElement.style.fontSize = textSize + 'px';
-            }
-            
-            if (theme === 'dark' || theme === 'highContrastDark') {
-              previewIframe.contentDocument.documentElement.classList.add('dark');
-            } else {
-              previewIframe.contentDocument.documentElement.classList.remove('dark');
-            }
-          } catch (e) {
-            // Cross-origin restriction
-          }
-        }
-      }
-    });
-
-    // Monitor Storybook's global state for theme changes
-    // This ensures theme applies even on docs-only pages
-    function monitorThemeChanges() {
-      try {
-        // Wait for Storybook API to be available
-        const checkAPI = setInterval(function() {
-          if (window.__STORYBOOK_ADDONS_CHANNEL__) {
-            const channel = window.__STORYBOOK_ADDONS_CHANNEL__;
-            
-            // Listen for global updates (toolbar changes)
-            channel.on('globalsUpdated', function(data) {
-              const globals = data.globals;
-              if (globals && globals.theme) {
-                const theme = globals.theme;
-                const textSize = globals.textSize || '16';
-                
-                // Apply to manager
-                document.documentElement.setAttribute('data-theme', theme);
-                document.documentElement.style.fontSize = textSize + 'px';
-                
-                if (theme === 'dark' || theme === 'highContrastDark') {
-                  document.documentElement.classList.add('dark');
-                } else {
-                  document.documentElement.classList.remove('dark');
-                }
-                
-                // Apply to preview iframe
-                const previewIframe = document.querySelector('#storybook-preview-iframe');
-                if (previewIframe && previewIframe.contentDocument) {
-                  try {
-                    previewIframe.contentDocument.documentElement.setAttribute('data-theme', theme);
-                    previewIframe.contentDocument.documentElement.style.fontSize = textSize + 'px';
-                    
-                    if (theme === 'dark' || theme === 'highContrastDark') {
-                      previewIframe.contentDocument.documentElement.classList.add('dark');
-                    } else {
-                      previewIframe.contentDocument.documentElement.classList.remove('dark');
-                    }
-                  } catch (e) {
-                    // Cross-origin restriction
-                  }
-                }
-              }
-            });
-            
-            clearInterval(checkAPI);
-          }
-        }, 100);
-        
-        // Stop checking after 10 seconds
-        setTimeout(function() { clearInterval(checkAPI); }, 10000);
-      } catch (e) {
-        // Failed to monitor theme changes
-      }
-    }
-
-    // Start monitoring when page loads
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', monitorThemeChanges);
-    } else {
-      monitorThemeChanges();
-    }
-  })();
+  window.sbTheme = window.sbTheme || {};
+</script>
+<script>
+  window.sbTheme.applyToManager = function (t, s) {
+    document.documentElement.setAttribute('data-theme', t);
+    if (s) document.documentElement.style.fontSize = s + 'px';
+  };
+</script>
+<script>
+  window.sbTheme.toggleManager = function (t) {
+    document.documentElement.classList.toggle('dark', t === 'dark' || t === 'highContrastDark');
+  };
+</script>
+<script>
+  var origApply = window.sbTheme.applyToManager;
+  window.sbTheme.applyToManager = function (t, s) { origApply(t, s); window.sbTheme.toggleManager(t); };
+</script>
+<script>
+  window.sbTheme.applyToPreview = function (t, s) {
+    var i = document.querySelector('#storybook-preview-iframe');
+    if (!i || !i.contentDocument) return; try { i.contentDocument.documentElement.setAttribute('data-theme', t); } catch (e) { }
+  };
+</script>
+<script>
+  window.sbTheme.setPreviewSize = function (i, s) {
+    if (s) try { i.contentDocument.documentElement.style.fontSize = s + 'px'; } catch (e) { }
+  };
+</script>
+<script>
+  window.sbTheme.togglePreview = function (i, t) {
+    try { i.contentDocument.documentElement.classList.toggle('dark', t === 'dark' || t === 'highContrastDark'); } catch (e) { }
+  };
+</script>
+<script>
+  var origPreview = window.sbTheme.applyToPreview;
+  window.sbTheme.applyToPreview = function (t, s) { origPreview(t, s); var i = document.querySelector('#storybook-preview-iframe'); if (i) { window.sbTheme.setPreviewSize(i, s); window.sbTheme.togglePreview(i, t); } };
+</script>
+<script>
+  window.addEventListener('message', function (e) {
+    if (e.data && e.data.type === 'STORYBOOK_THEME_CHANGE') { window.sbTheme.applyToManager(e.data.theme, e.data.textSize); window.sbTheme.applyToPreview(e.data.theme, e.data.textSize); }
+  });
+</script>
+<script>
+  setInterval(function () {
+    var c = window.__STORYBOOK_ADDONS_CHANNEL__; if (!c) return;
+    c.on('globalsUpdated', function (d) { if (d.globals && d.globals.theme) { var ts = d.globals.textSize || '16'; window.sbTheme.applyToManager(d.globals.theme, ts); window.sbTheme.applyToPreview(d.globals.theme, ts); } });
+  }, 100);
 </script>
