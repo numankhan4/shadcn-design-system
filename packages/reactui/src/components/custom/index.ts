@@ -40,7 +40,6 @@ export {CountrySelect} from "./phone-input/phone-input";
 export {Flag} from "./phone-input/phone-input";
 export * from "../variants/signature-pro";
 
-export * from "./confetti";
 export * from "./file-tree";
 
 // FAB (Floating Action Button)
