@@ -235,9 +235,8 @@ export const SignatureToolbar = React.forwardRef<HTMLDivElement, SignatureToolba
                     disabled={disabled}
                   >
                     <SelectTrigger 
-                      className="bg-white  cursor-pointer hover:bg-white  hover:text-foreground max-w-xs h-7! px-2.5 py-0.5 text-xs" 
+                      className="bg-background dark:bg-background cursor-pointer hover:bg-background dark:hover:bg-background hover:text-foreground max-w-xs px-2.5 py-0.5 text-xs text-foreground h-7!" 
                       aria-label="Select stroke width" 
-                      style={{height: 32}}
                     >
                       <SelectValue>
                         Size
@@ -261,11 +260,11 @@ export const SignatureToolbar = React.forwardRef<HTMLDivElement, SignatureToolba
                       type="button"
                       variant={buttonVariant}
                       disabled={disabled}
-                      className={cn("gap-2 rounded-md cursor-pointer hover:bg-background hover:text-foreground max-w-xs h-7! px-2.5 py-0.5 text-xs", buttonClassName)}
+                      className={cn("gap-2 rounded-md cursor-pointer bg-background dark:bg-background hover:bg-background dark:hover:bg-background hover:text-foreground max-w-xs px-2.5 py-0.5 text-xs text-foreground h-7", buttonClassName)}
                       aria-label="Select color"
                     >
                       Color
-                      <ChevronDown />
+                      <ChevronDown className="w-4 h-4 text-muted-foreground opacity-50" strokeWidth={1.5}/>
                     </Button>
                   </PopoverTrigger>
                   <PopoverContent className="w-64" align="start">

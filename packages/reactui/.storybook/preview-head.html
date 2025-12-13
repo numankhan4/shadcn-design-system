@@ -1,18 +1,15 @@
+<!--
+  Storybook Preview Customization
+  This file contains styles and scripts for the Storybook preview iframe
+  (where stories are rendered)
+-->
 <script>
-  // Polyfill for CommonJS require in browser environment
-  // This fixes "require is not defined" errors from components using require()
-  if (typeof window !== 'undefined' && typeof window.require === 'undefined') {
-    window.require = function (moduleId) {
-      console.warn('require() called for:', moduleId, '- Module will be loaded via dynamic import');
-      // Return a proxy that will be resolved by the bundler
-      return {};
-    };
+  if (typeof window !== 'undefined' && !window.require) {
+    window.require = function (m) { console.warn('require:', m); return {}; };
   }
-
-  // Ensure global is defined for CommonJS compatibility
-  if (typeof window !== 'undefined' && typeof window.global === 'undefined') {
-    window.global = window;
-  }
+</script>
+<script>
+  if (typeof window !== 'undefined' && !window.global) window.global = window;
 </script>
 
 <style>
@@ -56,22 +53,43 @@
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
   }
 
-  /* Dark theme backgrounds for preview iframe - ONLY target Storybook elements */
+  /* ============================================
+     DARK MODE FIXES - Preview Iframe (Story Content Area)
+     ============================================ */
+
+  /* Base background and text colors for preview iframe */
   [data-theme="dark"] body,
   [data-theme="dark"] #storybook-root,
   [data-theme="dark"] #storybook-docs {
-    background-color: var(--background);
-    color: var(--foreground);
+    background-color: var(--background) !important;
+    color: var(--foreground) !important;
+  }
+  [data-testid="tooltip"]{
+    background-color: var(--background) !important;
+    box-shadow:var(--shadow-default-sm) !important;
+  }
+  
+  .sb-bar[data-test-id="sb-preview-toolbar"] {
+    background-color: var(--background) !important;
+  }
+     [data-testid="tooltip"] button span{
+    color: var(--foreground) !important;
+  }
+       [data-testid="tooltip"] a span{
+    color: var(--foreground) !important;
+  }
+      [data-theme="dark"] [data-testid="tooltip"] button span code{
+    background-color: var(--background) !important;
   }
 
   [data-theme="highContrastDark"] body,
   [data-theme="highContrastDark"] #storybook-root,
   [data-theme="highContrastDark"] #storybook-docs {
-    background-color: hsl(0, 0%, 0%) !important;
-    color: hsl(0, 0%, 100%) !important;
+    background-color: var(--background) !important;
+    color: var(--foreground) !important;
   }
 
-  /* Target only Storybook wrapper elements, not components */
+  /* Docs wrapper and content - FIX */
   [data-theme="dark"] .sbdocs-wrapper,
   [data-theme="dark"] .sbdocs-content,
   [data-theme="dark"] .sbdocs-content .docblock-argstable,
@@ -82,8 +100,8 @@
   [data-theme="dark"] .sbdocs-preview,
   [data-theme="dark"] .sbdocs-preview>div,
   [data-theme="dark"] .sb-show-main {
-    background-color: var(--background);
-    color: var(--foreground);
+    background-color: var(--background) !important;
+    color: var(--foreground) !important;
   }
 
   [data-theme="highContrastDark"] .sbdocs-wrapper,
@@ -92,75 +110,180 @@
   [data-theme="highContrastDark"] .sbdocs-preview,
   [data-theme="highContrastDark"] .sbdocs-preview>div,
   [data-theme="highContrastDark"] .sb-show-main {
-    background-color: hsl(0, 0%, 0%) !important;
-    color: hsl(0, 0%, 100%) !important;
+    background-color: var(--background) !important;
+    color: var(--foreground) !important;
+  }
+
+  /* Docs headings - FIX for headings visibility */
+  [data-theme="dark"] .sbdocs h1,
+  [data-theme="dark"] .sbdocs h2,
+  [data-theme="dark"] .sbdocs h3,
+  [data-theme="dark"] .sbdocs h4,
+  [data-theme="dark"] .sbdocs h5,
+  [data-theme="dark"] .sbdocs h6,
+  [data-theme="dark"] .sbdocs-title,
+  [data-theme="dark"] .sbdocs-h1,
+  [data-theme="dark"] .sbdocs-h2,
+  [data-theme="dark"] .sbdocs-h3 {
+    color: var(--foreground) !important;
+    border-color: var(--border) !important;
+  }
+
+  [data-theme="highContrastDark"] .sbdocs h1,
+  [data-theme="highContrastDark"] .sbdocs h2,
+  [data-theme="highContrastDark"] .sbdocs h3,
+  [data-theme="highContrastDark"] .sbdocs h4,
+  [data-theme="highContrastDark"] .sbdocs h5,
+  [data-theme="highContrastDark"] .sbdocs h6,
+  [data-theme="highContrastDark"] .sbdocs-title,
+  [data-theme="highContrastDark"] .sbdocs-h1,
+  [data-theme="highContrastDark"] .sbdocs-h2,
+  [data-theme="highContrastDark"] .sbdocs-h3 {
+    color: var(--foreground) !important;
+    border-color: var(--border) !important;
+  }
+
+  /* Docs paragraphs and text - FIX */
+  /* [data-theme="dark"] .sbdocs p,
+  [data-theme="dark"] .sbdocs span,
+  [data-theme="dark"] .sbdocs li,
+  [data-theme="dark"] .sbdocs a,
+  [data-theme="dark"] .sbdocs-p {
+    color: var(--muted-foreground) !important;
+  } */
+
+  [data-theme="highContrastDark"] .sbdocs p,
+  [data-theme="highContrastDark"] .sbdocs span,
+  [data-theme="highContrastDark"] .sbdocs li,
+  [data-theme="highContrastDark"] .sbdocs a,
+  [data-theme="highContrastDark"] .sbdocs-p {
+    color: var(--muted-foreground) !important;
+  }
+
+  /* Links - FIX */
+  [data-theme="dark"] a {
+    color: var(--primary) !important;
+  }
+
+  [data-theme="dark"] a:hover {
+    color: var(--foreground) !important;
+  }
+
+  [data-theme="highContrastDark"] a {
+    color: var(--primary) !important;
+  }
+
+  [data-theme="highContrastDark"] a:hover {
+    color: var(--foreground) !important;
+  }
+
+  /* Tables - FIX for table visibility */
+  [data-theme="dark"] table,
+  [data-theme="dark"] thead,
+  [data-theme="dark"] tbody,
+  [data-theme="dark"] tr,
+  [data-theme="dark"] th,
+  [data-theme="dark"] td,
+  [data-theme="dark"] .docblock-argstable {
+    color: var(--foreground) !important;
+    border-color: var(--border) !important;
+    background-color: transparent !important;
+  }
+
+  [data-theme="highContrastDark"] table,
+  [data-theme="highContrastDark"] thead,
+  [data-theme="highContrastDark"] tbody,
+  [data-theme="highContrastDark"] tr,
+  [data-theme="highContrastDark"] th,
+  [data-theme="highContrastDark"] td,
+  [data-theme="highContrastDark"] .docblock-argstable {
+    color: var(--foreground) !important;
+    border-color: var(--border) !important;
+    background-color: transparent !important;
+  }
+
+  [data-theme="highContrastDark"] th {
+    background-color: var(--muted) !important;
+  }
+
+  [data-theme="highContrastDark"] tbody tr:nth-child(even) {
+    background-color: var(--muted) !important;
+  }
+
+  /* Code blocks - FIX */
+  [data-theme="dark"] pre,
+  [data-theme="dark"] code {
+    background-color: var(--muted) !important;
+    color: var(--foreground) !important;
+  }
+
+  [data-theme="highContrastDark"] pre,
+  [data-theme="highContrastDark"] code {
+    background-color: var(--muted) !important;
+    color: var(--foreground) !important;
+  }
+
+  /* Table of Contents - FIX */
+  [data-theme="dark"] .toc-wrapper,
+  [data-theme="dark"] .toc-wrapper h3,
+  [data-theme="dark"] .toc-wrapper a,
+  [data-theme="dark"] .toc-wrapper li {
+    color: var(--muted-foreground) !important;
+    background-color: transparent !important;
+  }
+
+  [data-theme="dark"] .toc-wrapper a:hover {
+    color: var(--foreground) !important;
+  }
+
+  [data-theme="highContrastDark"] .toc-wrapper,
+  [data-theme="highContrastDark"] .toc-wrapper h3,
+  [data-theme="highContrastDark"] .toc-wrapper a,
+  [data-theme="highContrastDark"] .toc-wrapper li {
+    color: var(--muted-foreground) !important;
+    background-color: transparent !important;
+  }
+
+  [data-theme="highContrastDark"] .toc-wrapper a:hover {
+    color: var(--foreground) !important;
   }
 </style>
 
 <script>
+  window.pvTheme = function (t, s) {
+    document.documentElement.setAttribute('data-theme', t);
+    if (s) document.documentElement.style.fontSize = s + 'px';
+  };
+</script>
+<script>
+  window.pvTheme.toggle = function (t) {
+    var isDark = t === 'dark' || t === 'highContrastDark';
+    document.documentElement.classList.toggle('dark', isDark);
+  };
+</script>
+<script>
+  window.pvTheme.notify = function (t, s) {
+    try { window.parent.postMessage({ type: 'STORYBOOK_THEME_CHANGE', theme: t, textSize: s || '16' }, '*'); }
+    catch (e) { }
+  };
+</script>
+<script>
+  var origPvTheme = window.pvTheme;
+  window.pvTheme = function (t, s) { origPvTheme(t, s); window.pvTheme.toggle(t); window.pvTheme.notify(t, s); };
+</script>
+<script>
   (function () {
-    // Only run in browser environment
-    if (typeof window === 'undefined' || typeof document === 'undefined') return;
-
-    // Initialize theme immediately when page loads
-    // This ensures docs pages get themed before any story decorator runs
-    function initializeTheme() {
-      try {
-        // Check for stored globals in Storybook
-        const channel = window.__STORYBOOK_ADDONS_CHANNEL__;
-        if (channel) {
-          // Listen for global updates
-          channel.on('globalsUpdated', function (data) {
-            const globals = data.globals;
-            if (globals && globals.theme) {
-              applyTheme(globals.theme, globals.textSize);
-            }
-          });
-
-          // Try to get current globals
-          channel.emit('getGlobals');
-        }
-      } catch (e) {
-        // Storybook API not ready yet
-      }
-    }
-
-    function applyTheme(theme, textSize) {
-      document.documentElement.setAttribute('data-theme', theme);
-      if (textSize) {
-        document.documentElement.style.fontSize = textSize + 'px';
-      }
-
-      if (theme === 'dark' || theme === 'highContrastDark') {
-        document.documentElement.classList.add('dark');
-      } else {
-        document.documentElement.classList.remove('dark');
-      }
-
-      // Notify parent frame
-      try {
-        window.parent.postMessage({
-          type: 'STORYBOOK_THEME_CHANGE',
-          theme: theme,
-          textSize: textSize || '16'
-        }, '*');
-      } catch (e) {
-        // Silent fail
-      }
-    }
-
-    // Start initialization
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', initializeTheme);
-    } else {
-      initializeTheme();
-    }
-
-    // Also listen for messages from parent (in case parent changes first)
-    window.addEventListener('message', function (event) {
-      if (event.data && event.data.type === 'STORYBOOK_THEME_APPLY') {
-        applyTheme(event.data.theme, event.data.textSize);
-      }
-    });
+    var c = window.__STORYBOOK_ADDONS_CHANNEL__; if (!c) return;
+    c.on('globalsUpdated', function (d) { if (d.globals && d.globals.theme) window.pvTheme(d.globals.theme, d.globals.textSize); });
   })();
+</script>
+<script>
+  (function () {
+    var c = window.__STORYBOOK_ADDONS_CHANNEL__; if (c) c.emit('getGlobals');
+  })();
+</script>
+<script>
+  window.addEventListener('message', function (e) {
+    if (e.data && e.data.type === 'STORYBOOK_THEME_APPLY') window.pvTheme(e.data.theme, e.data.textSize);
+  });
 </script>
