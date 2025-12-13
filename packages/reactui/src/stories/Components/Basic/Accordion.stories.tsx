@@ -99,7 +99,7 @@ const AccordionDefaultComponent = () => (
     <AccordionItem value="item-1">
       <AccordionTrigger className="text-left">
         <div className="flex items-center gap-3">
-          <SettingsIcon className="h-4 w-4 text-gray-600" />
+          <SettingsIcon className="h-4 w-4 text-gray-600 dark:text-white" />
           <span>Account Settings</span>
         </div>
       </AccordionTrigger>
@@ -119,7 +119,7 @@ const AccordionDefaultComponent = () => (
     <AccordionItem value="item-2">
       <AccordionTrigger className="text-left">
         <div className="flex items-center gap-3">
-          <UsersIcon className="h-4 w-4 text-gray-600" />
+          <UsersIcon className="h-4 w-4 text-gray-600 dark:text-white" />
           <span>Team Management</span>
         </div>
       </AccordionTrigger>
@@ -225,7 +225,7 @@ const AccordionNestedComponent = () => {
       <AccordionItem value="item-1">
         <AccordionTrigger className="text-left">
           <div className="flex items-center gap-3">
-            <SettingsIcon className="h-4 w-4 text-gray-600" />
+            <SettingsIcon className="h-4 w-4 text-gray-600 dark:text-white" />
             <span>Account Settings</span>
           </div>
         </AccordionTrigger>
@@ -236,7 +236,7 @@ const AccordionNestedComponent = () => {
               onOpenChange={() => toggleSection('profile')}
             >
               <CollapsibleTrigger className="flex items-center gap-2 py-2 text-sm hover:text-foreground">
-                <ChevronRightIcon className={`h-3 w-3 transition-transform ${openSections.profile ? 'rotate-90' : ''}`} />
+                <ChevronRightIcon className={`h-3 w-3 transition-transform dark:text-white ${openSections.profile ? 'rotate-90' : ''}`} />
                 Profile Information
               </CollapsibleTrigger>
               <CollapsibleContent className="pl-5 text-sm text-muted-foreground">
@@ -248,7 +248,7 @@ const AccordionNestedComponent = () => {
               onOpenChange={() => toggleSection('password')}
             >
               <CollapsibleTrigger className="flex items-center gap-2 py-2 text-sm hover:text-foreground">
-                <ChevronRightIcon className={`h-3 w-3 transition-transform ${openSections.password ? 'rotate-90' : ''}`} />
+                <ChevronRightIcon className={`h-3 w-3 transition-transform dark:text-white ${openSections.password ? 'rotate-90' : ''}`} />
                 Password & Security
               </CollapsibleTrigger>
               <CollapsibleContent className="pl-5 text-sm text-muted-foreground">
@@ -262,7 +262,7 @@ const AccordionNestedComponent = () => {
       <AccordionItem value="item-2">
         <AccordionTrigger className="text-left">
           <div className="flex items-center gap-3">
-            <UsersIcon className="h-4 w-4 text-gray-600" />
+            <UsersIcon className="h-4 w-4 text-gray-600 dark:text-white" />
             <span>Team Management</span>
           </div>
         </AccordionTrigger>
@@ -273,7 +273,7 @@ const AccordionNestedComponent = () => {
               onOpenChange={() => toggleSection('members')}
             >
               <CollapsibleTrigger className="flex items-center gap-2 py-2 text-sm hover:text-foreground">
-                <ChevronRightIcon className={`h-3 w-3 transition-transform ${openSections.members ? 'rotate-90' : ''}`} />
+                <ChevronRightIcon className={`h-3 w-3 transition-transform dark:text-white ${openSections.members ? 'rotate-90' : ''}`} />
                 Team Members
               </CollapsibleTrigger>
               <CollapsibleContent className="pl-5 text-sm text-muted-foreground">
@@ -285,7 +285,7 @@ const AccordionNestedComponent = () => {
               onOpenChange={() => toggleSection('roles')}
             >
               <CollapsibleTrigger className="flex items-center gap-2 py-2 text-sm hover:text-foreground">
-                <ChevronRightIcon className={`h-3 w-3 transition-transform ${openSections.roles ? 'rotate-90' : ''}`} />
+                <ChevronRightIcon className={`h-3 w-3 transition-transform dark:text-white ${openSections.roles ? 'rotate-90' : ''}`} />
                 Roles & Permissions
               </CollapsibleTrigger>
               <CollapsibleContent className="pl-5 text-sm text-muted-foreground">
@@ -417,7 +417,7 @@ const AccordionCollapsibleComponent = () => (
     <AccordionItem value="item-1">
       <AccordionTrigger>
         <div className="flex items-center gap-3">
-          <SettingsIcon className="h-4 w-4 text-gray-600" />
+          <SettingsIcon className="h-4 w-4 text-gray-600 dark:text-white" />
           <span>Product Features</span>
         </div>
       </AccordionTrigger>
@@ -428,7 +428,7 @@ const AccordionCollapsibleComponent = () => (
     <AccordionItem value="item-2">
       <AccordionTrigger>
         <div className="flex items-center gap-3">
-          <UsersIcon className="h-4 w-4 text-gray-600" />
+          <UsersIcon className="h-4 w-4 text-gray-600 dark:text-white" />
           <span>Shipping Information</span>
         </div>
       </AccordionTrigger>
@@ -490,7 +490,7 @@ const AccordionNonCollapsibleComponent = () => (
     <AccordionItem value="item-1">
       <AccordionTrigger>
         <div className="flex items-center gap-3">
-          <SettingsIcon className="h-4 w-4 text-gray-600" />
+          <SettingsIcon className="h-4 w-4 text-gray-600 dark:text-white" />
           <span>Getting Started</span>
         </div>
       </AccordionTrigger>
@@ -501,7 +501,7 @@ const AccordionNonCollapsibleComponent = () => (
     <AccordionItem value="item-2">
       <AccordionTrigger>
         <div className="flex items-center gap-3">
-          <UsersIcon className="h-4 w-4 text-gray-600" />
+          <UsersIcon className="h-4 w-4 text-gray-600 dark:text-white" />
           <span>Configuration</span>
         </div>
       </AccordionTrigger>
@@ -519,7 +519,7 @@ const AccordionDisabledComponent = () => (
     <AccordionItem value="item-1">
       <AccordionTrigger>
         <div className="flex items-center gap-3">
-          <SettingsIcon className="h-4 w-4 text-gray-600" />
+          <SettingsIcon className="h-4 w-4 text-gray-600 dark:text-white" />
           <span>Account Settings</span>
         </div>
       </AccordionTrigger>
@@ -530,7 +530,7 @@ const AccordionDisabledComponent = () => (
     <AccordionItem value="item-2">
       <AccordionTrigger>
         <div className="flex items-center gap-3">
-          <UsersIcon className="h-4 w-4 text-gray-600" />
+          <UsersIcon className="h-4 w-4 text-gray-600 dark:text-white" />
           <span>Security</span>
         </div>
       </AccordionTrigger>
