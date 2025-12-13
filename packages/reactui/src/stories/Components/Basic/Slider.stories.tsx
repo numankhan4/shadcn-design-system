@@ -608,7 +608,7 @@ export const WithCustomMarks: Story = {
           {marks.map((mark, index) => (
             <span
               key={index}
-              className={`inline-block ${value[0] === index ? 'text-primary font-medium' : ''
+              className={`inline-block ${value[0] === index ? 'text-primary-alt font-medium' : ''
                 }`}
             >
               {mark}
