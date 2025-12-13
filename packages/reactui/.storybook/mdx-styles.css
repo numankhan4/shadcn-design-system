@@ -110,6 +110,10 @@ html {
   padding: 0 !important;
 }
 
+#storybook-panel-root .sb-bar{
+  background-color: var(--background) !important;
+} 
+
 /* ============================================
    Typography Hierarchy
    ============================================ */
