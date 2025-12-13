@@ -109,48 +109,6 @@ export const Default: Story = {
 }
 
 /**
- * Card orientation variations
- */
-export const CardOrientationVariants: Story = {
-  render: () => (
-    <div className="">
-      <p>Horizontal</p>
-      <PaymentCardPro
-        brandLogo="https://webcomponents-qa.mycardplace.com/assets/images/i2c_logo_white.svg"
-        cardNumber="5400225544662234"
-        accountHolderName="Stephen Diamond"
-        cardBalance="2,345.09"
-        validity="06/25"
-        cvv="123"
-        programName="Consumer Cashback Signature"
-        variant="horizontal"
-        size="md"
-        cardStatus="success"
-        cardStatusText="Active"
-        cardColor="bg-[#242424]"
-      />
-      <div className="">
-        <p>Vertical</p>
-        <PaymentCardPro
-          brandLogo="https://webcomponents-qa.mycardplace.com/assets/images/i2c_logo_white.svg"
-          cardNumber="5400225544662234"
-          accountHolderName="Stephen Diamond"
-          cardBalance="2,345.09"
-          validity="06/25"
-          cvv="123"
-          programName="Consumer Cashback Signature"
-          variant="vertical"
-          size="md"
-          cardStatus="success"
-          cardStatusText="Active"
-          cardColor="bg-[#242424]"
-        />
-      </div>
-    </div>
-  ),
-}
-
-/**
  * All available card sizes
  */
 export const Sizes: Story = {
@@ -170,6 +128,7 @@ export const Sizes: Story = {
               variant="horizontal"
               size="sm"
               cardColor="bg-[#242424]"
+              cardStatus="success"
                programName="Consumer Cashback Signature"
             />
           </div>
@@ -184,6 +143,7 @@ export const Sizes: Story = {
               variant="horizontal"
               size="md"
               cardColor="bg-[#242424]"
+              cardStatus="success"
                programName="Consumer Cashback Signature"
             />
           </div>
@@ -199,6 +159,7 @@ export const Sizes: Story = {
               size="lg"
               cardColor="bg-[#242424]"
                programName="Consumer Cashback Signature"
+               cardStatus="success"
             />
           </div>
           <div>
@@ -213,6 +174,7 @@ export const Sizes: Story = {
               size="xl"
               cardColor="bg-[#242424]"
                programName="Consumer Cashback Signature"
+                cardStatus="success"
             />
           </div>
         </div>
@@ -232,6 +194,7 @@ export const Sizes: Story = {
               size="sm"
               cardColor="bg-[#242424]"
                programName="Consumer Cashback Signature"
+               cardStatus="success"
             />
           </div>
           <div>
@@ -245,6 +208,7 @@ export const Sizes: Story = {
               size="md"
               cardColor="bg-[#242424]"
                programName="Consumer Cashback Signature"
+                cardStatus="success"
             />
           </div>
           <div>
@@ -257,6 +221,7 @@ export const Sizes: Story = {
               variant="vertical"
               size="lg"
               cardColor="bg-[#242424]"
+               cardStatus="success"
                programName="Consumer Cashback Signature"
             />
           </div>
@@ -270,6 +235,7 @@ export const Sizes: Story = {
               variant="vertical"
               size="xl"
               cardColor="bg-[#242424]"
+                cardStatus="success"
                programName="Consumer Cashback Signature"
             />
           </div>
@@ -285,17 +251,22 @@ export const Sizes: Story = {
 export const MinimalCard: Story = {
   render: () => (
     <div className="">
-      <PaymentCardPro
-        cardNumber="4111111111111111"
-        accountHolderName="John Doe"
-        validity="12/25"
-        cvv="123"
-        hideStatus={true}
-        hideLogo={true}
+      <PaymentCardProGroup
         variant="horizontal"
         size="md"
         cardColor="bg-[#242424]"
-      />
+        hideStatus={true}
+        hideLogo={true}
+      >
+        <PaymentCardProHolder accountHolderName="John Doe" />
+        <PaymentCardProNumber cardNumber="4111111111111111" />
+        <div className="flex items-center justify-between">
+          <PaymentCardProValidity validity="12/25" validityLabel="VALID THRU" />
+            <PaymentCardProCVV cvv="123" cvvLabel="CVV" />
+            <PaymentCardProFooter programName="" cardNumber="4111111111111111" />
+        </div>
+        
+      </PaymentCardProGroup>
     </div>
   ),
 }
