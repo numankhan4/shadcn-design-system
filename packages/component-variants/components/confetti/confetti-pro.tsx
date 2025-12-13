@@ -341,6 +341,93 @@ export const ConfettiPro = React.forwardRef<HTMLButtonElement, ConfettiProProps>
 
 ConfettiPro.displayName = 'ConfettiPro';
 
+
+// ============================================================================
+// Falling From Top Button Component
+// ============================================================================
+
+export interface FallingFromTopButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+  /** Duration of the falling confetti animation in milliseconds */
+  duration?: number;
+  /** Number of particles per animation frame */
+  particleCount?: number;
+  /** Custom colors for the falling confetti */
+  colors?: string[];
+  /** Custom shapes for the falling confetti */
+  shapes?: ConfettiOptions['shapes'];
+  children?: React.ReactNode;
+}
+
+export const FallingFromTopButton = React.forwardRef<
+  HTMLButtonElement,
+  FallingFromTopButtonProps
+>(
+  (
+    {
+      duration = 2 * 1000,
+      particleCount = 5,
+      colors = ['#4C7BFF', '#337FC2', '#FF69B4', '#71B771', '#D5AE08', '#F5B749', '#B964D1'],
+      shapes = ['square', 'circle'],
+      children,
+      onClick,
+      ...props
+    },
+    ref
+  ) => {
+    const handleClick = React.useCallback(
+      (event: React.MouseEvent<HTMLButtonElement>) => {
+        try {
+          const animationEnd = Date.now() + duration;
+
+          const randomInRange = (min: number, max: number) =>
+            Math.random() * (max - min) + min;
+
+          // Preprocess shapes for canvas-confetti
+          const processedShapes = preprocessShapes(shapes);
+
+          const frame = () => {
+            if (Date.now() > animationEnd) return;
+
+            // Confetti falls from the top (y: -0.5 starts above viewport)
+            confetti({
+              particleCount,
+              angle: 270, // Straight down
+              spread: 60, // Slight spread left and right
+              startVelocity: 15,
+              decay: 0.95,
+              gravity: 2, // Strong gravity to pull downward
+              origin: { x: randomInRange(0, 1), y: -0.5 }, // Random X, above viewport
+              colors,
+              shapes: processedShapes,
+              ticks: 100,
+            } as confetti.Options);
+
+            requestAnimationFrame(frame);
+          };
+
+          frame();
+          onClick?.(event);
+        } catch (error) {
+          console.error("Falling from top confetti error:", error);
+        }
+      },
+      [duration, particleCount, colors, shapes, onClick]
+    );
+
+    return (
+      <Button
+        ref={ref}
+        onClick={handleClick}
+        {...props}
+      >
+        {children}
+      </Button>
+    );
+  }
+);
+
+FallingFromTopButton.displayName = 'FallingFromTopButton';
+
 // ============================================
 // USAGE EXAMPLES
 // ============================================
