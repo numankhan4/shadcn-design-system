@@ -53,7 +53,7 @@ export const Default: Story = {
       <Collapsible
         open={isOpen}
         onOpenChange={setIsOpen}
-        className="flex w-[350px] flex-col gap-2"
+        className="flex w-[300px] sm:w-[350px] flex-col gap-2"
       >
         <div className="flex items-center justify-between gap-4 px-4">
           <h4 className="text-sm font-semibold">
@@ -94,8 +94,8 @@ export const Default: Story = {
  */
 export const Disabled: Story = {
   render: () => (
-    <div className="w-full w-[350px]">
-      <Collapsible className="w-[350px]" disabled>
+    <div className="w-full w-[300px] sm:w-[350px]">
+      <Collapsible className="w-[300px] sm:w-[350px]" disabled>
         <CollapsibleTrigger 
           className="flex h-9 w-full items-center justify-between rounded-lg border border-[var(--input)] px-4 py-2 text-sm font-semibold text-[var(--foreground)] shadow-[0_1px_2px_0_rgba(20,52,203,0.05)] opacity-50 cursor-not-allowed"
         >
@@ -135,7 +135,7 @@ export const Bordered: Story = {
     };
 
     return (
-      <div className="w-[350px] rounded-lg border border-[var(--border)]">
+      <div className="w-[300px] sm:w-[350px] rounded-lg border border-[var(--border)]">
         <Collapsible open={openFolders.root} onOpenChange={() => toggleFolder('root')}>
           <CollapsibleTrigger 
             className="flex h-8 w-full items-center justify-between px-4 py-2 text-sm font-medium hover:bg-[color-mix(in_srgb,var(--accent)_50%,transparent)] transition-colors"
@@ -224,7 +224,7 @@ export const BorderedWithCheckbox: Story = {
     };
 
     return (
-      <div className="w-[350px] rounded-lg border border-[var(--border)]">
+      <div className="w-[300px] sm:w-[350px] rounded-lg border border-[var(--border)]">
         <Collapsible open={openFolders.root} onOpenChange={() => toggleFolder('root')}>
           <CollapsibleTrigger 
             className="flex h-8 w-full items-center justify-between px-4 py-2 text-sm font-medium hover:bg-[color-mix(in_srgb,var(--accent)_50%,transparent)] transition-colors"
