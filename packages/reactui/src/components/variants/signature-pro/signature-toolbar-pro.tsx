@@ -235,9 +235,8 @@ export const SignatureToolbar = React.forwardRef<HTMLDivElement, SignatureToolba
                     disabled={disabled}
                   >
                     <SelectTrigger 
-                      className="bg-background dark:bg-background cursor-pointer hover:bg-background dark:hover:bg-background hover:text-foreground max-w-xs px-2.5 py-0.5 text-xs text-foreground" 
+                      className="bg-background dark:bg-background cursor-pointer hover:bg-background dark:hover:bg-background hover:text-foreground max-w-xs px-2.5 py-0.5 text-xs text-foreground h-7!" 
                       aria-label="Select stroke width" 
-                      style={{height: 32}}
                     >
                       <SelectValue>
                         Size

@@ -584,9 +584,10 @@ export const VerticalOrientation: Story = {
 
 export const WithCustomMarks: Story = {
   render: () => {
-    const [value, setValue] = React.useState([3]);
-    const marks = ['Very Low', 'Low', 'Medium', 'High', 'Very High'];
-    const transform = ['0', '-11', '0', '16', '0'];
+    const [value, setValue] = React.useState([1]);
+
+    // Only 3 levels now
+    const marks = ['Low', 'Medium', 'High'];
 
     return (
       <div className="w-full max-w-[800px] space-y-4">
@@ -594,24 +595,24 @@ export const WithCustomMarks: Story = {
           <Label>Priority Level</Label>
           <Badge variant="outline">{marks[value[0]]}</Badge>
         </div>
+
         <Slider
           value={value}
           onValueChange={setValue}
           min={0}
-          max={4}
+          max={2}
           step={1}
         />
+
         <div className="flex justify-between text-xs text-muted-foreground px-1">
           {marks.map((mark, index) => (
-              <span
-                  key={index}
-                  className={`inline-block ${value[0] === index ? 'text-primary font-medium' : ''}`}
-                  style={{
-                    transform: transform[index] !== '0' ? `translateX(${transform[index]}px)` : undefined
-                  }}
-              >
-                {mark}
-              </span>
+            <span
+              key={index}
+              className={`inline-block ${value[0] === index ? 'text-primary font-medium' : ''
+                }`}
+            >
+              {mark}
+            </span>
           ))}
         </div>
       </div>
@@ -620,7 +621,8 @@ export const WithCustomMarks: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'A slider with custom labeled marks to provide context for discrete values.'
+        story:
+          'A slider with simplified priority levels (Low, Medium, High) and no transform adjustments.'
       }
     }
   }
