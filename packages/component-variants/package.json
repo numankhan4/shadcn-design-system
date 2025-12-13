@@ -20,7 +20,13 @@
     "test": "node scripts/test-variants.js"
   },
   "dependencies": {
-    "@c4/shad-icons": "^1.0.0"
+    "@c4/shad-icons": "workspace:*",
+    "color": "^5.0.2",
+    "lucide-react": "^0.400.0",
+    "radix-ui": "^1.4.3",
+    "@radix-ui/react-slider": "^1.3.6",
+    "class-variance-authority": "^0.7.1",
+    "react-hook-form": "^7.62.0"
   },
   "peerDependencies": {
     "@c4/reactui": ">=0.1.0",
