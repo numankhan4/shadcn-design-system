@@ -50,8 +50,8 @@ export const Default: Story = {
           </CarouselItem>
         ))}
       </CarouselContent>
-      <CarouselPrevious className="bg-background text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
-      <CarouselNext className="bg-background text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
+      <CarouselPrevious className="bg-background !border-border dark:!border-border text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
+      <CarouselNext className="bg-background !border-border dark:!border-border text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
     </Carousel>
   ),
   parameters: {
@@ -83,8 +83,8 @@ export default function CarouselDemo() {
           </CarouselItem>
         ))}
       </CarouselContent>
-      <CarouselPrevious className="bg-background text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
-      <CarouselNext className="bg-background text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
+      <CarouselPrevious className="bg-background !border-border dark:!border-border text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
+      <CarouselNext className="bg-background !border-border dark:!border-border text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
     </Carousel>
   );
 }`
@@ -115,8 +115,8 @@ export const TwoCards: Story = {
           </CarouselItem>
         ))}
       </CarouselContent>
-      <CarouselPrevious className="bg-background text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
-      <CarouselNext className="bg-background text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
+      <CarouselPrevious className="bg-background !border-border dark:!border-border text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
+      <CarouselNext className="bg-background !border-border dark:!border-border text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
     </Carousel>
   ),
   parameters: {
@@ -153,8 +153,8 @@ export default function CarouselTwoCards() {
           </CarouselItem>
         ))}
       </CarouselContent>
-      <CarouselPrevious className="bg-background text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
-      <CarouselNext className="bg-background text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
+      <CarouselPrevious className="bg-background !border-border dark:!border-border text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
+      <CarouselNext className="bg-background !border-border dark:!border-border text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
     </Carousel>
   );
 }`
@@ -185,8 +185,8 @@ export const Sizes: Story = {
           </CarouselItem>
         ))}
       </CarouselContent>
-      <CarouselPrevious className="bg-background text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
-      <CarouselNext className="bg-background text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
+      <CarouselPrevious className="bg-background !border-border dark:!border-border text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
+      <CarouselNext className="bg-background !border-border dark:!border-border text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
     </Carousel>
   ),
   parameters: {
@@ -223,8 +223,8 @@ export default function CarouselThreeCards() {
           </CarouselItem>
         ))}
       </CarouselContent>
-      <CarouselPrevious className="bg-background text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
-      <CarouselNext className="bg-background text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
+      <CarouselPrevious className="bg-background !border-border dark:!border-border text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
+      <CarouselNext className="bg-background !border-border dark:!border-border text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
     </Carousel>
   );
 }`
@@ -252,8 +252,8 @@ export const Spacing: Story = {
           </CarouselItem>
         ))}
       </CarouselContent>
-      <CarouselPrevious className="bg-background text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
-      <CarouselNext className="bg-background text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
+      <CarouselPrevious className="bg-background !border-border dark:!border-border text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
+      <CarouselNext className="bg-background !border-border dark:!border-border text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
     </Carousel>
   ),
   parameters: {
@@ -291,8 +291,8 @@ export const Orientation: Story = {
             </CarouselItem>
           ))}
         </CarouselContent>
-        <CarouselPrevious className="bg-background text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
-        <CarouselNext className="bg-background text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
+        <CarouselPrevious className="bg-background !border-border dark:!border-border text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
+        <CarouselNext className="bg-background !border-border dark:!border-border text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
       </Carousel>
     </div>
   ),
@@ -330,8 +330,8 @@ export const Options: Story = {
           </CarouselItem>
         ))}
       </CarouselContent>
-      <CarouselPrevious className="bg-background text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
-      <CarouselNext className="bg-background text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
+      <CarouselPrevious className="bg-background !border-border dark:!border-border text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
+      <CarouselNext className="bg-background !border-border dark:!border-border text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
     </Carousel>
   ),
   parameters: {
@@ -379,8 +379,8 @@ export const API: Story = {
               </CarouselItem>
             ))}
           </CarouselContent>
-          <CarouselPrevious className="bg-background text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
-          <CarouselNext className="bg-background text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
+          <CarouselPrevious className="bg-background !border-border dark:!border-border text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
+          <CarouselNext className="bg-background !border-border dark:!border-border text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
         </Carousel>
         <div className="py-2 text-center text-sm text-muted-foreground">
           Slide {current} of {count}
@@ -432,8 +432,8 @@ export const Events: Story = {
               </CarouselItem>
               ))}
           </CarouselContent>
-          <CarouselPrevious className="bg-background text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
-          <CarouselNext className="bg-background text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
+          <CarouselPrevious className="bg-background !border-border dark:!border-border text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
+          <CarouselNext className="bg-background !border-border dark:!border-border text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
         </Carousel>
         <div className="py-2 text-center text-sm text-muted-foreground">
           Current slide index: {selectedIndex}
@@ -481,8 +481,8 @@ export const Events: Story = {
 //             </CarouselItem>
 //           ))}
 //         </CarouselContent>
-      // <CarouselPrevious className="bg-background text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
-      // <CarouselNext className="bg-background text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
+      // <CarouselPrevious className="bg-background !border-border dark:!border-border text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
+      // <CarouselNext className="bg-background !border-border dark:!border-border text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
 //       </Carousel>
 //     );
 //   },
