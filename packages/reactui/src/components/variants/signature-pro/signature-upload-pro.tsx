@@ -106,33 +106,33 @@ export const SignatureUpload = React.forwardRef<HTMLDivElement, SignatureUploadP
     // Calculate responsive dimensions
     const containerRef = React.useRef<HTMLDivElement>(null)
     const [dimensions, setDimensions] = React.useState({ width, height })
+    const [isMobile, setIsMobile] = React.useState(false)
 
     React.useEffect(() => {
-      if (!responsive || !containerRef.current) {
-        setDimensions({ width, height })
-        return
-      }
-
       const updateDimensions = () => {
         const container = containerRef.current
         if (!container) return
 
         const containerWidth = container.clientWidth
         const aspectRatio = width / height
-        const isMobile = window.innerWidth < 640
+        const isMobileView = window.innerWidth < 640
+
+        setIsMobile(isMobileView)
 
         // Calculate new dimensions
         let newWidth = width  // Default to original width
         let newHeight = height // Default to original height
 
-        if (isMobile) {
-          // Mobile: scale down to fit container
-          newWidth = Math.min(containerWidth - 16, width) // 16px padding on mobile
-          newHeight = maintainAspectRatio ? newWidth / aspectRatio : Math.min(newHeight, 250)
-        } else {
-          // Desktop: use original dimensions
-          newWidth = width
-          newHeight = height
+        if (responsive) {
+          if (isMobileView) {
+            // Mobile: scale down to fit container
+            newWidth = Math.min(containerWidth - 16, width) // 16px padding on mobile
+            newHeight = maintainAspectRatio ? newWidth / aspectRatio : Math.min(newHeight, 250)
+          } else {
+            // Desktop: use original dimensions
+            newWidth = width
+            newHeight = height
+          }
         }
 
         setDimensions({ width: newWidth, height: newHeight })
@@ -190,8 +190,8 @@ export const SignatureUpload = React.forwardRef<HTMLDivElement, SignatureUploadP
             )}
             style={{ 
               width: responsive ? '100%' : dimensions.width,
-              height: dimensions.height,
-              minHeight: dimensions.height,
+              height: isMobile ? 'auto' : dimensions.height,
+              minHeight: isMobile ? 'auto' : dimensions.height,
               padding: dimensions.height < 250 ? '1rem' : '1.5rem',
             }}
           >
