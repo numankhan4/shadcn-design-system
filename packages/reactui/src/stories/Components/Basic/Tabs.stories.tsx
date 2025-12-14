@@ -451,24 +451,18 @@ export const TabsWithIconsAndBadges: Story = {
   },
   render: (args) => (
     <Tabs {...args}>
-      <TabsList className="bg-background rounded-none p-0 h-auto w-full justify-start border-b">
-        <TabsTrigger
-          value="general"
-          className="flex items-center gap-2 bg-background data-[state=active]:border-[#1336EF] data-[state=active]:text-[#1336EF] dark:data-[state=active]:border-primary h-full rounded-none border-0 border-b-2 border-transparent data-[state=active]:shadow-none px-4 py-2.5 font-medium text-sm text-muted-foreground hover:text-foreground transition-colors whitespace-nowrap"
-        >
-          <ListCollapseIcon className="w-4 h-4"/>
-          General
-        </TabsTrigger>
+      <TabsList className="bg-background rounded-none p-0 h-auto w-full justify-start overflow-x-auto">
+        
         <TabsTrigger
           value="billing"
-          className="flex items-center gap-2 bg-background data-[state=active]:border-[#1336EF] data-[state=active]:text-[#1336EF] dark:data-[state=active]:border-primary h-full rounded-none border-0 border-b-2 border-transparent data-[state=active]:shadow-none px-4 py-2.5 font-medium text-sm text-muted-foreground hover:text-foreground transition-colors whitespace-nowrap"
+          className="flex items-center gap-2 bg-background data-[state=active]:border-[#1434CBFC] data-[state=active]:text-[#1434CBFC] dark:data-[state=active]:text-[#99C6FFFC] dark:data-[state=active]:border-[#99C6FFFC] h-full rounded-none border-0 border-b-2 border-transparent data-[state=active]:shadow-none px-4 py-2.5 font-medium text-sm text-muted-foreground hover:text-foreground transition-colors whitespace-nowrap"
         >
           <ReceiptTextIcon className="w-4 h-4"/>
           Billing
         </TabsTrigger>
         <TabsTrigger
           value="notifications"
-          className="flex items-center gap-2 bg-background data-[state=active]:border-[#1336EF] data-[state=active]:text-[#1336EF] dark:data-[state=active]:border-primary h-full rounded-none border-0 border-b-2 border-transparent data-[state=active]:shadow-none px-4 py-2.5 font-medium text-sm text-muted-foreground hover:text-foreground transition-colors whitespace-nowrap"
+          className="flex items-center gap-2 bg-background data-[state=active]:border-[#1434CBFC] data-[state=active]:text-[#1434CBFC] dark:data-[state=active]:text-[#99C6FFFC] dark:data-[state=active]:border-[#99C6FFFC] h-full rounded-none border-0 border-b-2 border-transparent data-[state=active]:shadow-none px-4 py-2.5 font-medium text-sm text-muted-foreground hover:text-foreground transition-colors whitespace-nowrap"
         >
           <BellIcon className="w-4 h-4"/>
           Notifications
@@ -502,17 +496,17 @@ export const TabsSizes: Story = {
 import { ListCollapseIcon, ReceiptTextIcon, ShieldCheckIcon } from '@c4/shad-icons';
 
 export function MyComponent() {
-  const tabClasses = {
-    sm: "flex items-center gap-1.5 bg-background data-[state=active]:border-[#1336EF] data-[state=active]:text-[#1336EF] dark:data-[state=active]:border-primary h-full rounded-none border-0 border-b-2 border-transparent data-[state=active]:shadow-none px-3 py-2 font-medium text-sm text-muted-foreground hover:text-foreground transition-colors whitespace-nowrap",
-    md: "flex items-center gap-2 bg-background data-[state=active]:border-[#1336EF] data-[state=active]:text-[#1336EF] dark:data-[state=active]:border-primary h-full rounded-none border-0 border-b-2 border-transparent data-[state=active]:shadow-none px-4 py-2.5 font-medium text-sm text-muted-foreground hover:text-foreground transition-colors whitespace-nowrap",
-    lg: "flex items-center gap-2 bg-background data-[state=active]:border-[#1336EF] data-[state=active]:text-[#1336EF] dark:data-[state=active]:border-primary h-full rounded-none border-0 border-b-2 border-transparent data-[state=active]:shadow-none px-4 py-3 font-medium text-base text-muted-foreground hover:text-foreground transition-colors whitespace-nowrap",
-  };
+    const tabClasses = {
+      sm: "flex items-center bg-background data-[state=active]:border-[#1336EF] data-[state=active]:text-[#1336EF] dark:data-[state=active]:border-primary h-full rounded-none border-0 border-b-2 border-transparent data-[state=active]:shadow-none px-2 pt-0.5 pb-0.5 font-medium text-sm text-muted-foreground hover:text-foreground transition-colors whitespace-nowrap",
+      md: "flex items-center gap-2 bg-background data-[state=active]:border-[#1336EF] data-[state=active]:text-[#1336EF] dark:data-[state=active]:border-primary h-full rounded-none border-0 border-b-2 border-transparent data-[state=active]:shadow-none px-2.5 py-1 font-medium text-sm text-muted-foreground hover:text-foreground transition-colors whitespace-nowrap",
+      lg: "flex items-center gap-2 bg-background data-[state=active]:border-[#1336EF] data-[state=active]:text-[#1336EF] dark:data-[state=active]:border-primary h-full rounded-none border-0 border-b-2 border-transparent data-[state=active]:shadow-none px-3 pt-0.5 pb-0.5 font-medium text-base text-muted-foreground hover:text-foreground transition-colors whitespace-nowrap",
+    };
 
-  const iconSizes = {
-    sm: "w-4 h-4",
-    md: "w-5 h-5",
-    lg: "w-5 h-5",
-  };
+    const iconSizes = {
+      sm: "w-4 h-4",
+      md: "w-4 h-4",
+      lg: "w-5 h-5",
+    };
 
   return (
     <div className="space-y-12">
@@ -547,7 +541,7 @@ export function MyComponent() {
       <div className="space-y-4">
         <div>
           <h3 className="text-lg font-semibold">md</h3>
-          <p className="text-sm text-muted-foreground">Icon: 20×20, Text: 14px (text-sm)</p>
+          <p className="text-sm text-muted-foreground">Icon: 16×16, Text: 14px (text-sm)</p>
         </div>
         <Tabs defaultValue="general" className="w-96">
           <TabsList className="bg-background rounded-none p-0 h-auto w-full justify-start border-b">
@@ -604,14 +598,14 @@ export function MyComponent() {
   },
   render: () => {
     const tabClasses = {
-      sm: "flex items-center gap-1.5 bg-background data-[state=active]:border-[#1336EF] data-[state=active]:text-[#1336EF] dark:data-[state=active]:border-primary h-full rounded-none border-0 border-b-2 border-transparent data-[state=active]:shadow-none px-3 py-2 font-medium text-sm text-muted-foreground hover:text-foreground transition-colors whitespace-nowrap",
-      md: "flex items-center gap-2 bg-background data-[state=active]:border-[#1336EF] data-[state=active]:text-[#1336EF] dark:data-[state=active]:border-primary h-full rounded-none border-0 border-b-2 border-transparent data-[state=active]:shadow-none px-4 py-2.5 font-medium text-sm text-muted-foreground hover:text-foreground transition-colors whitespace-nowrap",
-      lg: "flex items-center gap-2 bg-background data-[state=active]:border-[#1336EF] data-[state=active]:text-[#1336EF] dark:data-[state=active]:border-primary h-full rounded-none border-0 border-b-2 border-transparent data-[state=active]:shadow-none px-4 py-3 font-medium text-base text-muted-foreground hover:text-foreground transition-colors whitespace-nowrap",
+      sm: "flex items-center bg-background data-[state=active]:border-[#1336EF] data-[state=active]:text-[#1336EF] dark:data-[state=active]:border-primary h-full rounded-none border-0 border-b-2 border-transparent data-[state=active]:shadow-none px-2 pt-0.5 pb-0.5 font-medium text-sm text-muted-foreground hover:text-foreground transition-colors whitespace-nowrap",
+      md: "flex items-center gap-2 bg-background data-[state=active]:border-[#1336EF] data-[state=active]:text-[#1336EF] dark:data-[state=active]:border-primary h-full rounded-none border-0 border-b-2 border-transparent data-[state=active]:shadow-none px-2.5 py-1 font-medium text-sm text-muted-foreground hover:text-foreground transition-colors whitespace-nowrap",
+      lg: "flex items-center gap-2 bg-background data-[state=active]:border-[#1336EF] data-[state=active]:text-[#1336EF] dark:data-[state=active]:border-primary h-full rounded-none border-0 border-b-2 border-transparent data-[state=active]:shadow-none px-3 pt-0.5 pb-0.5 font-medium text-base text-muted-foreground hover:text-foreground transition-colors whitespace-nowrap",
     };
 
     const iconSizes = {
       sm: "w-4 h-4",
-      md: "w-5 h-5",
+      md: "w-4 h-4",
       lg: "w-5 h-5",
     };
 
@@ -648,7 +642,7 @@ export function MyComponent() {
         <div className="space-y-4">
           <div>
             <h3 className="text-lg font-semibold">md</h3>
-            <p className="text-sm text-muted-foreground">Icon: 20×20, Text: 14px (text-sm)</p>
+            <p className="text-sm text-muted-foreground">Icon: 16×16, Text: 14px (text-sm)</p>
           </div>
           <Tabs defaultValue="general" className="w-96">
             <TabsList className="bg-background rounded-none p-0 h-auto w-full justify-start border-b">
