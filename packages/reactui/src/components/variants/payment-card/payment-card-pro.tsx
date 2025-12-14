@@ -276,7 +276,7 @@ export const PaymentCardProHolder = React.forwardRef<HTMLDivElement, PaymentCard
     const { size } = usePaymentCardProContext()
 
     return (
-      <div ref={ref} className={cn(textSizeClasses[size], className)}>
+      <div ref={ref} className={cn(textSizeClasses[size], "mb-0.5",className)}>
         {accountHolderName}
       </div>
     )
@@ -297,15 +297,24 @@ export const PaymentCardProNumber = React.forwardRef<HTMLDivElement, PaymentCard
       const last4 = cardNumber.substring(cardNumber.length - 4)
       const middleMaskCount = cardNumber.length - 10
       
+      // Calculate how to split middle dots (2 + 4 for 6 dots, adjust for other counts)
+      let middleDotsFormatted = ""
+      if (middleMaskCount > 0) {
+        const dots = Array(middleMaskCount).fill("•").join("")
+        // Split as 2 + remaining (typically 2 + 4 for 16-digit cards)
+        const firstGroup = dots.substring(0, 2)
+        const secondGroup = dots.substring(2)
+        middleDotsFormatted = secondGroup ? `${firstGroup} ${secondGroup}` : firstGroup
+      }
+      
       // Format with spacing
       const formattedFirst6 = first6.replace(/.{4}/g, "$& ").trim()
       const formattedLast4 = last4.replace(/.{4}/g, "$& ").trim()
       
       return (
-        <div ref={ref} className={cn(numberSizeClasses[size], className)}>
+        <div ref={ref} className={cn(numberSizeClasses[size], "mb-1", className)}>
           {formattedFirst6}
-          {" "}
-          <span className="tracking-wider">{Array(middleMaskCount).fill("•").join("")}</span>
+          {middleDotsFormatted && ` ${middleDotsFormatted}`}
           {" "}
           {formattedLast4}
         </div>
@@ -401,7 +410,7 @@ export const PaymentCardProValidity = React.forwardRef<HTMLDivElement, PaymentCa
     }
 
     return (
-      <div ref={ref} className={cn("flex items-center gap-2", className)}>
+      <div ref={ref} className={cn("flex items-center gap-2 flex-wrap", className)}>
         <div className={cn("uppercase font-medium opacity-70", labelSizeClasses[size])}>{validityLabel}</div>
         <div className={cn("font-medium", valueSizeClasses[size])}>{displayValidity}</div>
       </div>
@@ -432,7 +441,7 @@ export const PaymentCardProCVV = React.forwardRef<HTMLDivElement, PaymentCardPro
     }
 
     return (
-      <div ref={ref} className={cn("flex items-center gap-2", className)}>
+      <div ref={ref} className={cn("flex items-center gap-2 flex-wrap", className)}>
         <div className={cn("uppercase font-medium opacity-70", labelSizeClasses[size])}>{cvvLabel}</div>
         <div className={cn("font-medium", valueSizeClasses[size])}>{displayCVV}</div>
       </div>
@@ -574,7 +583,7 @@ export const PaymentCardPro = React.forwardRef<HTMLDivElement, PaymentCardProPro
               />
             )}
             <div className="flex items-center justify-between">
-              <div className="flex gap-6">
+              <div className="flex gap-6 my-1">
                 <PaymentCardProValidity validity={validity} validityLabel={validityLabel} />
                 <PaymentCardProCVV cvv={cvv} cvvLabel={cvvLabel} />
               </div>
@@ -592,13 +601,9 @@ export const PaymentCardPro = React.forwardRef<HTMLDivElement, PaymentCardProPro
                 balancePrefix={balancePrefix}
               />
             )}
-            <div className="my-5 flex flex-col gap-3">
-              <div>
-                <PaymentCardProCVV cvv={cvv} cvvLabel={cvvLabel} />
-              </div>
-              <div>
-                <PaymentCardProValidity validity={validity} validityLabel={validityLabel} />
-              </div>
+            <div className="my-5 flex gap-8">
+              <PaymentCardProValidity validity={validity} validityLabel={validityLabel} />
+              <PaymentCardProCVV cvv={cvv} cvvLabel={cvvLabel} />
             </div>
             <PaymentCardProFooter programName={programName} cardNumber={cardNumber} />
           </>
