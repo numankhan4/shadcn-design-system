@@ -38,20 +38,20 @@ type Story = StoryObj<typeof meta>;
  */
 export const Default: Story = {
   render: () => (
-    <Carousel className="w-full md:max-w-[350px]">
+    <Carousel className="w-full max-w-xs md:max-w-[350px]">
       <CarouselContent className="!ml-0">
         {Array.from({ length: 5 }).map((_, index) => (
           <CarouselItem key={index} className="p-2">
             <Card className="h-[374px] rounded-[14px] border-[var(--border)] [box-shadow:var(--shadow-default-sm)]">
-              <CardContent className="flex items-center justify-center p-6 h-full">
+              <CardContent className="flex aspect-square items-center justify-center p-6 h-full">
                 <span className="text-4xl font-semibold">{index + 1}</span>
               </CardContent>
             </Card>
           </CarouselItem>
         ))}
       </CarouselContent>
-      <CarouselPrevious className="bg-background text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
-      <CarouselNext className="bg-background text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
+      <CarouselPrevious className=" bg-background !border-border dark:!border-border text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
+      <CarouselNext className=" bg-background !border-border dark:!border-border text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
     </Carousel>
   ),
   parameters: {
@@ -71,20 +71,20 @@ import { Card, CardContent } from "@/components/ui/card";
 
 export default function CarouselDemo() {
   return (
-    <Carousel className="w-full max-w-[350px]">
+    <Carousel className="w-full max-w-xs max-w-[350px]">
       <CarouselContent>
         {Array.from({ length: 5 }).map((_, index) => (
           <CarouselItem key={index}>
             <Card className="h-[374px] rounded-[14px] border-[var(--border)] [box-shadow:var(--shadow-default-sm)]">
-              <CardContent className="flex items-center justify-center p-6 h-full">
+              <CardContent className="flex aspect-square items-center justify-center p-6 h-full">
                 <span className="text-4xl font-semibold">{index + 1}</span>
               </CardContent>
             </Card>
           </CarouselItem>
         ))}
       </CarouselContent>
-      <CarouselPrevious className="bg-background text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
-      <CarouselNext className="bg-background text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
+      <CarouselPrevious className=" bg-background !border-border dark:!border-border text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
+      <CarouselNext className=" bg-background !border-border dark:!border-border text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
     </Carousel>
   );
 }`
@@ -102,21 +102,21 @@ export const TwoCards: Story = {
       opts={{
         align: "start",
       }}
-      className="w-full md:max-w-[382px]"
+      className="w-full max-w-xs md:max-w-[382px]"
     >
       <CarouselContent className="!ml-0">
         {Array.from({ length: 5 }).map((_, index) => (
           <CarouselItem key={index} className="basis-1/2 p-1">
             <Card className="h-[227px] rounded-[14px] border-[var(--border)] [box-shadow:var(--shadow-default-sm)]">
-              <CardContent className="flex items-center justify-center p-6 h-full">
+              <CardContent className="flex aspect-square items-center justify-center p-6 h-full">
                 <span className="text-3xl font-semibold">{index + 1}</span>
               </CardContent>
             </Card>
           </CarouselItem>
         ))}
       </CarouselContent>
-      <CarouselPrevious className="bg-background text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
-      <CarouselNext className="bg-background text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
+      <CarouselPrevious className=" bg-background !border-border dark:!border-border text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
+      <CarouselNext className=" bg-background !border-border dark:!border-border text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
     </Carousel>
   ),
   parameters: {
@@ -140,21 +140,21 @@ export default function CarouselTwoCards() {
       opts={{
         align: "start",
       }}
-      className="w-full max-w-[382px]"
+      className="w-full max-w-xs max-w-[382px]"
     >
       <CarouselContent className="-ml-3">
         {Array.from({ length: 5 }).map((_, index) => (
           <CarouselItem key={index} className="pl-3 basis-1/2">
             <Card className="h-[227px] rounded-[14px] border-[var(--border)] [box-shadow:var(--shadow-default-sm)]">
-              <CardContent className="flex items-center justify-center p-6 h-full">
+              <CardContent className="flex aspect-square items-center justify-center p-6 h-full">
                 <span className="text-3xl font-semibold">{index + 1}</span>
               </CardContent>
             </Card>
           </CarouselItem>
         ))}
       </CarouselContent>
-      <CarouselPrevious className="bg-background text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
-      <CarouselNext className="bg-background text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
+      <CarouselPrevious className=" bg-background !border-border dark:!border-border text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
+      <CarouselNext className=" bg-background !border-border dark:!border-border text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
     </Carousel>
   );
 }`
@@ -172,21 +172,21 @@ export const Sizes: Story = {
       opts={{
         align: "start",
       }}
-      className="w-full md:max-w-[375px]"
+      className="w-full max-w-xs md:max-w-[375px]"
     >
       <CarouselContent className="!ml-0">
         {Array.from({ length: 5 }).map((_, index) => (
           <CarouselItem key={index} className="basis-1/3 p-1">
             <Card className="h-[157px] rounded-[14px] border-[var(--border)] [box-shadow:var(--shadow-default-sm)]">
-              <CardContent className="flex items-center justify-center p-6 h-full">
+              <CardContent className="flex aspect-square items-center justify-center p-6 h-full">
                 <span className="text-2xl font-semibold">{index + 1}</span>
               </CardContent>
             </Card>
           </CarouselItem>
         ))}
       </CarouselContent>
-      <CarouselPrevious className="bg-background text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
-      <CarouselNext className="bg-background text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
+      <CarouselPrevious className=" bg-background !border-border dark:!border-border text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
+      <CarouselNext className=" bg-background !border-border dark:!border-border text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
     </Carousel>
   ),
   parameters: {
@@ -210,21 +210,21 @@ export default function CarouselThreeCards() {
       opts={{
         align: "start",
       }}
-      className="w-full max-w-[375px]"
+      className="w-full max-w-xs max-w-[375px]"
     >
       <CarouselContent className="-ml-6">
         {Array.from({ length: 5 }).map((_, index) => (
           <CarouselItem key={index} className="pl-6 basis-1/3">
             <Card className="h-[157px] rounded-[14px] border-[var(--border)] [box-shadow:var(--shadow-default-sm)]">
-              <CardContent className="flex items-center justify-center p-6 h-full">
+              <CardContent className="flex aspect-square items-center justify-center p-6 h-full">
                 <span className="text-2xl font-semibold">{index + 1}</span>
               </CardContent>
             </Card>
           </CarouselItem>
         ))}
       </CarouselContent>
-      <CarouselPrevious className="bg-background text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
-      <CarouselNext className="bg-background text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
+      <CarouselPrevious className=" bg-background !border-border dark:!border-border text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
+      <CarouselNext className=" bg-background !border-border dark:!border-border text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
     </Carousel>
   );
 }`
@@ -238,10 +238,10 @@ export default function CarouselThreeCards() {
  */
 export const Spacing: Story = {
   render: () => (
-    <Carousel className="w-full max-w-sm">
+    <Carousel className="w-full max-w-xs max-w-sm">
       <CarouselContent className="!ml-0">
         {Array.from({ length: 5 }).map((_, index) => (
-          <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/3">
+          <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/3 pl-2 pr-2">
             <div className="p-2">
               <Card className="h-[157px] rounded-[14px] border-[var(--border)] [box-shadow:var(--shadow-default-sm)]">
                 <CardContent className="flex aspect-square items-center justify-center p-6">
@@ -252,8 +252,8 @@ export const Spacing: Story = {
           </CarouselItem>
         ))}
       </CarouselContent>
-      <CarouselPrevious className="bg-background text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
-      <CarouselNext className="bg-background text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
+      <CarouselPrevious className=" bg-background !border-border dark:!border-border text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
+      <CarouselNext className=" bg-background !border-border dark:!border-border text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
     </Carousel>
   ),
   parameters: {
@@ -276,14 +276,14 @@ export const Orientation: Story = {
           align: "start",
         }}
         orientation="vertical"
-        className="w-full max-w-xs"
+        className="w-full max-w-xs max-w-xs"
       >
         <CarouselContent className="-mt-1 h-[300px]">
           {Array.from({ length: 5 }).map((_, index) => (
             <CarouselItem key={index} className="pt-1 md:basis-1/2">
               <div className="p-2">
                 <Card className="w-[110px] rounded-[14px] border-[var(--border)] [box-shadow:var(--shadow-default-sm)]">
-                  <CardContent className="flex items-center justify-center p-6 px-6">
+                  <CardContent className="flex aspect-square items-center justify-center p-6 px-6">
                     <span className="text-3xl font-semibold">{index + 1}</span>
                   </CardContent>
                 </Card>
@@ -291,8 +291,8 @@ export const Orientation: Story = {
             </CarouselItem>
           ))}
         </CarouselContent>
-        <CarouselPrevious className="bg-background text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
-        <CarouselNext className="bg-background text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
+        <CarouselPrevious className=" bg-background !border-border dark:!border-border text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
+        <CarouselNext className=" bg-background !border-border dark:!border-border text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
       </Carousel>
     </div>
   ),
@@ -315,7 +315,7 @@ export const Options: Story = {
         align: "start",
         loop: true,
       }}
-      className="w-full max-w-xs"
+      className="w-full max-w-xs max-w-xs"
     >
       <CarouselContent className="!ml-0">
         {Array.from({ length: 5 }).map((_, index) => (
@@ -330,8 +330,8 @@ export const Options: Story = {
           </CarouselItem>
         ))}
       </CarouselContent>
-      <CarouselPrevious className="bg-background text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
-      <CarouselNext className="bg-background text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
+      <CarouselPrevious className=" bg-background !border-border dark:!border-border text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
+      <CarouselNext className=" bg-background !border-border dark:!border-border text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
     </Carousel>
   ),
   parameters: {
@@ -367,7 +367,7 @@ export const API: Story = {
 
     return (
       <div className="mx-auto max-w-xs">
-        <Carousel setApi={setApi} className="w-full max-w-xs">
+        <Carousel setApi={setApi} className="w-full max-w-xs max-w-xs">
           <CarouselContent>
             {Array.from({ length: 5 }).map((_, index) => (
               <CarouselItem key={index}>
@@ -379,8 +379,8 @@ export const API: Story = {
               </CarouselItem>
             ))}
           </CarouselContent>
-          <CarouselPrevious className="bg-background text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
-          <CarouselNext className="bg-background text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
+          <CarouselPrevious className=" bg-background !border-border dark:!border-border text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
+          <CarouselNext className=" bg-background !border-border dark:!border-border text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
         </Carousel>
         <div className="py-2 text-center text-sm text-muted-foreground">
           Slide {current} of {count}
@@ -418,7 +418,7 @@ export const Events: Story = {
 
     return (
       <div className="mx-auto max-w-xs">
-        <Carousel setApi={setApi} className="w-full max-w-xs">
+        <Carousel setApi={setApi} className="w-full max-w-xs max-w-xs">
           <CarouselContent className="!ml-0">
             {Array.from({ length: 5 }).map((_, index) => (
               <CarouselItem key={index}>
@@ -432,8 +432,8 @@ export const Events: Story = {
               </CarouselItem>
               ))}
           </CarouselContent>
-          <CarouselPrevious className="bg-background text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
-          <CarouselNext className="bg-background text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
+          <CarouselPrevious className=" bg-background !border-border dark:!border-border text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
+          <CarouselNext className=" bg-background !border-border dark:!border-border text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
         </Carousel>
         <div className="py-2 text-center text-sm text-muted-foreground">
           Current slide index: {selectedIndex}
@@ -464,7 +464,7 @@ export const Events: Story = {
 //     return (
 //       <Carousel
 //         // plugins={[plugin.current]}
-//         className="w-full max-w-xs"
+//         className="w-full max-w-xs max-w-xs"
 //         // onMouseEnter={plugin.current.stop}
 //         // onMouseLeave={plugin.current.reset}
 //       >
@@ -481,8 +481,8 @@ export const Events: Story = {
 //             </CarouselItem>
 //           ))}
 //         </CarouselContent>
-      // <CarouselPrevious className="bg-background text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
-      // <CarouselNext className="bg-background text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
+      // <CarouselPrevious className=" bg-background !border-border dark:!border-border text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
+      // <CarouselNext className=" bg-background !border-border dark:!border-border text-[var(--foreground)] hover:text-[var(--accent-foreground)] " />
 //       </Carousel>
 //     );
 //   },
