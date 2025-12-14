@@ -120,7 +120,7 @@ export const Sizes: Story = {
           <div>
             <p className="text-xs text-gray-500 mb-2">Small (280px)</p>
             <PaymentCardPro
-              brandLogo="https://webcomponents-qa.mycardplace.com/assets/images/i2c_logo_white.svg"
+              brandLogo="https://dsm.i2cinc.com/img/i2c_logo-dark.svg"
               cardNumber="4242424242424242"
               accountHolderName="John Doe"
               validity="12/25"
@@ -135,7 +135,7 @@ export const Sizes: Story = {
           <div>
             <p className="text-xs text-gray-500 mb-2">Medium (324px)</p>
             <PaymentCardPro
-              brandLogo="https://webcomponents-qa.mycardplace.com/assets/images/i2c_logo_white.svg"
+              brandLogo="https://dsm.i2cinc.com/img/i2c_logo-dark.svg"
               cardNumber="4242424242424242"
               accountHolderName="John Doe"
               validity="12/25"
@@ -150,7 +150,7 @@ export const Sizes: Story = {
           <div>
             <p className="text-xs text-gray-500 mb-2">Large (360px)</p>
             <PaymentCardPro
-              brandLogo="https://webcomponents-qa.mycardplace.com/assets/images/i2c_logo_white.svg"
+              brandLogo="https://dsm.i2cinc.com/img/i2c_logo-dark.svg"
               cardNumber="4242424242424242"
               accountHolderName="John Doe"
               validity="12/25"
@@ -165,7 +165,7 @@ export const Sizes: Story = {
           <div>
             <p className="text-xs text-gray-500 mb-2">Extra Large (400px)</p>
             <PaymentCardPro
-              brandLogo="https://webcomponents-qa.mycardplace.com/assets/images/i2c_logo_white.svg"
+              brandLogo="https://dsm.i2cinc.com/img/i2c_logo-dark.svg"
               cardNumber="4242424242424242"
               accountHolderName="John Doe"
               validity="12/25"
@@ -338,7 +338,7 @@ export const AtomicComponents: Story = {
         cardColor="bg-[#242424]"
       >
           <PaymentCardProHeader
-            brandLogo="https://webcomponents-qa.mycardplace.com/assets/images/i2c_logo_white.svg"
+            brandLogo="https://dsm.i2cinc.com/img/i2c_logo-dark.svg"
             cardStatus="success"
             cardStatusText="Premium"
           />
