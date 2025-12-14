@@ -241,7 +241,7 @@ export const Spacing: Story = {
     <Carousel className="w-full max-w-xs max-w-sm">
       <CarouselContent className="!ml-0">
         {Array.from({ length: 5 }).map((_, index) => (
-          <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/3">
+          <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/3 pl-2 pr-2">
             <div className="p-2">
               <Card className="h-[157px] rounded-[14px] border-[var(--border)] [box-shadow:var(--shadow-default-sm)]">
                 <CardContent className="flex aspect-square items-center justify-center p-6">
