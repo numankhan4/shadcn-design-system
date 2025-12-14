@@ -593,7 +593,7 @@ export const PaymentCardPro = React.forwardRef<HTMLDivElement, PaymentCardProPro
         ) : (
           <>
             <PaymentCardProHolder accountHolderName={accountHolderName} className="text-sm font-normal mb-0.5" />
-            <PaymentCardProNumber cardNumber={cardNumber} className="font-medium mb-0.5" />
+            <PaymentCardProNumber cardNumber={cardNumber} className="font-medium mb-0.5 whitespace-nowrap" />
             {cardBalance && (
               <PaymentCardProBalance
                 cardBalance={cardBalance}
