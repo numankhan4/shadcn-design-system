@@ -294,7 +294,7 @@ export const PaginationPro = React.forwardRef<
   if (showPageInfo && showPageSize) {
     return (
       <PaginationProContext.Provider value={contextValue}>
-        <div ref={ref} className={cn('flex flex-col gap-4', className)} {...restProps}>
+        <div ref={ref} className={cn('flex flex-col gap-2 sm:gap-4', className)} {...restProps}>
           {/* Top: Navigation (mobile) / Full row with info, nav, pagesize (desktop) */}
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
             {/* Desktop: Page Info on left */}
@@ -525,7 +525,7 @@ export const PaginationProWithInput = React.forwardRef<
         </div>
 
         {/* Mobile: Stacked layout */}
-        <div className="flex sm:hidden flex-col gap-4 w-full">
+        <div className="flex sm:hidden flex-col gap-2 sm:gap-4 w-full">
           {/* Top row: Page Size + Navigation */}
           <div className="flex items-center justify-between gap-2 w-full">
             <PaginationProPageSize 
@@ -548,7 +548,7 @@ export const PaginationProWithInput = React.forwardRef<
                 onChange={(e) => handleInputChange(e.target.value)}
                 onBlur={handleInputBlur}
                 onKeyPress={handleInputKeyPress}
-                className="w-10 text-center border rounded-lg"
+                className="w-14 text-center border rounded-lg"
               />
               <PaginationNext 
                 onClick={handleNext}
