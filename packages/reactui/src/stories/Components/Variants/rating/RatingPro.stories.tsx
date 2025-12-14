@@ -1,7 +1,7 @@
 import React, { useEffect } from "react";
-import type {Meta, StoryObj} from "@storybook/react";
-import {RatingPro, RatingItemPro} from "../../../../components/variants/rating/rating-pro";
-import {Star, Annoyed, Frown, Heart, Laugh, Meh, Smile, Flame, Shell} from "@c4/shad-icons";
+import type { Meta, StoryObj } from "@storybook/react";
+import { RatingPro, RatingItemPro } from "../../../../components/variants/rating/rating-pro";
+import { Star, Annoyed, Frown, Heart, Laugh, Meh, Smile, Flame, Shell } from "@c4/shad-icons";
 import { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider } from "../../../../components/ui/tooltip";
 
 // Optional custom shape example (simple circle SVG)
@@ -26,22 +26,22 @@ const meta: Meta<typeof RatingPro> = {
 		},
 	},
 	argTypes: {
-		value: {control: {type: "number"}, description: "Current rating value (can be fractional)."},
-		max: {control: {type: "number"}, description: "Total number of rating items."},
-		size: {control: {type: "select"}, options: ["sm", "md", "lg"], description: "Visual size variant."},
-		editable: {control: {type: "boolean"}, description: "Enable interactive selection & focus navigation."},
-		showValue: {control: {type: "boolean"}, description: "Show numeric value beside items."},
-		mode: {control: {type: "select"}, options: ["star", "sentiment"], description: "Fill logic: cumulative (star) or single (sentiment)."},
-		label: {control: {type: "text"}, description: "Optional label placed before items."},
-		shapeClassEmpty: {control: {type: "text"}, description: "Tailwind classes for empty state icon."},
-		shapeClassFilled: {control: {type: "text"}, description: "Tailwind classes for filled state icon."},
-		isShapedItem: {control: {type: "boolean"}, description: "Enable rounded background for selected item in sentiment mode."},
-		selectedClassName: {control: {type: "text"}, description: "Custom Tailwind classes for selected item background in sentiment mode."},
-		itemPadding: {control: {type: "text"}, description: "Tailwind padding classes for items when rounded is enabled."},
-		shape: {table: {disable: true}}, // custom React component, not controllable easily in Storybook
-		onChange: {table: {disable: true}},
-		className: {table: {disable: true}},
-		children: {table: {disable: true}},
+		value: { control: { type: "number" }, description: "Current rating value (can be fractional)." },
+		max: { control: { type: "number" }, description: "Total number of rating items." },
+		size: { control: { type: "select" }, options: ["sm", "md", "lg"], description: "Visual size variant." },
+		editable: { control: { type: "boolean" }, description: "Enable interactive selection & focus navigation." },
+		showValue: { control: { type: "boolean" }, description: "Show numeric value beside items." },
+		mode: { control: { type: "select" }, options: ["star", "sentiment"], description: "Fill logic: cumulative (star) or single (sentiment)." },
+		label: { control: { type: "text" }, description: "Optional label placed before items." },
+		shapeClassEmpty: { control: { type: "text" }, description: "Tailwind classes for empty state icon." },
+		shapeClassFilled: { control: { type: "text" }, description: "Tailwind classes for filled state icon." },
+		isShapedItem: { control: { type: "boolean" }, description: "Enable rounded background for selected item in sentiment mode." },
+		selectedClassName: { control: { type: "text" }, description: "Custom Tailwind classes for selected item background in sentiment mode." },
+		itemPadding: { control: { type: "text" }, description: "Tailwind padding classes for items when rounded is enabled." },
+		shape: { table: { disable: true } }, // custom React component, not controllable easily in Storybook
+		onChange: { table: { disable: true } },
+		className: { table: { disable: true } },
+		children: { table: { disable: true } },
 	},
 	args: {
 		value: 3.4,
@@ -86,14 +86,14 @@ export const Playground: Story = {
 		value: 2.5,
 		editable: true,
 	},
-	 parameters: {
-    docs: {
-      description: {
-        story:
-          "Default data table example with sorting, filtering, pagination, column visibility, and row selection.",
-      },
-      source: {
-        code: `'use client'
+	parameters: {
+		docs: {
+			description: {
+				story:
+					"Default data table example with sorting, filtering, pagination, column visibility, and row selection.",
+			},
+			source: {
+				code: `'use client'
 import React from "react";
 import {RatingPro, RatingItemPro, Tooltip, TooltipTrigger, TooltipContent, TooltipProvider} from "@c4/reactui";
 const RatingExample: React.FC = () => {
@@ -115,9 +115,9 @@ const RatingExample: React.FC = () => {
 	);
 };
 `,
-      },
-    },
-  },
+			},
+		},
+	},
 };
 
 /* -------------------------------------------------------------------------- */
@@ -246,52 +246,67 @@ const SentimentRating: React.FC = () => {
 /*                              Custom Shape                                  */
 /* -------------------------------------------------------------------------- */
 export const CustomShape: Story = {
-	render: () => (
-		<div className="flex flex-col gap-6">
-			<RatingPro
-				value={4.5}
-				showValue
-				label="Stars (Default)"
-				shapeClassFilled="text-violet-500 fill-violet-500"
-			/>
-			<RatingPro
-				value={3.75}
-				showValue
-				label="Circle"
-				shape={Circle}
-				shapeClassEmpty="text-muted-foreground/30"
-				shapeClassFilled="text-emerald-500 fill-emerald-500"
-			/>
-			<RatingPro
-				value={3.25}
-				showValue
-				label="Heart"
-				shape={Heart}
-				shapeClassEmpty={'text-red-200 fill-red-200'}
-				shapeClassFilled={'text-red-700 fill-red-700'}
-			/>
-			<RatingPro
-				value={2.5}
-				showValue
-				label="Heat"
-				shape={Flame}
-				shapeClassEmpty={'text-orange-300 fill-orange-200'}
-				shapeClassFilled={'text-orange-500 fill-orange-700'}
-			/>
-			<RatingPro
-				value={2.5}
-				showValue
-				label="Shell"
-				shape={Shell}
-				shapeClassEmpty={'text-foreground fill-orange-200'}
-				shapeClassFilled={'text-orange-100 fill-orange-700'}
-			/>
-		</div>
-	),
+	render: () => {
+		const [circleVal, setCircleVal] = React.useState(3.75);
+		const [heartVal, setHeartVal] = React.useState(3.25);
+		const [flameVal, setFlameVal] = React.useState(2.5);
+		const [shellVal, setShellVal] = React.useState(2.5);
+
+		return (
+			<div className="flex flex-col gap-6">
+				{/* <RatingPro
+					value={4.5}
+					showValue
+					label="Stars (Default)"
+					shapeClassFilled="text-violet-500 fill-violet-500"
+				/> */}
+				<RatingPro
+					value={circleVal}
+					showValue
+					editable
+					label="Circle"
+					shape={Circle}
+					shapeClassEmpty="text-muted-foreground/30"
+					shapeClassFilled="text-emerald-500 fill-emerald-500"
+					onChange={setCircleVal}
+				/>
+				<RatingPro
+					value={heartVal}
+					showValue
+					editable
+					label="Heart"
+					shape={Heart}
+					shapeClassEmpty={'text-red-200 fill-red-200'}
+					shapeClassFilled={'text-red-700 fill-red-700'}
+					onChange={setHeartVal}
+				/>
+				<RatingPro
+					value={flameVal}
+					showValue
+					editable
+					label="Heat"
+					shape={Flame}
+					shapeClassEmpty={'text-orange-300 fill-orange-200'}
+					shapeClassFilled={'text-orange-500 fill-orange-700'}
+					onChange={setFlameVal}
+				/>
+				<RatingPro
+					value={shellVal}
+					showValue
+					editable
+					label="Shell"
+					shape={Shell}
+					shapeClassEmpty={'text-foreground fill-orange-200'}
+					shapeClassFilled={'text-orange-100 fill-orange-700'}
+					onChange={setShellVal}
+				/>
+			</div>
+		);
+	},
 	args: {
-        editable: true,
-        max: 10
-    },
+		editable: true,
+		max: 10
+	},
 	parameters: {
 		docs: {
 			source: {
@@ -471,11 +486,10 @@ export const CustomChildren: Story = {
 	render: () => {
 		const [val, setVal] = React.useState(0);
 		return (
-			<RatingPro value={val} max={5} editable onChange={setVal} label="Custom Items">
+			<RatingPro shapeClassFilled="text-transparent fill-primary"
+					shapeClassEmpty="text-transparent fill-opacity-primary-30" value={val} max={5} editable onChange={setVal} label="Custom Items">
 				{[...Array(5)].map((_, i) => (
-					<RatingItemPro key={i}>
-						<Star />
-					</RatingItemPro>
+					<RatingItemPro strokeWidth={0} key={i} shape={Star} />
 				))}
 			</RatingPro>
 		);
@@ -494,9 +508,7 @@ const CustomRatingItems: React.FC = () => {
 	return (
 		<RatingPro value={val} max={5} editable onChange={setVal} label="Custom Items">
 			{[...Array(5)].map((_, i) => (
-				<RatingItemPro key={i}>
-					<Star />
-				</RatingItemPro>
+				<RatingItemPro key={i} shape={Star} />
 			))}
 		</RatingPro>
 	);
@@ -560,9 +572,12 @@ export const SentimentIcons: Story = {
 					editable
 					mode="sentiment"
 					onChange={setSentimentRating}
-					shapeClassFilled="fill-none"
-					shapeClassEmpty="fill-none"
+					// shapeClassFilled="fill-none"
+					// shapeClassEmpty="fill-none"
 					label={"Sentiment"}
+					isShapedItem
+					shapeClassFilled="text-primary dark:text-opacity-neutral-99 fill-accent"
+					shapeClassEmpty="text-muted-foreground"
 				>
 					<RatingItemPro shape={Annoyed} />
 					<RatingItemPro shape={Meh} />
@@ -626,9 +641,10 @@ export const SentimentIconsWithTooltip: Story = {
 						editable
 						mode="sentiment"
 						onChange={setSentimentTooltipRating}
-						shapeClassFilled="fill-none"
-						shapeClassEmpty="fill-none"
+						shapeClassFilled="text-primary dark:text-opacity-neutral-99 fill-accent"
+						shapeClassEmpty="text-muted-foreground"
 						label={"Sentiment (Tooltip)"}
+						isShapedItem
 					>
 						<Tooltip>
 							<TooltipTrigger asChild>
