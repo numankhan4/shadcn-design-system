@@ -548,7 +548,7 @@ export const PaginationProWithInput = React.forwardRef<
                 onChange={(e) => handleInputChange(e.target.value)}
                 onBlur={handleInputBlur}
                 onKeyPress={handleInputKeyPress}
-                className="w-14 text-center border rounded-lg"
+                className="w-10 text-center border rounded-lg"
               />
               <PaginationNext 
                 onClick={handleNext}
