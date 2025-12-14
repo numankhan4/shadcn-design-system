@@ -139,6 +139,11 @@ const RatingPro = React.forwardRef<HTMLDivElement, RatingProProps>(({
         setFocusIndex(target);
     }, [value, max, editable]);
 
+    React.useEffect(() => {
+        const target = value > 0 ? Math.min(Math.ceil(value), max) : 0;
+        setSelectedIndex(target);
+    }, [value, max]);
+
     const autoItems = !children;
 
     return (
@@ -192,6 +197,7 @@ const RatingPro = React.forwardRef<HTMLDivElement, RatingProProps>(({
                             if (!isNaN(idx) && idx >= 1 && idx <= max) {
                                 onChange?.(idx);
                                 focusItem(idx);
+                                setSelectedIndex(idx);
                             }
                         }
                     }}
@@ -276,7 +282,7 @@ function RatingProIcon({
             <Icon
                 data-slot="rating-star-empty"
                 className={cn(
-                    "text-muted-foreground/30",
+                    "text-muted-foreground/30 ",
                     sizeMap[size].star,
                     shapeClassEmpty
                 )}
@@ -369,6 +375,7 @@ const RatingItemPro = React.forwardRef<HTMLDivElement, RatingItemProProps>(({
 
     return (
         <Comp
+            ref={ref}
             data-slot="rating-item"
             className={cn("relative inline-flex",
                 editable && "cursor-pointer",
