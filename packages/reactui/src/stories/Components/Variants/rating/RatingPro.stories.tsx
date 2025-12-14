@@ -247,10 +247,10 @@ const SentimentRating: React.FC = () => {
 /* -------------------------------------------------------------------------- */
 export const CustomShape: Story = {
 	render: () => {
-		const [circleVal, setCircleVal] = React.useState(3.75);
-		const [heartVal, setHeartVal] = React.useState(3.25);
-		const [flameVal, setFlameVal] = React.useState(2.5);
-		const [shellVal, setShellVal] = React.useState(2.5);
+		const [circleVal, setCircleVal] = React.useState(3);
+		const [heartVal, setHeartVal] = React.useState(3);
+		const [flameVal, setFlameVal] = React.useState(3);
+		const [shellVal, setShellVal] = React.useState(3);
 
 		return (
 			<div className="flex flex-col gap-6">
