@@ -447,7 +447,7 @@ export function MyComponent() {
  */
 export const TabsWithIconsAndBadges: Story = {
   args: {
-    defaultValue: "general",
+    defaultValue: "billing",
   },
   render: (args) => (
     <Tabs {...args}>
