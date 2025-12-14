@@ -86,7 +86,7 @@ type Story = StoryObj<typeof meta>
  */
 export const Default: Story = {
   args: {
-    brandLogo: "https://webcomponents-qa.mycardplace.com/assets/images/i2c_logo_white.svg",
+    brandLogo: "https://dsm.i2cinc.com/img/i2c_logo-dark.svg",
     cardNumber: "5400225544662234",
     accountHolderName: "Stephen Diamond",
     cardBalance: "2,345.09",
@@ -120,8 +120,8 @@ export const Sizes: Story = {
           <div>
             <p className="text-xs text-gray-500 mb-2">Small (280px)</p>
             <PaymentCardPro
-              brandLogo="https://webcomponents-qa.mycardplace.com/assets/images/i2c_logo_white.svg"
-              cardNumber="4111111111111111"
+              brandLogo="https://dsm.i2cinc.com/img/i2c_logo-dark.svg"
+              cardNumber="4242424242424242"
               accountHolderName="John Doe"
               validity="12/25"
               cvv="123"
@@ -135,8 +135,8 @@ export const Sizes: Story = {
           <div>
             <p className="text-xs text-gray-500 mb-2">Medium (324px)</p>
             <PaymentCardPro
-              brandLogo="https://webcomponents-qa.mycardplace.com/assets/images/i2c_logo_white.svg"
-              cardNumber="4111111111111111"
+              brandLogo="https://dsm.i2cinc.com/img/i2c_logo-dark.svg"
+              cardNumber="4242424242424242"
               accountHolderName="John Doe"
               validity="12/25"
               cvv="123"
@@ -150,8 +150,8 @@ export const Sizes: Story = {
           <div>
             <p className="text-xs text-gray-500 mb-2">Large (360px)</p>
             <PaymentCardPro
-              brandLogo="https://webcomponents-qa.mycardplace.com/assets/images/i2c_logo_white.svg"
-              cardNumber="4111111111111111"
+              brandLogo="https://dsm.i2cinc.com/img/i2c_logo-dark.svg"
+              cardNumber="4242424242424242"
               accountHolderName="John Doe"
               validity="12/25"
               cvv="123"
@@ -165,8 +165,8 @@ export const Sizes: Story = {
           <div>
             <p className="text-xs text-gray-500 mb-2">Extra Large (400px)</p>
             <PaymentCardPro
-              brandLogo="https://webcomponents-qa.mycardplace.com/assets/images/i2c_logo_white.svg"
-              cardNumber="4111111111111111"
+              brandLogo="https://dsm.i2cinc.com/img/i2c_logo-dark.svg"
+              cardNumber="4242424242424242"
               accountHolderName="John Doe"
               validity="12/25"
               cvv="123"
@@ -186,7 +186,7 @@ export const Sizes: Story = {
           <div>
             <p className="text-xs text-gray-500 mb-2">Small (200px)</p>
             <PaymentCardPro
-              cardNumber="4111111111111111"
+              cardNumber="4242424242424242"
               accountHolderName="John Doe"
               validity="12/25"
               cvv="123"
@@ -200,7 +200,7 @@ export const Sizes: Story = {
           <div>
             <p className="text-xs text-gray-500 mb-2">Medium (220px)</p>
             <PaymentCardPro
-              cardNumber="4111111111111111"
+              cardNumber="4242424242424242"
               accountHolderName="John Doe"
               validity="12/25"
               cvv="123"
@@ -214,7 +214,7 @@ export const Sizes: Story = {
           <div>
             <p className="text-xs text-gray-500 mb-2">Large (240px)</p>
             <PaymentCardPro
-              cardNumber="4111111111111111"
+              cardNumber="4242424242424242"
               accountHolderName="John Doe"
               validity="12/25"
               cvv="123"
@@ -228,7 +228,7 @@ export const Sizes: Story = {
           <div>
             <p className="text-xs text-gray-500 mb-2">Extra Large (260px)</p>
             <PaymentCardPro
-              cardNumber="4111111111111111"
+              cardNumber="4242424242424242"
               accountHolderName="John Doe"
               validity="12/25"
               cvv="123"
@@ -259,11 +259,11 @@ export const MinimalCard: Story = {
         hideLogo={true}
       >
         <PaymentCardProHolder accountHolderName="John Doe" />
-        <PaymentCardProNumber cardNumber="4111111111111111" />
+        <PaymentCardProNumber cardNumber="4242424242424242" />
         <div className="flex items-center justify-between">
           <PaymentCardProValidity validity="12/25" validityLabel="VALID THRU" />
             <PaymentCardProCVV cvv="123" cvvLabel="CVV" />
-            <PaymentCardProFooter programName="" cardNumber="4111111111111111" />
+            <PaymentCardProFooter programName="" cardNumber="4242424242424242" />
         </div>
         
       </PaymentCardProGroup>
@@ -278,7 +278,7 @@ export const StatusBadges: Story = {
   render: () => (
     <div className="flex flex-wrap gap-4 ">
       <PaymentCardPro
-        cardNumber="4111111111111111"
+        cardNumber="4242424242424242"
         accountHolderName="John Doe"
         validity="12/25"
         cvv="123"
@@ -289,7 +289,7 @@ export const StatusBadges: Story = {
         programName="Consumer Cashback Signature"
       />
       <PaymentCardPro
-        cardNumber="4111111111111111"
+        cardNumber="4242424242424242"
         accountHolderName="John Doe"
         validity="12/25"
         cvv="123"
@@ -300,7 +300,7 @@ export const StatusBadges: Story = {
         programName="Consumer Cashback Signature"
       />
       <PaymentCardPro
-        cardNumber="4111111111111111"
+        cardNumber="4242424242424242"
         accountHolderName="John Doe"
         validity="12/25"
         cvv="123"
@@ -311,7 +311,7 @@ export const StatusBadges: Story = {
         programName="Consumer Cashback Signature"
       />
       <PaymentCardPro
-        cardNumber="4111111111111111"
+        cardNumber="4242424242424242"
         accountHolderName="John Doe"
         validity="12/25"
         cvv="123"
@@ -338,7 +338,7 @@ export const AtomicComponents: Story = {
         cardColor="bg-[#242424]"
       >
           <PaymentCardProHeader
-            brandLogo="https://webcomponents-qa.mycardplace.com/assets/images/i2c_logo_white.svg"
+            brandLogo="https://dsm.i2cinc.com/img/i2c_logo-dark.svg"
             cardStatus="success"
             cardStatusText="Premium"
           />
