@@ -209,7 +209,7 @@ export const ColorPicker = ({
   return (
     <ColorPickerContext.Provider value={contextValue}>
       <div
-        className={cn('flex flex-col gap-4 min-h-[340px] min-w-[280px]', className)}
+        className={cn('flex flex-col gap-4', className)}
         aria-label={ariaLabel || "Color picker"}
         aria-disabled={disabled}
         {...props}
@@ -324,6 +324,7 @@ export const ColorPickerSelection = memo(
         }}
         style={{
           background: isDark ? darkBg : lightBg,
+          height: '240px',
           ...extraStyle
         }}
         {...props}
