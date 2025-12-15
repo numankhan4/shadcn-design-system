@@ -51,6 +51,7 @@ type RatingContextType = {
     isShapedItem: boolean;
     selectedClassName?: string;
     itemPadding: string;
+    actualItemCount: number; // actual number of rendered items
 };
 
 const RatingProContext = React.createContext<RatingContextType | null>(null);
@@ -118,6 +119,9 @@ const RatingPro = React.forwardRef<HTMLDivElement, RatingProProps>(({
     ));
     const rootRef = React.useRef<HTMLDivElement | null>(null);
 
+    const autoItems = !children;
+    const actualItemCount = autoItems ? max : React.Children.count(children);
+
     const focusItem = React.useCallback(
         (idx: number) => {
             if (!editable) return;
@@ -144,7 +148,6 @@ const RatingPro = React.forwardRef<HTMLDivElement, RatingProProps>(({
         setSelectedIndex(target);
     }, [value, max]);
 
-    const autoItems = !children;
 
     return (
         <RatingProContext.Provider
@@ -168,7 +171,8 @@ const RatingPro = React.forwardRef<HTMLDivElement, RatingProProps>(({
                 setSelectedIndex,
                 isShapedItem,
                 selectedClassName,
-                itemPadding
+                itemPadding,
+                actualItemCount
             }}
         >
             <div
@@ -344,6 +348,7 @@ const RatingItemPro = React.forwardRef<HTMLDivElement, RatingItemProProps>(({
         setSelectedIndex,
         selectedClassName,
         itemPadding,
+        actualItemCount,
     } = ctx;
 
     const index = (__index ?? 0) + 1;
@@ -409,7 +414,14 @@ const RatingItemPro = React.forwardRef<HTMLDivElement, RatingItemProProps>(({
             tabIndex={editable ? (focusIndex === index ? 0 : -1) : -1}
             onFocus={(e) => {
                 props?.onFocus?.(e);
-                if (editable) setFocusIndex(index);
+                if (editable) {
+                    setFocusIndex(index);
+                    setHovered(index);
+                }
+            }}
+            onBlur={(e) => {
+                props?.onBlur?.(e);
+                if (editable) setHovered(null);
             }}
             onKeyDown={(e) => {
                 props?.onKeyDown?.(e);
@@ -419,24 +431,47 @@ const RatingItemPro = React.forwardRef<HTMLDivElement, RatingItemProProps>(({
                 let next: number | null = null;
 
                 if (mode === "sentiment") {
-                    if (key === "ArrowRight" || key === "ArrowUp") next = Math.min(focusIndex + 1, ctx.max);
+                    if (key === "ArrowRight" || key === "ArrowUp") next = Math.min(focusIndex + 1, actualItemCount);
                     else if (key === "ArrowLeft" || key === "ArrowDown") next = Math.max(focusIndex - 1, 1);
+                    else if (key === "Tab") {
+                        // Allow natural Tab navigation
+                        if (e.shiftKey) {
+                            next = focusIndex > 1 ? focusIndex - 1 : null;
+                        } else {
+                            next = focusIndex < actualItemCount ? focusIndex + 1 : null;
+                        }
+                        if (next !== null) e.preventDefault();
+                    }
                     else if (key === "Home") next = 1;
-                    else if (key === "End") next = ctx.max;
+                    else if (key === "End") next = actualItemCount;
                     else if (key === " " || key === "Enter") next = index;
                 } else {
-                    if (key === "ArrowRight" || key === "ArrowUp") next = Math.min(focusIndex + 1, ctx.max);
+                    if (key === "ArrowRight" || key === "ArrowUp") next = Math.min(focusIndex + 1, actualItemCount);
                     else if (key === "ArrowLeft" || key === "ArrowDown") next = Math.max(focusIndex - 1, 1);
+                    else if (key === "Tab") {
+                        // Allow natural Tab navigation
+                        if (e.shiftKey) {
+                            next = focusIndex > 1 ? focusIndex - 1 : null;
+                        } else {
+                            next = focusIndex < actualItemCount ? focusIndex + 1 : null;
+                        }
+                        if (next !== null) e.preventDefault();
+                    }
                     else if (key === "Home") next = 1;
-                    else if (key === "End") next = ctx.max;
+                    else if (key === "End") next = actualItemCount;
                     else if (key === " " || key === "Enter") next = index;
                     else if (key === "Delete" || key === "Backspace") next = 0;
                 }
 
                 if (next !== null) {
-                    e.preventDefault();
+                    if (key !== "Tab") e.preventDefault();
                     setFocusIndex(next);
-                    onChange?.(next);
+                    setHovered(next);
+                    setSelectedIndex(next);
+                    if (key === " " || key === "Enter") {
+                        onChange?.(next);
+                        setSelectedIndex(next);
+                    }
                     if (next > 0) focusItem(next);
                 }
             }}
