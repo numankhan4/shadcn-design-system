@@ -63,7 +63,7 @@ import {
   SignatureCanvas,
   SignatureUpload,
   SignatureToolbar,
-} from "@c4/reactui/custom/signature"
+} from "@c4/reactui/variants/signature-pro"
 
 function MyComponent() {
   return (
