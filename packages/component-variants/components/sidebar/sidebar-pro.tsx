@@ -81,11 +81,13 @@ interface SidebarProContextType {
   logoSubtitle?: string;
   isPinned: boolean;
   togglePin: () => void;
+  setTemporarilyExpanded: (expanded: boolean) => void;
+  temporarilyExpanded: boolean;
 }
 
 const SidebarProContext = createContext<SidebarProContextType | null>(null);
 
-const useSidebarPro = () => {
+export const useSidebarPro = () => {
   const context = useContext(SidebarProContext);
   if (!context) {
     throw new Error("SidebarPro components must be used within SidebarPro");
@@ -210,6 +212,11 @@ export const SidebarPro = ({
         setHoveredPath([]);
         if (!isPinned) {
           setTemporarilyExpanded(false);
+          // Clear search when collapsing in hover mode with collapsible nested mode
+          if (nestedMode === "collapsible") {
+            setSearchQuery("");
+            setExpandedItems(new Set());
+          }
         }
       }, 150);
     }
@@ -218,7 +225,8 @@ export const SidebarPro = ({
     if (interactionMode === "click" && baseLayout === "compact" && nestedMode === "collapsible" && !isPinned) {
       hoverTimeoutRef.current = setTimeout(() => {
         setTemporarilyExpanded(false);
-        // Collapse all nested menus when temporary expansion ends
+        // Clear search and collapse all nested menus when temporary expansion ends
+        setSearchQuery("");
         setExpandedItems(new Set());
       }, 150);
     }
@@ -231,6 +239,11 @@ export const SidebarPro = ({
   const handleItemClick = (item: SidebarProMenuItemData) => {
     setActivePath(item.path);
     onItemClick?.(item);
+
+    // Temporarily expand in compact + collapsible mode when clicking any item
+    if (baseLayout === "compact" && nestedMode === "collapsible" && !isPinned) {
+      setTemporarilyExpanded(true);
+    }
 
     if (interactionMode === "click") {
       const itemKey = item.path.join("/");
@@ -298,7 +311,7 @@ export const SidebarPro = ({
     });
   };
 
- const registerNestedColumn = (path: string[], content: ReactNode, label: string, isHeading: boolean = false) => {
+  const registerNestedColumn = (path: string[], content: ReactNode, label: string, isHeading: boolean = false) => {
     const key = path.join('/');
     const level = path.length;
     setNestedColumns((prev) => {
@@ -430,6 +443,8 @@ export const SidebarPro = ({
     logoSubtitle,
     isPinned,
     togglePin,
+    setTemporarilyExpanded,
+    temporarilyExpanded
   };
 
   const positionClasses = {
@@ -505,7 +520,7 @@ export const SidebarProColumn = ({
   className,
 }: SidebarProColumnProps) => {
   const { effectiveLayout } = useSidebarPro();
-  const columnWidth = effectiveLayout === "compact" ? 64 : 240;
+  const columnWidth = effectiveLayout === "compact" ? 72 : 240;
 
   if (level === 0) {
     // Root level uses Sidebar component - relative positioned
@@ -554,7 +569,9 @@ export const SidebarProHeader = ({
   showDivider = false,
 }: SidebarProHeaderProps) => {
   return (
-    <SidebarHeader className={cn(showDivider && "border-b", className)}>
+    <SidebarHeader 
+      className={cn(showDivider && "border-b", className)}
+    >
       {children}
     </SidebarHeader>
   );
@@ -715,7 +732,7 @@ export const SidebarProMenuItem = ({
   // Register/unregister nested column when in columns mode and has children
   useEffect(() => {
     if (effectiveNestedMode === "columns" && children && expanded) {
-       registerNestedColumn(path, children, label, isHeading);
+      registerNestedColumn(path, children, label, isHeading);
       return () => {
         unregisterNestedColumn(path);
       };
@@ -743,7 +760,7 @@ export const SidebarProMenuItem = ({
               className={cn(
                 "gap-2 h-9 px-2",
                 hovered && !active && "bg-sidebar-accent/50",
-                effectiveLayout === "compact" && "flex-col justify-center items-center h-auto py-1.5",
+                effectiveLayout === "compact" && "flex-col justify-center items-center h-auto p-4",
                 active && "bg-sidebar-accent font-medium"
               )}
               onMouseEnter={() => handleMouseEnter(id, level, !!children)}
@@ -787,7 +804,7 @@ export const SidebarProMenuItem = ({
           className={cn(
             "gap-2 h-9 px-2",
             hovered && !active && "bg-sidebar-accent/50",
-            effectiveLayout === "compact" && "flex-col justify-center items-center h-auto py-1.5",
+            effectiveLayout === "compact" && "flex-col justify-center items-center h-auto p-4",
             active && "bg-sidebar-accent font-medium",
             childrenMatch && searchQuery && !itemMatches && "bg-primary/10 border-l-2 border-primary"
           )}
@@ -937,9 +954,49 @@ export const SidebarProHeaderSearch = ({
   placeholder = "Search",
   className,
 }: SidebarProHeaderSearchProps) => {
-  const { effectiveLayout, searchQuery, setSearchQuery } = useSidebarPro();
+  const { effectiveLayout, setTemporarilyExpanded, searchQuery, setSearchQuery, interactionMode, nestedMode, isPinned } = useSidebarPro();
 
-  if (effectiveLayout === "compact") return null;
+  const handleSearchIconClick = () => {
+    if (interactionMode === "click" && nestedMode === "collapsible") {
+      setTemporarilyExpanded(true);
+    }
+  };
+
+  const handleSearchIconMouseEnter = () => {
+    if (interactionMode === "hover" && nestedMode === "collapsible") {
+      setTemporarilyExpanded(true);
+    }
+  };
+
+  const handleSearchBlur = () => {
+    if (!searchQuery.trim() && !isPinned) {
+      setTemporarilyExpanded(false);
+    }
+  };
+
+  const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setSearchQuery(e.target.value);
+    // Ensure sidebar stays expanded while searching in collapsible mode
+    if (e.target.value.trim() && nestedMode === "collapsible") {
+      setTemporarilyExpanded(true);
+    }
+  };
+
+  if (effectiveLayout === "compact") {
+    return (
+      <button
+        onClick={handleSearchIconClick}
+        onMouseEnter={handleSearchIconMouseEnter}
+        className={cn(
+          "w-full h-9 rounded-md p-4  hover:bg-sidebar-accent flex items-center justify-center transition-colors",
+          className
+        )}
+        aria-label="Search"
+      >
+        <Search strokeWidth={2.5} className="w-4 h-4" />
+      </button>
+    );
+  }
 
   return (
     <div className={cn("relative", className)}>
@@ -948,7 +1005,8 @@ export const SidebarProHeaderSearch = ({
         type="search"
         placeholder={placeholder}
         value={searchQuery}
-        onChange={(e) => setSearchQuery(e.target.value)}
+        onChange={handleSearchChange}
+        onBlur={handleSearchBlur}
         className="h-9 pl-9 text-sm w-full"
       />
     </div>
@@ -1012,8 +1070,8 @@ export const SidebarProPinButton = ({
     <button
       onClick={togglePin}
       className={cn(
-        "flex items-center justify-center gap-2 py-2 text-sm text-sidebar-foreground hover:bg-sidebar-accent rounded-md transition-colors",
-        effectiveLayout === "expanded" ? "w-full px-2" : "w-10 h-10",
+        "flex items-center justify-center gap-2 m-2 p-4 text-sm text-sidebar-foreground hover:bg-sidebar-accent rounded-md transition-colors",
+        effectiveLayout === "expanded" ? "w-full p-2 " : "",
         isPinned && "bg-sidebar-accent",
         className
       )}
@@ -1022,12 +1080,12 @@ export const SidebarProPinButton = ({
     >
       {isPinned ? (
         <>
-          <Pin className="w-4 h-4" />
+          <Pin strokeWidth={2.5} className="w-4 h-4" />
           {effectiveLayout === "expanded" && <span>Unpin</span>}
         </>
       ) : (
         <>
-          <ChevronLeft className="w-4 h-4" />
+          <ChevronLeft strokeWidth={2.5} className="w-4 h-4" />
           {effectiveLayout === "expanded" && <span>Pin Sidebar</span>}
         </>
       )}
