@@ -170,7 +170,7 @@ const numberSizeClasses = {
   sm: "text-base",
   md: "text-lg",
   lg: "text-xl",
-  xl: "text-2xl",
+  xl: "text-xl",
 }
 
 const logoSizeClasses = {
@@ -380,7 +380,7 @@ export const PaymentCardProBalance = React.forwardRef<HTMLDivElement, PaymentCar
     }
 
     return (
-      <div ref={ref} className={cn("font-normal mb-1", balanceSizeClasses[size], className)}>
+      <div ref={ref} className={cn("font-normal", balanceSizeClasses[size], className)}>
         {balancePrefix} {cardBalance} {currencyCode}
       </div>
     )
@@ -391,7 +391,7 @@ PaymentCardProBalance.displayName = "PaymentCardProBalance"
 // PaymentCardProValidity - Validity date
 export const PaymentCardProValidity = React.forwardRef<HTMLDivElement, PaymentCardProValidityProps>(
   ({ validity, validityLabel = "VALID THRU", className }, ref) => {
-    const { size, maskValidity } = usePaymentCardProContext()
+    const { size, maskValidity, variant } = usePaymentCardProContext()
 
     const displayValidity = maskValidity ? "••/••" : validity
 
@@ -410,7 +410,10 @@ export const PaymentCardProValidity = React.forwardRef<HTMLDivElement, PaymentCa
     }
 
     return (
-      <div ref={ref} className={cn("flex items-center gap-2 flex-wrap", className)}>
+      <div ref={ref} className={cn(
+        variant === "vertical" ? "flex flex-col gap-2" : "flex items-center gap-2 flex-wrap",
+        className
+      )}>
         <div className={cn("uppercase font-medium opacity-70", labelSizeClasses[size])}>{validityLabel}</div>
         <div className={cn("font-medium", valueSizeClasses[size])}>{displayValidity}</div>
       </div>
@@ -422,7 +425,7 @@ PaymentCardProValidity.displayName = "PaymentCardProValidity"
 // PaymentCardProCVV - CVV
 export const PaymentCardProCVV = React.forwardRef<HTMLDivElement, PaymentCardProCVVProps>(
   ({ cvv, cvvLabel = "CVV", className }, ref) => {
-    const { size, maskCVV } = usePaymentCardProContext()
+    const { size, maskCVV, variant } = usePaymentCardProContext()
 
     const displayCVV = maskCVV ? "•••" : cvv
 
@@ -441,7 +444,10 @@ export const PaymentCardProCVV = React.forwardRef<HTMLDivElement, PaymentCardPro
     }
 
     return (
-      <div ref={ref} className={cn("flex items-center gap-2 flex-wrap", className)}>
+      <div ref={ref} className={cn(
+        variant === "vertical" ? "flex flex-col gap-2" : "flex items-center gap-2 flex-wrap",
+        className
+      )}>
         <div className={cn("uppercase font-medium opacity-70", labelSizeClasses[size])}>{cvvLabel}</div>
         <div className={cn("font-medium", valueSizeClasses[size])}>{displayCVV}</div>
       </div>
@@ -489,9 +495,9 @@ export const PaymentCardProFooter = React.forwardRef<HTMLDivElement, PaymentCard
         xl: "text-base",
       },
       vertical: {
-        sm: "text-[10px]",
-        md: "text-xs",
-        lg: "text-sm",
+        sm: "text-xs",
+        md: "text-sm",
+        lg: "text-md",
         xl: "text-base",
       },
     }
@@ -508,13 +514,12 @@ export const PaymentCardProFooter = React.forwardRef<HTMLDivElement, PaymentCard
           {programName}
         </div>
 
-        <div className="flex items-center shrink-0" style={{ minWidth: cardLogoWidth, minHeight: cardLogoHeight }}>
           <IconComponent
             format="logo"
-            width={cardLogoWidth}
-            className="object-contain"
+            width={30}
+            className="object-contain absolute right-0"
+            style={{ minWidth: cardLogoWidth}}
           />
-        </div>
       </div>
     )
   }
@@ -582,12 +587,10 @@ export const PaymentCardPro = React.forwardRef<HTMLDivElement, PaymentCardProPro
                 balancePrefix={balancePrefix}
               />
             )}
-            <div className="flex items-center justify-between">
-              <div className="flex gap-6 my-1">
+            <div className="flex gap-5 my-1">
                 <PaymentCardProValidity validity={validity} validityLabel={validityLabel} />
                 <PaymentCardProCVV cvv={cvv} cvvLabel={cvvLabel} />
               </div>
-            </div>
             <PaymentCardProFooter programName={programName} cardNumber={cardNumber} />
           </>
         ) : (
@@ -601,7 +604,7 @@ export const PaymentCardPro = React.forwardRef<HTMLDivElement, PaymentCardProPro
                 balancePrefix={balancePrefix}
               />
             )}
-            <div className="my-5 flex gap-8">
+            <div className="my-5 flex gap-5">
               <PaymentCardProValidity validity={validity} validityLabel={validityLabel} />
               <PaymentCardProCVV cvv={cvv} cvvLabel={cvvLabel} />
             </div>

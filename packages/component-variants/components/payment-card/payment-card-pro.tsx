@@ -169,7 +169,7 @@ const numberSizeClasses = {
   sm: "text-base",
   md: "text-lg",
   lg: "text-xl",
-  xl: "text-2xl",
+  xl: "text-xl",
 }
 
 const logoSizeClasses = {
@@ -223,7 +223,7 @@ export const PaymentCardProGroup = React.forwardRef<HTMLDivElement, PaymentCardP
         <Card
           ref={ref}
           className={cn(
-            "relative overflow-hidden text-white shadow-2xl transition-all duration-300 hover:shadow-3xl border-0",
+            "relative overflow-hidden text-white transition-all duration-300 border-0",
             variant === "horizontal" ? "flex flex-col justify-between p-6" : "flex flex-col justify-between p-5",
             sizeClasses[variant][size],
             customCardImage || cardImage ? "bg-blend-overlay" : "",
@@ -234,10 +234,10 @@ export const PaymentCardProGroup = React.forwardRef<HTMLDivElement, PaymentCardP
           style={{
             ...(customCardImage || cardImage
               ? {
-                  backgroundImage: `url(${customCardImage || cardImage})`,
-                  backgroundSize: "cover",
-                  backgroundPosition: "center",
-                }
+                backgroundImage: `url(${customCardImage || cardImage})`,
+                backgroundSize: "cover",
+                backgroundPosition: "center",
+              }
               : {}),
           }}
         >
@@ -275,7 +275,7 @@ export const PaymentCardProHolder = React.forwardRef<HTMLDivElement, PaymentCard
     const { size } = usePaymentCardProContext()
 
     return (
-      <div ref={ref} className={cn(textSizeClasses[size], className)}>
+      <div ref={ref} className={cn(textSizeClasses[size], "mb-0.5", className)}>
         {accountHolderName}
       </div>
     )
@@ -289,22 +289,42 @@ export const PaymentCardProNumber = React.forwardRef<HTMLDivElement, PaymentCard
     const { size, cardMaskType, cardMaskCustomRange } = usePaymentCardProContext()
 
     const effectiveMaskType = cardMaskType === "cvv" ? "full" : cardMaskType
-    
+
+    if (effectiveMaskType === "partial" && cardNumber.length >= 10) {
+      const first6 = cardNumber.substring(0, 6)
+      const last4 = cardNumber.substring(cardNumber.length - 4)
+      const middleMaskCount = cardNumber.length - 10
+
+      // Calculate how to split middle dots (2 + 4 for 6 dots, adjust for other counts)
+      let middleDotsFormatted = ""
+      if (middleMaskCount > 0) {
+        const dots = Array(middleMaskCount).fill("•").join("")
+        // Split as 2 + remaining (typically 2 + 4 for 16-digit cards)
+        const firstGroup = dots.substring(0, 2)
+        const secondGroup = dots.substring(2)
+        middleDotsFormatted = secondGroup ? `${firstGroup} ${secondGroup}` : firstGroup
+      }
+
+      // Format with spacing
+      const formattedFirst6 = first6.replace(/.{4}/g, "$& ").trim()
+      const formattedLast4 = last4.replace(/.{4}/g, "$& ").trim()
+
+      return (
+        <div ref={ref} className={cn(numberSizeClasses[size], "mb-1", className)}>
+          {formattedFirst6}
+          {middleDotsFormatted && ` ${middleDotsFormatted}`}
+          {" "}
+          {formattedLast4}
+        </div>
+      )
+    }
+
     // Custom masking logic to support all mask types
     let displayNumber = cardNumber
-    
+
     switch (effectiveMaskType) {
       case "full":
         displayNumber = cardNumber.replace(/./g, "•")
-        break
-      case "partial":
-        // Show first 6 and last 4 digits
-        if (cardNumber.length >= 10) {
-          const first6 = cardNumber.substring(0, 6)
-          const last4 = cardNumber.substring(cardNumber.length - 4)
-          const middleMask = "•".repeat(cardNumber.length - 10)
-          displayNumber = first6 + middleMask + last4
-        }
         break
       case "last-four":
         // Mask all but last 4 digits
@@ -332,11 +352,9 @@ export const PaymentCardProNumber = React.forwardRef<HTMLDivElement, PaymentCard
         displayNumber = cardNumber
         break
     }
-    
+
     // Format the card number with proper spacing
-    const formattedNumber = effectiveMaskType === "none" 
-      ? formatCardNumber(displayNumber)
-      : displayNumber.replace(/(\d|•){4}(?=\d|•)/g, "$& ")
+    const formattedNumber = displayNumber.replace(/.{4}/g, "$& ").trim()
 
     return (
       <div ref={ref} className={cn(numberSizeClasses[size], className)}>
@@ -360,7 +378,7 @@ export const PaymentCardProBalance = React.forwardRef<HTMLDivElement, PaymentCar
     }
 
     return (
-      <div ref={ref} className={cn("font-normal mb-1", balanceSizeClasses[size], className)}>
+      <div ref={ref} className={cn("font-normal", balanceSizeClasses[size], className)}>
         {balancePrefix} {cardBalance} {currencyCode}
       </div>
     )
@@ -371,7 +389,7 @@ PaymentCardProBalance.displayName = "PaymentCardProBalance"
 // PaymentCardProValidity - Validity date
 export const PaymentCardProValidity = React.forwardRef<HTMLDivElement, PaymentCardProValidityProps>(
   ({ validity, validityLabel = "VALID THRU", className }, ref) => {
-    const { size, maskValidity } = usePaymentCardProContext()
+    const { size, maskValidity, variant } = usePaymentCardProContext()
 
     const displayValidity = maskValidity ? "••/••" : validity
 
@@ -390,7 +408,10 @@ export const PaymentCardProValidity = React.forwardRef<HTMLDivElement, PaymentCa
     }
 
     return (
-      <div ref={ref} className={cn("flex items-center gap-2", className)}>
+      <div ref={ref} className={cn(
+        variant === "vertical" ? "flex flex-col gap-2" : "flex items-center gap-2 flex-wrap",
+        className
+      )}>
         <div className={cn("uppercase font-medium opacity-70", labelSizeClasses[size])}>{validityLabel}</div>
         <div className={cn("font-medium", valueSizeClasses[size])}>{displayValidity}</div>
       </div>
@@ -402,7 +423,7 @@ PaymentCardProValidity.displayName = "PaymentCardProValidity"
 // PaymentCardProCVV - CVV
 export const PaymentCardProCVV = React.forwardRef<HTMLDivElement, PaymentCardProCVVProps>(
   ({ cvv, cvvLabel = "CVV", className }, ref) => {
-    const { size, maskCVV } = usePaymentCardProContext()
+    const { size, maskCVV, variant } = usePaymentCardProContext()
 
     const displayCVV = maskCVV ? "•••" : cvv
 
@@ -421,7 +442,10 @@ export const PaymentCardProCVV = React.forwardRef<HTMLDivElement, PaymentCardPro
     }
 
     return (
-      <div ref={ref} className={cn("flex items-center gap-2", className)}>
+      <div ref={ref} className={cn(
+        variant === "vertical" ? "flex flex-col gap-2" : "flex items-center gap-2 flex-wrap",
+        className
+      )}>
         <div className={cn("uppercase font-medium opacity-70", labelSizeClasses[size])}>{cvvLabel}</div>
         <div className={cn("font-medium", valueSizeClasses[size])}>{displayCVV}</div>
       </div>
@@ -434,7 +458,7 @@ PaymentCardProCVV.displayName = "PaymentCardProCVV"
 function getCardIcon(cardNumber: string) {
   const cardType = getCardType(cardNumber)
   if (!cardType) return GenericIcon
-  
+
   const iconMap: Record<string, React.ComponentType<{ format?: 'flat' | 'flatRounded' | 'logo' | 'logoBorder' | 'mono' | 'monoOutline'; width?: number; className?: string }>> = {
     Visa: VisaIcon,
     Mastercard: MastercardIcon,
@@ -452,7 +476,7 @@ function getCardIcon(cardNumber: string) {
     Hipercard: HipercardIcon,
     Mir: MirIcon,
   }
-  
+
   return iconMap[cardType] || GenericIcon
 }
 
@@ -469,38 +493,30 @@ export const PaymentCardProFooter = React.forwardRef<HTMLDivElement, PaymentCard
         xl: "text-base",
       },
       vertical: {
-        sm: "text-[10px]",
-        md: "text-xs",
-        lg: "text-sm",
+        sm: "text-xs",
+        md: "text-sm",
+        lg: "text-md",
         xl: "text-base",
       },
     }
 
-    const cardLogoSizeClasses = {
-      horizontal: {
-        sm: 48,
-        md: 42,
-        lg: 64,
-        xl: 72,
-      },
-      vertical: {
-        sm: 40,
-        md: 48,
-        lg: 56,
-        xl: 64,
-      },
-    }
+      // Fixed card logo size: 50x32 for all variants and sizes
+
+    const cardLogoWidth = 50
 
     const IconComponent = getCardIcon(cardNumber)
 
     return (
       <div ref={ref} className={cn("flex items-center justify-between", className)}>
-        {programName && <div className={cn("font-normal", programSizeClasses[variant][size])}>{programName}</div>}
+         <div className={cn("font-normal", programSizeClasses[variant][size])}>
+          {programName}
+        </div>
 
         <IconComponent
           format="logo"
-          width={cardLogoSizeClasses[variant][size]}
-          className={cn("object-contain", variant === "vertical" && "mt-auto")}
+             width={30}
+            className="object-contain absolute right-0"
+            style={{ minWidth: cardLogoWidth}}
         />
       </div>
     )
@@ -569,18 +585,16 @@ export const PaymentCardPro = React.forwardRef<HTMLDivElement, PaymentCardProPro
                 balancePrefix={balancePrefix}
               />
             )}
-            <div className="flex items-center justify-between">
-              <div className="flex gap-6">
+              <div className="flex gap-5 my-1">
                 <PaymentCardProValidity validity={validity} validityLabel={validityLabel} />
                 <PaymentCardProCVV cvv={cvv} cvvLabel={cvvLabel} />
               </div>
-            </div>
             <PaymentCardProFooter programName={programName} cardNumber={cardNumber} />
           </>
         ) : (
           <>
             <PaymentCardProHolder accountHolderName={accountHolderName} className="text-sm font-normal mb-0.5" />
-            <PaymentCardProNumber cardNumber={cardNumber} className="font-medium mb-0.5" />
+            <PaymentCardProNumber cardNumber={cardNumber} className="font-medium mb-0.5 whitespace-nowrap" />
             {cardBalance && (
               <PaymentCardProBalance
                 cardBalance={cardBalance}
@@ -588,13 +602,9 @@ export const PaymentCardPro = React.forwardRef<HTMLDivElement, PaymentCardProPro
                 balancePrefix={balancePrefix}
               />
             )}
-            <div className="my-5 flex gap-6 flex-wrap">
-              <div>
+            <div className="my-5 flex gap-5">
                 <PaymentCardProValidity validity={validity} validityLabel={validityLabel} />
-              </div>
-              <div>
                 <PaymentCardProCVV cvv={cvv} cvvLabel={cvvLabel} />
-              </div>
             </div>
             <PaymentCardProFooter programName={programName} cardNumber={cardNumber} />
           </>
