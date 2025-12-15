@@ -821,6 +821,105 @@
     border-color: var(--ring) !important;
     outline: none !important;
   }
+
+  /* ============================================
+     Bottom Panel Dark Mode (Console, Accessibility, etc.)
+     ============================================ */
+
+  /* Dark mode panel styles */
+  [data-theme="dark"] #storybook-panel-root {
+    background-color: var(--background) !important;
+    color: var(--foreground) !important;
+  }
+
+  [data-theme="dark"] #storybook-panel-root .sb-bar {
+    background-color: var(--background) !important;
+    color: var(--foreground) !important;
+  }
+  [data-theme="dark"] #panel-tab-content {
+    background-color: var(--background) !important;
+
+  }
+  [data-theme="dark"] #panel-tab-content [class*="css-"]{
+    background-color: var(--background) !important;
+    box-shadow: none !important;
+
+  }
+/* 
+  [data-theme="dark"] #storybook-panel-root [class*="css-"],
+  [data-theme="dark"] #storybook-panel-root div,
+  [data-theme="dark"] #storybook-panel-root span,
+  [data-theme="dark"] #storybook-panel-root p,
+  [data-theme="dark"] #storybook-panel-root pre,
+  [data-theme="dark"] #storybook-panel-root code {
+    color: var(--foreground) !important;
+  } */
+
+  [data-theme="dark"] #storybook-panel-root button {
+    color: var(--foreground) !important;
+    background-color: transparent !important;
+  }
+
+  [data-theme="dark"] #storybook-panel-root button:hover {
+    background-color: var(--muted) !important;
+  }
+
+  [data-theme="dark"] #panel-tab-content table,
+  [data-theme="dark"] #panel-tab-content thead,
+  [data-theme="dark"] #panel-tab-content tbody,
+  [data-theme="dark"] #panel-tab-content tr,
+  [data-theme="dark"] #panel-tab-content th,
+  [data-theme="dark"] #panel-tab-content td{
+    border-color: var(--border) !important;
+    background-color: transparent !important;
+    color: var(--foreground) !important;
+  }
+
+  [data-theme="dark"] #panel-tab-content td span{
+    color: var(--foreground) !important;
+    background-color: var(--background);
+  }
+  [data-theme="dark"] #panel-tab-content pre .token.property{
+    color: var(--foreground) !important;
+  }
+  [data-theme="dark"] #panel-tab-content pre .token.string{
+    color: rgb(146, 195, 121) !important;
+  }
+  [data-theme="dark"] #panel-tab-content pre .token.operator{
+    color: var(--foreground) !important;
+  }
+
+  /* High contrast dark mode panel styles */
+  [data-theme="highContrastDark"] #storybook-panel-root {
+    background-color: var(--background) !important;
+    color: var(--foreground) !important;
+  }
+
+  [data-theme="highContrastDark"] #storybook-panel-root .sb-bar {
+    background-color: var(--background) !important;
+    border-color: var(--border) !important;
+  }
+
+
+  [data-theme="highContrastDark"] #storybook-panel-root button {
+    color: var(--foreground) !important;
+    background-color: transparent !important;
+  }
+
+  [data-theme="highContrastDark"] #storybook-panel-root button:hover {
+    background-color: var(--muted) !important;
+  }
+
+  [data-theme="highContrastDark"] #storybook-panel-root table,
+  [data-theme="highContrastDark"] #storybook-panel-root thead,
+  [data-theme="highContrastDark"] #storybook-panel-root tbody,
+  [data-theme="highContrastDark"] #storybook-panel-root tr,
+  [data-theme="highContrastDark"] #storybook-panel-root th,
+  [data-theme="highContrastDark"] #storybook-panel-root td {
+    border-color: var(--border) !important;
+    background-color: transparent !important;
+    color: var(--foreground) !important;
+  }
 </style>
 
 <script>
