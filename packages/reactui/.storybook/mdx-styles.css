@@ -16,65 +16,12 @@
   }
 }
 
-/* Root variables - Aligned with manager-head.html */
+
+/* Docs-specific variables */
 :root {
-  --background: oklch(100.000% 0.00000 0);
-  --foreground: oklch(21.162% 0.09889 265.520);
-  --card: oklch(100.000% 0.00000 0);
-  --card-foreground: oklch(14.633% 0.06047 260.238);
-  --popover: oklch(100.000% 0.00000 0);
-  --popover-foreground: oklch(17.304% 0.00000 0);
-  --primary: oklch(42.992% 0.23059 265.610);
-  --secondary: oklch(90.227% 0.04921 250.249);
-  --secondary-foreground: oklch(14.633% 0.06047 260.238);
-  --muted: oklch(90.227% 0.04921 250.249);
-  --muted-foreground: oklch(49.970% 0.00000 0);
-  --accent: oklch(90.227% 0.04921 250.249);
-  --border: oklch(90.227% 0.04921 250.249);
-  --input: oklch(90.227% 0.04921 250.249);
-  --ring: oklch(53.053% 0.26069 266.477);
-  
-  /* Additional docs-specific variables */
   --docs-max-width: 1280px;
   --docs-padding: 3rem;
   --docs-radius: 12px;
-}
-
-/* Dark theme variables - Aligned with manager-head.html */
-[data-theme="dark"] {
-  --background: oklch(17.304% 0.00000 0);
-  --foreground: oklch(98.510% 0.00000 0);
-  --card: oklch(21.779% 0.00000 0);
-  --card-foreground: oklch(97.015% 0.00000 0);
-  --popover: oklch(21.779% 0.00000 0);
-  --popover-foreground: oklch(97.015% 0.00000 0);
-  --primary: oklch(53.053% 0.26069 266.477);
-  --secondary: oklch(25.796% 0.04645 270.547);
-  --secondary-foreground: oklch(97.015% 0.00000 0);
-  --muted: oklch(25.796% 0.04645 270.547);
-  --muted-foreground: oklch(85.451% 0.00000 0);
-  --accent: oklch(31.454% 0.15675 266.110);
-  --border: oklch(26.032% 0.00000 0);
-  --input: oklch(100.000% 0.00000 0 / 0.251);
-  --ring: oklch(53.053% 0.26069 266.477);
-}
-
-[data-theme="highContrastDark"] {
-  --background: oklch(0.000% 0.00000 0);
-  --foreground: oklch(100.000% 0.00000 0);
-  --card: oklch(0.000% 0.00000 0);
-  --card-foreground: oklch(100.000% 0.00000 0);
-  --popover: oklch(0.000% 0.00000 0);
-  --popover-foreground: oklch(100.000% 0.00000 0);
-  --primary: oklch(100.000% 0.00000 0);
-  --secondary: oklch(30.000% 0.00000 0);
-  --secondary-foreground: oklch(100.000% 0.00000 0);
-  --muted: oklch(30.000% 0.00000 0);
-  --muted-foreground: oklch(90.000% 0.00000 0);
-  --accent: oklch(40.000% 0.00000 0);
-  --border: oklch(100.000% 0.00000 0);
-  --input: oklch(100.000% 0.00000 0);
-  --ring: oklch(100.000% 0.00000 0);
 }
 
 /* Smooth scrolling */
@@ -289,7 +236,7 @@ code:not([class*="language-"]) {
 
 /* Required indicator */
 .docblock-argstable-required {
-  color: #DC2626 !important;
+  color: hsl(var(--destructive)) !important;
   font-weight: 600 !important;
 }
 
@@ -308,18 +255,18 @@ code:not([class*="language-"]) {
 }
 
 .sbdocs-badge--primary {
-  background: #DBEAFE !important;
-  color: #1E40AF !important;
+  background: hsl(var(--primary) / 0.1) !important;
+  color: hsl(var(--primary)) !important;
 }
 
 .sbdocs-badge--success {
-  background: #D1FAE5 !important;
-  color: #065F46 !important;
+  background: hsl(142.1 76.2% 36.3% / 0.1) !important;
+  color: hsl(142.1 76.2% 36.3%) !important;
 }
 
 .sbdocs-badge--warning {
-  background: #FEF3C7 !important;
-  color: #92400E !important;
+  background: hsl(47.9 95.8% 53.1% / 0.1) !important;
+  color: hsl(47.9 95.8% 53.1%) !important;
 }
 
 /* ============================================
@@ -419,8 +366,8 @@ div[class*="css-"][class*="khkg"] {
   left: 100% !important;
   top: 50% !important;
   transform: translateY(-50%) !important;
-  background: hsl(222.2, 47.4%, 11.2%) !important;
-  color: hsl(210, 40%, 98%) !important;
+  background: hsl(var(--popover)) !important;
+  color: hsl(var(--popover-foreground)) !important;
   padding: 0.5rem 0.75rem !important;
   border-radius: 6px !important;
   font-size: 0.875rem !important;
@@ -429,6 +376,7 @@ div[class*="css-"][class*="khkg"] {
   margin-left: 0.5rem !important;
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06) !important;
   pointer-events: none !important;
+  border: 1px solid hsl(var(--border)) !important;
 }
 
 .toc-wrapper .toc-list{
@@ -449,20 +397,20 @@ div[class*="css-"][class*="khkg"] {
   top: 0 !important;
   bottom: 0 !important;
   width: 2px !important;
-  background-color: #C7E2FF !important;
+  background-color: hsl(var(--muted)) !important;
   transition: background-color 0.2s ease !important;
-  border-color: #C7E2FF !important;
+  border-color: hsl(var(--muted)) !important;
 }
 
 /* Active TOC item tracking line */
 .toc-list-item.is-active-li::before {
-  background-color: #1434CB !important;
-  border-color: #1434CB !important;
+  background-color: hsl(var(--primary)) !important;
+  border-color: hsl(var(--primary)) !important;
 }
 
 /* Active TOC link styling */
 .toc-link.is-active-link {
-  color: #1434CB !important;
+  color: hsl(var(--primary)) !important;
   font-weight: 600 !important;
 }
 
@@ -473,8 +421,8 @@ div[class*="css-"][class*="khkg"] {
 } */
 
 .toc-wrapper .toc-link:hover {
-  color: #1434CB !important;
-  background-color: rgba(20, 52, 203, 0.05) !important;
+  color: hsl(var(--primary)) !important;
+  background-color: hsl(var(--primary) / 0.05) !important;
 }
 
 /* Nested TOC lists indentation */
