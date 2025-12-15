@@ -5,10 +5,9 @@
 
 import type { Meta, StoryObj } from '@storybook/react';
 import * as React from 'react';
-import { ConfettiPro } from '../../../../components/variants/confetti/confetti-pro';
+import { ConfettiPro, FallingFromTopButton } from '../../../../components/variants/confetti/confetti-pro';
 import { Button } from '../../../../components/ui/Button';
 import confetti from 'canvas-confetti';
-import { FallingFromTopButton } from '../../../../../../component-variants/components/confetti/confetti-pro';
 
 const meta: Meta = {
   title: "Variants/ConfettiPro",
