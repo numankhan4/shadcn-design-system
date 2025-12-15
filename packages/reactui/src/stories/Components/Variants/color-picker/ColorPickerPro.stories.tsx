@@ -119,7 +119,7 @@ export default function DefaultColorPicker() {
         showFormatSwitch={false}
         showEyeDropper={false}
         defaultValue="#522424"
-        className="w-full rounded-md border bg-background p-4 shadow-sm"
+        className="w-full rounded-md border bg-background p-4 shadow-md"
       >
         <ProColorPickerSelection className="aspect-square w-full overflow-hidden rounded-md border" />
         <div className="flex items-center gap-4">
