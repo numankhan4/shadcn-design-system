@@ -1,7 +1,11 @@
 <!--
   Storybook Manager UI Customization
+  
   This file contains styles and scripts for the Storybook manager frame
   (sidebar, toolbar, and navigation)
+  
+  @package @c4/reactui
+  @version 1.0.0
 -->
 <style>
   /* Import Inter font */
@@ -16,7 +20,9 @@
     --border: oklch(90.227% 0.04921 250.249);
     --input: oklch(90.227% 0.04921 250.249);
     --ring: oklch(53.053% 0.26069 266.477);
-    --shadow-default-lg: 0px 4px 6px -4px oklch(42.992% 0.23059 265.610 / 0.100), 0px 10px 15px -3px oklch(42.992% 0.23059 265.610 / 0.100);
+    --shadow-default-lg: 
+      0px 4px 6px -4px oklch(42.992% 0.23059 265.610 / 0.100), 
+      0px 10px 15px -3px oklch(42.992% 0.23059 265.610 / 0.100);
   }
 
   [data-theme="dark"] {
@@ -924,7 +930,10 @@
 <script>
   window.sbTheme.applyToPreview = function (t, s) {
     var i = document.querySelector('#storybook-preview-iframe');
-    if (!i || !i.contentDocument) return; try { i.contentDocument.documentElement.setAttribute('data-theme', t); } catch (e) { }
+    if (!i || !i.contentDocument) return;
+    try {
+      i.contentDocument.documentElement.setAttribute('data-theme', t);
+    } catch (e) { }
   };
 </script>
 <script>
@@ -934,21 +943,41 @@
 </script>
 <script>
   window.sbTheme.togglePreview = function (i, t) {
-    try { i.contentDocument.documentElement.classList.toggle('dark', t === 'dark' || t === 'highContrastDark'); } catch (e) { }
+    try {
+      var isDark = t === 'dark' || t === 'highContrastDark';
+      i.contentDocument.documentElement.classList.toggle('dark', isDark);
+    } catch (e) { }
   };
 </script>
 <script>
   var origPreview = window.sbTheme.applyToPreview;
-  window.sbTheme.applyToPreview = function (t, s) { origPreview(t, s); var i = document.querySelector('#storybook-preview-iframe'); if (i) { window.sbTheme.setPreviewSize(i, s); window.sbTheme.togglePreview(i, t); } };
+  window.sbTheme.applyToPreview = function (t, s) {
+    origPreview(t, s);
+    var i = document.querySelector('#storybook-preview-iframe');
+    if (i) {
+      window.sbTheme.setPreviewSize(i, s);
+      window.sbTheme.togglePreview(i, t);
+    }
+  };
 </script>
 <script>
   window.addEventListener('message', function (e) {
-    if (e.data && e.data.type === 'STORYBOOK_THEME_CHANGE') { window.sbTheme.applyToManager(e.data.theme, e.data.textSize); window.sbTheme.applyToPreview(e.data.theme, e.data.textSize); }
+    if (e.data && e.data.type === 'STORYBOOK_THEME_CHANGE') {
+      window.sbTheme.applyToManager(e.data.theme, e.data.textSize);
+      window.sbTheme.applyToPreview(e.data.theme, e.data.textSize);
+    }
   });
 </script>
 <script>
   setInterval(function () {
-    var c = window.__STORYBOOK_ADDONS_CHANNEL__; if (!c) return;
-    c.on('globalsUpdated', function (d) { if (d.globals && d.globals.theme) { var ts = d.globals.textSize || '16'; window.sbTheme.applyToManager(d.globals.theme, ts); window.sbTheme.applyToPreview(d.globals.theme, ts); } });
+    var c = window.__STORYBOOK_ADDONS_CHANNEL__;
+    if (!c) return;
+    c.on('globalsUpdated', function (d) {
+      if (d.globals && d.globals.theme) {
+        var ts = d.globals.textSize || '16';
+        window.sbTheme.applyToManager(d.globals.theme, ts);
+        window.sbTheme.applyToPreview(d.globals.theme, ts);
+      }
+    });
   }, 100);
 </script>
