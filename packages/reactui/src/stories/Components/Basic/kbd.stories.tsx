@@ -5,7 +5,7 @@
 
 import * as React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
-import { Kbd, KbdGroup } from "../../../components/ui/Kbd";
+import { Kbd, KbdGroup } from "../../../components/ui/kbd";
 import { Button } from "../../../components/ui/Button";
 import {
   Tooltip,
