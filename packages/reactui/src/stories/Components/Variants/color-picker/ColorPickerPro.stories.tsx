@@ -17,7 +17,7 @@ import {
   // New components (recommended)
   ColorPickerForSmall,
   ColorPickerPopover,
-} from "../../../../../../component-variants/components/color-picker";
+} from "../../../../components/variants/color-picker/index";
 
 const meta: Meta = {
   title: "Variants/Color Picker",
