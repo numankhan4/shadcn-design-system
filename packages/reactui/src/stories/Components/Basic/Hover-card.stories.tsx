@@ -69,7 +69,7 @@ export const ProfileCard: Story = {
       <HoverCardContent 
         side="bottom"
         sideOffset={8}
-        className="w-[334px] h-[116px] border rounded-md p-4 dark:bg-slate-950 shadow-md overflow-hidden"
+        className="w-[334px] h-[116px] border rounded-md p-4 dark:bg-background [box-shadow:var(--shadow-default-md)] overflow-hidden"
       >
         <div className="flex gap-4 items-start h-full">
           <Avatar className="h-8 w-8 flex-shrink-0 mt-0.5">
@@ -126,7 +126,7 @@ export const UserProfilePreview: Story = {
         </a>
       </HoverCardTrigger>
       <HoverCardContent className="w-80">
-        <div className="flex justify-between space-x-4 gap-3">
+        <div className="flex justify-between gap-3">
           <Avatar>
             <AvatarImage src="https://github.com/shadcn.png" alt="John Doe" />
             <AvatarFallback>JD</AvatarFallback>
@@ -138,9 +138,7 @@ export const UserProfilePreview: Story = {
             </p>
             <div className="flex items-center pt-2">
               <CalendarIcon className="mr-2 h-4 w-4" />
-              <span className="text-xs text-muted-foreground">
-                Joined December 2022
-              </span>
+              <span className="text-xs text-muted-foreground whitespace-nowrap">Joined December 2022</span>
             </div>
           </div>
           <Button size="sm">Follow</Button>
