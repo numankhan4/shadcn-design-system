@@ -504,8 +504,8 @@ export const FeedbackWithReactHookForm: Story = {
                     <PopoverContent className="min-w-[352px] p-0 rounded-lg overflow-hidden">
                         {isSubmitted ? (
                             <div className="flex items-center justify-center flex-col h-72 w-full p-6">
-                                <div className="flex items-center justify-center bg-green-50 w-10 h-10 rounded-full mb-4 animate-in zoom-in duration-300">
-                                    <CircleCheckIcon className="w-5 h-5 text-green-500" />
+                                <div className="flex items-center justify-center bg-green-600/10 w-10 h-10 rounded-full mb-4 animate-in zoom-in duration-300">
+                                    <CircleCheckIcon className="w-5 h-5 text-green-700" />
                                 </div>
                                 <p className="text-center text-sm font-medium mb-1">
                                     Thank you for your feedback!
@@ -663,8 +663,8 @@ const FeedbackWithReactHookForm: React.FC = () => {
                 <PopoverContent className="min-w-[352px] p-0 rounded-lg">
                     {isSubmitted ? (
                         <div className="flex items-center justify-center flex-col h-72 w-full p-6">
-                            <div className="flex items-center justify-center bg-green-50 w-10 h-10 rounded-full mb-4 animate-in zoom-in duration-300">
-                                <CircleCheckIcon className="w-5 h-5 text-green-500" />
+                            <div className="flex items-center justify-center bg-green-600/10 w-10 h-10 rounded-full mb-4 animate-in zoom-in duration-300">
+                                <CircleCheckIcon className="w-5 h-5 text-green-700" />
                             </div>
                             <p className="text-center text-sm font-medium mb-1">
                                 Thank you for your feedback!
