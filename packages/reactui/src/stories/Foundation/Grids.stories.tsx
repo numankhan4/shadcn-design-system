@@ -173,7 +173,7 @@ const ColumnBlock: React.FC<{ index: number }> = ({ index }) => (
     <div
         className="flex items-center justify-center h-16 rounded text-xs font-medium"
         style={{
-            background: 'var(--primary-alt)',
+            background: 'var(--accent)',
             color: 'var(--popover-foreground)',
             border: '1px solid var(--primary)'
         }}
@@ -207,7 +207,7 @@ const BreakpointExample: React.FC<{ spec: BreakpointSpec }> = ({ spec }) => {
                 style={{
                     gridTemplateColumns: `repeat(${colCount}, minmax(0, 1fr))`,
                     borderColor: 'var(--popover-foreground)',
-                    background: 'linear-gradient(90deg,var(--primary-alt) 0%, var(--background) 50%, var(--primary-alt) 100%)'
+                    background: 'linear-gradient(90deg,var(--accent) 0%, var(--background) 50%, var(--accent) 100%)'
                 }}
             >
 
