@@ -1,58 +1,20 @@
 {
-  "timestamp": "2025-12-12T11:39:32.273Z",
+  "timestamp": "2025-12-15T07:56:30.072Z",
   "summary": {
-    "totalComponents": 6,
-    "totalChanges": 3,
-    "successfulComponents": 2,
-    "skippedComponents": 4
+    "totalComponents": 1,
+    "totalChanges": 1,
+    "successfulComponents": 1,
+    "skippedComponents": 0
   },
   "details": [
     {
       "component": "button",
-      "variant": "variant/outline",
-      "method": "FULL",
-      "original": "border text-opacity-neutral-99 bg-background shadow-xs hover",
-      "updated": "border bg-background shadow-xs hover:bg-accent hover:text-ac",
-      "fullReplacements": 1,
-      "status": "✅ Applied"
-    },
-    {
-      "component": "button",
       "variant": "variant/ghost",
       "method": "FULL",
-      "original": "hover:bg-accent text-opacity-neutral-99 hover:text-opacity-n",
-      "updated": "hover:bg-accent text-accent hover:text-accent dark:hover:tex",
+      "original": "hover:bg-accent text-accent hover:text-accent dark:hover:tex",
+      "updated": "hover:bg-accent text-foreground hover:text-accent-foreground",
       "fullReplacements": 1,
       "status": "✅ Applied"
-    },
-    {
-      "component": "alert",
-      "variant": "variant/destructive",
-      "status": "⚠️ No matching classes found to replace"
-    },
-    {
-      "component": "empty",
-      "variant": "variant/icon",
-      "status": "⚠️ No matching classes found to replace"
-    },
-    {
-      "component": "toggle",
-      "variant": "variant/outline",
-      "status": "⚠️ No matching classes found to replace"
-    },
-    {
-      "component": "progress",
-      "location": "Progress",
-      "method": "DIRECT_CLASS",
-      "find": "bg-primary",
-      "replace": "bg-primary-alt",
-      "reason": "WCAG AAA compliant indicator color",
-      "status": "✅ Applied"
-    },
-    {
-      "component": "table",
-      "location": "TableRow",
-      "status": "⚠️ No matching classes found"
     }
   ]
 }
