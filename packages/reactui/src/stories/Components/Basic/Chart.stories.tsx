@@ -21,6 +21,7 @@ import {
   RadarChart,
   RadialBar,
   RadialBarChart,
+  ComposedChart,
   PolarGrid,
   PolarAngleAxis,
   PolarRadiusAxis,
@@ -43,9 +44,9 @@ import {
 } from "../../../components/ui/card"
 
 const meta: Meta = {
-  title: "Basic/Chart",
+  title: "Components/Basic/Chart",
   parameters: {
-    layout: "padded",
+    layout: "fullscreen",
     docs: {
       description: {
         component: `
@@ -116,7 +117,8 @@ export const AreaChartStacked: Story = {
     } satisfies ChartConfig
 
     return (
-      <Card className="w-full max-w-[600px]">
+      <div className="p-4 max-w-3xl mx-auto">
+      <Card className="w-full ">
         <CardHeader>
           <CardTitle>Area Chart - Stacked</CardTitle>
           <CardDescription>
@@ -185,6 +187,7 @@ export const AreaChartStacked: Story = {
           </div>
         </CardFooter>
       </Card>
+      </div>
     )
   },
 }
@@ -215,7 +218,8 @@ export const BarChartMultiple: Story = {
     } satisfies ChartConfig
 
     return (
-      <Card className="w-full max-w-[600px]">
+      <div className="p-4 max-w-3xl mx-auto">
+      <Card className="w-full ">
         <CardHeader>
           <CardTitle>Bar Chart - Multiple</CardTitle>
           <CardDescription>January - June 2024</CardDescription>
@@ -249,6 +253,7 @@ export const BarChartMultiple: Story = {
           </div>
         </CardFooter>
       </Card>
+      </div>
     )
   },
 }
@@ -279,7 +284,8 @@ export const LineChartMultiple: Story = {
     } satisfies ChartConfig
 
     return (
-      <Card className="w-full max-w-[600px]">
+      <div className="p-4 max-w-3xl mx-auto">
+      <Card className="w-full ">
         <CardHeader>
           <CardTitle>Line Chart - Multiple</CardTitle>
           <CardDescription>January - June 2024</CardDescription>
@@ -343,6 +349,7 @@ export const LineChartMultiple: Story = {
           </div>
         </CardFooter>
       </Card>
+      </div>
     )
   },
 }
@@ -391,7 +398,8 @@ export const PieChartDonut: Story = {
     }, [])
 
     return (
-      <Card className="flex flex-col w-full max-w-[600px]">
+      <div className="p-4 max-w-3xl mx-auto">
+      <Card className="flex flex-col w-full ">
         <CardHeader className="items-center pb-0">
           <CardTitle>Pie Chart - Donut with Text</CardTitle>
           <CardDescription>January - June 2024</CardDescription>
@@ -426,6 +434,7 @@ export const PieChartDonut: Story = {
           </div>
         </CardFooter>
       </Card>
+      </div>
     )
   },
 }
@@ -456,7 +465,8 @@ export const RadarChartMultiple: Story = {
     } satisfies ChartConfig
 
     return (
-      <Card className="w-full max-w-[600px]">
+      <div className="p-4 max-w-3xl mx-auto">
+      <Card className="w-full ">
         <CardHeader className="items-center pb-4">
           <CardTitle>Radar Chart - Multiple</CardTitle>
           <CardDescription>
@@ -494,6 +504,7 @@ export const RadarChartMultiple: Story = {
           </div>
         </CardFooter>
       </Card>
+      </div>
     )
   },
 }
@@ -537,7 +548,8 @@ const chartConfig = {
 } satisfies ChartConfig
 
     return (
-      <Card className="flex flex-col w-full max-w-[600px]">
+      <div className="p-4 max-w-3xl mx-auto">
+      <Card className="flex flex-col w-full ">
         <CardHeader className="items-center pb-0">
           <CardTitle>Radial Chart - Shape</CardTitle>
           <CardDescription>January - June 2024</CardDescription>
@@ -572,6 +584,7 @@ const chartConfig = {
           </div>
         </CardFooter>
       </Card>
+      </div>
     )
   },
 }
@@ -602,14 +615,15 @@ export const MixedChart: Story = {
     } satisfies ChartConfig
 
     return (
-      <Card className="w-full max-w-[600px]">
+      <div className="p-4 max-w-3xl mx-auto">
+      <Card className="w-full ">
         <CardHeader>
           <CardTitle>Mixed Chart - Bar + Line</CardTitle>
           <CardDescription>January - June 2024</CardDescription>
         </CardHeader>
         <CardContent>
           <ChartContainer config={chartConfig}>
-            <BarChart accessibilityLayer data={chartData}>
+            <ComposedChart accessibilityLayer data={chartData}>
               <CartesianGrid vertical={false} />
               <XAxis
                 dataKey="month"
@@ -632,7 +646,7 @@ export const MixedChart: Story = {
                   fill: "var(--chart-2)",
                 }}
               />
-            </BarChart>
+            </ComposedChart>
           </ChartContainer>
         </CardContent>
         <CardFooter className="flex-col items-start gap-2 text-sm">
@@ -644,6 +658,7 @@ export const MixedChart: Story = {
           </div>
         </CardFooter>
       </Card>
+      </div>
     )
   },
 }
