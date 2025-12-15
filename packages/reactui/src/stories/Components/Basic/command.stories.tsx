@@ -81,10 +81,9 @@ const meta: Meta<typeof Command> = {
               <span>Calculator</span>
             </CommandItem>
           </CommandGroup>
-          <CommandSeparator />
           <CommandGroup 
             heading="Settings"
-            className="[&_[cmdk-group-heading]]:text-[var(--muted-foreground)] [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-[6px]"
+            className="[&_[cmdk-group-heading]]:text-[var(--muted-foreground)] [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-[6px] border-t border-[var(--border)] pt-1"
           >
             <CommandItem className="h-[44px] px-2 py-3 text-[var(--foreground)] data-[selected=true]:bg-[var(--muted)]/60 [&_svg]:!text-[var(--card-foreground)]">
               <UserIcon />
@@ -202,12 +201,10 @@ export default function CommandDemo() {
           </CommandItem>
         </CommandGroup>
 
-        <CommandSeparator />
-
-        {/* Settings Group with Keyboard Shortcuts */}
+        {/* Settings Group with Keyboard Shortcuts - Border top for visual separation */}
         <CommandGroup 
           heading="Settings"
-          className="[&_[cmdk-group-heading]]:text-[var(--muted-foreground)] [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-[6px]"
+          className="[&_[cmdk-group-heading]]:text-[var(--muted-foreground)] [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-[6px] border-t border-[var(--border)] pt-1"
         >
           <CommandItem className="h-[44px] px-2 py-3 text-[var(--foreground)] data-[selected=true]:bg-[var(--muted)]/60 [&_svg]:!text-[var(--card-foreground)]">
             <UserIcon />
