@@ -9,10 +9,10 @@ function cn(...classes: (string | boolean | null | undefined)[]): string {
 
 // Size variant styles matching button sizes
 const sizeVariants = {
-  xs: "py-1.5 px-2 text-xs gap-1 h-7",
-  sm: "py-1.5 px-3 text-sm gap-1.5 h-8",
-  md: "py-2 px-4 text-sm gap-2 h-9", 
-  lg: "py-2.5 px-6 text-sm gap-2.5 h-10",
+  xs: "!py-1.5 !px-2 text-xs gap-1 h-7",
+  sm: "!py-1.5 !px-3 text-sm gap-1.5 h-8",
+  md: "!py-2 !px-4 text-sm gap-2 h-9", 
+  lg: "!py-2.5 !px-6 text-sm gap-2.5 h-10",
 } as const;
 
 // Icon size based on button size
@@ -206,7 +206,7 @@ export const CopyButtonPro = React.forwardRef<HTMLButtonElement, CopyButtonProPr
         variant={variant}
         onClick={handleCopy}
         className={cn(
-          'inline-flex items-center justify-center',
+          'inline-flex items-center justify-center focus-visible:ring-ring/20',
           sizeVariants[size],
           gapClass,
           className
