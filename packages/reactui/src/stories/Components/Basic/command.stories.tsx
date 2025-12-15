@@ -44,7 +44,7 @@ const meta: Meta<typeof Command> = {
       >
         <div className="relative">
           <CommandInput 
-            className="h-[44px] px-3 py-3 text-[var(--muted-foreground)] placeholder:text-[var(--muted-foreground)] [&>svg]:text-[#000823]" 
+            className="h-[44px] px-3 py-3 text-[var(--muted-foreground)] placeholder:text-[var(--muted-foreground)] [&>svg]:text-[#000823] pl-2 gap-0" 
             placeholder="Type a command or search..."
             value={searchValue}
             onValueChange={setSearchValue}
@@ -52,7 +52,7 @@ const meta: Meta<typeof Command> = {
           {searchValue && (
             <button
               onClick={() => setSearchValue('')}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--card-foreground)] hover:text-[var(--foreground)] transition-colors"
               aria-label="Clear search"
             >
               <XIcon className="size-4" />
@@ -65,17 +65,17 @@ const meta: Meta<typeof Command> = {
             heading="Suggestions"
             className="[&_[cmdk-group-heading]]:text-[var(--muted-foreground)] [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-[6px]"
           >
-            <CommandItem className="h-[44px] px-2 py-3 text-[var(--foreground)] data-[selected=true]:bg-[var(--muted)]/60 [&_svg]:text-[var(--card-foreground)]">
+            <CommandItem className="h-[44px] px-2 py-3 text-[var(--foreground)] data-[selected=true]:bg-[var(--muted)]/60 [&_svg]:!text-[var(--card-foreground)]">
               <CalendarIcon />
               <span>Calendar</span>
             </CommandItem>
-            <CommandItem className="h-[44px] px-2 py-3 text-[var(--foreground)] data-[selected=true]:bg-[var(--muted)]/60 [&_svg]:text-[var(--card-foreground)]">
+            <CommandItem className="h-[44px] px-2 py-3 text-[var(--foreground)] data-[selected=true]:bg-[var(--muted)]/60 [&_svg]:!text-[var(--card-foreground)]">
               <SmileIcon />
               <span>Search Emoji</span>
             </CommandItem>
             <CommandItem 
               disabled 
-              className="h-[44px] px-2 py-3 text-[var(--foreground)] opacity-50 data-[selected=true]:bg-[var(--muted)]/60 [&_svg]:text-[var(--card-foreground)]"
+              className="h-[44px] px-2 py-3 text-[var(--foreground)] opacity-50 data-[selected=true]:bg-[var(--muted)]/60 [&_svg]:!text-[var(--card-foreground)]"
             >
               <CalculatorIcon />
               <span>Calculator</span>
@@ -86,20 +86,20 @@ const meta: Meta<typeof Command> = {
             heading="Settings"
             className="[&_[cmdk-group-heading]]:text-[var(--muted-foreground)] [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-[6px]"
           >
-            <CommandItem className="h-[44px] px-2 py-3 text-[var(--foreground)] data-[selected=true]:bg-[var(--muted)]/60 [&_svg]:text-[var(--card-foreground)]">
+            <CommandItem className="h-[44px] px-2 py-3 text-[var(--foreground)] data-[selected=true]:bg-[var(--muted)]/60 [&_svg]:!text-[var(--card-foreground)]">
               <UserIcon />
               <span>Profile</span>
-              <CommandShortcut>⌘P</CommandShortcut>
+              <CommandShortcut className='text-card-foreground'>⌘P</CommandShortcut>
             </CommandItem>
-            <CommandItem className="h-[44px] px-2 py-3 text-[var(--foreground)] data-[selected=true]:bg-[var(--muted)]/60 [&_svg]:text-[var(--card-foreground)]">
+            <CommandItem className="h-[44px] px-2 py-3 text-[var(--foreground)] data-[selected=true]:bg-[var(--muted)]/60 [&_svg]:!text-[var(--card-foreground)]">
               <CreditCardIcon />
               <span>Billing</span>
-              <CommandShortcut>⌘B</CommandShortcut>
+              <CommandShortcut className='text-card-foreground'>⌘B</CommandShortcut>
             </CommandItem>
-            <CommandItem className="h-[44px] px-2 py-3 text-[var(--foreground)] data-[selected=true]:bg-[var(--muted)]/60 [&_svg]:text-[var(--card-foreground)]">
+            <CommandItem className="h-[44px] px-2 py-3 text-[var(--foreground)] data-[selected=true]:bg-[var(--muted)]/60 [&_svg]:!text-[var(--card-foreground)]">
               <SettingsIcon />
               <span>Settings</span>
-              <CommandShortcut>⌘S</CommandShortcut>
+              <CommandShortcut className='text-card-foreground'>⌘S</CommandShortcut>
             </CommandItem>
           </CommandGroup>
         </CommandList>
@@ -184,18 +184,18 @@ export default function CommandDemo() {
           heading="Suggestions"
           className="[&_[cmdk-group-heading]]:text-[var(--muted-foreground)] [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-[6px]"
         >
-          <CommandItem className="h-[44px] px-2 py-3 text-[var(--foreground)] data-[selected=true]:bg-[var(--muted)]/60 [&_svg]:text-[var(--card-foreground)]">
+          <CommandItem className="h-[44px] px-2 py-3 text-[var(--foreground)] data-[selected=true]:bg-[var(--muted)]/60 [&_svg]:!text-[var(--card-foreground)]">
             <CalendarIcon />
             <span>Calendar</span>
           </CommandItem>
-          <CommandItem className="h-[44px] px-2 py-3 text-[var(--foreground)] data-[selected=true]:bg-[var(--muted)]/60 [&_svg]:text-[var(--card-foreground)]">
+          <CommandItem className="h-[44px] px-2 py-3 text-[var(--foreground)] data-[selected=true]:bg-[var(--muted)]/60 [&_svg]:!text-[var(--card-foreground)]">
             <SmileIcon />
             <span>Search Emoji</span>
           </CommandItem>
           {/* Disabled Item Example */}
           <CommandItem 
             disabled 
-            className="h-[44px] px-2 py-3 text-[var(--foreground)] opacity-50 data-[selected=true]:bg-[var(--muted)]/60 [&_svg]:text-[var(--card-foreground)]"
+            className="h-[44px] px-2 py-3 text-[var(--foreground)] opacity-50 data-[selected=true]:bg-[var(--muted)]/60 [&_svg]:!text-[var(--card-foreground)]"
           >
             <CalculatorIcon />
             <span>Calculator</span>
@@ -209,20 +209,20 @@ export default function CommandDemo() {
           heading="Settings"
           className="[&_[cmdk-group-heading]]:text-[var(--muted-foreground)] [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-[6px]"
         >
-          <CommandItem className="h-[44px] px-2 py-3 text-[var(--foreground)] data-[selected=true]:bg-[var(--muted)]/60 [&_svg]:text-[var(--card-foreground)]">
+          <CommandItem className="h-[44px] px-2 py-3 text-[var(--foreground)] data-[selected=true]:bg-[var(--muted)]/60 [&_svg]:!text-[var(--card-foreground)]">
             <UserIcon />
             <span>Profile</span>
-            <CommandShortcut>⌘P</CommandShortcut>
+            <CommandShortcut className='text-card-foreground'>⌘P</CommandShortcut>
           </CommandItem>
-          <CommandItem className="h-[44px] px-2 py-3 text-[var(--foreground)] data-[selected=true]:bg-[var(--muted)]/60 [&_svg]:text-[var(--card-foreground)]">
+          <CommandItem className="h-[44px] px-2 py-3 text-[var(--foreground)] data-[selected=true]:bg-[var(--muted)]/60 [&_svg]:!text-[var(--card-foreground)]">
             <CreditCardIcon />
             <span>Billing</span>
-            <CommandShortcut>⌘B</CommandShortcut>
+            <CommandShortcut className='text-card-foreground'>⌘B</CommandShortcut>
           </CommandItem>
-          <CommandItem className="h-[44px] px-2 py-3 text-[var(--foreground)] data-[selected=true]:bg-[var(--muted)]/60 [&_svg]:text-[var(--card-foreground)]">
+          <CommandItem className="h-[44px] px-2 py-3 text-[var(--foreground)] data-[selected=true]:bg-[var(--muted)]/60 [&_svg]:!text-[var(--card-foreground)]">
             <SettingsIcon />
             <span>Settings</span>
-            <CommandShortcut>⌘S</CommandShortcut>
+            <CommandShortcut className='text-card-foreground'>⌘S</CommandShortcut>
           </CommandItem>
         </CommandGroup>
       </CommandList>
