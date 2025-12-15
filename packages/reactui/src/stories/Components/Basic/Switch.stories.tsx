@@ -2124,7 +2124,7 @@ export const SwitchColors: Story = {
           defaultChecked
         />
         <Switch
-          className='data-[state=checked]:!bg-[#86899733] data-[state=checked]:[&_span]:!bg-gray-600 data-[state=unchecked]:[&_span]:!bg-gray-600'
+          className='data-[state=checked]:!bg-opacity-secondary-20 data-[state=checked]:[&_span]:!bg-gray-600 data-[state=unchecked]:[&_span]:!bg-gray-600'
           aria-label='Secondary Switch'
           defaultChecked
         />
@@ -2166,7 +2166,7 @@ export default function SwitchColorsDemo() {
         defaultChecked
       />
       <Switch
-          className='data-[state=checked]:!bg-[#86899733] data-[state=checked]:[&_span]:!bg-gray-600 data-[state=unchecked]:[&_span]:!bg-gray-600'
+          className='data-[state=checked]:!bg-opacity-secondary-20 data-[state=checked]:[&_span]:!bg-gray-600 data-[state=unchecked]:[&_span]:!bg-gray-600'
           aria-label='Secondary Switch'
           defaultChecked
         />
