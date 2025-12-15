@@ -142,16 +142,16 @@ const TourContent: React.FC<TourContentProps> = ({
   };
 
   return (
-    <Card className={cn("w-80 max-w-[90vw] shadow-xl border p-0 overflow-hidden", className)}>
-      <CardContent className='bg-accent/40 p-0' >
+    <Card className={cn("w-80 max-w-[90vw] bg-background shadow-xl border p-0 overflow-hidden", className)}>
+      <CardContent className='bg-accent/40 dark:bg-background p-0' >
         <div className={cn('flex justify-end pt-2 pr-2', !step.illustration && 'pb-3')}>
           <BaseButton
             variant="ghost"
             size="sm"
             onClick={onSkip}
-            className="h-8 w-8 ring-0"
+            className="h-5 w-5 p-2 ring-0 rounded-sm"
           >
-            <XIcon size={8} stroke='1' />
+            <XIcon className='text-muted-foreground' size={8} />
           </BaseButton>
         </div>
         {
@@ -161,7 +161,7 @@ const TourContent: React.FC<TourContentProps> = ({
           </div>
         }
       </CardContent>
-      <CardHeader className="pb-8">
+      <CardHeader className="pb-8 bg-background">
         <div className="flex items-start justify-between gap-2">
           <div className="flex-1">
             <CardTitle className={cn("text-lg font-medium tracking-tight text-foreground", sizeVariants[size], titleClassName)}>
@@ -174,10 +174,10 @@ const TourContent: React.FC<TourContentProps> = ({
 
         </div>
       </CardHeader>
-      <CardContent className="pt-0 pb-4">
+      <CardContent className="pt-0 pb-4 bg-background">
         <div className="flex items-center justify-between gap-2">
           <div className="flex gap-2">
-            <div className="text-normal text-primary whitespace-nowrap">
+            <div className="text-sm text-foreground whitespace-nowrap">
               {currentStep + 1} of {totalSteps}
             </div>
           </div>
@@ -746,7 +746,7 @@ export const SimpleTour = React.forwardRef<HTMLDivElement, SimpleTourProps>(
                         variant={finishButtonVariant}
                         size={finishButtonSize}
                         onClick={handleComplete}
-                        className={cn("bg-primary hover:bg-primary/90 text-primary-foreground px-8", finishButtonClassName)}
+                        className={cn("bg-primary hover:bg-primary/90 text-primary-foreground px-6 py-2.5", finishButtonClassName)}
                       >
                         {finishLabel}
                       </BaseButton> :
@@ -754,7 +754,7 @@ export const SimpleTour = React.forwardRef<HTMLDivElement, SimpleTourProps>(
                         variant={nextButtonVariant}
                         size={nextButtonSize}
                         onClick={handleNext}
-                        className={cn("bg-primary hover:bg-primary/90 text-primary-foreground px-8", nextButtonClassName)}
+                        className={cn("bg-primary hover:bg-primary/90 text-primary-foreground px-6 py-2.5", nextButtonClassName)}
                       >
                         {nextLabel}
                       </BaseButton>
