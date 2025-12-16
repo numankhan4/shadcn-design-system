@@ -415,7 +415,6 @@ export const CustomRing: Story = {
           className="stroke-opacity-primary-10"
           strokeWidth="4"
           fill="none"
-          opacity="0.2"
         />
         {/* Active arc segment - uses stroke-primary for consistent theme-aware color */}
         <circle
