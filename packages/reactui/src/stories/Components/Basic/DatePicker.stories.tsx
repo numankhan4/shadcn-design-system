@@ -816,266 +816,266 @@ export function DateRangePicker() {
 };
 
 // ===== 8. Range with Presets =====
-export const RangeWithPresets: Story = {
-	render: () => {
-		const [date, setDate] = React.useState<{ from: Date | undefined; to: Date | undefined }>({
-			from: new Date(2024, 0, 20),
-			to: new Date(2024, 1, 9),
-		});
+// export const RangeWithPresets: Story = {
+// 	render: () => {
+// 		const [date, setDate] = React.useState<{ from: Date | undefined; to: Date | undefined }>({
+// 			from: new Date(2024, 0, 20),
+// 			to: new Date(2024, 1, 9),
+// 		});
 
-		const presets = [
-			{
-				label: "Today",
-				getValue: () => {
-					const today = new Date();
-					return { from: today, to: today };
-				}
-			},
-			{
-				label: "Yesterday",
-				getValue: () => {
-					const yesterday = new Date();
-					yesterday.setDate(yesterday.getDate() - 1);
-					return { from: yesterday, to: yesterday };
-				}
-			},
-			{
-				label: "Last 7 days",
-				getValue: () => {
-					const today = new Date();
-					const weekAgo = new Date();
-					weekAgo.setDate(weekAgo.getDate() - 7);
-					return { from: weekAgo, to: today };
-				}
-			},
-			{
-				label: "Last 30 days",
-				getValue: () => {
-					const today = new Date();
-					const monthAgo = new Date();
-					monthAgo.setDate(monthAgo.getDate() - 30);
-					return { from: monthAgo, to: today };
-				}
-			},
-			{
-				label: "This month",
-				getValue: () => {
-					const today = new Date();
-					const firstDay = new Date(today.getFullYear(), today.getMonth(), 1);
-					return { from: firstDay, to: today };
-				}
-			},
-			{
-				label: "Last month",
-				getValue: () => {
-					const today = new Date();
-					const firstDayLastMonth = new Date(today.getFullYear(), today.getMonth() - 1, 1);
-					const lastDayLastMonth = new Date(today.getFullYear(), today.getMonth(), 0);
-					return { from: firstDayLastMonth, to: lastDayLastMonth };
-				}
-			}
-		];
+// 		const presets = [
+// 			{
+// 				label: "Today",
+// 				getValue: () => {
+// 					const today = new Date();
+// 					return { from: today, to: today };
+// 				}
+// 			},
+// 			{
+// 				label: "Yesterday",
+// 				getValue: () => {
+// 					const yesterday = new Date();
+// 					yesterday.setDate(yesterday.getDate() - 1);
+// 					return { from: yesterday, to: yesterday };
+// 				}
+// 			},
+// 			{
+// 				label: "Last 7 days",
+// 				getValue: () => {
+// 					const today = new Date();
+// 					const weekAgo = new Date();
+// 					weekAgo.setDate(weekAgo.getDate() - 7);
+// 					return { from: weekAgo, to: today };
+// 				}
+// 			},
+// 			{
+// 				label: "Last 30 days",
+// 				getValue: () => {
+// 					const today = new Date();
+// 					const monthAgo = new Date();
+// 					monthAgo.setDate(monthAgo.getDate() - 30);
+// 					return { from: monthAgo, to: today };
+// 				}
+// 			},
+// 			{
+// 				label: "This month",
+// 				getValue: () => {
+// 					const today = new Date();
+// 					const firstDay = new Date(today.getFullYear(), today.getMonth(), 1);
+// 					return { from: firstDay, to: today };
+// 				}
+// 			},
+// 			{
+// 				label: "Last month",
+// 				getValue: () => {
+// 					const today = new Date();
+// 					const firstDayLastMonth = new Date(today.getFullYear(), today.getMonth() - 1, 1);
+// 					const lastDayLastMonth = new Date(today.getFullYear(), today.getMonth(), 0);
+// 					return { from: firstDayLastMonth, to: lastDayLastMonth };
+// 				}
+// 			}
+// 		];
 
-		return (
-			<Popover>
-				<PopoverTrigger asChild>
-					<Button
-						variant="outline"
-						className={cn(
-							"w-full sm:w-[300px] justify-start text-left font-normal",
-							!date.from && "text-muted-foreground"
-						)}
-					>
-						<CalendarIcon />
-						{date.from ? (
-							date.to ? (
-								<>
-									{format(date.from, "LLL dd, y")} - {format(date.to, "LLL dd, y")}
-								</>
-							) : (
-								format(date.from, "LLL dd, y")
-							)
-						) : (
-							<span>Pick a date range</span>
-						)}
-					</Button>
-				</PopoverTrigger>
-				<PopoverContent className="w-auto p-0" align="start">
-					<div className="flex">
-						<div className=" border-r p-3 space-y-1 w-min">
-							<div className="text-sm font-medium mb-2">Presets</div>
-							{presets.map((preset) => (
-								<Button
-									key={preset.label}
-									variant="ghost"
-									size="sm"
-									className="w-full justify-start font-normal"
-									onClick={() => setDate(preset.getValue())}
-								>
-									{preset.label}
-								</Button>
-							))}
-						</div>
-						<div className={'flex-3/4'}>
-							<div className={'grid grid-cols-1 gap-2'}>
-								<Calendar
-									className={'w-full'}
-									mode="range"
-									selected={date}
-									onSelect={(range) => {
-										if (range) {
-											setDate(range as { from: Date | undefined; to: Date | undefined });
-										}
-									}}
-									numberOfMonths={2}
-								/>
-							</div>
-						</div>
-					</div>
-				</PopoverContent>
-			</Popover>
-		);
-	},
-	parameters: {
-		docs: {
-			description: {
-				story: "Date range picker with preset options like Today, Last 7 days, Last 30 days, etc."
-			},
-			source: {
-				code: `"use client"
+// 		return (
+// 			<Popover>
+// 				<PopoverTrigger asChild>
+// 					<Button
+// 						variant="outline"
+// 						className={cn(
+// 							"w-full sm:w-[300px] justify-start text-left font-normal",
+// 							!date.from && "text-muted-foreground"
+// 						)}
+// 					>
+// 						<CalendarIcon />
+// 						{date.from ? (
+// 							date.to ? (
+// 								<>
+// 									{format(date.from, "LLL dd, y")} - {format(date.to, "LLL dd, y")}
+// 								</>
+// 							) : (
+// 								format(date.from, "LLL dd, y")
+// 							)
+// 						) : (
+// 							<span>Pick a date range</span>
+// 						)}
+// 					</Button>
+// 				</PopoverTrigger>
+// 				<PopoverContent className="w-auto p-0" align="start">
+// 					<div className="flex">
+// 						<div className=" border-r p-3 space-y-1 w-min">
+// 							<div className="text-sm font-medium mb-2">Presets</div>
+// 							{presets.map((preset) => (
+// 								<Button
+// 									key={preset.label}
+// 									variant="ghost"
+// 									size="sm"
+// 									className="w-full justify-start font-normal"
+// 									onClick={() => setDate(preset.getValue())}
+// 								>
+// 									{preset.label}
+// 								</Button>
+// 							))}
+// 						</div>
+// 						<div className={'flex-3/4'}>
+// 							<div className={'grid grid-cols-1 gap-2'}>
+// 								<Calendar
+// 									className={'w-full'}
+// 									mode="range"
+// 									selected={date}
+// 									onSelect={(range) => {
+// 										if (range) {
+// 											setDate(range as { from: Date | undefined; to: Date | undefined });
+// 										}
+// 									}}
+// 									numberOfMonths={2}
+// 								/>
+// 							</div>
+// 						</div>
+// 					</div>
+// 				</PopoverContent>
+// 			</Popover>
+// 		);
+// 	},
+// 	parameters: {
+// 		docs: {
+// 			description: {
+// 				story: "Date range picker with preset options like Today, Last 7 days, Last 30 days, etc."
+// 			},
+// 			source: {
+// 				code: `"use client"
 
-import * as React from "react"
-import { format } from "date-fns"
-import { Calendar as CalendarIcon } from "@c4/shad-icons"
-import { cn } from "@/lib/utils"
-import { Button } from "@/components/ui/button"
-import { Calendar } from "@/components/ui/calendar"
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover"
+// import * as React from "react"
+// import { format } from "date-fns"
+// import { Calendar as CalendarIcon } from "@c4/shad-icons"
+// import { cn } from "@/lib/utils"
+// import { Button } from "@/components/ui/button"
+// import { Calendar } from "@/components/ui/calendar"
+// import {
+//   Popover,
+//   PopoverContent,
+//   PopoverTrigger,
+// } from "@/components/ui/popover"
 
-export function DateRangeWithPresets() {
-  const [date, setDate] = React.useState<{ from: Date | undefined; to: Date | undefined }>({
-    from: new Date(2024, 0, 20),
-    to: new Date(2024, 1, 9),
-  })
+// export function DateRangeWithPresets() {
+//   const [date, setDate] = React.useState<{ from: Date | undefined; to: Date | undefined }>({
+//     from: new Date(2024, 0, 20),
+//     to: new Date(2024, 1, 9),
+//   })
 
-  const presets = [
-    {
-      label: "Today",
-      getValue: () => {
-        const today = new Date()
-        return { from: today, to: today }
-      }
-    },
-    {
-      label: "Yesterday",
-      getValue: () => {
-        const yesterday = new Date()
-        yesterday.setDate(yesterday.getDate() - 1)
-        return { from: yesterday, to: yesterday }
-      }
-    },
-    {
-      label: "Last 7 days",
-      getValue: () => {
-        const today = new Date()
-        const weekAgo = new Date()
-        weekAgo.setDate(weekAgo.getDate() - 7)
-        return { from: weekAgo, to: today }
-      }
-    },
-    {
-      label: "Last 30 days",
-      getValue: () => {
-        const today = new Date()
-        const monthAgo = new Date()
-        monthAgo.setDate(monthAgo.getDate() - 30)
-        return { from: monthAgo, to: today }
-      }
-    },
-    {
-      label: "This month",
-      getValue: () => {
-        const today = new Date()
-        const firstDay = new Date(today.getFullYear(), today.getMonth(), 1)
-        return { from: firstDay, to: today }
-      }
-    },
-    {
-      label: "Last month",
-      getValue: () => {
-        const today = new Date()
-        const firstDayLastMonth = new Date(today.getFullYear(), today.getMonth() - 1, 1)
-        const lastDayLastMonth = new Date(today.getFullYear(), today.getMonth(), 0)
-        return { from: firstDayLastMonth, to: lastDayLastMonth }
-      }
-    }
-  ]
+//   const presets = [
+//     {
+//       label: "Today",
+//       getValue: () => {
+//         const today = new Date()
+//         return { from: today, to: today }
+//       }
+//     },
+//     {
+//       label: "Yesterday",
+//       getValue: () => {
+//         const yesterday = new Date()
+//         yesterday.setDate(yesterday.getDate() - 1)
+//         return { from: yesterday, to: yesterday }
+//       }
+//     },
+//     {
+//       label: "Last 7 days",
+//       getValue: () => {
+//         const today = new Date()
+//         const weekAgo = new Date()
+//         weekAgo.setDate(weekAgo.getDate() - 7)
+//         return { from: weekAgo, to: today }
+//       }
+//     },
+//     {
+//       label: "Last 30 days",
+//       getValue: () => {
+//         const today = new Date()
+//         const monthAgo = new Date()
+//         monthAgo.setDate(monthAgo.getDate() - 30)
+//         return { from: monthAgo, to: today }
+//       }
+//     },
+//     {
+//       label: "This month",
+//       getValue: () => {
+//         const today = new Date()
+//         const firstDay = new Date(today.getFullYear(), today.getMonth(), 1)
+//         return { from: firstDay, to: today }
+//       }
+//     },
+//     {
+//       label: "Last month",
+//       getValue: () => {
+//         const today = new Date()
+//         const firstDayLastMonth = new Date(today.getFullYear(), today.getMonth() - 1, 1)
+//         const lastDayLastMonth = new Date(today.getFullYear(), today.getMonth(), 0)
+//         return { from: firstDayLastMonth, to: lastDayLastMonth }
+//       }
+//     }
+//   ]
 
-  return (
-    <Popover>
-      <PopoverTrigger asChild>
-        <Button
-          variant="outline"
-          className={cn(
-            "w-full sm:w-[300px] justify-start text-left font-normal",
-            !date.from && "text-muted-foreground"
-          )}
-        >
-          <CalendarIcon />
-          {date.from ? (
-            date.to ? (
-              <>
-                {format(date.from, "LLL dd, y")} - {format(date.to, "LLL dd, y")}
-              </>
-            ) : (
-              format(date.from, "LLL dd, y")
-            )
-          ) : (
-            <span>Pick a date range</span>
-          )}
-        </Button>
-      </PopoverTrigger>
-      <PopoverContent className="w-auto p-0" align="start">
-        <div className="flex">
-          <div className="border-r p-3 space-y-1">
-            <div className="text-sm font-medium mb-2">Presets</div>
-            {presets.map((preset) => (
-              <Button
-                key={preset.label}
-                variant="ghost"
-                size="sm"
-                className="w-full justify-start font-normal"
-                onClick={() => setDate(preset.getValue())}
-              >
-                {preset.label}
-              </Button>
-            ))}
-          </div>
-          <div>
-            <Calendar
-              mode="range"
-              selected={date}
-              onSelect={(range) => {
-                if (range) {
-                  setDate(range as { from: Date | undefined; to: Date | undefined })
-                }
-              }}
-              numberOfMonths={2}
-            />
-          </div>
-        </div>
-      </PopoverContent>
-    </Popover>
-  )
-}`
-			}
-		}
-	}
-};
+//   return (
+//     <Popover>
+//       <PopoverTrigger asChild>
+//         <Button
+//           variant="outline"
+//           className={cn(
+//             "w-full sm:w-[300px] justify-start text-left font-normal",
+//             !date.from && "text-muted-foreground"
+//           )}
+//         >
+//           <CalendarIcon />
+//           {date.from ? (
+//             date.to ? (
+//               <>
+//                 {format(date.from, "LLL dd, y")} - {format(date.to, "LLL dd, y")}
+//               </>
+//             ) : (
+//               format(date.from, "LLL dd, y")
+//             )
+//           ) : (
+//             <span>Pick a date range</span>
+//           )}
+//         </Button>
+//       </PopoverTrigger>
+//       <PopoverContent className="w-auto p-0" align="start">
+//         <div className="flex">
+//           <div className="border-r p-3 space-y-1">
+//             <div className="text-sm font-medium mb-2">Presets</div>
+//             {presets.map((preset) => (
+//               <Button
+//                 key={preset.label}
+//                 variant="ghost"
+//                 size="sm"
+//                 className="w-full justify-start font-normal"
+//                 onClick={() => setDate(preset.getValue())}
+//               >
+//                 {preset.label}
+//               </Button>
+//             ))}
+//           </div>
+//           <div>
+//             <Calendar
+//               mode="range"
+//               selected={date}
+//               onSelect={(range) => {
+//                 if (range) {
+//                   setDate(range as { from: Date | undefined; to: Date | undefined })
+//                 }
+//               }}
+//               numberOfMonths={2}
+//             />
+//           </div>
+//         </div>
+//       </PopoverContent>
+//     </Popover>
+//   )
+// }`
+// 			}
+// 		}
+// 	}
+// };
 
 // ===== 9. Disabled Dates =====
 export const DisabledDates: Story = {
