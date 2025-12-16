@@ -1,7 +1,7 @@
 import { Meta, Canvas, Story, Controls, Source } from '@storybook/blocks';
 import * as SignatureStories from './signature-pro.stories';
 
-<Meta title="Components/variants/signature-pro/Complete Guide" />
+<Meta title="Variants/SignaturePro/Complete Guide" />
 
 # Signature Component
 
@@ -60,7 +60,7 @@ function MyComponent() {
 }
 ```
 
-<Canvas of={SignatureStories.WithTabs} />
+<Canvas of={SignatureStories.Default} />
 
 ---
 
@@ -334,7 +334,7 @@ Control file upload behavior.
 </SignatureRoot>
 ```
 
-<Canvas of={SignatureStories.RestrictedUpload} />
+<Canvas of={SignatureStories.DrawModeOnly} />
 
 ---
 
@@ -468,7 +468,7 @@ Action toolbar with configurable buttons.
 />
 ```
 
-<Canvas of={SignatureStories.CustomizableToolbar} />
+<Canvas of={SignatureStories.CustomStyling} />
 
 ---
 
@@ -687,9 +687,7 @@ A: Add them outside the toolbar:
 
 Try all features in the interactive playground:
 
-<Canvas of={SignatureStories.Playground} />
-
-<Controls of={SignatureStories.Playground} />
+<Canvas of={SignatureStories.Default} />
 
 ---
 
