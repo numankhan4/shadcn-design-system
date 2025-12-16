@@ -5,7 +5,7 @@
 
 // Default URLs for development
 const DEFAULT_STORYBOOK_URL = 'http://localhost:6006';
-const DEFAULT_DEMO_URL = 'http://localhost:3000';
+const DEFAULT_DEMO_URL = 'http://localhost:3500';
 
 /**
  * Get the configured Storybook URL from environment or default
