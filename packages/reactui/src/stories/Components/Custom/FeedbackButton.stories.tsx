@@ -61,7 +61,7 @@ export const FeedbackWidgetOne: Story = {
                             <div className="p-4 w-full">
                                 <Textarea onChange={(e) => setFeedback(e?.target?.value)} className="w-full h-32" placeholder="Your feedback..." />
                             </div>
-                            <div className="flex justify-between border-muted/60 w-full items-center px-4 py-3 bg-muted/60">
+                            <div className="flex justify-between border-accent-alt w-full items-center px-4 py-3 bg-accent-alt">
                                 <RatingPro
                                     className="flex gap-5"
                                     value={rating ?? 0}
@@ -128,7 +128,7 @@ const FeedbackWidgetOne: React.FC = () => {
                         <div className="p-4 w-full">
                             <Textarea onChange={(e) => setFeedback(e?.target?.value)} className="w-full h-32" placeholder="Your feedback..." />
                         </div>
-                        <div className="flex justify-between border-muted/60 w-full items-center px-4 py-3 bg-muted/60">
+                        <div className="flex justify-between border-accent-alt w-full items-center px-4 py-3 bg-accent-alt">
                             <RatingPro
                                 className="flex gap-5"
                                 value={rating ?? 0}
@@ -272,7 +272,7 @@ export const FeedbackWidgetTwo: Story = {
                             aria-label="Feedback text"
                         />
                     </div>
-                    <div className="flex justify-end w-full items-center border-muted/60 px-4 py-3 bg-muted/60">
+                    <div className="flex justify-end w-full items-center border-accent-alt px-4 py-3 bg-accent-alt">
                         <Button
                             className="cursor-pointer"
                             size="sm"
@@ -425,7 +425,7 @@ const FeedbackWidgetTwo: React.FC = () => {
                         aria-label="Feedback text"
                     />
                 </div>
-                <div className="flex justify-end w-full items-center border-muted/60 px-4 py-3 bg-muted/60">
+                <div className="flex justify-end w-full items-center border-accent-alt px-4 py-3 bg-accent-alt">
                     <Button
                         className="cursor-pointer"
                         size="sm"
@@ -539,7 +539,7 @@ export const FeedbackWithReactHookForm: Story = {
                                     </div>
 
                                     {/* Footer */}
-                                    <div className="flex justify-between w-full items-center border-t px-4 py-3 bg-muted/60">
+                                    <div className="flex justify-between w-full items-center border-t px-4 py-3 bg-accent-alt">
                                         <div className="space-y-2">
                                             <RatingPro
                                                 className="flex gap-4 justify-center"
@@ -698,7 +698,7 @@ const FeedbackWithReactHookForm: React.FC = () => {
                                 </div>
 
                                 {/* Footer */}
-                                <div className="flex justify-between w-full items-center border-t px-4 py-3 bg-muted/60">
+                                <div className="flex justify-between w-full items-center border-t px-4 py-3 bg-accent-alt">
                                     <div className="space-y-2">
                                         <RatingPro
                                             className="flex gap-4 justify-center"
