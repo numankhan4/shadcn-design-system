@@ -103,6 +103,28 @@ const config: StorybookConfig = {
       ],
     };
 
+    // Allow custom hostnames for development and remote environments
+    // Local development: localhost only
+    // Remote environments: dev, qa, staging, production
+    const allowedHosts = ['localhost'];
+    
+    // Add all remote environment hosts
+    if (process.env.NODE_ENV === 'development' || !isProdBuild) {
+      allowedHosts.push(
+        'c4-reactui-dev.mycardplace.com',
+        'c4-reactui-qa.mycardplace.com',
+        'c4-reactui-stg.mycardplace.com',
+        'c4-reactui.i2cinc.com',
+        '.mycardplace.com',
+        '.i2cinc.com',
+      );
+    }
+
+    config.server = {
+      ...config.server,
+      allowedHosts,
+    };
+
     return config;
   },
 };
