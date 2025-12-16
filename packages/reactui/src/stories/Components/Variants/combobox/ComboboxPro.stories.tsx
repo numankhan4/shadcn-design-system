@@ -148,7 +148,6 @@ export const Default: Story = {
         options={teamMembers}
         onValueChange={setValue}
         placeholder="Select team members..."
-        defaultValue={['john', 'jane']}
         variant="secondary"
       />
     );
@@ -209,7 +208,7 @@ export const Disabled: Story = {
  */
 export const Variants: Story = {
   render: () => {
-    const variants = ['default', 'secondary', 'destructive', 'inverted'] as const;
+    const variants = ['default', 'secondary', 'destructive'] as const;
     
     return (
       <div className="space-y-4">
