@@ -65,18 +65,7 @@ export * from './ui/sheet';
 export * from './ui/sortable';
 export * from './ui/sonner';
 
-// Variant Components
-export * from './variants/avatar/avatar-pro';
-export * from './variants/label/label-pro';
-export * from './variants/calendar/calendar-pro';
-export * from './variants/input/password-pro';
-export * from './variants/pagination/pagination-pro';
-export * from './variants/tour/tour-pro';
-export * from './variants/copy-button/copy-button-pro';
-export * from './variants/payment-card/payment-card-pro';
-export * from './variants/signature-pro';
 
-export * from './variants/sidebar/sidebar-pro';
 // Theme Components
 export * from './theme/ThemeSwitcher';
 
