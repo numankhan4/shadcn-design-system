@@ -35,7 +35,7 @@ const meta = {
   render: (args) => (
     <HoverCard {...args}>
       <HoverCardTrigger>Hover</HoverCardTrigger>
-      <HoverCardContent side="top">
+      <HoverCardContent side="top" className="text-sm">
         This is a basic hover card example. Hover over the trigger to see the content.
       </HoverCardContent>
     </HoverCard>
@@ -64,7 +64,7 @@ export const ProfileCard: Story = {
   render: () => (
     <HoverCard>
       <HoverCardTrigger asChild>
-        <span className="font-medium text-primary cursor-pointer">@nextjs</span>
+        <span className="font-medium text-primary-alt cursor-pointer">@nextjs</span>
       </HoverCardTrigger>
       <HoverCardContent 
         side="bottom"
