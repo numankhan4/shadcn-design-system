@@ -61,6 +61,11 @@ html {
   background-color: var(--background) !important;
 } 
 
+.sidebar-container,
+.sidebar-container div{
+  box-shadow: none !important;
+}
+
 /* ============================================
    Typography Hierarchy
    ============================================ */

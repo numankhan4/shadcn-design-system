@@ -8,6 +8,7 @@
   @version 1.0.0
 -->
 <style>
+  /* ======= Custom Manager Styles ======= */
   /* Import Inter font */
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 
@@ -17,11 +18,15 @@
     --foreground: oklch(21.162% 0.09889 265.520);
     --muted: oklch(90.227% 0.04921 250.249);
     --muted-foreground: oklch(49.970% 0.00000 0);
+    --sidebar: oklch(98.435% 0.00106 197.141);
+    --sidebar-foreground: oklch(35.969% 0.03738 272.059);
+    --card: oklch(100.000% 0.00000 0);
+    --card-foreground: oklch(14.633% 0.06047 260.238);
     --border: oklch(90.227% 0.04921 250.249);
     --input: oklch(90.227% 0.04921 250.249);
     --ring: oklch(53.053% 0.26069 266.477);
-    --shadow-default-lg: 
-      0px 4px 6px -4px oklch(42.992% 0.23059 265.610 / 0.100), 
+    --shadow-default-lg:
+      0px 4px 6px -4px oklch(42.992% 0.23059 265.610 / 0.100),
       0px 10px 15px -3px oklch(42.992% 0.23059 265.610 / 0.100);
   }
 
@@ -30,6 +35,10 @@
     --foreground: oklch(98.510% 0.00000 0);
     --muted: oklch(25.796% 0.04645 270.547);
     --muted-foreground: oklch(85.451% 0.00000 0);
+    --sidebar: oklch(100.000% 0.00000 0);
+    --sidebar-foreground: oklch(99.135% 0.00132 286.376);
+    --card: oklch(21.779% 0.00000 0);
+    --card-foreground: oklch(97.015% 0.00000 0);
     --border: oklch(26.032% 0.00000 0);
     --input: oklch(100.000% 0.00000 0 / 0.251);
     --ring: oklch(53.053% 0.26069 266.477);
@@ -70,20 +79,20 @@
   }
 
   /* Brand logo - swap in dark mode */
-  [data-theme="light"] img[src*="i2c-logo"],
+  [data-theme="light"] img[src*="c4-logo"],
   [data-theme="light"] img[alt*="C4 Design"] {
-    content: url('./i2c-logo.svg') !important;
+    content: url('./c4-logo.svg') !important;
   }
 
-  [data-theme="dark"] img[src*="i2c-logo"],
+  [data-theme="dark"] img[src*="c4-logo"],
   [data-theme="dark"] img[alt*="C4 Design"] {
-    content: url("https://webcomponents-qa.mycardplace.com/assets/images/i2c_logo_white.svg") !important;
+    content: url('./c4-logo-dark.svg') !important;
     filter: brightness(1.2) !important;
   }
 
-  [data-theme="highContrastDark"] img[src*="i2c-logo"],
+  [data-theme="highContrastDark"] img[src*="c4-logo"],
   [data-theme="highContrastDark"] img[alt*="C4 Design"] {
-    content: url('./i2c-logo-dark.svg') !important;
+    content: url('./c4-logo-dark.svg') !important;
     filter: brightness(1.5) contrast(1.2) !important;
   }
 
@@ -99,242 +108,24 @@
     display: none !important;
   }
 
-  /* Add custom icons using emojis - using ::after to place after chevron */
+  /* Add generic code icon for all components */
   [data-nodetype="component"] button {
     display: flex;
     align-items: center;
   }
 
   [data-nodetype="component"] button>div:first-child::after {
-    content: '📦';
-    /* Default component icon */
-    font-size: 14px;
+    content: '';
+    display: inline-block;
+    width: 14px;
+    height: 14px;
     margin-left: 4px;
     margin-right: 4px;
-    display: inline-block;
-  }
-
-  /* Specific component icons */
-  [data-item-id*="accordion"] button>div:first-child::after {
-    content: '📂';
-  }
-
-  [data-item-id*="alert"] button>div:first-child::after {
-    content: '🔔';
-  }
-
-  [data-item-id*="avatar"] button>div:first-child::after {
-    content: '🖼️';
-  }
-
-  [data-item-id*="badge"] button>div:first-child::after {
-    content: '🏷️';
-  }
-
-  [data-item-id*="breadcrumb"] button>div:first-child::after {
-    content: '🍞';
-  }
-
-  [data-item-id*="button"] button>div:first-child::after {
-    content: '🔘';
-  }
-
-  [data-item-id*="card"] button>div:first-child::after {
-    content: '🃏';
-  }
-
-  [data-item-id*="checkbox"] button>div:first-child::after {
-    content: '☑️';
-  }
-
-  [data-item-id*="combobox"] button>div:first-child::after {
-    content: '🔍';
-  }
-
-  [data-item-id*="dialog"] button>div:first-child::after {
-    content: '💬';
-  }
-
-  [data-item-id*="input"] button>div:first-child::after {
-    content: '📝';
-  }
-
-  [data-item-id*="form"] button>div:first-child::after {
-    content: '📋';
-  }
-
-  [data-item-id*="hover-card"] button>div:first-child::after {
-    content: '🃏';
-  }
-
-  [data-item-id*="kbd"] button>div:first-child::after {
-    content: '⌨️';
-  }
-
-  [data-item-id*="menubar"] button>div:first-child::after,
-  [data-item-id*="menu"] button>div:first-child::after {
-    content: '🍔';
-  }
-
-  [data-item-id*="navigation"] button>div:first-child::after {
-    content: '🧭';
-  }
-
-  [data-item-id*="pagination"] button>div:first-child::after {
-    content: '⬅️';
-  }
-
-  [data-item-id*="popover"] button>div:first-child::after {
-    content: '🎯';
-  }
-
-  [data-item-id*="progress"] button>div:first-child::after {
-    content: '🔄';
-  }
-
-  [data-item-id*="radiogroup"] button>div:first-child::after,
-  [data-item-id*="radio-group"] button>div:first-child::after {
-    content: '🔘';
-  }
-
-  [data-item-id*="scrollarea"] button>div:first-child::after,
-  [data-item-id*="scroll-area"] button>div:first-child::after {
-    content: '📜';
-  }
-
-  [data-item-id*="select"] button>div:first-child::after {
-    content: '🔽';
-  }
-
-  [data-item-id*="separator"] button>div:first-child::after {
-    content: '🔲';
-  }
-
-  [data-item-id*="sidebar"] button>div:first-child::after {
-    content: '📱';
-  }
-
-  [data-item-id*="skeleton"] button>div:first-child::after {
-    content: '🎭';
-  }
-
-  [data-item-id*="slider"] button>div:first-child::after {
-    content: '🎚️';
-  }
-
-  [data-item-id*="spinner"] button>div:first-child::after {
-    content: '⏳';
-  }
-
-  [data-item-id*="switch"] button>div:first-child::after {
-    content: '🔄';
-  }
-
-  [data-item-id*="table"] button>div:first-child::after {
-    content: '📊';
-  }
-
-  [data-item-id*="datatable"] button>div:first-child::after,
-  [data-item-id*="data-table"] button>div:first-child::after {
-    content: '📊';
-  }
-
-  [data-item-id*="tabs"] button>div:first-child::after {
-    content: '📑';
-  }
-
-  [data-item-id*="textarea"] button>div:first-child::after {
-    content: '📄';
-  }
-
-  [data-item-id*="toast"] button>div:first-child::after {
-    content: '⚠️';
-  }
-
-  [data-item-id*="toggle"] button>div:first-child::after {
-    content: '🔘';
-  }
-
-  [data-item-id*="tooltip"] button>div:first-child::after {
-    content: 'ℹ️';
-  }
-
-  [data-item-id*="calendar"] button>div:first-child::after {
-    content: '📅';
-  }
-
-  [data-item-id*="datepicker"] button>div:first-child::after,
-  [data-item-id*="date-picker"] button>div:first-child::after {
-    content: '📅';
-  }
-
-  [data-item-id*="multistep"] button>div:first-child::after,
-  [data-item-id*="multi-step"] button>div:first-child::after {
-    content: '🪜';
-  }
-
-  [data-item-id*="sheet"] button>div:first-child::after {
-    content: '🪟';
-  }
-
-  [data-item-id*="drawer"] button>div:first-child::after {
-    content: '🎪';
-  }
-
-  [data-item-id*="collapsible"] button>div:first-child::after {
-    content: '📂';
-  }
-
-  [data-item-id*="command"] button>div:first-child::after {
-    content: '⌘';
-  }
-
-  [data-item-id*="context-menu"] button>div:first-child::after {
-    content: '📋';
-  }
-
-  [data-item-id*="dropdown"] button>div:first-child::after {
-    content: '🔽';
-  }
-
-  [data-item-id*="label"] button>div:first-child::after {
-    content: '🏷️';
-  }
-
-  [data-item-id*="fab"] button>div:first-child::after {
-    content: '🎯';
-  }
-
-  [data-item-id*="signature"] button>div:first-child::after {
-    content: '✍️';
-  }
-
-  [data-item-id*="confetti"] button>div:first-child::after {
-    content: '🎉';
-  }
-
-  [data-item-id*="color-picker"] button>div:first-child::after,
-  [data-item-id*="colorpicker"] button>div:first-child::after {
-    content: '🎨';
-  }
-
-  [data-item-id*="phone"] button>div:first-child::after {
-    content: '📞';
-  }
-
-  [data-item-id*="multistep"] button>div:first-child::after,
-  [data-item-id*="multi-step"] button>div:first-child::after {
-    content: '🪜';
-  }
-
-  [data-item-id*="inline-edit"] button>div:first-child::after,
-  [data-item-id*="inlineedit"] button>div:first-child::after {
-    content: '✏️';
-  }
-
-  [data-item-id*="file-tree"] button>div:first-child::after,
-  [data-item-id*="filetree"] button>div:first-child::after {
-    content: '🌳';
+    background-image: url('./code.svg');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    opacity: 0.7;
   }
 
   /* ============================================
@@ -352,17 +143,20 @@
     background-color: var(--background) !important;
   }
 
-    [data-testid="tooltip"]{
+  [data-testid="tooltip"] {
     background-color: var(--background) !important;
-    box-shadow:var(--shadow-default-lg) !important;
+    box-shadow: var(--shadow-default-lg) !important;
   }
-     [data-testid="tooltip"] button span{
+
+  [data-testid="tooltip"] button span {
     color: var(--foreground) !important;
   }
-      [data-testid="tooltip"] a span{
+
+  [data-testid="tooltip"] a span {
     color: var(--foreground) !important;
   }
-     [data-theme="dark"] [data-testid="tooltip"] button span code{
+
+  [data-theme="dark"] [data-testid="tooltip"] button span code {
     background-color: var(--background) !important;
   }
 
@@ -380,6 +174,12 @@
     color: var(--foreground) !important;
   }
 
+
+  [data-theme="dark"] nav .search-field {
+    box-shadow: none !important;
+    border: 1px solid var(--input) !important;
+  }
+
   [data-theme="highContrastDark"] nav,
   [data-theme="highContrastDark"] [role="navigation"],
   [data-theme="highContrastDark"] [data-nodetype] {
@@ -388,19 +188,24 @@
   }
 
   /* Sidebar item text color - FIX for text visibility with more specific selectors */
-  [data-theme="dark"] [role="navigation"] button,
-  [data-theme="dark"] [role="navigation"] a,
-  [data-theme="dark"] [role="navigation"] span,
-  [data-theme="dark"] [role="navigation"] div,
-  [data-theme="dark"] nav button,
-  [data-theme="dark"] nav a,
-  [data-theme="dark"] nav span,
-  [data-theme="dark"] nav [data-nodetype] button,
-  [data-theme="dark"] nav [data-nodetype] a,
-  [data-theme="dark"] [data-item-id] button,
-  [data-theme="dark"] [data-item-id] a,
-  [data-theme="dark"] [data-item-id] span {
-    color: var(--muted-foreground) !important;
+  [role="navigation"] button,
+  [role="navigation"] a,
+  [role="navigation"] span,
+  [role="navigation"] div,
+  nav button,
+  nav a,
+  nav span,
+  nav [data-nodetype] button,
+  nav [data-nodetype] a,
+  [data-item-id] button,
+  [data-item-id] a,
+  [data-item-id] span {
+    color: var(--sidebar-foreground) !important;
+    text-transform: capitalize;
+  }
+
+  [data-theme="dark"] nav [data-nodetype] svg{
+    color: var(--card-foreground) !important;
   }
 
   [data-theme="highContrastDark"] [role="navigation"] button,
@@ -823,24 +628,17 @@
     background-color: var(--background) !important;
     color: var(--foreground) !important;
   }
+
   [data-theme="dark"] #panel-tab-content {
     background-color: var(--background) !important;
 
   }
-  [data-theme="dark"] #panel-tab-content [class*="css-"]{
+
+  [data-theme="dark"] #panel-tab-content [class*="css-"] {
     background-color: var(--background) !important;
     box-shadow: none !important;
 
   }
-/* 
-  [data-theme="dark"] #storybook-panel-root [class*="css-"],
-  [data-theme="dark"] #storybook-panel-root div,
-  [data-theme="dark"] #storybook-panel-root span,
-  [data-theme="dark"] #storybook-panel-root p,
-  [data-theme="dark"] #storybook-panel-root pre,
-  [data-theme="dark"] #storybook-panel-root code {
-    color: var(--foreground) !important;
-  } */
 
   [data-theme="dark"] #storybook-panel-root button {
     color: var(--foreground) !important;
@@ -856,23 +654,26 @@
   [data-theme="dark"] #panel-tab-content tbody,
   [data-theme="dark"] #panel-tab-content tr,
   [data-theme="dark"] #panel-tab-content th,
-  [data-theme="dark"] #panel-tab-content td{
+  [data-theme="dark"] #panel-tab-content td {
     border-color: var(--border) !important;
     background-color: transparent !important;
     color: var(--foreground) !important;
   }
 
-  [data-theme="dark"] #panel-tab-content td span{
+  [data-theme="dark"] #panel-tab-content td span {
     color: var(--foreground) !important;
     background-color: var(--background);
   }
-  [data-theme="dark"] #panel-tab-content pre .token.property{
+
+  [data-theme="dark"] #panel-tab-content pre .token.property {
     color: var(--foreground) !important;
   }
-  [data-theme="dark"] #panel-tab-content pre .token.string{
+
+  [data-theme="dark"] #panel-tab-content pre .token.string {
     color: rgb(146, 195, 121) !important;
   }
-  [data-theme="dark"] #panel-tab-content pre .token.operator{
+
+  [data-theme="dark"] #panel-tab-content pre .token.operator {
     color: var(--foreground) !important;
   }
 
