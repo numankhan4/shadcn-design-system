@@ -50,12 +50,12 @@ export interface AnimationConfig {
 const comboboxProVariants = cva("m-1 transition-all duration-300 ease-in-out", {
 	variants: {
 		variant: {
-			default: "border-foreground/10 text-foreground bg-card hover:bg-card/80",
+			default:
+				"border-transparent bg-primary text-primary-foreground [a&]:hover:bg-primary/90",
 			secondary:
-				"border-foreground/10 bg-secondary text-secondary-foreground hover:bg-secondary/80",
+				"border-transparent bg-secondary text-secondary-foreground [a&]:hover:bg-secondary/90",
 			destructive:
-				"border-transparent bg-destructive text-destructive-foreground hover:bg-destructive/80",
-			inverted: "inverted",
+				"border-transparent bg-destructive text-white [a&]:hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/60",
 		},
 		badgeAnimation: {
 			bounce: "hover:-translate-y-1 hover:scale-110",
@@ -846,7 +846,7 @@ export const ComboboxPro = React.forwardRef<ComboboxProRef, ComboboxProProps>(
 							aria-label={`Multi-select: ${selectedValues.length} of ${getAllOptions().length
 								} options selected. ${placeholder}`}
 							className={cn(
-								"flex py-2 px-3 rounded-md border h-auto items-center justify-between bg-inherit hover:bg-inherit [&_svg]:pointer-events-auto",
+								"flex py-2 px-3 rounded-md border border-input h-auto items-center justify-between bg-popover hover:bg-popover [&_svg]:pointer-events-auto",
 								currentSize.height,
 								autoSize ? "w-auto" : "w-full",
 								responsiveSettings.compactMode && currentSize.text,
@@ -898,7 +898,7 @@ export const ComboboxPro = React.forwardRef<ComboboxProRef, ComboboxProProps>(
 													<Badge
 														key={value}
 														className={cn(
-															"border-0 rounded-lg",
+															"border-0 rounded-lg gap-1 m-0! px-1.5!",
 															getBadgeAnimationClass(),
 															comboboxProVariants({ variant }),
 															customStyle?.gradient &&
@@ -919,7 +919,7 @@ export const ComboboxPro = React.forwardRef<ComboboxProRef, ComboboxProProps>(
 														{option.avatar && !responsiveSettings.hideIcons ? (
 															<Avatar
 																className={cn(
-																	"h-5 w-5 mr-2",
+																	"h-3 w-3",
 																	responsiveSettings.compactMode && "h-4 w-4 mr-1"
 																)}>
 																<AvatarImage src={option.avatar} alt={option.label} />
@@ -930,9 +930,9 @@ export const ComboboxPro = React.forwardRef<ComboboxProRef, ComboboxProProps>(
 														) : IconComponent && !responsiveSettings.hideIcons ? (
 															<IconComponent
 																className={cn(
-																	"h-2 w-2 mr-2",
+																	"h-2 w-2",
 																	responsiveSettings.compactMode &&
-																	"h-1 w-1 mr-1",
+																	"h-1 w-1",
 																	customStyle?.iconColor && "text-current"
 																)}
 																{...(customStyle?.iconColor && {
@@ -967,9 +967,9 @@ export const ComboboxPro = React.forwardRef<ComboboxProRef, ComboboxProProps>(
 															className="cursor-pointer hover:bg-white/20 rounded-sm p-0.5 -m-0.5 focus:outline-none focus:ring-1 focus:ring-white/50">
 															<XIcon
 																className={cn(
-																	"h-3 w-3",
+																	"h-1.5 w-1.5",
 																	responsiveSettings.compactMode &&
-																	"h-2.5 w-2.5"
+																	"h-1 w-1"
 																)}
 															/>
 														</div>
@@ -980,7 +980,7 @@ export const ComboboxPro = React.forwardRef<ComboboxProRef, ComboboxProProps>(
 										{selectedValues.length > responsiveSettings.maxCount && (
 											<Badge
 												className={cn(
-													"bg-transparent text-foreground border-foreground/1 hover:bg-transparent border-0 rounded-lg",
+													"bg-transparent text-foreground border-foreground/1 hover:bg-transparent border-0 rounded-lg gap-1 m-0",
 													getBadgeAnimationClass(),
 													comboboxProVariants({ variant }),
 													responsiveSettings.compactMode &&
@@ -1039,7 +1039,7 @@ export const ComboboxPro = React.forwardRef<ComboboxProRef, ComboboxProProps>(
 								</div>
 							) : (
 								<div className="flex items-center justify-between w-full mx-auto">
-									<span className={cn("text-muted-foreground mx-3", currentSize.text)}>
+									<span className={cn("text-muted-foreground", currentSize.text)}>
 										{placeholder}
 									</span>
 									<ChevronsUpDownIcon className={cn("cursor-pointer text-muted-foreground mx-2", currentSize.icon)} />
@@ -1053,19 +1053,21 @@ export const ComboboxPro = React.forwardRef<ComboboxProRef, ComboboxProProps>(
 						aria-multiselectable="true"
 						aria-label="Available options"
 						className={cn(
-							"w-auto p-0",
+							"w-auto p-0 border-input bg-popover",
 							getPopoverAnimationClass(),
 							screenSize === "mobile" && "w-[calc(100vw-2rem)] max-w-full mx-auto",
 							screenSize === "tablet" && "w-[70vw] max-w-md",
 							screenSize === "desktop" && "min-w-[300px]",
 							popoverClassName
 						)}
+
 						style={{
 							animationDuration: `${animationConfig?.duration || animation}s`,
 							animationDelay: `${animationConfig?.delay || 0}s`,
 							width: screenSize === "mobile" ? "calc(100vw - 2rem)" : "auto",
 							maxWidth: screenSize === "mobile" ? "calc(100vw - 2rem)" : `min(${widthConstraints.maxWidth}, 85vw)`,
 							touchAction: "pan-y",
+							boxShadow: "var(--shadow-default-md)",
 						}}
 						align={screenSize === "mobile" ? "center" : "start"}
 						side={screenSize === "mobile" ? "bottom" : undefined}
@@ -1073,7 +1075,14 @@ export const ComboboxPro = React.forwardRef<ComboboxProRef, ComboboxProProps>(
 						avoidCollisions={screenSize === "mobile"}
 						collisionPadding={screenSize === "mobile" ? 10 : undefined}
 						onEscapeKeyDown={() => setIsPopoverOpen(false)}>
-						<Command>
+						<Command
+							className={cn(
+								"[&_[data-slot='command-input-wrapper']]:border-input",
+								"[&_[data-slot='command-input-wrapper']]:h-11",
+								"[&_[data-slot='command-input-wrapper']>svg]:text-card-foreground",
+								"[&_[data-slot='command-input-wrapper']>svg]:opacity-100"
+							)}
+						>
 							{searchable && (
 								<CommandInput
 									placeholder="Search options..."
@@ -1083,6 +1092,7 @@ export const ComboboxPro = React.forwardRef<ComboboxProRef, ComboboxProProps>(
 									aria-label="Search through available options"
 									aria-describedby={`${multiSelectId}-search-help`}
 									className={cn(
+										"text-card-foreground",
 										currentSize.height,
 										currentSize.text,
 										screenSize === "mobile" && "text-base"
@@ -1118,19 +1128,20 @@ export const ComboboxPro = React.forwardRef<ComboboxProRef, ComboboxProProps>(
 											}
 											aria-label={`Select all ${getAllOptions().length
 												} options`}
-											className="cursor-pointer">
+											className="cursor-pointer data-[selected=true]:bg-accent-alt data-[selected=true]:[&>svg]:text-accent-foreground!">
 											<div
 												className={cn(
-													"flex h-4 w-4 items-center justify-center rounded border border-primary",
+													"flex h-4 w-4 items-center justify-center rounded border border-input",
 													selectedValues.length ===
 														getAllOptions().filter((opt) => !opt.disabled)
 															.length
 														? "bg-primary text-primary-foreground"
-														: "opacity-50 [&_svg]:invisible"
+														: "[&_svg]:invisible"
 												)}
 												aria-hidden="true">
-												<Check className="h-4 w-4 text-primary-foreground" strokeWidth={1.5} />
+												<Check className="text-primary-foreground h-3! w-3!" strokeWidth={1.5}/>
 											</div>
+											
 											<span>
 												(Select All
 												{getAllOptions().length > 20
@@ -1158,19 +1169,19 @@ export const ComboboxPro = React.forwardRef<ComboboxProRef, ComboboxProProps>(
 														aria-label={`${option.label}${isSelected ? ", selected" : ", not selected"
 															}${option.disabled ? ", disabled" : ""}`}
 														className={cn(
-															"cursor-pointer",
+															"cursor-pointer data-[selected=true]:bg-accent-alt data-[selected=true]:[&>svg]:text-accent-foreground!",
 															option.disabled && "opacity-50 cursor-not-allowed"
 														)}
 														disabled={option.disabled}>
 														<div
 															className={cn(
-																"flex h-4 w-4 items-center justify-center rounded border border-primary",
+																"flex h-4 w-4 items-center justify-center rounded border border-input",
 																isSelected
 																	? "bg-primary text-primary-foreground"
 																	: "opacity-50 [&_svg]:invisible"
 															)}
 															aria-hidden="true">
-															<Check className="h-4 w-4 text-primary-foreground" strokeWidth={1.5} />
+															<Check className="text-primary-foreground h-3! w-3!" strokeWidth={1.5}/>
 														</div>
 														{option.avatar ? (
 															<Avatar className="h-5 w-5">
@@ -1205,19 +1216,19 @@ export const ComboboxPro = React.forwardRef<ComboboxProRef, ComboboxProProps>(
 													aria-label={`${option.label}${isSelected ? ", selected" : ", not selected"
 														}${option.disabled ? ", disabled" : ""}`}
 													className={cn(
-														"cursor-pointer",
+														"cursor-pointer data-[selected=true]:bg-accent-alt data-[selected=true]:[&>svg]:text-accent-foreground!",
 														option.disabled && "opacity-50 cursor-not-allowed"
 													)}
 													disabled={option.disabled}>
 													<div
 														className={cn(
-															"flex h-4 w-4 items-center justify-center rounded border border-primary",
+															"flex h-4 w-4 items-center justify-center rounded border border-input",
 															isSelected
 																? "bg-primary text-primary-foreground"
-																: "opacity-50 [&_svg]:invisible"
+																: "[&_svg]:invisible"
 														)}
 														aria-hidden="true">
-														<Check className="h-4 w-4 text-primary-foreground" strokeWidth={1.5} />
+														<Check className="text-primary-foreground h-3! w-3!" strokeWidth={1.5}/>
 													</div>
 													{option.avatar ? (
 														<Avatar className="h-5 w-5">
@@ -1245,18 +1256,18 @@ export const ComboboxPro = React.forwardRef<ComboboxProRef, ComboboxProProps>(
 											<>
 												<CommandItem
 													onSelect={handleClear}
-													className="flex-1 justify-center cursor-pointer">
+													className="flex-1 justify-center cursor-pointer data-[selected=true]:bg-accent-alt data-[selected=true]:[&>svg]:text-accent-foreground!">
 													Clear
 												</CommandItem>
 												<Separator
 													orientation="vertical"
-													className="flex min-h-6 h-full"
+													className="flex min-h-6 h-full mx-0.5"
 												/>
 											</>
 										)}
 										<CommandItem
 											onSelect={() => setIsPopoverOpen(false)}
-											className="flex-1 justify-center cursor-pointer max-w-full">
+											className="flex-1 justify-center cursor-pointer max-w-full data-[selected=true]:bg-accent-alt data-[selected=true]:[&>svg]:text-accent-foreground!">
 											Close
 										</CommandItem>
 									</div>
