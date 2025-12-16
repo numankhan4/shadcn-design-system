@@ -43,7 +43,7 @@
     "apply:wcag-overrides": "node scripts/apply-wcag-class-overrides.js",
     "wcag:reapply": "npm run apply:wcag-overrides && npm run build",
     "wcag:reset": "rm -rf .wcag/backups && node scripts/apply-wcag-class-overrides.js",
-    "storybook": "npm run generate:component-stats && storybook dev -p 6006 --no-open --ci",
+    "storybook": "npm run generate:component-stats && storybook dev -p 6006 --host 0.0.0.0 --no-open --ci",
     "storybook:build": "npm run generate:component-stats && storybook build",
     "test:stories": "jest --config jest.config.js",
     "test:visual": "test-storybook",
