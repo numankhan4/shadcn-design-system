@@ -902,7 +902,7 @@ export const ComboboxPro = React.forwardRef<ComboboxProRef, ComboboxProProps>(
 													<Badge
 														key={value}
 														className={cn(
-							  "border-0 rounded-lg",
+							  "border-0 rounded-lg px-1.5 gap-1",
 															getBadgeAnimationClass(),
 															comboboxProVariants({ variant }),
 															customStyle?.gradient &&
@@ -1094,6 +1094,7 @@ export const ComboboxPro = React.forwardRef<ComboboxProRef, ComboboxProProps>(
 									aria-label="Search through available options"
 									aria-describedby={`${multiSelectId}-search-help`}
 									className={cn(
+										"&svg:text-muted-foreground",
 										currentSize.height,
 										currentSize.text,
 										screenSize === "mobile" && "text-base"

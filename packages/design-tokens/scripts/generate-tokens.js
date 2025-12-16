@@ -452,6 +452,7 @@ function run() {
   let ThemeVars = {};
   let modeVars = { light: [], dark: [] };
   let effectVars = { light: [], dark: [] };
+  let modeVarsLookup = {}; // Lookup map for ☀️ Mode variables by name
 
   for (const collection of figmaRaw.collections || []) {
     if (collection.name === '💨 Tailwind') {
@@ -474,6 +475,10 @@ function run() {
           modeVars.dark.push(...(mode.variables || []));
         } else {
           modeVars.light.push(...(mode.variables || []));
+        }
+        // Build lookup for all mode variables
+        for (const v of mode.variables || []) {
+          modeVarsLookup[v.name] = v;
         }
       }
     }
@@ -507,10 +512,14 @@ function run() {
       refVar = ThemeVars[ref.name];
     } else if (ref.collection === '💨 Tailwind' && tailwindColors[ref.name]) {
       refVar = tailwindColors[ref.name];
+    } else if (ref.collection === '☀️  Mode' && modeVarsLookup[ref.name]) {
+      refVar = modeVarsLookup[ref.name];
     } else if (tailwindColors[ref.name]) {
       refVar = tailwindColors[ref.name];
     } else if (ThemeVars[ref.name]) {
       refVar = ThemeVars[ref.name];
+    } else if (modeVarsLookup[ref.name]) {
+      refVar = modeVarsLookup[ref.name];
     }
     if (refVar) return resolveValue(refVar, seen);
     return undefined;
@@ -651,14 +660,74 @@ function run() {
   const opacityLight = modeVars.light.filter(v => opacityTokenPattern.test(v.name));
   const opacityDark = modeVars.dark.filter(v => opacityTokenPattern.test(v.name));
 
+  // Helper: Extract custom variables from theme modes (similar to opacity pattern)
+  // Separates light/dark variants by -dark suffix AND by mode position
+  function extractCustomVariablesFromThemeModes(themeName) {
+    const customVarsLight = [];
+    const customVarsDark = [];
+    
+    for (const collection of figmaRaw.collections || []) {
+      if (collection.name === '🚀 Theme') {
+        for (const mode of collection.modes || []) {
+          if (mode.name === themeName) {
+            for (const v of mode.variables || []) {
+              // Match custom/* pattern
+              if (v.name.startsWith('custom/')) {
+                if (v.name.endsWith('-dark')) {
+                  // Explicit -dark suffix → dark theme variant
+                  customVarsDark.push(v);
+                } else {
+                  // No -dark suffix → could be light-only or shared
+                  // Check if same variable exists with -dark suffix in the same mode
+                  const hasDarkVariant = mode.variables?.some(var_v => var_v.name === `${v.name}-dark`);
+                  
+                  if (hasDarkVariant) {
+                    // Light-only (dark variant exists separately with -dark suffix)
+                    customVarsLight.push(v);
+                  } else {
+                    // Shared (no explicit dark variant, used in both light and dark)
+                    // Add to both light and dark to ensure they appear in all themes
+                    customVarsLight.push(v);
+                    customVarsDark.push(v);
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+      // Also extract custom variables from ☀️ Mode collection
+      if (collection.name === '☀️  Mode') {
+        for (const mode of collection.modes || []) {
+          for (const v of mode.variables || []) {
+            // Match custom/* pattern
+            if (v.name.startsWith('custom/')) {
+              if (/dark/i.test(mode.name)) {
+                // Dark mode
+                customVarsDark.push(v);
+              } else {
+                // Light mode
+                customVarsLight.push(v);
+              }
+            }
+          }
+        }
+      }
+    }
+    return { customVarsLight, customVarsDark };
+  }
+
   // Extract Default theme
   const defaultTheme = findThemeModes('Default');
-  const defaultLight = buildTokens([...defaultTheme.lightVars, ...effectVars.light, ...opacityLight]);
-  const defaultDark = buildTokens([...defaultTheme.darkVars, ...effectVars.dark, ...opacityDark]);
+  const defaultCustomVars = extractCustomVariablesFromThemeModes('Default');
+  const defaultLight = buildTokens([...defaultTheme.lightVars, ...effectVars.light, ...opacityLight, ...defaultCustomVars.customVarsLight]);
+  const defaultDark = buildTokens([...defaultTheme.darkVars, ...effectVars.dark, ...opacityDark, ...defaultCustomVars.customVarsDark]);
+  
   // Extract High Contrast theme
   const hcTheme = findThemeModes('High Contrast');
-  const hcLight = buildTokens([...hcTheme.lightVars, ...effectVars.light, ...opacityLight]);
-  const hcDark = buildTokens([...hcTheme.darkVars, ...effectVars.dark, ...opacityDark]);
+  const hcCustomVars = extractCustomVariablesFromThemeModes('High Contrast');
+  const hcLight = buildTokens([...hcTheme.lightVars, ...effectVars.light, ...opacityLight, ...hcCustomVars.customVarsLight]);
+  const hcDark = buildTokens([...hcTheme.darkVars, ...effectVars.dark, ...opacityDark, ...hcCustomVars.customVarsDark]);
 
   // Add custom tokens if any
   let customVars = [];

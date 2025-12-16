@@ -2159,7 +2159,7 @@
               }
             },
             {
-              "name": "custom/input-dark",
+              "name": "custom/input-white",
               "type": "color",
               "isAlias": false,
               "value": "#FFFFFF00"
@@ -2187,24 +2187,6 @@
                 "collection": "💨 Tailwind",
                 "name": "colors/base/black"
               }
-            },
-            {
-              "name": "custom/logo colors/logo color 1",
-              "type": "color",
-              "isAlias": false,
-              "value": "#F97C00"
-            },
-            {
-              "name": "custom/logo colors/logo color 2",
-              "type": "color",
-              "isAlias": false,
-              "value": "#000823"
-            },
-            {
-              "name": "custom/logo colors/logo color 3",
-              "type": "color",
-              "isAlias": false,
-              "value": "#1434CB"
             },
             {
               "name": "custom/border_alt",
@@ -2339,12 +2321,39 @@
               }
             },
             {
-              "name": "custom/shadow/sm-shadow_alt",
+              "name": "custom/sm-shadow_alt",
               "type": "color",
               "isAlias": true,
               "value": {
                 "collection": "☀️  Mode",
                 "name": "theme/muted"
+              }
+            },
+            {
+              "name": "custom/logo-color-primary",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "🚀 Theme",
+                "name": "custom/logo-color-primary"
+              }
+            },
+            {
+              "name": "custom/logo-color-orange",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "🚀 Theme",
+                "name": "custom/logo-color-orange"
+              }
+            },
+            {
+              "name": "custom/logo-color-black",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "🚀 Theme",
+                "name": "custom/logo-color-black"
               }
             },
             {
@@ -4254,7 +4263,7 @@
               "value": "#FFFFFF0D"
             },
             {
-              "name": "custom/input-dark",
+              "name": "custom/input-white",
               "type": "color",
               "isAlias": false,
               "value": "#FFFFFF26"
@@ -4282,24 +4291,6 @@
                 "collection": "💨 Tailwind",
                 "name": "colors/base/white"
               }
-            },
-            {
-              "name": "custom/logo colors/logo color 1",
-              "type": "color",
-              "isAlias": false,
-              "value": "#FFFFFF"
-            },
-            {
-              "name": "custom/logo colors/logo color 2",
-              "type": "color",
-              "isAlias": false,
-              "value": "#FFFFFF"
-            },
-            {
-              "name": "custom/logo colors/logo color 3",
-              "type": "color",
-              "isAlias": false,
-              "value": "#FFFFFF"
             },
             {
               "name": "custom/border_alt",
@@ -4431,12 +4422,39 @@
               }
             },
             {
-              "name": "custom/shadow/sm-shadow_alt",
+              "name": "custom/sm-shadow_alt",
               "type": "color",
               "isAlias": true,
               "value": {
                 "collection": "💨 Tailwind",
                 "name": "colors/gray dark mode/800"
+              }
+            },
+            {
+              "name": "custom/logo-color-primary",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "💨 Tailwind",
+                "name": "colors/base/white"
+              }
+            },
+            {
+              "name": "custom/logo-color-orange",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "💨 Tailwind",
+                "name": "colors/base/white"
+              }
+            },
+            {
+              "name": "custom/logo-color-black",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "💨 Tailwind",
+                "name": "colors/base/white"
               }
             },
             {
@@ -9526,7 +9544,7 @@
               }
             },
             {
-              "name": "custom/input-dark",
+              "name": "custom/input-white",
               "type": "color",
               "isAlias": false,
               "value": "#FFFFFF00"
@@ -10502,6 +10520,33 @@
               "type": "color",
               "isAlias": false,
               "value": "#00000099"
+            },
+            {
+              "name": "custom/logo-color-primary",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "💨 Tailwind",
+                "name": "colors/neutral/600"
+              }
+            },
+            {
+              "name": "custom/logo-color-orange",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "💨 Tailwind",
+                "name": "colors/orange/600"
+              }
+            },
+            {
+              "name": "custom/logo-color-black",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "💨 Tailwind",
+                "name": "colors/gray/950"
+              }
             }
           ]
         },
@@ -11777,7 +11822,7 @@
               }
             },
             {
-              "name": "custom/input-dark",
+              "name": "custom/input-white",
               "type": "color",
               "isAlias": false,
               "value": "#FFFFFF00"
@@ -12747,6 +12792,33 @@
               "type": "color",
               "isAlias": false,
               "value": "#000000B3"
+            },
+            {
+              "name": "custom/logo-color-primary",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "💨 Tailwind",
+                "name": "colors/neutral/700"
+              }
+            },
+            {
+              "name": "custom/logo-color-orange",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "💨 Tailwind",
+                "name": "colors/orange/700"
+              }
+            },
+            {
+              "name": "custom/logo-color-black",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "💨 Tailwind",
+                "name": "colors/gray/1000"
+              }
             }
           ]
         }
