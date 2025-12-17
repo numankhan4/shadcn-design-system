@@ -19,7 +19,7 @@ Run the color explorer:
 npm run colors-explorer
 ```
 
-Then open: **http://localhost:3001**
+Then open: **http://localhost:3002**
 
 ## Data Sources
 
