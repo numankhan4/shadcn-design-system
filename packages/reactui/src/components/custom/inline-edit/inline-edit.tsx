@@ -14,7 +14,7 @@ const inlineEditVariants = cva(
       size: {
         xs: "!text-xs min-h-6 gap-1",
         sm: "!text-sm min-h-8 gap-1",
-        base: "!text-base min-h-9 gap-1",
+        base: "!text-sm min-h-8 gap-1",
         lg: "!text-lg min-h-10 gap-1.5",
         xl: "!text-xl min-h-12 gap-2",
       },
@@ -32,7 +32,7 @@ const inputVariants = cva(
       size: {
         xs: "h-6 px-2 py-0.5 text-xs",
         sm: "h-8 px-2.5 py-1 text-sm",
-        base: "h-9 px-3 py-1 text-sm",
+        base: "h-8 px-3 py-1.5 text-sm",
         lg: "h-10 px-3.5 py-1.5 text-base",
         xl: "h-12 px-4 py-2 text-lg",
       },
@@ -386,11 +386,11 @@ export const InlineEdit = React.forwardRef<HTMLDivElement, InlineEditProps>(
               className={cn(
                 "flex-1 focus-visible:ring-[2px]",
                 hideActionButtons ? "rounded-md" : "rounded-none rounded-t-md rounded-bl-md relative z-[3]",
-                size === "xs" && "h-6 px-2 py-0.5 !text-xs",
-                size === "sm" && "h-8 px-2.5 py-1 !text-sm",
-                size === "base" && "h-9 px-3 py-2 !text-base",
-                size === "lg" && "h-10 px-3.5 py-2 !text-lg",
-                size === "xl" && "h-12 px-4 py-2.5 !text-xl",
+                size === "xs" && "h-6 px-2 py-1 !text-xs",
+                size === "sm" && "h-8 px-2.5 py-1.5 !text-sm",
+                size === "base" && "h-8 px-3 py-1.5 !text-sm",
+                size === "lg" && "h-10 px-3.5 py-2.5 !text-lg",
+                size === "xl" && "h-12 px-4 py-3 !text-xl",
                 error && "border-destructive",
                 className
               )}
@@ -401,9 +401,9 @@ export const InlineEdit = React.forwardRef<HTMLDivElement, InlineEditProps>(
     // Tailwind v4 compliant action bar styles
     const buttonBase = "inline-flex items-center justify-center gap-1 whitespace-nowrap text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive rounded-md"
     const actionSizeMap: Record<"sm"|"md"|"lg", string> = {
-      sm: "px-3 py-1 text-xs",
-      md: "px-4 py-2 text-sm",
-      lg: "px-5 py-3 text-base",
+      sm: "h-6 px-2 py-0.5 text-xs",
+      md: "h-7 px-2 py-1 text-xs",
+      lg: "h-10 px-4 py-2 text-base",
     }
     const cancelClasses = cn(
       buttonBase,
