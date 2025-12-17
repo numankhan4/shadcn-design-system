@@ -138,7 +138,7 @@ export const PasswordProStrength = React.forwardRef<HTMLDivElement, PasswordProS
     let barColors = Array(5).fill('bg-border');
     if (password) {
       if (score === 5) {
-        barColors = Array(5).fill('bg-success');
+        barColors = Array(5).fill('bg-success-alt');
       } else {
         for (let i = 0; i < 5; ++i) {
           if (i < firstUnmet) {
@@ -174,9 +174,9 @@ export const PasswordProRequirements = React.forwardRef<HTMLDivElement, Password
     if (score === 5) labelText = 'Strong password. Must contain:';
 
     return (
-      <div ref={ref} className={cn('mt-2', className)}>
-        <div className="text-sm font-medium text-foreground mb-1">{labelText}</div>
-        <ul className={cn("flex flex-col ml-1", variant === "box" ? "gap-2 mt-[0.625rem]" : "gap-1")}>
+      <div ref={ref} className={cn('mt-5', className)}>
+        <div className={cn("text-sm font-medium text-foreground mb-[10px]")}>{labelText}</div>
+        <ul className={cn("flex flex-col ml-1", variant === "box" ? "gap-[10px]" : "gap-[10px]")}>
           {passwordRequirements.map(req => (
             <li
               key={req.key}
@@ -188,10 +188,10 @@ export const PasswordProRequirements = React.forwardRef<HTMLDivElement, Password
               }
             >
               {checks[req.key]
-                ? <Check className="h-4 w-4 text-success" />
+                ? <Check className="h-4 w-4 text-success-alt" />
                 : <X className={cn("h-4 w-4", password ? "text-destructive-alt" : "text-foreground")} />}
               <span className={checks[req.key]
-                ? "text-success"
+                ? "text-success-alt"
                 : password ? "text-destructive-alt" : "text-foreground"
               }>{req.label}</span>
             </li>
@@ -267,12 +267,15 @@ export const PasswordPro = React.forwardRef<HTMLInputElement, PasswordProProps>(
           {...restProps}
         />
         {showStrengthMeter && password && (
-          <div className={cn(
-            "flex flex-col gap-2 mt-2",
-            isBox
-              ? "absolute left-0 w-full p-4 bg-card shadow-[0_10px_15px_-3px_rgb(0_0_0_/_0.1),_0_4px_6px_-4px_rgb(0_0_0_/_0.1)] z-10 top-full border rounded-md"
-              : ""
-          )}>
+          <div 
+            className={cn(
+              "flex flex-col mt-2",
+              isBox
+                ? "absolute left-0 w-full p-4 bg-card z-10 top-full border rounded-md" 
+                : ""
+            )}
+            style={isBox ? { boxShadow: 'var(--shadow-default-lg)' } : undefined}
+          >
             <PasswordProStrength value={password} />
             <PasswordProRequirements value={password} variant={isBox ? 'box' : 'plain'} />
           </div>
