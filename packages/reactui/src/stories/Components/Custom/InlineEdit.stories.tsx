@@ -170,8 +170,9 @@ export const Playground: Story = {
             onChange={setEditValue}
             label="Editable Field"
             editButtonLabel={editValue || initialValue}
+            className="bg-background"
             editView={({ errorMessage, ...fieldProps }) => (
-              <Input {...fieldProps} autoFocus className="w-full rounded-none rounded-t-md rounded-bl-md" />
+              <Input {...fieldProps} autoFocus className="w-full rounded-none rounded-t-md rounded-bl-md focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:border-[var(--input)]" />
             )}
             readView={() => (
               <div className="px-3 py-2 min-h-9 flex items-center">
@@ -223,8 +224,9 @@ export const TextField: Story = {
             onChange={setEditValue}
             label="Team name"
             editButtonLabel={editValue || initialValue}
+            className="bg-background"
             editView={({ errorMessage, ...fieldProps }) => (
-              <Input {...fieldProps} autoFocus className="w-full rounded-none rounded-t-md rounded-bl-md" />
+              <Input {...fieldProps} autoFocus className="w-full rounded-none rounded-t-md rounded-bl-md focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:border-[var(--input)]" />
             )}
             readView={() => (
               <div className="px-3 py-2 min-h-9 flex items-center">
@@ -252,7 +254,7 @@ export const TextFieldIconMode: Story = {
     const [editValue, setEditValue] = React.useState(initialValue)
 
     return (
-      <div className="space-y-4 max-w-md p-3 rounded-md bg-background">
+      <div className="space-y-4 max-w-sm p-3 rounded-md bg-background">
         <div>
           <label className="text-sm font-medium mb-2 block">Team name (icon buttons)</label>
           <InlineEdit
@@ -261,8 +263,9 @@ export const TextFieldIconMode: Story = {
             label="Team name"
             editButtonLabel={editValue || initialValue}
             iconMode
+            className="bg-background"
             editView={({ errorMessage, ...fieldProps }) => (
-              <Input {...fieldProps} autoFocus className="w-full rounded-none rounded-t-md rounded-bl-md" />
+              <Input {...fieldProps} autoFocus className="w-full rounded-none rounded-t-md rounded-bl-md focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:border-[var(--input)]" />
             )}
             readView={() => (
               <div className="px-3 py-2 min-h-9 flex items-center">
@@ -311,8 +314,9 @@ export const SizesShowcase: Story = {
             onChange={(val) => updateValue("xs", val)}
             label="Extra small field"
             editButtonLabel={values.xs}
+            className="bg-background"
             editView={({ errorMessage, ...fieldProps }) => (
-              <Input {...fieldProps} autoFocus className="w-full rounded-none rounded-t-md rounded-bl-md" />
+              <Input {...fieldProps} autoFocus className="w-full rounded-none rounded-t-md rounded-bl-md focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:border-[var(--input)]" />
             )}
             readView={() => (
               <div className="px-2 py-1 min-h-6 flex items-center text-xs">
@@ -332,8 +336,9 @@ export const SizesShowcase: Story = {
             onChange={(val) => updateValue("sm", val)}
             label="Small field"
             editButtonLabel={values.sm}
+            className="bg-background"
             editView={({ errorMessage, ...fieldProps }) => (
-              <Input {...fieldProps} autoFocus className="w-full rounded-none rounded-t-md rounded-bl-md" />
+              <Input {...fieldProps} autoFocus className="w-full rounded-none rounded-t-md rounded-bl-md focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:border-[var(--input)]" />
             )}
             readView={() => (
               <div className="px-2.5 py-1 min-h-8 flex items-center text-sm">
@@ -353,8 +358,9 @@ export const SizesShowcase: Story = {
             onChange={(val) => updateValue("base", val)}
             label="Base field"
             editButtonLabel={values.base}
+            className="bg-background"
             editView={({ errorMessage, ...fieldProps }) => (
-              <Input {...fieldProps} autoFocus className="w-full rounded-none rounded-t-md rounded-bl-md" />
+              <Input {...fieldProps} autoFocus className="w-full rounded-none rounded-t-md rounded-bl-md focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:border-[var(--input)]" />
             )}
             readView={() => (
               <div className="px-3 py-2 min-h-9 flex items-center text-base">
@@ -374,8 +380,9 @@ export const SizesShowcase: Story = {
             onChange={(val) => updateValue("lg", val)}
             label="Large field"
             editButtonLabel={values.lg}
+            className="bg-background"
             editView={({ errorMessage, ...fieldProps }) => (
-              <Input {...fieldProps} autoFocus className="w-full rounded-none rounded-t-md rounded-bl-md" />
+              <Input {...fieldProps} autoFocus className="w-full rounded-none rounded-t-md rounded-bl-md focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:border-[var(--input)]" />
             )}
             readView={() => (
               <div className="px-3.5 py-2 min-h-10 flex items-center text-lg">
@@ -395,8 +402,9 @@ export const SizesShowcase: Story = {
             onChange={(val) => updateValue("xl", val)}
             label="Extra large field"
             editButtonLabel={values.xl}
+            className="bg-background"
             editView={({ errorMessage, ...fieldProps }) => (
-              <Input {...fieldProps} autoFocus className="w-full rounded-none rounded-t-md rounded-bl-md" />
+              <Input {...fieldProps} autoFocus className="w-full rounded-none rounded-t-md rounded-bl-md focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:border-[var(--input)]" />
             )}
             readView={() => (
               <div className="px-4 py-2.5 min-h-12 flex items-center text-xl">
@@ -435,11 +443,12 @@ export const TextArea: Story = {
             onChange={setEditValue}
             label="Send feedback"
             editButtonLabel={editValue || initialValue}
+            className="bg-background"
             editView={({ errorMessage, ...fieldProps }, ref) => (
               <Textarea
                 {...fieldProps}
                 ref={ref as React.Ref<HTMLTextAreaElement>}
-                className="min-h-32 rounded-none rounded-t-md rounded-bl-md"
+                className="min-h-32 rounded-none rounded-t-md rounded-bl-md focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:border-[var(--input)]"
               />
             )}
             readView={() => (
@@ -466,63 +475,64 @@ export const TextArea: Story = {
  * Custom styled text field with enhanced visual design.
  * Demonstrates using custom CSS and styling in editView.
  */
-export const Customization: Story = {
-  render: () => {
-    const initialValue = "Custom styled text"
-    const [editValue, setEditValue] = React.useState(initialValue)
+// export const Customization: Story = {
+//   render: () => {
+//     const initialValue = "Custom styled text"
+//     const [editValue, setEditValue] = React.useState(initialValue)
 
-    return (
-      <div className="space-y-4 max-w-md p-3 rounded-md bg-background">
-        <div>
-          <label className="text-sm font-medium mb-2 block">Custom Text</label>
-          <InlineEdit
-            value={editValue}
-            onChange={setEditValue}
-            editButtonLabel={editValue || initialValue}
-            saveButtonLabel={"Apply"}
-            cancelButtonLabel={"Discard"}
-            saveButtonClassName="bg-emerald-600 hover:bg-emerald-700 text-white rounded-md shadow-sm"
-            cancelButtonClassName="border border-muted bg-destructive text-white hover:bg-muted rounded-md"
-            saveButtonProps={{ title: 'Apply changes' }}
-            cancelButtonProps={{ title: 'Discard changes' }}
-            saveButtonSize="lg"
-            cancelButtonSize="lg"
-            editView={({ errorMessage, ...fieldProps }) => (
-              <Input
-                {...fieldProps}
-                autoFocus
-                className={cn(
-                  "w-full font-semibold text-lg rounded-none rounded-t-md rounded-bl-md",
-                  "border-2 border-primary/50 focus-visible:border-primary",
-                  "bg-background/95"
-                )}
-              />
-            )}
-            readView={() => (
-              <div
-                data-testid="read-view"
-                className="px-3 py-2 font-semibold text-lg text-primary"
-              >
-                {editValue || initialValue}
-              </div>
-            )}
-            onConfirm={(value) => {
-              setEditValue(value)
-            }}
-          />
-        </div>
-        <div className="max-w-md mt-6 space-y-3">
-        <h4 className="text-sm font-medium">Notes</h4>
-        <ul className="text-xs list-disc pl-4 space-y-1 text-muted-foreground">
-          <li>Action buttons now support independent sizes (saveButtonSize / cancelButtonSize).</li>
-          <li>Use class overrides to adjust colors, radius, spacing beyond provided size presets.</li>
-          <li>Text styling of the input remains fully customizable via editView render prop.</li>
-        </ul>
-        </div>
-      </div>
-    )
-  },
-}
+//     return (
+//       <div className="space-y-4 max-w-md p-3 rounded-md bg-background">
+//         <div>
+//           <label className="text-sm font-medium mb-2 block">Custom Text</label>
+//           <InlineEdit
+//             value={editValue}
+//             onChange={setEditValue}
+//             editButtonLabel={editValue || initialValue}
+//             saveButtonLabel={"Apply"}
+//             cancelButtonLabel={"Discard"}
+//             saveButtonClassName="bg-emerald-600 hover:bg-emerald-700 text-white rounded-md shadow-sm"
+//             cancelButtonClassName="border border-muted bg-destructive text-white hover:bg-muted rounded-md"
+//             saveButtonProps={{ title: 'Apply changes' }}
+//             cancelButtonProps={{ title: 'Discard changes' }}
+//             saveButtonSize="lg"
+//             cancelButtonSize="lg"
+//             className="bg-background"
+//             editView={({ errorMessage, ...fieldProps }) => (
+//               <Input
+//                 {...fieldProps}
+//                 autoFocus
+//                 className={cn(
+//                   "w-full font-semibold text-lg rounded-none rounded-t-md rounded-bl-md",
+//                   "border-2 border-primary/50 focus-visible:border-primary focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:border-[var(--input)]",
+//                   "bg-card"
+//                 )}
+//               />
+//             )}
+//             readView={() => (
+//               <div
+//                 data-testid="read-view"
+//                 className="px-3 py-2 font-semibold text-lg text-primary"
+//               >
+//                 {editValue || initialValue}
+//               </div>
+//             )}
+//             onConfirm={(value) => {
+//               setEditValue(value)
+//             }}
+//           />
+//         </div>
+//         <div className="max-w-md mt-6 space-y-3">
+//         <h4 className="text-sm font-medium">Notes</h4>
+//         <ul className="text-xs list-disc pl-4 space-y-1 text-muted-foreground">
+//           <li>Action buttons now support independent sizes (saveButtonSize / cancelButtonSize).</li>
+//           <li>Use class overrides to adjust colors, radius, spacing beyond provided size presets.</li>
+//           <li>Text styling of the input remains fully customizable via editView render prop.</li>
+//         </ul>
+//         </div>
+//       </div>
+//     )
+//   },
+// }
 
 /**
  * Without action buttons - auto-saves on Enter or blur.
@@ -545,8 +555,9 @@ export const NoActionButtons: Story = {
           onConfirm={(value) => setEditValue(value)}
           placeholder={placeholderLabel}
           hideActionButtons
+          className="bg-background"
           editView={({ errorMessage, ...fieldProps }) => (
-            <Input {...fieldProps} autoFocus className="w-full" />
+            <Input {...fieldProps} autoFocus className="w-full focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:border-[var(--input)]" />
           )}
           readView={() => (
             <div className="px-3 py-2 min-h-9 text-muted-foreground">
@@ -576,13 +587,14 @@ export const Validation: Story = {
           onChange={setEditValue}
           label="Email"
           editButtonLabel={editValue || placeholderLabel}
-          editView={({ errorMessage, ...fieldProps }) => (
+          className="bg-background"
+            editView={({ errorMessage, ...fieldProps }) => (
             <div className="w-full">
               <Input
                 {...fieldProps}
                 autoFocus
                 className={cn(
-                  "w-full rounded-none rounded-t-md rounded-b-md",
+                  "w-full rounded-none rounded-t-md rounded-b-md focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:border-[var(--input)]",
                   fieldProps.isInvalid && "border-destructive"
                 )}
               />
@@ -636,6 +648,7 @@ export const RequiredField: Story = {
           onChange={setEditValue}
           label="Description"
           editButtonLabel={editValue || initialValue}
+          className="bg-background"
           editView={({ errorMessage, ...fieldProps }) => (
             <div className="relative w-full">
               <Input
@@ -643,7 +656,7 @@ export const RequiredField: Story = {
                 data-testid="edit-view"
                 autoFocus
                 className={cn(
-                  "w-full rounded-none rounded-t-md rounded-bl-md",
+                  "w-full rounded-none rounded-t-md rounded-bl-md focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:border-[var(--input)]",
                   fieldProps.isInvalid && "border-destructive pr-10"
                 )}
               />
@@ -717,8 +730,9 @@ export const CompleteExample: Story = {
             onChange={(value) => setFormData({ ...formData, teamName: value })}
             label="Team name"
             editButtonLabel={formData.teamName}
+            className="bg-background"
             editView={({ errorMessage, ...fieldProps }) => (
-              <Input {...fieldProps} autoFocus className="w-full rounded-none rounded-t-md rounded-bl-md" />
+              <Input {...fieldProps} autoFocus className="w-full rounded-none rounded-t-md rounded-bl-md focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:border-[var(--input)]" />
             )}
             readView={() => (
               <div className="px-3 py-2 min-h-9">{formData.teamName}</div>
@@ -737,11 +751,12 @@ export const CompleteExample: Story = {
             onChange={(value) => setFormData({ ...formData, description: value })}
             label="Description"
             editButtonLabel={formData.description}
+            className="bg-background"
             editView={({ errorMessage, ...fieldProps }, ref) => (
               <Textarea
                 {...fieldProps}
                 ref={ref as React.Ref<HTMLTextAreaElement>}
-                className="min-h-24 rounded-none rounded-t-md rounded-bl-md"
+                className="min-h-24 rounded-none rounded-t-md rounded-bl-md focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:border-[var(--input)]"
               />
             )}
             readView={() => (
@@ -766,13 +781,14 @@ export const CompleteExample: Story = {
             onChange={(value) => setFormData({ ...formData, email: value })}
             label="Email"
             editButtonLabel={formData.email}
+            className="bg-background"
             editView={({ errorMessage, ...fieldProps }) => (
               <div className="w-full">
                 <Input
                   {...fieldProps}
                   autoFocus
                   className={cn(
-                    "w-full rounded-none rounded-t-md rounded-bl-md",
+                    "w-full rounded-none rounded-t-md rounded-bl-md focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:border-[var(--input)]",
                     fieldProps.isInvalid && "border-destructive"
                   )}
                 />
@@ -803,8 +819,9 @@ export const CompleteExample: Story = {
             label="Postcode"
             editButtonLabel={formData.postcode}
             hideActionButtons
+            className="bg-background"
             editView={({ errorMessage, ...fieldProps }) => (
-              <Input {...fieldProps} autoFocus className="w-full" />
+              <Input {...fieldProps} autoFocus className="w-full focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:border-[var(--input)]" />
             )}
             readView={() => (
               <div className="px-3 py-2 min-h-9">{formData.postcode}</div>
@@ -825,3 +842,7 @@ export const CompleteExample: Story = {
     )
   },
 }
+
+
+
+
