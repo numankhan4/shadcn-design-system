@@ -665,6 +665,8 @@ function run() {
   function extractCustomVariablesFromThemeModes(themeName) {
     const customVarsLight = [];
     const customVarsDark = [];
+    const customVarNamesFromTheme = new Set(); // Track which custom vars are already in 🚀 Theme
+    const customVarsFromMode = { light: {}, dark: {} }; // Track custom vars from ☀️ Mode with their source info
     
     for (const collection of figmaRaw.collections || []) {
       if (collection.name === '🚀 Theme') {
@@ -673,6 +675,7 @@ function run() {
             for (const v of mode.variables || []) {
               // Match custom/* pattern
               if (v.name.startsWith('custom/')) {
+                customVarNamesFromTheme.add(v.name);
                 if (v.name.endsWith('-dark')) {
                   // Explicit -dark suffix → dark theme variant
                   customVarsDark.push(v);
@@ -697,23 +700,60 @@ function run() {
         }
       }
       // Also extract custom variables from ☀️ Mode collection
+      // Use mode-specific dark variables to override shared variables in dark themes
       if (collection.name === '☀️  Mode') {
         for (const mode of collection.modes || []) {
           for (const v of mode.variables || []) {
             // Match custom/* pattern
             if (v.name.startsWith('custom/')) {
               if (/dark/i.test(mode.name)) {
-                // Dark mode
-                customVarsDark.push(v);
+                // Dark mode - store for potential dark theme override
+                customVarsFromMode.dark[v.name] = v;
               } else {
-                // Light mode
-                customVarsLight.push(v);
+                // Light mode - store for potential light theme override
+                customVarsFromMode.light[v.name] = v;
               }
             }
           }
         }
       }
     }
+    
+    // Apply mode-specific overrides from ☀️ Mode:
+    // For variables that exist in both 🚀 Theme AND ☀️ Mode,
+    // use the ☀️ Mode dark version for dark themes
+    for (const [varName, darkModeVar] of Object.entries(customVarsFromMode.dark)) {
+      if (customVarNamesFromTheme.has(varName)) {
+        // This variable exists in both collections
+        // Replace the dark theme version with the mode-specific one
+        const indexInDark = customVarsDark.findIndex(v => v.name === varName);
+        if (indexInDark >= 0) {
+          customVarsDark[indexInDark] = darkModeVar;
+        } else {
+          // Add it if not found (in case it wasn't added earlier)
+          customVarsDark.push(darkModeVar);
+        }
+      } else {
+        // Variable only in ☀️ Mode, not in 🚀 Theme
+        customVarsDark.push(darkModeVar);
+      }
+    }
+    
+    // Similarly for light mode
+    for (const [varName, lightModeVar] of Object.entries(customVarsFromMode.light)) {
+      if (customVarNamesFromTheme.has(varName)) {
+        // Variable exists in both collections
+        // Use 🚀 Theme light version (already added, keep it)
+        // But we could override if needed
+      } else {
+        // Variable only in ☀️ Mode, not in 🚀 Theme
+        const indexInLight = customVarsLight.findIndex(v => v.name === varName);
+        if (indexInLight < 0) {
+          customVarsLight.push(lightModeVar);
+        }
+      }
+    }
+    
     return { customVarsLight, customVarsDark };
   }
 

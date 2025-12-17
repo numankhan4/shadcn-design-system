@@ -17,6 +17,14 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger, SheetClose,
 import './shepherd.css'
 import { useSettings } from '../../hooks/useSettings'
 
+// Runtime Guard: Check if shepherd.js is available
+if (!Shepherd) {
+  throw new Error(
+    'ThemeCustomizer component requires "shepherd.js" peer dependency. ' +
+    'Install with: pnpm add shepherd.js'
+  )
+}
+
 export default function ThemeCustomizer() {
   // States
   const [open, setOpen] = useState(false)
