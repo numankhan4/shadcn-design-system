@@ -632,7 +632,7 @@ export const RequiredField: Story = {
               {fieldProps.isInvalid && errorMessage && (
                 <div
                   id="error-message"
-                  className="absolute top-full left-0 mt-1 p-2 bg-destructive border border-destructive/20 rounded-md text-xs text-destructive z-10 min-w-[200px]"
+                  className="absolute top-full left-0 mt-1 p-2 border border-destructive/20 rounded-md text-xs text-destructive z-10 min-w-[200px]"
                 >
                   {errorMessage}
                 </div>

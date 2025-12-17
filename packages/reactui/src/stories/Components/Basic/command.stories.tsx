@@ -42,9 +42,9 @@ const meta: Meta<typeof Command> = {
           boxShadow: 'var(--shadow-default-lg)',
         }}
       >
-        <div className="relative [&_[data-slot=command-input-wrapper]]:h-11 [&_[data-slot=command-input-wrapper]]:text-card-foreground">
+        <div className="relative [&_[data-slot=command-input-wrapper]]:h-11 [&_[data-slot=command-input]]:text-foreground [&_[data-slot=command-input]::placeholder]:text-muted-foreground [&_[data-slot=command-input-wrapper]_svg]:text-muted-foreground [&_[data-slot=command-input-wrapper]_svg]:opacity-100">
           <CommandInput 
-            className="h-11 px-3 py-3 text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] [&>svg]:text-[var(--card-foreground)] pl-0 gap-0" 
+            className="h-11 px-3 py-3 pl-0 gap-0" 
             placeholder="Type a command or search..."
             value={searchValue}
             onValueChange={setSearchValue}
@@ -65,17 +65,17 @@ const meta: Meta<typeof Command> = {
             heading="Suggestions"
             className="[&_[cmdk-group-heading]]:text-[var(--muted-foreground)] [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-[6px]"
           >
-            <CommandItem className="h-[44px] px-2 py-3 text-[var(--foreground)] data-[selected=true]:bg-accent-alt [&_svg]:!text-[var(--card-foreground)]">
+            <CommandItem className="h-[44px] px-2 py-3 text-[var(--foreground)] data-[selected=true]:bg-accent-alt [&_svg]:!text-[var(--foreground)]">
               <CalendarIcon />
               <span>Calendar</span>
             </CommandItem>
-            <CommandItem className="h-[44px] px-2 py-3 text-[var(--foreground)] data-[selected=true]:bg-accent-alt [&_svg]:!text-[var(--card-foreground)]">
+            <CommandItem className="h-[44px] px-2 py-3 text-[var(--foreground)] data-[selected=true]:bg-accent-alt [&_svg]:!text-[var(--foreground)]">
               <SmileIcon />
               <span>Search Emoji</span>
             </CommandItem>
             <CommandItem 
               disabled 
-              className="h-[44px] px-2 py-3 text-[var(--foreground)] opacity-50 data-[selected=true]:bg-accent-alt [&_svg]:!text-[var(--card-foreground)]"
+              className="h-[44px] px-2 py-3 text-[var(--foreground)] opacity-50 data-[selected=true]:bg-accent-alt [&_svg]:!text-[var(--foreground)]"
             >
               <CalculatorIcon />
               <span>Calculator</span>
@@ -85,17 +85,17 @@ const meta: Meta<typeof Command> = {
             heading="Settings"
             className="[&_[cmdk-group-heading]]:text-[var(--muted-foreground)] [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-[6px] border-t border-[var(--border)] pt-1"
           >
-            <CommandItem className="h-[44px] px-2 py-3 text-[var(--foreground)] data-[selected=true]:bg-accent-alt [&_svg]:!text-[var(--card-foreground)]">
+            <CommandItem className="h-[44px] px-2 py-3 text-[var(--foreground)] data-[selected=true]:bg-accent-alt [&_svg]:!text-[var(--foreground)]">
               <UserIcon />
               <span>Profile</span>
               <CommandShortcut className='text-card-foreground'>⌘P</CommandShortcut>
             </CommandItem>
-            <CommandItem className="h-[44px] px-2 py-3 text-[var(--foreground)] data-[selected=true]:bg-accent-alt [&_svg]:!text-[var(--card-foreground)]">
+            <CommandItem className="h-[44px] px-2 py-3 text-[var(--foreground)] data-[selected=true]:bg-accent-alt [&_svg]:!text-[var(--foreground)]">
               <CreditCardIcon />
               <span>Billing</span>
               <CommandShortcut className='text-card-foreground'>⌘B</CommandShortcut>
             </CommandItem>
-            <CommandItem className="h-[44px] px-2 py-3 text-[var(--foreground)] data-[selected=true]:bg-accent-alt [&_svg]:!text-[var(--card-foreground)]">
+            <CommandItem className="h-[44px] px-2 py-3 text-[var(--foreground)] data-[selected=true]:bg-accent-alt [&_svg]:!text-[var(--foreground)]">
               <SettingsIcon />
               <span>Settings</span>
               <CommandShortcut className='text-card-foreground'>⌘S</CommandShortcut>
