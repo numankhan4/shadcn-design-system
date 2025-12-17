@@ -12,11 +12,11 @@ const inlineEditVariants = cva(
   {
     variants: {
       size: {
-        xs: "text-xs min-h-6 gap-1",
-        sm: "text-sm min-h-8 gap-1",
-        base: "text-sm min-h-9 gap-1",
-        lg: "text-base min-h-10 gap-1.5",
-        xl: "text-lg min-h-12 gap-2",
+        xs: "!text-xs min-h-6 gap-1",
+        sm: "!text-sm min-h-8 gap-1",
+        base: "!text-base min-h-9 gap-1",
+        lg: "!text-lg min-h-10 gap-1.5",
+        xl: "!text-xl min-h-12 gap-2",
       },
     },
     defaultVariants: {
@@ -104,6 +104,7 @@ export interface InlineEditProps
       placeholder?: string
       autoFocus?: boolean
       errorMessage?: string | null
+      size?: "xs" | "sm" | "base" | "lg" | "xl"
     },
     ref: React.Ref<any>
   ) => React.ReactNode
@@ -310,7 +311,7 @@ export const InlineEdit = React.forwardRef<HTMLDivElement, InlineEditProps>(
           ref={ref}
           className={cn(
             inlineEditVariants({ size }),
-            "group cursor-pointer border border-transparent hover:border-input rounded-md transition-colors",
+            "group cursor-pointer border border-transparent hover:border-input hover:bg-[var(--custom-background-input-30)] rounded-md transition-colors",
             alignItems === "center" ? "items-center" : "items-start",
             readViewFitContainerWidth && "w-full",
             disabled && "opacity-50 cursor-not-allowed",
@@ -367,31 +368,35 @@ export const InlineEdit = React.forwardRef<HTMLDivElement, InlineEditProps>(
       autoFocus: true,
       isInvalid: !!error,
       errorMessage: error || undefined,
+      size: size || undefined,
     }
 
     const editContent = editView
       ? editView(fieldProps, inputRef)
-      : (
-          <Input
-            ref={inputRef}
-            {...fieldProps}
-            aria-label={ariaLabel || label || "Edit value"}
-            aria-invalid={!!error}
-            maxLength={maxLength}
-            {...inputProps}
-            className={cn(
-              "flex-1 focus-visible:ring-[2px]",
-              hideActionButtons ? "rounded-md" : "rounded-none rounded-t-md rounded-bl-md relative z-[3]",
-              size === "xs" && "h-6 px-2 py-0.5 text-xs",
-              size === "sm" && "h-8 px-2.5 py-1 text-sm",
-              size === "base" && "h-9 px-3 py-2 text-sm",
-              size === "lg" && "h-10 px-3.5 py-2 text-base",
-              size === "xl" && "h-12 px-4 py-2.5 text-lg",
-              error && "border-destructive",
-              className
-            )}
-          />
-        )
+      : (() => {
+          const { size: _, ...inputFieldProps } = fieldProps
+          return (
+            <Input
+              ref={inputRef}
+              {...inputFieldProps}
+              aria-label={ariaLabel || label || "Edit value"}
+              aria-invalid={!!error}
+              maxLength={maxLength}
+              {...inputProps}
+              className={cn(
+                "flex-1 focus-visible:ring-[2px]",
+                hideActionButtons ? "rounded-md" : "rounded-none rounded-t-md rounded-bl-md relative z-[3]",
+                size === "xs" && "h-6 px-2 py-0.5 !text-xs",
+                size === "sm" && "h-8 px-2.5 py-1 !text-sm",
+                size === "base" && "h-9 px-3 py-2 !text-base",
+                size === "lg" && "h-10 px-3.5 py-2 !text-lg",
+                size === "xl" && "h-12 px-4 py-2.5 !text-xl",
+                error && "border-destructive",
+                className
+              )}
+            />
+          )
+        })()
 
     // Tailwind v4 compliant action bar styles
     const buttonBase = "inline-flex items-center justify-center gap-1 whitespace-nowrap text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive rounded-md"
