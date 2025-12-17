@@ -361,18 +361,18 @@ function VersionSwitcher({
   layout?: "expanded" | "compact";
 }) {
   const [selectedVersion, setSelectedVersion] = useState(defaultVersion);
-  const {  togglePin, isPinnedExplicitly,temporarilyExpanded } = useSidebarPro()
+  const { togglePin, isPinnedExplicitly, temporarilyExpanded } = useSidebarPro()
   const { isMobile } = useSidebar();
 
 
 
   const handleVersionSelect = (version: string) => {
-    
+
     setSelectedVersion(version)
   };
 
   return (
-    <SidebarProMenu className={cn("py-5", (layout ==="expanded" || temporarilyExpanded) && "py-2")}>
+    <SidebarProMenu className={cn("py-5", (layout === "expanded" || temporarilyExpanded) && "py-2")}>
       <SidebarMenuItem>
         <div className="flex items-center justify-between w-full">
           <div className=" space-y-3 w-full">
@@ -463,7 +463,7 @@ const dataSidebar07 = {
 }
 function NavUser07({
   user,
-  layout="compact"
+  layout = "compact"
 }: {
   user: typeof dataSidebar07.user;
   layout?: "compact" | "expanded";
@@ -1220,7 +1220,7 @@ export const PinnedExpandedSidebar: Story = {
                     label="Home"
                     icon={<Home className="w-4 h-4" />}
                     path={["home"]}
-                    isShowLabel={layout==="compact"}
+                    isShowLabel={layout === "compact"}
                     labelClassname="text-md text-sidebar-foreground"
                   />
 
@@ -1230,7 +1230,7 @@ export const PinnedExpandedSidebar: Story = {
                     label="Documents"
                     icon={<FileText className="w-4 h-4" />}
                     path={["documents"]}
-                    isShowLabel={layout==="compact"}
+                    isShowLabel={layout === "compact"}
                     isHeading
                   >
                     <SidebarProMenuItem
@@ -1245,14 +1245,14 @@ export const PinnedExpandedSidebar: Story = {
                         label="Project Alpha"
                         icon={<File className="w-4 h-4" />}
                         path={["documents", "projects", "project-1"]}
-                        // isHeading
+                      // isHeading
                       />
                       <SidebarProMenuItem
                         id="project-2"
                         label="Project Beta"
                         icon={<File className="w-4 h-4" />}
                         path={["documents", "projects", "project-2"]}
-                        // isHeading
+                      // isHeading
                       />
                     </SidebarProMenuItem>
 
@@ -1298,7 +1298,7 @@ export const PinnedExpandedSidebar: Story = {
                     icon={<Users className="w-4 h-4" />}
                     path={["users"]}
                     nestedMode="collapsible"
-                    isShowLabel={layout==="compact"}
+                    isShowLabel={layout === "compact"}
                   >
                     <SidebarProMenuItem
                       id="all-users"
@@ -1328,7 +1328,7 @@ export const PinnedExpandedSidebar: Story = {
                     label="Analytics"
                     icon={<BarChart className="w-4 h-4" />}
                     path={["analytics"]}
-                    isShowLabel={layout==="compact"}
+                    isShowLabel={layout === "compact"}
                   />
 
                   {/* Settings with collapsible mode */}
@@ -1338,7 +1338,7 @@ export const PinnedExpandedSidebar: Story = {
                     icon={<Settings className="w-4 h-4" />}
                     path={["settings"]}
                     nestedMode="collapsible"
-                    isShowLabel={layout==="compact"}
+                    isShowLabel={layout === "compact"}
                   >
                     <SidebarProMenuItem
                       id="general"
@@ -1357,7 +1357,7 @@ export const PinnedExpandedSidebar: Story = {
               </SidebarProGroup>
             </SidebarProContent>
             <SidebarProFooter>
-              <NavBottom07 isShowLabel={layout==="compact"} />
+              <NavBottom07 isShowLabel={layout === "compact"} />
               <NavUser07 layout={layout} user={dataSidebar07.user} />
             </SidebarProFooter>
           </SidebarProColumn>
@@ -1422,7 +1422,7 @@ export const PinnedExpandedWithHeadings: Story = {
                     label="Home"
                     icon={<Home className="w-4 h-4" />}
                     path={["home"]}
-                    isShowLabel={layout==="compact"}
+                    isShowLabel={layout === "compact"}
                     labelClassname="text-md text-sidebar-foreground"
                   />
 
@@ -1432,7 +1432,7 @@ export const PinnedExpandedWithHeadings: Story = {
                     label="Documents"
                     icon={<FileText className="w-4 h-4" />}
                     path={["documents"]}
-                    isShowLabel={layout==="compact"}
+                    isShowLabel={layout === "compact"}
                     isHeading
                   >
                     <SidebarProMenuItem
@@ -1447,14 +1447,14 @@ export const PinnedExpandedWithHeadings: Story = {
                         label="Project Alpha"
                         icon={<File className="w-4 h-4" />}
                         path={["documents", "projects", "project-1"]}
-                        // isHeading
+                      // isHeading
                       />
                       <SidebarProMenuItem
                         id="project-2"
                         label="Project Beta"
                         icon={<File className="w-4 h-4" />}
                         path={["documents", "projects", "project-2"]}
-                        // isHeading
+                      // isHeading
                       />
                     </SidebarProMenuItem>
 
@@ -1500,7 +1500,7 @@ export const PinnedExpandedWithHeadings: Story = {
                     icon={<Users className="w-4 h-4" />}
                     path={["users"]}
                     nestedMode="collapsible"
-                    isShowLabel={layout==="compact"}
+                    isShowLabel={layout === "compact"}
                   >
                     <SidebarProMenuItem
                       id="all-users"
@@ -1530,7 +1530,7 @@ export const PinnedExpandedWithHeadings: Story = {
                     label="Analytics"
                     icon={<BarChart className="w-4 h-4" />}
                     path={["analytics"]}
-                    isShowLabel={layout==="compact"}
+                    isShowLabel={layout === "compact"}
                   />
 
                   {/* Settings with collapsible mode */}
@@ -1540,7 +1540,7 @@ export const PinnedExpandedWithHeadings: Story = {
                     icon={<Settings className="w-4 h-4" />}
                     path={["settings"]}
                     nestedMode="collapsible"
-                    isShowLabel={layout==="compact"}
+                    isShowLabel={layout === "compact"}
                   >
                     <SidebarProMenuItem
                       id="general"
@@ -1559,7 +1559,7 @@ export const PinnedExpandedWithHeadings: Story = {
               </SidebarProGroup>
             </SidebarProContent>
             <SidebarProFooter>
-              <NavBottom07 isShowLabel={layout==="compact"} />
+              <NavBottom07 isShowLabel={layout === "compact"} />
               <NavUser07 layout={layout} user={dataSidebar07.user} />
             </SidebarProFooter>
           </SidebarProColumn>
@@ -2038,11 +2038,11 @@ export const CompactWithLabelsAndHover: Story = {
           logoSubtitle="Enterprise"
         >
           <SidebarProColumn level={0}>
-            <SidebarProHeader className="px-2 py-5  gap-0">
+            <SidebarProHeader className="pb-0 gap-0">
               <VersionSwitcher1 layout={layout} versions={data.versions} defaultVersion={selectedVersion} />
-              <SidebarProHeaderSearch isShowSearchText placeholder="Search here" />
+              <SidebarProHeaderSearch className="mt-2 mb-4" placeholder="Search here" />
             </SidebarProHeader>
-            <SidebarProContent className="border-t-0 flex-1.5 mb-2">
+            <SidebarProContent className="border-t-0 mt-1">
               <SidebarProGroup className="px-2 py-0">
                 <SidebarProGroupLabel >Platform</SidebarProGroupLabel>
                 <SidebarProMenu>
@@ -2053,7 +2053,6 @@ export const CompactWithLabelsAndHover: Story = {
                     icon={<Home strokeWidth={2.5} className="w-4 h-4" />}
                     path={["home"]}
                     labelClassname="text-md text-sidebar-foreground"
-                    isShowLabel
                   />
 
                   {/* Documents with nested items */}
@@ -2064,14 +2063,13 @@ export const CompactWithLabelsAndHover: Story = {
                     path={["documents"]}
 
                     isHeading
-                    isShowLabel
                   >
                     <SidebarProMenuItem
                       id="projects"
                       label="Projects"
                       icon={<FolderOpen strokeWidth={2.5} className="w-4 h-4" />}
                       path={["documents", "projects"]}
-                      isShowLabel
+
                     >
                       <SidebarProMenuItem
                         id="project-1"
@@ -2079,7 +2077,6 @@ export const CompactWithLabelsAndHover: Story = {
                         icon={<File strokeWidth={2.5} className="w-4 h-4" />}
                         path={["documents", "projects", "project-1"]}
                         isHeading
-                        isShowLabel
                       />
                       <SidebarProMenuItem
                         id="project-2"
@@ -2087,7 +2084,6 @@ export const CompactWithLabelsAndHover: Story = {
                         icon={<File strokeWidth={2.5} className="w-4 h-4" />}
                         path={["documents", "projects", "project-2"]}
                         isHeading
-                        isShowLabel
                       />
                     </SidebarProMenuItem>
 
@@ -2097,28 +2093,24 @@ export const CompactWithLabelsAndHover: Story = {
                       icon={<File strokeWidth={2.5} className="w-4 h-4" />}
                       path={["documents", "templates"]}
                       nestedMode="collapsible"
-                      isShowLabel
                     >
                       <SidebarProMenuItem
                         id="template-1"
                         label="Report Template"
                         icon={<File strokeWidth={2.5} className="w-4 h-4" />}
                         path={["documents", "templates", "template-1"]}
-                        isShowLabel
                       />
                       <SidebarProMenuItem
                         id="template-2"
                         label="Invoice Template"
                         icon={<File strokeWidth={2.5} className="w-4 h-4" />}
                         path={["documents", "templates", "template-2"]}
-                        isShowLabel
                       />
                       <SidebarProMenuItem
                         id="template-3"
                         label="Proposal Template"
                         icon={<File strokeWidth={2.5} className="w-4 h-4" />}
                         path={["documents", "templates", "template-3"]}
-                        isShowLabel
                       />
                     </SidebarProMenuItem>
 
@@ -2127,7 +2119,6 @@ export const CompactWithLabelsAndHover: Story = {
                       label="Archive"
                       icon={<Database strokeWidth={2.5} className="w-4 h-4" />}
                       path={["documents", "archive"]}
-                      isShowLabel
                     />
                   </SidebarProMenuItem>
 
@@ -2138,14 +2129,13 @@ export const CompactWithLabelsAndHover: Story = {
                     icon={<Users strokeWidth={2.5} className="w-4 h-4" />}
                     path={["users"]}
                     nestedMode="collapsible"
-                    isShowLabel
+
                   >
                     <SidebarProMenuItem
                       id="all-users"
                       label="All Users"
                       icon={<Users strokeWidth={2.5} className="w-4 h-4" />}
                       path={["users", "all-users"]}
-                      isShowLabel
                     />
                     <SidebarProMenuItem
                       id="roles"
@@ -2153,14 +2143,12 @@ export const CompactWithLabelsAndHover: Story = {
                       icon={<Cog strokeWidth={2.5} className="w-4 h-4" />}
                       path={["users", "roles"]}
                       nestedMode="collapsible"
-                      isShowLabel
                     >
                       <SidebarProMenuItem
                         id="roles1"
                         label="Roles1"
                         icon={<Cog strokeWidth={2.5} className="w-4 h-4" />}
                         path={["users", "roles", 'roles1']}
-                        isShowLabel
                       />
                     </SidebarProMenuItem>
                   </SidebarProMenuItem>
@@ -2171,7 +2159,7 @@ export const CompactWithLabelsAndHover: Story = {
                     label="Analytics"
                     icon={<BarChart strokeWidth={2.5} className="w-4 h-4" />}
                     path={["analytics"]}
-                    isShowLabel
+
                   />
 
                   {/* Settings with collapsible mode */}
@@ -2181,29 +2169,25 @@ export const CompactWithLabelsAndHover: Story = {
                     icon={<Settings strokeWidth={2.5} className="w-4 h-4" />}
                     path={["settings"]}
                     nestedMode="collapsible"
-                    isShowLabel
+
                   >
                     <SidebarProMenuItem
                       id="general"
                       label="General"
                       icon={<Cog strokeWidth={2.5} className="w-4 h-4" />}
                       path={["settings", "general"]}
-                      isShowLabel
                     />
                     <SidebarProMenuItem
                       id="security"
                       label="Security"
                       icon={<Cog strokeWidth={2.5} className="w-4 h-4" />}
                       path={["settings", "security"]}
-                      isShowLabel
                     />
                   </SidebarProMenuItem>
                 </SidebarProMenu>
               </SidebarProGroup>
             </SidebarProContent>
-            <SidebarProContent>
-              <NavBottom07 isShowLabel={true} />
-            </SidebarProContent>
+            <NavBottom07 />
             <SidebarProFooter >
               <NavUser07 user={dataSidebar07.user} />
             </SidebarProFooter>
@@ -2238,7 +2222,7 @@ export const CompactWithLabelsAndClick: Story = {
       </SidebarProvider>
     ),
   ],
-  render: () => {
+   render: () => {
     const [selectedVersion, setSelectedVersion] = useState(data.versions[0])
     const { toggleSidebar, state } = useSidebar()
     const [selectedItem, setSelectedItem] = useState<SidebarProMenuItemData | null>(null);
@@ -2263,11 +2247,11 @@ export const CompactWithLabelsAndClick: Story = {
           logoSubtitle="Enterprise"
         >
           <SidebarProColumn level={0}>
-            <SidebarProHeader className="px-2  gap-0">
+            <SidebarProHeader className="pb-0 gap-0">
               <VersionSwitcher1 layout={layout} versions={data.versions} defaultVersion={selectedVersion} />
-              <SidebarProHeaderSearch isShowSearchText placeholder="Search here" />
+              <SidebarProHeaderSearch isShowSearchText className="mt-2 mb-4" placeholder="Search here" />
             </SidebarProHeader>
-            <SidebarProContent className="border-t-0 flex-1.5 mb-2">
+            <SidebarProContent className="border-t-0 mt-1">
               <SidebarProGroup className="px-2 py-0">
                 <SidebarProGroupLabel >Platform</SidebarProGroupLabel>
                 <SidebarProMenu>
@@ -2287,7 +2271,6 @@ export const CompactWithLabelsAndClick: Story = {
                     label="Documents"
                     icon={<FileText strokeWidth={2.5} className="w-4 h-4" />}
                     path={["documents"]}
-
                     isHeading
                     isShowLabel
                   >
@@ -2426,7 +2409,7 @@ export const CompactWithLabelsAndClick: Story = {
                 </SidebarProMenu>
               </SidebarProGroup>
             </SidebarProContent>
-            <NavBottom07 />
+            <NavBottom07 isShowLabel={true} />
             <SidebarProFooter >
               <NavUser07 user={dataSidebar07.user} />
             </SidebarProFooter>
