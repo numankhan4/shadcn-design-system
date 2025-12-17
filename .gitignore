@@ -8,11 +8,6 @@ build/
 out/
 storybook-static/
 
-# Environment variables
-.env
-.env.local
-.env.production
-
 # IDE
 .vscode/settings.json
 .idea/
@@ -61,6 +56,8 @@ packages/icons/src/lucide-icon/customLucidIcons/
 packages/shad-icons/src/lucide-icons-data.json
 packages/shad-icons/src/lucide-icons/generated-lucide-icons.tsx
 packages/shad-icons/src/customLucidIcons/
+packages/shad-icons/.tsbuildinfo
+packages/shad-icons/icons
 
 packages/icons/src/metadata.json
 packages/icons/src/categories.json
