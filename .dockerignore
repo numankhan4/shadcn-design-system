@@ -18,10 +18,6 @@ storybook-static
 *.log
 logs
 
-# Environment files
-.env*
-.env.*.local
-
 # IDE and OS files
 .vscode/
 .idea/
