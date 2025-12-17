@@ -1,9 +1,9 @@
 {
   "summary": {
     "ui": 55,
-    "variants": 17,
-    "custom": 7,
-    "totalComponents": 79,
+    "variants": 20,
+    "custom": 5,
+    "totalComponents": 80,
     "hooks": 8
   },
   "components": {
@@ -67,6 +67,9 @@
     "variants": [
       "avatar-pro",
       "calendar-pro",
+      "color-picker-field-pro",
+      "color-picker-pro",
+      "colorPicker-pro",
       "combobox-pro",
       "confetti-pro",
       "copy-button-pro",
@@ -84,8 +87,6 @@
       "tour-pro"
     ],
     "custom": [
-      "color-picker",
-      "confetti",
       "fab",
       "file-tree",
       "inline-edit",
@@ -103,5 +104,5 @@
     "useObjectCookie",
     "useShiki"
   ],
-  "generatedAt": "2025-12-12T10:24:20.093Z"
+  "generatedAt": "2025-12-17T11:50:08.284Z"
 }
