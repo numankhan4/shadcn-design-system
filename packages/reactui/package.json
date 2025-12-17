@@ -15,20 +15,8 @@
       "import": "./dist/src/lib/utils.js",
       "require": "./dist/src/lib/utils.js"
     },
-    "./chart": {
-      "import": "./dist/src/components/ui/chart.js",
-      "require": "./dist/src/components/ui/chart.js"
-    },
-    "./customizer": {
-      "import": "./dist/src/components/customizer/index.js",
-      "require": "./dist/src/components/customizer/index.js"
-    },
     "./components/*": "./dist/src/components/*",
-    "./hooks/*": "./dist/src/hooks/*",
-    "./variants/signature-pro": {
-      "import": "./dist/src/components/variants/signature-pro/index.js",
-      "require": "./dist/src/components/variants/signature-pro/index.js"
-    }
+    "./hooks/*": "./dist/src/hooks/*"
   },
   "files": [
     "dist"
