@@ -11,7 +11,7 @@ import {
 import { StarIcon, TrendingUpIcon, UsersIcon, DollarSignIcon, ActivityIcon } from "@c4/shad-icons"
 import { Button } from "../../../components/ui/Button";
 import { Input } from "../../../components/ui/Input"
-import { Label } from "../../../components/ui/label"
+import { Label } from "../../../components/ui/label";
 
 const meta: Meta<typeof Card> = {
     title: "Components/Basic/Card",
@@ -50,15 +50,15 @@ export const Basic: Story = {
 };
 export const CardWithForm: Story = {
     render: () => (
-        <div className="w-full flex justify-center p-4">
-            <Card className="w-full max-w-sm">
+        <>
+            <Card className="sm:min-w-96">
                 <CardHeader>
                     <CardTitle>Login to your account</CardTitle>
                     <CardDescription>
                         Enter your email below to login to your account
                     </CardDescription>
                     <CardAction>
-                        <Button variant="link" className="p-0 h-auto text-xs">Sign Up</Button>
+                        <Button variant="link" className="p-0 h-auto text-xs text-card-foreground underline">Sign Up</Button>
                     </CardAction>
                 </CardHeader>
                 <CardContent>
@@ -79,7 +79,7 @@ export const CardWithForm: Story = {
                                     <Label htmlFor="password" className="text-sm">Password</Label>
                                     <a
                                         href="#"
-                                        className="ml-auto inline-block text-xs underline-offset-4 hover:underline"
+                                        className="ml-auto inline-block text-xs underline-offset-4 hover:underline text text-muted-foreground"
                                     >
                                         Forgot your password?
                                     </a>
@@ -98,7 +98,7 @@ export const CardWithForm: Story = {
                     </Button>
                 </CardFooter>
             </Card>
-        </div>
+        </>
     ),
     name: "Card with Form",
 };
@@ -167,8 +167,8 @@ export const Product: Story = {
         <div className="w-full p-4 md:p-6 flex justify-center">
             <Card className="w-full max-w-xs sm:w-72">
                 <CardContent className="px-6 py-0">
-                    <div className="aspect-square rounded-md bg-gray-200 mb-6">
-                        <div className="flex items-center justify-center h-full text-muted-foreground text-xs">
+                    <div className="aspect-square rounded-md bg-secondary mb-6">
+                        <div className="flex items-center justify-center h-full text-foreground text-xs">
                             Product Image
                         </div>
                     </div>

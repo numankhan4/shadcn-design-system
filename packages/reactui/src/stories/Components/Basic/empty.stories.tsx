@@ -45,7 +45,7 @@ export const Default: Story = {
     <Empty {...args}>
       <EmptyHeader>
         <EmptyMedia variant="icon">
-          <FolderCode className='text-opacity-neutral-70 '/>
+          <FolderCode className='text-primary-alt '/>
         </EmptyMedia>
         <EmptyTitle>No Projects Yet</EmptyTitle>
         <EmptyDescription>
@@ -85,7 +85,7 @@ export const Outline: Story = {
     <Empty {...args}>
       <EmptyHeader>
         <EmptyMedia variant="icon">
-          <CloudIcon className='text-opacity-neutral-70'/>
+          <CloudIcon className='text-primary-alt'/>
         </EmptyMedia>
         <EmptyTitle>Cloud Storage Empty</EmptyTitle>
         <EmptyDescription>
@@ -114,7 +114,7 @@ export const Background: Story = {
 background: "var(--Gradiants-primary-light, linear-gradient(17deg, var(--card) 11.48%, var(--custom-primary-light-gradient, #F4FAFF) 88.47%))"}}>
       <EmptyHeader>
         <EmptyMedia variant="icon">
-          <BellIcon className='text-opacity-neutral-70'/>
+          <BellIcon className='text-primary-alt'/>
         </EmptyMedia>
         <EmptyTitle>No Notifications</EmptyTitle>
         <EmptyDescription>
