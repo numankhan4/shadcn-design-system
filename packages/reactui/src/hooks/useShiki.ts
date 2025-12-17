@@ -4,14 +4,23 @@
 import { useState, useEffect, useCallback, useRef } from 'react'
 
 // Third-party Imports
-import { codeToHtml, createHighlighter } from 'shiki'
 import type { BundledLanguage, Highlighter } from 'shiki'
 
+// Guard: Check if shiki is available
 let highlighterPromise: Promise<Highlighter> | null = null
+let shikiAvailable = false
 
 // Initialize the highlighter once for the entire application
-const getHighlighter = () => {
+const getHighlighter = async () => {
+  if (!shikiAvailable) {
+    throw new Error(
+      'CodeBlock component requires "shiki" peer dependency. ' +
+      'Install with: pnpm add shiki'
+    )
+  }
+
   if (!highlighterPromise) {
+    const { createHighlighter } = await import('shiki')
     highlighterPromise = createHighlighter({
       themes: ['github-light', 'github-dark'],
       langs: ['html', 'css', 'js', 'ts', 'tsx', 'json']
@@ -23,9 +32,17 @@ const getHighlighter = () => {
 
 // Start loading the highlighter as soon as possible
 if (typeof window !== 'undefined') {
-  getHighlighter().catch(error => {
-    console.error('Failed to initialize Shiki highlighter:', error)
-  })
+  try {
+    require.resolve('shiki')
+    shikiAvailable = true
+    getHighlighter().catch(error => {
+      console.error('Failed to initialize Shiki highlighter:', error)
+      shikiAvailable = false
+    })
+  } catch {
+    console.warn('shiki peer dependency not found. CodeBlock syntax highlighting will be unavailable.')
+    shikiAvailable = false
+  }
 }
 
 export const useShiki = () => {
@@ -76,6 +93,7 @@ export const useShiki = () => {
       }
 
       try {
+        const { codeToHtml } = await import('shiki')
         const highlighted = await codeToHtml(code, {
           lang: lang as BundledLanguage,
           themes: {
