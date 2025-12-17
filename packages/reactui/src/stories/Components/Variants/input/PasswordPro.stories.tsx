@@ -183,9 +183,9 @@ export const FormIntegration: Story = {
             onChange={(e) => setFormData(prev => ({ ...prev, newPassword: e.target.value }))}
             placeholder="Enter new password"
           />
-          <div className="mt-2 space-y-2">
-            <PasswordProStrength value={formData.newPassword} />
-            <PasswordProRequirements value={formData.newPassword} />
+          <div>
+            <PasswordProStrength value={formData.newPassword}/>
+            <PasswordProRequirements value={formData.newPassword} className='mt-5'/>
           </div>
           <FieldDescription>Choose a strong password with at least 12 characters.</FieldDescription>
         </Field>

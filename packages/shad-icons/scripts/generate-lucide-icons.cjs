@@ -118,7 +118,7 @@ export const allLucideIcons = generatedIcons;
 // Export metadata
 export const lucideIconsMetadata = {
   totalIcons: lucideIconsData.metadata.totalIcons,
-  generatedAt: lucideIconsData.metadata.generatedAt,
+  // generatedAt: lucideIconsData.metadata.generatedAt,
   source: lucideIconsData.metadata.source,
   availableIcons: Object.keys(generatedIcons)
 };
@@ -194,7 +194,7 @@ async function processLucideIcons() {
     const output = {
       metadata: {
         totalIcons: iconsData.length,
-        generatedAt: new Date().toISOString(),
+        // generatedAt: new Date().toISOString(),
         source: 'LucideIconsSVG',
         description: 'Lucide Icons SVG path data extracted from SVG files'
       },

@@ -20,6 +20,7 @@
     "test": "node scripts/test-variants.js"
   },
   "dependencies": {
+    "@c4/reactui": "workspace:*",
     "@c4/shad-icons": "workspace:*",
     "color": "^5.0.2",
     "lucide-react": "^0.400.0",
