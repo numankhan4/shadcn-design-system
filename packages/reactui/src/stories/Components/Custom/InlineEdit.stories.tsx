@@ -184,10 +184,10 @@ export const Playground: Story = {
             editButtonLabel={editValue || initialValue}
             className="bg-background"
             editView={({ errorMessage, size, ...fieldProps }) => (
-              <Input {...fieldProps} autoFocus className={cn("w-full rounded-none rounded-t-md rounded-bl-md  focus-visible:ring-offset-0 focus-visible:border-[var(--input)] bg-[var(--custom-background-input-30)]!", getTextSizeClass(size))} />
+              <Input {...fieldProps} autoFocus className={cn("w-full rounded-none rounded-t-md rounded-bl-md h-8 focus-visible:ring-offset-0 focus-visible:border-[var(--input)] bg-[var(--custom-background-input-30)]!", getTextSizeClass(size))} />
             )}
             readView={() => (
-              <div className={cn("px-3 py-2 min-h-9 flex items-center", getTextSizeClass(args.size))}>
+              <div className={cn("px-3 py-1.5 h-8 flex items-center", getTextSizeClass(args.size))}>
                 {editValue || initialValue}
               </div>
             )}
@@ -241,7 +241,7 @@ export const TextField: Story = {
               <Input {...fieldProps} autoFocus className={cn("w-full rounded-none rounded-t-md rounded-bl-md  focus-visible:ring-offset-0 focus-visible:border-[var(--input)] bg-[var(--custom-background-input-30)]!", getTextSizeClass(size))} />
             )}
             readView={() => (
-              <div className="px-3 py-2 min-h-9 flex items-center">
+              <div className="px-3 py-1.5 h-8 flex items-center">
                 {editValue || initialValue}
               </div>
             )}
@@ -280,7 +280,7 @@ export const TextFieldIconMode: Story = {
               <Input {...fieldProps} autoFocus className={cn("w-full rounded-none rounded-t-md rounded-bl-md  focus-visible:ring-offset-0 focus-visible:border-[var(--input)] bg-[var(--custom-background-input-30)]!", getTextSizeClass(size))} />
             )}
             readView={() => (
-              <div className="px-3 py-2 min-h-9 flex items-center">
+              <div className="px-3 py-1.5 h-8 flex items-center">
                 {editValue || initialValue}
               </div>
             )}
@@ -296,7 +296,7 @@ export const TextFieldIconMode: Story = {
 }
 
 /**
- * All available sizes - demonstrates xs, sm, base (default), lg, and xl sizes.
+ * All available sizes - demonstrates xs, sm, base (default), and lg sizes.
  * Each size adjusts font size, spacing, and input height proportionally.
  */
 export const SizesShowcase: Story = {
@@ -306,7 +306,6 @@ export const SizesShowcase: Story = {
       sm: "Small",
       base: "Base (default)",
       lg: "Large",
-      xl: "Extra large",
     })
 
     const updateValue = (size: keyof typeof values, newValue: string) => {
@@ -327,8 +326,10 @@ export const SizesShowcase: Story = {
             label="Extra small field"
             editButtonLabel={values.xs}
             className="bg-background"
+            saveButtonSize="sm"
+            cancelButtonSize="sm"
             editView={({ errorMessage, size, ...fieldProps }) => (
-              <Input {...fieldProps} autoFocus className={cn("w-full rounded-none rounded-t-md rounded-bl-md  focus-visible:ring-offset-0 focus-visible:border-[var(--input)] bg-[var(--custom-background-input-30)]!", getTextSizeClass(size))} />
+              <Input {...fieldProps} autoFocus className={cn("w-full h-6 px-2 py-1 rounded-none rounded-t-md rounded-bl-md focus-visible:ring-offset-0 focus-visible:border-[var(--input)] bg-[var(--custom-background-input-30)]!", getTextSizeClass(size))} />
             )}
             readView={() => (
               <div className="px-2 py-1 min-h-6 flex items-center text-xs">
@@ -350,7 +351,7 @@ export const SizesShowcase: Story = {
             editButtonLabel={values.sm}
             className="bg-background"
             editView={({ errorMessage, size, ...fieldProps }) => (
-              <Input {...fieldProps} autoFocus className={cn("w-full rounded-none rounded-t-md rounded-bl-md  focus-visible:ring-offset-0 focus-visible:border-[var(--input)] bg-[var(--custom-background-input-30)]!", getTextSizeClass(size))} />
+              <Input {...fieldProps} autoFocus className={cn("w-full h-8 px-2.5 py-1.5 rounded-none rounded-t-md rounded-bl-md focus-visible:ring-offset-0 focus-visible:border-[var(--input)] bg-[var(--custom-background-input-30)]!", getTextSizeClass(size))} />
             )}
             readView={() => (
               <div className="px-2.5 py-1 min-h-8 flex items-center text-sm">
@@ -372,10 +373,10 @@ export const SizesShowcase: Story = {
             editButtonLabel={values.base}
             className="bg-background"
             editView={({ errorMessage, size, ...fieldProps }) => (
-              <Input {...fieldProps} autoFocus className={cn("w-full rounded-none rounded-t-md rounded-bl-md  focus-visible:ring-offset-0 focus-visible:border-[var(--input)] bg-[var(--custom-background-input-30)]!", getTextSizeClass(size))} />
+              <Input {...fieldProps} autoFocus className={cn("w-full h-8 px-3 py-1.5 rounded-none rounded-t-md rounded-bl-md focus-visible:ring-offset-0 focus-visible:border-[var(--input)] bg-[var(--custom-background-input-30)]!", getTextSizeClass(size))} />
             )}
             readView={() => (
-              <div className="px-3 py-2 min-h-9 flex items-center text-base">
+              <div className="px-3 py-1.5 min-h-8 flex items-center text-sm">
                 {values.base}
               </div>
             )}
@@ -393,8 +394,10 @@ export const SizesShowcase: Story = {
             label="Large field"
             editButtonLabel={values.lg}
             className="bg-background"
+            saveButtonSize="lg"
+            cancelButtonSize="lg"
             editView={({ errorMessage, size, ...fieldProps }) => (
-              <Input {...fieldProps} autoFocus className={cn("w-full rounded-none rounded-t-md rounded-bl-md  focus-visible:ring-offset-0 focus-visible:border-[var(--input)] bg-[var(--custom-background-input-30)]!", getTextSizeClass(size))} />
+              <Input {...fieldProps} autoFocus className={cn("w-full h-10 px-3.5 py-2.5 rounded-none rounded-t-md rounded-bl-md focus-visible:ring-offset-0 focus-visible:border-[var(--input)] bg-[var(--custom-background-input-30)]!", getTextSizeClass(size))} />
             )}
             readView={() => (
               <div className="px-3.5 py-2 min-h-10 flex items-center text-lg">
@@ -402,28 +405,6 @@ export const SizesShowcase: Story = {
               </div>
             )}
             onConfirm={(value) => updateValue("lg", value)}
-          />
-        </div>
-
-        {/* XL Size */}
-        <div>
-          <label className="text-xl font-medium mb-2 block">Extra Large (xl)</label>
-          <InlineEdit
-            size="xl"
-            value={values.xl}
-            onChange={(val) => updateValue("xl", val)}
-            label="Extra large field"
-            editButtonLabel={values.xl}
-            className="bg-background"
-            editView={({ errorMessage, size, ...fieldProps }) => (
-              <Input {...fieldProps} autoFocus className={cn("w-full rounded-none rounded-t-md rounded-bl-md  focus-visible:ring-offset-0 focus-visible:border-[var(--input)] bg-[var(--custom-background-input-30)]!", getTextSizeClass(size))} />
-            )}
-            readView={() => (
-              <div className="px-4 py-2.5 min-h-12 flex items-center text-xl">
-                {values.xl}
-              </div>
-            )}
-            onConfirm={(value) => updateValue("xl", value)}
           />
         </div>
 
@@ -509,7 +490,7 @@ export const NoActionButtons: Story = {
             <Input {...fieldProps} autoFocus className={cn("w-full  focus-visible:ring-offset-0 focus-visible:border-[var(--input)] bg-[var(--custom-background-input-30)]!", getTextSizeClass(size))} />
           )}
           readView={() => (
-            <div className="px-3 py-2 min-h-9 text-muted-foreground">
+            <div className="px-3 py-1.5 min-h-8 text-muted-foreground">
               {editValue || placeholderLabel}
             </div>
           )}
@@ -640,7 +621,7 @@ export const RequiredField: Story = {
             </div>
           )}
           readView={() => (
-            <div data-testid="read-view" className="px-3 py-2 min-h-9">
+            <div data-testid="read-view" className="px-3 py-1.5 min-h-8">
               {editValue}
             </div>
           )}
@@ -685,7 +666,7 @@ export const CompleteExample: Story = {
               <Input {...fieldProps} autoFocus className={cn("w-full rounded-none rounded-t-md rounded-bl-md  focus-visible:ring-offset-0 focus-visible:border-[var(--input)] bg-[var(--custom-background-input-30)]!", getTextSizeClass(size))} />
             )}
             readView={() => (
-              <div className="px-3 py-2 min-h-9">{formData.teamName}</div>
+              <div className="px-3 py-1.5 min-h-8">{formData.teamName}</div>
             )}
             onConfirm={(value) =>
               setFormData({ ...formData, teamName: value })
@@ -751,7 +732,7 @@ export const CompleteExample: Story = {
               </div>
             )}
             readView={() => (
-              <div className="px-3 py-2 min-h-9">{formData.email}</div>
+              <div className="px-3 py-1.5 min-h-8">{formData.email}</div>
             )}
             onConfirm={(value) => setFormData({ ...formData, email: value })}
             validate={(value) => {
@@ -775,7 +756,7 @@ export const CompleteExample: Story = {
               <Input {...fieldProps} autoFocus className={cn("w-full  focus-visible:ring-offset-0 focus-visible:border-[var(--input)] bg-[var(--custom-background-input-30)]!", getTextSizeClass(size))} />
             )}
             readView={() => (
-              <div className="px-3 py-2 min-h-9">{formData.postcode}</div>
+              <div className="px-3 py-1.5 min-h-8">{formData.postcode}</div>
             )}
             onConfirm={(value) =>
               setFormData({ ...formData, postcode: value })
