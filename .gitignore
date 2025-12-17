@@ -8,11 +8,6 @@ build/
 out/
 storybook-static/
 
-# Environment variables
-.env
-.env.local
-.env.production
-
 # IDE
 .vscode/settings.json
 .idea/
