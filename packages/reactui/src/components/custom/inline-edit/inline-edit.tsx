@@ -13,10 +13,10 @@ const inlineEditVariants = cva(
     variants: {
       size: {
         xs: "text-xs min-h-6 gap-1",
-        sm: "text-sm min-h-8 gap-1.5",
-        base: "text-sm min-h-9 gap-2",
-        lg: "text-base min-h-10 gap-2",
-        xl: "text-lg min-h-12 gap-2.5",
+        sm: "text-sm min-h-8 gap-1",
+        base: "text-sm min-h-9 gap-1",
+        lg: "text-base min-h-10 gap-1.5",
+        xl: "text-lg min-h-12 gap-2",
       },
     },
     defaultVariants: {
@@ -394,7 +394,7 @@ export const InlineEdit = React.forwardRef<HTMLDivElement, InlineEditProps>(
         )
 
     // Tailwind v4 compliant action bar styles
-    const buttonBase = "inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive rounded-md"
+    const buttonBase = "inline-flex items-center justify-center gap-1 whitespace-nowrap text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive rounded-md"
     const actionSizeMap: Record<"sm"|"md"|"lg", string> = {
       sm: "px-3 py-1 text-xs",
       md: "px-4 py-2 text-sm",
@@ -402,7 +402,7 @@ export const InlineEdit = React.forwardRef<HTMLDivElement, InlineEditProps>(
     }
     const cancelClasses = cn(
       buttonBase,
-      "border bg-background shadow-xs hover:bg-accent hover:text-accent-foreground dark:bg-input/30 dark:border-input dark:hover:bg-input/50",
+      "border bg-background shadow-xs hover:bg-accent hover:text-accent-foreground dark:border-input dark:hover:bg-accent",
       actionSizeMap[cancelButtonSize],
       cancelButtonClassName
     )
@@ -415,11 +415,11 @@ export const InlineEdit = React.forwardRef<HTMLDivElement, InlineEditProps>(
 
     const iconButtonBase = cn(
       buttonBase,
-      "size-9 p-0 border bg-background shadow-xs hover:bg-accent hover:text-accent-foreground dark:bg-input/30 dark:border-input dark:hover:bg-input/50"
+      "size-7 p-0 border bg-background shadow-xs hover:bg-accent hover:text-accent-foreground dark:border-input dark:hover:bg-accent"
     )
     const iconSaveClasses = cn(
       buttonBase,
-      "size-9 p-0 bg-primary text-primary-foreground hover:bg-primary/90"
+      "size-7 p-0 bg-primary text-primary-foreground hover:bg-primary/90"
     )
 
     return (
@@ -435,7 +435,7 @@ export const InlineEdit = React.forwardRef<HTMLDivElement, InlineEditProps>(
         {!hideActionButtons && (
         <div
           className={cn(
-            "inline-flex items-center gap-2 border border-muted bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background px-1.5 py-1 shadow-sm -mt-px rounded-bl-sm rounded-br-sm text-right justify-end",
+            "inline-flex items-center gap-1 border border-input !bg-card backdrop-blur supports-[backdrop-filter]:bg-background px-1.5 py-1 shadow-[var(--shadow-default-sm)] -mt-px rounded-bl-sm rounded-br-sm text-right justify-end",
             disabled && "opacity-50"
           )}
         >
@@ -449,7 +449,7 @@ export const InlineEdit = React.forwardRef<HTMLDivElement, InlineEditProps>(
                 aria-disabled={loading}
                 className={iconButtonBase}
               >
-                <X className="size-4" aria-hidden="true" />
+                <X className="size-3.5" aria-hidden="true" />
               </button>
               <button
                 type="button"
@@ -459,7 +459,7 @@ export const InlineEdit = React.forwardRef<HTMLDivElement, InlineEditProps>(
                 aria-disabled={loading}
                 className={iconSaveClasses}
               >
-                <Check className="size-4" aria-hidden="true" />
+                <Check className="size-3.5" aria-hidden="true" />
               </button>
             </>
           ) : (
