@@ -53,7 +53,7 @@ export const allLucideIcons = generatedIcons;
 // Export metadata
 export const lucideIconsMetadata = {
   totalIcons: lucideIconsData.metadata.totalIcons,
-  generatedAt: lucideIconsData.metadata.generatedAt,
+  // generatedAt: lucideIconsData.metadata.generatedAt,
   source: lucideIconsData.metadata.source,
   availableIcons: Object.keys(generatedIcons)
 };
