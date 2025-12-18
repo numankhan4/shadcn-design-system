@@ -556,10 +556,10 @@ div[class*="css-"][class*="khkg"] {
 } */
 
 /* Links */
-[data-theme="dark"] .sbdocs a,
+/* [data-theme="dark"] .sbdocs a,
 [data-theme="dark"] .sbdocs-a {
   color: var(--primary) !important;
-}
+} */
 
 /* Tables */
 [data-theme="dark"] .docblock-argstable,
