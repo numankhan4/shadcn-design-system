@@ -139,7 +139,13 @@
     background-size: contain;
     background-repeat: no-repeat;
     background-position: center;
-    
+
+  }
+
+  [data-nodetype="component"].sidebar-item,
+  [data-nodetype="document"].sidebar-item,
+  [data-nodetype="story"].sidebar-item {
+    margin-bottom: 4px;
   }
 
   /* Dark mode - use filter instead of separate image */
@@ -320,9 +326,29 @@
     --tree-node-background-hover: var(--primary) !important;
     color: var(--primary-foreground) !important;
   }
+   [data-nodetype="root"] button{
+    font-weight: 500 !important;
+   }
+  [data-nodetype="root"] button:hover{
+    background-color: transparent !important;
+    --tree-node-background-hover: transparent !important;
+    color: var(--sidebar-foreground) !important;
+  }
 
-  nav #storybook-explorer-menu #storybook-explorer-tree .sidebar-item{
+  nav #storybook-explorer-menu #storybook-explorer-tree .sidebar-item {
     min-height: auto !important;
+  }
+
+  nav #storybook-explorer-menu #storybook-explorer-tree [data-selected="true"].sidebar-item {
+    background-color: var(--primary) !important;
+  }
+
+  nav #storybook-explorer-menu #storybook-explorer-tree [data-selected="true"].sidebar-item a {
+    color: var(--primary-foreground) !important;
+  }
+
+  nav #storybook-explorer-menu #storybook-explorer-tree [data-selected="true"].sidebar-item a>div:first-child::after {
+    filter: brightness(0) invert(1);
   }
 
   [data-theme="dark"] [role="navigation"] button:hover *,
