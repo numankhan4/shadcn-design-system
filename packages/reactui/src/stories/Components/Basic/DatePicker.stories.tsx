@@ -42,7 +42,7 @@ export const Basic: Story = {
 						variant="outline"
 						data-empty={!date}
 						className={cn(
-							"w-full sm:w-[280px] justify-start text-left font-normal",
+							"w-full sm:w-[280px] justify-start text-left font-normal hover:bg-accent-alt",
 							!date && "text-muted-foreground"
 						)}
 					>
@@ -90,7 +90,7 @@ export function DatePickerDemo() {
           variant="outline"
           data-empty={!date}
           className={cn(
-            "w-full sm:w-[280px] justify-start text-left font-normal",
+            "w-full sm:w-[280px] justify-start text-left font-normal hover:bg-accent-alt",
             !date && "text-muted-foreground"
           )}
         >
@@ -123,7 +123,7 @@ export const WithIcon: Story = {
 				<PopoverTrigger asChild>
 					<Button
 						variant="outline"
-						className="w-full sm:w-[280px] justify-start text-left font-normal"
+						className="w-full sm:w-[280px] justify-start text-left font-normal hover:bg-accent-alt"
 					>
 						<CalendarIcon />
 						{date ? format(date, "PPP") : <span className="text-muted-foreground">Pick a date</span>}
@@ -166,7 +166,7 @@ export function DatePickerWithIcon() {
       <PopoverTrigger asChild>
         <Button
           variant="outline"
-          className="w-full sm:w-[280px] justify-start text-left font-normal"
+          className="w-full sm:w-[280px] justify-start text-left font-normal hover:bg-accent-alt"
         >
           <CalendarIcon className="mr-2 h-4 w-4" />
           {date ? format(date, "PPP") : <span className="text-muted-foreground">Pick a date</span>}
@@ -203,7 +203,7 @@ export const DateOfBirth: Story = {
 						<Button
 							variant="outline"
 							id="date"
-							className="w-full sm:w-48 justify-between font-normal"
+							className="w-full sm:w-48 justify-between font-normal hover:bg-accent-alt"
 						>
 							{date ? date.toLocaleDateString() : "Select date"}
 							<ChevronDown />
@@ -257,7 +257,7 @@ export function DateOfBirthPicker() {
           <Button
             variant="outline"
             id="date"
-            className="w-full sm:w-48 justify-between font-normal"
+            className="w-full sm:w-48 justify-between font-normal hover:bg-accent-alt"
           >
             {date ? date.toLocaleDateString() : "Select date"}
             <ChevronDown />
@@ -336,7 +336,7 @@ export const PickerWithInput: Story = {
 							<Button
 								id="date-picker"
 								variant="ghost"
-								className="absolute top-1/2 right-2 size-6 -translate-y-1/2"
+								className="absolute top-1/2 right-2 size-6 -translate-y-1/2 hover:bg-accent-alt"
 							>
 								<CalendarIcon className="size-3.5" />
 								<span className="sr-only">Select date</span>
@@ -489,7 +489,7 @@ export const DateAndTime: Story = {
 							<Button
 								variant="outline"
 								id="date-picker"
-								className="w-full sm:w-48 justify-between font-normal"
+								className="w-full sm:w-48 justify-between font-normal hover:bg-accent-alt"
 							>
 								{date ? date.toLocaleDateString() : "Select date"}
 								<ChevronDown />
@@ -558,7 +558,7 @@ export function DateAndTimePicker() {
             <Button
               variant="outline"
               id="date-picker"
-              className="w-full sm:w-48 justify-between font-normal"
+              className="w-full sm:w-48 justify-between font-normal hover:bg-accent-alt"
             >
               {date ? date.toLocaleDateString() : "Select date"}
               <ChevronDown />
@@ -614,7 +614,7 @@ export const WithinInput: Story = {
 					<PopoverTrigger asChild>
 						<Button
 							variant="ghost"
-							className="absolute top-1/2 right-2 size-6 -translate-y-1/2 p-0"
+							className="absolute top-1/2 right-2 size-6 -translate-y-1/2 p-0 hover:bg-accent-alt"
 						>
 							<CalendarIcon className="size-4" />
 							<span className="sr-only">Pick a date</span>
@@ -712,7 +712,7 @@ export const RangePicker: Story = {
 					<Button
 						variant="outline"
 						className={cn(
-							"w-full sm:w-[300px] justify-start text-left font-normal",
+							"w-full sm:w-[300px] justify-start text-left font-normal hover:bg-accent-alt",
 							!date.from && "text-muted-foreground"
 						)}
 					>
@@ -777,7 +777,7 @@ export function DateRangePicker() {
         <Button
           variant="outline"
           className={cn(
-            "w-full sm:w-[300px] justify-start text-left font-normal",
+            "w-full sm:w-[300px] justify-start text-left font-normal hover:bg-accent-alt",
             !date.from && "text-muted-foreground"
           )}
         >
@@ -1088,7 +1088,7 @@ export const DisabledDates: Story = {
 					<Button
 						variant="outline"
 						className={cn(
-							"w-full sm:w-[280px] justify-start text-left font-normal",
+							"w-full sm:w-[280px] justify-start text-left font-normal hover:bg-accent-alt",
 							!date && "text-muted-foreground"
 						)}
 					>
@@ -1138,7 +1138,7 @@ export function DisabledDatesPicker() {
         <Button
           variant="outline"
           className={cn(
-            "w-full sm:w-[280px] justify-start text-left font-normal",
+            "w-full sm:w-[280px] justify-start text-left font-normal hover:bg-accent-alt",
             !date && "text-muted-foreground"
           )}
         >
@@ -1175,7 +1175,7 @@ export const WithDefaultMonth: Story = {
 					<Button
 						variant="outline"
 						className={cn(
-							"w-full sm:w-[280px] justify-start text-left font-normal",
+							"w-full sm:w-[280px] justify-start text-left font-normal hover:bg-accent-alt",
 							!date && "text-muted-foreground"
 						)}
 					>
@@ -1223,7 +1223,7 @@ export function DatePickerWithDefaultMonth() {
         <Button
           variant="outline"
           className={cn(
-            "w-full sm:w-[280px] justify-start text-left font-normal",
+            "w-full sm:w-[280px] justify-start text-left font-normal hover:bg-accent-alt",
             !date && "text-muted-foreground"
           )}
         >
@@ -1311,7 +1311,7 @@ export const MultiMonth: Story = {
 					<Button
 						variant="outline"
 						className={cn(
-							"w-full sm:w-[280px] justify-start text-left font-normal",
+							"w-full sm:w-[280px] justify-start text-left font-normal hover:bg-accent-alt",
 							!date && "text-muted-foreground"
 						)}
 					>
@@ -1359,7 +1359,7 @@ export function MultiMonthDatePicker() {
         <Button
           variant="outline"
           className={cn(
-            "w-[280px] justify-start text-left font-normal",
+            "w-[280px] justify-start text-left font-normal hover:bg-accent-alt",
             !date && "text-muted-foreground"
           )}
         >
@@ -1393,7 +1393,7 @@ export const TimePicker: Story = {
 				<PopoverTrigger asChild>
 					<Button
 						variant="outline"
-						className="w-[180px] justify-between text-left font-normal"
+						className="w-[180px] justify-between text-left font-normal hover:bg-accent-alt"
 					>
 						<span>{time}</span>
 						<Clock />
@@ -1441,7 +1441,7 @@ export function TimePicker() {
       <PopoverTrigger asChild>
         <Button
           variant="outline"
-          className="w-[180px] justify-between text-left font-normal"
+          className="w-[180px] justify-between text-left font-normal hover:bg-accent-alt"
         >
           <span>{time}</span>
           <Clock />
@@ -1506,7 +1506,7 @@ export const Sizes: Story = {
 										variant="outline"
 										data-empty={!xsDate}
 										className={cn(
-											"w-full justify-start text-left font-normal h-7 px-2 text-xs rounded-sm",
+											"w-full justify-start text-left font-normal h-7 px-2 text-xs rounded-sm hover:bg-accent-alt",
 											!xsDate && "text-muted-foreground"
 										)}
 									>
@@ -1536,7 +1536,7 @@ export const Sizes: Story = {
 										variant="outline"
 										data-empty={!smDate}
 										className={cn(
-											"w-full justify-start text-left font-normal h-8 px-2.5 text-xs rounded-sm",
+											"w-full justify-start text-left font-normal h-8 px-2.5 text-xs rounded-sm hover:bg-accent-alt",
 											!smDate && "text-muted-foreground"
 										)}
 									>
@@ -1566,7 +1566,7 @@ export const Sizes: Story = {
 										variant="outline"
 										data-empty={!mdDate}
 										className={cn(
-											"w-full justify-start text-left font-normal h-9 px-3 text-sm rounded-md",
+											"w-full justify-start text-left font-normal h-9 px-3 text-sm rounded-md hover:bg-accent-alt",
 											!mdDate && "text-muted-foreground"
 										)}
 									>
@@ -1596,7 +1596,7 @@ export const Sizes: Story = {
 										variant="outline"
 										data-empty={!lgDate}
 										className={cn(
-											"w-full justify-start text-left font-normal h-10 px-3.5 text-sm rounded-lg",
+											"w-full justify-start text-left font-normal h-10 px-3.5 text-sm rounded-lg hover:bg-accent-alt",
 											!lgDate && "text-muted-foreground"
 										)}
 									>
@@ -1630,7 +1630,7 @@ export const Sizes: Story = {
 								<PopoverTrigger asChild>
 									<Button
 										variant="outline"
-										className="w-full justify-between text-left font-normal h-7 px-2 text-xs rounded-sm"
+										className="w-full justify-between text-left font-normal h-7 px-2 text-xs rounded-sm hover:bg-accent-alt"
 									>
 										<span>{xsTime}</span>
 										<Clock className="size-3" />
@@ -1661,7 +1661,7 @@ export const Sizes: Story = {
 								<PopoverTrigger asChild>
 									<Button
 										variant="outline"
-										className="w-full justify-between text-left font-normal h-8 px-2.5 text-xs rounded-sm"
+										className="w-full justify-between text-left font-normal h-8 px-2.5 text-xs rounded-sm hover:bg-accent-alt"
 									>
 										<span>{smTime}</span>
 										<Clock className="size-3.5" />
@@ -1692,7 +1692,7 @@ export const Sizes: Story = {
 								<PopoverTrigger asChild>
 									<Button
 										variant="outline"
-										className="w-full justify-between text-left font-normal h-9 px-3 text-sm rounded-md"
+										className="w-full justify-between text-left font-normal h-9 px-3 text-sm rounded-md hover:bg-accent-alt"
 									>
 										<span>{mdTime}</span>
 										<Clock className="size-4" />
@@ -1723,7 +1723,7 @@ export const Sizes: Story = {
 								<PopoverTrigger asChild>
 									<Button
 										variant="outline"
-										className="w-full justify-between text-left font-normal h-10 px-3.5 text-sm rounded-lg"
+										className="w-full justify-between text-left font-normal h-10 px-3.5 text-sm rounded-lg hover:bg-accent-alt"
 									>
 										<span>{lgTime}</span>
 										<Clock className="size-4" />
@@ -1853,7 +1853,7 @@ export const NaturalLanguagePicker: Story = {
 							<Button
 								id="date-picker"
 								variant="ghost"
-								className="absolute top-1/2 right-2 size-6 -translate-y-1/2"
+								className="absolute top-1/2 right-2 size-6 -translate-y-1/2 hover:bg-accent-alt"
 							>
 								<CalendarIcon className="size-3.5" />
 								<span className="sr-only">Select date</span>
