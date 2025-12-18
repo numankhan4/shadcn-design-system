@@ -1048,7 +1048,7 @@ export const SidebarProHeaderSearch = ({
         </button>
         {
           isShowSearchText &&
-          <p className={cn("text-xs font-medium truncate text-center w-full leading-tight ")}>Search</p>
+          <p className={cn("text-xs font-medium truncate text-center w-full leading-tight mt-1")}>Search</p>
         }
       </div>
     );
