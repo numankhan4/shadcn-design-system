@@ -806,7 +806,7 @@ export const SidebarProMenuItem = ({
               className={cn(
                 "gap-2 h-7 px-2 py-1",
                 hovered && !active && "bg-sidebar-accent/50",
-                effectiveLayout === "compact" && "flex-col justify-center items-center h-auto p-4",
+                effectiveLayout === "compact" && "flex-col justify-center items-center h-auto p-2.5",
                 active && "bg-sidebar-accent font-medium",
                 isShowLabel && !temporarilyExpanded && "px-0"
               )}
@@ -851,7 +851,7 @@ export const SidebarProMenuItem = ({
           className={cn(
             "gap-2 h-7 px-2 py-1",
             hovered && !active && "bg-sidebar-accent/50",
-            effectiveLayout === "compact" && "flex-col justify-center items-center h-auto p-4",
+            effectiveLayout === "compact" && "flex-col justify-center items-center h-auto p-2.5",
             active && "bg-sidebar-accent font-medium",
             childrenMatch && searchQuery && !itemMatches && "bg-primary/10 border-l-2 border-primary",
             isShowLabel && !temporarilyExpanded && "px-0"
@@ -1033,12 +1033,12 @@ export const SidebarProHeaderSearch = ({
   };
   if (effectiveLayout === "compact") {
     return (
-      <div className="hover:bg-sidebar-accent rounded-md p-2 ">
+      <div className="hover:bg-sidebar-accent rounded-md p-2.5 ">
         <button
           onClick={handleSearchIconClick}
           onMouseEnter={handleSearchIconMouseEnter}
           className={cn(
-            "w-full  mt-0  flex items-center justify-center transition-colors",
+            "w-full mt-0 flex items-center justify-center transition-colors",
             // !temporarilyExpanded && "mt-2",
             className
           )}
@@ -1048,7 +1048,7 @@ export const SidebarProHeaderSearch = ({
         </button>
         {
           isShowSearchText &&
-          <p className={cn("text-xs font-medium truncate text-center w-full leading-tight mt-0.5")}>Search</p>
+          <p className={cn("text-xs font-medium truncate text-center w-full leading-tight ")}>Search</p>
         }
       </div>
     );

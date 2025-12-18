@@ -493,7 +493,7 @@ function NavUser07({
             <SidebarMenuButton
               size="lg"
               className={cn("data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground justify-center px-2 py-1",
-                effectiveLayout === "compact" && "p-4"
+                effectiveLayout === "compact" && "p-2.5"
               )}
             >
               <Avatar className="h-8 w-8 rounded-lg">
