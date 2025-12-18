@@ -154,10 +154,10 @@ Write-Host ""
 Write-Host "⏳ Testing application endpoints..." -ForegroundColor Yellow
 
 $endpoints = @(
-    @{Name="C4 Tokens"; URL="http://localhost:3001"},
-    @{Name="C4 Icons"; URL="http://localhost:3002"},
+    @{Name="C4 Tokens"; URL="http://localhost:3002"},
+    @{Name="C4 Icons"; URL="http://localhost:5502"},
     @{Name="C4 React UI"; URL="http://localhost:6006"},
-    @{Name="C4 Demo"; URL="http://localhost:3000"}
+    @{Name="C4 Demo"; URL="http://localhost:3500"}
 )
 
 foreach ($endpoint in $endpoints) {

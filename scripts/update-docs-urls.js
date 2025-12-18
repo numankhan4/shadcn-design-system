@@ -27,7 +27,7 @@ const filesToUpdate = [
         replace: () => `Storybook: ${getStorybookUrl()}/`
       },
       {
-        search: /Demo app: http:\/\/localhost:3000\//g, 
+        search: /Demo app: http:\/\/localhost:3500\//g, 
         replace: () => `Demo app: ${getDemoUrl()}/`
       },
       {
