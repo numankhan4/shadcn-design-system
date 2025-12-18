@@ -294,7 +294,7 @@ function VersionSwitcher1({
   };
 
   return (
-    <SidebarProMenu className={cn("py-5", temporarilyExpanded && "py-2")}>
+    <SidebarProMenu className={cn("py-4", temporarilyExpanded && "py-3.5")}>
       <SidebarMenuItem>
         <div className="flex items-center justify-between w-full">
           <div className=" space-y-3 w-full">
@@ -307,21 +307,21 @@ function VersionSwitcher1({
                   </div>
                   {temporarilyExpanded &&
                     <div className="flex-1 min-w-0">
-                      <h2 className="text-sm font-semibold text-foreground truncate">i2c Inc</h2>
-                      <p className="text-xs text-muted-foreground truncate">Enterprise</p>
+                      <h2 className="text-sm font-semibold text-sidebar-foreground  truncate">i2c Inc</h2>
+                      <p className="text-xs text-sidebar-foreground truncate">Enterprise</p>
                     </div>
                   }
                 </div>
               </div>
             </div>
           </div>
-          <div className={cn("flex items-center justify-end items-center gap-3 w-full", !temporarilyExpanded && "w-0")}>
+          <div className={cn("flex items-center justify-end items-center gap-1.5 w-full", !temporarilyExpanded && "w-0")}>
             {
               temporarilyExpanded &&
               <DropdownMenu onOpenChange={handleOpenChange}>
                 <DropdownMenuTrigger className="p-0 m-0 w-fit" asChild>
                   <SidebarMenuButton
-                    size="lg"
+                    size="sm"
                     className="hover:bg-transparent "
                   >
                     <ChevronsUpDown strokeWidth={2.5} className="mx-auto w-4 h-4" />
@@ -342,7 +342,7 @@ function VersionSwitcher1({
             }
             {
               temporarilyExpanded &&
-              <SidebarProPinButton className="p-0 m-0  hover:bg-transparent active:bg-transparent" />
+              <SidebarProPinButton className="px-1.5 m-0 h-7" />
             }
           </div>
         </div>
@@ -372,7 +372,7 @@ function VersionSwitcher({
   };
 
   return (
-    <SidebarProMenu className={cn("py-5", (layout === "expanded" || temporarilyExpanded) && "py-2")}>
+    <SidebarProMenu className={cn("py-4", (layout === "expanded" || temporarilyExpanded) && "py-3.5")}>
       <SidebarMenuItem>
         <div className="flex items-center justify-between w-full">
           <div className=" space-y-3 w-full">
@@ -385,21 +385,21 @@ function VersionSwitcher({
                   </div>
                   {(layout === "expanded" || temporarilyExpanded) &&
                     <div className="flex-1 min-w-0">
-                      <h2 className="text-sm font-semibold text-foreground truncate">i2c Inc</h2>
-                      <p className="text-xs text-muted-foreground truncate">Enterprise</p>
+                      <h2 className="text-sm font-semibold text-sidebar-foreground  truncate">i2c Inc</h2>
+                      <p className="text-xs text-sidebar-foreground truncate">Enterprise</p>
                     </div>
                   }
                 </div>
               </div>
             </div>
           </div>
-          <div className={cn("flex items-center justify-end items-center gap-3 w-full", (layout !== "expanded" && !temporarilyExpanded) && "w-0")}>
+          <div className={cn("flex items-center justify-end items-center gap-1.5 w-full", (layout !== "expanded" && !temporarilyExpanded) && "w-0")}>
             {
               (layout === "expanded" || temporarilyExpanded) &&
               <DropdownMenu>
                 <DropdownMenuTrigger className="p-0 m-0 w-fit" asChild>
                   <SidebarMenuButton
-                    size="lg"
+                    size="sm"
                     className="hover:bg-transparent "
                   >
                     <ChevronsUpDown strokeWidth={2.5} className="mx-auto w-4 h-4" />
@@ -420,7 +420,7 @@ function VersionSwitcher({
             }
             {
               (layout === "expanded" || temporarilyExpanded) &&
-              <SidebarProPinButton className="p-0 m-0  hover:bg-transparent active:bg-transparent" />
+              <SidebarProPinButton className="px-1.5 m-0  h-7" />
             }
           </div>
         </div>
@@ -487,12 +487,14 @@ function NavUser07({
 
   return (
     <SidebarProMenu>
-      <SidebarMenuItem>
+      <SidebarMenuItem >
         <DropdownMenu onOpenChange={handleOpenChange}>
           <DropdownMenuTrigger asChild>
             <SidebarMenuButton
               size="lg"
-              className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground justify-center"
+              className={cn("data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground justify-center px-2 py-1",
+                effectiveLayout === "compact" && "p-4"
+              )}
             >
               <Avatar className="h-8 w-8 rounded-lg">
                 <AvatarImage src={user.avatar} alt={user.name} />
@@ -1206,14 +1208,14 @@ export const PinnedExpandedSidebar: Story = {
           logoSubtitle="Enterprise"
         >
           <SidebarProColumn level={0}>
-            <SidebarProHeader className="p-2 gap-0">
+            <SidebarProHeader className="p-4 gap-0">
               <VersionSwitcher layout={layout} versions={data.versions} defaultVersion={selectedVersion} />
               <SidebarProHeaderSearch isShowSearchText placeholder="Search here" />
             </SidebarProHeader>
             <SidebarProContent className="border-t-0">
               <SidebarProGroup className="px-2 py-0">
                 <SidebarProGroupLabel >Platform</SidebarProGroupLabel>
-                <SidebarProMenu>
+                <SidebarProMenu className="gap-2">
                   {/* Home */}
                   <SidebarProMenuItem
                     id="home"
@@ -1408,14 +1410,14 @@ export const PinnedExpandedWithHeadings: Story = {
           logoSubtitle="Enterprise"
         >
           <SidebarProColumn level={0}>
-            <SidebarProHeader className="p-2 gap-0">
+            <SidebarProHeader className="p-4 gap-0">
               <VersionSwitcher layout={layout} versions={data.versions} defaultVersion={selectedVersion} />
               <SidebarProHeaderSearch isShowSearchText placeholder="Search here" />
             </SidebarProHeader>
             <SidebarProContent className="border-t-0">
               <SidebarProGroup className="px-2 py-0">
                 <SidebarProGroupLabel >Platform</SidebarProGroupLabel>
-                <SidebarProMenu>
+                <SidebarProMenu className="gap-2">
                   {/* Home */}
                   <SidebarProMenuItem
                     id="home"
@@ -1620,14 +1622,14 @@ export const CompactWithHoverMode: Story = {
           logoSubtitle="Enterprise"
         >
           <SidebarProColumn level={0}>
-            <SidebarProHeader className="px-2 py-5  gap-0">
+            <SidebarProHeader className="px-2 py-4  gap-0">
               <VersionSwitcher1 layout={layout} versions={data.versions} defaultVersion={selectedVersion} />
-              <SidebarProHeaderSearch className="mt-2" placeholder="Search here" />
+              <SidebarProHeaderSearch placeholder="Search here" />
             </SidebarProHeader>
             <SidebarProContent className="border-t-0">
               <SidebarProGroup className="px-2 py-0">
                 <SidebarProGroupLabel >Platform</SidebarProGroupLabel>
-                <SidebarProMenu>
+                <SidebarProMenu className="gap-2">
                   {/* Home */}
                   <SidebarProMenuItem
                     id="home"
@@ -1831,12 +1833,12 @@ export const CompactWithClickMode: Story = {
           <SidebarProColumn level={0}>
             <SidebarProHeader className="pb-0 gap-0">
               <VersionSwitcher1 layout={layout} versions={data.versions} defaultVersion={selectedVersion} />
-              <SidebarProHeaderSearch className="mt-2 mb-4" placeholder="Search here" />
+              <SidebarProHeaderSearch className=" mb-2" placeholder="Search here" />
             </SidebarProHeader>
             <SidebarProContent className="border-t-0 mt-1">
               <SidebarProGroup className="px-2 py-0">
                 <SidebarProGroupLabel >Platform</SidebarProGroupLabel>
-                <SidebarProMenu>
+                <SidebarProMenu className="gap-2">
                   {/* Home */}
                   <SidebarProMenuItem
                     id="home"
@@ -2040,12 +2042,12 @@ export const CompactWithLabelsAndHover: Story = {
           <SidebarProColumn level={0}>
             <SidebarProHeader className="pb-0 gap-0">
               <VersionSwitcher1 layout={layout} versions={data.versions} defaultVersion={selectedVersion} />
-              <SidebarProHeaderSearch className="mt-2 mb-4" placeholder="Search here" />
+              <SidebarProHeaderSearch className=" mb-4" placeholder="Search here" />
             </SidebarProHeader>
             <SidebarProContent className="border-t-0 mt-1">
               <SidebarProGroup className="px-2 py-0">
                 <SidebarProGroupLabel >Platform</SidebarProGroupLabel>
-                <SidebarProMenu>
+                <SidebarProMenu className="gap-2">
                   {/* Home */}
                   <SidebarProMenuItem
                     id="home"
@@ -2222,7 +2224,7 @@ export const CompactWithLabelsAndClick: Story = {
       </SidebarProvider>
     ),
   ],
-   render: () => {
+  render: () => {
     const [selectedVersion, setSelectedVersion] = useState(data.versions[0])
     const { toggleSidebar, state } = useSidebar()
     const [selectedItem, setSelectedItem] = useState<SidebarProMenuItemData | null>(null);
@@ -2249,12 +2251,12 @@ export const CompactWithLabelsAndClick: Story = {
           <SidebarProColumn level={0}>
             <SidebarProHeader className="pb-0 gap-0">
               <VersionSwitcher1 layout={layout} versions={data.versions} defaultVersion={selectedVersion} />
-              <SidebarProHeaderSearch isShowSearchText className="mt-2 mb-4" placeholder="Search here" />
+              <SidebarProHeaderSearch isShowSearchText className="mb-2" placeholder="Search here" />
             </SidebarProHeader>
             <SidebarProContent className="border-t-0 mt-1">
               <SidebarProGroup className="px-2 py-0">
                 <SidebarProGroupLabel >Platform</SidebarProGroupLabel>
-                <SidebarProMenu>
+                <SidebarProMenu className="gap-2">
                   {/* Home */}
                   <SidebarProMenuItem
                     id="home"
