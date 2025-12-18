@@ -154,11 +154,11 @@ export const WithCloseButton: Story = {
         <DrawerTrigger asChild>
           <Button variant="outline">Open Drawer</Button>
         </DrawerTrigger>
-        <DrawerContent className="!rounded-t-none mb-6 overflow-y-auto">
+        <DrawerContent className="!rounded-t-none mb-6">
           <button
             type="button"
             onClick={() => setOpen(false)}
-            className="ring-offset-background focus:ring-ring absolute top-4 right-4 rounded-xs opacity-70 transition-opacity hover:opacity-100 focus:ring-2 focus:ring-offset-2 focus:outline-hidden disabled:pointer-events-none text-card-foreground"
+            className="ring-offset-background focus:ring-ring absolute top-4 right-4 rounded-xs opacity-70 transition-opacity hover:opacity-100 focus:ring-2 focus:ring-offset-2 focus:outline-hidden disabled:pointer-events-none text-card-foreground [&_svg]:text-card-foreground"
           >
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
               <path d="M17 7L7 17M7 7L17 17" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"></path>
@@ -268,7 +268,7 @@ export const FromLeft: Story = {
         <DrawerTrigger asChild>
           <Button variant="outline">Open Drawer from Left</Button>
         </DrawerTrigger>
-        <DrawerContent className="mb-0 !w-[812px] overflow-y-auto">
+        <DrawerContent className="mb-0 !w-[812px] overflow-y-auto max-w-full overflow-x-hidden md:overflow-x-auto">
           <button
             type="button"
             onClick={() => setOpen(false)}
@@ -304,7 +304,7 @@ export const FromLeft: Story = {
 
             <div className="flex flex-col gap-2 mt-auto">
               <Button className="!rounded-[10px] mt-5" onClick={() => setOpen(false)}>Save Changes</Button>
-              <Button variant="outline" className="!rounded-[10px] !border-input text-primary" onClick={() => setOpen(false)}>Cancel</Button>
+              <Button variant="outline" className="!rounded-[10px] !border-input text-primary mb-5" onClick={() => setOpen(false)}>Cancel</Button>
             </div>
           </div>
         </DrawerContent>
@@ -325,7 +325,7 @@ export const FromRight: Story = {
         <DrawerTrigger asChild>
           <Button variant="outline">Open Drawer from Right</Button>
         </DrawerTrigger>
-        <DrawerContent className="mb-0 !w-[812px] overflow-y-auto">
+        <DrawerContent className="mb-0 !w-[812px] overflow-y-auto max-w-full overflow-x-hidden md:overflow-x-auto">
           <button
             type="button"
             onClick={() => setOpen(false)}
@@ -361,7 +361,7 @@ export const FromRight: Story = {
 
             <div className="flex flex-col gap-2 mt-auto">
               <Button className="!rounded-[10px] mt-5" onClick={() => setOpen(false)}>Save Changes</Button>
-              <Button variant="outline" className="!rounded-[10px] !border-input text-primary" onClick={() => setOpen(false)}>Cancel</Button>
+              <Button variant="outline" className="!rounded-[10px] !border-input text-primary mb-5" onClick={() => setOpen(false)}>Cancel</Button>
             </div>
           </div>
         </DrawerContent>
