@@ -1214,118 +1214,328 @@ export const AvatarGroupPopularityIndicator: Story = {
 
 // Show error state
 export const WithError: Story = {
-    args: {
-        src: '',
-        fallback: 'ER',
-        label: 'Error User',
-        description: 'user@example.com',
-        error: 'Failed to load profile',
-        size: 'md',
-    },
-    parameters: {
-        docs: {
-            source: {
-                code: `<AvatarPro
-  src=""
-  fallback="ER"
-  label="Error User"
-  description="user@example.com"
-  error="Failed to load profile"
-  size="md"
-/>`,
-            },
-            description: {
-                story: 'Demonstrates error display capability with proper validation states.'
-            }
-        }
-    }
-};
-
-// Different sizes
-export const SizeVariants: Story = {
     render: () => (
-        <div className="space-y-6">
+        <div className="space-y-12 p-6">
+            {/* Introduction */}
             <div>
-                <h3 className="text-lg font-semibold mb-4">Horizontal Sizes</h3>
-                <div className="flex flex-col gap-4">
-                    <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png" fallback="XS"
-                               label="Extra Small"
-                               description="Compact" size="xs" position="right"/>
-                    <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png" fallback="SM"
-                               label="Small" description="Minimal"
-                               size="sm" position="right"/>
-                    <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png" fallback="MD"
-                               label="Medium" description="Default"
-                               size="md" position="right"/>
-                    <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png" fallback="LG"
-                               label="Large" description="Prominent"
-                               size="lg" position="right"/>
-                    <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png" fallback="XL"
-                               label="Extra Large"
-                               description="Featured" size="xl" position="right"/>
-                    <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png" fallback="2X"
-                               label="2X Large" description="Hero"
-                               size="2xl" position="right"/>
+                <h2 className="font-bold text-2xl mb-2">Error States</h2>
+                <p className="text-muted-foreground">
+                    The <code className="bg-muted px-2 py-1 rounded text-sm">error</code> prop enables error state handling. 
+                    When an error occurs (e.g., image load failure, data validation), display contextual error messages to inform users about the issue.
+                </p>
+            </div>
+
+            {/* Basic Error Example */}
+            <div>
+                <h3 className="font-bold text-xl mb-2">Basic Error State</h3>
+                <p className="text-sm text-muted-foreground mb-6">Display error message when profile data fails to load</p>
+                <div className="border rounded-lg p-6 bg-muted/30">
+                    <AvatarPro
+                        src=""
+                        fallback="ER"
+                        label="Error User"
+                        description="user@example.com"
+                        error="Failed to load profile"
+                        size="md"
+                        position="right"
+                    />
                 </div>
             </div>
-        </div>
-    ),
-    parameters: {
-        docs: {
-            source: {
-                code: `<AvatarPro src="..." fallback="XS" label="Extra Small" size="xs" position="right" />
-<AvatarPro src="..." fallback="SM" label="Small" size="sm" position="right" />
-<AvatarPro src="..." fallback="MD" label="Medium" size="md" position="right" />
-<AvatarPro src="..." fallback="LG" label="Large" size="lg" position="right" />
-<AvatarPro src="..." fallback="XL" label="Extra Large" size="xl" position="right" />
-<AvatarPro src="..." fallback="2X" label="2X Large" size="2xl" position="right" />`,
-            },
-            description: {
-                story: 'All available sizes with consistent label and description sizing.'
-            }
-        }
-    }
-};
 
-// Variant styles
-export const VariantStyles: Story = {
-    render: () => (
-        <div className="grid grid-cols-3 gap-8 p-4">
-            <div className="space-y-4">
-                <h3 className="font-semibold text-lg">Circle</h3>
-                <AvatarPro
-                    src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png"
-                    fallback="CIR"
-                    label="Circle Style"
-                    description="Fully rounded"
-                    size="lg"
-                    shape="circle"
-                    position="right"
-                />
+            {/* Different Error Messages */}
+            <div>
+                <h3 className="font-bold text-xl mb-2">Error Message Variations</h3>
+                <p className="text-sm text-muted-foreground mb-6">Different error scenarios with contextual messaging</p>
+                <div className="space-y-4 border rounded-lg p-6 bg-muted/30">
+                    {/* Image Load Error */}
+                    <div className="pb-4 border-b">
+                        <p className="text-xs font-semibold text-muted-foreground mb-3 uppercase tracking-wide">Image Load Error</p>
+                        <AvatarPro
+                            src="https://invalid-domain.com/avatar.jpg"
+                            fallback="IL"
+                            label="John Doe"
+                            description="john@example.com"
+                            error="Image failed to load"
+                            size="lg"
+                            position="right"
+                        />
+                    </div>
+
+                    {/* Network Error */}
+                    <div className="pb-4 border-b">
+                        <p className="text-xs font-semibold text-muted-foreground mb-3 uppercase tracking-wide">Network Error</p>
+                        <AvatarPro
+                            src=""
+                            fallback="NE"
+                            label="Jane Smith"
+                            description="jane@example.com"
+                            error="Network connection failed"
+                            size="lg"
+                            position="right"
+                        />
+                    </div>
+
+                    {/* Permission Error */}
+                    <div className="pb-4 border-b">
+                        <p className="text-xs font-semibold text-muted-foreground mb-3 uppercase tracking-wide">Permission Error</p>
+                        <AvatarPro
+                            src=""
+                            fallback="PE"
+                            label="Bob Johnson"
+                            description="bob@example.com"
+                            error="Permission denied to access profile"
+                            size="lg"
+                            position="right"
+                        />
+                    </div>
+
+                    {/* Validation Error */}
+                    <div>
+                        <p className="text-xs font-semibold text-muted-foreground mb-3 uppercase tracking-wide">Validation Error</p>
+                        <AvatarPro
+                            src=""
+                            fallback="VE"
+                            label="Invalid User"
+                            description="invalid@example.com"
+                            error="Invalid user data format"
+                            size="lg"
+                            position="right"
+                        />
+                    </div>
+                </div>
             </div>
-            <div className="space-y-4">
-                <h3 className="font-semibold text-lg">Rounded</h3>
-                <AvatarPro
-                    src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png"
-                    fallback="RND"
-                    label="Rounded Style"
-                    description="Medium radius"
-                    size="lg"
-                    shape="rounded"
-                    position="right"
-                />
+
+            {/* Error States with Different Sizes */}
+            <div>
+                <h3 className="font-bold text-xl mb-2">Error States Across Sizes</h3>
+                <p className="text-sm text-muted-foreground mb-6">Error styling adapts to different avatar sizes</p>
+                <div className="border rounded-lg p-6 bg-muted/30 space-y-4">
+                    <div>
+                        <p className="text-xs text-muted-foreground mb-2">Small</p>
+                        <AvatarPro
+                            src=""
+                            fallback="SM"
+                            label="Small Error"
+                            description="Error message"
+                            error="Error occurred"
+                            size="sm"
+                            position="right"
+                        />
+                    </div>
+                    <div>
+                        <p className="text-xs text-muted-foreground mb-2">Medium</p>
+                        <AvatarPro
+                            src=""
+                            fallback="MD"
+                            label="Medium Error"
+                            description="Error message"
+                            error="Failed to load data"
+                            size="md"
+                            position="right"
+                        />
+                    </div>
+                    <div>
+                        <p className="text-xs text-muted-foreground mb-2">Large</p>
+                        <AvatarPro
+                            src=""
+                            fallback="LG"
+                            label="Large Error"
+                            description="Error message"
+                            error="An error occurred while loading"
+                            size="lg"
+                            position="right"
+                        />
+                    </div>
+                </div>
             </div>
-            <div className="space-y-4">
-                <h3 className="font-semibold text-lg">Square</h3>
-                <AvatarPro
-                    src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png"
-                    fallback="SQR"
-                    label="Square Style"
-                    description="Sharp corners"
-                    size="lg"
-                    shape="square"
-                    position="right"
-                />
+
+            {/* Error States with Different Positions */}
+            <div>
+                <h3 className="font-bold text-xl mb-2">Error States with Different Positions</h3>
+                <p className="text-sm text-muted-foreground mb-6">Error messaging works with all layout positions</p>
+                <div className="grid grid-cols-2 gap-6">
+                    {/* Right Position */}
+                    <div className="border rounded-lg p-6 bg-muted/30">
+                        <p className="text-xs font-semibold text-muted-foreground mb-3 uppercase tracking-wide">Right Position</p>
+                        <AvatarPro
+                            src=""
+                            fallback="RP"
+                            label="Right Error"
+                            description="user@example.com"
+                            error="Failed to load"
+                            size="lg"
+                            position="right"
+                        />
+                    </div>
+
+                    {/* Left Position */}
+                    <div className="border rounded-lg p-6 bg-muted/30">
+                        <p className="text-xs font-semibold text-muted-foreground mb-3 uppercase tracking-wide">Left Position</p>
+                        <AvatarPro
+                            src=""
+                            fallback="LP"
+                            label="Left Error"
+                            description="user@example.com"
+                            error="Failed to load"
+                            size="lg"
+                            position="left"
+                        />
+                    </div>
+
+                    {/* Top Position */}
+                    <div className="border rounded-lg p-6 bg-muted/30 flex justify-center">
+                        <div>
+                            <p className="text-xs font-semibold text-muted-foreground mb-3 uppercase tracking-wide text-center">Top Position</p>
+                            <AvatarPro
+                                src=""
+                                fallback="TP"
+                                label="Top Error"
+                                description="user@example.com"
+                                error="Failed to load"
+                                size="lg"
+                                position="top"
+                            />
+                        </div>
+                    </div>
+
+                    {/* Bottom Position */}
+                    <div className="border rounded-lg p-6 bg-muted/30 flex justify-center">
+                        <div>
+                            <p className="text-xs font-semibold text-muted-foreground mb-3 uppercase tracking-wide text-center">Bottom Position</p>
+                            <AvatarPro
+                                src=""
+                                fallback="BP"
+                                label="Bottom Error"
+                                description="user@example.com"
+                                error="Failed to load"
+                                size="lg"
+                                position="bottom"
+                            />
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {/* Best Practices */}
+            <div>
+                <h3 className="font-bold text-xl mb-4">Error Handling Best Practices</h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    {/* Do */}
+                    <div className="border-2 border-green-200 rounded-lg p-6 bg-green-50">
+                        <h4 className="font-semibold mb-4 text-green-900">✓ Do</h4>
+                        <ul className="space-y-3">
+                            <li className="flex gap-3">
+                                <span className="text-green-600 font-bold">•</span>
+                                <span className="text-sm">Use clear, concise error messages</span>
+                            </li>
+                            <li className="flex gap-3">
+                                <span className="text-green-600 font-bold">•</span>
+                                <span className="text-sm">Provide actionable error feedback</span>
+                            </li>
+                            <li className="flex gap-3">
+                                <span className="text-green-600 font-bold">•</span>
+                                <span className="text-sm">Show fallback initials</span>
+                            </li>
+                            <li className="flex gap-3">
+                                <span className="text-green-600 font-bold">•</span>
+                                <span className="text-sm">Maintain other data (label, description)</span>
+                            </li>
+                            <li className="flex gap-3">
+                                <span className="text-green-600 font-bold">•</span>
+                                <span className="text-sm">Retry or recovery options nearby</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    {/* Don't */}
+                    <div className="border-2 border-red-200 rounded-lg p-6 bg-red-50">
+                        <h4 className="font-semibold mb-4 text-red-900">✗ Don't</h4>
+                        <ul className="space-y-3">
+                            <li className="flex gap-3">
+                                <span className="text-red-600 font-bold">•</span>
+                                <span className="text-sm">Use vague error messages</span>
+                            </li>
+                            <li className="flex gap-3">
+                                <span className="text-red-600 font-bold">•</span>
+                                <span className="text-sm">Hide error states silently</span>
+                            </li>
+                            <li className="flex gap-3">
+                                <span className="text-red-600 font-bold">•</span>
+                                <span className="text-sm">Omit fallback content</span>
+                            </li>
+                            <li className="flex gap-3">
+                                <span className="text-red-600 font-bold">•</span>
+                                <span className="text-sm">Use technical jargon users won't understand</span>
+                            </li>
+                            <li className="flex gap-3">
+                                <span className="text-red-600 font-bold">•</span>
+                                <span className="text-span">Forget to handle edge cases</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            {/* Common Error Scenarios */}
+            <div>
+                <h3 className="font-bold text-xl mb-4">Common Error Scenarios</h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    {/* Scenario 1: User Profile Load */}
+                    <div className="border rounded-lg p-6 bg-muted/30">
+                        <p className="font-semibold mb-3">User Profile Loading Failed</p>
+                        <AvatarPro
+                            src=""
+                            fallback="US"
+                            label="User Smith"
+                            description="smith@company.com"
+                            error="Unable to load user profile"
+                            size="md"
+                            position="right"
+                        />
+                    </div>
+
+                    {/* Scenario 2: Image Upload Error */}
+                    <div className="border rounded-lg p-6 bg-muted/30">
+                        <p className="font-semibold mb-3">Image Upload Failed</p>
+                        <AvatarPro
+                            src=""
+                            fallback="IU"
+                            label="Jane Doe"
+                            description="jane@company.com"
+                            error="Image upload failed - file too large"
+                            size="md"
+                            position="right"
+                        />
+                    </div>
+
+                    {/* Scenario 3: Timeout Error */}
+                    <div className="border rounded-lg p-6 bg-muted/30">
+                        <p className="font-semibold mb-3">Request Timeout</p>
+                        <AvatarPro
+                            src=""
+                            fallback="TO"
+                            label="Bob Wilson"
+                            description="bob@company.com"
+                            error="Request timeout - try again"
+                            size="md"
+                            position="right"
+                        />
+                    </div>
+
+                    {/* Scenario 4: Missing Data Error */}
+                    <div className="border rounded-lg p-6 bg-muted/30">
+                        <p className="font-semibold mb-3">Data Missing</p>
+                        <AvatarPro
+                            src=""
+                            fallback="MD"
+                            label="Unknown User"
+                            description="data@company.com"
+                            error="User data not available"
+                            size="md"
+                            position="right"
+                        />
+                    </div>
+                </div>
             </div>
         </div>
     ),
@@ -1334,12 +1544,719 @@ export const VariantStyles: Story = {
             source: {
                 code: `import { AvatarPro } from '@c4/reactui';
 
-<AvatarPro src="..." fallback="CIR" label="Circle" shape="circle" />
-<AvatarPro src="..." fallback="RND" label="Rounded" shape="rounded" />
-<AvatarPro src="..." fallback="SQR" label="Square" shape="square" />`,
+// Basic error state
+<AvatarPro
+  src=""
+  fallback="ER"
+  label="Error User"
+  description="user@example.com"
+  error="Failed to load profile"
+  size="md"
+/>
+
+// Image load error
+<AvatarPro
+  src="https://invalid-domain.com/avatar.jpg"
+  fallback="IL"
+  label="John Doe"
+  description="john@example.com"
+  error="Image failed to load"
+  size="lg"
+  position="right"
+/>
+
+// Network error
+<AvatarPro
+  src=""
+  fallback="NE"
+  label="Jane Smith"
+  description="jane@example.com"
+  error="Network connection failed"
+  size="lg"
+/>
+
+// Permission error
+<AvatarPro
+  src=""
+  fallback="PE"
+  label="Bob Johnson"
+  description="bob@example.com"
+  error="Permission denied to access profile"
+  size="lg"
+/>`,
             },
             description: {
-                story: 'Different avatar shape variants: circle (fully rounded), rounded (medium radius), and square (sharp corners).'
+                story: 'Demonstrates comprehensive error state handling. Use the error prop to display contextual error messages when profile data fails to load, image uploads fail, network issues occur, or permissions are denied. Always provide fallback content and clear error messaging.'
+            }
+        }
+    }
+};
+
+// Different sizes
+export const SizeVariants: Story = {
+    render: () => (
+        <div className="space-y-12 p-6">
+            {/* Introduction */}
+            <div>
+                <h2 className="font-bold text-2xl mb-2">Size Variants</h2>
+                <p className="text-muted-foreground">
+                    The <code className="bg-muted px-2 py-1 rounded text-sm">size</code> prop controls the avatar dimensions. 
+                    Six size options are available, from <code className="bg-muted px-2 py-1 rounded text-sm mx-1">xs</code> (6 units) 
+                    to <code className="bg-muted px-2 py-1 rounded text-sm mx-1">2xl</code> (20 units). All labels and descriptions scale proportionally.
+                </p>
+            </div>
+
+            {/* Vertical Display - Right Position */}
+            <div>
+                <h3 className="font-bold text-xl mb-2">All Sizes - Right Position</h3>
+                <p className="text-sm text-muted-foreground mb-6">View all size variants stacked vertically with full context</p>
+                <div className="border rounded-lg p-6 bg-muted/30 space-y-4">
+                    <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png" fallback="XS"
+                               label="Extra Small"
+                               description="Compact - 6 units (size-6)" size="xs" position="right"/>
+                    <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png" fallback="SM"
+                               label="Small" description="Minimal - 8 units (size-8)"
+                               size="sm" position="right"/>
+                    <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png" fallback="MD"
+                               label="Medium" description="Default - 10 units (size-10)"
+                               size="md" position="right"/>
+                    <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png" fallback="LG"
+                               label="Large" description="Prominent - 12 units (size-12)"
+                               size="lg" position="right"/>
+                    <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png" fallback="XL"
+                               label="Extra Large"
+                               description="Featured - 16 units (size-16)" size="xl" position="right"/>
+                    <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png" fallback="2X"
+                               label="2X Large" description="Hero - 20 units (size-20)"
+                               size="2xl" position="right"/>
+                </div>
+            </div>
+
+            {/* Size Comparison - Horizontal */}
+            <div>
+                <h3 className="font-bold text-xl mb-2">All Sizes - Horizontal Comparison</h3>
+                <p className="text-sm text-muted-foreground mb-6">Compare all sizes side by side to see proportional scaling</p>
+                <div className="border rounded-lg p-8 bg-muted/30">
+                    <div className="flex items-end gap-6">
+                        <div className="flex flex-col items-center">
+                            <p className="text-xs font-semibold text-muted-foreground mb-2 uppercase tracking-wide">xs</p>
+                            <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png" fallback="XS" size="xs" />
+                        </div>
+                        <div className="flex flex-col items-center">
+                            <p className="text-xs font-semibold text-muted-foreground mb-2 uppercase tracking-wide">sm</p>
+                            <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png" fallback="SM" size="sm" />
+                        </div>
+                        <div className="flex flex-col items-center">
+                            <p className="text-xs font-semibold text-muted-foreground mb-2 uppercase tracking-wide">md</p>
+                            <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png" fallback="MD" size="md" />
+                        </div>
+                        <div className="flex flex-col items-center">
+                            <p className="text-xs font-semibold text-muted-foreground mb-2 uppercase tracking-wide">lg</p>
+                            <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png" fallback="LG" size="lg" />
+                        </div>
+                        <div className="flex flex-col items-center">
+                            <p className="text-xs font-semibold text-muted-foreground mb-2 uppercase tracking-wide">xl</p>
+                            <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png" fallback="XL" size="xl" />
+                        </div>
+                        <div className="flex flex-col items-center">
+                            <p className="text-xs font-semibold text-muted-foreground mb-2 uppercase tracking-wide">2xl</p>
+                            <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png" fallback="2X" size="2xl" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {/* Sizes with Different Positions */}
+            <div>
+                <h3 className="font-bold text-xl mb-2">Sizes with Different Positions</h3>
+                <p className="text-sm text-muted-foreground mb-6">See how sizes work with various layout positions</p>
+                <div className="space-y-8">
+                    {/* Top Position */}
+                    <div>
+                        <p className="text-sm font-semibold mb-4">Top Position</p>
+                        <div className="flex gap-8 justify-around p-6 border rounded-lg bg-muted/30">
+                            <div className="flex flex-col items-center gap-2">
+                                <p className="text-xs text-muted-foreground">Small</p>
+                                <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-3.png" fallback="SM"
+                                           label="Small" description="Compact" size="sm" position="top" />
+                            </div>
+                            <div className="flex flex-col items-center gap-2">
+                                <p className="text-xs text-muted-foreground">Medium</p>
+                                <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-3.png" fallback="MD"
+                                           label="Medium" description="Default" size="md" position="top" />
+                            </div>
+                            <div className="flex flex-col items-center gap-2">
+                                <p className="text-xs text-muted-foreground">Large</p>
+                                <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-3.png" fallback="LG"
+                                           label="Large" description="Prominent" size="lg" position="top" />
+                            </div>
+                            <div className="flex flex-col items-center gap-2">
+                                <p className="text-xs text-muted-foreground">X-Large</p>
+                                <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-3.png" fallback="XL"
+                                           label="X-Large" description="Featured" size="xl" position="top" />
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* Bottom Position */}
+                    <div>
+                        <p className="text-sm font-semibold mb-4">Bottom Position</p>
+                        <div className="flex gap-8 justify-around p-6 border rounded-lg bg-muted/30">
+                            <div className="flex flex-col items-center gap-2">
+                                <p className="text-xs text-muted-foreground">Small</p>
+                                <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-1.png" fallback="SM"
+                                           label="Small" description="Compact" size="sm" position="bottom" />
+                            </div>
+                            <div className="flex flex-col items-center gap-2">
+                                <p className="text-xs text-muted-foreground">Medium</p>
+                                <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-1.png" fallback="MD"
+                                           label="Medium" description="Default" size="md" position="bottom" />
+                            </div>
+                            <div className="flex flex-col items-center gap-2">
+                                <p className="text-xs text-muted-foreground">Large</p>
+                                <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-1.png" fallback="LG"
+                                           label="Large" description="Prominent" size="lg" position="bottom" />
+                            </div>
+                            <div className="flex flex-col items-center gap-2">
+                                <p className="text-xs text-muted-foreground">X-Large</p>
+                                <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-1.png" fallback="XL"
+                                           label="X-Large" description="Featured" size="xl" position="bottom" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {/* Use Cases */}
+            <div>
+                <h3 className="font-bold text-xl mb-4">Size Use Cases</h3>
+                <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
+                    {/* Extra Small */}
+                    <div className="border rounded-lg p-6 bg-muted/30">
+                        <div className="mb-4">
+                            <h4 className="font-semibold mb-2">Extra Small (xs)</h4>
+                            <ul className="text-sm space-y-2 text-muted-foreground">
+                                <li className="flex gap-2">
+                                    <span className="text-primary font-bold">•</span>
+                                    <span>Badges & indicators</span>
+                                </li>
+                                <li className="flex gap-2">
+                                    <span className="text-primary font-bold">•</span>
+                                    <span>Compact lists</span>
+                                </li>
+                                <li className="flex gap-2">
+                                    <span className="text-primary font-bold">•</span>
+                                    <span>Inline mentions</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png" fallback="XS" size="xs" />
+                    </div>
+
+                    {/* Small */}
+                    <div className="border rounded-lg p-6 bg-muted/30">
+                        <div className="mb-4">
+                            <h4 className="font-semibold mb-2">Small (sm)</h4>
+                            <ul className="text-sm space-y-2 text-muted-foreground">
+                                <li className="flex gap-2">
+                                    <span className="text-primary font-bold">•</span>
+                                    <span>Secondary displays</span>
+                                </li>
+                                <li className="flex gap-2">
+                                    <span className="text-primary font-bold">•</span>
+                                    <span>Comments & replies</span>
+                                </li>
+                                <li className="flex gap-2">
+                                    <span className="text-primary font-bold">•</span>
+                                    <span>Sidebar profiles</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png" fallback="SM" size="sm" />
+                    </div>
+
+                    {/* Medium */}
+                    <div className="border rounded-lg p-6 bg-muted/30">
+                        <div className="mb-4">
+                            <h4 className="font-semibold mb-2">Medium (md)</h4>
+                            <ul className="text-sm space-y-2 text-muted-foreground">
+                                <li className="flex gap-2">
+                                    <span className="text-primary font-bold">•</span>
+                                    <span>Default standard use</span>
+                                </li>
+                                <li className="flex gap-2">
+                                    <span className="text-primary font-bold">•</span>
+                                    <span>List items & rows</span>
+                                </li>
+                                <li className="flex gap-2">
+                                    <span className="text-primary font-bold">•</span>
+                                    <span>Messages & chat</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png" fallback="MD" size="md" />
+                    </div>
+
+                    {/* Large */}
+                    <div className="border rounded-lg p-6 bg-muted/30">
+                        <div className="mb-4">
+                            <h4 className="font-semibold mb-2">Large (lg)</h4>
+                            <ul className="text-sm space-y-2 text-muted-foreground">
+                                <li className="flex gap-2">
+                                    <span className="text-primary font-bold">•</span>
+                                    <span>Primary profiles</span>
+                                </li>
+                                <li className="flex gap-2">
+                                    <span className="text-primary font-bold">•</span>
+                                    <span>Detail pages</span>
+                                </li>
+                                <li className="flex gap-2">
+                                    <span className="text-primary font-bold">•</span>
+                                    <span>Headers & banners</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png" fallback="LG" size="lg" />
+                    </div>
+
+                    {/* Extra Large */}
+                    <div className="border rounded-lg p-6 bg-muted/30">
+                        <div className="mb-4">
+                            <h4 className="font-semibold mb-2">Extra Large (xl)</h4>
+                            <ul className="text-sm space-y-2 text-muted-foreground">
+                                <li className="flex gap-2">
+                                    <span className="text-primary font-bold">•</span>
+                                    <span>Featured profiles</span>
+                                </li>
+                                <li className="flex gap-2">
+                                    <span className="text-primary font-bold">•</span>
+                                    <span>Cards & galleries</span>
+                                </li>
+                                <li className="flex gap-2">
+                                    <span className="text-primary font-bold">•</span>
+                                    <span>Hero sections</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png" fallback="XL" size="xl" />
+                    </div>
+
+                    {/* 2X Large */}
+                    <div className="border rounded-lg p-6 bg-muted/30">
+                        <div className="mb-4">
+                            <h4 className="font-semibold mb-2">2X Large (2xl)</h4>
+                            <ul className="text-sm space-y-2 text-muted-foreground">
+                                <li className="flex gap-2">
+                                    <span className="text-primary font-bold">•</span>
+                                    <span>Large hero images</span>
+                                </li>
+                                <li className="flex gap-2">
+                                    <span className="text-primary font-bold">•</span>
+                                    <span>Main profile page</span>
+                                </li>
+                                <li className="flex gap-2">
+                                    <span className="text-primary font-bold">•</span>
+                                    <span>Focal elements</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png" fallback="2X" size="2xl" />
+                    </div>
+                </div>
+            </div>
+
+            {/* Size Reference Table */}
+            <div className="border rounded-lg p-6 bg-muted/20">
+                <h4 className="font-semibold mb-4">Size Reference Table</h4>
+                <div className="overflow-x-auto">
+                    <table className="w-full text-sm">
+                        <thead className="border-b">
+                            <tr>
+                                <th className="text-left py-2 px-3 font-semibold">Size</th>
+                                <th className="text-left py-2 px-3 font-semibold">Tailwind Class</th>
+                                <th className="text-left py-2 px-3 font-semibold">Pixels</th>
+                                <th className="text-left py-2 px-3 font-semibold">Primary Use</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr className="border-b">
+                                <td className="py-2 px-3 font-medium">xs</td>
+                                <td className="py-2 px-3 font-mono text-xs">size-6</td>
+                                <td className="py-2 px-3">24px</td>
+                                <td className="py-2 px-3">Badges, inline mentions</td>
+                            </tr>
+                            <tr className="border-b">
+                                <td className="py-2 px-3 font-medium">sm</td>
+                                <td className="py-2 px-3 font-mono text-xs">size-8</td>
+                                <td className="py-2 px-3">32px</td>
+                                <td className="py-2 px-3">Secondary displays</td>
+                            </tr>
+                            <tr className="border-b">
+                                <td className="py-2 px-3 font-medium">md</td>
+                                <td className="py-2 px-3 font-mono text-xs">size-10</td>
+                                <td className="py-2 px-3">40px</td>
+                                <td className="py-2 px-3">Default standard use</td>
+                            </tr>
+                            <tr className="border-b">
+                                <td className="py-2 px-3 font-medium">lg</td>
+                                <td className="py-2 px-3 font-mono text-xs">size-12</td>
+                                <td className="py-2 px-3">48px</td>
+                                <td className="py-2 px-3">Primary profiles</td>
+                            </tr>
+                            <tr className="border-b">
+                                <td className="py-2 px-3 font-medium">xl</td>
+                                <td className="py-2 px-3 font-mono text-xs">size-16</td>
+                                <td className="py-2 px-3">64px</td>
+                                <td className="py-2 px-3">Featured profiles</td>
+                            </tr>
+                            <tr>
+                                <td className="py-2 px-3 font-medium">2xl</td>
+                                <td className="py-2 px-3 font-mono text-xs">size-20</td>
+                                <td className="py-2 px-3">80px</td>
+                                <td className="py-2 px-3">Hero sections</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    ),
+    parameters: {
+        docs: {
+            source: {
+                code: `import { AvatarPro } from '@c4/reactui';
+
+// Extra Small - for badges and inline mentions
+<AvatarPro src="..." fallback="XS" size="xs" />
+
+// Small - for secondary displays
+<AvatarPro src="..." fallback="SM" size="sm" />
+
+// Medium - default standard use (most common)
+<AvatarPro src="..." fallback="MD" size="md" />
+
+// Large - for primary profiles
+<AvatarPro src="..." fallback="LG" size="lg" />
+
+// Extra Large - for featured profiles
+<AvatarPro src="..." fallback="XL" size="xl" />
+
+// 2X Large - for hero sections
+<AvatarPro src="..." fallback="2X" size="2xl" />`,
+            },
+            description: {
+                story: 'Demonstrates all six size variants from xs (24px) to 2xl (80px). Each size is optimized for different contexts with appropriate scaling of labels and descriptions.'
+            }
+        }
+    }
+};
+
+// Variant styles
+export const VariantStyles: Story = {
+    render: () => (
+        <div className="space-y-12 p-6">
+            {/* Introduction */}
+            <div>
+                <h2 className="font-bold text-2xl mb-2">Shape Variants</h2>
+                <p className="text-muted-foreground">
+                    The <code className="bg-muted px-2 py-1 rounded text-sm">shape</code> prop controls the border-radius of the avatar. 
+                    Choose between three fundamental shape styles: <code className="bg-muted px-2 py-1 rounded text-sm mx-1">circle</code> for fully rounded, 
+                    <code className="bg-muted px-2 py-1 rounded text-sm mx-1">rounded</code> for medium radius, or 
+                    <code className="bg-muted px-2 py-1 rounded text-sm mx-1">square</code> for sharp corners.
+                </p>
+            </div>
+
+            {/* Shape Variants Side by Side */}
+            <div>
+                <h3 className="font-bold text-xl mb-2">All Shape Options</h3>
+                <p className="text-sm text-muted-foreground mb-6">Compare the three shape variants at the same size and with consistent styling</p>
+                <div className="grid grid-cols-3 gap-6">
+                    {/* Circle Shape */}
+                    <div className="border rounded-lg p-6 bg-muted/30">
+                        <div className="mb-4">
+                            <p className="text-xs font-semibold text-muted-foreground mb-2 uppercase tracking-wide">Circle</p>
+                            <p className="text-xs text-muted-foreground">Fully rounded corners (rounded-full)</p>
+                        </div>
+                        <AvatarPro
+                            src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png"
+                            fallback="CIR"
+                            label="Circle Style"
+                            description="Fully rounded"
+                            size="lg"
+                            shape="circle"
+                            position="right"
+                        />
+                    </div>
+
+                    {/* Rounded Shape */}
+                    <div className="border rounded-lg p-6 bg-muted/30">
+                        <div className="mb-4">
+                            <p className="text-xs font-semibold text-muted-foreground mb-2 uppercase tracking-wide">Rounded</p>
+                            <p className="text-xs text-muted-foreground">Medium rounded corners (rounded-lg)</p>
+                        </div>
+                        <AvatarPro
+                            src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-3.png"
+                            fallback="RND"
+                            label="Rounded Style"
+                            description="Medium radius"
+                            size="lg"
+                            shape="rounded"
+                            position="right"
+                        />
+                    </div>
+
+                    {/* Square Shape */}
+                    <div className="border rounded-lg p-6 bg-muted/30">
+                        <div className="mb-4">
+                            <p className="text-xs font-semibold text-muted-foreground mb-2 uppercase tracking-wide">Square</p>
+                            <p className="text-xs text-muted-foreground">Sharp corners (rounded-none)</p>
+                        </div>
+                        <AvatarPro
+                            src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-1.png"
+                            fallback="SQR"
+                            label="Square Style"
+                            description="Sharp corners"
+                            size="lg"
+                            shape="square"
+                            position="right"
+                        />
+                    </div>
+                </div>
+            </div>
+
+            {/* Shape Variants with Different Sizes */}
+            <div>
+                <h3 className="font-bold text-xl mb-2">Shapes Across Sizes</h3>
+                <p className="text-sm text-muted-foreground mb-6">Each shape maintains its visual character across all size variants</p>
+                
+                <div className="space-y-8">
+                    {/* Circle at different sizes */}
+                    <div>
+                        <p className="text-sm font-semibold mb-4">Circle Shape</p>
+                        <div className="flex items-end gap-4 p-4 border rounded-lg bg-muted/30">
+                            <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png" fallback="XS" size="xs" shape="circle" />
+                            <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png" fallback="SM" size="sm" shape="circle" />
+                            <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png" fallback="MD" size="md" shape="circle" />
+                            <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png" fallback="LG" size="lg" shape="circle" />
+                            <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png" fallback="XL" size="xl" shape="circle" />
+                            <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png" fallback="2X" size="2xl" shape="circle" />
+                        </div>
+                    </div>
+
+                    {/* Rounded at different sizes */}
+                    <div>
+                        <p className="text-sm font-semibold mb-4">Rounded Shape</p>
+                        <div className="flex items-end gap-4 p-4 border rounded-lg bg-muted/30">
+                            <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-3.png" fallback="XS" size="xs" shape="rounded" />
+                            <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-3.png" fallback="SM" size="sm" shape="rounded" />
+                            <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-3.png" fallback="MD" size="md" shape="rounded" />
+                            <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-3.png" fallback="LG" size="lg" shape="rounded" />
+                            <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-3.png" fallback="XL" size="xl" shape="rounded" />
+                            <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-3.png" fallback="2X" size="2xl" shape="rounded" />
+                        </div>
+                    </div>
+
+                    {/* Square at different sizes */}
+                    <div>
+                        <p className="text-sm font-semibold mb-4">Square Shape</p>
+                        <div className="flex items-end gap-4 p-4 border rounded-lg bg-muted/30">
+                            <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-1.png" fallback="XS" size="xs" shape="square" />
+                            <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-1.png" fallback="SM" size="sm" shape="square" />
+                            <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-1.png" fallback="MD" size="md" shape="square" />
+                            <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-1.png" fallback="LG" size="lg" shape="square" />
+                            <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-1.png" fallback="XL" size="xl" shape="square" />
+                            <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-1.png" fallback="2X" size="2xl" shape="square" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {/* Use Cases and Context */}
+            <div>
+                <h3 className="font-bold text-xl mb-4">Shape Use Cases</h3>
+                <div className="grid grid-cols-3 gap-6">
+                    {/* Circle Use Case */}
+                    <div className="border rounded-lg p-6 bg-muted/30">
+                        <div className="mb-4">
+                            <h4 className="font-semibold mb-2">Circle</h4>
+                            <ul className="text-sm space-y-2 text-muted-foreground">
+                                <li className="flex gap-2">
+                                    <span className="text-primary font-bold">•</span>
+                                    <span>Standard profile avatars</span>
+                                </li>
+                                <li className="flex gap-2">
+                                    <span className="text-primary font-bold">•</span>
+                                    <span>User lists & directories</span>
+                                </li>
+                                <li className="flex gap-2">
+                                    <span className="text-primary font-bold">•</span>
+                                    <span>Team collaborations</span>
+                                </li>
+                                <li className="flex gap-2">
+                                    <span className="text-primary font-bold">•</span>
+                                    <span>Chat & messaging</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <AvatarPro
+                            src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png"
+                            fallback="CU"
+                            label="Circle"
+                            description="Most common choice"
+                            size="md"
+                            shape="circle"
+                            position="right"
+                        />
+                    </div>
+
+                    {/* Rounded Use Case */}
+                    <div className="border rounded-lg p-6 bg-muted/30">
+                        <div className="mb-4">
+                            <h4 className="font-semibold mb-2">Rounded</h4>
+                            <ul className="text-sm space-y-2 text-muted-foreground">
+                                <li className="flex gap-2">
+                                    <span className="text-primary font-bold">•</span>
+                                    <span>Modern app designs</span>
+                                </li>
+                                <li className="flex gap-2">
+                                    <span className="text-primary font-bold">•</span>
+                                    <span>Card-based layouts</span>
+                                </li>
+                                <li className="flex gap-2">
+                                    <span className="text-primary font-bold">•</span>
+                                    <span>Contemporary UI</span>
+                                </li>
+                                <li className="flex gap-2">
+                                    <span className="text-primary font-bold">•</span>
+                                    <span>Softer aesthetic</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <AvatarPro
+                            src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-3.png"
+                            fallback="RU"
+                            label="Rounded"
+                            description="Balanced approach"
+                            size="md"
+                            shape="rounded"
+                            position="right"
+                        />
+                    </div>
+
+                    {/* Square Use Case */}
+                    <div className="border rounded-lg p-6 bg-muted/30">
+                        <div className="mb-4">
+                            <h4 className="font-semibold mb-2">Square</h4>
+                            <ul className="text-sm space-y-2 text-muted-foreground">
+                                <li className="flex gap-2">
+                                    <span className="text-primary font-bold">•</span>
+                                    <span>Corporate/formal designs</span>
+                                </li>
+                                <li className="flex gap-2">
+                                    <span className="text-primary font-bold">•</span>
+                                    <span>Grid-based layouts</span>
+                                </li>
+                                <li className="flex gap-2">
+                                    <span className="text-primary font-bold">•</span>
+                                    <span>Professional contexts</span>
+                                </li>
+                                <li className="flex gap-2">
+                                    <span className="text-primary font-bold">•</span>
+                                    <span>Sharp, geometric style</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <AvatarPro
+                            src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-1.png"
+                            fallback="SU"
+                            label="Square"
+                            description="Strong geometric"
+                            size="md"
+                            shape="square"
+                            position="right"
+                        />
+                    </div>
+                </div>
+            </div>
+
+            {/* Quick Reference */}
+            <div className="border rounded-lg p-6 bg-muted/20">
+                <h4 className="font-semibold mb-4">Shape Reference Table</h4>
+                <div className="overflow-x-auto">
+                    <table className="w-full text-sm">
+                        <thead className="border-b">
+                            <tr>
+                                <th className="text-left py-2 px-3 font-semibold">Shape</th>
+                                <th className="text-left py-2 px-3 font-semibold">Tailwind Class</th>
+                                <th className="text-left py-2 px-3 font-semibold">Use Case</th>
+                                <th className="text-left py-2 px-3 font-semibold">Character</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr className="border-b">
+                                <td className="py-2 px-3 font-medium">Circle</td>
+                                <td className="py-2 px-3 font-mono text-xs">rounded-full</td>
+                                <td className="py-2 px-3">Default & standard profiles</td>
+                                <td className="py-2 px-3">Friendly, approachable</td>
+                            </tr>
+                            <tr className="border-b">
+                                <td className="py-2 px-3 font-medium">Rounded</td>
+                                <td className="py-2 px-3 font-mono text-xs">rounded-lg</td>
+                                <td className="py-2 px-3">Modern contemporary UI</td>
+                                <td className="py-2 px-3">Balanced, refined</td>
+                            </tr>
+                            <tr>
+                                <td className="py-2 px-3 font-medium">Square</td>
+                                <td className="py-2 px-3 font-mono text-xs">rounded-none</td>
+                                <td className="py-2 px-3">Professional & geometric</td>
+                                <td className="py-2 px-3">Strong, structured</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    ),
+    parameters: {
+        docs: {
+            source: {
+                code: `import { AvatarPro } from '@c4/reactui';
+
+// Circle shape - fully rounded (most common)
+<AvatarPro
+  src="..."
+  fallback="CIR"
+  label="Circle Style"
+  description="Fully rounded"
+  size="lg"
+  shape="circle"
+  position="right"
+/>
+
+// Rounded shape - medium radius (modern)
+<AvatarPro
+  src="..."
+  fallback="RND"
+  label="Rounded Style"
+  description="Medium radius"
+  size="lg"
+  shape="rounded"
+  position="right"
+/>
+
+// Square shape - sharp corners (geometric)
+<AvatarPro
+  src="..."
+  fallback="SQR"
+  label="Square Style"
+  description="Sharp corners"
+  size="lg"
+  shape="square"
+  position="right"
+/>`,
+            },
+            description: {
+                story: 'Demonstrates all three shape variants: circle (fully rounded), rounded (medium radius), and square (sharp corners). Each shape has distinct visual characteristics and is suited for different design contexts and aesthetic goals.'
             }
         }
     }
@@ -1348,53 +2265,245 @@ export const VariantStyles: Story = {
 // Positioning examples - all four directions
 export const PositionOptions: Story = {
     render: () => (
-        <div className="grid grid-cols-2 gap-8 p-4">
-            <div className="space-y-4">
-                <h3 className="font-semibold text-lg">Left Position</h3>
-                <AvatarPro
-                    src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png"
-                    fallback="L"
-                    label="Left Position"
-                    description="Text on left side"
-                    position="left"
-                    size="lg"
-                />
+        <div className="space-y-12 p-6">
+            {/* Introduction */}
+            <div>
+                <h2 className="font-bold text-2xl mb-2">Position Options</h2>
+                <p className="text-muted-foreground">
+                    Control where label and description appear relative to the avatar. Choose from four cardinal directions: 
+                    <code className="bg-muted px-2 py-1 rounded text-sm mx-1">left</code>,
+                    <code className="bg-muted px-2 py-1 rounded text-sm mx-1">right</code>,
+                    <code className="bg-muted px-2 py-1 rounded text-sm mx-1">top</code>, or
+                    <code className="bg-muted px-2 py-1 rounded text-sm mx-1">bottom</code>.
+                </p>
             </div>
-            <div className="space-y-4">
-                <h3 className="font-semibold text-lg">Right Position</h3>
-                <AvatarPro
-                    src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png"
-                    fallback="R"
-                    label="Right Position"
-                    description="Text on right side"
-                    position="right"
-                    size="lg"
-                />
-            </div>
-            <div className="space-y-4">
-                <h3 className="font-semibold text-lg">Top Position</h3>
-                <div className="flex justify-center">
-                    <AvatarPro
-                        src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png"
-                        fallback="T"
-                        label="Top Position"
-                        description="Text on top"
-                        position="top"
-                        size="lg"
-                    />
+
+            {/* Horizontal Positions */}
+            <div>
+                <h3 className="font-bold text-xl mb-2">Horizontal Positions</h3>
+                <p className="text-sm text-muted-foreground mb-6">Text appears to the side of the avatar</p>
+                <div className="grid grid-cols-2 gap-6">
+                    {/* Left Position */}
+                    <div className="border rounded-lg p-6 bg-muted/30">
+                        <div className="mb-4">
+                            <p className="text-xs font-semibold text-muted-foreground mb-2 uppercase tracking-wide">Left Position</p>
+                            <p className="text-xs text-muted-foreground">Text appears on the left of avatar</p>
+                        </div>
+                        <AvatarPro
+                            src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png"
+                            fallback="LP"
+                            label="Left Position"
+                            description="Text on left side"
+                            position="left"
+                            size="lg"
+                        />
+                    </div>
+
+                    {/* Right Position */}
+                    <div className="border rounded-lg p-6 bg-muted/30">
+                        <div className="mb-4">
+                            <p className="text-xs font-semibold text-muted-foreground mb-2 uppercase tracking-wide">Right Position</p>
+                            <p className="text-xs text-muted-foreground">Text appears on the right of avatar</p>
+                        </div>
+                        <AvatarPro
+                            src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png"
+                            fallback="RP"
+                            label="Right Position"
+                            description="Text on right side"
+                            position="right"
+                            size="lg"
+                        />
+                    </div>
                 </div>
             </div>
-            <div className="space-y-4">
-                <h3 className="font-semibold text-lg">Bottom Position</h3>
-                <div className="flex justify-center">
-                    <AvatarPro
-                        src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png"
-                        fallback="B"
-                        label="Bottom Position"
-                        description="Text below"
-                        position="bottom"
-                        size="lg"
-                    />
+
+            {/* Vertical Positions */}
+            <div>
+                <h3 className="font-bold text-xl mb-2">Vertical Positions</h3>
+                <p className="text-sm text-muted-foreground mb-6">Text appears above or below the avatar</p>
+                <div className="border rounded-lg p-8 bg-muted/30">
+                    <div className="flex gap-16 justify-around">
+                        {/* Top Position */}
+                        <div className="flex flex-col items-center">
+                            <div className="mb-6 text-center">
+                                <p className="text-xs font-semibold text-muted-foreground mb-1 uppercase tracking-wide">Top Position</p>
+                                <p className="text-xs text-muted-foreground">Text appears above avatar</p>
+                            </div>
+                            <AvatarPro
+                                src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-3.png"
+                                fallback="TP"
+                                label="Top Position"
+                                description="Text on top"
+                                position="top"
+                                size="lg"
+                            />
+                        </div>
+
+                        {/* Bottom Position */}
+                        <div className="flex flex-col items-center">
+                            <div className="mb-6 text-center">
+                                <p className="text-xs font-semibold text-muted-foreground mb-1 uppercase tracking-wide">Bottom Position</p>
+                                <p className="text-xs text-muted-foreground">Text appears below avatar</p>
+                            </div>
+                            <AvatarPro
+                                src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-1.png"
+                                fallback="BP"
+                                label="Bottom Position"
+                                description="Text below"
+                                position="bottom"
+                                size="lg"
+                            />
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {/* Use Cases */}
+            <div>
+                <h3 className="font-bold text-xl mb-4">Position Use Cases</h3>
+                <div className="grid grid-cols-2 gap-6">
+                    {/* Right Position Use Case */}
+                    <div className="border rounded-lg p-6 bg-muted/30">
+                        <div className="mb-4">
+                            <h4 className="font-semibold mb-2">Right Position Best For</h4>
+                            <ul className="text-sm space-y-2 text-muted-foreground">
+                                <li className="flex gap-2">
+                                    <span className="text-primary font-bold">•</span>
+                                    <span>List items and table rows</span>
+                                </li>
+                                <li className="flex gap-2">
+                                    <span className="text-primary font-bold">•</span>
+                                    <span>Standard profile displays</span>
+                                </li>
+                                <li className="flex gap-2">
+                                    <span className="text-primary font-bold">•</span>
+                                    <span>Chat/messaging interfaces</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <AvatarPro
+                            src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png"
+                            fallback="RU"
+                            label="John Doe"
+                            description="john@example.com"
+                            position="right"
+                            size="md"
+                        />
+                    </div>
+
+                    {/* Top Position Use Case */}
+                    <div className="border rounded-lg p-6 bg-muted/30">
+                        <div className="mb-4">
+                            <h4 className="font-semibold mb-2">Top Position Best For</h4>
+                            <ul className="text-sm space-y-2 text-muted-foreground">
+                                <li className="flex gap-2">
+                                    <span className="text-primary font-bold">•</span>
+                                    <span>Card layouts</span>
+                                </li>
+                                <li className="flex gap-2">
+                                    <span className="text-primary font-bold">•</span>
+                                    <span>Team member showcases</span>
+                                </li>
+                                <li className="flex gap-2">
+                                    <span className="text-primary font-bold">•</span>
+                                    <span>Centered profile displays</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div className="flex justify-center">
+                            <AvatarPro
+                                src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-3.png"
+                                fallback="TU"
+                                label="Jane Smith"
+                                description="Designer"
+                                position="top"
+                                size="md"
+                            />
+                        </div>
+                    </div>
+
+                    {/* Left Position Use Case */}
+                    <div className="border rounded-lg p-6 bg-muted/30">
+                        <div className="mb-4">
+                            <h4 className="font-semibold mb-2">Left Position Best For</h4>
+                            <ul className="text-sm space-y-2 text-muted-foreground">
+                                <li className="flex gap-2">
+                                    <span className="text-primary font-bold">•</span>
+                                    <span>RTL language support</span>
+                                </li>
+                                <li className="flex gap-2">
+                                    <span className="text-primary font-bold">•</span>
+                                    <span>Mirror layouts</span>
+                                </li>
+                                <li className="flex gap-2">
+                                    <span className="text-primary font-bold">•</span>
+                                    <span>Alternative design styles</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <AvatarPro
+                            src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-6.png"
+                            fallback="LU"
+                            label="Mike Johnson"
+                            description="Engineer"
+                            position="left"
+                            size="md"
+                        />
+                    </div>
+
+                    {/* Bottom Position Use Case */}
+                    <div className="border rounded-lg p-6 bg-muted/30">
+                        <div className="mb-4">
+                            <h4 className="font-semibold mb-2">Bottom Position Best For</h4>
+                            <ul className="text-sm space-y-2 text-muted-foreground">
+                                <li className="flex gap-2">
+                                    <span className="text-primary font-bold">•</span>
+                                    <span>Profile cards</span>
+                                </li>
+                                <li className="flex gap-2">
+                                    <span className="text-primary font-bold">•</span>
+                                    <span>Gallery layouts</span>
+                                </li>
+                                <li className="flex gap-2">
+                                    <span className="text-primary font-bold">•</span>
+                                    <span>Team directory displays</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div className="flex justify-center">
+                            <AvatarPro
+                                src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-2.png"
+                                fallback="BU"
+                                label="Sarah Wilson"
+                                description="Product Manager"
+                                position="bottom"
+                                size="md"
+                            />
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {/* Quick Reference */}
+            <div className="border rounded-lg p-6 bg-muted/20">
+                <h4 className="font-semibold mb-4">Position Quick Reference</h4>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                    <div className="space-y-1">
+                        <span className="font-semibold">Left</span>
+                        <p className="text-xs text-muted-foreground">Avatar on right, text on left. Horizontal layout.</p>
+                    </div>
+                    <div className="space-y-1">
+                        <span className="font-semibold">Right</span>
+                        <p className="text-xs text-muted-foreground">Avatar on left, text on right. Most common horizontal layout.</p>
+                    </div>
+                    <div className="space-y-1">
+                        <span className="font-semibold">Top</span>
+                        <p className="text-xs text-muted-foreground">Avatar on top, text below. Vertical layout.</p>
+                    </div>
+                    <div className="space-y-1">
+                        <span className="font-semibold">Bottom</span>
+                        <p className="text-xs text-muted-foreground">Avatar on bottom, text on top. Vertical layout.</p>
+                    </div>
                 </div>
             </div>
         </div>
@@ -1402,13 +2511,50 @@ export const PositionOptions: Story = {
     parameters: {
         docs: {
             source: {
-                code: `<AvatarPro src="..." fallback="L" label="Left" position="left" />
-<AvatarPro src="..." fallback="R" label="Right" position="right" />
-<AvatarPro src="..." fallback="T" label="Top" position="top" />
-<AvatarPro src="..." fallback="B" label="Bottom" position="bottom" />`,
+                code: `import { AvatarPro } from '@c4/reactui';
+
+// Left position - text on left, avatar on right
+<AvatarPro
+  src="..."
+  fallback="LP"
+  label="Left Position"
+  description="Text on left side"
+  position="left"
+  size="lg"
+/>
+
+// Right position - avatar on left, text on right (most common)
+<AvatarPro
+  src="..."
+  fallback="RP"
+  label="Right Position"
+  description="Text on right side"
+  position="right"
+  size="lg"
+/>
+
+// Top position - text above, avatar below
+<AvatarPro
+  src="..."
+  fallback="TP"
+  label="Top Position"
+  description="Text on top"
+  position="top"
+  size="lg"
+/>
+
+// Bottom position - avatar above, text below
+<AvatarPro
+  src="..."
+  fallback="BP"
+  label="Bottom Position"
+  description="Text below"
+  position="bottom"
+  size="lg"
+/>`,
             },
             description: {
-                story: 'Demonstrates all four positioning options: left, right, top, and bottom.'
+                story: 'Demonstrates all four positioning options: left, right, top, and bottom. Each position is suited for different layouts and use cases. Horizontal positions (left/right) create row-based layouts, while vertical positions (top/bottom) create column-based layouts.'
             }
         }
     }
@@ -1417,70 +2563,292 @@ export const PositionOptions: Story = {
 // Alignment options within each position
 export const AlignmentOptions: Story = {
     render: () => (
-        <div className="space-y-8 p-4">
+        <div className="space-y-12 p-6">
+            {/* Introduction */}
             <div>
-                <h3 className="font-semibold text-lg mb-4">Right Position - Different Alignments</h3>
-                <div className="space-y-4">
-                    <AvatarPro
-                        src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png"
-                        fallback="ST"
-                        label="Start Alignment"
-                        description="Aligned to start"
-                        position="right"
-                        align="start"
-                        size="lg"
-                    />
-                    <AvatarPro
-                        src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png"
-                        fallback="CT"
-                        label="Center Alignment"
-                        description="Centered alignment"
-                        position="right"
-                        align="center"
-                        size="lg"
-                    />
-                    <AvatarPro
-                        src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png"
-                        fallback="EN"
-                        label="End Alignment"
-                        description="Aligned to end"
-                        position="right"
-                        align="end"
-                        size="lg"
-                    />
+                <h2 className="font-bold text-2xl mb-2">Alignment Control</h2>
+                <p className="text-muted-foreground">
+                    Alignment determines how content is positioned relative to the avatar within each layout direction. 
+                    Choose <code className="bg-muted px-2 py-1 rounded text-sm">start</code>, <code className="bg-muted px-2 py-1 rounded text-sm">center</code>, or <code className="bg-muted px-2 py-1 rounded text-sm">end</code> to achieve the desired visual alignment.
+                </p>
+            </div>
+
+            {/* Right Position Alignments */}
+            <div>
+                <h3 className="font-bold text-xl mb-2">Right Position Alignments</h3>
+                <p className="text-sm text-muted-foreground mb-6">Text appears to the right of avatar. Alignment controls vertical positioning of the text block.</p>
+                <div className="grid grid-cols-3 gap-6">
+                    {/* Start Alignment */}
+                    <div className="border rounded-lg p-6 bg-muted/30">
+                        <div className="mb-4">
+                            <p className="text-xs font-semibold text-muted-foreground mb-2 uppercase tracking-wide">Start Align</p>
+                            <p className="text-xs text-muted-foreground">Text aligns to top</p>
+                        </div>
+                        <AvatarPro
+                            src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png"
+                            fallback="RS"
+                            label="Start Alignment"
+                            description="Text begins at top"
+                            position="right"
+                            align="start"
+                            size="lg"
+                        />
+                    </div>
+
+                    {/* Center Alignment */}
+                    <div className="border rounded-lg p-6 bg-muted/30">
+                        <div className="mb-4">
+                            <p className="text-xs font-semibold text-muted-foreground mb-2 uppercase tracking-wide">Center Align</p>
+                            <p className="text-xs text-muted-foreground">Text centered vertically</p>
+                        </div>
+                        <AvatarPro
+                            src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png"
+                            fallback="RC"
+                            label="Center Alignment"
+                            description="Text vertically centered"
+                            position="right"
+                            align="center"
+                            size="lg"
+                        />
+                    </div>
+
+                    {/* End Alignment */}
+                    <div className="border rounded-lg p-6 bg-muted/30">
+                        <div className="mb-4">
+                            <p className="text-xs font-semibold text-muted-foreground mb-2 uppercase tracking-wide">End Align</p>
+                            <p className="text-xs text-muted-foreground">Text aligns to bottom</p>
+                        </div>
+                        <AvatarPro
+                            src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png"
+                            fallback="RE"
+                            label="End Alignment"
+                            description="Text ends at bottom"
+                            position="right"
+                            align="end"
+                            size="lg"
+                        />
+                    </div>
                 </div>
             </div>
 
+            {/* Top Position Alignments */}
             <div>
-                <h3 className="font-semibold text-lg mb-4">Top Position - Different Alignments</h3>
-                <div className="flex gap-8 justify-around">
-                    <AvatarPro
-                        src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png"
-                        fallback="TS"
-                        label="Start"
-                        description="Start aligned"
-                        position="top"
-                        align="start"
-                        size="lg"
-                    />
-                    <AvatarPro
-                        src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png"
-                        fallback="TC"
-                        label="Center"
-                        description="Center aligned"
-                        position="top"
-                        align="center"
-                        size="lg"
-                    />
-                    <AvatarPro
-                        src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png"
-                        fallback="TE"
-                        label="End"
-                        description="End aligned"
-                        position="top"
-                        align="end"
-                        size="lg"
-                    />
+                <h3 className="font-bold text-xl mb-2">Top Position Alignments</h3>
+                <p className="text-sm text-muted-foreground mb-6">Text appears above avatar. Alignment controls horizontal positioning of the text block.</p>
+                <div className="border rounded-lg p-8 bg-muted/30">
+                    <div className="flex gap-12 justify-around items-end">
+                        {/* Start Alignment */}
+                        <div className="flex flex-col items-center">
+                            <div className="mb-4 text-center">
+                                <p className="text-xs font-semibold text-muted-foreground mb-1 uppercase tracking-wide">Start Align</p>
+                                <p className="text-xs text-muted-foreground">Text aligns left</p>
+                            </div>
+                            <AvatarPro
+                                src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-3.png"
+                                fallback="TS"
+                                label="Start"
+                                description="Left aligned"
+                                position="top"
+                                align="start"
+                                size="lg"
+                            />
+                        </div>
+
+                        {/* Center Alignment */}
+                        <div className="flex flex-col items-center">
+                            <div className="mb-4 text-center">
+                                <p className="text-xs font-semibold text-muted-foreground mb-1 uppercase tracking-wide">Center Align</p>
+                                <p className="text-xs text-muted-foreground">Text centered</p>
+                            </div>
+                            <AvatarPro
+                                src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png"
+                                fallback="TC"
+                                label="Center"
+                                description="Centered"
+                                position="top"
+                                align="center"
+                                size="lg"
+                            />
+                        </div>
+
+                        {/* End Alignment */}
+                        <div className="flex flex-col items-center">
+                            <div className="mb-4 text-center">
+                                <p className="text-xs font-semibold text-muted-foreground mb-1 uppercase tracking-wide">End Align</p>
+                                <p className="text-xs text-muted-foreground">Text aligns right</p>
+                            </div>
+                            <AvatarPro
+                                src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-1.png"
+                                fallback="TE"
+                                label="End"
+                                description="Right aligned"
+                                position="top"
+                                align="end"
+                                size="lg"
+                            />
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {/* Left Position Alignments */}
+            <div>
+                <h3 className="font-bold text-xl mb-2">Left Position Alignments</h3>
+                <p className="text-sm text-muted-foreground mb-6">Text appears to the left of avatar. Alignment controls vertical positioning of the text block.</p>
+                <div className="grid grid-cols-3 gap-6">
+                    {/* Start Alignment */}
+                    <div className="border rounded-lg p-6 bg-muted/30">
+                        <div className="mb-4">
+                            <p className="text-xs font-semibold text-muted-foreground mb-2 uppercase tracking-wide">Start Align</p>
+                            <p className="text-xs text-muted-foreground">Text aligns to top</p>
+                        </div>
+                        <AvatarPro
+                            src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-6.png"
+                            fallback="LS"
+                            label="Start"
+                            description="Top aligned"
+                            position="left"
+                            align="start"
+                            size="lg"
+                        />
+                    </div>
+
+                    {/* Center Alignment */}
+                    <div className="border rounded-lg p-6 bg-muted/30">
+                        <div className="mb-4">
+                            <p className="text-xs font-semibold text-muted-foreground mb-2 uppercase tracking-wide">Center Align</p>
+                            <p className="text-xs text-muted-foreground">Text centered vertically</p>
+                        </div>
+                        <AvatarPro
+                            src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-2.png"
+                            fallback="LC"
+                            label="Center"
+                            description="Centered"
+                            position="left"
+                            align="center"
+                            size="lg"
+                        />
+                    </div>
+
+                    {/* End Alignment */}
+                    <div className="border rounded-lg p-6 bg-muted/30">
+                        <div className="mb-4">
+                            <p className="text-xs font-semibold text-muted-foreground mb-2 uppercase tracking-wide">End Align</p>
+                            <p className="text-xs text-muted-foreground">Text aligns to bottom</p>
+                        </div>
+                        <AvatarPro
+                            src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-7.png"
+                            fallback="LE"
+                            label="End"
+                            description="Bottom aligned"
+                            position="left"
+                            align="end"
+                            size="lg"
+                        />
+                    </div>
+                </div>
+            </div>
+
+            {/* Bottom Position Alignments */}
+            <div>
+                <h3 className="font-bold text-xl mb-2">Bottom Position Alignments</h3>
+                <p className="text-sm text-muted-foreground mb-6">Text appears below avatar. Alignment controls horizontal positioning of the text block.</p>
+                <div className="border rounded-lg p-8 bg-muted/30">
+                    <div className="flex gap-12 justify-around">
+                        {/* Start Alignment */}
+                        <div className="flex flex-col items-center">
+                            <div className="mb-4 text-center">
+                                <p className="text-xs font-semibold text-muted-foreground mb-1 uppercase tracking-wide">Start Align</p>
+                                <p className="text-xs text-muted-foreground">Text aligns left</p>
+                            </div>
+                            <AvatarPro
+                                src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-3.png"
+                                fallback="BS"
+                                label="Start"
+                                description="Left aligned"
+                                position="bottom"
+                                align="start"
+                                size="lg"
+                            />
+                        </div>
+
+                        {/* Center Alignment */}
+                        <div className="flex flex-col items-center">
+                            <div className="mb-4 text-center">
+                                <p className="text-xs font-semibold text-muted-foreground mb-1 uppercase tracking-wide">Center Align</p>
+                                <p className="text-xs text-muted-foreground">Text centered</p>
+                            </div>
+                            <AvatarPro
+                                src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png"
+                                fallback="BC"
+                                label="Center"
+                                description="Centered"
+                                position="bottom"
+                                align="center"
+                                size="lg"
+                            />
+                        </div>
+
+                        {/* End Alignment */}
+                        <div className="flex flex-col items-center">
+                            <div className="mb-4 text-center">
+                                <p className="text-xs font-semibold text-muted-foreground mb-1 uppercase tracking-wide">End Align</p>
+                                <p className="text-xs text-muted-foreground">Text aligns right</p>
+                            </div>
+                            <AvatarPro
+                                src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-1.png"
+                                fallback="BE"
+                                label="End"
+                                description="Right aligned"
+                                position="bottom"
+                                align="end"
+                                size="lg"
+                            />
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {/* Quick Reference Table */}
+            <div className="border rounded-lg p-6 bg-muted/20">
+                <h4 className="font-semibold mb-4">Alignment Quick Reference</h4>
+                <div className="overflow-x-auto">
+                    <table className="w-full text-sm">
+                        <thead className="border-b">
+                            <tr>
+                                <th className="text-left py-2 px-3 font-semibold">Position</th>
+                                <th className="text-left py-2 px-3 font-semibold">Start</th>
+                                <th className="text-left py-2 px-3 font-semibold">Center</th>
+                                <th className="text-left py-2 px-3 font-semibold">End</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr className="border-b">
+                                <td className="py-2 px-3 font-medium">Right</td>
+                                <td className="py-2 px-3">Text at top</td>
+                                <td className="py-2 px-3">Text centered</td>
+                                <td className="py-2 px-3">Text at bottom</td>
+                            </tr>
+                            <tr className="border-b">
+                                <td className="py-2 px-3 font-medium">Left</td>
+                                <td className="py-2 px-3">Text at top</td>
+                                <td className="py-2 px-3">Text centered</td>
+                                <td className="py-2 px-3">Text at bottom</td>
+                            </tr>
+                            <tr className="border-b">
+                                <td className="py-2 px-3 font-medium">Top</td>
+                                <td className="py-2 px-3">Text at left</td>
+                                <td className="py-2 px-3">Text centered</td>
+                                <td className="py-2 px-3">Text at right</td>
+                            </tr>
+                            <tr>
+                                <td className="py-2 px-3 font-medium">Bottom</td>
+                                <td className="py-2 px-3">Text at left</td>
+                                <td className="py-2 px-3">Text centered</td>
+                                <td className="py-2 px-3">Text at right</td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
             </div>
         </div>
@@ -1488,12 +2856,54 @@ export const AlignmentOptions: Story = {
     parameters: {
         docs: {
             source: {
-                code: `<AvatarPro ... position="right" align="start" />
-<AvatarPro ... position="right" align="center" />
-<AvatarPro ... position="right" align="end" />`,
+                code: `import { AvatarPro } from '@c4/reactui';
+
+// Right position with different alignments
+<AvatarPro
+  src="..."
+  fallback="RS"
+  label="Start Alignment"
+  description="Text at top"
+  position="right"
+  align="start"
+  size="lg"
+/>
+
+// Top position with different alignments
+<AvatarPro
+  src="..."
+  fallback="TS"
+  label="Start"
+  description="Text at left"
+  position="top"
+  align="start"
+  size="lg"
+/>
+
+// Left position with different alignments
+<AvatarPro
+  src="..."
+  fallback="LS"
+  label="Start"
+  description="Text at top"
+  position="left"
+  align="start"
+  size="lg"
+/>
+
+// Bottom position with different alignments
+<AvatarPro
+  src="..."
+  fallback="BS"
+  label="Start"
+  description="Text at left"
+  position="bottom"
+  align="start"
+  size="lg"
+/>`,
             },
             description: {
-                story: 'Shows how alignment affects label and description positioning within each layout direction.'
+                story: 'Demonstrates all alignment options (start, center, end) across all four positions (right, left, top, bottom). Each position has different alignment behavior: horizontal positions (left/right) align vertically, while vertical positions (top/bottom) align horizontally.'
             }
         }
     }
@@ -1502,53 +2912,62 @@ export const AlignmentOptions: Story = {
 // Gap size variations
 export const GapSizes: Story = {
     render: () => (
-        <div className="grid grid-cols-2 gap-8 p-4">
-            <div className="space-y-6">
-                <h3 className="font-semibold text-lg">Horizontal Gaps (Right Position)</h3>
-                <div className="space-y-4">
-                    <div>
-                        <p className="text-sm text-gray-500 mb-2">None</p>
+        <div className="space-y-12 p-6">
+            {/* Horizontal Gaps Section */}
+            <div>
+                <h3 className="font-bold text-xl mb-2">Horizontal Gaps (Right Position)</h3>
+                <p className="text-sm text-muted-foreground mb-6">Control spacing between avatar and text when positioned right</p>
+                <div className="grid grid-cols-2 gap-6">
+                    {/* None Gap */}
+                    <div className="border rounded-lg p-4 bg-muted/30">
+                        <p className="text-xs font-semibold text-muted-foreground mb-3 uppercase tracking-wide">Gap: None (gap-0)</p>
                         <AvatarPro
                             src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png"
                             fallback="N"
                             label="No Gap"
-                            description="No spacing"
+                            description="Avatar and text touch"
                             position="right"
                             gap="none"
                             size="lg"
                         />
                     </div>
-                    <div>
-                        <p className="text-sm text-gray-500 mb-2">Small</p>
+
+                    {/* Small Gap */}
+                    <div className="border rounded-lg p-4 bg-muted/30">
+                        <p className="text-xs font-semibold text-muted-foreground mb-3 uppercase tracking-wide">Gap: Small (gap-2)</p>
                         <AvatarPro
                             src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png"
                             fallback="S"
                             label="Small Gap"
-                            description="Small spacing"
+                            description="Minimal spacing"
                             position="right"
                             gap="sm"
                             size="lg"
                         />
                     </div>
-                    <div>
-                        <p className="text-sm text-gray-500 mb-2">Medium</p>
+
+                    {/* Medium Gap */}
+                    <div className="border rounded-lg p-4 bg-muted/30">
+                        <p className="text-xs font-semibold text-muted-foreground mb-3 uppercase tracking-wide">Gap: Medium (gap-3)</p>
                         <AvatarPro
                             src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png"
                             fallback="M"
                             label="Medium Gap"
-                            description="Medium spacing"
+                            description="Balanced spacing"
                             position="right"
                             gap="md"
                             size="lg"
                         />
                     </div>
-                    <div>
-                        <p className="text-sm text-gray-500 mb-2">Large</p>
+
+                    {/* Large Gap */}
+                    <div className="border rounded-lg p-4 bg-muted/30">
+                        <p className="text-xs font-semibold text-muted-foreground mb-3 uppercase tracking-wide">Gap: Large (gap-4)</p>
                         <AvatarPro
                             src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png"
                             fallback="L"
                             label="Large Gap"
-                            description="Large spacing"
+                            description="Generous spacing"
                             position="right"
                             gap="lg"
                             size="lg"
@@ -1557,45 +2976,99 @@ export const GapSizes: Story = {
                 </div>
             </div>
 
-            <div className="space-y-6">
-                <h3 className="font-semibold text-lg">Vertical Gaps (Bottom Position)</h3>
-                <div className="flex gap-4 justify-around">
-                    <AvatarPro
-                        src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png"
-                        fallback="N"
-                        label="None"
-                        description="No gap"
-                        position="bottom"
-                        gap="none"
-                        size="lg"
-                    />
-                    <AvatarPro
-                        src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png"
-                        fallback="S"
-                        label="Small"
-                        description="Small gap"
-                        position="bottom"
-                        gap="sm"
-                        size="lg"
-                    />
-                    <AvatarPro
-                        src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png"
-                        fallback="M"
-                        label="Medium"
-                        description="Medium gap"
-                        position="bottom"
-                        gap="md"
-                        size="lg"
-                    />
-                    <AvatarPro
-                        src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png"
-                        fallback="L"
-                        label="Large"
-                        description="Large gap"
-                        position="bottom"
-                        gap="lg"
-                        size="lg"
-                    />
+            {/* Vertical Gaps Section */}
+            <div>
+                <h3 className="font-bold text-xl mb-2">Vertical Gaps (Bottom Position)</h3>
+                <p className="text-sm text-muted-foreground mb-6">Control spacing between avatar and text when positioned below</p>
+                <div className="border rounded-lg p-8 bg-muted/30">
+                    <div className="flex flex-wrap items-start justify-around gap-12">
+                        {/* None Gap */}
+                        <div className="flex flex-col items-center">
+                            <p className="text-xs font-semibold text-muted-foreground mb-4 uppercase tracking-wide">None</p>
+                            <div className="h-48">
+                                <AvatarPro
+                                    src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png"
+                                    fallback="N"
+                                    label="None"
+                                    description="No spacing"
+                                    position="bottom"
+                                    gap="none"
+                                    size="lg"
+                                />
+                            </div>
+                        </div>
+
+                        {/* Small Gap */}
+                        <div className="flex flex-col items-center">
+                            <p className="text-xs font-semibold text-muted-foreground mb-4 uppercase tracking-wide">Small</p>
+                            <div className="h-48">
+                                <AvatarPro
+                                    src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png"
+                                    fallback="S"
+                                    label="Small"
+                                    description="Tight spacing"
+                                    position="bottom"
+                                    gap="sm"
+                                    size="lg"
+                                />
+                            </div>
+                        </div>
+
+                        {/* Medium Gap */}
+                        <div className="flex flex-col items-center">
+                            <p className="text-xs font-semibold text-muted-foreground mb-4 uppercase tracking-wide">Medium</p>
+                            <div className="h-48">
+                                <AvatarPro
+                                    src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png"
+                                    fallback="M"
+                                    label="Medium"
+                                    description="Default spacing"
+                                    position="bottom"
+                                    gap="md"
+                                    size="lg"
+                                />
+                            </div>
+                        </div>
+
+                        {/* Large Gap */}
+                        <div className="flex flex-col items-center">
+                            <p className="text-xs font-semibold text-muted-foreground mb-4 uppercase tracking-wide">Large</p>
+                            <div className="h-48">
+                                <AvatarPro
+                                    src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png"
+                                    fallback="L"
+                                    label="Large"
+                                    description="Open spacing"
+                                    position="bottom"
+                                    gap="lg"
+                                    size="lg"
+                                />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {/* Quick Reference */}
+            <div className="border rounded-lg p-6 bg-muted/20">
+                <h4 className="font-semibold mb-4">Gap Size Reference</h4>
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
+                    <div>
+                        <span className="font-semibold">None</span>
+                        <p className="text-xs text-muted-foreground">gap-0 (0px)</p>
+                    </div>
+                    <div>
+                        <span className="font-semibold">Small</span>
+                        <p className="text-xs text-muted-foreground">gap-2 (8px)</p>
+                    </div>
+                    <div>
+                        <span className="font-semibold">Medium</span>
+                        <p className="text-xs text-muted-foreground">gap-3 (12px)</p>
+                    </div>
+                    <div>
+                        <span className="font-semibold">Large</span>
+                        <p className="text-xs text-muted-foreground">gap-4 (16px)</p>
+                    </div>
                 </div>
             </div>
         </div>
@@ -1603,13 +3076,36 @@ export const GapSizes: Story = {
     parameters: {
         docs: {
             source: {
-                code: `<AvatarPro ... gap="none" />
-<AvatarPro ... gap="sm" />
-<AvatarPro ... gap="md" />
-<AvatarPro ... gap="lg" />`,
+                code: `// Right position with gap control
+<AvatarPro
+  src="..."
+  fallback="M"
+  label="Medium Gap"
+  description="Balanced spacing"
+  position="right"
+  gap="md"
+  size="lg"
+/>
+
+// Bottom position with gap control
+<AvatarPro
+  src="..."
+  fallback="M"
+  label="Medium"
+  description="Default spacing"
+  position="bottom"
+  gap="md"
+  size="lg"
+/>
+
+// All available gap sizes
+<AvatarPro ... gap="none" />  {/* gap-0 - 0px */}
+<AvatarPro ... gap="sm" />    {/* gap-2 - 8px */}
+<AvatarPro ... gap="md" />    {/* gap-3 - 12px */}
+<AvatarPro ... gap="lg" />    {/* gap-4 - 16px */}`,
             },
             description: {
-                story: 'Demonstrates different gap sizes for spacing control between avatar and text content.'
+                story: 'Demonstrates gap size variations for both horizontal (right position) and vertical (bottom position) layouts. Each gap level provides proportionally more spacing, allowing fine-tuned control over the distance between avatar and text content.'
             }
         }
     }
@@ -1618,46 +3114,153 @@ export const GapSizes: Story = {
 // Composite pattern examples
 export const CompositePattern: Story = {
     render: () => (
-        <div className="space-y-8 p-4">
+        <div className="space-y-12 p-6">
+            {/* Section 1: Basic Composite Pattern */}
             <div>
-                <h3 className="font-semibold text-lg mb-4">Composite Pattern - Manual Control</h3>
-                <div className="space-y-6">
+                <h3 className="font-bold text-xl mb-2">Basic Composite Pattern</h3>
+                <p className="text-sm text-muted-foreground mb-6">Use AvatarProGroup as a flexible container with individual atomic components</p>
+                <div className="space-y-4 border rounded-lg p-6 bg-muted/30">
                     <AvatarProGroup position="right" align="start" gap="md">
-                        <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png" fallback="CP"
-                                   size="lg"/>
+                        <AvatarPro 
+                            src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png" 
+                            fallback="CP"
+                            size="lg"
+                        />
                         <div className="space-y-1">
-                            <AvatarProLabel size="lg">Custom Composite</AvatarProLabel>
+                            <AvatarProLabel size="lg" className="font-semibold">Custom Composite</AvatarProLabel>
                             <AvatarProDescription size="lg">Built with atomic components</AvatarProDescription>
-                            <AvatarProDescription size="lg" className="text-blue-600">
-                                Additional custom description
+                        </div>
+                    </AvatarProGroup>
+                </div>
+            </div>
+
+            {/* Section 2: Custom Styling */}
+            <div>
+                <h3 className="font-bold text-xl mb-2">Styling Individual Components</h3>
+                <p className="text-sm text-muted-foreground mb-6">Each atomic component can be styled independently for custom designs</p>
+                <div className="space-y-4 border rounded-lg p-6 bg-muted/30">
+                    <AvatarProGroup position="right" align="center" gap="md">
+                        <AvatarPro 
+                            src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-3.png" 
+                            fallback="SL"
+                            size="lg"
+                            className="ring-2 ring-blue-500"
+                        />
+                        <div className="space-y-1">
+                            <AvatarProLabel 
+                                size="lg" 
+                                className="font-bold text-blue-600"
+                            >
+                                Styled Label
+                            </AvatarProLabel>
+                            <AvatarProDescription 
+                                size="lg" 
+                                className="text-blue-500/70"
+                            >
+                                Custom color and styling applied
                             </AvatarProDescription>
                         </div>
                     </AvatarProGroup>
+                </div>
+            </div>
 
-                    <AvatarProGroup position="left" align="center" gap="lg">
-                        <div className="text-right space-y-1">
-                            <AvatarProLabel size="xl" className="text-purple-700 font-bold">
-                                Enhanced Label
-                            </AvatarProLabel>
-                            <AvatarProDescription size="xl" className="text-gray-600">
-                                Full compositional control
+            {/* Section 3: Multiple Descriptions */}
+            <div>
+                <h3 className="font-bold text-xl mb-2">Multiple Content Layers</h3>
+                <p className="text-sm text-muted-foreground mb-6">Combine multiple descriptions or add custom elements for rich information</p>
+                <div className="space-y-4 border rounded-lg p-6 bg-muted/30">
+                    <AvatarProGroup position="right" align="start" gap="md">
+                        <AvatarPro 
+                            src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-6.png" 
+                            fallback="ML"
+                            size="lg"
+                        />
+                        <div className="space-y-2">
+                            <AvatarProLabel size="lg" className="font-semibold">Multiple Layers</AvatarProLabel>
+                            <AvatarProDescription size="lg">Primary description</AvatarProDescription>
+                            <AvatarProDescription size="sm" className="text-muted-foreground">
+                                Secondary description with more details
                             </AvatarProDescription>
+                            <div className="flex gap-2 pt-1">
+                                <span className="inline-block px-2 py-0.5 bg-green-100 text-green-700 text-xs rounded font-medium">
+                                    Active
+                                </span>
+                                <span className="inline-block px-2 py-0.5 bg-blue-100 text-blue-700 text-xs rounded font-medium">
+                                    Verified
+                                </span>
+                            </div>
                         </div>
-                        <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png" fallback="EC"
-                                   size="xl"/>
                     </AvatarProGroup>
+                </div>
+            </div>
 
-                    <AvatarProGroup position="top" align="center" gap="sm">
-                        <div className="text-center space-y-1">
-                            <AvatarProLabel size="lg" className="text-green-600">
-                                Top Aligned
-                            </AvatarProLabel>
-                            <AvatarProDescription size="lg">
-                                Centered above avatar
+            {/* Section 4: Different Positions with Alignment */}
+            <div>
+                <h3 className="font-bold text-xl mb-2">Position & Alignment Control</h3>
+                <p className="text-sm text-muted-foreground mb-6">Combine positioning and alignment for precise layout control</p>
+                <div className="grid grid-cols-2 gap-6">
+                    {/* Left Position */}
+                    <div className="border rounded-lg p-6 bg-muted/30">
+                        <p className="text-xs text-muted-foreground mb-3 font-medium">Left Position - Center Align</p>
+                        <AvatarProGroup position="left" align="center" gap="lg">
+                            <div className="text-right space-y-1">
+                                <AvatarProLabel size="md" className="font-semibold">Left Layout</AvatarProLabel>
+                                <AvatarProDescription size="md">Text precedes avatar</AvatarProDescription>
+                            </div>
+                            <AvatarPro 
+                                src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-1.png" 
+                                fallback="LL"
+                                size="lg"
+                            />
+                        </AvatarProGroup>
+                    </div>
+
+                    {/* Top Position */}
+                    <div className="border rounded-lg p-6 bg-muted/30">
+                        <p className="text-xs text-muted-foreground mb-3 font-medium">Top Position - Center Align</p>
+                        <div className="flex justify-center">
+                            <AvatarProGroup position="top" align="center" gap="sm">
+                                <div className="text-center space-y-1">
+                                    <AvatarProLabel size="md" className="font-semibold">Top Layout</AvatarProLabel>
+                                    <AvatarProDescription size="md">Text above avatar</AvatarProDescription>
+                                </div>
+                                <AvatarPro 
+                                    src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-2.png" 
+                                    fallback="TL"
+                                    size="lg"
+                                />
+                            </AvatarProGroup>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {/* Section 5: Complex Composite */}
+            <div>
+                <h3 className="font-bold text-xl mb-2">Advanced Composite Pattern</h3>
+                <p className="text-sm text-muted-foreground mb-6">Wrap with additional elements for richer interactions</p>
+                <div className="space-y-4 border rounded-lg p-6 bg-muted/30">
+                    <AvatarProGroup position="right" align="start" gap="md">
+                        <div className="relative">
+                            <AvatarPro 
+                                src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-7.png" 
+                                fallback="AD"
+                                size="lg"
+                            />
+                            <span className="absolute -bottom-1 -right-1 w-4 h-4 bg-green-500 border-2 border-white rounded-full"></span>
+                        </div>
+                        <div className="space-y-2 flex-1">
+                            <div className="flex items-center justify-between">
+                                <AvatarProLabel size="lg" className="font-semibold">Advanced Design</AvatarProLabel>
+                                <span className="text-xs px-2 py-1 bg-amber-100 text-amber-700 rounded font-medium">
+                                    Online
+                                </span>
+                            </div>
+                            <AvatarProDescription size="lg">UI/UX Designer</AvatarProDescription>
+                            <AvatarProDescription size="sm" className="text-muted-foreground">
+                                Available for collaboration
                             </AvatarProDescription>
                         </div>
-                        <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png" fallback="TA"
-                                   size="lg"/>
                     </AvatarProGroup>
                 </div>
             </div>
@@ -1668,16 +3271,54 @@ export const CompositePattern: Story = {
             source: {
                 code: `import { AvatarPro, AvatarProGroup, AvatarProLabel, AvatarProDescription } from '@c4/reactui';
 
+// Basic composite with flexible layout
 <AvatarProGroup position="right" align="start" gap="md">
   <AvatarPro src="..." fallback="CP" size="lg" />
   <div className="space-y-1">
-    <AvatarProLabel size="lg">Custom Composite</AvatarProLabel>
-    <AvatarProDescription size="lg">Built with atomic components</AvatarProDescription>
+    <AvatarProLabel size="lg" className="font-semibold">
+      Custom Composite
+    </AvatarProLabel>
+    <AvatarProDescription size="lg">
+      Built with atomic components
+    </AvatarProDescription>
   </div>
+</AvatarProGroup>
+
+// Advanced composite with status indicator
+<AvatarProGroup position="right" align="start" gap="md">
+  <div className="relative">
+    <AvatarPro src="..." fallback="AD" size="lg" />
+    <span className="absolute -bottom-1 -right-1 w-4 h-4 bg-green-500 rounded-full border-2 border-white"></span>
+  </div>
+  <div className="space-y-2 flex-1">
+    <div className="flex items-center justify-between">
+      <AvatarProLabel size="lg" className="font-semibold">
+        Advanced Design
+      </AvatarProLabel>
+      <span className="text-xs bg-amber-100 text-amber-700 px-2 py-1 rounded font-medium">
+        Online
+      </span>
+    </div>
+    <AvatarProDescription size="lg">
+      UI/UX Designer
+    </AvatarProDescription>
+    <AvatarProDescription size="sm" className="text-muted-foreground">
+      Available for collaboration
+    </AvatarProDescription>
+  </div>
+</AvatarProGroup>
+
+// Left-positioned composite
+<AvatarProGroup position="left" align="center" gap="lg">
+  <div className="text-right space-y-1">
+    <AvatarProLabel size="lg">Left Layout</AvatarProLabel>
+    <AvatarProDescription size="lg">Text precedes avatar</AvatarProDescription>
+  </div>
+  <AvatarPro src="..." fallback="LL" size="lg" />
 </AvatarProGroup>`,
             },
             description: {
-                story: 'Shows the compositional pattern using AvatarProGroup, AvatarProLabel, and AvatarProDescription for maximum flexibility.'
+                story: 'Demonstrates the compositional pattern using AvatarProGroup, AvatarProLabel, and AvatarProDescription. This pattern provides maximum flexibility for custom designs, allowing independent styling of each component and unlimited combinations of layouts, content layers, and interactive elements.'
             }
         }
     }
