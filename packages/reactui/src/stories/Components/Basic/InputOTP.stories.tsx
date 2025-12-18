@@ -107,7 +107,7 @@ export const Default: Story = {
     const { maxLength: _ignored, render: _render, children: _children, ...inputProps } = args;
 
     return (
-      <InputOTP {...inputProps} maxLength={total}>
+      <InputOTP {...inputProps} maxLength={total} pattern="^\d+$">
         {renderSplitGroups(firstGroup, secondGroup)}
       </InputOTP>
     );
@@ -155,6 +155,7 @@ export const Controlled: Story = {
         <InputOTP
           {...inputProps}
           maxLength={total}
+          pattern="^\d+$"
           value={value}
           onChange={(val) => {
             setValue(val);
@@ -302,7 +303,7 @@ export const Disabled: Story = {
     const { maxLength: _ignored, render: _render, children: _children, ...inputProps } = args;
 
     return (
-      <InputOTP {...inputProps} maxLength={total}>
+      <InputOTP {...inputProps} maxLength={total} pattern="^\d+$">
         {renderSplitGroups(firstGroup, secondGroup)}
       </InputOTP>
     );
@@ -314,7 +315,7 @@ export const WithoutSeparator: Story = {
     const { maxLength: _ignored, render: _render, children: _children, ...inputProps } = args;
 
     return (
-      <InputOTP {...inputProps} maxLength={total}>
+      <InputOTP {...inputProps} maxLength={total} pattern="^\d+$">
         <InputOTPGroup>
           {Array.from({ length: total }).map((_, index) => (
             <InputOTPSlot key={index} index={index} />
@@ -330,7 +331,7 @@ export const DifferentLengths: Story = {
       {[4, 6, 8].map((len) => (
         <div key={len}>
           <h5>Length = {len}</h5>
-          <InputOTP maxLength={len}>
+          <InputOTP maxLength={len} pattern="^\d+$">
             <InputOTPGroup>
               {Array.from({ length: Math.ceil(len / 2) }).map((_, i) => (
                 <InputOTPSlot key={i} index={i} />
@@ -389,7 +390,7 @@ export const OTPForm: Story = {
                 <FormItem>
                   <FormLabel>One-Time Password</FormLabel>
                   <FormControl>
-                    <InputOTP maxLength={6} {...field}>
+                    <InputOTP maxLength={6} pattern="^\d+$" {...field}>
                       <InputOTPGroup>
                         <InputOTPSlot index={0} />
                         <InputOTPSlot index={1} />
@@ -422,7 +423,7 @@ export const InputOTPResend: Story = {
     return (
      <div className='space-y-3'>
       <Label htmlFor={id}>Input OTP with resend</Label>
-      <InputOTP id={id} maxLength={4}>
+      <InputOTP id={id} maxLength={4} pattern="^\d+$">
         <InputOTPGroup>
           <InputOTPSlot index={0} />
           <InputOTPSlot index={1} />
@@ -507,7 +508,7 @@ export const InputOTPWithResendTimer: Story = {
     return (
       <div className='space-y-3'>
         <Label htmlFor={id}>Input OTP with resend timer</Label>
-        <InputOTP id={id} maxLength={4}>
+        <InputOTP id={id} maxLength={4} pattern="^\d+$">
           <InputOTPGroup>
             <InputOTPSlot index={0} />
             <InputOTPSlot index={1} />
@@ -612,7 +613,7 @@ export const InputOTPOutlined: Story = {
     return (
       <div className='space-y-3'>
         <Label htmlFor={id}>Input OTP outlined</Label>
-        <InputOTP id={id} maxLength={4}>
+        <InputOTP id={id} maxLength={4} pattern="^\d+$">
           <InputOTPGroup className='gap-2 *:data-[slot=input-otp-slot]:rounded-md *:data-[slot=input-otp-slot]:border'>
             <InputOTPSlot index={0} />
             <InputOTPSlot index={1} />
@@ -663,7 +664,7 @@ export const InputOTPFilled: Story = {
     return (
       <div className='space-y-3'>
         <Label htmlFor={id}>Input OTP filled</Label>
-        <InputOTP id={id} maxLength={4}>
+        <InputOTP id={id} maxLength={4} pattern="^\d+$">
           <InputOTPGroup className='*:data-[slot=input-otp-slot]:bg-muted gap-2 *:data-[slot=input-otp-slot]:rounded-md *:data-[slot=input-otp-slot]:border *:data-[slot=input-otp-slot]:border-transparent *:data-[slot=input-otp-slot]:shadow-none'>
             <InputOTPSlot index={0} />
             <InputOTPSlot index={1} />
@@ -714,7 +715,7 @@ export const InputOTPMinimal: Story = {
     return (
       <div className='space-y-3'>
         <Label htmlFor={id}>Input OTP minimal</Label>
-        <InputOTP id={id} maxLength={4}>
+        <InputOTP id={id} maxLength={4} pattern="^\d+$">
           <InputOTPGroup className='gap-2 *:data-[active=true]:ring-0 *:data-[slot=input-otp-slot]:rounded-none *:data-[slot=input-otp-slot]:border-0 *:data-[slot=input-otp-slot]:border-b-2 *:data-[slot=input-otp-slot]:shadow-none *:dark:data-[slot=input-otp-slot]:bg-transparent'>
             <InputOTPSlot index={0} />
             <InputOTPSlot index={1} />
@@ -765,7 +766,7 @@ export const InputOTPOutlinedGrouped: Story = {
     return (
       <div className='space-y-3'>
         <Label htmlFor={id}>Input OTP Outline Grouped</Label>
-        <InputOTP id={id} maxLength={6}>
+        <InputOTP id={id} maxLength={6} pattern="^\d+$">
           <InputOTPGroup className='gap-2 *:data-[slot=input-otp-slot]:rounded-md *:data-[slot=input-otp-slot]:border'>
             <InputOTPSlot index={0} />
             <InputOTPSlot index={1} />
@@ -827,7 +828,7 @@ export const InputOTPCustomSeparator: Story = {
     return (
       <div className='space-y-3'>
         <Label htmlFor={id}>Input OTP Custom Separator</Label>
-        <InputOTP id={id} maxLength={6}>
+        <InputOTP id={id} maxLength={6} pattern="^\d+$">
           <InputOTPGroup>
             <InputOTPSlot index={0} />
             <InputOTPSlot index={1} />
