@@ -279,21 +279,21 @@ export function MyComponent() {
       <TabsList className="bg-background rounded-none p-0 h-auto w-full justify-start overflow-x-auto">
         <TabsTrigger
           value="general"
-          className="flex items-center gap-2 bg-background data-[state=active]:border-primary-alt data-[state=active]:text-primary-alt dark:data-[state=active]:text-primary-alt dark:data-[state=active]:border-primary-alt h-full rounded-none border-0 border-b-2 border-transparent data-[state=active]:shadow-none px-4 py-2.5 font-medium text-sm text-foreground dark:text-foreground hover:text-foreground transition-colors whitespace-nowrap"
+          className="flex items-center gap-2 bg-background data-[state=active]:border-primary-alt dark:data-[state=active]:bg-background data-[state=active]:text-primary-alt dark:data-[state=active]:text-primary-alt dark:data-[state=active]:border-primary-alt h-full rounded-none border-0 border-b-2 border-transparent data-[state=active]:shadow-none px-4 py-2.5 font-medium text-sm text-foreground dark:text-foreground hover:text-foreground transition-colors whitespace-nowrap"
         >
           <ListCollapseIcon className="w-4 h-4"/>
           General
         </TabsTrigger>
         <TabsTrigger
           value="billing"
-          className="flex items-center gap-2 bg-background data-[state=active]:border-primary-alt data-[state=active]:text-primary-alt dark:data-[state=active]:text-primary-alt dark:data-[state=active]:border-primary-alt h-full rounded-none border-0 border-b-2 border-transparent data-[state=active]:shadow-none px-4 py-2.5 font-medium text-sm text-foreground dark:text-foreground hover:text-foreground transition-colors whitespace-nowrap"
+          className="flex items-center gap-2 bg-background data-[state=active]:border-primary-alt dark:data-[state=active]:bg-background data-[state=active]:text-primary-alt dark:data-[state=active]:text-primary-alt dark:data-[state=active]:border-primary-alt h-full rounded-none border-0 border-b-2 border-transparent data-[state=active]:shadow-none px-4 py-2.5 font-medium text-sm text-foreground dark:text-foreground hover:text-foreground transition-colors whitespace-nowrap"
         >
           <ReceiptTextIcon className="w-4 h-4"/>
           Billing
         </TabsTrigger>
         <TabsTrigger
           value="security"
-          className="flex items-center gap-2 bg-background data-[state=active]:border-primary-alt data-[state=active]:text-primary-alt dark:data-[state=active]:text-primary-alt dark:data-[state=active]:border-primary-alt h-full rounded-none border-0 border-b-2 border-transparent data-[state=active]:shadow-none px-4 py-2.5 font-medium text-sm text-foreground dark:text-foreground hover:text-foreground transition-colors whitespace-nowrap"
+          className="flex items-center gap-2 bg-background data-[state=active]:border-primary-alt dark:data-[state=active]:bg-background data-[state=active]:text-primary-alt dark:data-[state=active]:text-primary-alt dark:data-[state=active]:border-primary-alt h-full rounded-none border-0 border-b-2 border-transparent data-[state=active]:shadow-none px-4 py-2.5 font-medium text-sm text-foreground dark:text-foreground hover:text-foreground transition-colors whitespace-nowrap"
         >
           <ShieldCheckIcon className="w-4 h-4"/>
           Security
@@ -416,12 +416,12 @@ export function MyComponent() {
     return (
       <div className='w-full max-w-md'>
         <Tabs defaultValue='explore' className='gap-4'>
-          <TabsList className='bg-background rounded-none border-b p-0'>
+          <TabsList className='bg-background rounded-none p-0'>
             {tabs.map(tab => (
               <TabsTrigger
                 key={tab.value}
                 value={tab.value}
-                className='bg-background data-[state=active]:border-primary-alt data-[state=active]:text-primary-alt dark:data-[state=active]:text-primary-alt dark:data-[state=active]:border-primary-alt h-full rounded-none border-0 border-b-2 border-transparent data-[state=active]:shadow-none text-foreground dark:text-foreground'
+                className='bg-background data-[state=active]:border-primary-alt dark:data-[state=active]:bg-background data-[state=active]:text-primary-alt dark:data-[state=active]:text-primary-alt dark:data-[state=active]:border-primary-alt h-full rounded-none border-0 border-b-2 border-[--border] data-[state=active]:shadow-none text-foreground dark:text-foreground'
               >
                 {tab.name}
               </TabsTrigger>
@@ -503,14 +503,14 @@ export function MyComponent() {
         
         <TabsTrigger
           value="billing"
-          className="flex-none flex items-center gap-2 bg-background data-[state=active]:border-primary-alt data-[state=active]:text-primary-alt dark:data-[state=active]:text-primary-alt dark:data-[state=active]:border-primary-alt h-full rounded-none border-0 border-b-2 border-transparent data-[state=active]:shadow-none px-4 py-2.5 font-medium text-sm text-foreground dark:text-foreground hover:text-foreground transition-colors whitespace-nowrap"
+          className="flex-none flex items-center gap-2 bg-background dark:data-[state=active]:bg-background data-[state=active]:border-primary-alt data-[state=active]:text-primary-alt dark:data-[state=active]:text-primary-alt dark:data-[state=active]:border-primary-alt h-full rounded-none border-0 border-b-2 border-transparent data-[state=active]:shadow-none px-4 py-2.5 font-medium text-sm text-foreground dark:text-foreground hover:text-foreground transition-colors whitespace-nowrap"
         >
           <ReceiptTextIcon className="w-4 h-4"/>
           Billing
         </TabsTrigger>
         <TabsTrigger
           value="notifications"
-          className="group flex-none flex items-center gap-2 bg-background data-[state=active]:border-primary-alt data-[state=active]:text-primary-alt dark:data-[state=active]:text-primary-alt dark:data-[state=active]:border-primary-alt h-full rounded-none border-0 border-b-2 border-transparent data-[state=active]:shadow-none px-4 py-2.5 font-medium text-sm text-foreground dark:text-foreground hover:text-foreground transition-colors whitespace-nowrap"
+          className="group flex-none flex items-center gap-2 bg-background dark:data-[state=active]:bg-background data-[state=active]:border-primary-alt data-[state=active]:text-primary-alt dark:data-[state=active]:text-primary-alt dark:data-[state=active]:border-primary-alt h-full rounded-none border-0 border-b-2 border-transparent data-[state=active]:shadow-none px-4 py-2.5 font-medium text-sm text-foreground dark:text-foreground hover:text-foreground transition-colors whitespace-nowrap"
         >
           <BellIcon className="w-4 h-4"/>
           Notifications
@@ -519,7 +519,7 @@ export function MyComponent() {
         </TabsTrigger>
         <TabsTrigger
           value="updates"
-          className="group flex-none flex items-center gap-2 bg-background data-[state=active]:border-primary-alt data-[state=active]:text-primary-alt dark:data-[state=active]:text-primary-alt dark:data-[state=active]:border-primary-alt h-full rounded-none border-0 border-b-2 border-transparent data-[state=active]:shadow-none px-4 py-2.5 font-medium text-sm text-foreground dark:text-foreground hover:text-foreground transition-colors whitespace-nowrap"
+          className="group flex-none flex items-center gap-2 bg-background dark:data-[state=active]:bg-background data-[state=active]:border-primary-alt data-[state=active]:text-primary-alt dark:data-[state=active]:text-primary-alt dark:data-[state=active]:border-primary-alt h-full rounded-none border-0 border-b-2 border-transparent data-[state=active]:shadow-none px-4 py-2.5 font-medium text-sm text-foreground dark:text-foreground hover:text-foreground transition-colors whitespace-nowrap"
         >
           Updates
           <Badge variant="secondary" className="group-data-[state=active]:hidden">5</Badge>
@@ -656,9 +656,9 @@ export function MyComponent() {
   },
   render: () => {
     const tabClasses = {
-      sm: "flex-none flex items-center bg-background data-[state=active]:border-primary-alt dark:data-[state=active]:text-primary-alt data-[state=active]:text-primary-alt dark:data-[state=active]:border-primary-alt h-full rounded-none border-0 border-b-2 border-transparent data-[state=active]:shadow-none px-2 pt-0.5 pb-1 font-medium text-sm text-foreground dark:text-foreground transition-colors whitespace-nowrap",
-      md: "flex-none flex items-center bg-background data-[state=active]:border-primary-alt dark:data-[state=active]:text-primary-alt data-[state=active]:text-primary-alt dark:data-[state=active]:border-primary-alt h-full rounded-none border-0 border-b-2 border-transparent data-[state=active]:shadow-none px-2.5 py-1 font-medium text-sm text-foreground dark:text-foreground transition-colors whitespace-nowrap",
-      lg: "flex-none flex items-center bg-background data-[state=active]:border-primary-alt dark:data-[state=active]:text-primary-alt data-[state=active]:text-primary-alt dark:data-[state=active]:border-primary-alt h-full rounded-none border-0 border-b-2 border-transparent data-[state=active]:shadow-none px-3 pt-1 pb-0.5 font-medium text-base text-foreground dark:text-foreground transition-colors whitespace-nowrap",
+      sm: "flex-none flex items-center bg-background dark:data-[state=active]:bg-background data-[state=active]:border-primary-alt dark:data-[state=active]:text-primary-alt data-[state=active]:text-primary-alt dark:data-[state=active]:border-primary-alt h-full rounded-none border-0 border-b-2 border-[--border] data-[state=active]:shadow-none px-2 pt-0.5 pb-1 font-medium text-sm text-foreground dark:text-foreground transition-colors whitespace-nowrap",
+      md: "flex-none flex items-center bg-background dark:data-[state=active]:bg-background data-[state=active]:border-primary-alt dark:data-[state=active]:text-primary-alt data-[state=active]:text-primary-alt dark:data-[state=active]:border-primary-alt h-full rounded-none border-0 border-b-2 border-[--border] data-[state=active]:shadow-none px-2.5 py-1 font-medium text-sm text-foreground dark:text-foreground transition-colors whitespace-nowrap",
+      lg: "flex-none flex items-center bg-background dark:data-[state=active]:bg-background data-[state=active]:border-primary-alt dark:data-[state=active]:text-primary-alt data-[state=active]:text-primary-alt dark:data-[state=active]:border-primary-alt h-full rounded-none border-0 border-b-2 border-[--border] data-[state=active]:shadow-none px-3 pt-1 pb-0.5 font-medium text-base text-foreground dark:text-foreground transition-colors whitespace-nowrap",
     };
 
     const iconSizes = {
@@ -676,7 +676,7 @@ export function MyComponent() {
             <p className="text-sm text-foreground">Icon: 16×16, Text: 14px (text-sm)</p>
           </div>
           <Tabs defaultValue="general">
-            <TabsList className="bg-background rounded-none p-0 h-auto w-full justify-start border-b">
+            <TabsList className="bg-background rounded-none p-0 h-auto w-full justify-start ">
               <TabsTrigger value="general" className={tabClasses.sm}>
                 <ListCollapseIcon className={iconSizes.sm}/>
                 General
@@ -703,7 +703,7 @@ export function MyComponent() {
             <p className="text-sm text-foreground">Icon: 16×16, Text: 14px (text-sm)</p>
           </div>
           <Tabs defaultValue="general">
-            <TabsList className="bg-background rounded-none p-0 h-auto w-full justify-start border-b">
+            <TabsList className="bg-background rounded-none p-0 h-auto w-full justify-start">
               <TabsTrigger value="general" className={tabClasses.md}>
                 <ListCollapseIcon className={iconSizes.md}/>
                 General
@@ -730,7 +730,7 @@ export function MyComponent() {
             <p className="text-sm text-foreground">Icon: 20×20, Text: 16px (text-base)</p>
           </div>
           <Tabs defaultValue="general">
-            <TabsList className="bg-background rounded-none p-0 h-auto w-full justify-start border-b">
+            <TabsList className="bg-background rounded-none p-0 h-auto w-full justify-start">
               <TabsTrigger value="general" className={tabClasses.lg}>
                 <ListCollapseIcon className={iconSizes.lg}/>
                 General
