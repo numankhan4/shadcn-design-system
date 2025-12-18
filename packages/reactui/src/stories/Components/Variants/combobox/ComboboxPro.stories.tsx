@@ -159,7 +159,7 @@ export const Default: Story = {
  */
 export const Sizes: Story = {
   render: () => {
-    const sizes = ['sm', 'md', 'lg', 'xl'] as const;
+    const sizes = ['xs', 'sm', 'md', 'lg', 'xl'] as const;
     
     return (
       <div className="space-y-4">
