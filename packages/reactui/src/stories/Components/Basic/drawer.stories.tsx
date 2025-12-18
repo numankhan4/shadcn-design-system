@@ -143,6 +143,177 @@ export const Default: Story = {
 };
 
 /**
+ * Drawer with detailed content and close button, opens from bottom.
+ */
+export const WithCloseButton: Story = {
+  render: () => {
+    const [open, setOpen] = React.useState(false);
+
+    return (
+      <Drawer open={open} onOpenChange={setOpen}>
+        <DrawerTrigger asChild>
+          <Button variant="outline">Open Drawer</Button>
+        </DrawerTrigger>
+        <DrawerContent className="!rounded-t-none mb-6">
+          <button
+            type="button"
+            onClick={() => setOpen(false)}
+            className="ring-offset-background focus:ring-ring absolute top-4 right-4 rounded-xs opacity-70 transition-opacity hover:opacity-100 focus:ring-2 focus:ring-offset-2 focus:outline-hidden disabled:pointer-events-none"
+          >
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-card-foreground">
+              <path d="M17 7L7 17M7 7L17 17" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"></path>
+            </svg>
+            <span className="sr-only">Close</span>
+          </button>
+          <div className="p-4">
+            <div className="mb-2">
+              <h2 className="text-card-foreground text-2xl font-semibold">Edit profile</h2>
+              <p className="text-muted-foreground text-base mt-2">
+                Make changes to your profile here. Click save when you&apos;re done.
+              </p>
+            </div>
+            
+            <div className="mt-8">
+              <h3 className="text-card-foreground text-lg font-semibold mb-4">Lorem Ipsum</h3>
+              <div className="space-y-4 text-card-foreground">
+                <p>
+                  Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+                </p>
+                <p>
+                  Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+                </p>
+                <p>
+                  Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-2 mt-6">
+              <Button className="!rounded-[10px]" onClick={() => setOpen(false)}>Save Changes</Button>
+              <Button variant="outline" className="!rounded-[10px] !border-input" onClick={() => setOpen(false)}>Cancel</Button>
+            </div>
+          </div>
+        </DrawerContent>
+      </Drawer>
+    );
+  },
+};
+
+/**
+ * Drawer that opens from the left side with detailed content.
+ */
+export const FromLeft: Story = {
+  render: () => {
+    const [open, setOpen] = React.useState(false);
+
+    return (
+      <Drawer open={open} onOpenChange={setOpen} direction="left">
+        <DrawerTrigger asChild>
+          <Button variant="outline">Open Drawer from Left</Button>
+        </DrawerTrigger>
+        <DrawerContent className="mb-6 !w-[812px]">
+          <button
+            type="button"
+            onClick={() => setOpen(false)}
+            className="ring-offset-background focus:ring-ring absolute top-4 right-4 rounded-xs opacity-70 transition-opacity hover:opacity-100 focus:ring-2 focus:ring-offset-2 focus:outline-hidden disabled:pointer-events-none"
+          >
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-card-foreground">
+              <path d="M17 7L7 17M7 7L17 17" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"></path>
+            </svg>
+            <span className="sr-only">Close</span>
+          </button>
+          <div className="p-4">
+            <div className="mb-2">
+              <h2 className="text-card-foreground text-2xl font-semibold">Edit profile</h2>
+              <p className="text-muted-foreground text-base mt-2">
+                Make changes to your profile here. Click save when you&apos;re done.
+              </p>
+            </div>
+            
+            <div className="mt-8">
+              <h3 className="text-card-foreground text-lg font-semibold mb-4">Lorem Ipsum</h3>
+              <div className="space-y-4 text-card-foreground">
+                <p>
+                  Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+                </p>
+                <p>
+                  Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+                </p>
+                <p>
+                  Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-2 mt-6">
+              <Button className="!rounded-[10px]" onClick={() => setOpen(false)}>Save Changes</Button>
+              <Button variant="outline" className="!rounded-[10px] !border-input" onClick={() => setOpen(false)}>Cancel</Button>
+            </div>
+          </div>
+        </DrawerContent>
+      </Drawer>
+    );
+  },
+};
+
+/**
+ * Drawer that opens from the right side with detailed content.
+ */
+export const FromRight: Story = {
+  render: () => {
+    const [open, setOpen] = React.useState(false);
+
+    return (
+      <Drawer open={open} onOpenChange={setOpen} direction="right">
+        <DrawerTrigger asChild>
+          <Button variant="outline">Open Drawer from Right</Button>
+        </DrawerTrigger>
+        <DrawerContent className="mb-6 !w-[812px]">
+          <button
+            type="button"
+            onClick={() => setOpen(false)}
+            className="ring-offset-background focus:ring-ring absolute top-4 right-4 rounded-xs opacity-70 transition-opacity hover:opacity-100 focus:ring-2 focus:ring-offset-2 focus:outline-hidden disabled:pointer-events-none"
+          >
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-card-foreground">
+              <path d="M17 7L7 17M7 7L17 17" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"></path>
+            </svg>
+            <span className="sr-only">Close</span>
+          </button>
+          <div className="p-4">
+            <div className="mb-2">
+              <h2 className="text-card-foreground text-2xl font-semibold">Edit profile</h2>
+              <p className="text-muted-foreground text-base mt-2">
+                Make changes to your profile here. Click save when you&apos;re done.
+              </p>
+            </div>
+            
+            <div className="mt-8">
+              <h3 className="text-card-foreground text-lg font-semibold mb-4">Lorem Ipsum</h3>
+              <div className="space-y-4 text-card-foreground">
+                <p>
+                  Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+                </p>
+                <p>
+                  Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+                </p>
+                <p>
+                  Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-2 mt-6">
+              <Button className="!rounded-[10px]" onClick={() => setOpen(false)}>Save Changes</Button>
+              <Button variant="outline" className="!rounded-[10px] !border-input" onClick={() => setOpen(false)}>Cancel</Button>
+            </div>
+          </div>
+        </DrawerContent>
+      </Drawer>
+    );
+  },
+};
+
+/**
  * Responsive dialog that renders as a Dialog on desktop and Drawer on mobile.
  */
 export const ResponsiveDialog: Story = {
@@ -156,15 +327,15 @@ export const ResponsiveDialog: Story = {
           <DialogTrigger asChild>
             <Button variant="outline">Edit Profile</Button>
           </DialogTrigger>
-          <DialogContent className="sm:max-w-[425px]">
+          <DialogContent className="sm:max-w-[425px] [&_[data-slot=dialog-close]_svg]:text-card-foreground">
             <DialogHeader>
-              <DialogTitle>Edit profile</DialogTitle>
-              <DialogDescription>
+              <DialogTitle className="text-foreground">Edit profile</DialogTitle>
+              <DialogDescription className="text-muted-foreground">
                 Make changes to your profile here. Click save when you&apos;re
                 done.
               </DialogDescription>
             </DialogHeader>
-            <ProfileForm />
+            <ProfileForm onClose={() => setOpen(false)} />
           </DialogContent>
         </Dialog>
       );
@@ -175,37 +346,49 @@ export const ResponsiveDialog: Story = {
         <DrawerTrigger asChild>
           <Button variant="outline">Edit Profile</Button>
         </DrawerTrigger>
-        <DrawerContent>
+        <DrawerContent className="mb-10">
           <DrawerHeader className="text-left">
-            <DrawerTitle>Edit profile</DrawerTitle>
-            <DrawerDescription>
+            <DrawerTitle className="text-foreground">Edit profile</DrawerTitle>
+            <DrawerDescription className="text-muted-foreground">
               Make changes to your profile here. Click save when you&apos;re done.
             </DrawerDescription>
           </DrawerHeader>
-          <ProfileForm className="px-4" />
-          <DrawerFooter className="pt-2">
-            <DrawerClose asChild>
-              <Button variant="outline">Cancel</Button>
-            </DrawerClose>
-          </DrawerFooter>
+          <ProfileForm className="px-4" onClose={() => setOpen(false)} />
         </DrawerContent>
       </Drawer>
     );
   },
 };
 
-function ProfileForm({ className }: React.ComponentProps<"form">) {
+function ProfileForm({ className, onClose }: React.ComponentProps<"form"> & { onClose?: () => void }) {
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    onClose?.();
+  };
+
   return (
-    <form className={cn("grid items-start gap-6", className)}>
+    <form className={cn("grid items-start gap-6", className)} onSubmit={handleSubmit}>
       <div className="grid gap-3">
-        <Label htmlFor="email">Email</Label>
-        <Input type="email" id="email" defaultValue="shadcn@example.com" />
+        <Label htmlFor="email" className="text-foreground">Email</Label>
+        <Input 
+          type="email" 
+          id="email" 
+          defaultValue="shadcn@example.com"
+          className="text-foreground placeholder:text-muted-foreground h-8"
+        />
       </div>
       <div className="grid gap-3">
-        <Label htmlFor="username">Username</Label>
-        <Input id="username" defaultValue="@shadcn" />
+        <Label htmlFor="username" className="text-foreground">Username</Label>
+        <Input 
+          id="username" 
+          defaultValue="@shadcn"
+          className="text-foreground placeholder:text-muted-foreground h-8"
+        />
       </div>
-      <Button type="submit">Save changes</Button>
+      <div className="flex items-center justify-end gap-2">
+        <Button variant="outline" size="sm" type="button" onClick={onClose}>Cancel</Button>
+        <Button size="sm" type="submit">Save changes</Button>
+      </div>
     </form>
   );
 }
