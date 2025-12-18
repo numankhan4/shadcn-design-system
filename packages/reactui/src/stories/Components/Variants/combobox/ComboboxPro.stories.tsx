@@ -47,6 +47,42 @@ const teamMembers: ComboboxProOption[] = [
   { value: 'alice', label: 'Alice Williams' },
   { value: 'charlie', label: 'Charlie Brown' },
   { value: 'diana', label: 'Diana Prince' },
+    { value: 'john', label: 'John Doe' },
+  { value: 'jane', label: 'Jane Smith' },
+  { value: 'bob', label: 'Bob Johnson' },
+  { value: 'alice', label: 'Alice Williams' },
+  { value: 'charlie', label: 'Charlie Brown' },
+  { value: 'diana', label: 'Diana Prince' },
+      { value: 'john', label: 'John Doe' },
+  { value: 'jane', label: 'Jane Smith' },
+  { value: 'bob', label: 'Bob Johnson' },
+  { value: 'alice', label: 'Alice Williams' },
+  { value: 'charlie', label: 'Charlie Brown' },
+  { value: 'diana', label: 'Diana Prince' },
+      { value: 'john', label: 'John Doe' },
+  { value: 'jane', label: 'Jane Smith' },
+  { value: 'bob', label: 'Bob Johnson' },
+  { value: 'alice', label: 'Alice Williams' },
+  { value: 'charlie', label: 'Charlie Brown' },
+  { value: 'diana', label: 'Diana Prince' },
+      { value: 'john', label: 'John Doe' },
+  { value: 'jane', label: 'Jane Smith' },
+  { value: 'bob', label: 'Bob Johnson' },
+  { value: 'alice', label: 'Alice Williams' },
+  { value: 'charlie', label: 'Charlie Brown' },
+  { value: 'diana', label: 'Diana Prince' },
+      { value: 'john', label: 'John Doe' },
+  { value: 'jane', label: 'Jane Smith' },
+  { value: 'bob', label: 'Bob Johnson' },
+  { value: 'alice', label: 'Alice Williams' },
+  { value: 'charlie', label: 'Charlie Brown' },
+  { value: 'diana', label: 'Diana Prince' },
+      { value: 'john', label: 'John Doe' },
+  { value: 'jane', label: 'Jane Smith' },
+  { value: 'bob', label: 'Bob Johnson' },
+  { value: 'alice', label: 'Alice Williams' },
+  { value: 'charlie', label: 'Charlie Brown' },
+  { value: 'diana', label: 'Diana Prince' },
 ];
 
 const teamWithAvatars: ComboboxProOption[] = [
@@ -78,6 +114,36 @@ const teamWithAvatars: ComboboxProOption[] = [
   { 
     value: 'diana', 
     label: 'Diana Prince',
+    avatar: 'https://i.pravatar.cc/150?img=47'
+  },
+  { 
+    value: 'john', 
+    label: 'John Doe',
+    avatar: 'https://i.pravatar.cc/150?img=12'
+  },
+  { 
+    value: 'jane', 
+    label: 'Jane Smith',
+    avatar: 'https://i.pravatar.cc/150?img=5'
+  },
+  { 
+    value: 'bob', 
+    label: 'Bob Johnson',
+    avatar: 'https://i.pravatar.cc/150?img=33'
+  },
+  { 
+    value: 'alice', 
+    label: 'Alice Williams',
+    avatar: 'https://i.pravatar.cc/150?img=9'
+  },
+  { 
+    value: 'charlie', 
+    label: 'Charlie Brown',
+    avatar: 'https://i.pravatar.cc/150?img=68'
+  },
+  { 
+    value: 'babar', 
+    label: 'Babar Ali',
     avatar: 'https://i.pravatar.cc/150?img=47'
   },
 ];
