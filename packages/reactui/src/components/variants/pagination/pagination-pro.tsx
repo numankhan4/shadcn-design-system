@@ -75,7 +75,7 @@ export const PaginationProPageSize = React.forwardRef<
         onOpenChange={setIsOpen}
       >
         <SelectTrigger 
-          className={cn('text-sm font-normal px-2 py-0 !h-8 sm:!h-9 [&>svg]:text-card-foreground! text-foreground', isOpen ? 'text-foreground' : 'text-foreground')}
+          className={cn('text-sm font-normal px-2 py-0 !h-8 sm:!h-9 [&>svg]:text-card-foreground! [&>svg]:opacity-100! transition-colors', isOpen ? 'text-foreground' : 'text-muted-foreground')}
         >
           <SelectValue placeholder={pageSize}>
             {showLabel ? pageSize : `${pageSize}/page`}
@@ -538,7 +538,7 @@ export const PaginationProWithInput = React.forwardRef<
               onChange={(e) => handleInputChange(e.target.value)}
               onBlur={handleInputBlur}
               onKeyPress={handleInputKeyPress}
-              className="w-14 text-center border rounded-lg"
+              className="w-14 text-center border rounded-[8px]"
             />
             <PaginationNext 
               onClick={handleNext}
@@ -576,7 +576,7 @@ export const PaginationProWithInput = React.forwardRef<
                 onChange={(e) => handleInputChange(e.target.value)}
                 onBlur={handleInputBlur}
                 onKeyPress={handleInputKeyPress}
-                className="w-10 h-8 text-center border rounded-lg sm:px-2 px-0"
+                className="w-10 h-8 text-center border rounded-[8px] text-sm font-normal sm:px-2 px-0"
               />
               <PaginationNext 
                 onClick={handleNext}

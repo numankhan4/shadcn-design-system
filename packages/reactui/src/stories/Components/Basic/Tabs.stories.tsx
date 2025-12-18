@@ -102,7 +102,7 @@ export function MyComponent() {
   },
   render: (args) => (
     <Tabs {...args}>
-      <TabsList className="grid grid-cols-3 bg-accent">
+      <TabsList className="bg-accent">
         <TabsTrigger value="profile" className="border-0 px-3 text-foreground dark:text-foreground data-[state=active]:text-foreground dark:data-[state=active]:text-foreground dark:data-[state=active]:bg-background">Profile</TabsTrigger>
         <TabsTrigger value="settings" className="border-0 px-3 text-foreground dark:text-foreground data-[state=active]:text-foreground dark:data-[state=active]:text-foreground dark:data-[state=active]:bg-background">Settings</TabsTrigger>
         <TabsTrigger value="notifications" className="border-0 px-3 text-foreground dark:text-foreground data-[state=active]:text-foreground dark:data-[state=active]:text-foreground dark:data-[state=active]:bg-background">Notifications</TabsTrigger>
@@ -209,7 +209,7 @@ export function MyComponent() {
   },
   render: (args) => (
     <Tabs {...args}>
-      <TabsList className="grid grid-cols-3 bg-accent">
+      <TabsList className="bg-accent">
         <TabsTrigger value="account" className="border-0 px-3 text-foreground dark:text-foreground data-[state=active]:text-foreground dark:data-[state=active]:text-foreground dark:data-[state=active]:bg-background">Account</TabsTrigger>
         <TabsTrigger value="password" className="border-0 px-3 text-foreground dark:text-foreground data-[state=active]:text-foreground dark:data-[state=active]:text-foreground dark:data-[state=active]:bg-background">Password</TabsTrigger>
         <TabsTrigger value="billing" disabled className="border-0 px-3 text-foreground dark:text-foreground data-[state=active]:text-foreground dark:data-[state=active]:text-foreground dark:data-[state=active]:bg-background">
@@ -224,87 +224,6 @@ export function MyComponent() {
 };
 
 
-/** * Tabs with underline style for the active tab.
- */
-export const UnderlineTabs: Story = {
-  args: {
-    defaultValue: "general",
-  },
-  parameters: {
-    docs: {
-      description: {
-        story: 'Tabs with underline style indicator for active tab. Supports dark mode with border color changes.',
-      },
-      source: {
-        code: `import { Tabs, TabsContent, TabsList, TabsTrigger } from '@c4/reactui';
-import { ListCollapseIcon, ReceiptTextIcon, ShieldCheckIcon } from '@c4/shad-icons';
-
-export function MyComponent() {
-  return (
-    <Tabs defaultValue="general">
-      <TabsList className="bg-background rounded-none p-0 h-auto w-full justify-start border-b">
-        <TabsTrigger
-          value="general"
-          className="flex items-center gap-2 bg-background data-[state=active]:border-primary-alt data-[state=active]:text-primary-alt dark:data-[state=active]:text-primary-alt dark:data-[state=active]:border-primary-alt h-full rounded-none border-0 border-b-2 border-transparent data-[state=active]:shadow-none px-4 py-2.5 font-medium text-sm text-foreground dark:text-foreground hover:text-foreground transition-colors whitespace-nowrap"
-        >
-          <ListCollapseIcon className="w-4 h-4"/>
-          General
-        </TabsTrigger>
-        <TabsTrigger
-          value="billing"
-          className="flex items-center gap-2 bg-background data-[state=active]:border-primary-alt data-[state=active]:text-primary-alt dark:data-[state=active]:text-primary-alt dark:data-[state=active]:border-primary-alt h-full rounded-none border-0 border-b-2 border-transparent data-[state=active]:shadow-none px-4 py-2.5 font-medium text-sm text-foreground dark:text-foreground hover:text-foreground transition-colors whitespace-nowrap"
-        >
-          <ReceiptTextIcon className="w-4 h-4"/>
-          Billing
-        </TabsTrigger>
-        <TabsTrigger
-          value="security"
-          className="flex items-center gap-2 bg-background data-[state=active]:border-primary-alt data-[state=active]:text-primary-alt dark:data-[state=active]:text-primary-alt dark:data-[state=active]:border-primary-alt h-full rounded-none border-0 border-b-2 border-transparent data-[state=active]:shadow-none px-4 py-2.5 font-medium text-sm text-foreground dark:text-foreground hover:text-foreground transition-colors whitespace-nowrap"
-        >
-          <ShieldCheckIcon className="w-4 h-4"/>
-          Security
-        </TabsTrigger>
-      </TabsList>
-      <TabsContent value="general">General content.</TabsContent>
-      <TabsContent value="billing">Billing content.</TabsContent>
-      <TabsContent value="security">Security content.</TabsContent>
-    </Tabs>
-  );
-}`,
-      },
-    },
-  },
-  render: (args) => (
-    <Tabs {...args}>
-      <TabsList className="bg-background rounded-none p-0 h-auto w-full justify-start overflow-x-auto">
-        <TabsTrigger
-          value="general"
-          className="flex items-center gap-2 bg-background data-[state=active]:border-primary-alt dark:data-[state=active]:bg-background data-[state=active]:text-primary-alt dark:data-[state=active]:text-primary-alt dark:data-[state=active]:border-primary-alt h-full rounded-none border-0 border-b-2 border-transparent data-[state=active]:shadow-none px-4 py-2.5 font-medium text-sm text-foreground dark:text-foreground hover:text-foreground transition-colors whitespace-nowrap"
-        >
-          <ListCollapseIcon className="w-4 h-4"/>
-          General
-        </TabsTrigger>
-        <TabsTrigger
-          value="billing"
-          className="flex items-center gap-2 bg-background data-[state=active]:border-primary-alt dark:data-[state=active]:bg-background data-[state=active]:text-primary-alt dark:data-[state=active]:text-primary-alt dark:data-[state=active]:border-primary-alt h-full rounded-none border-0 border-b-2 border-transparent data-[state=active]:shadow-none px-4 py-2.5 font-medium text-sm text-foreground dark:text-foreground hover:text-foreground transition-colors whitespace-nowrap"
-        >
-          <ReceiptTextIcon className="w-4 h-4"/>
-          Billing
-        </TabsTrigger>
-        <TabsTrigger
-          value="security"
-          className="flex items-center gap-2 bg-background data-[state=active]:border-primary-alt dark:data-[state=active]:bg-background data-[state=active]:text-primary-alt dark:data-[state=active]:text-primary-alt dark:data-[state=active]:border-primary-alt h-full rounded-none border-0 border-b-2 border-transparent data-[state=active]:shadow-none px-4 py-2.5 font-medium text-sm text-foreground dark:text-foreground hover:text-foreground transition-colors whitespace-nowrap"
-        >
-          <ShieldCheckIcon className="w-4 h-4"/>
-          Security
-        </TabsTrigger>
-      </TabsList>
-      <TabsContent value="general">General content.</TabsContent>
-      <TabsContent value="billing">Billing content.</TabsContent>
-      <TabsContent value="security">Security content.</TabsContent>
-    </Tabs>
-  ),
-};
 
 export const TabsUnderlineDemo: Story = {
   args: {
@@ -416,12 +335,12 @@ export function MyComponent() {
     return (
       <div className='w-full max-w-md'>
         <Tabs defaultValue='explore' className='gap-4'>
-          <TabsList className='bg-background rounded-none p-0'>
+          <TabsList className='bg-background rounded-none p-0 h-auto w-full justify-start'>
             {tabs.map(tab => (
               <TabsTrigger
                 key={tab.value}
                 value={tab.value}
-                className='bg-background data-[state=active]:border-primary-alt dark:data-[state=active]:bg-background data-[state=active]:text-primary-alt dark:data-[state=active]:text-primary-alt dark:data-[state=active]:border-primary-alt h-full rounded-none border-0 border-b-2 border-[--border] data-[state=active]:shadow-none text-foreground dark:text-foreground'
+                className='flex-none flex items-center bg-background dark:data-[state=active]:bg-background data-[state=active]:border-primary-alt dark:data-[state=active]:text-primary-alt data-[state=active]:text-primary-alt dark:data-[state=active]:border-primary-alt h-full rounded-none border-0 border-b-2 border-[--border] data-[state=active]:shadow-none px-2.5 py-1 font-medium text-sm text-foreground dark:text-foreground transition-colors whitespace-nowrap'
               >
                 {tab.name}
               </TabsTrigger>
@@ -446,7 +365,7 @@ export function MyComponent() {
  */
 export const TabsWithIconsAndBadges: Story = {
   args: {
-    defaultValue: "billing",
+    defaultValue: "notifications",
   },
   parameters: {
     docs: {
@@ -500,17 +419,9 @@ export function MyComponent() {
   render: (args) => (
     <Tabs {...args}>
       <TabsList className="bg-background rounded-none p-0 h-auto w-full justify-start overflow-x-auto">
-        
-        <TabsTrigger
-          value="billing"
-          className="flex-none flex items-center gap-2 bg-background dark:data-[state=active]:bg-background data-[state=active]:border-primary-alt data-[state=active]:text-primary-alt dark:data-[state=active]:text-primary-alt dark:data-[state=active]:border-primary-alt h-full rounded-none border-0 border-b-2 border-transparent data-[state=active]:shadow-none px-4 py-2.5 font-medium text-sm text-foreground dark:text-foreground hover:text-foreground transition-colors whitespace-nowrap"
-        >
-          <ReceiptTextIcon className="w-4 h-4"/>
-          Billing
-        </TabsTrigger>
         <TabsTrigger
           value="notifications"
-          className="group flex-none flex items-center gap-2 bg-background dark:data-[state=active]:bg-background data-[state=active]:border-primary-alt data-[state=active]:text-primary-alt dark:data-[state=active]:text-primary-alt dark:data-[state=active]:border-primary-alt h-full rounded-none border-0 border-b-2 border-transparent data-[state=active]:shadow-none px-4 py-2.5 font-medium text-sm text-foreground dark:text-foreground hover:text-foreground transition-colors whitespace-nowrap"
+          className="group flex-none flex items-center gap-2 bg-background dark:data-[state=active]:bg-background data-[state=active]:border-primary-alt data-[state=active]:text-primary-alt dark:data-[state=active]:text-primary-alt dark:data-[state=active]:border-primary-alt h-full rounded-none border-0 border-b-2 border-[--border] data-[state=active]:shadow-none px-2.5 py-1 font-medium text-sm text-foreground dark:text-foreground hover:text-foreground transition-colors whitespace-nowrap"
         >
           <BellIcon className="w-4 h-4"/>
           Notifications
@@ -519,15 +430,13 @@ export function MyComponent() {
         </TabsTrigger>
         <TabsTrigger
           value="updates"
-          className="group flex-none flex items-center gap-2 bg-background dark:data-[state=active]:bg-background data-[state=active]:border-primary-alt data-[state=active]:text-primary-alt dark:data-[state=active]:text-primary-alt dark:data-[state=active]:border-primary-alt h-full rounded-none border-0 border-b-2 border-transparent data-[state=active]:shadow-none px-4 py-2.5 font-medium text-sm text-foreground dark:text-foreground hover:text-foreground transition-colors whitespace-nowrap"
+          className="group flex-none flex items-center gap-2 bg-background dark:data-[state=active]:bg-background data-[state=active]:border-primary-alt data-[state=active]:text-primary-alt dark:data-[state=active]:text-primary-alt dark:data-[state=active]:border-primary-alt h-full rounded-none border-0 border-b-2 border-[--border] data-[state=active]:shadow-none px-2.5 py-1 font-medium text-sm text-foreground dark:text-foreground hover:text-foreground transition-colors whitespace-nowrap"
         >
           Updates
           <Badge variant="secondary" className="group-data-[state=active]:hidden">5</Badge>
           <Badge variant="default" className="hidden group-data-[state=active]:inline-flex">5</Badge>
         </TabsTrigger>
       </TabsList>
-      <TabsContent value="general">General content.</TabsContent>
-      <TabsContent value="billing">Billing content.</TabsContent>
       <TabsContent value="notifications">Notifications content.</TabsContent>
       <TabsContent value="updates">Updates content.</TabsContent>
     </Tabs>
