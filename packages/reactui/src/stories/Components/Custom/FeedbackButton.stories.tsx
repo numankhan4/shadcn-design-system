@@ -72,6 +72,7 @@ export const FeedbackWidgetOne: Story = {
                                     shapeClassEmpty="text-muted-foreground"
                                     onChange={(value) => setRating(value)}
                                     isShapedItem
+                                    itemPadding="p-1"
                                 >
                                     <RatingItemPro shape={Angry} />
                                     <RatingItemPro shape={Frown} />
@@ -255,7 +256,7 @@ export const FeedbackWidgetTwo: Story = {
                     onChange={handleRatingChange}
                     className="flex justify-center gap-3 px-4 py-3"
                     selectedClassName="bg-accent rounded-lg"
-                    itemPadding="p-2"
+                    itemPadding="p-1"
                 />
                 <div
                     className={cn(
