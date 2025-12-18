@@ -78,8 +78,8 @@ export const Default: Story = {
         </DrawerTrigger>
         <DrawerContent className="!rounded-t-none mb-6">
           <div className="mx-auto w-full max-w-sm">
-            <DrawerHeader className="!text-left">
-              <DrawerTitle className="text-foreground">Move Goal</DrawerTitle>
+            <DrawerHeader className="!text-left !gap-3 md:gap-3 pt-6 pb-5">
+              <DrawerTitle className="text-card-foreground">Move Goal</DrawerTitle>
               <DrawerDescription>Set your daily activity goal.</DrawerDescription>
             </DrawerHeader>
             <div className="p-4 pb-0">
@@ -87,7 +87,7 @@ export const Default: Story = {
                 <Button
                   variant="outline"
                   size="icon"
-                  className="h-8 w-8 shrink-0 rounded-full border-input"
+                  className="h-8 w-8 shrink-0 rounded-full border-input shadow-[var(--shadow-default-sm)]"
                   onClick={() => onClick(-10)}
                   disabled={goal <= 200}
                 >
@@ -105,7 +105,7 @@ export const Default: Story = {
                 <Button
                   variant="outline"
                   size="icon"
-                  className="h-8 w-8 shrink-0 rounded-full border-input"
+                  className="h-8 w-8 shrink-0 rounded-full border-input shadow-[var(--shadow-default-sm)]"
                   onClick={() => onClick(10)}
                   disabled={goal >= 400}
                 >
@@ -130,9 +130,9 @@ export const Default: Story = {
               </div>
             </div>
             <DrawerFooter>
-              <Button className="!rounded-[10px]">Submit</Button>
+              <Button className="!rounded-[10px]">Save Changes</Button>
               <DrawerClose asChild>
-                <Button variant="outline" className="!rounded-[10px] !border-input">Cancel</Button>
+                <Button variant="outline" className="!rounded-[10px] !border-input text-primary">Cancel</Button>
               </DrawerClose>
             </DrawerFooter>
           </div>
@@ -154,13 +154,13 @@ export const WithCloseButton: Story = {
         <DrawerTrigger asChild>
           <Button variant="outline">Open Drawer</Button>
         </DrawerTrigger>
-        <DrawerContent className="!rounded-t-none mb-6">
+        <DrawerContent className="!rounded-t-none mb-6 overflow-y-auto">
           <button
             type="button"
             onClick={() => setOpen(false)}
-            className="ring-offset-background focus:ring-ring absolute top-4 right-4 rounded-xs opacity-70 transition-opacity hover:opacity-100 focus:ring-2 focus:ring-offset-2 focus:outline-hidden disabled:pointer-events-none"
+            className="ring-offset-background focus:ring-ring absolute top-4 right-4 rounded-xs opacity-70 transition-opacity hover:opacity-100 focus:ring-2 focus:ring-offset-2 focus:outline-hidden disabled:pointer-events-none text-card-foreground"
           >
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-card-foreground">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
               <path d="M17 7L7 17M7 7L17 17" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"></path>
             </svg>
             <span className="sr-only">Close</span>
@@ -189,8 +189,8 @@ export const WithCloseButton: Story = {
             </div>
 
             <div className="flex flex-col gap-2 mt-6">
-              <Button className="!rounded-[10px]" onClick={() => setOpen(false)}>Save Changes</Button>
-              <Button variant="outline" className="!rounded-[10px] !border-input" onClick={() => setOpen(false)}>Cancel</Button>
+              <Button className="!rounded-[10px] mt-5" onClick={() => setOpen(false)}>Save Changes</Button>
+              <Button variant="outline" className="!rounded-[10px] !border-input text-primary" onClick={() => setOpen(false)}>Cancel</Button>
             </div>
           </div>
         </DrawerContent>
@@ -211,13 +211,13 @@ export const FromTop: Story = {
         <DrawerTrigger asChild>
           <Button variant="outline">Open Drawer from Top</Button>
         </DrawerTrigger>
-        <DrawerContent className="!rounded-b-none mt-6">
+        <DrawerContent className="!rounded-b-none mt-6 overflow-y-auto">
           <button
             type="button"
             onClick={() => setOpen(false)}
-            className="ring-offset-background focus:ring-ring absolute top-4 right-4 rounded-xs opacity-70 transition-opacity hover:opacity-100 focus:ring-2 focus:ring-offset-2 focus:outline-hidden disabled:pointer-events-none"
+            className="ring-offset-background focus:ring-ring absolute top-4 right-4 rounded-xs opacity-70 transition-opacity hover:opacity-100 focus:ring-2 focus:ring-offset-2 focus:outline-hidden disabled:pointer-events-none text-card-foreground"
           >
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-card-foreground">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
               <path d="M17 7L7 17M7 7L17 17" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"></path>
             </svg>
             <span className="sr-only">Close</span>
@@ -246,8 +246,8 @@ export const FromTop: Story = {
             </div>
 
             <div className="flex flex-col gap-2 mt-6">
-              <Button className="!rounded-[10px]" onClick={() => setOpen(false)}>Save Changes</Button>
-              <Button variant="outline" className="!rounded-[10px] !border-input" onClick={() => setOpen(false)}>Cancel</Button>
+              <Button className="!rounded-[10px] mt-5" onClick={() => setOpen(false)}>Save Changes</Button>
+              <Button variant="outline" className="!rounded-[10px] !border-input text-primary" onClick={() => setOpen(false)}>Cancel</Button>
             </div>
           </div>
         </DrawerContent>
@@ -268,7 +268,7 @@ export const FromLeft: Story = {
         <DrawerTrigger asChild>
           <Button variant="outline">Open Drawer from Left</Button>
         </DrawerTrigger>
-        <DrawerContent className="mb-0 !w-[812px]">
+        <DrawerContent className="mb-0 !w-[812px] overflow-y-auto">
           <button
             type="button"
             onClick={() => setOpen(false)}
@@ -303,8 +303,8 @@ export const FromLeft: Story = {
             </div>
 
             <div className="flex flex-col gap-2 mt-auto">
-              <Button className="!rounded-[10px]" onClick={() => setOpen(false)}>Save Changes</Button>
-              <Button variant="outline" className="!rounded-[10px] !border-input" onClick={() => setOpen(false)}>Cancel</Button>
+              <Button className="!rounded-[10px] mt-5" onClick={() => setOpen(false)}>Save Changes</Button>
+              <Button variant="outline" className="!rounded-[10px] !border-input text-primary" onClick={() => setOpen(false)}>Cancel</Button>
             </div>
           </div>
         </DrawerContent>
@@ -325,13 +325,13 @@ export const FromRight: Story = {
         <DrawerTrigger asChild>
           <Button variant="outline">Open Drawer from Right</Button>
         </DrawerTrigger>
-        <DrawerContent className="mb-0 !w-[812px]">
+        <DrawerContent className="mb-0 !w-[812px] overflow-y-auto">
           <button
             type="button"
             onClick={() => setOpen(false)}
-            className="ring-offset-background focus:ring-ring absolute top-4 right-4 rounded-xs opacity-70 transition-opacity hover:opacity-100 focus:ring-2 focus:ring-offset-2 focus:outline-hidden disabled:pointer-events-none"
+            className="ring-offset-background focus:ring-ring absolute top-4 right-4 rounded-xs opacity-70 transition-opacity hover:opacity-100 focus:ring-2 focus:ring-offset-2 focus:outline-hidden disabled:pointer-events-none text-card-foreground"
           >
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-card-foreground">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
               <path d="M17 7L7 17M7 7L17 17" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"></path>
             </svg>
             <span className="sr-only">Close</span>
@@ -360,8 +360,8 @@ export const FromRight: Story = {
             </div>
 
             <div className="flex flex-col gap-2 mt-auto">
-              <Button className="!rounded-[10px]" onClick={() => setOpen(false)}>Save Changes</Button>
-              <Button variant="outline" className="!rounded-[10px] !border-input" onClick={() => setOpen(false)}>Cancel</Button>
+              <Button className="!rounded-[10px] mt-5" onClick={() => setOpen(false)}>Save Changes</Button>
+              <Button variant="outline" className="!rounded-[10px] !border-input text-primary" onClick={() => setOpen(false)}>Cancel</Button>
             </div>
           </div>
         </DrawerContent>
@@ -384,7 +384,7 @@ export const ResponsiveDialog: Story = {
           <DialogTrigger asChild>
             <Button variant="outline">Edit Profile</Button>
           </DialogTrigger>
-          <DialogContent className="sm:max-w-[425px] [&_[data-slot=dialog-close]_svg]:text-card-foreground">
+          <DialogContent className="sm:max-w-[500px] [&_[data-slot=dialog-close]_svg]:text-card-foreground">
             <DialogHeader>
               <DialogTitle className="text-foreground">Edit profile</DialogTitle>
               <DialogDescription className="text-muted-foreground">
@@ -443,7 +443,7 @@ function ProfileForm({ className, onClose }: React.ComponentProps<"form"> & { on
         />
       </div>
       <div className="flex items-center justify-end gap-2">
-        <Button variant="outline" size="sm" type="button" onClick={onClose}>Cancel</Button>
+        <Button variant="outline" size="sm" type="button" onClick={onClose} className="text-foreground">Cancel</Button>
         <Button size="sm" type="submit">Save changes</Button>
       </div>
     </form>
