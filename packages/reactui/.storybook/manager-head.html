@@ -16,6 +16,10 @@
   :root {
     --background: oklch(100.000% 0.00000 0);
     --foreground: oklch(21.162% 0.09889 265.520);
+    --primary: oklch(42.992% 0.23059 265.610);
+    --primary-alt: oklch(42.992% 0.23059 265.610);
+    --primary-subtle: oklch(98.202% 0.00924 242.835);
+    --primary-foreground: oklch(98.202% 0.00924 242.835);
     --muted: oklch(90.227% 0.04921 250.249);
     --muted-foreground: oklch(49.970% 0.00000 0);
     --sidebar: oklch(98.435% 0.00106 197.141);
@@ -33,6 +37,10 @@
   [data-theme="dark"] {
     --background: oklch(17.304% 0.00000 0);
     --foreground: oklch(98.510% 0.00000 0);
+    --primary: oklch(53.053% 0.26069 266.477);
+    --primary-alt: oklch(69.056% 0.16225 262.403);
+    --primary-subtle: oklch(21.162% 0.09889 265.520);
+    --primary-foreground: oklch(98.202% 0.00924 242.835);
     --muted: oklch(25.796% 0.04645 270.547);
     --muted-foreground: oklch(85.451% 0.00000 0);
     --sidebar: oklch(100.000% 0.00000 0);
@@ -104,7 +112,9 @@
 
   /* Hide default component icons */
   [data-nodetype="component"] svg[type="component"],
-  [data-nodetype="group"] svg[type="group"] {
+  [data-nodetype="group"] svg[type="group"],
+  [data-nodetype="document"] svg[type="document"],
+  [data-nodetype="story"] svg[type="story"] {
     display: none !important;
   }
 
@@ -114,7 +124,11 @@
     align-items: center;
   }
 
-  [data-nodetype="component"] button>div:first-child::after {
+  [data-nodetype="component"] button>div:first-child::after,
+  [data-nodetype="document"] a>div:first-child::after,
+  [data-nodetype="story"] a>div:first-child::after,
+  [data-nodetype="document"] #introduction-welcome--docs>div:first-child::after,
+  [data-nodetype="document"] #design-tokens-getting-started--docs>div:first-child::after {
     content: '';
     display: inline-block;
     width: 14px;
@@ -125,8 +139,79 @@
     background-size: contain;
     background-repeat: no-repeat;
     background-position: center;
-    opacity: 0.7;
+    
   }
+
+  /* Dark mode - use filter instead of separate image */
+  [data-theme="dark"] [data-nodetype="component"] button>div:first-child::after,
+  [data-theme="dark"] [data-nodetype="document"] a>div:first-child::after,
+  [data-theme="dark"] [data-nodetype="story"] a>div:first-child::after,
+  [data-theme="dark"] [data-nodetype="document"] #introduction-welcome--docs>div:first-child::after,
+  [data-theme="dark"] [data-nodetype="document"] #design-tokens-getting-started--docs>div:first-child::after {
+    filter: brightness(0) invert(1);
+  }
+
+  /* Hover state - change to white */
+  [data-nodetype="component"] button:hover>div:first-child::after,
+  [data-nodetype="document"] a:hover>div:first-child::after,
+  [data-nodetype="story"] a:hover>div:first-child::after {
+    filter: brightness(0) invert(1);
+  }
+
+  [data-nodetype="document"] #introduction-usage-guide--docs>div:first-child::after,
+  [data-nodetype="document"] #design-tokens-themes-usage--docs>div:first-child::after,
+  [data-nodetype="component"] #foundation-themecustomizer>div:first-child::after {
+    content: '';
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    margin-left: 4px;
+    margin-right: 4px;
+    background-image: url('./circle.svg');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    transition: filter 0.2s ease;
+  }
+
+  [data-theme="dark"] [data-nodetype="document"] #introduction-usage-guide--docs>div:first-child::after,
+  [data-theme="dark"] [data-nodetype="document"] #design-tokens-themes-usage--docs>div:first-child::after,
+  [data-theme="dark"] [data-nodetype="component"] #foundation-themecustomizer>div:first-child::after {
+    filter: brightness(0) invert(1);
+  }
+
+  [data-nodetype="document"] #introduction-usage-guide--docs:hover>div:first-child::after,
+  [data-nodetype="document"] #design-tokens-themes-usage--docs:hover>div:first-child::after,
+  [data-nodetype="component"] #foundation-themecustomizer:hover>div:first-child::after {
+    filter: brightness(0) invert(1);
+  }
+
+
+  [data-nodetype="document"] #introduction-changelog--docs>div:first-child::after,
+  [data-nodetype="component"] #foundation-shadows>div:first-child::after {
+    content: '';
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    margin-left: 4px;
+    margin-right: 4px;
+    background-image: url('./book.svg');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    transition: filter 0.2s ease;
+  }
+
+  [data-theme="dark"] [data-nodetype="document"] #introduction-changelog--docs>div:first-child::after,
+  [data-theme="dark"] [data-nodetype="component"] #foundation-shadows>div:first-child::after {
+    filter: brightness(0) invert(1);
+  }
+
+  [data-nodetype="document"] #introduction-changelog--docs:hover>div:first-child::after,
+  [data-nodetype="component"] #foundation-shadows:hover>div:first-child::after {
+    filter: brightness(0) invert(1);
+  }
+
 
   /* ============================================
      DARK MODE FIXES - Manager UI (Sidebar, Toolbar, Navigation)
@@ -204,7 +289,7 @@
     text-transform: capitalize;
   }
 
-  [data-theme="dark"] nav [data-nodetype] svg{
+  [data-theme="dark"] nav [data-nodetype] svg {
     color: var(--card-foreground) !important;
   }
 
@@ -224,15 +309,20 @@
   }
 
   /* Sidebar item hover states - FIX for hover visibility */
-  [data-theme="dark"] [role="navigation"] button:hover,
-  [data-theme="dark"] [role="navigation"] a:hover,
-  [data-theme="dark"] nav button:hover,
-  [data-theme="dark"] nav a:hover,
-  [data-theme="dark"] [data-nodetype] button:hover,
-  [data-theme="dark"] [data-item-id] button:hover,
-  [data-theme="dark"] [data-item-id] a:hover {
-    background-color: var(--muted) !important;
-    color: var(--foreground) !important;
+  [role="navigation"] button:hover,
+  [role="navigation"] a:hover,
+  nav button:hover,
+  nav #storybook-explorer-menu a:hover,
+  [data-nodetype] button:hover,
+  [data-item-id] button:hover,
+  [data-item-id] a:hover {
+    background-color: var(--primary) !important;
+    --tree-node-background-hover: var(--primary) !important;
+    color: var(--primary-foreground) !important;
+  }
+
+  nav #storybook-explorer-menu #storybook-explorer-tree .sidebar-item{
+    min-height: auto !important;
   }
 
   [data-theme="dark"] [role="navigation"] button:hover *,
