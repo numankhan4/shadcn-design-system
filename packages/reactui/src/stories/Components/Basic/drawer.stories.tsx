@@ -211,7 +211,7 @@ export const FromLeft: Story = {
         <DrawerTrigger asChild>
           <Button variant="outline">Open Drawer from Left</Button>
         </DrawerTrigger>
-        <DrawerContent className="mb-6 !w-[812px]">
+        <DrawerContent className="mb-0 !w-[812px]">
           <button
             type="button"
             onClick={() => setOpen(false)}
@@ -222,7 +222,7 @@ export const FromLeft: Story = {
             </svg>
             <span className="sr-only">Close</span>
           </button>
-          <div className="p-4">
+          <div className="p-4 h-full flex flex-col justify-between">
             <div className="mb-2">
               <h2 className="text-card-foreground text-2xl font-semibold">Edit profile</h2>
               <p className="text-muted-foreground text-base mt-2">
@@ -245,7 +245,7 @@ export const FromLeft: Story = {
               </div>
             </div>
 
-            <div className="flex flex-col gap-2 mt-6">
+            <div className="flex flex-col gap-2 mt-auto">
               <Button className="!rounded-[10px]" onClick={() => setOpen(false)}>Save Changes</Button>
               <Button variant="outline" className="!rounded-[10px] !border-input" onClick={() => setOpen(false)}>Cancel</Button>
             </div>
@@ -268,7 +268,7 @@ export const FromRight: Story = {
         <DrawerTrigger asChild>
           <Button variant="outline">Open Drawer from Right</Button>
         </DrawerTrigger>
-        <DrawerContent className="mb-6 !w-[812px]">
+        <DrawerContent className="mb-0 !w-[812px]">
           <button
             type="button"
             onClick={() => setOpen(false)}
@@ -279,7 +279,7 @@ export const FromRight: Story = {
             </svg>
             <span className="sr-only">Close</span>
           </button>
-          <div className="p-4">
+          <div className="p-4 h-full flex flex-col justify-between">
             <div className="mb-2">
               <h2 className="text-card-foreground text-2xl font-semibold">Edit profile</h2>
               <p className="text-muted-foreground text-base mt-2">
@@ -302,7 +302,7 @@ export const FromRight: Story = {
               </div>
             </div>
 
-            <div className="flex flex-col gap-2 mt-6">
+            <div className="flex flex-col gap-2 mt-auto">
               <Button className="!rounded-[10px]" onClick={() => setOpen(false)}>Save Changes</Button>
               <Button variant="outline" className="!rounded-[10px] !border-input" onClick={() => setOpen(false)}>Cancel</Button>
             </div>
