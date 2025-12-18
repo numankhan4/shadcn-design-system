@@ -1,6 +1,6 @@
 {
   "name": "@c4/component-variants",
-  "version": "0.1.0",
+  "version": "1.0.2",
   "description": "Extended component variations for C4 design system - installable via CLI",
   "type": "module",
   "main": "registry.json",
@@ -20,8 +20,6 @@
     "test": "node scripts/test-variants.js"
   },
   "dependencies": {
-    "@c4/reactui": "workspace:*",
-    "@c4/shad-icons": "workspace:*",
     "color": "^5.0.2",
     "lucide-react": "^0.400.0",
     "radix-ui": "^1.4.3",
@@ -31,10 +29,11 @@
   },
   "peerDependencies": {
     "@c4/reactui": ">=0.1.0",
+    "@c4/shad-icons": ">=0.1.0",
     "react": ">=18.0.0",
     "react-dom": ">=18.0.0",
     "clsx": ">=2.0.0",
-    "tailwind-merge": ">=2.0.0"
+    "tailwind-merge": ">=2.0.0 || ^3.0.0"
   },
   "devDependencies": {
     "typescript": "^5.0.0",
