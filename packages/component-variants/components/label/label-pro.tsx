@@ -93,7 +93,7 @@ export const LabelPro = React.forwardRef<
                     height="4"
                     viewBox="0 0 4 4"
                     fill="none"
-                    className="flex-shrink-0"
+                    className="shrink-0"
                 >
                     <circle cx="2" cy="2" r="2" fill="currentColor"/>
                 </svg>

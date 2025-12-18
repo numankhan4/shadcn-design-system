@@ -22,6 +22,7 @@
 
 import type {Meta, StoryObj} from '@storybook/react';
 import {LabelPro} from '../../../../components/variants/label/label-pro';
+import {Input} from '../../../../components/ui/Input';
 
 interface LabelProStoryProps {
     children: string;
@@ -363,10 +364,9 @@ export const FormIntegration: Story = {
                 >
                     {args.children}
                 </LabelPro>
-                <input
+                <Input
                     id="email"
                     type="email"
-                    className="w-full px-3 py-2 border border-input rounded-md text-sm"
                     placeholder="Enter your email"
                 />
             </div>
@@ -381,10 +381,9 @@ export const FormIntegration: Story = {
                 >
                     Password
                 </LabelPro>
-                <input
+                <Input
                     id="password"
                     type="password"
-                    className="w-full px-3 py-2 border border-input rounded-md text-sm"
                     placeholder="Enter your password"
                 />
             </div>
@@ -398,10 +397,9 @@ export const FormIntegration: Story = {
                 >
                     Phone Number
                 </LabelPro>
-                <input
+                <Input
                     id="phone"
                     type="tel"
-                    className="w-full px-3 py-2 border border-destructive rounded-md text-sm"
                     placeholder="Enter your phone"
                 />
             </div>
@@ -410,9 +408,10 @@ export const FormIntegration: Story = {
     parameters: {
         docs: {
             source: {
-                code: `<div className="space-y-2">
+                code: `import {Input} from "@c4/reactui"; 
+<div className="space-y-2">
   <LabelPro required htmlFor="email">Email Address</LabelPro>
-  <input 
+  <Input 
     id="email" 
     type="email" 
     className="w-full px-3 py-2 border border-input rounded-md" 
