@@ -32,13 +32,13 @@ const meta = {
   },
   render: (args) => (
     <ToggleGroup {...args}>
-      <ToggleGroupItem value="bold" aria-label="Toggle bold" className='hover:bg-accent hover:text-foreground border-input'>
+      <ToggleGroupItem value="bold" aria-label="Toggle bold" className='hover:bg-accent-alt hover:text-foreground border-input'>
         <BoldIcon className="h-4 w-4" />
       </ToggleGroupItem>
-      <ToggleGroupItem value="italic" aria-label="Toggle italic" className='hover:bg-accent hover:text-foreground border-input'>
+      <ToggleGroupItem value="italic" aria-label="Toggle italic" className='hover:bg-accent-alt hover:text-foreground border-input'>
         <ItalicIcon className="h-4 w-4" />
       </ToggleGroupItem>
-      <ToggleGroupItem value="underline" aria-label="Toggle underline" className='hover:bg-accent hover:text-foreground border-input'>
+      <ToggleGroupItem value="underline" aria-label="Toggle underline" className='hover:bg-accent-alt hover:text-foreground border-input'>
         <UnderlineIcon className="h-4 w-4" />
       </ToggleGroupItem>
     </ToggleGroup>
@@ -76,13 +76,13 @@ export const Sizes: Story = {
       <div className='mb-2'>
         <p className='mb-1'>Small</p>
         <ToggleGroup type="multiple" size="sm">
-          <ToggleGroupItem value="bold" aria-label="Toggle bold" className="hover:bg-accent hover:text-foreground border-input">
+          <ToggleGroupItem value="bold" aria-label="Toggle bold" className="hover:bg-accent-alt hover:text-foreground border-input">
             <BoldIcon className="h-4 w-4" />
           </ToggleGroupItem>
-          <ToggleGroupItem value="italic" aria-label="Toggle italic" className="hover:bg-accent hover:text-foreground border-input">
+          <ToggleGroupItem value="italic" aria-label="Toggle italic" className="hover:bg-accent-alt hover:text-foreground border-input">
             <ItalicIcon className="h-4 w-4" />
           </ToggleGroupItem>
-          <ToggleGroupItem value="underline" aria-label="Toggle underline" className="hover:bg-accent hover:text-foreground border-input">
+          <ToggleGroupItem value="underline" aria-label="Toggle underline" className="hover:bg-accent-alt hover:text-foreground border-input">
             <UnderlineIcon className="h-4 w-4" />
           </ToggleGroupItem>
         </ToggleGroup>
@@ -90,13 +90,13 @@ export const Sizes: Story = {
       <div className='mb-2'>
         <p className='mb-1'>Default</p>
         <ToggleGroup type="multiple" size="default">
-          <ToggleGroupItem value="bold" aria-label="Toggle bold" className="hover:bg-accent hover:text-foreground border-input">
+          <ToggleGroupItem value="bold" aria-label="Toggle bold" className="hover:bg-accent-alt hover:text-foreground border-input">
             <BoldIcon className="h-4 w-4" />
           </ToggleGroupItem>
-          <ToggleGroupItem value="italic" aria-label="Toggle italic" className="hover:bg-accent hover:text-foreground border-input">
+          <ToggleGroupItem value="italic" aria-label="Toggle italic" className="hover:bg-accent-alt hover:text-foreground border-input">
             <ItalicIcon className="h-4 w-4" />
           </ToggleGroupItem>
-          <ToggleGroupItem value="underline" aria-label="Toggle underline" className="hover:bg-accent hover:text-foreground border-input">
+          <ToggleGroupItem value="underline" aria-label="Toggle underline" className="hover:bg-accent-alt hover:text-foreground border-input">
             <UnderlineIcon className="h-4 w-4" />
           </ToggleGroupItem>
         </ToggleGroup>
@@ -104,13 +104,13 @@ export const Sizes: Story = {
       <div>
         <p className='mb-1'>Large</p>
         <ToggleGroup type="multiple" size="lg">
-          <ToggleGroupItem value="bold" aria-label="Toggle bold" className="hover:bg-accent hover:text-foreground border-input">
+          <ToggleGroupItem value="bold" aria-label="Toggle bold" className="hover:bg-accent-alt hover:text-foreground border-input">
             <BoldIcon className="h-4 w-4" />
           </ToggleGroupItem>
-          <ToggleGroupItem value="italic" aria-label="Toggle italic" className="hover:bg-accent hover:text-foreground border-input">
+          <ToggleGroupItem value="italic" aria-label="Toggle italic" className="hover:bg-accent-alt hover:text-foreground border-input">
             <ItalicIcon className="h-4 w-4" />
           </ToggleGroupItem>
-          <ToggleGroupItem value="underline" aria-label="Toggle underline" className="hover:bg-accent hover:text-foreground border-input">
+          <ToggleGroupItem value="underline" aria-label="Toggle underline" className="hover:bg-accent-alt hover:text-foreground border-input">
             <UnderlineIcon className="h-4 w-4" />
           </ToggleGroupItem>
         </ToggleGroup>
@@ -149,7 +149,7 @@ export const WithCustomColorAndSpacing: Story = {
       <ToggleGroupItem
         value="star"
         aria-label="Toggle star"
-        className="data-[state=on]:bg-transparent data-[state=on]:*:[svg]:fill-yellow-500 data-[state=on]:*:[svg]:stroke-yellow-500 hover:bg-accent"
+        className="data-[state=on]:bg-transparent data-[state=on]:*:[svg]:fill-yellow-500 data-[state=on]:*:[svg]:stroke-yellow-500 hover:bg-accent-alt"
       >
         <Star className="mr-2 h-4 w-4" />
         Star
@@ -157,7 +157,7 @@ export const WithCustomColorAndSpacing: Story = {
       <ToggleGroupItem
         value="heart"
         aria-label="Toggle heart"
-        className="data-[state=on]:bg-transparent data-[state=on]:*:[svg]:fill-red-500 data-[state=on]:*:[svg]:stroke-red-500 hover:bg-accent"
+        className="data-[state=on]:bg-transparent data-[state=on]:*:[svg]:fill-red-500 data-[state=on]:*:[svg]:stroke-red-500 hover:bg-accent-alt"
       >
         <Heart className="mr-2 h-4 w-4" />
         Heart
@@ -165,7 +165,7 @@ export const WithCustomColorAndSpacing: Story = {
       <ToggleGroupItem
         value="bookmark"
         aria-label="Toggle bookmark"
-        className="data-[state=on]:bg-transparent data-[state=on]:*:[svg]:fill-blue-500 data-[state=on]:*:[svg]:stroke-blue-500 hover:bg-accent"
+        className="data-[state=on]:bg-transparent data-[state=on]:*:[svg]:fill-blue-500 data-[state=on]:*:[svg]:stroke-blue-500 hover:bg-accent-alt"
       >
         <Bookmark className="mr-2 h-4 w-4" />
         Bookmark
