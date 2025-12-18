@@ -200,6 +200,63 @@ export const WithCloseButton: Story = {
 };
 
 /**
+ * Drawer with detailed content and close button, opens from top.
+ */
+export const FromTop: Story = {
+  render: () => {
+    const [open, setOpen] = React.useState(false);
+
+    return (
+      <Drawer open={open} onOpenChange={setOpen} direction="top">
+        <DrawerTrigger asChild>
+          <Button variant="outline">Open Drawer from Top</Button>
+        </DrawerTrigger>
+        <DrawerContent className="!rounded-b-none mt-6">
+          <button
+            type="button"
+            onClick={() => setOpen(false)}
+            className="ring-offset-background focus:ring-ring absolute top-4 right-4 rounded-xs opacity-70 transition-opacity hover:opacity-100 focus:ring-2 focus:ring-offset-2 focus:outline-hidden disabled:pointer-events-none"
+          >
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-card-foreground">
+              <path d="M17 7L7 17M7 7L17 17" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"></path>
+            </svg>
+            <span className="sr-only">Close</span>
+          </button>
+          <div className="p-4">
+            <div className="mb-2">
+              <h2 className="text-card-foreground text-2xl font-semibold">Edit profile</h2>
+              <p className="text-muted-foreground text-base mt-2">
+                Make changes to your profile here. Click save when you&apos;re done.
+              </p>
+            </div>
+            
+            <div className="mt-8">
+              <h3 className="text-card-foreground text-lg font-semibold mb-4">Lorem Ipsum</h3>
+              <div className="space-y-4 text-card-foreground">
+                <p>
+                  Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+                </p>
+                <p>
+                  Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+                </p>
+                <p>
+                  Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-2 mt-6">
+              <Button className="!rounded-[10px]" onClick={() => setOpen(false)}>Save Changes</Button>
+              <Button variant="outline" className="!rounded-[10px] !border-input" onClick={() => setOpen(false)}>Cancel</Button>
+            </div>
+          </div>
+        </DrawerContent>
+      </Drawer>
+    );
+  },
+};
+
+/**
  * Drawer that opens from the left side with detailed content.
  */
 export const FromLeft: Story = {
