@@ -75,7 +75,7 @@ export const PaginationProPageSize = React.forwardRef<
         onOpenChange={setIsOpen}
       >
         <SelectTrigger 
-          className={cn('text-sm font-normal px-2 py-0 !h-8 sm:!h-9 [&>svg]:text-card-foreground!', isOpen ? 'text-foreground' : 'text-muted-foreground')}
+          className={cn('text-sm font-normal px-2 py-0 !h-8 sm:!h-9 [&>svg]:text-card-foreground! text-foreground', isOpen ? 'text-foreground' : 'text-foreground')}
         >
           <SelectValue placeholder={pageSize}>
             {showLabel ? pageSize : `${pageSize}/page`}
@@ -200,7 +200,7 @@ export const PaginationPro = React.forwardRef<
               <PaginationPrevious
                 onClick={currentPage <= 1 ? undefined : () => onPageChange(currentPage - 1)}
                 className={cn(
-                  'hidden sm:flex [&>svg]:text-card-foreground!',
+                  'hidden sm:flex [&>svg]:text-card-foreground! !gap-2',
                   currentPage <= 1 ? 'opacity-50 cursor-not-allowed' : ''
                 )}
               >
@@ -210,7 +210,7 @@ export const PaginationPro = React.forwardRef<
               <PaginationPrevious
                 onClick={currentPage <= 1 ? undefined : () => onPageChange(currentPage - 1)}
                 className={cn(
-                  'sm:hidden flex-1 [&>svg]:text-card-foreground! h-8 w-8 p-2',
+                  'sm:hidden flex-1 [&>svg]:text-card-foreground! h-9 w-9 p-2',
                   currentPage <= 1 ? 'opacity-50 cursor-not-allowed' : ''
                 )}
               />
@@ -271,7 +271,7 @@ export const PaginationPro = React.forwardRef<
               <PaginationNext
                 onClick={currentPage >= totalPages ? undefined : () => onPageChange(currentPage + 1)}
                 className={cn(
-                  'hidden sm:flex [&>svg]:text-card-foreground!',
+                  'hidden sm:flex [&>svg]:text-card-foreground! !gap-2',
                   currentPage >= totalPages ? 'opacity-50 cursor-not-allowed' : ''
                 )}
               >
@@ -281,7 +281,7 @@ export const PaginationPro = React.forwardRef<
               <PaginationNext
                 onClick={currentPage >= totalPages ? undefined : () => onPageChange(currentPage + 1)}
                 className={cn(
-                  'sm:hidden flex-1 [&>svg]:text-card-foreground! h-8 w-8 p-2',
+                  'sm:hidden flex-1 [&>svg]:text-card-foreground! h-9 w-9 p-2',
                   currentPage >= totalPages ? 'opacity-50 cursor-not-allowed' : ''
                 )}
               />
@@ -313,7 +313,20 @@ export const PaginationPro = React.forwardRef<
                   <PaginationItem className="flex-1 sm:flex-none">
                     <PaginationPrevious
                       onClick={currentPage <= 1 ? undefined : () => onPageChange(currentPage - 1)}
-                      className={cn('flex-1 sm:flex-none [&>svg]:text-card-foreground! h-8 w-8 p-2 sm:h-auto sm:w-auto sm:p-0', currentPage <= 1 ? 'opacity-50 cursor-not-allowed' : '')}
+                      className={cn(
+                        'hidden sm:flex [&>svg]:text-card-foreground! !gap-2',
+                        currentPage <= 1 ? 'opacity-50 cursor-not-allowed' : ''
+                      )}
+                    >
+                      <span className="ml-2">Previous</span>
+                    </PaginationPrevious>
+                    {/* Mobile icon only */}
+                    <PaginationPrevious
+                      onClick={currentPage <= 1 ? undefined : () => onPageChange(currentPage - 1)}
+                      className={cn(
+                        'sm:hidden flex-1 [&>svg]:text-card-foreground! h-9 w-9 p-2',
+                        currentPage <= 1 ? 'opacity-50 cursor-not-allowed' : ''
+                      )}
                     />
                   </PaginationItem>
 
@@ -347,7 +360,20 @@ export const PaginationPro = React.forwardRef<
                   <PaginationItem className="flex-1 text-right sm:flex-none sm:text-left">
                     <PaginationNext
                       onClick={currentPage >= totalPages ? undefined : () => onPageChange(currentPage + 1)}
-                      className={cn('flex-1 text-right sm:flex-none sm:text-left [&>svg]:text-card-foreground! h-8 w-8 p-2 sm:h-auto sm:w-auto sm:p-0', currentPage >= totalPages ? 'opacity-50 cursor-not-allowed' : '')}
+                      className={cn(
+                        'hidden sm:flex [&>svg]:text-card-foreground! !gap-2',
+                        currentPage >= totalPages ? 'opacity-50 cursor-not-allowed' : ''
+                      )}
+                    >
+                      <span className="mr-2">Next</span>
+                    </PaginationNext>
+                    {/* Mobile icon only */}
+                    <PaginationNext
+                      onClick={currentPage >= totalPages ? undefined : () => onPageChange(currentPage + 1)}
+                      className={cn(
+                        'sm:hidden flex-1 [&>svg]:text-card-foreground! h-9 w-9 p-2',
+                        currentPage >= totalPages ? 'opacity-50 cursor-not-allowed' : ''
+                      )}
                     />
                   </PaginationItem>
                 </PaginationContent>
@@ -500,7 +526,7 @@ export const PaginationProWithInput = React.forwardRef<
             <PaginationPrevious 
               onClick={handlePrevious}
               className={cn(
-                'cursor-pointer [&>svg]:text-card-foreground!',
+                'cursor-pointer [&>svg]:text-card-foreground! !gap-2',
                 currentPage <= 1 ? 'opacity-50 cursor-not-allowed' : ''
               )}
             >
@@ -517,7 +543,7 @@ export const PaginationProWithInput = React.forwardRef<
             <PaginationNext 
               onClick={handleNext}
               className={cn(
-                'cursor-pointer [&>svg]:text-card-foreground!',
+                'cursor-pointer [&>svg]:text-card-foreground! !gap-2',
                 currentPage >= totalPages ? 'opacity-50 cursor-not-allowed' : ''
               )}
             >
