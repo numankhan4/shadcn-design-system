@@ -104,28 +104,110 @@
   },
   "dropdown-menu": {
     "base": {
-      "DropdownMenuItem": {
+      "DropdownMenuSubTrigger": {
         "_method": "PARTIAL_REPLACEMENT",
         "_description": "Dropdown menu item - replace focus background color",
-        "_actualClasses": "focus:bg-accent test-one",
+        "_actualClasses": "focus:bg-accent data-[state=open]:bg-accent",
         "overrides": [
           {
             "find": "focus:bg-accent",
             "replace": "focus:bg-accent-alt",
             "reason": "WCAG AAA compliant focus background color",
-            "dataSlot": "dropdown-menu-item"
+            "dataSlot": "dropdown-menu-sub-trigger"
           },
           {
-            "find": "test-one",
-            "replace": "test-verified",
-            "reason": "WCAG AAA compliant text color",
-            "dataSlot": "dropdown-menu-item"
+            "find": "data-[state=open]:bg-accent",
+            "replace": "data-[state=open]:bg-accent-alt",
+            "reason": "WCAG AAA compliant open background color",
+            "dataSlot": "dropdown-menu-sub-trigger"
+          }
+        ]
+      },
+      "DropdownMenuRadioItem": {
+        "_method": "PARTIAL_REPLACEMENT",
+        "_description": "Dropdown menu item - replace focus background color",
+        "_actualClasses": "focus:bg-accent",
+        "overrides": [
+          {
+            "find": "focus:bg-accent",
+            "replace": "focus:bg-accent-alt",
+            "reason": "WCAG AAA compliant focus background color",
+            "dataSlot": "dropdown-menu-radio-item"
+          }
+        ]
+      },
+      "DropdownMenuCheckboxItem": {
+        "_method": "PARTIAL_REPLACEMENT",
+        "_description": "Dropdown menu item - replace focus background color",
+        "_actualClasses": "focus:bg-accent",
+        "overrides": [
+          {
+            "find": "focus:bg-accent",
+            "replace": "focus:bg-accent-alt",
+            "reason": "WCAG AAA compliant focus background color",
+            "dataSlot": "dropdown-menu-checkbox-item"
+          }
+        ]
+      }
+    }
+  },
+  "context-menu": {
+    "base": {
+      "ContextMenuSubTrigger": {
+        "_method": "PARTIAL_REPLACEMENT",
+        "_description": "Dropdown menu item - replace focus background color",
+        "_actualClasses": "focus:bg-accent data-[state=open]:bg-accent",
+        "overrides": [
+          {
+            "find": "focus:bg-accent",
+            "replace": "focus:bg-accent-alt",
+            "reason": "WCAG AAA compliant focus background color",
+            "dataSlot": "context-menu-sub-trigger"
           },
           {
-            "find": "test-two",
-            "replace": "test-verified-two",
-            "reason": "WCAG AAA compliant text color",
-            "dataSlot": "dropdown-menu-item"
+            "find": "data-[state=open]:bg-accent",
+            "replace": "data-[state=open]:bg-accent-alt",
+            "reason": "WCAG AAA compliant open background color",
+            "dataSlot": "context-menu-sub-trigger"
+          }
+        ]
+      },
+      "ContextMenuItem": {
+        "_method": "PARTIAL_REPLACEMENT",
+        "_description": "Dropdown menu item - replace focus background color",
+        "_actualClasses": "focus:bg-accent",
+        "overrides": [
+          {
+            "find": "focus:bg-accent",
+            "replace": "focus:bg-accent-alt",
+            "reason": "WCAG AAA compliant focus background color",
+            "dataSlot": "context-menu-item"
+          }
+        ]
+      },
+      "ContextMenuCheckboxItem": {
+        "_method": "PARTIAL_REPLACEMENT",
+        "_description": "Dropdown menu item - replace focus background color",
+        "_actualClasses": "focus:bg-accent",
+        "overrides": [
+          {
+            "find": "focus:bg-accent",
+            "replace": "focus:bg-accent-alt",
+            "reason": "WCAG AAA compliant focus background color",
+            "dataSlot": "context-menu-checkbox-item"
+          }
+        ]
+      },
+      "ContextMenuRadioItem": {
+        "_method": "PARTIAL_REPLACEMENT",
+        "_description": "Dropdown menu item - replace focus background color",
+        "_actualClasses": "focus:bg-accent",
+        "overrides": [
+          {
+            "find": "focus:bg-accent",
+            "replace": "focus:bg-accent-alt",
+            "reason": "WCAG AAA compliant focus background color",
+            "dataSlot": "context-menu-radio-item"
           }
         ]
       }
