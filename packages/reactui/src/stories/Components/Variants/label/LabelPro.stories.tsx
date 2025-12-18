@@ -22,18 +22,6 @@
 
 import type {Meta, StoryObj} from '@storybook/react';
 import {LabelPro} from '../../../../components/variants/label/label-pro';
-import {
-    Button,
-    Checkbox,
-    Field,
-    FieldDescription,
-    FieldGroup, FieldLabel,
-    FieldLegend, FieldSeparator,
-    FieldSet,
-    Input,
-    Select, SelectContent, SelectItem,
-    SelectTrigger, SelectValue, Textarea
-} from "../../../../components";
 
 interface LabelProStoryProps {
     children: string;
