@@ -2124,7 +2124,7 @@ export const SwitchColors: Story = {
           defaultChecked
         />
         <Switch
-          className='data-[state=checked]:!bg-opacity-secondary-20 data-[state=checked]:[&_span]:!bg-muted-foreground data-[state=unchecked]:[&_span]:!bg-gray-600'
+          className='data-[state=checked]:!bg-opacity-secondary-20 data-[state=checked]:[&_span]:!bg-muted-foreground data-[state=unchecked]:[&_span]:!bg-muted-foreground'
           aria-label='Secondary Switch'
           defaultChecked
         />
