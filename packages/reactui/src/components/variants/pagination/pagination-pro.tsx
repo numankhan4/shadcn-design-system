@@ -75,7 +75,7 @@ export const PaginationProPageSize = React.forwardRef<
         onOpenChange={setIsOpen}
       >
         <SelectTrigger 
-          className={cn('text-sm font-normal px-2 py-0 !h-8 sm:!h-9 [&>svg]:text-card-foreground! [&>svg]:opacity-100! transition-colors', isOpen ? 'text-foreground' : 'text-muted-foreground')}
+          className={cn('text-sm font-normal px-2 py-0 !h-8 sm:!h-9 [&>svg]:text-muted-foreground! [&>svg]:opacity-100! transition-colors', isOpen ? 'text-foreground' : 'text-muted-foreground')}
         >
           <SelectValue placeholder={pageSize}>
             {showLabel ? pageSize : `${pageSize}/page`}

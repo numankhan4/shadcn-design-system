@@ -406,7 +406,7 @@ const ColorAreaforsmall = React.forwardRef<HTMLDivElement, ColorAreaProps>(
           }}
         />
         <div
-          className="absolute w-4 h-4 -ml-2 -mt-2 border-2 border-white rounded-full shadow-lg pointer-events-none"
+          className="absolute w-7 h-7 -ml-3.5 -mt-2 border-2 border-white rounded-full shadow-lg pointer-events-none"
           style={pointerPosition}
         >
           <div className="absolute inset-0.5 rounded-full border border-black/20" />
@@ -706,8 +706,11 @@ const ColorSliderWithoutText = React.forwardRef<HTMLDivElement, ColorSliderProps
           tabIndex={0}
         >
           <div
-            className="absolute top-1/2 -translate-y-1/2 w-5 h-5 -ml-2 rounded-full border border-primary/50 bg-background transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring pointer-events-none"
-            style={{ left: `${getPointerPosition()}%` }}
+            className="absolute top-1/2 -translate-y-1/2 w-7 h-7 -ml-2 rounded-full border-2 border-primary-foreground transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring pointer-events-none"
+            style={{ 
+              left: `${getPointerPosition()}%`,
+              backgroundColor: type === 'hue' ? `hsl(${value}, 100%, 50%)` : undefined
+            }}
           />
         </div>
       </div>
