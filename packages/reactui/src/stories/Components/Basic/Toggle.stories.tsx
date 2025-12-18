@@ -18,7 +18,7 @@ const meta: Meta<typeof Toggle> = {
   args: {
     children: <BoldIcon className="h-4 w-4" />,
     "aria-label": "Toggle bold",
-    className: "hover:bg-accent hover:text-foreground border-input",
+    className: "hover:bg-accent-alt hover:text-foreground border-input",
   },
   parameters: {
     layout: "centered",
@@ -51,19 +51,19 @@ export const Sizes: Story = {
     <div className="flex items-center gap-4">
       <div className='mr-2'>
         <p className='mb-1'>Small</p>
-        <Toggle size="sm" aria-label="Toggle bold small" className="hover:bg-accent hover:text-foreground border-input">
+        <Toggle size="sm" aria-label="Toggle bold small" className="hover:bg-accent-alt hover:text-foreground border-input">
           <BoldIcon className="h-4 w-4" />
         </Toggle>
       </div>
       <div className='mr-2'>
         <p className='mb-1'>Default</p>
-        <Toggle size="default" aria-label="Toggle bold default" className="hover:bg-accent hover:text-foreground border-input">
+        <Toggle size="default" aria-label="Toggle bold default" className="hover:bg-accent-alt hover:text-foreground border-input">
           <BoldIcon className="h-4 w-4" />
         </Toggle>
       </div>
       <div className='mr-2'>
         <p className='mb-1'>Large</p>
-        <Toggle size="lg" aria-label="Toggle bold large" className="hover:bg-accent hover:text-foreground border-input">
+        <Toggle size="lg" aria-label="Toggle bold large" className="hover:bg-accent-alt hover:text-foreground border-input">
           <BoldIcon className="h-4 w-4" />
         </Toggle>
       </div>

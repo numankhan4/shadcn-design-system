@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { GripVerticalIcon } from "@c4/shad-icons"
-const ResizablePrimitive = require("react-resizable-panels");
+import * as ResizablePrimitive from "react-resizable-panels"
 
 import { cn } from "../../utils/cn";
 
