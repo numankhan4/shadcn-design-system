@@ -252,7 +252,7 @@ function App() {
 export const Default: Story = {
   args: {
     mode: 'single',
-    size: 'md',
+    size: 'sm',
     className: 'border rounded-lg shadow-sm',
   },
   render: (args) => {
@@ -481,7 +481,7 @@ export const WithPresetsRange: Story = {
           selected={dateRange}
           onSelect={handleSelect}
           size="md"
-          className="border rounded-lg shadow-sm p-4"
+          className="border rounded-md shadow-sm p-3"
           calendarClassName="p-0"
         />
         <div style={{ marginTop: '1rem', fontSize: '0.875rem' }}>
@@ -518,7 +518,7 @@ const handleSelect = (date: any) => {
   selected={dateRange}
   onSelect={handleSelect}
   size="md"
-  className="border rounded-lg shadow-sm p-4"
+  className="border rounded-lg shadow-sm p-3"
   calendarClassName="p-0"
 />`,
       },
@@ -557,7 +557,7 @@ export const WithPresets: Story = {
           onSelect={handleSelect}
           size="md"
           numberOfMonths={2}
-          className="border rounded-lg shadow-sm p-4"
+          className="border rounded-lg shadow-sm p-3"
           calendarClassName="p-0"
         />
         <div style={{ marginTop: '1rem', fontSize: '0.875rem' }}>
@@ -594,7 +594,7 @@ const handleSelect = (date: any) => {
   selected={dateRange}
   onSelect={handleSelect}
   size="md"
-  className="border rounded-lg shadow-sm p-4"
+  className="border rounded-md shadow-sm p-3"
   calendarClassName="p-0"
 />`,
       },
@@ -632,7 +632,7 @@ export const WithCaptionLayoutPresets: Story = {
           selected={dateRange}
           onSelect={handleSelect}
           size="md"
-          className="border rounded-lg shadow-sm p-4"
+          className="border rounded-md shadow-sm p-3"
           calendarClassName="p-0"
           captionLayout={args.captionLayout}
         />
@@ -671,7 +671,7 @@ const handleSelect = (date: any) => {
   selected={dateRange}
   onSelect={handleSelect}
   size="md"
-  className="border rounded-lg shadow-sm p-4"
+  className="border rounded-md shadow-sm p-3"
   calendarClassName="p-0"
 />`,
       },
@@ -711,7 +711,7 @@ export const WithCustomPresets: Story = {
             { label: 'Yesterday', value: 'yesterday' },
             { label: 'This Week', value: 'this-week' },
           ]}
-          className="border rounded-lg shadow-sm p-4"
+          className="border rounded-md shadow-sm p-3"
           calendarClassName="p-0"
         />
         <div style={{ marginTop: '1rem', fontSize: '0.875rem' }}>
@@ -742,7 +742,7 @@ const customPresets = [
   onSelect={setDateRange}
   size="md"
   presets={customPresets}
-  className="border rounded-lg shadow-sm p-4"
+  className="border rounded-md shadow-sm p-3"
   calendarClassName="p-0"
 />`,
       },
@@ -766,7 +766,7 @@ export const WithPresetsHidden: Story = {
           onSelect={setSelected}
           size="md"
           showPresets={false}
-          className="border rounded-lg shadow-sm"
+          className="border rounded-md shadow-sm"
           calendarClassName="p-4"
         />
       </div>
@@ -786,7 +786,7 @@ export const WithPresetsHidden: Story = {
   onSelect={setSelected}
   size="md"
   showPresets={false}
-  className="border rounded-lg shadow-sm"
+  className="border rounded-md shadow-sm"
   calendarClassName="p-4"
 />`,
       },
