@@ -531,9 +531,9 @@ div[class*="css-"][class*="khkg"] {
 [data-theme="dark"] .sbdocs h4,
 [data-theme="dark"] .sbdocs h5,
 [data-theme="dark"] .sbdocs h6,
-[data-theme="dark"] .sbdocs p,
-[data-theme="dark"] .sbdocs ul,
-[data-theme="dark"] .sbdocs li,
+/* [data-theme="dark"] .sbdocs p, */
+/* [data-theme="dark"] .sbdocs ul,
+[data-theme="dark"] .sbdocs li, */
 [data-theme="dark"] .sbdocs-h1,
 [data-theme="dark"] .sbdocs-h2,
 [data-theme="dark"] .sbdocs-h3,

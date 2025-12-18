@@ -44,119 +44,7 @@ const meta: Meta<typeof Badge> = {
 export default meta;
 type Story = StoryObj<typeof Badge>;
 
-// Playground component function
-const BadgePlaygroundComponent = () => (
-    <div className="w-full p-6">
-        <div className="flex flex-col items-center gap-4 max-w-md mx-auto">
-            <div className="flex w-full flex-wrap justify-center gap-2">
-                <Badge variant="default">
-                    Badge
-                </Badge>
-                <Badge
-                    onClick={() => alert('Badge clicked!')}
-                    className="cursor-pointer rounded h-5 p-3"
-                    variant="default"
-                >
-                    Clickable
-                </Badge>
-            </div>
-            <div className="flex w-full flex-wrap justify-center gap-2">
-                <Badge
-                    variant="secondary"
-                    className="bg-blue-500 hover:bg-blue-500 text-white dark:bg-blue-600"
-                >
-                    <BadgeCheckIcon className="pr-1" size={18} />
-                    Verified
-                </Badge>
 
-                <Badge
-                    variant="outline"
-                    className="rounded-full text-primary-alt"
-                >
-                    <BadgeCheckIcon size={18} />
-                    Badge WCAG
-                </Badge>
-
-                <Badge className="h-5 min-w-5 rounded-full px-1 font-mono tabular-nums">
-                    8
-                </Badge>
-                <Badge
-                    className="h-5 min-w-5 rounded-full px-1 font-mono tabular-nums"
-                    variant="destructive"
-                >
-                    99
-                </Badge>
-                <Badge
-                    className="h-5 min-w-5 rounded-full px-1 font-mono tabular-nums"
-                    variant="outline"
-                >
-                    99+
-                </Badge>
-            </div>
-        </div>
-    </div>
-);
-
-export const Playground: Story = {
-    render: () => <BadgePlaygroundComponent />,
-    tags: ['core'],
-    parameters: {
-        docs: {
-            description: {
-                story: 'Interactive playground demonstrating various badge configurations and use cases.'
-            },
-            source: {
-                code: `import { Badge } from "../../../components/ui/badge";
-import { BadgeCheckIcon } from "@c4/shad-icons";
-
-export default function BadgePlayground() {
-    return (
-        <div className="w-full p-6">
-            <div className="flex flex-col items-center gap-4 max-w-md mx-auto">
-                <div className="flex w-full flex-wrap justify-center gap-2">
-                    <Badge variant="default">
-                        Badge
-                    </Badge>
-                    <Badge
-                        onClick={() => alert('Badge clicked!')}
-                        className="cursor-pointer rounded h-5 p-3"
-                        variant="default"
-                    >
-                        Clickable
-                    </Badge>
-                </div>
-                <div className="flex w-full flex-wrap justify-center gap-2">
-                    <Badge
-                        variant="secondary"
-                        className="bg-blue-500 hover:bg-blue-500 text-white dark:bg-blue-600"
-                    >
-                        <BadgeCheckIcon className="pr-1" size={18} />
-                        Verified
-                    </Badge>
-                    <Badge className="h-5 min-w-5 rounded-full px-1 font-mono tabular-nums">
-                        8
-                    </Badge>
-                    <Badge
-                        className="h-5 min-w-5 rounded-full px-1 font-mono tabular-nums"
-                        variant="destructive"
-                    >
-                        99
-                    </Badge>
-                    <Badge
-                        className="h-5 min-w-5 rounded-full px-1 font-mono tabular-nums"
-                        variant="outline"
-                    >
-                        99+
-                    </Badge>
-                </div>
-            </div>
-        </div>
-    );
-}`,
-            },
-        },
-    },
-};
 
 // Default badge
 export const Default: Story = {
@@ -193,7 +81,7 @@ export const AllVariants: Story = {
                 <Badge variant="outline">Outline</Badge>
             </div>
             <div className="flex flex-wrap gap-4">
-                <Badge className="bg-blue-500 hover:bg-blue-500 text-white dark:bg-blue-600 border-transparent">
+                <Badge>
                     <BadgeCheckIcon className="w-3 h-3" strokeWidth={2} />
                     Verified
                 </Badge>
@@ -234,36 +122,36 @@ export const AllVariants: Story = {
                 </div>
 
                 <div className="relative">
-                    <div className="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center text-sm font-semibold text-white">
+                    <div className="w-10 h-10 bg-accent rounded-full flex items-center justify-center text-sm font-semibold dark:text-muted-foreground">
                         CN
                     </div>
-                    <Badge variant="secondary" className="absolute -top-2 -right-2 h-5 min-w-5 px-1 flex items-center justify-center text-[10px] font-semibold">
+                    <Badge variant="default" className="absolute -top-2 -right-2 h-5 min-w-5 px-1 flex items-center justify-center text-[10px] font-semibold">
                         5
                     </Badge>
                 </div>
             </div>
             <div className="flex flex-wrap gap-2">
-                <Badge className="border-transparent bg-green-500 text-white hover:bg-green-600">Active</Badge>
-                <Badge className="border-transparent bg-yellow-500 text-white hover:bg-yellow-600">Pending</Badge>
+                <Badge className="border-transparent bg-success text-white">Active</Badge>
+                <Badge className="border-transparent bg-warning text-white">Pending</Badge>
                 <Badge variant="destructive">Inactive</Badge>
                 <Badge variant="secondary">Draft</Badge>
             </div>
 
             <div className="flex flex-wrap gap-2">
-                <Badge variant="outline" className="border-green-200 text-green-800 bg-green-50">
-                    <div className="w-2 h-2 rounded-full bg-green-500 mr-1"></div>
+                <Badge className="text-success-alt bg-opacity-success-10">
+                    <div className="w-2 h-2 rounded-full bg-success mr-1"></div>
                     Online
                 </Badge>
-                <Badge variant="outline" className="border-yellow-200 text-yellow-800 bg-yellow-50">
-                    <div className="w-2 h-2 rounded-full bg-yellow-500 mr-1"></div>
+                <Badge className="text-warning-alt bg-opacity-warning-10">
+                    <div className="w-2 h-2 rounded-full bg-warning mr-1"></div>
                     Away
                 </Badge>
-                <Badge variant="outline" className="border-red-200 text-red-800 bg-red-50">
-                    <div className="w-2 h-2 rounded-full bg-red-500 mr-2"></div>
+                <Badge className="text-destructive-alt bg-opacity-destructive-10">
+                    <div className="w-2 h-2 rounded-full bg-destructive mr-1"></div>
                     Busy
                 </Badge>
-                <Badge variant="outline" className="border-gray-200 text-gray-800 bg-gray-50">
-                    <div className="w-2 h-2 rounded-full bg-gray-400 mr-1"></div>
+                <Badge className="text-foreground bg-opacity-secondary-10">
+                    <div className="w-2 h-2 rounded-full bg-foreground mr-1"></div>
                     Offline
                 </Badge>
             </div>
@@ -588,7 +476,7 @@ export const BadgeCombinations: Story = {
                     <h4 className="text-sm font-medium mb-2">With User Profiles</h4>
                     <div className="flex items-center gap-4">
                         <div className="flex items-center gap-2">
-                            <div className="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center text-white text-sm font-semibold">
+                            <div className="w-10 h-10 bg-accent rounded-full flex items-center justify-center text-sm font-semibold dark:text-muted-foreground">
                                 CN
                             </div>
                             <div className="flex gap-1">
@@ -1085,7 +973,7 @@ export const CustomStyles: Story = {
                 <Badge className="bg-orange-100 text-orange-800 border-orange-200 shadow-sm">
                     Orange
                 </Badge>
-                <Badge className="border-2 border-dashed border-gray-300 bg-transparent text-gray-600">
+                <Badge className="border-2 border-dashed border-secondary-foreground bg-transparent text-seconadry-foreground">
                     Dashed
                 </Badge>
                 <Badge className="uppercase tracking-wider">
