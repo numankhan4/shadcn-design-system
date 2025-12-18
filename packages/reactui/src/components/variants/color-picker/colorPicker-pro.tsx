@@ -301,22 +301,17 @@ export const ColorPickerSelection = memo(
       const rgb = hsvToRgb({ h: hue, s: 100, v: 100 });
       return rgbToHex(rgb);
     }, [hue]);
-    // Detect dark mode using a CSS class on body or via window.matchMedia
+    // Dark mode detection
     const isDark = typeof globalThis !== 'undefined' &&
       (document.body.classList.contains('dark') ||
         globalThis.matchMedia('(prefers-color-scheme: dark)').matches);
     // Vibrant gradient for dark mode (matches reference)
     const darkBg = `linear-gradient(to top, rgba(40,40,60,0.8), transparent), linear-gradient(to right, #fff, ${backgroundColor})`;
     const lightBg = `linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, ${backgroundColor})`;
-    // Add a subtle box shadow for depth in dark mode
-    const extraStyle = isDark ? {
-      boxShadow: '0 2px 16px 0 rgba(0,0,0,0.6), 0 0 0 1px #222',
-      border: '1px solid #333',
-    } : {};
     return (
       <div
         ref={containerRef}
-        className={cn('relative cursor-crosshair rounded', className)}
+        className={cn('relative cursor-crosshair rounded h-[240px]', className)}
         onPointerDown={e => {
           e.preventDefault();
           setIsDragging(true);
@@ -324,7 +319,6 @@ export const ColorPickerSelection = memo(
         }}
         style={{
           background: isDark ? darkBg : lightBg,
-          ...extraStyle
         }}
         {...props}
       >
@@ -430,7 +424,7 @@ export const ColorPickerEyeDropper = ({
 
   return (
     <Button
-      className={cn('shrink-0 text-muted-foreground', className)}
+      className={cn('shrink-0 text-foreground', className)}
       onClick={handleEyeDropper}
       size="icon"
       variant="outline"
@@ -452,15 +446,16 @@ export const ColorPickerOutput = ({
   ...props
 }: ColorPickerOutputProps) => {
   const { mode, setMode } = useColorPicker();
+  const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <Select onValueChange={setMode} value={mode}>
-      <SelectTrigger className="h-8 w-20 shrink-0 text-xs" {...props}>
+    <Select onValueChange={setMode} value={mode} open={isOpen} onOpenChange={setIsOpen}>
+      <SelectTrigger className={cn('!h-7 w-20 shrink-0 !text-xs transition-colors [&>svg]:opacity-100!', isOpen ? 'text-foreground' : 'text-muted-foreground', '[&>svg]:text-muted-foreground')} {...props}>
         <SelectValue placeholder="Mode" />
       </SelectTrigger>
       <SelectContent>
         {formats.map((format) => (
-          <SelectItem className="text-xs" key={format} value={format}>
+          <SelectItem className="!text-xs" key={format} value={format}>
             {format.toUpperCase()}
           </SelectItem>
         ))}
@@ -479,12 +474,12 @@ const PercentageInput = ({ className, ...props }: PercentageInputProps) => {
         type="text"
         {...props}
         className={cn(
-          'h-8 w-14 rounded-l-none px-2 text-xs shadow-none',
+          'h-7 w-14 rounded-l-none px-2 !text-xs !text-muted-foreground shadow-none',
           'no-focus', // <-- this disables all focus outlines
           className
         )}
       />
-      <span className="-translate-y-1/2 absolute top-1/2 right-2 text-muted-foreground text-xs">
+      <span className="-translate-y-1/2 absolute top-1/2 right-2 text-muted-foreground !text-xs">
         %
       </span>
     </div>
@@ -508,13 +503,13 @@ export const ColorPickerFormat = ({
     return (
       <div
         className={cn(
-          '-space-x-px relative flex w-full items-center rounded-md shadow-sm',
+          '-space-x-px relative flex w-full items-center rounded-md',
           className
         )}
         {...props}
       >
         <Input
-          className="h-8 rounded-r-none   px-2 text-xs shadow-none"
+          className="h-7 rounded-r-none px-2 !text-xs text-muted-foreground shadow-none"
           readOnly
           type="text"
           value={hex}
@@ -543,7 +538,7 @@ export const ColorPickerFormat = ({
           return (
             <Input
               className={cn(
-                'h-8 rounded-r-none   px-2 text-xs shadow-none',
+                'h-7 rounded-r-none px-2 !text-xs !text-muted-foreground shadow-none',
                 index && 'rounded-l-none',
                 className
               )}
@@ -568,7 +563,7 @@ export const ColorPickerFormat = ({
     return (
       <div className={cn('w-full rounded-md shadow-sm', className)} {...props}>
         <Input
-          className="h-8 w-full   px-2 text-xs shadow-none"
+          className="h-7 w-full px-2 !text-xs !text-muted-foreground shadow-none"
           readOnly
           type="text"
           value={`rgba(${rgb.join(', ')}, ${alpha}%)`}
@@ -597,7 +592,7 @@ export const ColorPickerFormat = ({
           return (
             <Input
               className={cn(
-                'h-8 rounded-r-none   px-2 text-xs shadow-none',
+                'h-7 rounded-r-none px-2 !text-xs !text-muted-foreground shadow-none',
                 index && 'rounded-l-none',
                 className
               )}
