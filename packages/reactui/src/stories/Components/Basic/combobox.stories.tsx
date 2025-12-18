@@ -115,7 +115,7 @@ const BasicCombobox = ({
                                     {item.label}
                                     <CheckIcon
                                         className={cn(
-                                            'mr-2 size-4',
+                                            'ml-auto size-4',
                                             value === item.value ? 'opacity-100' : 'opacity-0'
                                         )}
                                     />

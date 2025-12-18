@@ -16,6 +16,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 
 // ============================================================================
 // Configuration
@@ -139,6 +140,24 @@ function loadWCAGMapping() {
 }
 
 // ============================================================================
+// Simple Backup System
+// ============================================================================
+
+/**
+ * Create backup only if it doesn't exist
+ */
+function createBackupIfNeeded(componentName, originalContent) {
+  const backupFile = path.join(BACKUP_DIR, `${componentName}.backup.tsx`);
+  
+  if (!fs.existsSync(backupFile)) {
+    fs.writeFileSync(backupFile, originalContent, 'utf8');
+    console.log(`   💾 Backup created: ${componentName}.backup.tsx`);
+    return true;
+  }
+  return false;
+}
+
+// ============================================================================
 // Flexible Class Replacement Engine
 // ============================================================================
 
@@ -157,12 +176,15 @@ function applyOverride(originalClasses, override) {
     };
   }
 
-  if (method === 'PARTIAL_REPLACEMENT' || (method === 'AUTO_DETECT' && override.overrides)) {
+  if (method === 'PARTIAL_REPLACEMENT' || (method === 'AUTO_DETECT' && (override.overrides || override.classes))) {
     // Partial replacement: replace specific classes
     let updatedClasses = originalClasses;
     const replacements = [];
+    
+    // Support both 'overrides' and 'classes' property names
+    const classesToReplace = override.overrides || override.classes || [];
 
-    for (const classOverride of override.overrides) {
+    for (const classOverride of classesToReplace) {
       const { find, replace, reason } = classOverride;
       // Use looser boundary matching for Tailwind classes with modifiers (e.g., hover:bg-primary/90)
       // Match: space + class + (space or end of string)
@@ -280,7 +302,6 @@ function replaceCVAClasses(cvaCode, variantType, variantValue, newClasses) {
 /**
  * Replace classes directly in className attributes (for non-CVA components)
  * Supports data-slot targeting for precise element selection
- * Handles both cn() calls and direct className strings
  */
 function replaceDirectClasses(content, replacements) {
   let modified = content;
@@ -288,135 +309,40 @@ function replaceDirectClasses(content, replacements) {
   const replacementDetails = [];
 
   for (const { find, replace, reason, dataSlot } of replacements) {
-    let replaced = false;
-
     if (dataSlot) {
-      // APPROACH 1: Target direct className with data-slot
-      // Pattern: data-slot="progress-indicator" className="bg-primary ..."
-      // or: className="bg-primary ..." ... data-slot="progress-indicator"
-      const directClassPattern = new RegExp(
-        `(<[^>]*data-slot\\s*=\\s*["']${escapeRegex(dataSlot)}["'][^>]*className\\s*=\\s*["'])([^"']*)(["'][^>]*>)`,
-        's'
+      // Find the element with data-slot, then find className within its tag (can span multiple lines)
+      const tagPattern = new RegExp(
+        `<[^>]*data-slot\\s*=\\s*["']${escapeRegex(dataSlot)}["'][^>]*>`,
+        'ms'
       );
 
-      let directMatch = modified.match(directClassPattern);
-      if (!directMatch) {
-        // Try reverse order: className before data-slot
-        const reversePattern = new RegExp(
-          `(<[^>]*className\\s*=\\s*["'])([^"']*)([^>]*data-slot\\s*=\\s*["']${escapeRegex(dataSlot)}["'][^>]*>)`,
-          's'
-        );
-        directMatch = modified.match(reversePattern);
+      const tagMatch = modified.match(tagPattern);
+      if (!tagMatch) {
+        continue;
       }
 
-      if (directMatch) {
-        const classString = directMatch[2];
-        if (classString.includes(find)) {
-          const newClassString = classString.replace(
-            new RegExp(`\\b${escapeRegex(find)}\\b`),
-            replace
-          );
+      const tag = tagMatch[0];
+      const classNamePattern = /className\s*=\s*{?cn?\s*\(\s*["']([^"']*)["']/;
+      const classMatch = tag.match(classNamePattern);
 
-          if (newClassString !== classString) {
-            const oldFull = directMatch[0];
-            const newFull = oldFull.replace(classString, newClassString);
-            modified = modified.replace(oldFull, newFull);
-            replacedCount++;
-            replaced = true;
-            replacementDetails.push({
-              find,
-              replace,
-              reason: reason || '',
-              dataSlot: dataSlot,
-              type: 'direct-className'
-            });
-          }
-        }
-      }
+      if (classMatch) {
+        const oldClassString = classMatch[1];
+        const classes = oldClassString.split(/\s+/);
+        const newClasses = classes.map(cls => cls === find ? replace : cls);
+        const newClassString = newClasses.join(' ');
 
-      // APPROACH 2: cn() calls within data-slot element
-      if (!replaced) {
-        const cnCallPattern = /cn\s*\(\s*([^)]+?)\s*\)/gs;
-        let match;
-        const matches = [];
-
-        while ((match = cnCallPattern.exec(content)) !== null) {
-          matches.push({
-            full: match[0],
-            content: match[1],
-            index: match.index,
-            endIndex: match.index + match[0].length
+        if (newClassString !== oldClassString) {
+          const oldTag = tag;
+          const newTag = oldTag.replace(classMatch[0], classMatch[0].replace(oldClassString, newClassString));
+          modified = modified.replace(oldTag, newTag);
+          replacedCount++;
+          replacementDetails.push({
+            find,
+            replace,
+            reason: reason || '',
+            dataSlot: dataSlot,
+            type: 'direct-className'
           });
-        }
-
-        // Process cn() matches
-        for (const matchObj of matches) {
-          const cnContent = matchObj.content;
-
-          // Check if this cn() is within the right data-slot element
-          const beforeCn = content.substring(Math.max(0, matchObj.index - 200), matchObj.index);
-          const hasDataSlot = new RegExp(`data-slot\\s*=\\s*["']${escapeRegex(dataSlot)}["']`).test(beforeCn);
-          
-          if (!hasDataSlot) continue;
-
-          // Check if this cn() call contains the class string we're looking for
-          if (cnContent.includes(find)) {
-            const stringPattern = new RegExp(`["']([^"']*${escapeRegex(find)}[^"']*)["']`, 'g');
-            const newCnContent = cnContent.replace(stringPattern, (stringMatch, classString) => {
-              const newClassString = classString.replace(
-                new RegExp(`\\b${escapeRegex(find)}\\b`),
-                replace
-              );
-              return stringMatch.replace(classString, newClassString);
-            });
-
-            if (newCnContent !== cnContent) {
-              const oldCall = matchObj.full;
-              const newCall = oldCall.replace(cnContent, newCnContent);
-              modified = modified.replace(oldCall, newCall);
-              replacedCount++;
-              replacementDetails.push({
-                find,
-                replace,
-                reason: reason || '',
-                dataSlot: dataSlot,
-                type: 'cn-call'
-              });
-              break;
-            }
-          }
-        }
-      }
-    } else {
-      // No data-slot targeting - replace in all cn() calls
-      const cnCallPattern = /cn\s*\(\s*([^)]+?)\s*\)/gs;
-      let match;
-
-      while ((match = cnCallPattern.exec(content)) !== null) {
-        const cnContent = match[1];
-        
-        if (cnContent.includes(find)) {
-          const stringPattern = new RegExp(`["']([^"']*${escapeRegex(find)}[^"']*)["']`, 'g');
-          const newCnContent = cnContent.replace(stringPattern, (stringMatch, classString) => {
-            const newClassString = classString.replace(
-              new RegExp(`\\b${escapeRegex(find)}\\b`),
-              replace
-            );
-            return stringMatch.replace(classString, newClassString);
-          });
-
-          if (newCnContent !== cnContent) {
-            const oldCall = match[0];
-            const newCall = oldCall.replace(cnContent, newCnContent);
-            modified = modified.replace(oldCall, newCall);
-            replacedCount++;
-            replacementDetails.push({
-              find,
-              replace,
-              reason: reason || '',
-              type: 'cn-call'
-            });
-          }
         }
       }
     }
@@ -548,18 +474,20 @@ function processAsCVAComponent(content, originalContent, filePath, componentName
     }
   }
 
-  // Write changes
+  // Write changes only if needed
   if (changesApplied > 0) {
-    content = content.substring(0, cvaConfig.cvaStart) +
-              newCVACode +
-              content.substring(cvaConfig.cvaEnd);
+    const updatedContent = content.substring(0, cvaConfig.cvaStart) +
+                           newCVACode +
+                           content.substring(cvaConfig.cvaEnd);
 
-    // Create backup
-    const backupFile = path.join(BACKUP_DIR, `${componentName}.backup.tsx`);
-    fs.writeFileSync(backupFile, originalContent, 'utf8');
-
-    // Write updated file
-    fs.writeFileSync(filePath, content, 'utf8');
+    // Only proceed if content actually changed
+    if (updatedContent !== originalContent) {
+      createBackupIfNeeded(componentName, originalContent);
+      fs.writeFileSync(filePath, updatedContent, 'utf8');
+    } else {
+      console.log(`   ℹ️  No actual changes needed (already applied)`);
+      return { changes: 0, details };
+    }
   }
 
   return { changes: changesApplied, details };
@@ -609,14 +537,16 @@ function processAsNonCVAComponent(content, originalContent, filePath, componentN
     }
   }
 
-  // Write changes
+  // Write changes only if needed
   if (changesApplied > 0) {
-    // Create backup
-    const backupFile = path.join(BACKUP_DIR, `${componentName}.backup.tsx`);
-    fs.writeFileSync(backupFile, originalContent, 'utf8');
-
-    // Write updated file
-    fs.writeFileSync(filePath, modifiedContent, 'utf8');
+    // Only proceed if content actually changed
+    if (modifiedContent !== originalContent) {
+      createBackupIfNeeded(componentName, originalContent);
+      fs.writeFileSync(filePath, modifiedContent, 'utf8');
+    } else {
+      console.log(`   ℹ️  No actual changes needed (already applied)`);
+      return { changes: 0, details };
+    }
   }
 
   return { changes: changesApplied, details };
