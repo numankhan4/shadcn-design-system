@@ -17,6 +17,7 @@ import {
   useSidebar,
 } from "../../ui/sidebar";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@c4/reactui";
+import { Button } from '../../ui/Button'
 // import { useIsMobile } from "@/hooks/use-mobile";
 
 // import { useIsMobile } from "@/hooks/use-mobile";
@@ -803,9 +804,9 @@ export const SidebarProMenuItem = ({
             <SidebarMenuButton
               isActive={active}
               className={cn(
-                "gap-2 h-9 px-2",
+                "gap-2 h-7 px-2 py-1",
                 hovered && !active && "bg-sidebar-accent/50",
-                effectiveLayout === "compact" && "flex-col justify-center items-center h-auto p-4",
+                effectiveLayout === "compact" && "flex-col justify-center items-center h-auto p-2.5",
                 active && "bg-sidebar-accent font-medium",
                 isShowLabel && !temporarilyExpanded && "px-0"
               )}
@@ -820,7 +821,7 @@ export const SidebarProMenuItem = ({
                 <span className={cn("flex-1 text-sm truncate text-left", labelClassname)}>{label}</span>
               )}
               {effectiveLayout === "compact" && isShowLabel && (
-                <span className={cn("text-xs font-medium truncate text-center w-full leading-tight mt-0.5", labelClassname)}>{label}</span>
+                <span className={cn("text-xs px-2 font-medium truncate text-center w-full leading-tight mt-0.5", labelClassname)}>{label}</span>
               )}
               {effectiveLayout === "expanded" && (
                 <ChevronRight
@@ -834,7 +835,7 @@ export const SidebarProMenuItem = ({
           </CollapsibleTrigger>
         </SidebarMenuItem>
         <CollapsibleContent>
-          <div className={cn("ml-2 border-l border-sidebar-border pl-2 mt-1", indicatorClassname)}>
+          <div className={cn("ml-2 border-l border-border pl-2 mt-1", indicatorClassname)}>
             <SidebarMenu>{children}</SidebarMenu>
           </div>
         </CollapsibleContent>
@@ -848,9 +849,9 @@ export const SidebarProMenuItem = ({
         <SidebarMenuButton
           isActive={active}
           className={cn(
-            "gap-2 h-9 px-2",
+            "gap-2 h-7 px-2 py-1",
             hovered && !active && "bg-sidebar-accent/50",
-            effectiveLayout === "compact" && "flex-col justify-center items-center h-auto p-4",
+            effectiveLayout === "compact" && "flex-col justify-center items-center h-auto p-2.5",
             active && "bg-sidebar-accent font-medium",
             childrenMatch && searchQuery && !itemMatches && "bg-primary/10 border-l-2 border-primary",
             isShowLabel && !temporarilyExpanded && "px-0"
@@ -870,7 +871,7 @@ export const SidebarProMenuItem = ({
             <span className={cn("flex-1 text-sm truncate text-left", labelClassname)}>{label}</span>
           )}
           {effectiveLayout === "compact" && isShowLabel && (
-            <span className={cn("text-xs font-medium truncate text-center w-full leading-tight mt-0.5", labelClassname)}>{label}</span>
+            <span className={cn("text-xs px-2 font-medium truncate text-center w-full leading-tight mt-0.5", labelClassname)}>{label}</span>
           )}
           {children && effectiveLayout === "expanded" && showChevron && (
             <ChevronRight
@@ -1032,13 +1033,13 @@ export const SidebarProHeaderSearch = ({
   };
   if (effectiveLayout === "compact") {
     return (
-      <>
+      <div className="hover:bg-sidebar-accent rounded-md p-2.5 ">
         <button
           onClick={handleSearchIconClick}
           onMouseEnter={handleSearchIconMouseEnter}
           className={cn(
-            "w-full rounded-md p-2 mt-0 hover:bg-sidebar-accent flex items-center justify-center transition-colors",
-            !temporarilyExpanded && "mt-2",
+            "w-full mt-0 flex items-center justify-center transition-colors",
+            // !temporarilyExpanded && "mt-2",
             className
           )}
           aria-label="Search"
@@ -1047,22 +1048,22 @@ export const SidebarProHeaderSearch = ({
         </button>
         {
           isShowSearchText &&
-          <p className={cn("text-xs font-medium truncate text-center w-full leading-tight mt-0.5")}>Search</p>
+          <p className={cn("text-xs font-medium truncate text-center w-full leading-tight mt-1")}>Search</p>
         }
-      </>
+      </div>
     );
   }
 
   return (
     <div className={cn("relative", className)}>
-      <Search className="absolute text-card-foreground left-2.5 top-1/2 -translate-y-1/2 w-3 h-3 pointer-events-none" />
+      <Search strokeWidth={2.5} className="absolute text-card-foreground left-2.5 top-1/2 -translate-y-1/2 w-4 h-4 pointer-events-none" />
       <Input
         type="search"
         placeholder={placeholder}
         value={searchQuery}
         onChange={handleSearchChange}
         onBlur={handleSearchBlur}
-        className="h-9 pl-9 text-sm w-full"
+        className="h-7 pl-9 text-sm w-full"
       />
     </div>
   );
@@ -1119,35 +1120,27 @@ interface SidebarProPinButtonProps {
 export const SidebarProPinButton = ({
   className,
 }: SidebarProPinButtonProps) => {
-  const { isPinned, togglePin, effectiveLayout, isPinnedExplicitly, setIsPinnedExplicitly } = useSidebarPro();
+  const { isPinned, togglePin, isPinnedExplicitly, setIsPinnedExplicitly } = useSidebarPro();
 
   return (
-    <button
+    <Button
       onClick={() => {
         togglePin();
         setIsPinnedExplicitly(!isPinnedExplicitly);
       }}
-      className={cn(
-        "flex items-center justify-center gap-2 text-sm text-sidebar-foreground hover:bg-sidebar-accent rounded-md transition-colors",
-        effectiveLayout === "expanded" ? " " : "",
-        // isPinned && "bg-sidebar-accent",
-        className
-      )}
-      aria-label={isPinned ? "Unpin sidebar" : "Pin sidebar"}
-      title={isPinned ? "Unpin sidebar" : "Pin sidebar"}
+      variant={'ghost'}
+      className={className}
     >
       {isPinned ? (
         <>
           <PinOffIcon strokeWidth={2.5} className="w-4 h-4" />
-          {/* {effectiveLayout === "expanded" && <span>Unpin</span>} */}
         </>
       ) : (
         <>
           <PinIcon strokeWidth={2.5} className="w-4 h-4" />
-          {/* {effectiveLayout === "expanded" && <span>Pin Sidebar</span>} */}
         </>
       )}
-    </button>
+    </Button>
   );
 };
 
