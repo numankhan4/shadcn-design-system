@@ -269,6 +269,13 @@ export interface ThemeStyleProps {
 }
 
 /**
+ * Theme metadata
+ */
+export type ThemeMetadata = {
+  badge?: string
+}
+
+/**
  * Complete theme styles structure
  */
 export interface ThemeStyles {
@@ -282,10 +289,9 @@ export type ThemeEditorState = {
   styles: ThemeStyles
 }
 
-export type ThemeMetadata = {
-  badge?: string
-}
-
+/**
+ * Theme preset configuration
+ */
 export type ThemePreset = {
   light?: Partial<ThemeStyleProps>
   dark?: Partial<ThemeStyleProps>
@@ -302,7 +308,7 @@ function generateConfigTypeDefinitions() {
   return `// Auto-generated type definitions for theme configuration
 // DO NOT EDIT MANUALLY - Generated from tokens.theme.css
 
-export type { ThemeStyles, ThemeStyleProps } from '../types/theme'
+export type { ThemeStyles, ThemeStyleProps, ThemePreset, ThemeMetadata } from '../types/theme'
 
 export declare const COMMON_STYLES: readonly string[]
 
