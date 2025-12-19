@@ -129,7 +129,7 @@ export default function DefaultColorPicker() {
             <ProColorPickerAlpha />
           </div>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5">
           <ProColorPickerOutput />
           <ProColorPickerFormat />
         </div>
@@ -177,24 +177,24 @@ export default function SmallColorPicker() {
   },
 };
 
-export const PopoverPicker: Story = {
-  name: "Popover Variant",
-  parameters: {
-    docs: {
-      source: {
-        code: `import * as React from "react";
-import { ColorPickerPopover } from "@c4/reactui";
+// export const PopoverPicker: Story = {
+//   name: "Popover Variant",
+//   parameters: {
+//     docs: {
+//       source: {
+//         code: `import * as React from "react";
+// import { ColorPickerPopover } from "@c4/reactui";
 
-export default function PopoverColorPicker() {
-  return (
-    <ColorPickerPopover defaultValue="#522424" triggerLabel="Pick Color" />
-  );
-}
-`,
-      },
-    },
-  },
-  render: () => (
-    <ColorPickerPopover defaultValue="#522424" triggerLabel="Pick Color" />
-  ),
-};
+// export default function PopoverColorPicker() {
+//   return (
+//     <ColorPickerPopover defaultValue="#522424" triggerLabel="Pick Color" />
+//   );
+// }
+// `,
+//       },
+//     },
+//   },
+//   render: () => (
+//     <ColorPickerPopover defaultValue="#522424" triggerLabel="Pick Color" />
+//   ),
+// };
