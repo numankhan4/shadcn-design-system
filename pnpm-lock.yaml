@@ -156,9 +156,6 @@ importers:
 
   apps/demo:
     dependencies:
-      '@c4/component-variants':
-        specifier: workspace:*
-        version: link:../../packages/component-variants
       '@c4/design-tokens':
         specifier: workspace:*
         version: link:../../packages/design-tokens
@@ -709,7 +706,7 @@ importers:
         version: 9.2.1
       css-loader:
         specifier: ^7.1.2
-        version: 7.1.2(webpack@5.102.1(@swc/core@1.14.0)(esbuild@0.25.11)(webpack-cli@6.0.1))
+        version: 7.1.2(webpack@5.102.1)
       eslint:
         specifier: ^8.0.0
         version: 8.57.1
@@ -727,7 +724,7 @@ importers:
         version: 8.5.6
       postcss-loader:
         specifier: ^8.2.0
-        version: 8.2.0(postcss@8.5.6)(typescript@5.9.3)(webpack@5.102.1(@swc/core@1.14.0)(esbuild@0.25.11)(webpack-cli@6.0.1))
+        version: 8.2.0(postcss@8.5.6)(typescript@5.9.3)(webpack@5.102.1)
       size-limit:
         specifier: ^11.2.0
         version: 11.2.0
@@ -736,13 +733,13 @@ importers:
         version: 8.6.14(prettier@3.6.2)
       style-loader:
         specifier: ^4.0.0
-        version: 4.0.0(webpack@5.102.1(@swc/core@1.14.0)(esbuild@0.25.11)(webpack-cli@6.0.1))
+        version: 4.0.0(webpack@5.102.1)
       tailwindcss:
         specifier: ^4.1.15
         version: 4.1.16
       ts-loader:
         specifier: ^9.5.4
-        version: 9.5.4(typescript@5.9.3)(webpack@5.102.1(@swc/core@1.14.0)(esbuild@0.25.11)(webpack-cli@6.0.1))
+        version: 9.5.4(typescript@5.9.3)(webpack@5.102.1)
       typescript:
         specifier: ^5.0.0
         version: 5.9.3
@@ -10873,17 +10870,17 @@ snapshots:
       '@webassemblyjs/ast': 1.14.1
       '@xtuc/long': 4.2.2
 
-  '@webpack-cli/configtest@3.0.1(webpack-cli@6.0.1(webpack-bundle-analyzer@4.10.2)(webpack@5.102.1))(webpack@5.102.1(@swc/core@1.14.0)(esbuild@0.25.11)(webpack-cli@6.0.1))':
+  '@webpack-cli/configtest@3.0.1(webpack-cli@6.0.1)(webpack@5.102.1)':
     dependencies:
       webpack: 5.102.1(@swc/core@1.14.0)(esbuild@0.25.11)(webpack-cli@6.0.1)
       webpack-cli: 6.0.1(webpack-bundle-analyzer@4.10.2)(webpack@5.102.1)
 
-  '@webpack-cli/info@3.0.1(webpack-cli@6.0.1(webpack-bundle-analyzer@4.10.2)(webpack@5.102.1))(webpack@5.102.1(@swc/core@1.14.0)(esbuild@0.25.11)(webpack-cli@6.0.1))':
+  '@webpack-cli/info@3.0.1(webpack-cli@6.0.1)(webpack@5.102.1)':
     dependencies:
       webpack: 5.102.1(@swc/core@1.14.0)(esbuild@0.25.11)(webpack-cli@6.0.1)
       webpack-cli: 6.0.1(webpack-bundle-analyzer@4.10.2)(webpack@5.102.1)
 
-  '@webpack-cli/serve@3.0.1(webpack-cli@6.0.1(webpack-bundle-analyzer@4.10.2)(webpack@5.102.1))(webpack@5.102.1(@swc/core@1.14.0)(esbuild@0.25.11)(webpack-cli@6.0.1))':
+  '@webpack-cli/serve@3.0.1(webpack-cli@6.0.1)(webpack@5.102.1)':
     dependencies:
       webpack: 5.102.1(@swc/core@1.14.0)(esbuild@0.25.11)(webpack-cli@6.0.1)
       webpack-cli: 6.0.1(webpack-bundle-analyzer@4.10.2)(webpack@5.102.1)
@@ -11491,7 +11488,7 @@ snapshots:
     dependencies:
       hyphenate-style-name: 1.1.0
 
-  css-loader@7.1.2(webpack@5.102.1(@swc/core@1.14.0)(esbuild@0.25.11)(webpack-cli@6.0.1)):
+  css-loader@7.1.2(webpack@5.102.1):
     dependencies:
       icss-utils: 5.1.0(postcss@8.5.6)
       postcss: 8.5.6
@@ -13961,7 +13958,7 @@ snapshots:
       jiti: 2.6.1
       postcss: 8.5.6
 
-  postcss-loader@8.2.0(postcss@8.5.6)(typescript@5.9.3)(webpack@5.102.1(@swc/core@1.14.0)(esbuild@0.25.11)(webpack-cli@6.0.1)):
+  postcss-loader@8.2.0(postcss@8.5.6)(typescript@5.9.3)(webpack@5.102.1):
     dependencies:
       cosmiconfig: 9.0.0(typescript@5.9.3)
       jiti: 2.6.1
@@ -14932,7 +14929,7 @@ snapshots:
 
   strip-json-comments@3.1.1: {}
 
-  style-loader@4.0.0(webpack@5.102.1(@swc/core@1.14.0)(esbuild@0.25.11)(webpack-cli@6.0.1)):
+  style-loader@4.0.0(webpack@5.102.1):
     dependencies:
       webpack: 5.102.1(@swc/core@1.14.0)(esbuild@0.25.11)(webpack-cli@6.0.1)
 
@@ -14975,7 +14972,7 @@ snapshots:
 
   term-size@2.2.1: {}
 
-  terser-webpack-plugin@5.3.14(@swc/core@1.14.0)(esbuild@0.25.11)(webpack@5.102.1(@swc/core@1.14.0)(esbuild@0.25.11)(webpack-cli@6.0.1)):
+  terser-webpack-plugin@5.3.14(@swc/core@1.14.0)(esbuild@0.25.11)(webpack@5.102.1):
     dependencies:
       '@jridgewell/trace-mapping': 0.3.31
       jest-worker: 27.5.1
@@ -15037,7 +15034,7 @@ snapshots:
 
   ts-easing@0.2.0: {}
 
-  ts-loader@9.5.4(typescript@5.9.3)(webpack@5.102.1(@swc/core@1.14.0)(esbuild@0.25.11)(webpack-cli@6.0.1)):
+  ts-loader@9.5.4(typescript@5.9.3)(webpack@5.102.1):
     dependencies:
       chalk: 4.1.2
       enhanced-resolve: 5.18.3
@@ -15426,9 +15423,9 @@ snapshots:
   webpack-cli@6.0.1(webpack-bundle-analyzer@4.10.2)(webpack@5.102.1):
     dependencies:
       '@discoveryjs/json-ext': 0.6.3
-      '@webpack-cli/configtest': 3.0.1(webpack-cli@6.0.1(webpack-bundle-analyzer@4.10.2)(webpack@5.102.1))(webpack@5.102.1(@swc/core@1.14.0)(esbuild@0.25.11)(webpack-cli@6.0.1))
-      '@webpack-cli/info': 3.0.1(webpack-cli@6.0.1(webpack-bundle-analyzer@4.10.2)(webpack@5.102.1))(webpack@5.102.1(@swc/core@1.14.0)(esbuild@0.25.11)(webpack-cli@6.0.1))
-      '@webpack-cli/serve': 3.0.1(webpack-cli@6.0.1(webpack-bundle-analyzer@4.10.2)(webpack@5.102.1))(webpack@5.102.1(@swc/core@1.14.0)(esbuild@0.25.11)(webpack-cli@6.0.1))
+      '@webpack-cli/configtest': 3.0.1(webpack-cli@6.0.1)(webpack@5.102.1)
+      '@webpack-cli/info': 3.0.1(webpack-cli@6.0.1)(webpack@5.102.1)
+      '@webpack-cli/serve': 3.0.1(webpack-cli@6.0.1)(webpack@5.102.1)
       colorette: 2.0.20
       commander: 12.1.0
       cross-spawn: 7.0.6
@@ -15476,7 +15473,7 @@ snapshots:
       neo-async: 2.6.2
       schema-utils: 4.3.3
       tapable: 2.3.0
-      terser-webpack-plugin: 5.3.14(@swc/core@1.14.0)(esbuild@0.25.11)(webpack@5.102.1(@swc/core@1.14.0)(esbuild@0.25.11)(webpack-cli@6.0.1))
+      terser-webpack-plugin: 5.3.14(@swc/core@1.14.0)(esbuild@0.25.11)(webpack@5.102.1)
       watchpack: 2.4.4
       webpack-sources: 3.3.3
     optionalDependencies:
