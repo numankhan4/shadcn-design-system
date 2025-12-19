@@ -37,7 +37,7 @@ export const ComponentShowcase = () => {
                 </div>
 
                 {/* Blue gradient brand section */}
-                <div className="relative bg-gradient-to-b from-[#0040FF] to-[#0028C4] pt-10 pb-16">
+                <div className="relative bg-primary pt-10 pb-16">
 
                     {/* Star-dot grid overlay */}
                     <div
@@ -70,7 +70,7 @@ export const ComponentShowcase = () => {
                 <div className="mx-auto  w-full">
 
                     {/* Accessible Section Title */}
-                    <h2 id="section2-title" className="text-3xl font-bold tracking-tight  mb-8">
+                    <h2 id="section2-title" className="text-3xl! font-semibold tracking-tight  mb-8">
                         Build Beautiful Products Faster
                     </h2>
 
@@ -87,46 +87,50 @@ export const ComponentShowcase = () => {
                     >
 
                         {/* 1. Foundation */}
-                        <article
-                            className="
-                            rounded-2xl border bg-white dark:bg-[#1A1A1A]
-                            flex items-center justify-center
-                            min-h-[174px]
-                        "
-                            aria-labelledby="foundation-title"
-                        >
-                            <div className="flex flex-col items-center text-center flex-1 gap-2.5">
-                                <img src="./s21.svg" className="size-7" alt="" aria-hidden="true"/>
-                                <h3 id="foundation-title" className="text-sm font-semibold ">
-                                    Foundation
-                                </h3>
-                                <p className="text-xs text-gray-500 max-w-[15rem]">
-                                    The foundation provides fully customizable, open-source components
-                                    built on reliable primitives.
-                                </p>
-                            </div>
-                        </article>
+                        <a  href="/docs/foundation-color-explorer--default">
+                            <article
+                                className="
+                                rounded-2xl border bg-white dark:bg-[#1A1A1A]
+                                flex items-center justify-center
+                                min-h-[174px]
+                            "
+                                aria-labelledby="foundation-title"
+                            >
+                                <div className="flex flex-col items-center text-center flex-1 gap-2.5">
+                                    <img src="./s21.svg" className="size-7" alt="" aria-hidden="true"/>
+                                    <h3 id="foundation-title" className="text-sm font-semibold ">
+                                        Foundation
+                                    </h3>
+                                    <p className="text-xs text-gray-500 max-w-[15rem] font-light">
+                                        The foundation provides fully customizable, open-source components
+                                        built on reliable primitives.
+                                    </p>
+                                </div>
+                            </article>
+                        </a>
 
                         {/* 2. Components */}
-                        <article
-                            className="
-                            rounded-2xl border bg-white dark:bg-[#1A1A1A]
-                            flex items-center justify-center
-                            min-h-[174px]
-                        "
-                            aria-labelledby="components-title"
-                        >
-                            <div className="flex flex-col items-center text-center flex-1 gap-2.5">
-                                <img src="./s22.svg" className="size-7" alt="" aria-hidden="true"/>
-                                <h3 id="components-title" className="text-sm font-semibold ">
-                                    Components
-                                </h3>
-                                <p className="text-xs text-gray-500 max-w-[15rem]">
-                                    <span className="font-semibold ">74+</span>
-                                    &nbsp;core components you can copy, own, and customize.
-                                </p>
-                            </div>
-                        </article>
+                        <a  href="/docs/components-basic-accordion--docs">
+                            <article
+                                className="
+                                rounded-2xl border bg-white dark:bg-[#1A1A1A]
+                                flex items-center justify-center
+                                min-h-[174px]
+                            "
+                                aria-labelledby="components-title"
+                            >
+                                <div className="flex flex-col items-center text-center flex-1 gap-2.5">
+                                    <img src="./s22.svg" className="size-7" alt="" aria-hidden="true"/>
+                                    <h3 id="components-title" className="text-sm font-semibold ">
+                                        Components
+                                    </h3>
+                                    <p className="text-xs text-gray-500 max-w-[15rem] font-light">
+                                        <span className="font-semibold text-foreground">74+</span>
+                                        &nbsp;core components you can copy, own, and customize.
+                                    </p>
+                                </div>
+                            </article>
+                        </a>
 
                         {/* 3. JS Framework (masonry tall) */}
                         <article
@@ -149,7 +153,7 @@ export const ComponentShowcase = () => {
                                     <h3 id="jsframework-title" className="text-sm font-semibold ">
                                         JS Framework
                                     </h3>
-                                    <p className="text-xs text-gray-500 max-w-[15rem]">
+                                    <p className="text-xs text-gray-500 max-w-[15rem] font-light">
                                         Works with React, Next.js, Vue, and modern JS frameworks.
                                         Easy setup to integrate into any tech stack.
                                     </p>
@@ -158,6 +162,7 @@ export const ComponentShowcase = () => {
                         </article>
 
                         {/* 4. Blocks (masonry tall) */}
+                        
                         <article
                             className="
                             rounded-2xl border bg-white dark:bg-[#1A1A1A]
@@ -165,12 +170,13 @@ export const ComponentShowcase = () => {
                         "
                             aria-labelledby="blocks-title"
                         >
+                        <a  href="/docs/foundation-color-explorer--default">
                             <div className="relative flex flex-col items-center text-center flex-1 gap-2.5 py-8">
                                 <img src="./s24.svg" className="size-7" alt="" aria-hidden="true"/>
                                 <h3 id="blocks-title" className="text-sm font-semibold ">
                                     Blocks
                                 </h3>
-                                <p className="text-xs text-gray-500 max-w-[15rem]">
+                                <p className="text-xs text-gray-500 max-w-[15rem] font-light">
                                     Ready-made UI patterns. Quickly copy, modify, and build screens.
                                 </p>
                             </div>
@@ -187,9 +193,12 @@ export const ComponentShowcase = () => {
                                 alt=""
                                 aria-hidden="true"
                             />
+                            </a>
                         </article>
+                        
 
                         {/* 5. Customization (masonry tall) */}
+                        
                         <article
                             className="
                             rounded-2xl border bg-white dark:bg-[#1A1A1A]
@@ -197,30 +206,33 @@ export const ComponentShowcase = () => {
                         "
                             aria-labelledby="customization-title"
                         >
+                         <a  href="/docs/components-basic-accordion--docs">
                             <div className="relative flex flex-col items-center text-center flex-1 gap-2.5 py-8">
                                 <img src="./s25.svg" className="size-7" alt="" aria-hidden="true"/>
                                 <h3 id="customization-title" className="text-sm font-semibold ">
                                     Customization
                                 </h3>
-                                <p className="text-xs text-gray-500 max-w-[15rem]">
+                                <p className="text-xs text-gray-500 max-w-[15rem] font-light">
                                     Components as source code. Fully customizable.
                                 </p>
                             </div>
 
                             <img
                                 src="./Illustration.svg"
-                                className="w-full opacity-80 pointer-events-none block dark:hidden"
+                                className="w-full pointer-events-none block dark:hidden"
                                 alt=""
                                 aria-hidden="true"
                             />
 
                             <img
                                 src="./IllustrationDark.svg"
-                                className="w-full opacity-80 pointer-events-none hidden dark:block"
+                                className="w-full pointer-events-none hidden dark:block"
                                 alt=""
                                 aria-hidden="true"
                             />
+                            </a>
                         </article>
+                        
 
                         {/* 6. Figma UI Library */}
                         <article
@@ -230,16 +242,18 @@ export const ComponentShowcase = () => {
                         "
                             aria-labelledby="figma-title"
                         >
+                        <a href="https://www.figma.com/design/ESiWuVshrQUmHvmhXRnB6C/C4-ReactUI-Design-System?node-id=23507-355717&t=FVptyMmMN4at8XVH-1" target="_blank">
                             <div className="flex flex-col items-center text-center flex-1 gap-2.5">
                                 <img src="./s27.svg" className="size-7 mb-3" alt="" aria-hidden="true"/>
                                 <h3 id="figma-title" className="text-sm font-semibold ">
                                     Figma UI Library
                                 </h3>
-                                <p className="text-xs text-gray-500 max-w-[15rem]">
+                                <p className="text-xs text-gray-500 max-w-[15rem] font-light">
                                     Complete Figma system matching real UI components.
                                     Design and develop in sync with shared tokens and styles.
                                 </p>
                             </div>
+                            </a>
                         </article>
 
                     </div>
@@ -266,7 +280,7 @@ export const ComponentShowcase = () => {
                         w-full
                         rounded-3xl
                         overflow-hidden
-                        bg-[#0040FF]
+                        bg-primary
                         relative
                         py-[6px]
                     "
@@ -307,7 +321,7 @@ export const ComponentShowcase = () => {
 
                         <a
                             href="/story/components-overview--overview&globals"
-                            className="text-sm font-medium text-primary hover:underline inline-flex items-center gap-1"
+                            className="text-sm font-medium text-primary-alt hover:underline inline-flex items-center gap-1"
                         >
                             Explore all Components
                             <span aria-hidden="true">↗</span>

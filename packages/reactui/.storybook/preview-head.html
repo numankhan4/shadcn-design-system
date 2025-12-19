@@ -108,7 +108,7 @@
   }
 
   /* Docs headings - FIX for headings visibility */
-  [data-theme="dark"] .sbdocs h1,
+  /* [data-theme="dark"] .sbdocs h1,
   [data-theme="dark"] .sbdocs h2,
   [data-theme="dark"] .sbdocs h3,
   [data-theme="dark"] .sbdocs h4,
@@ -120,7 +120,7 @@
   [data-theme="dark"] .sbdocs-h3 {
     color: var(--foreground) !important;
     border-color: var(--border) !important;
-  }
+  } */
 
   [data-theme="highContrastDark"] .sbdocs h1,
   [data-theme="highContrastDark"] .sbdocs h2,
@@ -292,4 +292,46 @@
   window.addEventListener('message', function (e) {
     if (e.data && e.data.type === 'STORYBOOK_THEME_APPLY') window.pvTheme(e.data.theme, e.data.textSize);
   });
+</script>
+<script>
+  // Hide TOC on Welcome page
+  function hideTocOnWelcomePage() {
+    const currentPath = window.location.href;
+    const isWelcomePage = currentPath.toLowerCase().includes('introduction-welcome');
+    
+    // Target the exact TOC containers by class
+    const selectors = [
+      '.css-1wizkyk',
+      '.css-q7khkg', 
+      '.toc-wrapper',
+      'p.css-ghy3je'
+    ];
+    
+    selectors.forEach(selector => {
+      document.querySelectorAll(selector).forEach(el => {
+        if (isWelcomePage) {
+          el.style.setProperty('display', 'none', 'important');
+        } else {
+          el.style.removeProperty('display');
+        }
+      });
+    });
+  }
+
+  // Run when DOM is ready
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', hideTocOnWelcomePage);
+  } else {
+    hideTocOnWelcomePage();
+  }
+  
+  // Watch for dynamic content changes
+  const tocObserver = new MutationObserver(() => {
+    setTimeout(hideTocOnWelcomePage, 50);
+  });
+  
+  tocObserver.observe(document.documentElement, { childList: true, subtree: true });
+  
+  // Periodic fallback check
+  setInterval(hideTocOnWelcomePage, 300);
 </script>

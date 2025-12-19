@@ -20,13 +20,19 @@
     --primary-alt: oklch(42.992% 0.23059 265.610);
     --primary-subtle: oklch(98.202% 0.00924 242.835);
     --primary-foreground: oklch(98.202% 0.00924 242.835);
+    --custom-background-input-30: oklch(100.000% 0.00000 0);
+    --accent: oklch(95.728% 0.02199 243.799);
+    --accent-alt: oklch(95.728% 0.02199 243.799);
+    --accent-foreground: oklch(25.796% 0.04645 270.547);
     --muted: oklch(90.227% 0.04921 250.249);
     --muted-foreground: oklch(49.970% 0.00000 0);
     --sidebar: oklch(98.435% 0.00106 197.141);
-    --sidebar-foreground: oklch(35.969% 0.03738 272.059);
+    --sidebar-foreground: #363c51;
+    --sidebar-border: oklch(95.270% 0.00266 286.349);
     --card: oklch(100.000% 0.00000 0);
     --card-foreground: oklch(14.633% 0.06047 260.238);
     --border: oklch(90.227% 0.04921 250.249);
+    --custom-border-alt: oklch(95.728% 0.02199 243.799);
     --input: oklch(90.227% 0.04921 250.249);
     --ring: oklch(53.053% 0.26069 266.477);
     --shadow-default-lg:
@@ -41,13 +47,19 @@
     --primary-alt: oklch(69.056% 0.16225 262.403);
     --primary-subtle: oklch(21.162% 0.09889 265.520);
     --primary-foreground: oklch(98.202% 0.00924 242.835);
+    --accent: oklch(31.454% 0.15675 266.110);
+    --accent-alt: oklch(30.118% 0.00000 0);
+    --accent-foreground: oklch(95.728% 0.02199 243.799);
+    --custom-background-input-30: oklch(100.000% 0.00000 0 / 0.051);
     --muted: oklch(25.796% 0.04645 270.547);
     --muted-foreground: oklch(85.451% 0.00000 0);
-    --sidebar: oklch(100.000% 0.00000 0);
+    --sidebar: oklch(21.455% 0.00156 16.419);
     --sidebar-foreground: oklch(99.135% 0.00132 286.376);
+    --sidebar-border: oklch(30.118% 0.00000 0);
     --card: oklch(21.779% 0.00000 0);
     --card-foreground: oklch(97.015% 0.00000 0);
     --border: oklch(26.032% 0.00000 0);
+    --custom-border-alt: oklch(33.289% 0.00000 0);
     --input: oklch(100.000% 0.00000 0 / 0.251);
     --ring: oklch(53.053% 0.26069 266.477);
   }
@@ -232,11 +244,21 @@
 
   .sb-bar[data-test-id="sb-preview-toolbar"] {
     background-color: var(--background) !important;
+    box-shadow: none !important;
+    border-bottom: 1px solid var(--custom-border-alt) !important;
   }
+.sb-bar[data-test-id="sb-preview-toolbar"] button{
+    color: var(--muted-foreground) !important;
+  }
+
 
   [data-testid="tooltip"] {
     background-color: var(--background) !important;
-    box-shadow: var(--shadow-default-lg) !important;
+    box-shadow: var(--shadow-default-md) !important;
+  }
+
+  [data-testid="tooltip"] button:hover {
+    background-color: var(--accent-alt) !important;
   }
 
   [data-testid="tooltip"] button span {
@@ -251,6 +273,8 @@
     background-color: var(--background) !important;
   }
 
+
+
   [data-theme="highContrastDark"] body,
   [data-theme="highContrastDark"] .sb-show-main {
     background-color: var(--background) !important;
@@ -258,23 +282,8 @@
   }
 
   /* Sidebar navigation background and text */
-  [data-theme="dark"] nav,
-  [data-theme="dark"] [role="navigation"],
-  [data-theme="dark"] [data-nodetype] {
-    background-color: var(--background) !important;
-    color: var(--foreground) !important;
-  }
-
-
-  [data-theme="dark"] nav .search-field {
-    box-shadow: none !important;
-    border: 1px solid var(--input) !important;
-  }
-
-  [data-theme="highContrastDark"] nav,
-  [data-theme="highContrastDark"] [role="navigation"],
-  [data-theme="highContrastDark"] [data-nodetype] {
-    background-color: var(--background) !important;
+  nav {
+    background-color: var(--sidebar) !important;
     color: var(--foreground) !important;
   }
 
@@ -299,21 +308,6 @@
     color: var(--card-foreground) !important;
   }
 
-  [data-theme="highContrastDark"] [role="navigation"] button,
-  [data-theme="highContrastDark"] [role="navigation"] a,
-  [data-theme="highContrastDark"] [role="navigation"] span,
-  [data-theme="highContrastDark"] [role="navigation"] div,
-  [data-theme="highContrastDark"] nav button,
-  [data-theme="highContrastDark"] nav a,
-  [data-theme="highContrastDark"] nav span,
-  [data-theme="highContrastDark"] nav [data-nodetype] button,
-  [data-theme="highContrastDark"] nav [data-nodetype] a,
-  [data-theme="highContrastDark"] [data-item-id] button,
-  [data-theme="highContrastDark"] [data-item-id] a,
-  [data-theme="highContrastDark"] [data-item-id] span {
-    color: var(--muted-foreground) !important;
-  }
-
   /* Sidebar item hover states - FIX for hover visibility */
   [role="navigation"] button:hover,
   [role="navigation"] a:hover,
@@ -326,13 +320,25 @@
     --tree-node-background-hover: var(--primary) !important;
     color: var(--primary-foreground) !important;
   }
-   [data-nodetype="root"] button{
+
+  .css-1wwcvd7, .css-1uc5ojr{
+    border-color: var(--sidebar-border) !important;
+  }
+
+  [data-nodetype="root"] button {
     font-weight: 500 !important;
-   }
-  [data-nodetype="root"] button:hover{
+  }
+
+  [data-nodetype="root"] button:hover {
     background-color: transparent !important;
     --tree-node-background-hover: transparent !important;
     color: var(--sidebar-foreground) !important;
+  }
+
+  nav .search-field {
+    box-shadow: none !important;
+    border: 1px solid var(--input) !important;
+    background-color: var(--custom-background-input-30) !important;
   }
 
   nav #storybook-explorer-menu #storybook-explorer-tree .sidebar-item {
@@ -351,84 +357,33 @@
     filter: brightness(0) invert(1);
   }
 
-  [data-theme="dark"] [role="navigation"] button:hover *,
-  [data-theme="dark"] [role="navigation"] a:hover *,
-  [data-theme="dark"] nav button:hover *,
-  [data-theme="dark"] nav a:hover *,
-  [data-theme="dark"] [data-nodetype] button:hover *,
-  [data-theme="dark"] [data-item-id] button:hover *,
-  [data-theme="dark"] [data-item-id] a:hover * {
-    color: var(--foreground) !important;
+  nav .search-field+div button {
+    background-color: var(--custom-background-input-30) !important;
+    box-shadow: var(--input) 0px 0px 0px 1px inset !important;
   }
 
-  [data-theme="highContrastDark"] [role="navigation"] button:hover,
-  [data-theme="highContrastDark"] [role="navigation"] a:hover,
-  [data-theme="highContrastDark"] nav button:hover,
-  [data-theme="highContrastDark"] nav a:hover,
-  [data-theme="highContrastDark"] [data-nodetype] button:hover,
-  [data-theme="highContrastDark"] [data-item-id] button:hover,
-  [data-theme="highContrastDark"] [data-item-id] a:hover {
-    background-color: var(--muted) !important;
-    color: var(--foreground) !important;
+  nav .search-field+div button:hover {
+    background-color: var(--accent-alt) !important;
   }
 
-  [data-theme="highContrastDark"] [role="navigation"] button:hover *,
-  [data-theme="highContrastDark"] [role="navigation"] a:hover *,
-  [data-theme="highContrastDark"] nav button:hover *,
-  [data-theme="highContrastDark"] nav a:hover *,
-  [data-theme="highContrastDark"] [data-nodetype] button:hover *,
-  [data-theme="highContrastDark"] [data-item-id] button:hover *,
-  [data-theme="highContrastDark"] [data-item-id] a:hover * {
-    color: var(--foreground) !important;
+  nav .search-field+div button svg {
+    color: var(--card-foreground) !important;
   }
 
-  /* Sidebar active/selected item - FIX for active state */
-  [data-theme="dark"] [role="navigation"] button[data-selected="true"],
-  [data-theme="dark"] [role="navigation"] a[data-selected="true"],
-  [data-theme="dark"] [role="navigation"] button[aria-current="page"],
-  [data-theme="dark"] [role="navigation"] a[aria-current="page"],
-  [data-theme="dark"] [role="navigation"] [data-selected="true"],
-  [data-theme="dark"] nav button[data-selected="true"],
-  [data-theme="dark"] nav a[data-selected="true"],
-  [data-theme="dark"] [data-item-id] button[data-selected="true"],
-  [data-theme="dark"] [data-item-id] a[data-selected="true"] {
-    background-color: var(--accent) !important;
-    color: var(--foreground) !important;
+  nav .search-field svg {
+    color: var(--card-foreground) !important;
   }
 
-  [data-theme="dark"] [role="navigation"] button[data-selected="true"] *,
-  [data-theme="dark"] [role="navigation"] a[data-selected="true"] *,
-  [data-theme="dark"] [role="navigation"] button[aria-current="page"] *,
-  [data-theme="dark"] [role="navigation"] a[aria-current="page"] *,
-  [data-theme="dark"] nav button[data-selected="true"] *,
-  [data-theme="dark"] nav a[data-selected="true"] *,
-  [data-theme="dark"] [data-item-id] button[data-selected="true"] *,
-  [data-theme="dark"] [data-item-id] a[data-selected="true"] * {
-    color: var(--foreground) !important;
+  nav .search-field button:hover svg {
+    color: var(--primary-foreground) !important;
   }
 
-  [data-theme="highContrastDark"] [role="navigation"] button[data-selected="true"],
-  [data-theme="highContrastDark"] [role="navigation"] a[data-selected="true"],
-  [data-theme="highContrastDark"] [role="navigation"] button[aria-current="page"],
-  [data-theme="highContrastDark"] [role="navigation"] a[aria-current="page"],
-  [data-theme="highContrastDark"] [role="navigation"] [data-selected="true"],
-  [data-theme="highContrastDark"] nav button[data-selected="true"],
-  [data-theme="highContrastDark"] nav a[data-selected="true"],
-  [data-theme="highContrastDark"] [data-item-id] button[data-selected="true"],
-  [data-theme="highContrastDark"] [data-item-id] a[data-selected="true"] {
-    background-color: var(--accent) !important;
-    color: var(--foreground) !important;
+  nav .search-field code {
+    display: none;
   }
 
-  [data-theme="highContrastDark"] [role="navigation"] button[data-selected="true"] *,
-  [data-theme="highContrastDark"] [role="navigation"] a[data-selected="true"] *,
-  [data-theme="highContrastDark"] [role="navigation"] button[aria-current="page"] *,
-  [data-theme="highContrastDark"] [role="navigation"] a[aria-current="page"] *,
-  [data-theme="highContrastDark"] nav button[data-selected="true"] *,
-  [data-theme="highContrastDark"] nav a[data-selected="true"] *,
-  [data-theme="highContrastDark"] [data-item-id] button[data-selected="true"] *,
-  [data-theme="highContrastDark"] [data-item-id] a[data-selected="true"] * {
-    color: var(--foreground) !important;
+  nav .search-field input {
+    color: var(--card-foreground) !important;
   }
 
   /* Toolbar (Top bar) - FIX for toolbar visibility */
@@ -511,7 +466,7 @@
   }
 
   /* Docs headings - FIX for headings visibility */
-  [data-theme="dark"] .sbdocs h1,
+  /* [data-theme="dark"] .sbdocs h1,
   [data-theme="dark"] .sbdocs h2,
   [data-theme="dark"] .sbdocs h3,
   [data-theme="dark"] .sbdocs h4,
@@ -522,8 +477,8 @@
   [data-theme="dark"] .sbdocs-h2,
   [data-theme="dark"] .sbdocs-h3 {
     color: var(--foreground) !important;
-  }
-
+  } */
+/* 
   [data-theme="highContrastDark"] .sbdocs h1,
   [data-theme="highContrastDark"] .sbdocs h2,
   [data-theme="highContrastDark"] .sbdocs h3,
@@ -535,22 +490,16 @@
   [data-theme="highContrastDark"] .sbdocs-h2,
   [data-theme="highContrastDark"] .sbdocs-h3 {
     color: var(--foreground) !important;
-  }
-
-  /* Docs paragraphs and text - FIX */
-  /* [data-theme="dark"] .sbdocs p,
-  [data-theme="dark"] .sbdocs span,
-  [data-theme="dark"] .sbdocs li,
-  [data-theme="dark"] .sbdocs-p {
-    color: var(--muted-foreground) !important;
   } */
 
-  [data-theme="highContrastDark"] .sbdocs p,
+
+
+  /* [data-theme="highContrastDark"] .sbdocs p,
   [data-theme="highContrastDark"] .sbdocs span,
   [data-theme="highContrastDark"] .sbdocs li,
   [data-theme="highContrastDark"] .sbdocs-p {
     color: var(--muted-foreground) !important;
-  }
+  } */
 
   /* Table of Contents - FIX */
   [data-theme="dark"] .toc-wrapper,
@@ -659,19 +608,6 @@
     background-color: var(--muted) !important;
   }
 
-  /* Code blocks - FIX */
-  [data-theme="dark"] pre,
-  [data-theme="dark"] code {
-    background-color: var(--muted) !important;
-    color: var(--foreground) !important;
-  }
-
-  [data-theme="highContrastDark"] pre,
-  [data-theme="highContrastDark"] code {
-    background-color: var(--muted) !important;
-    color: var(--foreground) !important;
-  }
-
   /* Preview area background - FIX */
   [data-theme="dark"] .sb-show-main,
   [data-theme="dark"] .sb-main-padded,
@@ -689,14 +625,14 @@
   /* [data-theme="dark"] input,
   [data-theme="dark"] input[type="text"],
   [data-theme="dark"] input[type="search"], */
-  [data-theme="dark"] textarea,
+  /* [data-theme="dark"] textarea,
   [data-theme="dark"] select {
-    background-color: var(--input) !important;
+    background-color: var(--custom-background-input-30) !important;
     color: var(--foreground) !important;
-    border-color: var(--border) !important;
-  }
+    border-color: var(--input) !important;
+  } */
 
-  [data-theme="dark"] input::placeholder,
+  /* [data-theme="dark"] input::placeholder,
   [data-theme="dark"] textarea::placeholder {
     color: var(--muted-foreground) !important;
   }
@@ -728,7 +664,7 @@
   [data-theme="highContrastDark"] select:focus {
     border-color: var(--ring) !important;
     outline: none !important;
-  }
+  } */
 
   /* ============================================
      Bottom Panel Dark Mode (Console, Accessibility, etc.)
@@ -743,17 +679,19 @@
   [data-theme="dark"] #storybook-panel-root .sb-bar {
     background-color: var(--background) !important;
     color: var(--foreground) !important;
+    box-shadow: var(--sidebar-border) 0px -1px 0px 0px inset !important;
   }
 
-  [data-theme="dark"] #panel-tab-content {
+  [data-theme="dark"] #panel-tab-content,
+  [data-theme="dark"] #panel-tab-content .css-odaw9p,
+  [data-theme="dark"] #panel-tab-content .css-au2lan {
     background-color: var(--background) !important;
-
+    box-shadow: var(--sidebar-border) 0px -1px 0px 0px inset !important;
   }
 
-  [data-theme="dark"] #panel-tab-content [class*="css-"] {
-    background-color: var(--background) !important;
-    box-shadow: none !important;
-
+  [data-theme="dark"] #panel-tab-content .css-1f2g054,
+  [data-theme="dark"] #panel-tab-content .css-14cm0g6 {
+    border-color: var(--border) !important;
   }
 
   [data-theme="dark"] #storybook-panel-root button {
@@ -772,7 +710,7 @@
   [data-theme="dark"] #panel-tab-content th,
   [data-theme="dark"] #panel-tab-content td {
     border-color: var(--border) !important;
-    background-color: transparent !important;
+    background-color: var(--background) !important;
     color: var(--foreground) !important;
   }
 
@@ -781,16 +719,38 @@
     background-color: var(--background);
   }
 
-  [data-theme="dark"] #panel-tab-content pre .token.property {
+  [data-theme="dark"] #panel-tab-content input,
+  [data-theme="dark"] #panel-tab-content input[type="text"],
+  [data-theme="dark"] #panel-tab-content input[type="search"],
+  [data-theme="dark"] #panel-tab-content textarea,
+  [data-theme="dark"] #panel-tab-content select,
+  [data-theme="dark"] #panel-tab-content select option{
+    background-color: var(--custom-background-input-30) !important;
     color: var(--foreground) !important;
+    border-color: var(--input) !important;
   }
+
 
   [data-theme="dark"] #panel-tab-content pre .token.string {
     color: rgb(146, 195, 121) !important;
   }
 
-  [data-theme="dark"] #panel-tab-content pre .token.operator {
+  [data-theme="dark"] #panel-tab-content .language-jsx,
+  [data-theme="dark"] #panel-tab-content pre .token.operator,
+  [data-theme="dark"] #panel-tab-content pre .token.property,
+  [data-theme="dark"] #panel-tab-content pre .token.function,
+  [data-theme="dark"] #panel-tab-content pre .token.punctuation
+  {
     color: var(--foreground) !important;
+  }
+
+  [data-theme="dark"] #panel-tab-content #save-from-controls .css-11anjik{
+        background-color: var(--background);
+    border-color: var(--border);
+  }
+
+  [data-theme="dark"] #panel-tab-content #save-from-controls [data-short-label ="Unsaved changes"]{
+    color: var(--foreground);
   }
 
   /* High contrast dark mode panel styles */
@@ -835,4 +795,115 @@
     if (s) document.documentElement.style.fontSize = s + 'px';
   };
 </script>
-<script src="./theme-manager.js"></script>
+<script>
+  // Hide TOC on Welcome page
+  function hideTocOnWelcome() {
+    const currentPath = window.location.href;
+    const isWelcomePage = currentPath.toLowerCase().includes('introduction-welcome');
+    
+    // Target the exact TOC container structure: .css-1wizkyk > .css-q7khkg
+    const tocContainers = document.querySelectorAll('.css-1wizkyk, .css-q7khkg, div:has(> .toc-wrapper), div:has(> p.css-ghy3je)');
+    
+    tocContainers.forEach(el => {
+      if (isWelcomePage) {
+        el.style.setProperty('display', 'none', 'important');
+      } else {
+        el.style.removeProperty('display');
+      }
+    });
+  }
+
+  // Run on load and URL change
+  document.addEventListener('DOMContentLoaded', () => {
+    hideTocOnWelcome();
+    
+    // Watch for URL changes (Storybook uses history API)
+    const observer = new MutationObserver(() => {
+      setTimeout(hideTocOnWelcome, 100);
+    });
+    
+    observer.observe(document.body, { childList: true, subtree: true });
+    
+    // Also listen for popstate
+    window.addEventListener('popstate', () => setTimeout(hideTocOnWelcome, 100));
+    
+    // Periodic check for dynamic content
+    setInterval(hideTocOnWelcome, 500);
+  });
+</script>
+<script>
+  // Theme management functions - consolidated to avoid SonarQube inline script length limit
+  (function() {
+    // Toggle manager theme
+    window.sbTheme.toggleManager = function (t) {
+      var isDark = t === 'dark' || t === 'highContrastDark';
+      document.documentElement.classList.toggle('dark', isDark);
+    };
+
+    // Override applyToManager to include toggleManager
+    var origApply = window.sbTheme.applyToManager;
+    window.sbTheme.applyToManager = function (t, s) {
+      origApply(t, s);
+      window.sbTheme.toggleManager(t);
+    };
+
+    // Apply theme to preview iframe
+    window.sbTheme.applyToPreview = function (t, s) {
+      var i = document.querySelector('#storybook-preview-iframe');
+      if (!i || !i.contentDocument) return;
+      try {
+        i.contentDocument.documentElement.setAttribute('data-theme', t);
+      } catch (e) { }
+    };
+
+    // Set preview text size
+    window.sbTheme.setPreviewSize = function (i, s) {
+      if (s) {
+        try {
+          i.contentDocument.documentElement.style.fontSize = s + 'px';
+        } catch (e) { }
+      }
+    };
+
+    // Toggle preview dark class
+    window.sbTheme.togglePreview = function (i, t) {
+      try {
+        var isDark = t === 'dark' || t === 'highContrastDark';
+        i.contentDocument.documentElement.classList.toggle('dark', isDark);
+      } catch (e) { }
+    };
+
+    // Override applyToPreview to include size and toggle
+    var origPreview = window.sbTheme.applyToPreview;
+    window.sbTheme.applyToPreview = function (t, s) {
+      origPreview(t, s);
+      var i = document.querySelector('#storybook-preview-iframe');
+      if (i) {
+        window.sbTheme.setPreviewSize(i, s);
+        window.sbTheme.togglePreview(i, t);
+      }
+    };
+
+    // Listen for theme change messages
+    window.addEventListener('message', function (e) {
+      if (e.data && e.data.type === 'STORYBOOK_THEME_CHANGE') {
+        window.sbTheme.applyToManager(e.data.theme, e.data.textSize);
+        window.sbTheme.applyToPreview(e.data.theme, e.data.textSize);
+      }
+    });
+
+    // Listen for globals updates
+    setInterval(function () {
+      var c = window.__STORYBOOK_ADDONS_CHANNEL__;
+      if (!c) return;
+      c.on('globalsUpdated', function (d) {
+        if (d.globals && d.globals.theme) {
+          var ts = d.globals.textSize || '16';
+          window.sbTheme.applyToManager(d.globals.theme, ts);
+          window.sbTheme.applyToPreview(d.globals.theme, ts);
+        }
+      });
+    }, 100);
+  })();
+</script>
+<!-- <script src="./theme-manager.js"></script> -->
