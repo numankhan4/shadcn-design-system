@@ -49,16 +49,14 @@
     "configure:urls:bash": "bash scripts/configure-urls.sh",
     "deploy:i2c": "powershell scripts/deploy-i2c.ps1",
     "deploy:i2c:bash": "bash scripts/deploy-i2c.sh",
-    "publish:private": "powershell scripts/publish-private.ps1",
-    "publish:private:bash": "bash scripts/publish-private.sh",
-    "publish:dry-run": "powershell scripts/publish-private.ps1 -DryRun",
-    "publish:version": "powershell scripts/publish-private.ps1 -Version",
+    "publish:before": "node scripts/publish.js resolve",
+    "publish:after": "node scripts/publish.js restore",
     "changeset": "changeset",
     "changeset:version": "changeset version",
     "changeset:publish": "changeset publish",
     "changeset:status": "changeset status",
     "version:check": "changeset status --verbose",
-    "version:release": "pnpm changeset:version && pnpm build && pnpm changeset:publish"
+    "version:release": "pnpm changeset:version && pnpm build && pnpm publish:before && pnpm changeset:publish && pnpm publish:after"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",
