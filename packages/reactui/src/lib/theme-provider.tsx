@@ -11,7 +11,7 @@ import {
   SelectValue,
   SelectItem
 } from '../components/ui/select';
-import { Sun, Moon, Monitor } from '@c4/shad-icons';
+import { SunIcon, MoonIcon, Monitor } from '@c4/shad-icons';
 
 
 type ThemeName = "light" | "dark" | "highContrast" | "highContrastDark" | "system";
@@ -265,7 +265,21 @@ export function ThemeSelect({ className = "" }: { className?: string }) {
 * Theme Toggle Button (Standalone)
 * Cycles through themes with an icon-only button.
 */
-export function ThemeToggleButton({ className = "" }: { className?: string }) {
+export function ThemeToggleButton({ 
+  className = "",
+  lightIcon,
+  darkIcon,
+  highContrastIcon,
+  highContrastDarkIcon,
+  systemIcon
+}: { 
+  className?: string;
+  lightIcon?: React.ReactElement;
+  darkIcon?: React.ReactElement;
+  highContrastIcon?: React.ReactElement;
+  highContrastDarkIcon?: React.ReactElement;
+  systemIcon?: React.ReactElement;
+}) {
   const { currentTheme, setTheme, availableThemes } = useTheme();
   const [activeTheme, setActiveTheme] = useState<ThemeName>(currentTheme);
 
@@ -279,54 +293,21 @@ export function ThemeToggleButton({ className = "" }: { className?: string }) {
       setActiveTheme(next);
     }, [activeTheme, availableThemes])
 
-  // React.useEffect(() => {
-  //   const actualTheme = currentTheme === "system" ? systemTheme() : currentTheme;
-  //   const themeVars = tokens[actualTheme];
-  //   Object.entries(themeVars).forEach(([key, value]) => {
-  //     document.documentElement.style.setProperty(key, value as string);
-  //   });
-  //   document.documentElement.setAttribute('data-theme', actualTheme);
-  //   const root = document.documentElement;
-  //   root.setAttribute("data-theme", actualTheme);
-
-  //   // Remove all theme classes
-  //   Object.keys(tokens).forEach((theme) => {
-  //     root.classList.remove(theme);
-  //   });
-
-  //   // Add class for the current theme
-  //   root.classList.add(actualTheme);
-
-  //   // Special handling for dark themes using switch
-  //   switch (actualTheme) {
-  //     case "dark":
-  //       root.classList.add("dark");
-  //       break;
-  //     default:
-  //       root.classList.remove("dark");
-  //       break;
-  //   }
-  // }, [currentTheme]);
-
   // Choose icon based on current theme
   const getThemeIcon = () => {
     switch (activeTheme) {
       case 'light':
-        return Moon;
+        return lightIcon || <MoonIcon strokeWidth={2.5} className="w-5 h-5" />;
       case 'dark':
-        return Sun;
-      // case 'system':
-      //   return Monitor;
+        return darkIcon || <SunIcon strokeWidth={2.5} className="w-5 h-5" />;
       case 'highContrast':
-        return Moon;
+        return highContrastIcon || <MoonIcon strokeWidth={2.5} className="w-5 h-5" />;
       case 'highContrastDark':
-        return Sun;
+        return highContrastDarkIcon || <SunIcon strokeWidth={2.5} className="w-5 h-5" />;
       default:
-        return Monitor;
+        return systemIcon || <Monitor strokeWidth={2.5} className="w-5 h-5" />;
     }
   };
-
-  const Icon = getThemeIcon();
 
   return (
     <Button
@@ -335,7 +316,7 @@ export function ThemeToggleButton({ className = "" }: { className?: string }) {
       className={className}
       aria-label="Toggle theme"
     >
-      <Icon className="w-5 h-5" />
+      {getThemeIcon()}
     </Button>
   );
 }
@@ -347,10 +328,31 @@ export function ThemeToggleButton({ className = "" }: { className?: string }) {
  *   <ThemeSwitcher />
  * </ThemeProvider>
  */
-export function ThemeSwitcher({ className = "" }: { className?: string }) {
+export function ThemeSwitcher({ 
+  className = "",
+  lightIcon,
+  darkIcon,
+  highContrastIcon,
+  highContrastDarkIcon,
+  systemIcon
+}: { 
+  className?: string;
+  lightIcon?: React.ReactElement;
+  darkIcon?: React.ReactElement;
+  highContrastIcon?: React.ReactElement;
+  highContrastDarkIcon?: React.ReactElement;
+  systemIcon?: React.ReactElement;
+}) {
   const { switcherVariant } = useTheme();
   return switcherVariant === 'button' ? (
-    <ThemeToggleButton className={className} />
+    <ThemeToggleButton 
+      className={className}
+      lightIcon={lightIcon}
+      darkIcon={darkIcon}
+      highContrastIcon={highContrastIcon}
+      highContrastDarkIcon={highContrastDarkIcon}
+      systemIcon={systemIcon}
+    />
   ) : (
     <ThemeSelect className={className} />
   );
