@@ -157,7 +157,7 @@ function generateThemeObject(theme, indent = 2) {
 function generateJavaScriptFile(themes) {
   const { light, dark } = themes;
 
-  return `// Auto-generated theme configuration (CommonJS)
+  return `// Auto-generated theme configuration (ESM)
 // DO NOT EDIT MANUALLY - Generated from tokens.theme.css
 
 export const COMMON_STYLES = ${JSON.stringify(COMMON_STYLES, null, 2)}
@@ -183,9 +183,8 @@ const defaultThemeState = {
   dark: defaultDarkThemeStyles
 }
 
-// CommonJS exports
-module.exports = {
-  COMMON_STYLES,
+// ES Module exports
+export {
   DEFAULT_FONT_SANS,
   DEFAULT_FONT_SERIF,
   DEFAULT_FONT_MONO,
@@ -194,8 +193,16 @@ module.exports = {
   defaultThemeState
 }
 
-// ESM default export for compatibility
-module.exports.default = module.exports
+// Default export
+export default {
+  COMMON_STYLES,
+  DEFAULT_FONT_SANS,
+  DEFAULT_FONT_SERIF,
+  DEFAULT_FONT_MONO,
+  defaultLightThemeStyles,
+  defaultDarkThemeStyles,
+  defaultThemeState
+}
 `;
 }
 
