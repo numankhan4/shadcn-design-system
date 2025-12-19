@@ -361,7 +361,7 @@ export const ColorPickerHue = ({
       >
         <Slider.Range className="absolute h-full" />
       </Slider.Track>
-      <Slider.Thumb className="block h-4 w-4 rounded-full border border-primary/50 bg-primary-foreground shadow transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50" />
+      <Slider.Thumb className="block h-4 w-4 rounded-full border border-primary-foreground bg-white shadow transition-colors focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50" />
     </Slider.Root>
   );
 };
@@ -391,7 +391,7 @@ export const ColorPickerAlpha = ({
       >
         <Slider.Range className="absolute h-full rounded-full bg-transparent" />
       </Slider.Track>
-      <Slider.Thumb className="block h-4 w-4 rounded-full border border-primary/50 bg-primary-foreground shadow transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50" />
+      <Slider.Thumb className="block h-4 w-4 rounded-full border border-primary-foreground bg-white shadow transition-colors focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50" />
     </Slider.Root>
   );
 };
@@ -508,7 +508,7 @@ export const ColorPickerFormat = ({
         {...props}
       >
         <Input
-          className="h-7 rounded-r-none px-2 !text-xs text-muted-foreground shadow-none border-input"
+          className="h-7 rounded-r-none px-2 !text-xs text-muted-foreground shadow-none border-input border-r-0"
           readOnly
           type="text"
           value={hex}
@@ -539,6 +539,7 @@ export const ColorPickerFormat = ({
               className={cn(
                 'h-7 rounded-r-none px-2 !text-xs !text-muted-foreground shadow-none border-input',
                 index && 'rounded-l-none',
+                index < rgb.length - 1 && 'border-r-0',
                 className
               )}
               key={labels[index]}
@@ -593,6 +594,7 @@ export const ColorPickerFormat = ({
               className={cn(
                 'h-7 rounded-r-none px-2 !text-xs !text-muted-foreground shadow-none border-input',
                 index && 'rounded-l-none',
+                index < hsl.length - 1 && 'border-r-0',
                 className
               )}
               key={labels[index]}
