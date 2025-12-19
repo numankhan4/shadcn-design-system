@@ -23,7 +23,7 @@ const sizeVariants = {
  * Required Indicator Color Variants
  * ----------------------------------------------------- */
 const requiredColorVariants = {
-    destructive: 'text-destructive',
+    destructive: 'text-destructive-alt',
     primary: 'text-primary',
     muted: 'text-muted-foreground',
     accent: 'text-accent-foreground',
@@ -108,7 +108,7 @@ export const LabelPro = React.forwardRef<
                 className={cn(
                     'flex items-center gap-0.5',
                     sizeVariants[size],
-                    hasError && 'text-destructive',
+                    hasError && 'text-destructive-alt',
                     className
                 )}
                 aria-invalid={hasError}
@@ -125,7 +125,7 @@ export const LabelPro = React.forwardRef<
                     id="label-pro-error"
                     role="alert"
                     aria-live="polite"
-                    className="text-xs text-destructive"
+                    className="text-xs text-destructive-alt"
                 >
                     {error}
                 </p>
