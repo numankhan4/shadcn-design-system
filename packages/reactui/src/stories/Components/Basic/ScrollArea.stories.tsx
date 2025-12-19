@@ -1,13 +1,7 @@
 import * as React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { ScrollArea, ScrollBar } from "../../../components/ui/scroll-area";
-import { Button } from "../../../components/ui/Button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../../../components/ui/card";
-import { Label } from "../../../components/ui/label";
 import { Separator } from "../../../components/ui/separator";
-import { Badge } from "../../../components/ui/badge";
-import { Avatar, AvatarFallback, AvatarImage } from "../../../components/ui/avatar";
-import { MessageSquareIcon, Code2Icon, UsersIcon, FileTextIcon, ImageIcon , SettingsIcon } from "@c4/shad-icons";
 
 interface ScrollAreaPlaygroundProps {
   height: string;
@@ -43,8 +37,8 @@ const meta: Meta<ScrollAreaPlaygroundProps> = {
     width: {
       control: { type: 'select' },
       options: ['200px', '300px', '400px', '500px', '600px', '50vw', '100%'],
-      description: 'Container width - explicit width required for proper scrolling',
-      name: 'Width',
+      description: 'Container max-width - explicit max-width for responsive scrolling',
+      name: 'Max Width',
     },
     orientation: {
       control: { type: 'select' },
@@ -110,6 +104,33 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {
+  parameters: {
+    docs: {
+      source: {
+        code: `import * as React from "react";
+import { ScrollArea, ScrollBar } from "@c4/reactui";
+
+export default function ScrollAreaPlayground() {
+  return (
+    <ScrollArea
+      className="rounded-md border p-4 h-[200px] w-[400px]"
+      type="hover"
+      scrollHideDelay={600}
+    >
+      <p className="text-sm leading-6">
+        Jokester began sneaking into the castle in the middle of the night and leaving jokes all over the place...
+      </p>
+      <ScrollBar orientation="vertical" />
+    </ScrollArea>
+  );
+}
+`,
+      },
+      description: {
+        story: 'Interactive playground to customize ScrollArea behavior, dimensions, styling, and content with real-time controls.'
+      }
+    }
+  },
   render: (args) => {
     const getRadiusClass = () => {
       switch (args.cornerRadius) {
@@ -254,7 +275,7 @@ export const Playground: Story = {
 
     const containerStyle = {
       height: args.height,
-      width: args.width,
+      maxWidth: args.width,
     };
 
     const scrollAreaProps: any = {
@@ -264,12 +285,6 @@ export const Playground: Story = {
 
     return (
       <div className="space-y-4">
-        <div className="text-sm text-muted-foreground space-y-1">
-          <p>Dimensions: {args.width} × {args.height}</p>
-          <p>Scrollbar: {args.type} (delay: {args.scrollHideDelay}ms)</p>
-          <p>Content: {args.contentType} ({args.contentLength})</p>
-        </div>
-
         <ScrollArea
           className={`${getRadiusClass()} ${getBorderClass()} ${getPaddingClass()}`}
           style={containerStyle}
@@ -283,12 +298,55 @@ export const Playground: Story = {
             <ScrollBar orientation="horizontal" />
           )}
         </ScrollArea>
+
+        <div className="text-sm text-muted-foreground space-y-1">
+          <p>Dimensions: {args.width} × {args.height}</p>
+          <p>Scrollbar: {args.type} (delay: {args.scrollHideDelay}ms)</p>
+          <p>Content: {args.contentType} ({args.contentLength})</p>
+        </div>
       </div>
     );
   },
 };
 
 export const Default: Story = {
+  parameters: {
+    docs: {
+      source: {
+        code: `import * as React from "react";
+import { ScrollArea } from "@c4/reactui";
+import { Separator } from "@c4/reactui";
+
+export default function DefaultScrollArea() {
+  const versions = [
+    "v1.2.0-beta.43",
+    "v1.2.0-beta.42",
+    "v1.2.0-beta.41",
+    "v1.2.0-beta.40",
+    "v1.2.0-beta.39"
+  ];
+
+  return (
+    <ScrollArea className="h-72 w-48 rounded-md border">
+      <div className="p-4">
+        <h4 className="mb-4 text-sm leading-none font-medium">Tags</h4>
+        {versions.map((tag) => (
+          <React.Fragment key={tag}>
+            <div className="text-sm">{tag}</div>
+            <Separator className="my-2" />
+          </React.Fragment>
+        ))}
+      </div>
+    </ScrollArea>
+  );
+}
+`,
+      },
+      description: {
+        story: 'Basic vertical scroll area with list content and separators. Perfect for displaying long lists or version history.'
+      }
+    }
+  },
   render: () => {
     const versions = [
       "v1.2.0-beta.43",
@@ -314,250 +372,116 @@ export const Default: Story = {
     ];
 
     return (
-      <ScrollArea className="h-[200px] w-[350px] rounded-md border">
-        <div className="p-4">
-          {versions.map((version, index) => (
-            <div
-              key={index}
-              className="text-sm py-1 hover:bg-muted/50 rounded px-2 -mx-2"
-            >
-              {version}
-            </div>
-          ))}
-        </div>
-      </ScrollArea>
+       <ScrollArea className="h-72 w-48 rounded-md border">
+      <div className="p-4">
+        <h4 className="mb-4 text-sm leading-none font-medium">Tags</h4>
+        {versions.map((tag) => (
+          <React.Fragment key={tag}>
+            <div className="text-sm">{tag}</div>
+            <Separator className="my-2" />
+          </React.Fragment>
+        ))}
+      </div>
+    </ScrollArea>
     );
-  },
-  parameters: {
-    docs: {
-      description: {
-        story: 'The default scroll area with a list of version numbers demonstrating vertical scrolling.'
-      }
-    }
   }
 };
 
 export const HorizontalGallery: Story = {
+  parameters: {
+    docs: {
+      source: {
+        code: `import * as React from "react";
+import { ScrollArea, ScrollBar } from "@c4/reactui";
+
+export default function HorizontalGallery() {
+  const images = [
+    { id: 1, artist: "Ornella Binni", src: "https://images.unsplash.com/photo-1465869185982-5a1a7522cbcb?auto=format&fit=crop&w=300&q=80", alt: "Landscape 1" },
+    { id: 2, artist: "Tom Byrom", src: "https://images.unsplash.com/photo-1548516173-3cabfa4607e9?auto=format&fit=crop&w=300&q=80", alt: "Landscape 2" },
+    { id: 3, artist: "Vladimir Malyavko", src: "https://images.unsplash.com/photo-1494337480532-3725c85fd2ab?auto=format&fit=crop&w=300&q=80", alt: "Landscape 3" },
+    { id: 4, artist: "Sarah Chen", src: "https://images.unsplash.com/photo-1579783902614-e3fb5141b0cb?auto=format&fit=crop&w=300&q=80", alt: "Landscape 4" },
+    { id: 5, artist: "Maria Garcia", src: "https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=300&q=80", alt: "Landscape 5" },
+  ];
+
+  return (
+    <ScrollArea className="w-full max-w-[343px] lg:max-w-96 rounded-md border whitespace-nowrap">
+      <div className="flex w-max space-x-2 sm:space-x-3 md:space-x-4 p-2 sm:p-3 md:p-4">
+        {images.map((image) => (
+          <figure key={image.id} className="shrink-0">
+            <div className="overflow-hidden rounded-md">
+              <img
+                src={image.src}
+                alt={image.alt}
+                className="aspect-[3/4] h-fit w-fit object-cover"
+                width={300}
+                height={400}
+              />
+            </div>
+            <figcaption className="text-muted-foreground pt-2 text-xs">
+              Photo by{" "}
+              <span className="text-foreground font-semibold">
+                {image.artist}
+              </span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+      <ScrollBar orientation="horizontal" className="[&_[data-slot=scroll-area-thumb]]:bg-border-alt" />
+    </ScrollArea>
+  );
+}
+`,
+      },
+      description: {
+        story: 'Mobile-responsive horizontal scrolling image gallery. Adapts spacing and padding across breakpoints (mobile, tablet, desktop). Use `w-max` on flex container and `whitespace-nowrap` on ScrollArea to prevent wrapping.'
+      }
+    }
+  },
   render: () => {
     const images = [
-      { id: 1, src: "https://picsum.photos/300/400?random=1", alt: "Landscape 1" },
-      { id: 2, src: "https://picsum.photos/300/400?random=2", alt: "Landscape 2" },
-      { id: 3, src: "https://picsum.photos/300/400?random=3", alt: "Landscape 3" },
-      { id: 4, src: "https://picsum.photos/300/400?random=4", alt: "Landscape 4" },
-      { id: 5, src: "https://picsum.photos/300/400?random=5", alt: "Landscape 5" },
+      { id: 1, artist: "Ornella Binni", src: "https://images.unsplash.com/photo-1465869185982-5a1a7522cbcb?auto=format&fit=crop&w=300&q=80", alt: "Landscape 1" },
+      { id: 2, artist: "Tom Byrom", src: "https://images.unsplash.com/photo-1548516173-3cabfa4607e9?auto=format&fit=crop&w=300&q=80", alt: "Landscape 2" },
+      { id: 3, artist: "Vladimir Malyavko", src: "https://images.unsplash.com/photo-1494337480532-3725c85fd2ab?auto=format&fit=crop&w=300&q=80", alt: "Landscape 3" },
+      { id: 4, artist: "Sarah Chen", src: "https://images.unsplash.com/photo-1579783902614-e3fb5141b0cb?auto=format&fit=crop&w=300&q=80", alt: "Landscape 4" },
+      { id: 5, artist: "Maria Garcia", src: "https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=300&q=80", alt: "Landscape 5" },
     ];
 
     return (
-      <Card className="w-96">
-        <CardHeader>
-          <CardTitle className="flex items-center space-x-2">
-            <ImageIcon className="size-5" />
-            <span>Photo Gallery</span>
-          </CardTitle>
-          <CardDescription>
-            Horizontal scrolling image gallery
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <ScrollArea className="w-full whitespace-nowrap rounded-md border">
-            <div className="flex w-max space-x-4 p-4">
-              {images.map((image) => (
-                <figure key={image.id} className="shrink-0">
-                  <div className="overflow-hidden rounded-md">
-                    <img
-                      src={image.src}
-                      alt={image.alt}
-                      className="aspect-[3/4] h-fit w-fit object-cover"
-                      width={300}
-                      height={400}
-                      onError={(e) => {
-                        const target = e.target as HTMLImageElement;
-                        target.src = `data:image/svg+xml;base64,${btoa(`
-                          <svg width="300" height="400" xmlns="http://www.w3.org/2000/svg">
-                            <rect width="100%" height="100%" fill="#f3f4f6"/>
-                            <text x="50%" y="50%" font-family="Arial" font-size="16" fill="#6b7280" text-anchor="middle" dy=".3em">
-                              ${image.alt}
-                            </text>
-                          </svg>
-                        `)}`;
-                      }}
-                    />
-                  </div>
-                  <figcaption className="pt-2 text-xs text-muted-foreground">
-                    Photo by <span className="font-semibold">Lorem Picsum</span>
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
-            <ScrollBar orientation="horizontal" />
-          </ScrollArea>
-        </CardContent>
-      </Card>
+      <ScrollArea className="w-full max-w-[343px] lg:max-w-96 rounded-md border whitespace-nowrap">
+        <div className="flex w-max space-x-2 sm:space-x-3 md:space-x-4 p-2 sm:p-3 md:p-4">
+          {images.map((image) => (
+            <figure key={image.id} className="shrink-0">
+              <div className="overflow-hidden rounded-md">
+                <img
+                  src={image.src}
+                  alt={image.alt}
+                  className="aspect-[3/4] h-fit w-fit object-cover"
+                  width={300}
+                  height={400}
+                  onError={(e) => {
+                    const target = e.target as HTMLImageElement;
+                    target.src = `data:image/svg+xml;base64,${btoa(`
+                      <svg width="300" height="400" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="100%" height="100%" fill="#f3f4f6"/>
+                        <text x="50%" y="50%" font-family="Arial" font-size="16" fill="#6b7280" text-anchor="middle" dy=".3em">
+                          ${image.alt}
+                        </text>
+                      </svg>
+                    `)}`;
+                  }}
+                />
+              </div>
+              <figcaption className="text-muted-foreground pt-2 text-xs">
+                Photo by{" "}
+                <span className="text-foreground font-semibold">
+                  {image.artist}
+                </span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+        <ScrollBar orientation="horizontal" className="[&_[data-slot=scroll-area-thumb]]:bg-border-alt" />
+      </ScrollArea>
     );
-  },
-  parameters: {
-    docs: {
-      description: {
-        story: 'Perfect for image carousels and media galleries with horizontal scrolling.'
-      }
-    }
-  }
-};
-
-export const ChatMessages: Story = {
-  render: () => {
-    const [messages, setMessages] = React.useState([
-      { id: 1, user: "Alice", message: "Hey everyone! How's the project going?", time: "10:30 AM", avatar: "A" },
-      { id: 2, user: "Bob", message: "Going well! Just finished the authentication module.", time: "10:32 AM", avatar: "B" },
-      { id: 3, user: "Charlie", message: "Nice work Bob! I'm working on the UI components now.", time: "10:35 AM", avatar: "C" },
-      { id: 4, user: "Alice", message: "Great! Let me know if you need any design feedback.", time: "10:37 AM", avatar: "A" },
-      { id: 5, user: "Dana", message: "The database migration is complete. We're ready for testing.", time: "10:40 AM", avatar: "D" },
-      { id: 6, user: "Bob", message: "Perfect timing! I'll start integration tests this afternoon.", time: "10:42 AM", avatar: "B" },
-      { id: 7, user: "Charlie", message: "I've pushed the latest UI updates to the dev branch.", time: "10:45 AM", avatar: "C" },
-      { id: 8, user: "Alice", message: "Reviewing now. The new components look fantastic!", time: "10:48 AM", avatar: "A" },
-    ]);
-
-    const [newMessage, setNewMessage] = React.useState("");
-    const scrollRef = React.useRef<HTMLDivElement>(null);
-
-    const addMessage = () => {
-      if (newMessage.trim()) {
-        const message = {
-          id: messages.length + 1,
-          user: "You",
-          message: newMessage,
-          time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-          avatar: "Y"
-        };
-        setMessages([...messages, message]);
-        setNewMessage("");
-        
-        setTimeout(() => {
-          if (scrollRef.current) {
-            scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
-          }
-        }, 100);
-      }
-    };
-
-    return (
-      <Card className="w-96">
-        <CardHeader>
-          <CardTitle className="flex items-center space-x-2">
-            <MessageSquareIcon className="size-5" />
-            <span>Team Chat</span>
-          </CardTitle>
-          <CardDescription>
-            Scrollable message history
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <ScrollArea className="h-[300px] pr-4" ref={scrollRef}>
-            <div className="space-y-4">
-              {messages.map((msg) => (
-                <div key={msg.id} className="flex space-x-3">
-                  <Avatar className="size-8">
-                    <AvatarFallback className="text-xs">{msg.avatar}</AvatarFallback>
-                  </Avatar>
-                  <div className="flex-1 space-y-1">
-                    <div className="flex items-center space-x-2">
-                      <span className="text-sm font-medium">{msg.user}</span>
-                      <span className="text-xs text-muted-foreground">{msg.time}</span>
-                    </div>
-                    <p className="text-sm text-muted-foreground">{msg.message}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </ScrollArea>
-
-          <div className="flex space-x-2">
-            <input
-              type="text"
-              placeholder="Type a message..."
-              value={newMessage}
-              onChange={(e) => setNewMessage(e.target.value)}
-              onKeyPress={(e) => e.key === 'Enter' && addMessage()}
-              className="flex-1 px-3 py-2 text-sm border rounded-md focus:outline-none focus:ring-2 focus:ring-primary"
-            />
-            <Button onClick={addMessage} size="sm">
-              Send
-            </Button>
-          </div>
-        </CardContent>
-      </Card>
-    );
-  },
-  parameters: {
-    docs: {
-      description: {
-        story: 'Scrollable message history that stays manageable with auto-scroll functionality.'
-      }
-    }
-  }
-};
-
-export const ScrollbarTypes: Story = {
-  render: () => {
-    const sampleText = "Jokester began sneaking into the castle in the middle of the night and leaving jokes all over the place: under the king's pillow, in his soup, even in the royal toilet. The king was furious, but he couldn't seem to stop Jokester. And then, one day, the people of the kingdom discovered that the jokes left by Jokester were so funny that they couldn't help but laugh. And once they started laughing, they couldn't stop.";
-
-    return (
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-4xl">
-        <Card>
-          <CardHeader>
-            <CardTitle>Hover (Default)</CardTitle>
-            <CardDescription>Scrollbar appears on hover</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <ScrollArea className="h-[150px] rounded-md border p-4" type="hover">
-              <p className="text-sm">{sampleText}</p>
-            </ScrollArea>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader>
-            <CardTitle>Always Visible</CardTitle>
-            <CardDescription>Scrollbar always visible</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <ScrollArea className="h-[150px] rounded-md border p-4" type="always">
-              <p className="text-sm">{sampleText}</p>
-            </ScrollArea>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader>
-            <CardTitle>Auto</CardTitle>
-            <CardDescription>Browser default behavior</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <ScrollArea className="h-[150px] rounded-md border p-4" type="auto">
-              <p className="text-sm">{sampleText}</p>
-            </ScrollArea>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader>
-            <CardTitle>Scroll</CardTitle>
-            <CardDescription>Visible while scrolling</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <ScrollArea className="h-[150px] rounded-md border p-4" type="scroll">
-              <p className="text-sm">{sampleText}</p>
-            </ScrollArea>
-          </CardContent>
-        </Card>
-      </div>
-    );
-  },
-  parameters: {
-    docs: {
-      description: {
-        story: 'Different scrollbar visibility types: hover, always, auto, and scroll-based visibility.'
-      }
-    }
   }
 };
