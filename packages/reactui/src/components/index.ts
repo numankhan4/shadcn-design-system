@@ -67,7 +67,7 @@ export * from './ui/sonner';
 
 
 // Theme Components
-export * from './theme/ThemeSwitcher';
+// export * from './theme/ThemeSwitcher';
 
 // Custom Components
 export * from './custom';
