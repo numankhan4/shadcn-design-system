@@ -76,9 +76,9 @@ export const Default: Story = {
         <DrawerTrigger asChild>
           <Button variant="outline">Open Drawer</Button>
         </DrawerTrigger>
-        <DrawerContent className="!rounded-t-none mb-6">
+        <DrawerContent className="!rounded-t-none mb-0 [&>div:first-child]:!h-1.5 [&>div:first-child]:!w-[50px] md:[&>div:first-child]:!h-2 md:[&>div:first-child]:!w-[100px]">
           <div className="mx-auto w-full max-w-sm">
-            <DrawerHeader className="!text-left !gap-3 md:gap-3 pt-6 pb-5">
+            <DrawerHeader className="!text-left !gap-[6px] md:gap-[6px] pt-6">
               <DrawerTitle className="text-card-foreground">Move Goal</DrawerTitle>
               <DrawerDescription>Set your daily activity goal.</DrawerDescription>
             </DrawerHeader>
@@ -132,7 +132,7 @@ export const Default: Story = {
             <DrawerFooter>
               <Button className="!rounded-[10px]">Save Changes</Button>
               <DrawerClose asChild>
-                <Button variant="outline" className="!rounded-[10px] !border-input text-primary">Cancel</Button>
+                <Button variant="outline" className="!rounded-[10px] !border-input">Cancel</Button>
               </DrawerClose>
             </DrawerFooter>
           </div>
@@ -150,11 +150,11 @@ export const WithCloseButton: Story = {
     const [open, setOpen] = React.useState(false);
 
     return (
-      <Drawer open={open} onOpenChange={setOpen}>
+      <Drawer open={open} onOpenChange={setOpen} dismissible={false} onClose={() => setOpen(false)}>
         <DrawerTrigger asChild>
           <Button variant="outline">Open Drawer</Button>
         </DrawerTrigger>
-        <DrawerContent className="!rounded-t-none mb-6">
+        <DrawerContent className="!rounded-t-none mb-0 [&>div:first-child]:hidden">
           <button
             type="button"
             onClick={() => setOpen(false)}
@@ -165,7 +165,7 @@ export const WithCloseButton: Story = {
             </svg>
             <span className="sr-only">Close</span>
           </button>
-          <div className="p-4">
+          <div className="p-4 overflow-y-auto">
             <div className="mb-2">
               <h2 className="text-card-foreground text-2xl font-semibold">Edit profile</h2>
               <p className="text-muted-foreground text-base mt-2">
@@ -190,7 +190,7 @@ export const WithCloseButton: Story = {
 
             <div className="flex flex-col gap-2 mt-6">
               <Button className="!rounded-[10px] mt-5" onClick={() => setOpen(false)}>Save Changes</Button>
-              <Button variant="outline" className="!rounded-[10px] !border-input text-primary" onClick={() => setOpen(false)}>Cancel</Button>
+              <Button variant="outline" className="!rounded-[10px] !border-input" onClick={() => setOpen(false)}>Cancel</Button>
             </div>
           </div>
         </DrawerContent>
@@ -207,11 +207,11 @@ export const FromTop: Story = {
     const [open, setOpen] = React.useState(false);
 
     return (
-      <Drawer open={open} onOpenChange={setOpen} direction="top">
+      <Drawer open={open} onOpenChange={setOpen} direction="top" dismissible={false} onClose={() => setOpen(false)}>
         <DrawerTrigger asChild>
           <Button variant="outline">Open Drawer from Top</Button>
         </DrawerTrigger>
-        <DrawerContent className="!rounded-b-none mt-6 overflow-y-auto">
+        <DrawerContent className="!rounded-b-none mt-6 overflow-y-auto [&>div:first-child]:hidden">
           <button
             type="button"
             onClick={() => setOpen(false)}
@@ -247,7 +247,7 @@ export const FromTop: Story = {
 
             <div className="flex flex-col gap-2 mt-6">
               <Button className="!rounded-[10px] mt-5" onClick={() => setOpen(false)}>Save Changes</Button>
-              <Button variant="outline" className="!rounded-[10px] !border-input text-primary" onClick={() => setOpen(false)}>Cancel</Button>
+              <Button variant="outline" className="!rounded-[10px] !border-input" onClick={() => setOpen(false)}>Cancel</Button>
             </div>
           </div>
         </DrawerContent>
@@ -264,11 +264,11 @@ export const FromLeft: Story = {
     const [open, setOpen] = React.useState(false);
 
     return (
-      <Drawer open={open} onOpenChange={setOpen} direction="left">
+      <Drawer open={open} onOpenChange={setOpen} direction="left" dismissible={false} onClose={() => setOpen(false)}>
         <DrawerTrigger asChild>
           <Button variant="outline">Open Drawer from Left</Button>
         </DrawerTrigger>
-        <DrawerContent className="mb-0 !w-[812px] overflow-y-auto max-w-full overflow-x-hidden md:overflow-x-auto">
+        <DrawerContent className="mb-0 !w-[812px] overflow-y-auto max-w-full overflow-x-hidden md:overflow-x-auto [&>div:first-child]:hidden">
           <button
             type="button"
             onClick={() => setOpen(false)}
@@ -304,7 +304,7 @@ export const FromLeft: Story = {
 
             <div className="flex flex-col gap-2 mt-auto">
               <Button className="!rounded-[10px] mt-5" onClick={() => setOpen(false)}>Save Changes</Button>
-              <Button variant="outline" className="!rounded-[10px] !border-input text-primary mb-5" onClick={() => setOpen(false)}>Cancel</Button>
+              <Button variant="outline" className="!rounded-[10px] !border-input mb-3.5" onClick={() => setOpen(false)}>Cancel</Button>
             </div>
           </div>
         </DrawerContent>
@@ -321,11 +321,11 @@ export const FromRight: Story = {
     const [open, setOpen] = React.useState(false);
 
     return (
-      <Drawer open={open} onOpenChange={setOpen} direction="right">
+      <Drawer open={open} onOpenChange={setOpen} direction="right" dismissible={false} onClose={() => setOpen(false)}>
         <DrawerTrigger asChild>
           <Button variant="outline">Open Drawer from Right</Button>
         </DrawerTrigger>
-        <DrawerContent className="mb-0 !w-[812px] overflow-y-auto max-w-full overflow-x-hidden md:overflow-x-auto">
+        <DrawerContent className="mb-0 !w-[812px] overflow-y-auto max-w-full overflow-x-hidden md:overflow-x-auto after:hidden [&>div:first-child]:hidden">
           <button
             type="button"
             onClick={() => setOpen(false)}
@@ -361,7 +361,7 @@ export const FromRight: Story = {
 
             <div className="flex flex-col gap-2 mt-auto">
               <Button className="!rounded-[10px] mt-5" onClick={() => setOpen(false)}>Save Changes</Button>
-              <Button variant="outline" className="!rounded-[10px] !border-input text-primary mb-5" onClick={() => setOpen(false)}>Cancel</Button>
+              <Button variant="outline" className="!rounded-[10px] !border-input mb-3.5" onClick={() => setOpen(false)}>Cancel</Button>
             </div>
           </div>
         </DrawerContent>
@@ -403,10 +403,10 @@ export const ResponsiveDialog: Story = {
         <DrawerTrigger asChild>
           <Button variant="outline">Edit Profile</Button>
         </DrawerTrigger>
-        <DrawerContent className="mb-10">
-          <DrawerHeader className="text-left">
-            <DrawerTitle className="text-foreground">Edit profile</DrawerTitle>
-            <DrawerDescription className="text-muted-foreground">
+        <DrawerContent className="mb-4 [&>div:first-child]:!h-1.5 [&>div:first-child]:!w-[50px] md:[&>div:first-child]:!h-2 md:[&>div:first-child]:!w-[100px]">
+          <DrawerHeader className="!text-left !text-align-left">
+            <DrawerTitle className="text-foreground !text-align-left">Edit profile</DrawerTitle>
+            <DrawerDescription className="text-muted-foreground !text-align-left">
               Make changes to your profile here. Click save when you&apos;re done.
             </DrawerDescription>
           </DrawerHeader>
@@ -442,9 +442,9 @@ function ProfileForm({ className, onClose }: React.ComponentProps<"form"> & { on
           className="text-foreground placeholder:text-muted-foreground h-8"
         />
       </div>
-      <div className="flex items-center justify-end gap-2">
-        <Button variant="outline" size="sm" type="button" onClick={onClose} className="text-foreground">Cancel</Button>
-        <Button size="sm" type="submit">Save changes</Button>
+      <div className="flex flex-col-reverse md:flex-row md:items-center md:justify-end gap-2">
+        <Button variant="outline" size="sm" type="button" onClick={onClose} className="w-full md:w-auto md:mb-0">Cancel</Button>
+        <Button size="sm" type="submit" className="w-full md:w-auto">Save changes</Button>
       </div>
     </form>
   );
