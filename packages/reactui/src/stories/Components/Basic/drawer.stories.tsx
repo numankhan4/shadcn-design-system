@@ -120,8 +120,8 @@ export const Default: Story = {
                       dataKey="goal"
                       style={
                         {
-                          fill: "hsl(var(--foreground))",
-                          opacity: 0.9,
+                          fill: "var(--foreground)",
+                          opacity: 1,
                         } as React.CSSProperties
                       }
                     />
@@ -167,15 +167,15 @@ export const WithCloseButton: Story = {
           </button>
           <div className="p-4 overflow-y-auto">
             <div className="mb-2">
-              <h2 className="text-card-foreground text-2xl font-semibold">Edit profile</h2>
-              <p className="text-muted-foreground text-base mt-2">
+              <h2 className="text-card-foreground text-xl md:text-2xl font-semibold">Edit profile</h2>
+              <p className="text-muted-foreground text-sm md:text-base mt-2">
                 Make changes to your profile here. Click save when you&apos;re done.
               </p>
             </div>
             
             <div className="mt-8">
-              <h3 className="text-card-foreground text-lg font-semibold mb-4">Lorem Ipsum</h3>
-              <div className="space-y-4 text-card-foreground">
+              <h3 className="text-card-foreground text-base md:text-lg font-semibold mb-4">Lorem Ipsum</h3>
+              <div className="space-y-4 text-card-foreground text-sm md:text-base">
                 <p>
                   Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
                 </p>
@@ -224,15 +224,15 @@ export const FromTop: Story = {
           </button>
           <div className="p-4">
             <div className="mb-2">
-              <h2 className="text-card-foreground text-2xl font-semibold">Edit profile</h2>
-              <p className="text-muted-foreground text-base mt-2">
+              <h2 className="text-card-foreground text-xl md:text-2xl font-semibold">Edit profile</h2>
+              <p className="text-muted-foreground text-sm md:text-base mt-2">
                 Make changes to your profile here. Click save when you&apos;re done.
               </p>
             </div>
             
             <div className="mt-8">
-              <h3 className="text-card-foreground text-lg font-semibold mb-4">Lorem Ipsum</h3>
-              <div className="space-y-4 text-card-foreground">
+              <h3 className="text-card-foreground text-base md:text-lg font-semibold mb-4">Lorem Ipsum</h3>
+              <div className="space-y-4 text-card-foreground text-sm md:text-base">
                 <p>
                   Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
                 </p>
@@ -338,15 +338,15 @@ export const FromRight: Story = {
           </button>
           <div className="p-4 h-full flex flex-col justify-between">
             <div className="mb-2">
-              <h2 className="text-card-foreground text-2xl font-semibold">Edit profile</h2>
-              <p className="text-muted-foreground text-base mt-2">
+              <h2 className="text-card-foreground text-xl md:text-2xl font-semibold">Edit profile</h2>
+              <p className="text-muted-foreground text-sm md:text-base mt-2">
                 Make changes to your profile here. Click save when you&apos;re done.
               </p>
             </div>
             
             <div className="mt-8">
-              <h3 className="text-card-foreground text-lg font-semibold mb-4">Lorem Ipsum</h3>
-              <div className="space-y-4 text-card-foreground">
+              <h3 className="text-card-foreground text-base md:text-lg font-semibold mb-4">Lorem Ipsum</h3>
+              <div className="space-y-4 text-card-foreground text-sm md:text-base">
                 <p>
                   Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
                 </p>
