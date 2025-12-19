@@ -313,7 +313,7 @@ const ColorArea = React.forwardRef<HTMLDivElement, ColorAreaProps>(
           className="absolute w-4 h-4 -ml-2 -mt-2 border-2 border-white rounded-full shadow-lg pointer-events-none"
           style={pointerPosition}
         >
-          <div className="absolute inset-0.5 rounded-full border border-black/20" />
+          <div className="absolute inset-0.5 rounded-full border" />
         </div>
       </div>
     );
@@ -806,7 +806,7 @@ export const ColorPickerForSmall = React.forwardRef<HTMLDivElement, ColorPickerP
           globalThis.window !== undefined &&
             (document.body.classList.contains('dark') ||
               globalThis.window.matchMedia('(prefers-color-scheme: dark)').matches)
-            ? 'border-[var(--colors-neutral-100)]'
+            ? 'border-[var(--border)]'
             : ''
         )}
         aria-label={ariaLabel || "Color picker"}
