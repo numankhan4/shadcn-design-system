@@ -13,6 +13,7 @@ const CSS_INPUT_PATH = path.join(__dirname, '../dist/tokens.theme.css');
 const TS_OUTPUT_PATH = path.join(__dirname, '../dist/config/theme.ts');
 const JS_OUTPUT_PATH = path.join(__dirname, '../dist/config/theme.js');
 const TYPES_OUTPUT_PATH = path.join(__dirname, '../dist/types/theme.d.ts');
+const CONFIG_TYPES_OUTPUT_PATH = path.join(__dirname, '../dist/config/theme.d.ts');
 
 // Default font values
 const DEFAULT_FONT_SANS = 'Inter, ui-sans-serif, system-ui, sans-serif';
@@ -249,15 +250,11 @@ function generateTypeDefinitions(themes) {
  */
 export interface ThemeStyleProps {
   ${allKeys.map(k => `'${k}'?: string`).join('\n  ')}
-  radius?:string
-  spacing?:string
-  'letter-spacing'?:string
-  'shadow-color'?:string
-  'shadow-opacity'?:string
-  'shadow-spread'?: string
-  'shadow-blur'?: string
-  'shadow-offset-x'?: string
-  'shadow-offset-y'?: string
+  radius?: string
+  spacing?: string
+  'letter-spacing'?: string
+  'shadow-color'?: string
+  'shadow-opacity'?: string
   'shadow-spread'?: string
   'shadow-blur'?: string
   'shadow-offset-x'?: string
@@ -268,8 +265,8 @@ export interface ThemeStyleProps {
  * Complete theme styles structure
  */
 export interface ThemeStyles {
-  light: ThemeStyleValues
-  dark: ThemeStyleValues
+  light: ThemeStyleProps
+  dark: ThemeStyleProps
   css?: Record<string, Record<string, string>>
   meta?: ThemeMetadata
 }
@@ -287,6 +284,34 @@ export type ThemePreset = {
   dark?: Partial<ThemeStyleProps>
   css?: Record<string, Record<string, string>>
   meta?: ThemeMetadata
+}
+`;
+}
+
+/**
+ * Generate TypeScript type definitions for config exports
+ */
+function generateConfigTypeDefinitions() {
+  return `// Auto-generated type definitions for theme configuration
+// DO NOT EDIT MANUALLY - Generated from tokens.theme.css
+
+export type { ThemeStyles, ThemeStyleProps } from '../types/theme'
+
+export declare const COMMON_STYLES: readonly string[]
+
+export declare const DEFAULT_FONT_SANS: string
+
+export declare const DEFAULT_FONT_SERIF: string
+
+export declare const DEFAULT_FONT_MONO: string
+
+export declare const defaultLightThemeStyles: Record<string, string>
+
+export declare const defaultDarkThemeStyles: Record<string, string>
+
+export declare const defaultThemeState: {
+  light: Record<string, string>
+  dark: Record<string, string>
 }
 `;
 }
@@ -347,6 +372,12 @@ function main() {
     
     fs.writeFileSync(TYPES_OUTPUT_PATH, typeContent, 'utf-8');
     console.log(`✅ Generated: ${TYPES_OUTPUT_PATH}`);
+
+    // Generate config type definitions
+    console.log('\n📝 Generating config type definitions...');
+    const configTypeContent = generateConfigTypeDefinitions();
+    fs.writeFileSync(CONFIG_TYPES_OUTPUT_PATH, configTypeContent, 'utf-8');
+    console.log(`✅ Generated: ${CONFIG_TYPES_OUTPUT_PATH}`);
 
     console.log('\n✨ Theme generation complete!\n');
   } catch (error) {
