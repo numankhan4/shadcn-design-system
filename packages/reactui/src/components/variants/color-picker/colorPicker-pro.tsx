@@ -327,7 +327,6 @@ export const ColorPickerSelection = memo(
           style={{
             left: `${position.x * 100}%`,
             top: `${position.y * 100}%`,
-            boxShadow: isDark ? "0 0 0 2px #222, 0 0 0 4px #fff2" : "0 0 0 1px rgba(0,0,0,0.5)"
           }}
         />
       </div>
@@ -362,7 +361,7 @@ export const ColorPickerHue = ({
       >
         <Slider.Range className="absolute h-full" />
       </Slider.Track>
-      <Slider.Thumb className="block h-4 w-4 rounded-full border border-primary/50 bg-background shadow transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50" />
+      <Slider.Thumb className="block h-4 w-4 rounded-full border border-primary/50 bg-primary-foreground shadow transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50" />
     </Slider.Root>
   );
 };
@@ -392,7 +391,7 @@ export const ColorPickerAlpha = ({
       >
         <Slider.Range className="absolute h-full rounded-full bg-transparent" />
       </Slider.Track>
-      <Slider.Thumb className="block h-4 w-4 rounded-full border border-primary/50 bg-background shadow transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50" />
+      <Slider.Thumb className="block h-4 w-4 rounded-full border border-primary/50 bg-primary-foreground shadow transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50" />
     </Slider.Root>
   );
 };
@@ -450,7 +449,7 @@ export const ColorPickerOutput = ({
 
   return (
     <Select onValueChange={setMode} value={mode} open={isOpen} onOpenChange={setIsOpen}>
-      <SelectTrigger className={cn('!h-7 w-20 shrink-0 !text-xs transition-colors [&>svg]:opacity-100!', isOpen ? 'text-foreground' : 'text-muted-foreground', '[&>svg]:text-muted-foreground')} {...props}>
+      <SelectTrigger className={cn('!h-7 w-18 shrink-0 !text-xs transition-colors !border-input !px-[10px] !py-[6px] [&>svg]:opacity-100!', isOpen ? 'text-foreground' : 'text-muted-foreground', '[&>svg]:text-muted-foreground')} {...props}>
         <SelectValue placeholder="Mode" />
       </SelectTrigger>
       <SelectContent>
@@ -509,7 +508,7 @@ export const ColorPickerFormat = ({
         {...props}
       >
         <Input
-          className="h-7 rounded-r-none px-2 !text-xs text-muted-foreground shadow-none"
+          className="h-7 rounded-r-none px-2 !text-xs text-muted-foreground shadow-none border-input"
           readOnly
           type="text"
           value={hex}
@@ -538,7 +537,7 @@ export const ColorPickerFormat = ({
           return (
             <Input
               className={cn(
-                'h-7 rounded-r-none px-2 !text-xs !text-muted-foreground shadow-none',
+                'h-7 rounded-r-none px-2 !text-xs !text-muted-foreground shadow-none border-input',
                 index && 'rounded-l-none',
                 className
               )}
@@ -563,7 +562,7 @@ export const ColorPickerFormat = ({
     return (
       <div className={cn('w-full rounded-md shadow-sm', className)} {...props}>
         <Input
-          className="h-7 w-full px-2 !text-xs !text-muted-foreground shadow-none"
+          className="h-7 w-full px-2 !text-xs !text-muted-foreground shadow-none border-input"
           readOnly
           type="text"
           value={`rgba(${rgb.join(', ')}, ${alpha}%)`}
@@ -592,7 +591,7 @@ export const ColorPickerFormat = ({
           return (
             <Input
               className={cn(
-                'h-7 rounded-r-none px-2 !text-xs !text-muted-foreground shadow-none',
+                'h-7 rounded-r-none px-2 !text-xs !text-muted-foreground shadow-none border-input',
                 index && 'rounded-l-none',
                 className
               )}
