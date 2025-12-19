@@ -76,7 +76,7 @@ export const Default: Story = {
         <DrawerTrigger asChild>
           <Button variant="outline">Open Drawer</Button>
         </DrawerTrigger>
-        <DrawerContent className="!rounded-t-none mb-0 [&>div:first-child]:!h-1.5 [&>div:first-child]:!w-[50px] md:[&>div:first-child]:!h-2 md:[&>div:first-child]:!w-[100px]">
+        <DrawerContent className="!rounded-t-none mb-0 [&>div:first-child]:!h-1.5 [&>div:first-child]:!w-[50px] md:[&>div:first-child]:!h-2 md:[&>div:first-child]:!w-[100px] [&>div:first-child]:!bg-[var(--custom-border-alt)]">
           <div className="mx-auto w-full max-w-sm">
             <DrawerHeader className="!text-left !gap-[6px] md:gap-[6px] pt-6">
               <DrawerTitle className="text-card-foreground">Move Goal</DrawerTitle>
@@ -150,21 +150,22 @@ export const WithCloseButton: Story = {
     const [open, setOpen] = React.useState(false);
 
     return (
-      <Drawer open={open} onOpenChange={setOpen} dismissible={false} onClose={() => setOpen(false)}>
+      <Drawer open={open} onOpenChange={setOpen} onClose={() => setOpen(false)}>
         <DrawerTrigger asChild>
           <Button variant="outline">Open Drawer</Button>
         </DrawerTrigger>
         <DrawerContent className="!rounded-t-none mb-0 [&>div:first-child]:hidden">
-          <button
-            type="button"
+          <Button
+            variant="ghost"
+            size="icon"
             onClick={() => setOpen(false)}
-            className="ring-offset-background focus:ring-ring absolute top-4 right-4 rounded-xs opacity-70 transition-opacity hover:opacity-100 focus:ring-2 focus:ring-offset-2 focus:outline-hidden disabled:pointer-events-none text-card-foreground [&_svg]:text-card-foreground"
+            className="absolute top-4 right-4 h-6 w-6"
           >
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
               <path d="M17 7L7 17M7 7L17 17" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"></path>
             </svg>
             <span className="sr-only">Close</span>
-          </button>
+          </Button>
           <div className="p-4 overflow-y-auto">
             <div className="mb-2">
               <h2 className="text-card-foreground text-xl md:text-2xl font-semibold">Edit profile</h2>
@@ -207,21 +208,22 @@ export const FromTop: Story = {
     const [open, setOpen] = React.useState(false);
 
     return (
-      <Drawer open={open} onOpenChange={setOpen} direction="top" dismissible={false} onClose={() => setOpen(false)}>
+      <Drawer open={open} onOpenChange={setOpen} direction="top" onClose={() => setOpen(false)}>
         <DrawerTrigger asChild>
           <Button variant="outline">Open Drawer from Top</Button>
         </DrawerTrigger>
-        <DrawerContent className="!rounded-b-none mt-6 overflow-y-auto [&>div:first-child]:hidden">
-          <button
-            type="button"
+        <DrawerContent className="!rounded-b-none mt-0 overflow-y-auto [&>div:first-child]:hidden">
+          <Button
+            variant="ghost"
+            size="icon"
             onClick={() => setOpen(false)}
-            className="ring-offset-background focus:ring-ring absolute top-4 right-4 rounded-xs opacity-70 transition-opacity hover:opacity-100 focus:ring-2 focus:ring-offset-2 focus:outline-hidden disabled:pointer-events-none text-card-foreground"
+            className="absolute top-4 right-4 h-6 w-6"
           >
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
               <path d="M17 7L7 17M7 7L17 17" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"></path>
             </svg>
             <span className="sr-only">Close</span>
-          </button>
+          </Button>
           <div className="p-4">
             <div className="mb-2">
               <h2 className="text-card-foreground text-xl md:text-2xl font-semibold">Edit profile</h2>
@@ -264,21 +266,22 @@ export const FromLeft: Story = {
     const [open, setOpen] = React.useState(false);
 
     return (
-      <Drawer open={open} onOpenChange={setOpen} direction="left" dismissible={false} onClose={() => setOpen(false)}>
+      <Drawer open={open} onOpenChange={setOpen} direction="left" onClose={() => setOpen(false)}>
         <DrawerTrigger asChild>
           <Button variant="outline">Open Drawer from Left</Button>
         </DrawerTrigger>
         <DrawerContent className="mb-0 !w-[812px] overflow-y-auto max-w-full overflow-x-hidden md:overflow-x-auto [&>div:first-child]:hidden">
-          <button
-            type="button"
+          <Button
+            variant="ghost"
+            size="icon"
             onClick={() => setOpen(false)}
-            className="ring-offset-background focus:ring-ring absolute top-4 right-4 rounded-xs opacity-70 transition-opacity hover:opacity-100 focus:ring-2 focus:ring-offset-2 focus:outline-hidden disabled:pointer-events-none"
+            className="absolute top-4 right-4 h-6 w-6"
           >
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-card-foreground">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
               <path d="M17 7L7 17M7 7L17 17" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"></path>
             </svg>
             <span className="sr-only">Close</span>
-          </button>
+          </Button>
           <div className="p-4 h-full flex flex-col justify-between">
             <div className="mb-2">
               <h2 className="text-card-foreground text-2xl font-semibold">Edit profile</h2>
@@ -321,21 +324,22 @@ export const FromRight: Story = {
     const [open, setOpen] = React.useState(false);
 
     return (
-      <Drawer open={open} onOpenChange={setOpen} direction="right" dismissible={false} onClose={() => setOpen(false)}>
+      <Drawer open={open} onOpenChange={setOpen} direction="right" onClose={() => setOpen(false)}>
         <DrawerTrigger asChild>
           <Button variant="outline">Open Drawer from Right</Button>
         </DrawerTrigger>
         <DrawerContent className="mb-0 !w-[812px] overflow-y-auto max-w-full overflow-x-hidden md:overflow-x-auto after:hidden [&>div:first-child]:hidden">
-          <button
-            type="button"
+          <Button
+            variant="ghost"
+            size="icon"
             onClick={() => setOpen(false)}
-            className="ring-offset-background focus:ring-ring absolute top-4 right-4 rounded-xs opacity-70 transition-opacity hover:opacity-100 focus:ring-2 focus:ring-offset-2 focus:outline-hidden disabled:pointer-events-none text-card-foreground"
+            className="absolute top-4 right-4 h-6 w-6"
           >
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
               <path d="M17 7L7 17M7 7L17 17" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"></path>
             </svg>
             <span className="sr-only">Close</span>
-          </button>
+          </Button>
           <div className="p-4 h-full flex flex-col justify-between">
             <div className="mb-2">
               <h2 className="text-card-foreground text-xl md:text-2xl font-semibold">Edit profile</h2>
@@ -403,7 +407,7 @@ export const ResponsiveDialog: Story = {
         <DrawerTrigger asChild>
           <Button variant="outline">Edit Profile</Button>
         </DrawerTrigger>
-        <DrawerContent className="mb-4 [&>div:first-child]:!h-1.5 [&>div:first-child]:!w-[50px] md:[&>div:first-child]:!h-2 md:[&>div:first-child]:!w-[100px]">
+        <DrawerContent className="mb-4 [&>div:first-child]:!h-1.5 [&>div:first-child]:!w-[50px] md:[&>div:first-child]:!h-2 md:[&>div:first-child]:!w-[100px] [&>div:first-child]:!bg-[var(--custom-border-alt)]">
           <DrawerHeader className="!text-left !text-align-left">
             <DrawerTitle className="text-foreground !text-align-left">Edit profile</DrawerTitle>
             <DrawerDescription className="text-muted-foreground !text-align-left">
