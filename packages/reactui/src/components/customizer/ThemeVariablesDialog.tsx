@@ -20,7 +20,7 @@ import CodeBlock from './CodeBlock'
 import CopyButton from './CopyButton'
 
 // Config Imports
-import { defaultLightThemeStyles, defaultDarkThemeStyles } from '../../config/theme'
+import { defaultLightThemeStyles, defaultDarkThemeStyles } from '@c4/design-tokens/theme.ts'
 
 // Util Imports
 import { generateThemeCode } from '../../utils/theme-style-generator'
