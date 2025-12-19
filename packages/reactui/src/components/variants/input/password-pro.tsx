@@ -103,6 +103,7 @@ export const PasswordProInput = React.forwardRef<HTMLInputElement, PasswordProIn
             pill && 'rounded-full',
             error && 'border-destructive',
             'pr-10',
+            '[&::-ms-reveal]:hidden [&::-ms-clear]:hidden [&::-webkit-credentials-auto-fill-button]:hidden',
             className
           )}
           {...props}
