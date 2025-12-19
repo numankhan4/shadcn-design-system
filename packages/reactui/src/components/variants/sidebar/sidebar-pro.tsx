@@ -2,7 +2,7 @@
 import { useState, useRef, useEffect, createContext, useContext, ReactNode } from "react";
 import { ChevronRight, Home, User, Search, SearchIcon, ChevronLeft, PinOffIcon, PinIcon } from "@c4/shad-icons";
 
-import { Input, Separator } from "@c4/reactui";
+import { Input } from "../../ui/Input";
 import {
   Sidebar,
   SidebarContent,
@@ -16,7 +16,7 @@ import {
   SidebarFooter,
   useSidebar,
 } from "../../ui/sidebar";
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@c4/reactui";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "../../ui/collapsible";
 import { Button } from '../../ui/Button'
 // import { useIsMobile } from "@/hooks/use-mobile";
 
