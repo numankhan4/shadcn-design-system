@@ -284,7 +284,7 @@ interface ComboboxProProps
 	 * Controls the height, text size, and icon sizes.
 	 * Optional, defaults to "md".
 	 */
-	size?: "xs" |"sm" | "md" | "lg" | "xl";
+	size?: "xs" | "sm" | "md" | "lg" | "xl";
 }
 
 /**
@@ -1106,12 +1106,11 @@ export const ComboboxPro = React.forwardRef<ComboboxProRef, ComboboxProProps>(
 							<CommandList
 								className={cn(
 									"overflow-y-auto multiselect-scrollbar",
-									screenSize === "mobile" ? "max-h-6/12" : "max-h-[40vh]",
 									"overscroll-behavior-y-contain touch-pan-y"
 								)}
 								style={{
 									WebkitOverflowScrolling: "touch",
-									...(screenSize === "mobile" ? { maxHeight: "35vh" } : ""),
+									maxHeight: "30vh",
 								}}>
 								<CommandEmpty>
 									{emptyIndicator || "No results found."}
@@ -1139,15 +1138,16 @@ export const ComboboxPro = React.forwardRef<ComboboxProRef, ComboboxProProps>(
 														: "[&_svg]:invisible"
 												)}
 												aria-hidden="true">
-												<Check className="text-primary-foreground h-3! w-3!" strokeWidth={1.5}/>
+												<Check className="text-primary-foreground h-3! w-3!" strokeWidth={1.5} />
 											</div>
-											
+
 											<span>
-												(Select All
+												Select All
+												{/* (
 												{getAllOptions().length > 20
 													? ` - ${getAllOptions().length} options`
 													: ""}
-												)
+												) */}
 											</span>
 										</CommandItem>
 									</CommandGroup>
@@ -1181,7 +1181,7 @@ export const ComboboxPro = React.forwardRef<ComboboxProRef, ComboboxProProps>(
 																	: "opacity-50 [&_svg]:invisible"
 															)}
 															aria-hidden="true">
-															<Check className="text-primary-foreground h-3! w-3!" strokeWidth={1.5}/>
+															<Check className="text-primary-foreground h-3! w-3!" strokeWidth={1.5} />
 														</div>
 														{option.avatar ? (
 															<Avatar className="h-5 w-5">
@@ -1228,7 +1228,7 @@ export const ComboboxPro = React.forwardRef<ComboboxProRef, ComboboxProProps>(
 																: "[&_svg]:invisible"
 														)}
 														aria-hidden="true">
-														<Check className="text-primary-foreground h-3! w-3!" strokeWidth={1.5}/>
+														<Check className="text-primary-foreground h-3! w-3!" strokeWidth={1.5} />
 													</div>
 													{option.avatar ? (
 														<Avatar className="h-5 w-5">
@@ -1249,30 +1249,30 @@ export const ComboboxPro = React.forwardRef<ComboboxProRef, ComboboxProProps>(
 										})}
 									</CommandGroup>
 								)}
-								<CommandSeparator />
-								<CommandGroup>
-									<div className="flex items-center justify-between">
-										{selectedValues.length > 0 && (
-											<>
-												<CommandItem
-													onSelect={handleClear}
-													className="flex-1 justify-center cursor-pointer data-[selected=true]:bg-accent-alt data-[selected=true]:[&>svg]:text-accent-foreground!">
-													Clear
-												</CommandItem>
-												<Separator
-													orientation="vertical"
-													className="flex min-h-6 h-full mx-0.5"
-												/>
-											</>
-										)}
-										<CommandItem
-											onSelect={() => setIsPopoverOpen(false)}
-											className="flex-1 justify-center cursor-pointer max-w-full data-[selected=true]:bg-accent-alt data-[selected=true]:[&>svg]:text-accent-foreground!">
-											Close
-										</CommandItem>
-									</div>
-								</CommandGroup>
+
 							</CommandList>
+							<CommandGroup>
+								<div className="flex items-center justify-between border-t">
+									{selectedValues.length > 0 && (
+										<>
+											<CommandItem
+												onSelect={handleClear}
+												className="flex-1 justify-center cursor-pointer data-[selected=true]:bg-accent-alt data-[selected=true]:[&>svg]:text-accent-foreground!">
+												Clear
+											</CommandItem>
+											<Separator
+												orientation="vertical"
+												className="flex min-h-6 h-full mx-0.5"
+											/>
+										</>
+									)}
+									<CommandItem
+										onSelect={() => setIsPopoverOpen(false)}
+										className="flex-1 justify-center cursor-pointer max-w-full data-[selected=true]:bg-accent-alt data-[selected=true]:[&>svg]:text-accent-foreground!">
+										Close
+									</CommandItem>
+								</div>
+							</CommandGroup>
 						</Command>
 					</PopoverContent>
 					{animation > 0 && selectedValues.length > 0 && (
