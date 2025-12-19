@@ -277,7 +277,7 @@ export const SizeVariants: Story = {
             <LabelPro required size="xs">Extra Small Size</LabelPro>
             <LabelPro required size="sm">Small Size</LabelPro>
             <LabelPro required size="md">Medium Size</LabelPro>
-            <LabelPro required size="lg">Large Size</LabelPro>
+            <LabelPro required size="lg" className={'text-base'}>Large Size</LabelPro>
         </div>
     ),
     parameters: {
@@ -300,12 +300,12 @@ export const WithError: Story = {
     args: {
         children: 'Phone Number',
         required: true,
-        error: 'This field is required',
+        error: ' ',
     },
     parameters: {
         docs: {
             source: {
-                code: `<LabelPro required error="This field is required">Phone Number</LabelPro>`,
+                code: `<LabelPro required error=" ">Phone Number</LabelPro>`,
             },
             description: {
                 story: 'Label with error state displaying an error message below the label.'
@@ -323,7 +323,7 @@ export const AdvancedExample: Story = {
         requiredPosition: 'start',
         requiredColor: 'primary',
         size: 'sm',
-        error: 'Passwords do not match',
+        error: ' ',
     },
     parameters: {
         docs: {
@@ -334,7 +334,6 @@ export const AdvancedExample: Story = {
   requiredPosition="start" 
   requiredColor="primary" 
   size="sm"
-  error="Passwords do not match"
 >
   Confirm Password
 </LabelPro>`,
@@ -390,8 +389,8 @@ export const FormIntegration: Story = {
 
             <div className="space-y-2">
                 <LabelPro 
-                    required 
-                    error="Invalid phone number format"
+                    required
+                    error=" "
                     size="sm"
                     htmlFor="phone"
                 >
@@ -432,7 +431,7 @@ export const FormIntegration: Story = {
 </div>
 
 <div className="space-y-2">
-  <LabelPro required error="Invalid phone number format" htmlFor="phone">
+  <LabelPro required error=" " htmlFor="phone">
     Phone Number
   </LabelPro>
   <input 
