@@ -119,7 +119,7 @@ export default function DefaultColorPicker() {
         showFormatSwitch={false}
         showEyeDropper={false}
         defaultValue="#522424"
-        className="w-full rounded-md border bg-background p-4 [box-shadow:var(--shadow-default-md)]"
+        className="w-full rounded-md border bg-card p-4 [box-shadow:var(--shadow-default-md)]"
       >
         <ProColorPickerSelection className="aspect-square w-full overflow-hidden rounded-md" />
         <div className="flex items-center gap-4">
@@ -154,7 +154,7 @@ export default function SmallColorPicker() {
       showCopyButton={false}
       showFormatSwitch={false}
       showEyeDropper={false}
-      className="rounded-lg border bg-background p-4 shadow-[var(--shadow-md-1,_0_4px_6px_-1px_rgba(0,0,0,0.1)),_var(--shadow-md-2,_0_2px_4px_-2px_rgba(0,0,0,0.1))]"
+      className="rounded-lg border bg-background p-4 [box-shadow:var(--shadow-default-md)]"
     />
   );
 }
@@ -171,7 +171,7 @@ export default function SmallColorPicker() {
         showCopyButton={false}
         showFormatSwitch={false}
         showEyeDropper={false}
-        className="rounded-lg border bg-background p-4 shadow-[var(--shadow-md-1,_0_4px_6px_-1px_rgba(0,0,0,0.1)),_var(--shadow-md-2,_0_2px_4px_-2px_rgba(0,0,0,0.1))]"
+        className="rounded-lg border bg-card p-4 [box-shadow:var(--shadow-default-md)]"
       />
     );
   },
