@@ -15,7 +15,6 @@
     "lint": "next lint"
   },
   "dependencies": {
-    "@c4/component-variants": "workspace:*",
     "@c4/design-tokens": "workspace:*",
     "@c4/reactui": "workspace:*",
     "@c4/shad-icons": "workspace:*",
