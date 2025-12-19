@@ -40,7 +40,10 @@ html {
   max-width: var(--docs-max-width) !important;
   font-family: 'Inter', sans-serif !important;
 }
-
+.sbdocs-wrapper .sbdocs-content .sbdocs-title,
+.sbdocs-wrapper .sbdocs-content .sbdocs-title+p{
+  color: var(--foreground) !important;
+}
 .sbdocs-preview{
   border: none !important;
   box-shadow: none !important;
@@ -525,21 +528,21 @@ div[class*="css-"][class*="khkg"] {
 
 /* All text elements in dark mode */
 /* [data-theme="dark"] .sbdocs *, */
-[data-theme="dark"] .sbdocs h1,
+/* [data-theme="dark"] .sbdocs h1,
 [data-theme="dark"] .sbdocs h2,
 [data-theme="dark"] .sbdocs h3,
 [data-theme="dark"] .sbdocs h4,
 [data-theme="dark"] .sbdocs h5,
 [data-theme="dark"] .sbdocs h6,
-/* [data-theme="dark"] .sbdocs p, */
-/* [data-theme="dark"] .sbdocs ul,
-[data-theme="dark"] .sbdocs li, */
+[data-theme="dark"] .sbdocs p,
+[data-theme="dark"] .sbdocs ul,
+[data-theme="dark"] .sbdocs li,
 [data-theme="dark"] .sbdocs-h1,
 [data-theme="dark"] .sbdocs-h2,
 [data-theme="dark"] .sbdocs-h3,
 [data-theme="dark"] .sbdocs-h4 {
   color: var(--foreground) !important;
-}
+} */
 
 /* [data-theme="dark"] .sbdocs p,
 [data-theme="dark"] .sbdocs span,
