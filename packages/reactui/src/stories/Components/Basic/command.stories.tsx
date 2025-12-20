@@ -65,17 +65,17 @@ const meta: Meta<typeof Command> = {
             heading="Suggestions"
             className="[&_[cmdk-group-heading]]:text-[var(--muted-foreground)] [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-[6px]"
           >
-            <CommandItem className="h-[44px] px-2 py-3 text-[var(--foreground)] data-[selected=true]:bg-[var(--muted)]/60 [&_svg]:text-[var(--card-foreground)]">
+            <CommandItem className="h-[44px] px-2 py-3 text-[var(--foreground)] data-[selected=true]:bg-[var(--accent-alt)] [&_svg]:text-[var(--card-foreground)]">
               <CalendarIcon />
               <span>Calendar</span>
             </CommandItem>
-            <CommandItem className="h-[44px] px-2 py-3 text-[var(--foreground)] data-[selected=true]:bg-[var(--muted)]/60 [&_svg]:text-[var(--card-foreground)]">
+            <CommandItem className="h-[44px] px-2 py-3 text-[var(--foreground)] data-[selected=true]:bg-[var(--accent-alt)] [&_svg]:text-[var(--card-foreground)]">
               <SmileIcon />
               <span>Search Emoji</span>
             </CommandItem>
             <CommandItem 
               disabled 
-              className="h-[44px] px-2 py-3 text-[var(--foreground)] opacity-50 data-[selected=true]:bg-[var(--muted)]/60 [&_svg]:text-[var(--card-foreground)]"
+              className="h-[44px] px-2 py-3 text-[var(--foreground)] opacity-50 data-[selected=true]:bg-[var(--accent-alt)] [&_svg]:text-[var(--card-foreground)]"
             >
               <CalculatorIcon />
               <span>Calculator</span>
@@ -86,17 +86,17 @@ const meta: Meta<typeof Command> = {
             heading="Settings"
             className="[&_[cmdk-group-heading]]:text-[var(--muted-foreground)] [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-[6px]"
           >
-            <CommandItem className="h-[44px] px-2 py-3 text-[var(--foreground)] data-[selected=true]:bg-[var(--muted)]/60 [&_svg]:text-[var(--card-foreground)]">
+            <CommandItem className="h-[44px] px-2 py-3 text-[var(--foreground)] data-[selected=true]:bg-[var(--accent-alt)] [&_svg]:text-[var(--card-foreground)]">
               <UserIcon />
               <span>Profile</span>
               <CommandShortcut>⌘P</CommandShortcut>
             </CommandItem>
-            <CommandItem className="h-[44px] px-2 py-3 text-[var(--foreground)] data-[selected=true]:bg-[var(--muted)]/60 [&_svg]:text-[var(--card-foreground)]">
+            <CommandItem className="h-[44px] px-2 py-3 text-[var(--foreground)] data-[selected=true]:bg-[var(--accent-alt)] [&_svg]:text-[var(--card-foreground)]">
               <CreditCardIcon />
               <span>Billing</span>
               <CommandShortcut>⌘B</CommandShortcut>
             </CommandItem>
-            <CommandItem className="h-[44px] px-2 py-3 text-[var(--foreground)] data-[selected=true]:bg-[var(--muted)]/60 [&_svg]:text-[var(--card-foreground)]">
+            <CommandItem className="h-[44px] px-2 py-3 text-[var(--foreground)] data-[selected=true]:bg-[var(--accent-alt)] [&_svg]:text-[var(--card-foreground)]">
               <SettingsIcon />
               <span>Settings</span>
               <CommandShortcut>⌘S</CommandShortcut>
@@ -184,18 +184,18 @@ export default function CommandDemo() {
           heading="Suggestions"
           className="[&_[cmdk-group-heading]]:text-[var(--muted-foreground)] [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-[6px]"
         >
-          <CommandItem className="h-[44px] px-2 py-3 text-[var(--foreground)] data-[selected=true]:bg-[var(--muted)]/60 [&_svg]:text-[var(--card-foreground)]">
+          <CommandItem className="h-[44px] px-2 py-3 text-[var(--foreground)] data-[selected=true]:bg-[var(--accent-alt)] [&_svg]:text-[var(--card-foreground)]">
             <CalendarIcon />
             <span>Calendar</span>
           </CommandItem>
-          <CommandItem className="h-[44px] px-2 py-3 text-[var(--foreground)] data-[selected=true]:bg-[var(--muted)]/60 [&_svg]:text-[var(--card-foreground)]">
+          <CommandItem className="h-[44px] px-2 py-3 text-[var(--foreground)] data-[selected=true]:bg-[var(--accent-alt)] [&_svg]:text-[var(--card-foreground)]">
             <SmileIcon />
             <span>Search Emoji</span>
           </CommandItem>
           {/* Disabled Item Example */}
           <CommandItem 
             disabled 
-            className="h-[44px] px-2 py-3 text-[var(--foreground)] opacity-50 data-[selected=true]:bg-[var(--muted)]/60 [&_svg]:text-[var(--card-foreground)]"
+            className="h-[44px] px-2 py-3 text-[var(--foreground)] opacity-50 data-[selected=true]:bg-[var(--accent-alt)] [&_svg]:text-[var(--card-foreground)]"
           >
             <CalculatorIcon />
             <span>Calculator</span>
@@ -209,17 +209,17 @@ export default function CommandDemo() {
           heading="Settings"
           className="[&_[cmdk-group-heading]]:text-[var(--muted-foreground)] [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-[6px]"
         >
-          <CommandItem className="h-[44px] px-2 py-3 text-[var(--foreground)] data-[selected=true]:bg-[var(--muted)]/60 [&_svg]:text-[var(--card-foreground)]">
+          <CommandItem className="h-[44px] px-2 py-3 text-[var(--foreground)] data-[selected=true]:bg-[var(--accent-alt)] [&_svg]:text-[var(--card-foreground)]">
             <UserIcon />
             <span>Profile</span>
             <CommandShortcut>⌘P</CommandShortcut>
           </CommandItem>
-          <CommandItem className="h-[44px] px-2 py-3 text-[var(--foreground)] data-[selected=true]:bg-[var(--muted)]/60 [&_svg]:text-[var(--card-foreground)]">
+          <CommandItem className="h-[44px] px-2 py-3 text-[var(--foreground)] data-[selected=true]:bg-[var(--accent-alt)] [&_svg]:text-[var(--card-foreground)]">
             <CreditCardIcon />
             <span>Billing</span>
             <CommandShortcut>⌘B</CommandShortcut>
           </CommandItem>
-          <CommandItem className="h-[44px] px-2 py-3 text-[var(--foreground)] data-[selected=true]:bg-[var(--muted)]/60 [&_svg]:text-[var(--card-foreground)]">
+          <CommandItem className="h-[44px] px-2 py-3 text-[var(--foreground)] data-[selected=true]:bg-[var(--accent-alt)] [&_svg]:text-[var(--card-foreground)]">
             <SettingsIcon />
             <span>Settings</span>
             <CommandShortcut>⌘S</CommandShortcut>
