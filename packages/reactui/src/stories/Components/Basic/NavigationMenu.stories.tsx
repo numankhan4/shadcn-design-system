@@ -98,11 +98,11 @@ const ListItem = React.forwardRef<
     <NavigationMenuLink asChild>
       <a
         ref={ref}
-        className={`block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-hidden transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground ${className}`}
+        className={`block select-none rounded-md p-2 leading-none no-underline outline-hidden transition-colors hover:bg-accent-alt hover:text-foreground focus:bg-accent-alt focus:text-foreground ${className}`}
         {...props}
       >
-        <div className="text-sm font-medium leading-none">{title}</div>
-        <p className="text-muted-foreground line-clamp-2 text-sm leading-snug">
+        <div className="text-sm font-medium leading-none text-popover-foreground">{title}</div>
+        <p className="text-muted-foreground line-clamp-2 text-sm leading-snug font-normal">
           {children}
         </p>
       </a>
@@ -116,19 +116,19 @@ const NavigationMenuDefaultComponent = ({ viewport = false }) => (
   <NavigationMenu viewport={viewport}>
     <NavigationMenuList className="flex-wrap">
       <NavigationMenuItem>
-        <NavigationMenuTrigger>Home</NavigationMenuTrigger>
-        <NavigationMenuContent>
+        <NavigationMenuTrigger className="!text-foreground hover:!bg-accent-alt hover:!text-foreground focus:!bg-accent-alt focus:!text-foreground data-[state=open]:!bg-accent-alt data-[state=open]:!text-foreground data-[state=open]:hover:!bg-accent-alt data-[state=open]:focus:!bg-accent-alt [&_svg]:!ml-2 [&_svg]:!text-foreground">Home</NavigationMenuTrigger>
+        <NavigationMenuContent className='pr-2'>
           <ul className="grid gap-2 md:w-[400px] lg:w-[500px] lg:grid-cols-[.75fr_1fr]">
             <li className="row-span-3">
               <NavigationMenuLink asChild>
                 <a
-                  className="from-muted/50 to-muted flex h-full w-full flex-col justify-end rounded-md bg-linear-to-b p-4 no-underline outline-hidden transition-all duration-200 select-none focus:shadow-md md:p-6"
+                  className="bg-accent-alt flex h-full w-full flex-col justify-end rounded-md p-4 no-underline outline-hidden transition-all duration-200 select-none hover:bg-accent-alt focus:bg-accent-alt focus:shadow-md md:p-6"
                   href="/"
                 >
                   <div className="mb-2 text-lg font-medium sm:mt-4">
                     shadcn/ui
                   </div>
-                  <p className="text-muted-foreground text-sm leading-tight">
+                  <p className="text-muted-foreground text-sm leading-tight font-normal">
                     Beautifully designed components built with Tailwind CSS.
                   </p>
                 </a>
@@ -147,8 +147,8 @@ const NavigationMenuDefaultComponent = ({ viewport = false }) => (
         </NavigationMenuContent>
       </NavigationMenuItem>
       <NavigationMenuItem>
-        <NavigationMenuTrigger>Components</NavigationMenuTrigger>
-        <NavigationMenuContent>
+        <NavigationMenuTrigger className='!text-foreground hover:!bg-accent-alt hover:!text-foreground focus:!bg-accent-alt focus:!text-foreground data-[state=open]:!bg-accent-alt data-[state=open]:!text-foreground data-[state=open]:hover:!bg-accent-alt data-[state=open]:focus:!bg-accent-alt [&_svg]:!ml-2 [&_svg]:!text-foreground'>Components</NavigationMenuTrigger>
+        <NavigationMenuContent className='pr-2'>
           <ul className="grid gap-2 sm:w-[400px] md:w-[500px] md:grid-cols-2 lg:w-[600px]">
             {components.map((component) => (
               <ListItem
@@ -164,34 +164,34 @@ const NavigationMenuDefaultComponent = ({ viewport = false }) => (
       </NavigationMenuItem>
       <NavigationMenuItem>
         <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
-          <a href="/docs">Docs</a>
+          <a className='!text-foreground hover:!bg-accent-alt hover:!text-foreground focus:!bg-accent-alt focus:!text-foreground data-[state=open]:!bg-accent-alt data-[state=open]:!text-foreground data-[state=open]:hover:!bg-accent-alt data-[state=open]:focus:!bg-accent-alt [&_svg]:!ml-2 [&_svg]:!text-foreground'   href="/docs">Docs</a>
         </NavigationMenuLink>
       </NavigationMenuItem>
       <NavigationMenuItem className="hidden md:block">
-        <NavigationMenuTrigger>List</NavigationMenuTrigger>
-        <NavigationMenuContent>
+        <NavigationMenuTrigger className='!text-foreground hover:!bg-accent-alt hover:!text-foreground focus:!bg-accent-alt focus:!text-foreground data-[state=open]:!bg-accent-alt data-[state=open]:!text-foreground data-[state=open]:hover:!bg-accent-alt data-[state=open]:focus:!bg-accent-alt [&_svg]:!ml-2 [&_svg]:!text-foreground'>List</NavigationMenuTrigger>
+        <NavigationMenuContent className='pr-2'>
           <ul className="grid w-[300px] gap-4">
             <li>
               <NavigationMenuLink asChild>
-                <a href="/components">
-                  <div className="font-medium">Components</div>
-                  <div className="text-muted-foreground">
+                <a className="hover:bg-accent-alt focus:bg-accent-alt" href="/components">
+                  <div className="text-sm font-medium leading-none text-popover-foreground hover:text-popover-foreground">Components</div>
+                  <div className="text-muted-foreground line-clamp-2 text-sm leading-snug font-normal">
                     Browse all components in the library.
                   </div>
                 </a>
               </NavigationMenuLink>
               <NavigationMenuLink asChild>
-                <a href="/documentation">
-                  <div className="font-medium">Documentation</div>
-                  <div className="text-muted-foreground">
+                <a className="hover:bg-accent-alt focus:bg-accent-alt" href="/documentation">
+                  <div className="text-sm font-medium leading-none text-popover-foreground hover:text-popover-foreground">Documentation</div>
+                  <div className="text-muted-foreground line-clamp-2 text-sm leading-snug font-normal">
                     Learn how to use the library.
                   </div>
                 </a>
               </NavigationMenuLink>
               <NavigationMenuLink asChild>
-                <a href="/blog">
-                  <div className="font-medium">Blog</div>
-                  <div className="text-muted-foreground">
+                <a className="hover:bg-accent-alt focus:bg-accent-alt" href="/blog">
+                  <div className="text-sm font-medium leading-none text-popover-foreground hover:text-popover-foreground">Blog</div>
+                  <div className="text-muted-foreground line-clamp-2 text-sm leading-snug font-normal">
                     Read our latest blog posts.
                   </div>
                 </a>
@@ -201,43 +201,43 @@ const NavigationMenuDefaultComponent = ({ viewport = false }) => (
         </NavigationMenuContent>
       </NavigationMenuItem>
       <NavigationMenuItem className="hidden md:block">
-        <NavigationMenuTrigger>Simple</NavigationMenuTrigger>
-        <NavigationMenuContent>
+        <NavigationMenuTrigger className='!text-foreground hover:!bg-accent-alt hover:!text-foreground focus:!bg-accent-alt focus:!text-foreground data-[state=open]:!bg-accent-alt data-[state=open]:!text-foreground data-[state=open]:hover:!bg-accent-alt data-[state=open]:focus:!bg-accent-alt [&_svg]:!ml-2 [&_svg]:!text-foreground'>Simple</NavigationMenuTrigger>
+        <NavigationMenuContent className='pr-2'>
           <ul className="grid w-[200px] gap-4">
             <li>
               <NavigationMenuLink asChild>
-                <a href="/components">Components</a>
+                <a className="hover:bg-accent-alt focus:bg-accent-alt text-foreground text-sm font-normal hover:text-foreground" href="/components">Components</a>
               </NavigationMenuLink>
               <NavigationMenuLink asChild>
-                <a href="/documentation">Documentation</a>
+                <a className="hover:bg-accent-alt focus:bg-accent-alt text-foreground text-sm font-normal hover:text-foreground" href="/documentation">Documentation</a>
               </NavigationMenuLink>
               <NavigationMenuLink asChild>
-                <a href="/blocks">Blocks</a>
+                <a className="hover:bg-accent-alt focus:bg-accent-alt text-foreground text-sm font-normal hover:text-foreground" href="/blocks">Blocks</a>
               </NavigationMenuLink>
             </li>
           </ul>
         </NavigationMenuContent>
       </NavigationMenuItem>
       <NavigationMenuItem className="hidden md:block">
-        <NavigationMenuTrigger>With Icon</NavigationMenuTrigger>
-        <NavigationMenuContent>
+        <NavigationMenuTrigger className='!text-foreground hover:!bg-accent-alt hover:!text-foreground focus:!bg-accent-alt focus:!text-foreground data-[state=open]:!bg-accent-alt data-[state=open]:!text-foreground data-[state=open]:hover:!bg-accent-alt data-[state=open]:focus:!bg-accent-alt [&_svg]:!ml-2 [&_svg]:!text-foreground'>With Icon</NavigationMenuTrigger>
+        <NavigationMenuContent className='pr-2'>
           <ul className="grid w-[200px] gap-4">
             <li>
               <NavigationMenuLink asChild>
-                <a href="/backlog" className="flex flex-row items-center gap-2">
-                  <CircleHelpIcon />
+                <a href="/backlog" className="hover:bg-accent-alt focus:bg-accent-alt text-sm font-normal leading-none text-popover-foreground hover:text-popover-foreground flex flex-row items-center gap-2">
+                  <CircleHelpIcon className="text-foreground" />
                   Backlog
                 </a>
               </NavigationMenuLink>
               <NavigationMenuLink asChild>
-                <a href="/todo" className="flex flex-row items-center gap-2">
-                  <CircleIcon />
+                <a href="/todo" className="hover:bg-accent-alt focus:bg-accent-alt text-sm font-normal leading-none text-popover-foreground hover:text-popover-foreground flex flex-row items-center gap-2">
+                  <CircleIcon className="text-foreground" />
                   To Do
                 </a>
               </NavigationMenuLink>
               <NavigationMenuLink asChild>
-                <a href="/done" className="flex flex-row items-center gap-2">
-                  <CircleCheckIcon />
+                <a href="/done" className="hover:bg-accent-alt focus:bg-accent-alt text-sm font-normal leading-none text-popover-foreground hover:text-popover-foreground flex flex-row items-center gap-2">
+                  <CircleCheckIcon className="text-foreground" />
                   Done
                 </a>
               </NavigationMenuLink>
@@ -286,7 +286,7 @@ function NavigationMenuDemo() {
       <NavigationMenuList className="flex-wrap">
         <NavigationMenuItem>
           <NavigationMenuTrigger>Home</NavigationMenuTrigger>
-          <NavigationMenuContent>
+          <NavigationMenuContent className='pr-2'>
             <ul className="grid gap-2 md:w-[400px] lg:w-[500px] lg:grid-cols-[.75fr_1fr]">
               <li className="row-span-3">
                 <NavigationMenuLink asChild>
@@ -307,7 +307,7 @@ function NavigationMenuDemo() {
         
         <NavigationMenuItem>
           <NavigationMenuTrigger>Components</NavigationMenuTrigger>
-          <NavigationMenuContent>
+          <NavigationMenuContent className='pr-2'>
             <ul className="grid gap-2 sm:w-[400px] md:w-[500px] md:grid-cols-2 lg:w-[600px]">
               {components.map((component) => (
                 <ListItem key={component.title} title={component.title} href={component.href}>
@@ -332,7 +332,7 @@ function ListItem({ title, children, href, ...props }) {
   return (
     <li {...props}>
       <NavigationMenuLink asChild>
-        <a href={href} className="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-hidden transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground">
+        <a href={href} className="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-hidden transition-colors hover:bg-accent hover:text-accent-alt focus:bg-accent focus:text-accent-alt">
           <div className="text-sm font-medium leading-none">{title}</div>
           <p className="text-muted-foreground line-clamp-2 text-sm leading-snug">{children}</p>
         </a>
