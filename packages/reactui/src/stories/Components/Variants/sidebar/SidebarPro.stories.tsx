@@ -429,9 +429,9 @@ function VersionSwitcher({
   );
 }
 
-function NavBottom07({ isShowLabel = false }: { isShowLabel?: boolean }) {
+function NavBottom07({ isShowLabel = false, className = "p-2" }: { isShowLabel?: boolean, className?: string }) {
   return (
-    <SidebarProGroup className="p-2">
+    <SidebarProGroup className={className}>
       <SidebarProMenu>
         <SidebarProMenuItem
           id="settings-2"
@@ -463,10 +463,14 @@ const dataSidebar07 = {
 }
 function NavUser07({
   user,
-  layout = "compact"
+  layout = "compact",
+  avatarClassname = "h-8 w-8 rounded-lg",
+  size = "lg"
 }: {
   user: typeof dataSidebar07.user;
   layout?: "compact" | "expanded";
+  avatarClassname?: string;
+  size?: "sm" | "default" | "lg"
 }) {
   const { temporarilyExpanded, togglePin, setTemporarilyExpanded, isPinnedExplicitly, interactionMode, nestedMode, isPinned, effectiveLayout } = useSidebarPro()
   console.log(temporarilyExpanded)
@@ -491,12 +495,12 @@ function NavUser07({
         <DropdownMenu onOpenChange={handleOpenChange}>
           <DropdownMenuTrigger asChild>
             <SidebarMenuButton
-              size="lg"
+              size={temporarilyExpanded ? "lg" : size}
               className={cn("data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground justify-center px-2 py-1",
-                effectiveLayout === "compact" && "p-2.5"
+                effectiveLayout === "compact" && "px-0 py-2"
               )}
             >
-              <Avatar className="h-8 w-8 rounded-lg">
+              <Avatar className={temporarilyExpanded ? "h-8 w-8 rounded-lg" : avatarClassname}>
                 <AvatarImage src={user.avatar} alt={user.name} />
                 <AvatarFallback className="rounded-lg">
                   {user.name.substring(0, 2).toUpperCase()}
@@ -514,7 +518,7 @@ function NavUser07({
             </SidebarMenuButton>
           </DropdownMenuTrigger>
           <DropdownMenuContent
-            className="w-[--radix-dropdown-menu-trigger-width] min-w-56 rounded-lg"
+            className="w-[--radix-dropdown-menu-trigger-width] min-w-56 rounded-lg shadow-xl"
             side={isMobile ? "bottom" : "right"}
             align="end"
             sideOffset={4}
@@ -523,29 +527,29 @@ function NavUser07({
               <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
                 <Avatar className="h-8 w-8 rounded-lg">
                   <AvatarImage src={user.avatar} alt={user.name} />
-                  <AvatarFallback className="rounded-lg">
+                  <AvatarFallback className="rounded-full">
                     {user.name.substring(0, 2).toUpperCase()}
                   </AvatarFallback>
                 </Avatar>
                 <div className="grid flex-1 text-left text-sm leading-tight">
-                  <span className="truncate font-semibold">{user.name}</span>
-                  <span className="truncate text-xs">{user.email}</span>
+                  <span className="truncate text-sm font-semibold text-popover-foreground">{user.name}</span>
+                  <span className="truncate text-xs text-muted-foreground">{user.email}</span>
                 </div>
               </div>
             </DropdownMenuLabel>
-            <DropdownMenuSeparator />
+            <DropdownMenuSeparator className="mx-1" />
             <DropdownMenuGroup>
               <DropdownMenuItem onSelect={handleMenuItemSelect}>
                 <Sparkles />
                 Upgrade to Pro
               </DropdownMenuItem>
             </DropdownMenuGroup>
-            <DropdownMenuSeparator />
             <DropdownMenuGroup>
               <DropdownMenuItem onSelect={handleMenuItemSelect}>
                 <BadgeCheck />
                 Account
               </DropdownMenuItem>
+              <DropdownMenuSeparator className="mx-1" />
               <DropdownMenuItem onSelect={handleMenuItemSelect}>
                 <CreditCard />
                 Billing
@@ -555,7 +559,6 @@ function NavUser07({
                 Notifications
               </DropdownMenuItem>
             </DropdownMenuGroup>
-            <DropdownMenuSeparator />
             <DropdownMenuItem onSelect={handleMenuItemSelect}>
               <LogOut />
               Log out
@@ -768,7 +771,7 @@ function NavUser07({
 //           </SidebarInset>
 //         </SidebarPro>
 
-//         <main className="flex-1 p-8 bg-background overflow-auto">
+//         <main className="flex-1 p-7 bg-background overflow-auto">
 //           <SidebarTrigger />
 //           <div className="max-w-4xl mx-auto">
 //             <div className="flex items-center gap-4 mb-8">
@@ -1013,10 +1016,10 @@ function NavUser07({
 //                       nestedMode="collapsible"
 //                     >
 //                       <SidebarProMenuItem
-//                         id="roles1"
-//                         label="Roles1"
+//                         id="admin-perms"
+//                         label="Admin"
 //                         icon={<Cog className="w-4 h-4" />}
-//                         path={["users", "roles", 'roles1']}
+//                         path={["users", "roles", "admin-perms"]}
 //                       />
 //                     </SidebarProMenuItem>
 //                   </SidebarProMenuItem>
@@ -1063,7 +1066,7 @@ function NavUser07({
 
 //         </SidebarPro>
 
-//         <main className="flex-1 p-8 bg-background overflow-auto">
+//         <main className="flex-1 p-7 bg-background overflow-auto">
 //           <SidebarTrigger onClick={(e) => {
 //             setLayout(layout === "compact" ? "expanded" : "compact")
 //           }} />
@@ -1206,6 +1209,7 @@ export const PinnedExpandedSidebar: Story = {
           logoIcon={<Home className="w-5 h-5 text-primary" />}
           logoTitle="Company"
           logoSubtitle="Enterprise"
+          compactSidebarWidth={72}
         >
           <SidebarProColumn level={0}>
             <SidebarProHeader className="p-4 gap-0">
@@ -1316,10 +1320,10 @@ export const PinnedExpandedSidebar: Story = {
                       nestedMode="collapsible"
                     >
                       <SidebarProMenuItem
-                        id="roles1"
-                        label="Roles1"
+                        id="admin-perms"
+                        label="Admin"
                         icon={<Cog className="w-4 h-4" />}
-                        path={["users", "roles", 'roles1']}
+                        path={["users", "roles", "admin-perms"]}
                       />
                     </SidebarProMenuItem>
                   </SidebarProMenuItem>
@@ -1358,15 +1362,15 @@ export const PinnedExpandedSidebar: Story = {
                 </SidebarProMenu>
               </SidebarProGroup>
             </SidebarProContent>
-            <SidebarProFooter>
-              <NavBottom07 isShowLabel={layout === "compact"} />
+            <SidebarProFooter className="border-0">
+              <NavBottom07 className="p-0" isShowLabel={layout === "compact"} />
               <NavUser07 layout={layout} user={dataSidebar07.user} />
             </SidebarProFooter>
           </SidebarProColumn>
 
         </SidebarPro>
 
-        <main className="flex-1 p-8 bg-background overflow-auto">
+        <main className="flex-1 p-7 bg-background overflow-auto">
           <SidebarTrigger onClick={(e) => {
             setLayout(layout === "compact" ? "expanded" : "compact")
             setInteractionMode(layout === "compact" ? "click" : "hover")
@@ -1408,6 +1412,7 @@ export const PinnedExpandedWithHeadings: Story = {
           logoIcon={<Home className="w-5 h-5 text-primary" />}
           logoTitle="Company"
           logoSubtitle="Enterprise"
+          compactSidebarWidth={72}
         >
           <SidebarProColumn level={0}>
             <SidebarProHeader className="p-4 gap-0">
@@ -1518,10 +1523,10 @@ export const PinnedExpandedWithHeadings: Story = {
                       nestedMode="collapsible"
                     >
                       <SidebarProMenuItem
-                        id="roles1"
-                        label="Roles1"
+                        id="admin-perms"
+                        label="Admin"
                         icon={<Cog className="w-4 h-4" />}
-                        path={["users", "roles", 'roles1']}
+                        path={["users", "roles", "admin-perms"]}
                       />
                     </SidebarProMenuItem>
                   </SidebarProMenuItem>
@@ -1560,15 +1565,620 @@ export const PinnedExpandedWithHeadings: Story = {
                 </SidebarProMenu>
               </SidebarProGroup>
             </SidebarProContent>
-            <SidebarProFooter>
-              <NavBottom07 isShowLabel={layout === "compact"} />
+            <SidebarProFooter className="border-0">
+              <NavBottom07 className="p-0" isShowLabel={layout === "compact"} />
               <NavUser07 layout={layout} user={dataSidebar07.user} />
             </SidebarProFooter>
           </SidebarProColumn>
 
         </SidebarPro>
 
-        <main className="flex-1 p-8 bg-background overflow-auto">
+        <main className="flex-1 p-7 bg-background overflow-auto">
+          <SidebarTrigger onClick={(e) => {
+            setLayout(layout === "compact" ? "expanded" : "compact")
+            setInteractionMode(layout === "compact" ? "click" : "hover")
+            setNestedMode(layout === "compact" ? "columns" : "collapsible")
+          }} />
+
+        </main>
+      </div>
+    )
+  }
+}
+
+export const With2Groups: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story: 'Similar to expanded sidebar but with heading styles for nested parent items using the `isHeading` prop. Provides enhanced visual hierarchy for documentation or content-heavy applications. Parent items are styled differently to stand out as section headers.'
+      }
+    }
+  },
+  render: () => {
+    const [selectedVersion, setSelectedVersion] = useState(data.versions[0])
+
+    const [selectedItem, setSelectedItem] = useState<SidebarProMenuItemData | null>(null);
+    const [layout, setLayout] = useState<"compact" | "expanded">("expanded");
+    const [interactionMode, setInteractionMode] = useState<"hover" | "click">("click");
+    const [nestedMode, setNestedMode] = useState<"columns" | "collapsible">("columns");
+
+    const handleItemClick = (item: SidebarProMenuItemData) => {
+      setSelectedItem(item);
+    };
+    return (
+      <div className="flex h-screen w-full overflow-hidden">
+        <SidebarPro
+          layout={layout}
+          interactionMode={interactionMode}
+          nestedMode={nestedMode}
+          position={"static"}
+          onItemClick={handleItemClick}
+          logoIcon={<Home className="w-5 h-5 text-primary" />}
+          logoTitle="Company"
+          logoSubtitle="Enterprise"
+          compactSidebarWidth={72}
+        >
+          <SidebarProColumn level={0}>
+            <SidebarProHeader className="p-4 gap-0">
+              <VersionSwitcher layout={layout} versions={data.versions} defaultVersion={selectedVersion} />
+              <SidebarProHeaderSearch isShowSearchText placeholder="Search here" />
+            </SidebarProHeader>
+            <SidebarProContent className="border-t-0">
+              <SidebarProGroup className="px-2 py-0">
+                <SidebarProGroupLabel >Platform</SidebarProGroupLabel>
+                <SidebarProMenu className="gap-2">
+                  {/* Home */}
+                  <SidebarProMenuItem
+                    id="home"
+                    label="Home"
+                    icon={<Home className="w-4 h-4" />}
+                    path={["home"]}
+                    isShowLabel={layout === "compact"}
+                    labelClassname="text-md text-sidebar-foreground"
+                  />
+
+                  {/* Documents with nested items */}
+                  <SidebarProMenuItem
+                    id="documents"
+                    label="Documents"
+                    icon={<FileText className="w-4 h-4" />}
+                    path={["documents"]}
+                    isShowLabel={layout === "compact"}
+                    isHeading
+                  >
+                    <SidebarProMenuItem
+                      id="projects"
+                      label="Projects"
+                      icon={<FolderOpen className="w-4 h-4" />}
+                      path={["documents", "projects"]}
+                      isHeading
+                    >
+                      <SidebarProMenuItem
+                        id="project-1"
+                        label="Project Alpha"
+                        icon={<File className="w-4 h-4" />}
+                        path={["documents", "projects", "project-1"]}
+                      // isHeading
+                      />
+                      <SidebarProMenuItem
+                        id="project-2"
+                        label="Project Beta"
+                        icon={<File className="w-4 h-4" />}
+                        path={["documents", "projects", "project-2"]}
+                      // isHeading
+                      />
+                    </SidebarProMenuItem>
+
+                    <SidebarProMenuItem
+                      id="templates"
+                      label="Templates"
+                      icon={<File className="w-4 h-4" />}
+                      path={["documents", "templates"]}
+                      nestedMode="collapsible"
+                    >
+                      <SidebarProMenuItem
+                        id="template-1"
+                        label="Report Template"
+                        icon={<File className="w-4 h-4" />}
+                        path={["documents", "templates", "template-1"]}
+                      />
+                      <SidebarProMenuItem
+                        id="template-2"
+                        label="Invoice Template"
+                        icon={<File className="w-4 h-4" />}
+                        path={["documents", "templates", "template-2"]}
+                      />
+                      <SidebarProMenuItem
+                        id="template-3"
+                        label="Proposal Template"
+                        icon={<File className="w-4 h-4" />}
+                        path={["documents", "templates", "template-3"]}
+                      />
+                    </SidebarProMenuItem>
+
+                    <SidebarProMenuItem
+                      id="archive"
+                      label="Archive"
+                      icon={<Database className="w-4 h-4" />}
+                      path={["documents", "archive"]}
+                    />
+                  </SidebarProMenuItem>
+
+                  {/* Users with collapsible mode */}
+                  <SidebarProMenuItem
+                    id="users"
+                    label="Users"
+                    icon={<Users className="w-4 h-4" />}
+                    path={["users"]}
+                    nestedMode="collapsible"
+                    isShowLabel={layout === "compact"}
+                  >
+                    <SidebarProMenuItem
+                      id="all-users"
+                      label="All Users"
+                      icon={<Users className="w-4 h-4" />}
+                      path={["users", "all-users"]}
+                    />
+                    <SidebarProMenuItem
+                      id="roles"
+                      label="Roles"
+                      icon={<Cog className="w-4 h-4" />}
+                      path={["users", "roles"]}
+                      nestedMode="collapsible"
+                    >
+                      <SidebarProMenuItem
+                        id="admin-perms"
+                        label="Admin"
+                        icon={<Cog className="w-4 h-4" />}
+                        path={["users", "roles", "admin-perms"]}
+                      />
+                    </SidebarProMenuItem>
+                  </SidebarProMenuItem>
+
+
+                  {/* Settings with collapsible mode */}
+                  <SidebarProMenuItem
+                    id="settings"
+                    label="Settings"
+                    icon={<Settings className="w-4 h-4" />}
+                    path={["settings"]}
+                    nestedMode="collapsible"
+                    isShowLabel={layout === "compact"}
+                  >
+                    <SidebarProMenuItem
+                      id="general"
+                      label="General"
+                      icon={<Cog className="w-4 h-4" />}
+                      path={["settings", "general"]}
+                    />
+                    <SidebarProMenuItem
+                      id="security"
+                      label="Security"
+                      icon={<Cog className="w-4 h-4" />}
+                      path={["settings", "security"]}
+                    />
+                  </SidebarProMenuItem>
+                </SidebarProMenu>
+              </SidebarProGroup>
+              <SidebarProGroup className="px-2 py-0 ">
+                <div className={cn("mx-auto my-2 border-t border-sidebar-border w-full")}></div>
+                <SidebarProMenu className="gap-2" >
+                  <SidebarProMenuItem
+                    id="dashboard"
+                    label="Dashboard"
+                    icon={<Home className="w-4 h-4" />}
+                    path={["dashboard"]}
+                    isShowLabel={layout === "compact"}
+                    labelClassname="text-md text-sidebar-foreground"
+                  />
+
+                  {/* Reports with nested items */}
+                  <SidebarProMenuItem
+                    id="reports"
+                    label="Reports"
+                    icon={<FileText className="w-4 h-4" />}
+                    path={["reports"]}
+                    isShowLabel={layout === "compact"}
+                    isHeading
+                  >
+                    <SidebarProMenuItem
+                      id="campaigns"
+                      label="Campaigns"
+                      icon={<FolderOpen className="w-4 h-4" />}
+                      path={["reports", "campaigns"]}
+                      isHeading
+                    >
+                      <SidebarProMenuItem
+                        id="campaign-q1"
+                        label="Q1 Campaign"
+                        icon={<File className="w-4 h-4" />}
+                        path={["reports", "campaigns", "campaign-q1"]}
+                      />
+                      <SidebarProMenuItem
+                        id="campaign-q2"
+                        label="Q2 Campaign"
+                        icon={<File className="w-4 h-4" />}
+                        path={["reports", "campaigns", "campaign-q2"]}
+                      />
+                    </SidebarProMenuItem>
+
+                    <SidebarProMenuItem
+                      id="forms"
+                      label="Forms"
+                      icon={<File className="w-4 h-4" />}
+                      path={["reports", "forms"]}
+                      nestedMode="collapsible"
+                    >
+                      <SidebarProMenuItem
+                        id="feedback-form"
+                        label="Feedback Form"
+                        icon={<File className="w-4 h-4" />}
+                        path={["reports", "forms", "feedback-form"]}
+                      />
+                      <SidebarProMenuItem
+                        id="survey-form"
+                        label="Survey Form"
+                        icon={<File className="w-4 h-4" />}
+                        path={["reports", "forms", "survey-form"]}
+                      />
+                      <SidebarProMenuItem
+                        id="contact-form"
+                        label="Contact Form"
+                        icon={<File className="w-4 h-4" />}
+                        path={["reports", "forms", "contact-form"]}
+                      />
+                    </SidebarProMenuItem>
+
+                    <SidebarProMenuItem
+                      id="history"
+                      label="History"
+                      icon={<Database className="w-4 h-4" />}
+                      path={["reports", "history"]}
+                    />
+                  </SidebarProMenuItem>
+
+                  {/* Team with collapsible mode */}
+                  <SidebarProMenuItem
+                    id="team"
+                    label="Team"
+                    icon={<Users className="w-4 h-4" />}
+                    path={["team"]}
+                    nestedMode="collapsible"
+                    isShowLabel={layout === "compact"}
+                  >
+                    <SidebarProMenuItem
+                      id="members"
+                      label="Members"
+                      icon={<Users className="w-4 h-4" />}
+                      path={["team", "members"]}
+                    />
+                    <SidebarProMenuItem
+                      id="permissions"
+                      label="Permissions"
+                      icon={<Cog className="w-4 h-4" />}
+                      path={["team", "permissions"]}
+                      nestedMode="collapsible"
+                    >
+                      <SidebarProMenuItem
+                        id="admin-perms"
+                        label="Admin"
+                        icon={<Cog className="w-4 h-4" />}
+                        path={["team", "permissions", "admin-perms"]}
+                      />
+                    </SidebarProMenuItem>
+                  </SidebarProMenuItem>
+                </SidebarProMenu>
+              </SidebarProGroup>
+
+            </SidebarProContent>
+            <SidebarProFooter className="border-0">
+              <NavUser07 layout={layout} user={dataSidebar07.user} />
+            </SidebarProFooter>
+          </SidebarProColumn>
+
+        </SidebarPro>
+
+        <main className="flex-1 p-7 bg-background overflow-auto">
+          <SidebarTrigger onClick={(e) => {
+            setLayout(layout === "compact" ? "expanded" : "compact")
+            setInteractionMode(layout === "compact" ? "click" : "hover")
+            setNestedMode(layout === "compact" ? "columns" : "collapsible")
+          }} />
+
+        </main>
+      </div>
+    )
+  }
+}
+export const WithoutLabel2Groups: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story: 'Similar to expanded sidebar but with heading styles for nested parent items using the `isHeading` prop. Provides enhanced visual hierarchy for documentation or content-heavy applications. Parent items are styled differently to stand out as section headers.'
+      }
+    }
+  },
+  render: () => {
+    const [selectedVersion, setSelectedVersion] = useState(data.versions[0])
+
+    const [selectedItem, setSelectedItem] = useState<SidebarProMenuItemData | null>(null);
+    const [layout, setLayout] = useState<"compact" | "expanded">("expanded");
+    const [interactionMode, setInteractionMode] = useState<"hover" | "click">("click");
+    const [nestedMode, setNestedMode] = useState<"columns" | "collapsible">("columns");
+
+    const handleItemClick = (item: SidebarProMenuItemData) => {
+      setSelectedItem(item);
+    };
+    return (
+      <div className="flex h-screen w-full overflow-hidden">
+        <SidebarPro
+          layout={layout}
+          interactionMode={interactionMode}
+          nestedMode={nestedMode}
+          position={"static"}
+          onItemClick={handleItemClick}
+          logoIcon={<Home className="w-5 h-5 text-primary" />}
+          logoTitle="Company"
+          logoSubtitle="Enterprise"
+          compactSidebarWidth={72}
+        >
+          <SidebarProColumn level={0}>
+            <SidebarProHeader className="p-4 gap-0">
+              <VersionSwitcher layout={layout} versions={data.versions} defaultVersion={selectedVersion} />
+              <SidebarProHeaderSearch placeholder="Search here" />
+            </SidebarProHeader>
+            <SidebarProContent className="border-t-0">
+              <SidebarProGroup className="px-2 py-0">
+                <SidebarProGroupLabel >Platform</SidebarProGroupLabel>
+                <SidebarProMenu className="gap-2">
+                  {/* Home */}
+                  <SidebarProMenuItem
+                    id="home"
+                    label="Home"
+                    icon={<Home className="w-4 h-4" />}
+                    path={["home"]}
+
+                    labelClassname="text-md text-sidebar-foreground"
+                  />
+
+                  {/* Documents with nested items */}
+                  <SidebarProMenuItem
+                    id="documents"
+                    label="Documents"
+                    icon={<FileText className="w-4 h-4" />}
+                    path={["documents"]}
+
+                    isHeading
+                  >
+                    <SidebarProMenuItem
+                      id="projects"
+                      label="Projects"
+                      icon={<FolderOpen className="w-4 h-4" />}
+                      path={["documents", "projects"]}
+                      isHeading
+                    >
+                      <SidebarProMenuItem
+                        id="project-1"
+                        label="Project Alpha"
+                        icon={<File className="w-4 h-4" />}
+                        path={["documents", "projects", "project-1"]}
+                      // isHeading
+                      />
+                      <SidebarProMenuItem
+                        id="project-2"
+                        label="Project Beta"
+                        icon={<File className="w-4 h-4" />}
+                        path={["documents", "projects", "project-2"]}
+                      // isHeading
+                      />
+                    </SidebarProMenuItem>
+
+                    <SidebarProMenuItem
+                      id="templates"
+                      label="Templates"
+                      icon={<File className="w-4 h-4" />}
+                      path={["documents", "templates"]}
+                      nestedMode="collapsible"
+                    >
+                      <SidebarProMenuItem
+                        id="template-1"
+                        label="Report Template"
+                        icon={<File className="w-4 h-4" />}
+                        path={["documents", "templates", "template-1"]}
+                      />
+                      <SidebarProMenuItem
+                        id="template-2"
+                        label="Invoice Template"
+                        icon={<File className="w-4 h-4" />}
+                        path={["documents", "templates", "template-2"]}
+                      />
+                      <SidebarProMenuItem
+                        id="template-3"
+                        label="Proposal Template"
+                        icon={<File className="w-4 h-4" />}
+                        path={["documents", "templates", "template-3"]}
+                      />
+                    </SidebarProMenuItem>
+
+                    <SidebarProMenuItem
+                      id="archive"
+                      label="Archive"
+                      icon={<Database className="w-4 h-4" />}
+                      path={["documents", "archive"]}
+                    />
+                  </SidebarProMenuItem>
+
+                  {/* Users with collapsible mode */}
+                  <SidebarProMenuItem
+                    id="users"
+                    label="Users"
+                    icon={<Users className="w-4 h-4" />}
+                    path={["users"]}
+                    nestedMode="collapsible"
+
+                  >
+                    <SidebarProMenuItem
+                      id="all-users"
+                      label="All Users"
+                      icon={<Users className="w-4 h-4" />}
+                      path={["users", "all-users"]}
+                    />
+                    <SidebarProMenuItem
+                      id="roles"
+                      label="Roles"
+                      icon={<Cog className="w-4 h-4" />}
+                      path={["users", "roles"]}
+                      nestedMode="collapsible"
+                    >
+                      <SidebarProMenuItem
+                        id="admin-perms"
+                        label="Admin"
+                        icon={<Cog className="w-4 h-4" />}
+                        path={["users", "roles", "admin-perms"]}
+                      />
+                    </SidebarProMenuItem>
+                  </SidebarProMenuItem>
+
+
+                  {/* Settings with collapsible mode */}
+                  <SidebarProMenuItem
+                    id="settings"
+                    label="Settings"
+                    icon={<Settings className="w-4 h-4" />}
+                    path={["settings"]}
+                    nestedMode="collapsible"
+                  >
+                    <SidebarProMenuItem
+                      id="general"
+                      label="General"
+                      icon={<Cog className="w-4 h-4" />}
+                      path={["settings", "general"]}
+                    />
+                    <SidebarProMenuItem
+                      id="security"
+                      label="Security"
+                      icon={<Cog className="w-4 h-4" />}
+                      path={["settings", "security"]}
+                    />
+                  </SidebarProMenuItem>
+                </SidebarProMenu>
+              </SidebarProGroup>
+              <SidebarProGroup className="px-2 py-0 ">
+                <div className={cn("mx-auto my-2 border-t border-sidebar-border w-full")}></div>
+                <SidebarProMenu className="gap-2" >
+                  <SidebarProMenuItem
+                    id="dashboard"
+                    label="Dashboard"
+                    icon={<Home className="w-4 h-4" />}
+                    path={["dashboard"]}
+                    labelClassname="text-md text-sidebar-foreground"
+                  />
+
+                  {/* Reports with nested items */}
+                  <SidebarProMenuItem
+                    id="reports"
+                    label="Reports"
+                    icon={<FileText className="w-4 h-4" />}
+                    path={["reports"]}
+                    isHeading
+                  >
+                    <SidebarProMenuItem
+                      id="campaigns"
+                      label="Campaigns"
+                      icon={<FolderOpen className="w-4 h-4" />}
+                      path={["reports", "campaigns"]}
+                      isHeading
+                    >
+                      <SidebarProMenuItem
+                        id="campaign-q1"
+                        label="Q1 Campaign"
+                        icon={<File className="w-4 h-4" />}
+                        path={["reports", "campaigns", "campaign-q1"]}
+                      />
+                      <SidebarProMenuItem
+                        id="campaign-q2"
+                        label="Q2 Campaign"
+                        icon={<File className="w-4 h-4" />}
+                        path={["reports", "campaigns", "campaign-q2"]}
+                      />
+                    </SidebarProMenuItem>
+
+                    <SidebarProMenuItem
+                      id="forms"
+                      label="Forms"
+                      icon={<File className="w-4 h-4" />}
+                      path={["reports", "forms"]}
+                      nestedMode="collapsible"
+                    >
+                      <SidebarProMenuItem
+                        id="feedback-form"
+                        label="Feedback Form"
+                        icon={<File className="w-4 h-4" />}
+                        path={["reports", "forms", "feedback-form"]}
+                      />
+                      <SidebarProMenuItem
+                        id="survey-form"
+                        label="Survey Form"
+                        icon={<File className="w-4 h-4" />}
+                        path={["reports", "forms", "survey-form"]}
+                      />
+                      <SidebarProMenuItem
+                        id="contact-form"
+                        label="Contact Form"
+                        icon={<File className="w-4 h-4" />}
+                        path={["reports", "forms", "contact-form"]}
+                      />
+                    </SidebarProMenuItem>
+
+                    <SidebarProMenuItem
+                      id="history"
+                      label="History"
+                      icon={<Database className="w-4 h-4" />}
+                      path={["reports", "history"]}
+                    />
+                  </SidebarProMenuItem>
+
+                  {/* Team with collapsible mode */}
+                  <SidebarProMenuItem
+                    id="team"
+                    label="Team"
+                    icon={<Users className="w-4 h-4" />}
+                    path={["team"]}
+                    nestedMode="collapsible"
+                  >
+                    <SidebarProMenuItem
+                      id="members"
+                      label="Members"
+                      icon={<Users className="w-4 h-4" />}
+                      path={["team", "members"]}
+                    />
+                    <SidebarProMenuItem
+                      id="permissions"
+                      label="Permissions"
+                      icon={<Cog className="w-4 h-4" />}
+                      path={["team", "permissions"]}
+                      nestedMode="collapsible"
+                    >
+                      <SidebarProMenuItem
+                        id="admin-perms"
+                        label="Admin"
+                        icon={<Cog className="w-4 h-4" />}
+                        path={["team", "permissions", "admin-perms"]}
+                      />
+                    </SidebarProMenuItem>
+                  </SidebarProMenuItem>
+                </SidebarProMenu>
+              </SidebarProGroup>
+
+            </SidebarProContent>
+            <SidebarProFooter className="border-0">
+              <NavUser07 layout={layout} user={dataSidebar07.user} />
+            </SidebarProFooter>
+          </SidebarProColumn>
+
+        </SidebarPro>
+
+        <main className="flex-1 p-7 bg-background overflow-auto">
           <SidebarTrigger onClick={(e) => {
             setLayout(layout === "compact" ? "expanded" : "compact")
             setInteractionMode(layout === "compact" ? "click" : "hover")
@@ -1582,7 +2192,7 @@ export const PinnedExpandedWithHeadings: Story = {
 }
 
 
-export const CompactWithHoverMode: Story = {
+export const CompactWithLabelsAndHover: Story = {
   parameters: {
     docs: {
       description: {
@@ -1620,11 +2230,12 @@ export const CompactWithHoverMode: Story = {
           logoIcon={<Home className="w-5 h-5 text-primary" />}
           logoTitle="Company"
           logoSubtitle="Enterprise"
+          compactSidebarWidth={72}
         >
           <SidebarProColumn level={0}>
             <SidebarProHeader className="px-2 py-4  gap-0">
               <VersionSwitcher1 layout={layout} versions={data.versions} defaultVersion={selectedVersion} />
-              <SidebarProHeaderSearch placeholder="Search here" />
+              <SidebarProHeaderSearch isShowSearchText placeholder="Search here" />
             </SidebarProHeader>
             <SidebarProContent className="border-t-0">
               <SidebarProGroup className="px-2 py-0">
@@ -1634,75 +2245,83 @@ export const CompactWithHoverMode: Story = {
                   <SidebarProMenuItem
                     id="home"
                     label="Home"
-                    icon={<Home strokeWidth={2.5} className="w-4 h-4" />}
+                    icon={<Home className="w-4 h-4" />}
                     path={["home"]}
                     labelClassname="text-md text-sidebar-foreground"
+                    isShowLabel
                   />
 
                   {/* Documents with nested items */}
                   <SidebarProMenuItem
                     id="documents"
                     label="Documents"
-                    icon={<FileText strokeWidth={2.5} className="w-4 h-4" />}
+                    icon={<FileText className="w-4 h-4" />}
                     path={["documents"]}
-
+                    isShowLabel
                     isHeading
                   >
                     <SidebarProMenuItem
                       id="projects"
                       label="Projects"
-                      icon={<FolderOpen strokeWidth={2.5} className="w-4 h-4" />}
+                      icon={<FolderOpen className="w-4 h-4" />}
                       path={["documents", "projects"]}
-
+                      isShowLabel
                     >
                       <SidebarProMenuItem
                         id="project-1"
                         label="Project Alpha"
-                        icon={<File strokeWidth={2.5} className="w-4 h-4" />}
+                        icon={<File className="w-4 h-4" />}
                         path={["documents", "projects", "project-1"]}
                         isHeading
+                        isShowLabel
                       />
                       <SidebarProMenuItem
                         id="project-2"
                         label="Project Beta"
-                        icon={<File strokeWidth={2.5} className="w-4 h-4" />}
+                        icon={<File className="w-4 h-4" />}
                         path={["documents", "projects", "project-2"]}
                         isHeading
+                        isShowLabel
                       />
                     </SidebarProMenuItem>
 
                     <SidebarProMenuItem
                       id="templates"
                       label="Templates"
-                      icon={<File strokeWidth={2.5} className="w-4 h-4" />}
+                      icon={<File className="w-4 h-4" />}
                       path={["documents", "templates"]}
                       nestedMode="collapsible"
+                      isShowLabel
                     >
                       <SidebarProMenuItem
                         id="template-1"
                         label="Report Template"
-                        icon={<File strokeWidth={2.5} className="w-4 h-4" />}
+                        icon={<File className="w-4 h-4" />}
                         path={["documents", "templates", "template-1"]}
+                        isShowLabel
                       />
                       <SidebarProMenuItem
                         id="template-2"
                         label="Invoice Template"
-                        icon={<File strokeWidth={2.5} className="w-4 h-4" />}
+                        icon={<File className="w-4 h-4" />}
                         path={["documents", "templates", "template-2"]}
+                        isShowLabel
                       />
                       <SidebarProMenuItem
                         id="template-3"
                         label="Proposal Template"
-                        icon={<File strokeWidth={2.5} className="w-4 h-4" />}
+                        icon={<File className="w-4 h-4" />}
                         path={["documents", "templates", "template-3"]}
+                        isShowLabel
                       />
                     </SidebarProMenuItem>
 
                     <SidebarProMenuItem
                       id="archive"
                       label="Archive"
-                      icon={<Database strokeWidth={2.5} className="w-4 h-4" />}
+                      icon={<Database className="w-4 h-4" />}
                       path={["documents", "archive"]}
+                      isShowLabel
                     />
                   </SidebarProMenuItem>
 
@@ -1710,29 +2329,32 @@ export const CompactWithHoverMode: Story = {
                   <SidebarProMenuItem
                     id="users"
                     label="Users"
-                    icon={<Users strokeWidth={2.5} className="w-4 h-4" />}
+                    icon={<Users className="w-4 h-4" />}
                     path={["users"]}
                     nestedMode="collapsible"
-
+                    isShowLabel={layout === "compact"}
                   >
                     <SidebarProMenuItem
                       id="all-users"
                       label="All Users"
-                      icon={<Users strokeWidth={2.5} className="w-4 h-4" />}
+                      icon={<Users className="w-4 h-4" />}
                       path={["users", "all-users"]}
+                      isShowLabel
                     />
                     <SidebarProMenuItem
                       id="roles"
                       label="Roles"
-                      icon={<Cog strokeWidth={2.5} className="w-4 h-4" />}
+                      icon={<Cog className="w-4 h-4" />}
                       path={["users", "roles"]}
                       nestedMode="collapsible"
+                      isShowLabel
                     >
                       <SidebarProMenuItem
-                        id="roles1"
-                        label="Roles1"
-                        icon={<Cog strokeWidth={2.5} className="w-4 h-4" />}
-                        path={["users", "roles", 'roles1']}
+                        id="admin-perms"
+                        label="Admin"
+                        icon={<Cog className="w-4 h-4" />}
+                        path={["users", "roles", "admin-perms"]}
+                        isShowLabel
                       />
                     </SidebarProMenuItem>
                   </SidebarProMenuItem>
@@ -1741,54 +2363,55 @@ export const CompactWithHoverMode: Story = {
                   <SidebarProMenuItem
                     id="analytics"
                     label="Analytics"
-                    icon={<BarChart strokeWidth={2.5} className="w-4 h-4" />}
+                    icon={<BarChart className="w-4 h-4" />}
                     path={["analytics"]}
-
+                    isShowLabel={layout === "compact"}
                   />
 
                   {/* Settings with collapsible mode */}
                   <SidebarProMenuItem
                     id="settings"
                     label="Settings"
-                    icon={<Settings strokeWidth={2.5} className="w-4 h-4" />}
+                    icon={<Settings className="w-4 h-4" />}
                     path={["settings"]}
                     nestedMode="collapsible"
-
+                    isShowLabel={layout === "compact"}
                   >
                     <SidebarProMenuItem
                       id="general"
                       label="General"
-                      icon={<Cog strokeWidth={2.5} className="w-4 h-4" />}
+                      icon={<Cog className="w-4 h-4" />}
                       path={["settings", "general"]}
+                      isShowLabel
                     />
                     <SidebarProMenuItem
                       id="security"
                       label="Security"
-                      icon={<Cog strokeWidth={2.5} className="w-4 h-4" />}
+                      icon={<Cog className="w-4 h-4" />}
                       path={["settings", "security"]}
+                      isShowLabel
                     />
                   </SidebarProMenuItem>
                 </SidebarProMenu>
               </SidebarProGroup>
             </SidebarProContent>
-            <NavBottom07 />
-            <SidebarProFooter >
-              <NavUser07 user={dataSidebar07.user} />
+            <SidebarProFooter className="border-0">
+              <NavBottom07 className="p-0" isShowLabel={true} />
+              <NavUser07 layout={layout} user={dataSidebar07.user} />
             </SidebarProFooter>
           </SidebarProColumn>
 
         </SidebarPro>
 
-        <main className="flex-1 p-8 bg-background overflow-auto">
-          {/* <SidebarTrigger onClick={(e) => {
-            setLayout(layout === "compact" ? "expanded" : "compact")
-          }} /> */}
+        <main className="flex-1 p-7 bg-background overflow-auto">
+
 
         </main>
       </div>
     )
   }
 }
+
 
 
 export const CompactWithClickMode: Story = {
@@ -1829,13 +2452,14 @@ export const CompactWithClickMode: Story = {
           logoIcon={<Home className="w-5 h-5 text-primary" />}
           logoTitle="Company"
           logoSubtitle="Enterprise"
+          compactSidebarWidth={48}
         >
           <SidebarProColumn level={0}>
             <SidebarProHeader className="pb-0 gap-0">
               <VersionSwitcher1 layout={layout} versions={data.versions} defaultVersion={selectedVersion} />
-              <SidebarProHeaderSearch className=" mb-2" placeholder="Search here" />
+              <SidebarProHeaderSearch placeholder="Search here" />
             </SidebarProHeader>
-            <SidebarProContent className="border-t-0 mt-1">
+            <SidebarProContent className="border-t-0 mt-3">
               <SidebarProGroup className="px-2 py-0">
                 <SidebarProGroupLabel >Platform</SidebarProGroupLabel>
                 <SidebarProMenu className="gap-2">
@@ -1981,223 +2605,14 @@ export const CompactWithClickMode: Story = {
               </SidebarProGroup>
             </SidebarProContent>
             <NavBottom07 />
-            <SidebarProFooter >
-              <NavUser07 user={dataSidebar07.user} />
+            <SidebarProFooter className="border-0">
+              <NavUser07 avatarClassname="h-4 w-4 rounded-lg" size="sm" user={dataSidebar07.user} />
             </SidebarProFooter>
           </SidebarProColumn>
 
         </SidebarPro>
 
-        <main className="flex-1 p-8 bg-background overflow-auto">
-          {/* <SidebarTrigger onClick={(e) => {
-            setLayout(layout === "compact" ? "expanded" : "compact")
-          }} /> */}
-
-        </main>
-      </div>
-    )
-  }
-}
-
-
-export const CompactWithLabelsAndHover: Story = {
-  parameters: {
-    docs: {
-      description: {
-        story: 'Compact sidebar showing both icons and labels with hover interaction. All items have `isShowLabel={true}` for better discoverability while maintaining compact width. Fixed positioning for persistent navigation.'
-      }
-    }
-  },
-  decorators: [
-    (Story) => (
-      <SidebarProvider defaultOpen={false}>
-        <Story />
-      </SidebarProvider>
-    ),
-  ],
-  render: () => {
-    const [selectedVersion, setSelectedVersion] = useState(data.versions[0])
-    const { toggleSidebar, state } = useSidebar()
-    const [selectedItem, setSelectedItem] = useState<SidebarProMenuItemData | null>(null);
-    const [interactionMode, setInteractionMode] = useState<"hover" | "click">("hover");
-
-    // Derive layout from sidebar state
-    const layout = state === "collapsed" ? "compact" : "expanded";
-
-    const handleItemClick = (item: SidebarProMenuItemData) => {
-      setSelectedItem(item);
-    };
-    return (
-      <div className="flex h-screen w-full overflow-hidden">
-        <SidebarPro
-          layout={layout}
-          interactionMode={interactionMode}
-          nestedMode={"collapsible"}
-          position={"fixed"}
-          onItemClick={handleItemClick}
-          logoIcon={<Home className="w-5 h-5 text-primary" />}
-          logoTitle="Company"
-          logoSubtitle="Enterprise"
-        >
-          <SidebarProColumn level={0}>
-            <SidebarProHeader className="pb-0 gap-0">
-              <VersionSwitcher1 layout={layout} versions={data.versions} defaultVersion={selectedVersion} />
-              <SidebarProHeaderSearch className=" mb-4" placeholder="Search here" />
-            </SidebarProHeader>
-            <SidebarProContent className="border-t-0 mt-1">
-              <SidebarProGroup className="px-2 py-0">
-                <SidebarProGroupLabel >Platform</SidebarProGroupLabel>
-                <SidebarProMenu className="gap-2">
-                  {/* Home */}
-                  <SidebarProMenuItem
-                    id="home"
-                    label="Home"
-                    icon={<Home strokeWidth={2.5} className="w-4 h-4" />}
-                    path={["home"]}
-                    labelClassname="text-md text-sidebar-foreground"
-                  />
-
-                  {/* Documents with nested items */}
-                  <SidebarProMenuItem
-                    id="documents"
-                    label="Documents"
-                    icon={<FileText strokeWidth={2.5} className="w-4 h-4" />}
-                    path={["documents"]}
-
-                    isHeading
-                  >
-                    <SidebarProMenuItem
-                      id="projects"
-                      label="Projects"
-                      icon={<FolderOpen strokeWidth={2.5} className="w-4 h-4" />}
-                      path={["documents", "projects"]}
-
-                    >
-                      <SidebarProMenuItem
-                        id="project-1"
-                        label="Project Alpha"
-                        icon={<File strokeWidth={2.5} className="w-4 h-4" />}
-                        path={["documents", "projects", "project-1"]}
-                        isHeading
-                      />
-                      <SidebarProMenuItem
-                        id="project-2"
-                        label="Project Beta"
-                        icon={<File strokeWidth={2.5} className="w-4 h-4" />}
-                        path={["documents", "projects", "project-2"]}
-                        isHeading
-                      />
-                    </SidebarProMenuItem>
-
-                    <SidebarProMenuItem
-                      id="templates"
-                      label="Templates"
-                      icon={<File strokeWidth={2.5} className="w-4 h-4" />}
-                      path={["documents", "templates"]}
-                      nestedMode="collapsible"
-                    >
-                      <SidebarProMenuItem
-                        id="template-1"
-                        label="Report Template"
-                        icon={<File strokeWidth={2.5} className="w-4 h-4" />}
-                        path={["documents", "templates", "template-1"]}
-                      />
-                      <SidebarProMenuItem
-                        id="template-2"
-                        label="Invoice Template"
-                        icon={<File strokeWidth={2.5} className="w-4 h-4" />}
-                        path={["documents", "templates", "template-2"]}
-                      />
-                      <SidebarProMenuItem
-                        id="template-3"
-                        label="Proposal Template"
-                        icon={<File strokeWidth={2.5} className="w-4 h-4" />}
-                        path={["documents", "templates", "template-3"]}
-                      />
-                    </SidebarProMenuItem>
-
-                    <SidebarProMenuItem
-                      id="archive"
-                      label="Archive"
-                      icon={<Database strokeWidth={2.5} className="w-4 h-4" />}
-                      path={["documents", "archive"]}
-                    />
-                  </SidebarProMenuItem>
-
-                  {/* Users with collapsible mode */}
-                  <SidebarProMenuItem
-                    id="users"
-                    label="Users"
-                    icon={<Users strokeWidth={2.5} className="w-4 h-4" />}
-                    path={["users"]}
-                    nestedMode="collapsible"
-
-                  >
-                    <SidebarProMenuItem
-                      id="all-users"
-                      label="All Users"
-                      icon={<Users strokeWidth={2.5} className="w-4 h-4" />}
-                      path={["users", "all-users"]}
-                    />
-                    <SidebarProMenuItem
-                      id="roles"
-                      label="Roles"
-                      icon={<Cog strokeWidth={2.5} className="w-4 h-4" />}
-                      path={["users", "roles"]}
-                      nestedMode="collapsible"
-                    >
-                      <SidebarProMenuItem
-                        id="roles1"
-                        label="Roles1"
-                        icon={<Cog strokeWidth={2.5} className="w-4 h-4" />}
-                        path={["users", "roles", 'roles1']}
-                      />
-                    </SidebarProMenuItem>
-                  </SidebarProMenuItem>
-
-                  {/* Analytics */}
-                  <SidebarProMenuItem
-                    id="analytics"
-                    label="Analytics"
-                    icon={<BarChart strokeWidth={2.5} className="w-4 h-4" />}
-                    path={["analytics"]}
-
-                  />
-
-                  {/* Settings with collapsible mode */}
-                  <SidebarProMenuItem
-                    id="settings"
-                    label="Settings"
-                    icon={<Settings strokeWidth={2.5} className="w-4 h-4" />}
-                    path={["settings"]}
-                    nestedMode="collapsible"
-
-                  >
-                    <SidebarProMenuItem
-                      id="general"
-                      label="General"
-                      icon={<Cog strokeWidth={2.5} className="w-4 h-4" />}
-                      path={["settings", "general"]}
-                    />
-                    <SidebarProMenuItem
-                      id="security"
-                      label="Security"
-                      icon={<Cog strokeWidth={2.5} className="w-4 h-4" />}
-                      path={["settings", "security"]}
-                    />
-                  </SidebarProMenuItem>
-                </SidebarProMenu>
-              </SidebarProGroup>
-            </SidebarProContent>
-            <NavBottom07 />
-            <SidebarProFooter >
-              <NavUser07 user={dataSidebar07.user} />
-            </SidebarProFooter>
-          </SidebarProColumn>
-
-        </SidebarPro>
-
-        <main className="flex-1 p-8 bg-background overflow-auto">
+        <main className="flex-1 p-7 bg-background overflow-auto">
           {/* <SidebarTrigger onClick={(e) => {
             setLayout(layout === "compact" ? "expanded" : "compact")
           }} /> */}
@@ -2247,6 +2662,7 @@ export const CompactWithLabelsAndClick: Story = {
           logoIcon={<Home className="w-5 h-5 text-primary" />}
           logoTitle="Company"
           logoSubtitle="Enterprise"
+          compactSidebarWidth={72}
         >
           <SidebarProColumn level={0}>
             <SidebarProHeader className="pb-0 gap-0">
@@ -2273,15 +2689,15 @@ export const CompactWithLabelsAndClick: Story = {
                     label="Documents"
                     icon={<FileText strokeWidth={2.5} className="w-4 h-4" />}
                     path={["documents"]}
-                    isHeading
                     isShowLabel
+                    isHeading
                   >
                     <SidebarProMenuItem
                       id="projects"
                       label="Projects"
                       icon={<FolderOpen strokeWidth={2.5} className="w-4 h-4" />}
                       path={["documents", "projects"]}
-                      isShowLabel
+
                     >
                       <SidebarProMenuItem
                         id="project-1"
@@ -2289,7 +2705,6 @@ export const CompactWithLabelsAndClick: Story = {
                         icon={<File strokeWidth={2.5} className="w-4 h-4" />}
                         path={["documents", "projects", "project-1"]}
                         isHeading
-                        isShowLabel
                       />
                       <SidebarProMenuItem
                         id="project-2"
@@ -2297,7 +2712,6 @@ export const CompactWithLabelsAndClick: Story = {
                         icon={<File strokeWidth={2.5} className="w-4 h-4" />}
                         path={["documents", "projects", "project-2"]}
                         isHeading
-                        isShowLabel
                       />
                     </SidebarProMenuItem>
 
@@ -2307,28 +2721,24 @@ export const CompactWithLabelsAndClick: Story = {
                       icon={<File strokeWidth={2.5} className="w-4 h-4" />}
                       path={["documents", "templates"]}
                       nestedMode="collapsible"
-                      isShowLabel
                     >
                       <SidebarProMenuItem
                         id="template-1"
                         label="Report Template"
                         icon={<File strokeWidth={2.5} className="w-4 h-4" />}
                         path={["documents", "templates", "template-1"]}
-                        isShowLabel
                       />
                       <SidebarProMenuItem
                         id="template-2"
                         label="Invoice Template"
                         icon={<File strokeWidth={2.5} className="w-4 h-4" />}
                         path={["documents", "templates", "template-2"]}
-                        isShowLabel
                       />
                       <SidebarProMenuItem
                         id="template-3"
                         label="Proposal Template"
                         icon={<File strokeWidth={2.5} className="w-4 h-4" />}
                         path={["documents", "templates", "template-3"]}
-                        isShowLabel
                       />
                     </SidebarProMenuItem>
 
@@ -2337,7 +2747,6 @@ export const CompactWithLabelsAndClick: Story = {
                       label="Archive"
                       icon={<Database strokeWidth={2.5} className="w-4 h-4" />}
                       path={["documents", "archive"]}
-                      isShowLabel
                     />
                   </SidebarProMenuItem>
 
@@ -2355,7 +2764,6 @@ export const CompactWithLabelsAndClick: Story = {
                       label="All Users"
                       icon={<Users strokeWidth={2.5} className="w-4 h-4" />}
                       path={["users", "all-users"]}
-                      isShowLabel
                     />
                     <SidebarProMenuItem
                       id="roles"
@@ -2363,14 +2771,12 @@ export const CompactWithLabelsAndClick: Story = {
                       icon={<Cog strokeWidth={2.5} className="w-4 h-4" />}
                       path={["users", "roles"]}
                       nestedMode="collapsible"
-                      isShowLabel
                     >
                       <SidebarProMenuItem
                         id="roles1"
                         label="Roles1"
                         icon={<Cog strokeWidth={2.5} className="w-4 h-4" />}
                         path={["users", "roles", 'roles1']}
-                        isShowLabel
                       />
                     </SidebarProMenuItem>
                   </SidebarProMenuItem>
@@ -2398,28 +2804,236 @@ export const CompactWithLabelsAndClick: Story = {
                       label="General"
                       icon={<Cog strokeWidth={2.5} className="w-4 h-4" />}
                       path={["settings", "general"]}
-                      isShowLabel
                     />
                     <SidebarProMenuItem
                       id="security"
                       label="Security"
                       icon={<Cog strokeWidth={2.5} className="w-4 h-4" />}
                       path={["settings", "security"]}
-                      isShowLabel
                     />
                   </SidebarProMenuItem>
                 </SidebarProMenu>
               </SidebarProGroup>
             </SidebarProContent>
             <NavBottom07 isShowLabel={true} />
-            <SidebarProFooter >
+            <SidebarProFooter className="border-0">
               <NavUser07 user={dataSidebar07.user} />
             </SidebarProFooter>
           </SidebarProColumn>
 
         </SidebarPro>
 
-        <main className="flex-1 p-8 bg-background overflow-auto">
+        <main className="flex-1 p-7 bg-background overflow-auto">
+          {/* <SidebarTrigger onClick={(e) => {
+            setLayout(layout === "compact" ? "expanded" : "compact")
+          }} /> */}
+
+        </main>
+      </div>
+    )
+  }
+}
+
+
+export const CompactWithHoverMode: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story: 'Compact sidebar showing both icons and labels with hover interaction. All items have `isShowLabel={true}` for better discoverability while maintaining compact width. Fixed positioning for persistent navigation.'
+      }
+    }
+  },
+  decorators: [
+    (Story) => (
+      <SidebarProvider defaultOpen={false}>
+        <Story />
+      </SidebarProvider>
+    ),
+  ],
+  render: () => {
+    const [selectedVersion, setSelectedVersion] = useState(data.versions[0])
+    const { toggleSidebar, state } = useSidebar()
+    const [selectedItem, setSelectedItem] = useState<SidebarProMenuItemData | null>(null);
+    const [interactionMode, setInteractionMode] = useState<"hover" | "click">("hover");
+
+    // Derive layout from sidebar state
+    const layout = state === "collapsed" ? "compact" : "expanded";
+
+    const handleItemClick = (item: SidebarProMenuItemData) => {
+      setSelectedItem(item);
+    };
+    return (
+      <div className="flex h-screen w-full overflow-hidden">
+        <SidebarPro
+          layout={layout}
+          interactionMode={interactionMode}
+          nestedMode={"collapsible"}
+          position={"fixed"}
+          onItemClick={handleItemClick}
+          logoIcon={<Home className="w-5 h-5 text-primary" />}
+          logoTitle="Company"
+          logoSubtitle="Enterprise"
+          compactSidebarWidth={48}
+        >
+          <SidebarProColumn level={0}>
+            <SidebarProHeader className="pb-0 gap-0">
+              <VersionSwitcher1 layout={layout} versions={data.versions} defaultVersion={selectedVersion} />
+              <SidebarProHeaderSearch className="" placeholder="Search here" />
+            </SidebarProHeader>
+            <SidebarProContent className="border-t-0 mt-3">
+              <SidebarProGroup className="px-2 py-0">
+                <SidebarProGroupLabel >Platform</SidebarProGroupLabel>
+                <SidebarProMenu className="gap-2">
+                  {/* Home */}
+                  <SidebarProMenuItem
+                    id="home"
+                    label="Home"
+                    icon={<Home strokeWidth={2.5} className="w-4 h-4" />}
+                    path={["home"]}
+                    labelClassname="text-md text-sidebar-foreground"
+                  />
+
+                  {/* Documents with nested items */}
+                  <SidebarProMenuItem
+                    id="documents"
+                    label="Documents"
+                    icon={<FileText strokeWidth={2.5} className="w-4 h-4" />}
+                    path={["documents"]}
+
+                    isHeading
+                  >
+                    <SidebarProMenuItem
+                      id="projects"
+                      label="Projects"
+                      icon={<FolderOpen strokeWidth={2.5} className="w-4 h-4" />}
+                      path={["documents", "projects"]}
+
+                    >
+                      <SidebarProMenuItem
+                        id="project-1"
+                        label="Project Alpha"
+                        icon={<File strokeWidth={2.5} className="w-4 h-4" />}
+                        path={["documents", "projects", "project-1"]}
+                        isHeading
+                      />
+                      <SidebarProMenuItem
+                        id="project-2"
+                        label="Project Beta"
+                        icon={<File strokeWidth={2.5} className="w-4 h-4" />}
+                        path={["documents", "projects", "project-2"]}
+                        isHeading
+                      />
+                    </SidebarProMenuItem>
+
+                    <SidebarProMenuItem
+                      id="templates"
+                      label="Templates"
+                      icon={<File strokeWidth={2.5} className="w-4 h-4" />}
+                      path={["documents", "templates"]}
+                      nestedMode="collapsible"
+                    >
+                      <SidebarProMenuItem
+                        id="template-1"
+                        label="Report Template"
+                        icon={<File strokeWidth={2.5} className="w-4 h-4" />}
+                        path={["documents", "templates", "template-1"]}
+                      />
+                      <SidebarProMenuItem
+                        id="template-2"
+                        label="Invoice Template"
+                        icon={<File strokeWidth={2.5} className="w-4 h-4" />}
+                        path={["documents", "templates", "template-2"]}
+                      />
+                      <SidebarProMenuItem
+                        id="template-3"
+                        label="Proposal Template"
+                        icon={<File strokeWidth={2.5} className="w-4 h-4" />}
+                        path={["documents", "templates", "template-3"]}
+                      />
+                    </SidebarProMenuItem>
+
+                    <SidebarProMenuItem
+                      id="archive"
+                      label="Archive"
+                      icon={<Database strokeWidth={2.5} className="w-4 h-4" />}
+                      path={["documents", "archive"]}
+                    />
+                  </SidebarProMenuItem>
+
+                  {/* Users with collapsible mode */}
+                  <SidebarProMenuItem
+                    id="users"
+                    label="Users"
+                    icon={<Users strokeWidth={2.5} className="w-4 h-4" />}
+                    path={["users"]}
+                    nestedMode="collapsible"
+
+                  >
+                    <SidebarProMenuItem
+                      id="all-users"
+                      label="All Users"
+                      icon={<Users strokeWidth={2.5} className="w-4 h-4" />}
+                      path={["users", "all-users"]}
+                    />
+                    <SidebarProMenuItem
+                      id="roles"
+                      label="Roles"
+                      icon={<Cog strokeWidth={2.5} className="w-4 h-4" />}
+                      path={["users", "roles"]}
+                      nestedMode="collapsible"
+                    >
+                      <SidebarProMenuItem
+                        id="roles1"
+                        label="Roles1"
+                        icon={<Cog strokeWidth={2.5} className="w-4 h-4" />}
+                        path={["users", "roles", 'roles1']}
+                      />
+                    </SidebarProMenuItem>
+                  </SidebarProMenuItem>
+
+                  {/* Analytics */}
+                  <SidebarProMenuItem
+                    id="analytics"
+                    label="Analytics"
+                    icon={<BarChart strokeWidth={2.5} className="w-4 h-4" />}
+                    path={["analytics"]}
+
+                  />
+
+                  {/* Settings with collapsible mode */}
+                  <SidebarProMenuItem
+                    id="settings"
+                    label="Settings"
+                    icon={<Settings strokeWidth={2.5} className="w-4 h-4" />}
+                    path={["settings"]}
+                    nestedMode="collapsible"
+
+                  >
+                    <SidebarProMenuItem
+                      id="general"
+                      label="General"
+                      icon={<Cog strokeWidth={2.5} className="w-4 h-4" />}
+                      path={["settings", "general"]}
+                    />
+                    <SidebarProMenuItem
+                      id="security"
+                      label="Security"
+                      icon={<Cog strokeWidth={2.5} className="w-4 h-4" />}
+                      path={["settings", "security"]}
+                    />
+                  </SidebarProMenuItem>
+                </SidebarProMenu>
+              </SidebarProGroup>
+            </SidebarProContent>
+            <NavBottom07 />
+            <SidebarProFooter className="border-0">
+              <NavUser07 avatarClassname="h-4 w-4 rounded-lg" size="sm" user={dataSidebar07.user} />
+            </SidebarProFooter>
+          </SidebarProColumn>
+
+        </SidebarPro>
+
+        <main className="flex-1 p-7 bg-background overflow-auto">
           {/* <SidebarTrigger onClick={(e) => {
             setLayout(layout === "compact" ? "expanded" : "compact")
           }} /> */}
