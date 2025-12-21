@@ -968,7 +968,7 @@ export const AvatarGroupDropdown: Story = {
             <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                     {/* trigger button – EXACT classes preserved */}
-                    <Button size={'icon-lg'} variant={'default'} className={'relative flex shrink-0 overflow-hidden size-10 rounded-full ring-background ring-2 hover:opacity-100 opacity-100'}>
+                    <Button size={'icon-lg'} variant={'default'} className={'relative flex shrink-0 overflow-hidden size-10 rounded-full ring-background ring-2 hover:opacity-100 opacity-100 bg-muted hover:bg-muted text-foreground'}>
                         <PlusIcon className="size-4"/>
                         <span className="sr-only">Add</span>
                     </Button>
@@ -1050,7 +1050,7 @@ import { AvatarPro } from '@c4/reactui'
 
 export const AvatarGroupOutline: Story = {
     render: () => (
-        <div className="bg-red-600 flex items-center rounded-full border p-1 shadow-sm">
+        <div className="bg-background flex items-center rounded-full border p-1 shadow-sm">
             {/* avatar stack */}
             <div className="flex -space-x-2">
                 {avatars.map((avatar, index) => (
