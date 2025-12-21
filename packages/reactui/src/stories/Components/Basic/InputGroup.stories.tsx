@@ -9,6 +9,10 @@ import {
   InputGroupTextarea,
 } from "../../../components/ui/input-group";
 import {
+  ButtonGroup,
+  ButtonGroupText,
+} from "../../../components/ui/button-group";
+import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
@@ -26,9 +30,13 @@ import {
   CheckIcon,
   InfoIcon,
   StarIcon,
+  ChevronDown,
+  Link2Icon,
+  CopyIcon,
 } from "@c4/shad-icons";
 import { Separator } from "../../../components/ui/separator";
 import { Label } from "../../../components/ui/label";
+import { Spinner } from "../../../components/ui/spinner";
 import {
   Popover,
   PopoverContent,
@@ -322,7 +330,6 @@ export const Text: Story = {
           <InputGroupText>$</InputGroupText>
         </InputGroupAddon>
         <InputGroupInput
-          type="number"
           placeholder="0.00"
           step="0.01"
           aria-label="Price in USD"
@@ -435,32 +442,33 @@ function ButtonExample() {
   return (
     <div className="grid w-full max-w-sm gap-6">
       <InputGroup>
-        <InputGroupInput placeholder="https://x.com/shadcn" readOnly />
+        <InputGroupInput placeholder="https://i2cinc.com/shadcn" readOnly />
         <InputGroupAddon align="inline-end">
           <InputGroupButton
             aria-label="Copy"
             title="Copy"
             size="icon-xs"
+            className="rounded-md"
             onClick={() => {
-              copyToClipboard("https://x.com/shadcn");
+              copyToClipboard("https://i2cinc.com/shadcn");
             }}
           >
-            {isCopied ? <CheckIcon /> : <span>📋</span>}
+            {isCopied ? <CheckIcon className="h-3 w-3" /> : <CopyIcon className="h-3 w-3" />}
           </InputGroupButton>
         </InputGroupAddon>
       </InputGroup>
-      <InputGroup className="[--radius:9999px]">
+      <InputGroup  className="rounded-full">
         <Popover>
           <PopoverTrigger asChild>
             <InputGroupAddon>
-              <InputGroupButton variant="secondary" size="icon-xs">
+              <InputGroupButton variant="secondary" className="rounded-full" size="icon-xs">
                 <InfoIcon />
               </InputGroupButton>
             </InputGroupAddon>
           </PopoverTrigger>
           <PopoverContent
             align="start"
-            className="flex flex-col gap-1 rounded-xl text-sm"
+            className="flex flex-col gap-1 rounded-md text-sm"
           >
             <p className="font-medium">Your connection is not secure.</p>
             <p>You should not enter any sensitive information on this site.</p>
@@ -474,10 +482,11 @@ function ButtonExample() {
           <InputGroupButton
             onClick={() => setIsFavorite(!isFavorite)}
             size="icon-xs"
+            className="rounded-full"
           >
             <StarIcon
               data-favorite={isFavorite}
-              className="data-[favorite=true]:fill-blue-600 data-[favorite=true]:stroke-blue-600"
+              className="data-[favorite=true]:fill-blue-600 data-[favorite=true]:stroke-blue-600 !rounded-full hover:bg-accent-alt"
             />
           </InputGroupButton>
         </InputGroupAddon>
@@ -485,7 +494,7 @@ function ButtonExample() {
       <InputGroup>
         <InputGroupInput placeholder="Type to search..." />
         <InputGroupAddon align="inline-end">
-          <InputGroupButton variant="secondary">Search</InputGroupButton>
+          <InputGroupButton  className="rounded-md" variant="secondary">Search</InputGroupButton>
         </InputGroupAddon>
       </InputGroup>
     </div>
@@ -521,13 +530,13 @@ export function InputGroupButtonExample() {
   return (
     <div className="grid w-full max-w-sm gap-6">
       <InputGroup>
-        <InputGroupInput placeholder="https://x.com/shadcn" readOnly />
+        <InputGroupInput placeholder="https://i2cinc.com/shadcn" readOnly />
         <InputGroupAddon align="inline-end">
           <InputGroupButton
             aria-label="Copy"
             title="Copy"
             size="icon-xs"
-            onClick={() => copyToClipboard("https://x.com/shadcn")}
+            onClick={() => copyToClipboard("https://i2cinc.com/shadcn")}
           >
             {isCopied ? <CheckIcon className="h-4 w-4" /> : "📋"}
           </InputGroupButton>
@@ -598,6 +607,7 @@ export const TooltipExample: Story = {
                 variant="ghost"
                 aria-label="Password requirements"
                 size="icon-xs"
+                 className="rounded-md"
               >
                 <InfoIcon className="h-4 w-4" strokeWidth={2} />
               </InputGroupButton>
@@ -622,6 +632,7 @@ export const TooltipExample: Story = {
                 variant="ghost"
                 aria-label="Email help information"
                 size="icon-xs"
+                className="rounded-md"
               >
                 <span className="text-xs">?</span>
               </InputGroupButton>
@@ -645,6 +656,7 @@ export const TooltipExample: Story = {
                 variant="ghost"
                 aria-label="API key help"
                 size="icon-xs"
+                className="rounded-md"
               >
                 <span className="text-xs">?</span>
               </InputGroupButton>
@@ -723,7 +735,7 @@ export const TextareaExample: Story = {
             variant="default"
             aria-label="Run code"
           >
-            Run <span className="ml-1">↓</span>
+            Run
           </InputGroupButton>
         </InputGroupAddon>
         <InputGroupAddon align="block-start" className="border-b">
@@ -733,19 +745,20 @@ export const TextareaExample: Story = {
             script.js
           </InputGroupText>
           <InputGroupButton
-            className="ml-auto"
+            className="ml-auto rounded-md"
             size="icon-xs"
             aria-label="Refresh"
             variant="ghost"
-          >
+            >
             <span>↻</span>
           </InputGroupButton>
           <InputGroupButton
+            className="rounded-md"
             variant="ghost"
             size="icon-xs"
             aria-label="Copy code"
           >
-            <span>📋</span>
+            <CopyIcon className="h-3 w-3" />
           </InputGroupButton>
         </InputGroupAddon>
       </InputGroup>
@@ -812,9 +825,7 @@ export const LoadingSpinner: Story = {
           aria-label="Searching indicator"
         />
         <InputGroupAddon align="inline-end">
-          <div className="animate-spin text-sm" aria-label="Loading">
-            ⊙
-          </div>
+          <Spinner/>
         </InputGroupAddon>
       </InputGroup>
       <InputGroup data-disabled>
@@ -824,9 +835,7 @@ export const LoadingSpinner: Story = {
           aria-label="Processing indicator"
         />
         <InputGroupAddon>
-          <div className="animate-spin text-sm" aria-label="Loading">
-            ⊙
-          </div>
+          <Spinner/>
         </InputGroupAddon>
       </InputGroup>
       <InputGroup data-disabled>
@@ -837,9 +846,7 @@ export const LoadingSpinner: Story = {
         />
         <InputGroupAddon align="inline-end">
           <InputGroupText className="text-xs">Saving...</InputGroupText>
-          <div className="animate-spin text-sm" aria-label="Loading">
-            ⊙
-          </div>
+          <Spinner/>
         </InputGroupAddon>
       </InputGroup>
       <InputGroup data-disabled>
@@ -849,9 +856,7 @@ export const LoadingSpinner: Story = {
           aria-label="Refreshing indicator"
         />
         <InputGroupAddon>
-          <div className="animate-spin text-sm" aria-label="Loading">
-            ⊙
-          </div>
+          <Spinner/>
         </InputGroupAddon>
         <InputGroupAddon align="inline-end">
           <InputGroupText className="text-muted-foreground text-xs">
@@ -1035,6 +1040,7 @@ export const DropdownExample: Story = {
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <InputGroupButton
+              className="rounded-md"
                 variant="ghost"
                 aria-label="File options menu"
                 size="icon-xs"
@@ -1063,7 +1069,7 @@ export const DropdownExample: Story = {
                 className="!pr-1.5 text-xs"
                 aria-label="Search filter dropdown"
               >
-                Search In... <span className="text-xs">▼</span>
+                Search In... <span className="text-xs"><ChevronDown/></span>
               </InputGroupButton>
             </DropdownMenuTrigger>
             <DropdownMenuContent
@@ -1196,6 +1202,62 @@ export function InputGroupCustom() {
           </InputGroupButton>
         </InputGroupAddon>
       </InputGroup>
+    </div>
+  );
+}`,
+      },
+    },
+  },
+};
+
+// ============================================================================
+// 11. BUTTON GROUP EXAMPLE
+// ============================================================================
+
+export const ButtonGroupExample: Story = {
+  render: () => (
+    <div className="grid w-full max-w-sm gap-6">
+      <ButtonGroup>
+        <ButtonGroupText asChild className="bg-accent-alt !border-[var(--input)]">
+          <Label htmlFor="url">https://</Label>
+        </ButtonGroupText>
+        <InputGroup>
+          <InputGroupInput id="url" placeholder="example" />
+          <InputGroupAddon align="inline-end">
+            <Link2Icon className="h-4 w-4" strokeWidth={2} />
+          </InputGroupAddon>
+        </InputGroup>
+        <ButtonGroupText className="bg-accent-alt !border-[var(--input)]">.com</ButtonGroupText>
+      </ButtonGroup>
+    </div>
+  ),
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "Input group integrated with button group for creating connected input controls. Useful for URL builders, domain inputs, and similar grouped inputs.",
+      },
+      source: {
+        code: `import { ButtonGroup, ButtonGroupText } from "@c4/reactui";
+import { InputGroup, InputGroupAddon, InputGroupInput } from "@c4/reactui";
+import { Link2Icon } from "@c4/shad-icons";
+import { Label } from "@c4/reactui";
+
+export function InputGroupButtonGroup() {
+  return (
+    <div className="grid w-full max-w-sm gap-6">
+      <ButtonGroup>
+        <ButtonGroupText asChild>
+          <Label htmlFor="url">https://</Label>
+        </ButtonGroupText>
+        <InputGroup>
+          <InputGroupInput id="url" placeholder="example" />
+          <InputGroupAddon align="inline-end">
+            <Link2Icon className="h-4 w-4" strokeWidth={2} />
+          </InputGroupAddon>
+        </InputGroup>
+        <ButtonGroupText>.com</ButtonGroupText>
+      </ButtonGroup>
     </div>
   );
 }`,
