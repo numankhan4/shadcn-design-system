@@ -223,19 +223,19 @@ const NavigationMenuDefaultComponent = ({ viewport = false }) => (
             <li>
               <NavigationMenuLink asChild>
                 <a href="/backlog" className="hover:bg-accent-alt focus:bg-accent-alt text-sm font-normal leading-none text-popover-foreground hover:text-popover-foreground flex flex-row items-center gap-2">
-                  <CircleHelpIcon className="text-foreground" />
+                  <CircleHelpIcon className="text-popover-foreground" />
                   Backlog
                 </a>
               </NavigationMenuLink>
               <NavigationMenuLink asChild>
                 <a href="/todo" className="hover:bg-accent-alt focus:bg-accent-alt text-sm font-normal leading-none text-popover-foreground hover:text-popover-foreground flex flex-row items-center gap-2">
-                  <CircleIcon className="text-foreground" />
+                  <CircleIcon className="text-popover-foreground" />
                   To Do
                 </a>
               </NavigationMenuLink>
               <NavigationMenuLink asChild>
                 <a href="/done" className="hover:bg-accent-alt focus:bg-accent-alt text-sm font-normal leading-none text-popover-foreground hover:text-popover-foreground flex flex-row items-center gap-2">
-                  <CircleCheckIcon className="text-foreground" />
+                  <CircleCheckIcon className="text-popover-foreground" />
                   Done
                 </a>
               </NavigationMenuLink>
