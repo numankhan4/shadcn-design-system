@@ -40,7 +40,7 @@ const meta: Meta<typeof NavigationMenu> = {
   },
   decorators: [
     (Story) => (
-      <div style={{ padding: '2rem', maxWidth: '1200px', width: '100%', minHeight: '500px' }}>
+      <div style={{ maxWidth: '1200px', width: '100%', minHeight: '500px' }}>
         <Story />
       </div>
     ),
@@ -112,8 +112,22 @@ const ListItem = React.forwardRef<
 ListItem.displayName = "ListItem";
 
 // Default Navigation Menu Component
-const NavigationMenuDefaultComponent = ({ viewport = false }) => (
-  <NavigationMenu viewport={viewport}>
+const NavigationMenuDefaultComponent = ({ viewport = false }) => {
+  const [isMobile, setIsMobile] = React.useState(false);
+
+  React.useEffect(() => {
+    // Check if mobile on mount and on resize
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 768); // md breakpoint
+    };
+    
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
+
+  return (
+  <NavigationMenu viewport={isMobile}>
     <NavigationMenuList className="flex-wrap">
       <NavigationMenuItem>
         <NavigationMenuTrigger className="!text-foreground hover:!text-foreground focus:!text-foreground data-[state=open]:!text-foreground [&_svg]:!h-4 [&_svg]:!w-4 [&_svg]:!ml-2 [&_svg]:!foreground">Home</NavigationMenuTrigger>
@@ -245,7 +259,8 @@ const NavigationMenuDefaultComponent = ({ viewport = false }) => (
       </NavigationMenuItem>
     </NavigationMenuList>
   </NavigationMenu>
-);
+  );
+};
 
 /**
  * Complete navigation menu with multiple navigation items, nested menus, and responsive design.
