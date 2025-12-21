@@ -116,7 +116,7 @@ const NavigationMenuDefaultComponent = ({ viewport = false }) => (
   <NavigationMenu viewport={viewport}>
     <NavigationMenuList className="flex-wrap">
       <NavigationMenuItem>
-        <NavigationMenuTrigger className="!text-foreground hover:!bg-accent-alt hover:!text-foreground focus:!bg-accent-alt focus:!text-foreground data-[state=open]:!bg-accent-alt data-[state=open]:!text-foreground data-[state=open]:hover:!bg-accent-alt data-[state=open]:focus:!bg-accent-alt [&_svg]:!ml-2 [&_svg]:!text-foreground">Home</NavigationMenuTrigger>
+        <NavigationMenuTrigger className="!text-foreground hover:!bg-accent-alt hover:!text-foreground focus:!bg-accent-alt focus:!text-foreground data-[state=open]:!bg-accent-alt data-[state=open]:!text-foreground data-[state=open]:hover:!bg-accent-alt data-[state=open]:focus:!bg-accent-alt [&_svg]:!h-4 [&_svg]:!w-4 [&_svg]:!ml-2 [&_svg]:!foreground">Home</NavigationMenuTrigger>
         <NavigationMenuContent className='pr-2'>
           <ul className="grid gap-2 md:w-[400px] lg:w-[500px] lg:grid-cols-[.75fr_1fr]">
             <li className="row-span-3">
@@ -125,9 +125,7 @@ const NavigationMenuDefaultComponent = ({ viewport = false }) => (
                   className="bg-accent-alt flex h-full w-full flex-col justify-end rounded-md p-4 no-underline outline-hidden transition-all duration-200 select-none hover:bg-accent-alt focus:bg-accent-alt focus:shadow-md md:p-6"
                   href="/"
                 >
-                  <div className="mb-2 text-lg font-medium sm:mt-4">
-                    shadcn/ui
-                  </div>
+                  <img src="i2c-logo.svg" alt="i2c Logo" className="mb-2 h-6 w-[30px] " />
                   <p className="text-muted-foreground text-sm leading-tight font-normal">
                     Beautifully designed components built with Tailwind CSS.
                   </p>
@@ -147,7 +145,7 @@ const NavigationMenuDefaultComponent = ({ viewport = false }) => (
         </NavigationMenuContent>
       </NavigationMenuItem>
       <NavigationMenuItem>
-        <NavigationMenuTrigger className='!text-foreground hover:!bg-accent-alt hover:!text-foreground focus:!bg-accent-alt focus:!text-foreground data-[state=open]:!bg-accent-alt data-[state=open]:!text-foreground data-[state=open]:hover:!bg-accent-alt data-[state=open]:focus:!bg-accent-alt [&_svg]:!ml-2 [&_svg]:!text-foreground'>Components</NavigationMenuTrigger>
+        <NavigationMenuTrigger className='!text-foreground hover:!bg-accent-alt hover:!text-foreground focus:!bg-accent-alt focus:!text-foreground data-[state=open]:!bg-accent-alt data-[state=open]:!text-foreground data-[state=open]:hover:!bg-accent-alt data-[state=open]:focus:!bg-accent-alt [&_svg]:!h-4 [&_svg]:!w-4 [&_svg]:!ml-2 [&_svg]:!foreground'>Components</NavigationMenuTrigger>
         <NavigationMenuContent className='pr-2'>
           <ul className="grid gap-2 sm:w-[400px] md:w-[500px] md:grid-cols-2 lg:w-[600px]">
             {components.map((component) => (
@@ -164,11 +162,11 @@ const NavigationMenuDefaultComponent = ({ viewport = false }) => (
       </NavigationMenuItem>
       <NavigationMenuItem>
         <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
-          <a className='!text-foreground hover:!bg-accent-alt hover:!text-foreground focus:!bg-accent-alt focus:!text-foreground data-[state=open]:!bg-accent-alt data-[state=open]:!text-foreground data-[state=open]:hover:!bg-accent-alt data-[state=open]:focus:!bg-accent-alt [&_svg]:!ml-2 [&_svg]:!text-foreground'   href="/docs">Docs</a>
+          <a className='!text-foreground hover:!bg-accent-alt hover:!text-foreground focus:!bg-accent-alt focus:!text-foreground data-[state=open]:!bg-accent-alt data-[state=open]:!text-foreground data-[state=open]:hover:!bg-accent-alt data-[state=open]:focus:!bg-accent-alt [&_svg]:!h-4 [&_svg]:!w-4 [&_svg]:!ml-2 [&_svg]:!foreground'   href="/docs">Docs</a>
         </NavigationMenuLink>
       </NavigationMenuItem>
       <NavigationMenuItem className="hidden md:block">
-        <NavigationMenuTrigger className='!text-foreground hover:!bg-accent-alt hover:!text-foreground focus:!bg-accent-alt focus:!text-foreground data-[state=open]:!bg-accent-alt data-[state=open]:!text-foreground data-[state=open]:hover:!bg-accent-alt data-[state=open]:focus:!bg-accent-alt [&_svg]:!ml-2 [&_svg]:!text-foreground'>List</NavigationMenuTrigger>
+        <NavigationMenuTrigger className='!text-foreground hover:!bg-accent-alt hover:!text-foreground focus:!bg-accent-alt focus:!text-foreground data-[state=open]:!bg-accent-alt data-[state=open]:!text-foreground data-[state=open]:hover:!bg-accent-alt data-[state=open]:focus:!bg-accent-alt [&_svg]:!h-4 [&_svg]:!w-4 [&_svg]:!ml-2 [&_svg]:!foreground'>List</NavigationMenuTrigger>
         <NavigationMenuContent className='pr-2'>
           <ul className="grid w-[300px] gap-4">
             <li>
@@ -201,7 +199,7 @@ const NavigationMenuDefaultComponent = ({ viewport = false }) => (
         </NavigationMenuContent>
       </NavigationMenuItem>
       <NavigationMenuItem className="hidden md:block">
-        <NavigationMenuTrigger className='!text-foreground hover:!bg-accent-alt hover:!text-foreground focus:!bg-accent-alt focus:!text-foreground data-[state=open]:!bg-accent-alt data-[state=open]:!text-foreground data-[state=open]:hover:!bg-accent-alt data-[state=open]:focus:!bg-accent-alt [&_svg]:!ml-2 [&_svg]:!text-foreground'>Simple</NavigationMenuTrigger>
+        <NavigationMenuTrigger className='!text-foreground hover:!bg-accent-alt hover:!text-foreground focus:!bg-accent-alt focus:!text-foreground data-[state=open]:!bg-accent-alt data-[state=open]:!text-foreground data-[state=open]:hover:!bg-accent-alt data-[state=open]:focus:!bg-accent-alt [&_svg]:!h-4 [&_svg]:!w-4 [&_svg]:!ml-2 [&_svg]:!foreground'>Simple</NavigationMenuTrigger>
         <NavigationMenuContent className='pr-2'>
           <ul className="grid w-[200px] gap-4">
             <li>
@@ -219,7 +217,7 @@ const NavigationMenuDefaultComponent = ({ viewport = false }) => (
         </NavigationMenuContent>
       </NavigationMenuItem>
       <NavigationMenuItem className="hidden md:block">
-        <NavigationMenuTrigger className='!text-foreground hover:!bg-accent-alt hover:!text-foreground focus:!bg-accent-alt focus:!text-foreground data-[state=open]:!bg-accent-alt data-[state=open]:!text-foreground data-[state=open]:hover:!bg-accent-alt data-[state=open]:focus:!bg-accent-alt [&_svg]:!ml-2 [&_svg]:!text-foreground'>With Icon</NavigationMenuTrigger>
+        <NavigationMenuTrigger className='!text-foreground hover:!bg-accent-alt hover:!text-foreground focus:!bg-accent-alt focus:!text-foreground data-[state=open]:!bg-accent-alt data-[state=open]:!text-foreground data-[state=open]:hover:!bg-accent-alt data-[state=open]:focus:!bg-accent-alt [&_svg]:!h-4 [&_svg]:!w-4 [&_svg]:!ml-2 [&_svg]:!foreground'>With Icon</NavigationMenuTrigger>
         <NavigationMenuContent className='pr-2'>
           <ul className="grid w-[200px] gap-4">
             <li>
