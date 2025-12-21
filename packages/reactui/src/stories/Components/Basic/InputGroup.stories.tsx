@@ -514,7 +514,7 @@ export const Button: Story = {
 
 import * as React from "react";
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@c4/reactui";
-import { CheckIcon, InfoIcon, StarIcon } from "@c4/shad-icons";
+import { CheckIcon, InfoIcon, StarIcon, CopyIcon } from "@c4/shad-icons";
 import { Popover, PopoverContent, PopoverTrigger } from "@c4/reactui";
 
 export function InputGroupButtonExample() {
@@ -530,25 +530,26 @@ export function InputGroupButtonExample() {
   return (
     <div className="grid w-full max-w-sm gap-6">
       <InputGroup>
-        <InputGroupInput placeholder="https://i2cinc.com/shadcn" readOnly />
+        <InputGroupInput placeholder="https://x.com/shadcn" readOnly />
         <InputGroupAddon align="inline-end">
           <InputGroupButton
             aria-label="Copy"
             title="Copy"
             size="icon-xs"
-            onClick={() => copyToClipboard("https://i2cinc.com/shadcn")}
+            className="rounded-md"
+            onClick={() => copyToClipboard("https://x.com/shadcn")}
           >
-            {isCopied ? <CheckIcon className="h-4 w-4" /> : "📋"}
+            {isCopied ? <CheckIcon className="h-3 w-3" /> : <CopyIcon className="h-3 w-3" />}
           </InputGroupButton>
         </InputGroupAddon>
       </InputGroup>
       
-      <InputGroup className="[--radius:9999px]">
+      <InputGroup className="rounded-full">
         <Popover>
           <PopoverTrigger asChild>
             <InputGroupAddon>
               <InputGroupButton variant="secondary" size="icon-xs">
-                <InfoIcon className="h-4 w-4" strokeWidth={2} />
+                <InfoIcon className="rounded-md hover:bg-accent-alt" />
               </InputGroupButton>
             </InputGroupAddon>
           </PopoverTrigger>
@@ -564,7 +565,7 @@ export function InputGroupButtonExample() {
         <InputGroupAddon align="inline-end">
           <InputGroupButton onClick={() => setIsFavorite(!isFavorite)} size="icon-xs">
             <StarIcon
-              className="h-4 w-4 data-[favorite=true]:fill-blue-600 data-[favorite=true]:stroke-blue-600"
+              className="h-4 w-4 data-[favorite=true]:fill-blue-600 data-[favorite=true]:stroke-blue-600 rounded-md hover:bg-accent-alt"
               data-favorite={isFavorite}
               strokeWidth={2}
             />
@@ -575,7 +576,7 @@ export function InputGroupButtonExample() {
       <InputGroup>
         <InputGroupInput placeholder="Type to search..." />
         <InputGroupAddon align="inline-end">
-          <InputGroupButton variant="secondary">Search</InputGroupButton>
+          <InputGroupButton className="rounded-md" variant="secondary">Search</InputGroupButton>
         </InputGroupAddon>
       </InputGroup>
     </div>
@@ -1247,7 +1248,7 @@ export function InputGroupButtonGroup() {
   return (
     <div className="grid w-full max-w-sm gap-6">
       <ButtonGroup>
-        <ButtonGroupText asChild>
+        <ButtonGroupText asChild className="bg-accent-alt !border-[var(--input)]">
           <Label htmlFor="url">https://</Label>
         </ButtonGroupText>
         <InputGroup>
@@ -1256,7 +1257,7 @@ export function InputGroupButtonGroup() {
             <Link2Icon className="h-4 w-4" strokeWidth={2} />
           </InputGroupAddon>
         </InputGroup>
-        <ButtonGroupText>.com</ButtonGroupText>
+        <ButtonGroupText className="bg-accent-alt !border-[var(--input)]">.com</ButtonGroupText>
       </ButtonGroup>
     </div>
   );
