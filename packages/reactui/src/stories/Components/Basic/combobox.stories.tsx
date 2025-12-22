@@ -90,7 +90,7 @@ const BasicCombobox = ({
                     variant="outline"
                     role="combobox"
                     aria-expanded={open}
-                    className={cn(width, 'justify-between hover:bg-accent-alt')}
+                    className={cn(width, 'justify-between bg-popover!')}
                 >
                     {value ? items.find((item) => item.value === value)?.label : placeholder}
                     <ChevronsUpDownIcon className="ml-2 size-4 shrink-0 opacity-50"/>
@@ -145,7 +145,7 @@ const PopoverCombobox = ({
             <p className="text-sm text-muted-foreground whitespace-nowrap">Status</p>
             <Popover open={open} onOpenChange={setOpen}>
                 <PopoverTrigger asChild>
-                    <Button variant="outline" className="w-full sm:w-[150px] justify-start hover:bg-accent-alt">
+                    <Button variant="outline" className="w-full sm:w-[150px] justify-start bg-popover!">
                         {selectedStatus ? <>{selectedStatus.label}</> : <>{placeholder}</>}
                     </Button>
                 </PopoverTrigger>
@@ -203,7 +203,7 @@ const DropdownCombobox = ({
             </p>
             <DropdownMenu open={open} onOpenChange={setOpen}>
                 <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" size="sm" className="self-end sm:self-auto hover:bg-accent-alt">
+                    <Button variant="ghost" size="sm" className="self-end sm:self-auto bg-popover!">
                         <MoreHorizontalIcon className="size-4"/>
                     </Button>
                 </DropdownMenuTrigger>
@@ -264,7 +264,7 @@ const ResponsiveCombobox = ({
         return (
             <Popover open={open} onOpenChange={setOpen}>
                 <PopoverTrigger asChild>
-                    <Button variant="outline" className="w-full sm:w-[150px] justify-start hover:bg-accent-alt">
+                    <Button variant="outline" className="w-full sm:w-[150px] justify-start bg-popover!">
                         {selectedStatus ? <>{selectedStatus.label}</> : <>{placeholder}</>}
                     </Button>
                 </PopoverTrigger>
@@ -278,7 +278,7 @@ const ResponsiveCombobox = ({
     return (
         <Drawer open={open} onOpenChange={setOpen}>
             <DrawerTrigger asChild>
-                <Button variant="outline" className="w-full sm:w-[150px] justify-start hover:bg-accent-alt">
+                <Button variant="outline" className="w-full sm:w-[150px] justify-start bg-popover!">
                     {selectedStatus ? <>{selectedStatus.label}</> : <>{placeholder}</>}
                 </Button>
             </DrawerTrigger>

@@ -6,7 +6,7 @@ export default create({
   // Brand
   brandTitle: 'C4 Design',
   brandUrl: '#',
-  brandImage: './i2c-logo.svg', // Logo with text
+  brandImage: './c4-logo.svg', // Logo with text
   brandTarget: '_self',
 
   // Colors - Primary Blues 
@@ -20,7 +20,7 @@ export default create({
   appBorderRadius: 8,
 
   // Typography
-  fontBase: '"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+  fontBase: "'Inter', -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
   fontCode: '"Fira Code", "SF Mono", Consolas, monospace',
 
   // Text colors
