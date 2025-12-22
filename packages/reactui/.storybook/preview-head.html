@@ -6,7 +6,7 @@
 
 
 <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 
   /* Apply Inter to all elements */
   *,
@@ -57,21 +57,25 @@
     background-color: var(--background) !important;
     color: var(--foreground) !important;
   }
-  [data-testid="tooltip"]{
+
+  [data-testid="tooltip"] {
     background-color: var(--background) !important;
-    box-shadow:var(--shadow-default-sm) !important;
+    box-shadow: var(--shadow-default-sm) !important;
   }
-  
+
   .sb-bar[data-test-id="sb-preview-toolbar"] {
     background-color: var(--background) !important;
   }
-     [data-testid="tooltip"] button span{
+
+  [data-testid="tooltip"] button span {
     color: var(--foreground) !important;
   }
-       [data-testid="tooltip"] a span{
+
+  [data-testid="tooltip"] a span {
     color: var(--foreground) !important;
   }
-      [data-theme="dark"] [data-testid="tooltip"] button span code{
+
+  [data-theme="dark"] [data-testid="tooltip"] button span code {
     background-color: var(--background) !important;
   }
 
@@ -246,69 +250,99 @@
 
 
 
+<!-- Require shim (Storybook compatibility) -->
 <script>
   if (typeof window !== 'undefined' && !window.require) {
-    window.require = function (m) { console.warn('require:', m); return {}; };
+    window.require = function () {
+      return {};
+    };
   }
 </script>
+
+<!-- Global shim -->
 <script>
-  if (typeof window !== 'undefined' && !window.global) window.global = window;
+  if (typeof window !== 'undefined' && !window.global) {
+    window.global = window;
+  }
 </script>
 
+<!-- Preview Theme Controller -->
 <script>
-  window.pvTheme = function (t, s) {
-    document.documentElement.setAttribute('data-theme', t);
-    if (s) document.documentElement.style.fontSize = s + 'px';
-  };
-</script>
-<script>
-  window.pvTheme.toggle = function (t) {
-    var isDark = t === 'dark' || t === 'highContrastDark';
-    document.documentElement.classList.toggle('dark', isDark);
-  };
-</script>
-<script>
-  window.pvTheme.notify = function (t, s) {
-    try { window.parent.postMessage({ type: 'STORYBOOK_THEME_CHANGE', theme: t, textSize: s || '16' }, '*'); }
-    catch (e) { }
-  };
-</script>
-<script>
-  var origPvTheme = window.pvTheme;
-  window.pvTheme = function (t, s) { origPvTheme(t, s); window.pvTheme.toggle(t); window.pvTheme.notify(t, s); };
-</script>
-<script>
-  (function () {
-    var c = window.__STORYBOOK_ADDONS_CHANNEL__; if (!c) return;
-    c.on('globalsUpdated', function (d) { if (d.globals && d.globals.theme) window.pvTheme(d.globals.theme, d.globals.textSize); });
+  (function previewThemeController() {
+    function isDark(theme) {
+      return theme === 'dark' || theme === 'highContrastDark';
+    }
+
+    function applyTheme(theme, size) {
+      document.documentElement.setAttribute('data-theme', theme);
+
+      if (size) {
+        document.documentElement.style.fontSize = size + 'px';
+      }
+
+      document.documentElement.classList.toggle('dark', isDark(theme));
+
+      try {
+        window.parent.postMessage(
+          {
+            type: 'STORYBOOK_THEME_CHANGE',
+            theme: theme,
+            textSize: size || '16'
+          },
+          '*'
+        );
+      } catch (e) {
+        /* ignore cross-origin errors */
+      }
+    }
+
+    // Expose single API
+    window.pvTheme = applyTheme;
+
+    // Listen for manager → preview messages
+    window.addEventListener('message', function (event) {
+      if (
+        event.data &&
+        event.data.type === 'STORYBOOK_THEME_APPLY'
+      ) {
+        applyTheme(event.data.theme, event.data.textSize);
+      }
+    });
+
+    // Listen for Storybook globals
+    var channel = window.__STORYBOOK_ADDONS_CHANNEL__;
+    if (!channel) {
+      return;
+    }
+
+    channel.on('globalsUpdated', function (data) {
+      if (!data.globals || !data.globals.theme) {
+        return;
+      }
+
+      applyTheme(data.globals.theme, data.globals.textSize);
+    });
+
+    channel.emit('getGlobals');
   })();
 </script>
+
+<!-- Hide TOC on Welcome page -->
 <script>
-  (function () {
-    var c = window.__STORYBOOK_ADDONS_CHANNEL__; if (c) c.emit('getGlobals');
-  })();
-</script>
-<script>
-  window.addEventListener('message', function (e) {
-    if (e.data && e.data.type === 'STORYBOOK_THEME_APPLY') window.pvTheme(e.data.theme, e.data.textSize);
-  });
-</script>
-<script>
-  // Hide TOC on Welcome page
   function hideTocOnWelcomePage() {
-    const currentPath = window.location.href;
-    const isWelcomePage = currentPath.toLowerCase().includes('introduction-welcome');
-    
-    // Target the exact TOC containers by class
-    const selectors = [
+    var currentPath = window.location.href;
+    var isWelcomePage =
+      currentPath.toLowerCase().indexOf('introduction-welcome') !== -1;
+
+    var selectors = [
       '.css-1wizkyk',
-      '.css-q7khkg', 
+      '.css-q7khkg',
       '.toc-wrapper',
       'p.css-ghy3je'
     ];
-    
-    selectors.forEach(selector => {
-      document.querySelectorAll(selector).forEach(el => {
+
+    selectors.forEach(function (selector) {
+      document.querySelectorAll(selector).forEach(function (el) {
         if (isWelcomePage) {
           el.style.setProperty('display', 'none', 'important');
         } else {
@@ -318,20 +352,20 @@
     });
   }
 
-  // Run when DOM is ready
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', hideTocOnWelcomePage);
   } else {
     hideTocOnWelcomePage();
   }
-  
-  // Watch for dynamic content changes
-  const tocObserver = new MutationObserver(() => {
+
+  var tocObserver = new MutationObserver(function () {
     setTimeout(hideTocOnWelcomePage, 50);
   });
-  
-  tocObserver.observe(document.documentElement, { childList: true, subtree: true });
-  
-  // Periodic fallback check
+
+  tocObserver.observe(document.documentElement, {
+    childList: true,
+    subtree: true
+  });
+
   setInterval(hideTocOnWelcomePage, 300);
 </script>
