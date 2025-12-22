@@ -5,7 +5,7 @@ import { Field, FieldLabel, FieldDescription, FieldError } from './../../../../c
 import { Button } from './../../../../components/ui/Button';
 
 const meta: Meta<typeof PasswordPro> = {
-  title: 'Variants/Password Pro',
+  title: 'Components/Variants/Password Pro',
   component: PasswordPro,
   parameters: {
     layout: 'centered',

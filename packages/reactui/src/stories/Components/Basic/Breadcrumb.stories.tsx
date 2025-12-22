@@ -392,7 +392,7 @@ export const Default: Story = {
         </BreadcrumbItem>
         <BreadcrumbSeparator />
         <BreadcrumbItem>
-          <BreadcrumbPage className="text-primary">Breadcrumb</BreadcrumbPage>
+          <BreadcrumbPage className="text-primary-alt">Breadcrumb</BreadcrumbPage>
         </BreadcrumbItem>
       </BreadcrumbList>
     </Breadcrumb>
@@ -461,7 +461,7 @@ export const CustomSeparator: Story = {
               </svg>
             </BreadcrumbSeparator>
             <BreadcrumbItem>
-              <BreadcrumbPage className="text-primary">Breadcrumb</BreadcrumbPage>
+              <BreadcrumbPage className="text-primary-alt">Breadcrumb</BreadcrumbPage>
             </BreadcrumbItem>
           </BreadcrumbList>
         </Breadcrumb>
@@ -484,7 +484,7 @@ export const CustomSeparator: Story = {
               <span className="text-muted-foreground">•</span>
             </BreadcrumbSeparator>
             <BreadcrumbItem>
-              <BreadcrumbPage className="text-primary">Breadcrumb</BreadcrumbPage>
+              <BreadcrumbPage className="text-primary-alt">Breadcrumb</BreadcrumbPage>
             </BreadcrumbItem>
           </BreadcrumbList>
         </Breadcrumb>
@@ -511,7 +511,7 @@ export const CustomSeparator: Story = {
               </svg>
             </BreadcrumbSeparator>
             <BreadcrumbItem>
-              <BreadcrumbPage className="text-primary">Breadcrumb</BreadcrumbPage>
+              <BreadcrumbPage className="text-primary-alt">Breadcrumb</BreadcrumbPage>
             </BreadcrumbItem>
           </BreadcrumbList>
         </Breadcrumb>
@@ -730,7 +730,7 @@ export const CollapsedEllipsis: Story = {
         </BreadcrumbItem>
         <BreadcrumbSeparator />
         <BreadcrumbItem>
-          <BreadcrumbPage className="text-primary">Breadcrumb</BreadcrumbPage>
+          <BreadcrumbPage className="text-primary-alt">Breadcrumb</BreadcrumbPage>
         </BreadcrumbItem>
       </BreadcrumbList>
     </Breadcrumb>
@@ -800,7 +800,7 @@ export const Sizes: Story = {
             </BreadcrumbItem>
             <BreadcrumbSeparator />
             <BreadcrumbItem>
-              <BreadcrumbPage className="text-primary">Breadcrumb</BreadcrumbPage>
+              <BreadcrumbPage className="text-primary-alt">Breadcrumb</BreadcrumbPage>
             </BreadcrumbItem>
           </BreadcrumbList>
         </Breadcrumb>
@@ -819,7 +819,7 @@ export const Sizes: Story = {
             </BreadcrumbItem>
             <BreadcrumbSeparator />
             <BreadcrumbItem>
-              <BreadcrumbPage className="text-primary">Breadcrumb</BreadcrumbPage>
+              <BreadcrumbPage className="text-primary-alt">Breadcrumb</BreadcrumbPage>
             </BreadcrumbItem>
           </BreadcrumbList>
         </Breadcrumb>
@@ -838,7 +838,7 @@ export const Sizes: Story = {
             </BreadcrumbItem>
             <BreadcrumbSeparator />
             <BreadcrumbItem>
-              <BreadcrumbPage className="text-primary">Breadcrumb</BreadcrumbPage>
+              <BreadcrumbPage className="text-primary-alt">Breadcrumb</BreadcrumbPage>
             </BreadcrumbItem>
           </BreadcrumbList>
         </Breadcrumb>
@@ -954,7 +954,7 @@ export const LongPath: Story = {
             </BreadcrumbItem>
             <BreadcrumbSeparator />
             <BreadcrumbItem>
-              <BreadcrumbPage className="text-primary">High Performance Gaming Laptop</BreadcrumbPage>
+              <BreadcrumbPage className="text-primary-alt">High Performance Gaming Laptop</BreadcrumbPage>
             </BreadcrumbItem>
           </BreadcrumbList>
         </Breadcrumb>
@@ -981,7 +981,7 @@ export const LongPath: Story = {
             </BreadcrumbItem>
             <BreadcrumbSeparator />
             <BreadcrumbItem>
-              <BreadcrumbPage className="text-primary">High Performance Gaming Laptop</BreadcrumbPage>
+              <BreadcrumbPage className="text-primary-alt">High Performance Gaming Laptop</BreadcrumbPage>
             </BreadcrumbItem>
           </BreadcrumbList>
         </Breadcrumb>
@@ -1097,7 +1097,7 @@ export const Interactive: Story = {
               <React.Fragment key={index}>
                 <BreadcrumbItem>
                   {index === currentPath.length - 1 ? (
-                    <BreadcrumbPage className="text-primary">{item}</BreadcrumbPage>
+                    <BreadcrumbPage className="text-primary-alt">{item}</BreadcrumbPage>
                   ) : (
                     <BreadcrumbLink 
                       href="#" 
@@ -1215,7 +1215,7 @@ export const MobileResponsive: Story = {
             </BreadcrumbItem>
             <BreadcrumbSeparator />
             <BreadcrumbItem>
-              <BreadcrumbPage className="text-primary">Gaming Laptop</BreadcrumbPage>
+              <BreadcrumbPage className="text-primary-alt">Gaming Laptop</BreadcrumbPage>
             </BreadcrumbItem>
           </BreadcrumbList>
         </Breadcrumb>
@@ -1234,7 +1234,7 @@ export const MobileResponsive: Story = {
             </BreadcrumbItem>
             <BreadcrumbSeparator />
             <BreadcrumbItem>
-              <BreadcrumbPage className="text-primary">Gaming Laptop</BreadcrumbPage>
+              <BreadcrumbPage className="text-primary-alt">Gaming Laptop</BreadcrumbPage>
             </BreadcrumbItem>
           </BreadcrumbList>
         </Breadcrumb>
@@ -1330,8 +1330,8 @@ export const ChevronsSeparatorWithIcons: Story = {
           <ChevronsRightIcon />
         </BreadcrumbSeparator>
         <BreadcrumbItem>
-          <BreadcrumbPage className="flex items-center gap-2 text-primary">
-            <FileIcon className="inline size-4 text-primary" />
+          <BreadcrumbPage className="flex items-center gap-2 text-primary-alt">
+            <FileIcon className="inline size-4 text-primary-alt" />
             Add Document
           </BreadcrumbPage>
         </BreadcrumbItem>
