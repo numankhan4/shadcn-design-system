@@ -9,7 +9,7 @@ import {
 } from "../../../../components/variants/signature-pro"
 
 const meta: Meta<typeof SignatureRoot> = {
-  title: 'Variants/SignaturePro',
+  title: 'Components/Variants/SignaturePro',
   component: SignatureRoot,
   tags: ["autodocs"],
   parameters: {
