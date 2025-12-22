@@ -191,14 +191,14 @@ const BreakpointExample: React.FC<{ spec: BreakpointSpec }> = ({ spec }) => {
                 <span>{spec.label}</span>
                 <span className="text-xs font-normal text-gray-500">({spec.range})</span>
             </h3>
-            <p className="text-xs text-gray-600 leading-relaxed">
+            <p className="text-xs text-foreground leading-relaxed">
                 Columns: <strong>{spec.columns}</strong> · Gutter: <strong>{spec.gutterPx}px</strong> · Margin: <strong>{spec.marginPx}px</strong> · Container Width: <strong>{spec.containerWidth}</strong>
             </p>
-            <div className="text-[12px] font-mono bg-gray-50 border border-gray-200 rounded px-2 py-1 inline-block">
+            <div className="text-[12px] font-mono bg-secondary border border-gray-200 rounded px-2 py-1 inline-block">
                 {spec.tailwind}
             </div>
             {spec.breakpointNote && (
-                <p className="text-[12px] text-gray-500 italic">{spec.breakpointNote}</p>
+                <p className="text-[12px] text-foreground italic">{spec.breakpointNote}</p>
             )}
 
             {/* Grid container with brand color usage */}

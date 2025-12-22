@@ -149,7 +149,7 @@ import { useIsMobile } from "../../../../hooks/use-mobile";
 // };
 
 const meta: Meta<typeof SidebarPro> = {
-  title: 'Variants/SidebarPro',
+  title: 'Components/Variants/SidebarPro',
   component: SidebarPro,
   parameters: {
     layout: 'fullscreen',

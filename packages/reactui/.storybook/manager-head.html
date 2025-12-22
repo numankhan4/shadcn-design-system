@@ -7,74 +7,12 @@
   @package @c4/reactui
   @version 1.0.0
 -->
+
+<!-- Import design tokens (auto-synced from @c4/design-tokens) -->
+<link rel="stylesheet" href="./manager-tokens.css">
+
 <style>
-  /* ======= Custom Manager Styles ======= */
-  /* Import Inter font */
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
-
-  /* Define CSS variables for manager frame (sidebar, header, toolbar) */
-  :root {
-    --background: oklch(100.000% 0.00000 0);
-    --foreground: oklch(21.162% 0.09889 265.520);
-    --primary: oklch(42.992% 0.23059 265.610);
-    --primary-alt: oklch(42.992% 0.23059 265.610);
-    --primary-subtle: oklch(98.202% 0.00924 242.835);
-    --primary-foreground: oklch(98.202% 0.00924 242.835);
-    --custom-background-input-30: oklch(100.000% 0.00000 0);
-    --accent: oklch(95.728% 0.02199 243.799);
-    --accent-alt: oklch(95.728% 0.02199 243.799);
-    --accent-foreground: oklch(25.796% 0.04645 270.547);
-    --muted: oklch(90.227% 0.04921 250.249);
-    --muted-foreground: oklch(49.970% 0.00000 0);
-    --sidebar: oklch(98.435% 0.00106 197.141);
-    --sidebar-foreground: #363c51;
-    --sidebar-border: oklch(95.270% 0.00266 286.349);
-    --card: oklch(100.000% 0.00000 0);
-    --card-foreground: oklch(14.633% 0.06047 260.238);
-    --border: oklch(90.227% 0.04921 250.249);
-    --custom-border-alt: oklch(95.728% 0.02199 243.799);
-    --input: oklch(90.227% 0.04921 250.249);
-    --ring: oklch(53.053% 0.26069 266.477);
-    --shadow-default-lg:
-      0px 4px 6px -4px oklch(42.992% 0.23059 265.610 / 0.100),
-      0px 10px 15px -3px oklch(42.992% 0.23059 265.610 / 0.100);
-  }
-
-  [data-theme="dark"] {
-    --background: oklch(17.304% 0.00000 0);
-    --foreground: oklch(98.510% 0.00000 0);
-    --primary: oklch(53.053% 0.26069 266.477);
-    --primary-alt: oklch(69.056% 0.16225 262.403);
-    --primary-subtle: oklch(21.162% 0.09889 265.520);
-    --primary-foreground: oklch(98.202% 0.00924 242.835);
-    --accent: oklch(31.454% 0.15675 266.110);
-    --accent-alt: oklch(30.118% 0.00000 0);
-    --accent-foreground: oklch(95.728% 0.02199 243.799);
-    --custom-background-input-30: oklch(100.000% 0.00000 0 / 0.051);
-    --muted: oklch(25.796% 0.04645 270.547);
-    --muted-foreground: oklch(85.451% 0.00000 0);
-    --sidebar: oklch(21.455% 0.00156 16.419);
-    --sidebar-foreground: oklch(99.135% 0.00132 286.376);
-    --sidebar-border: oklch(30.118% 0.00000 0);
-    --card: oklch(21.779% 0.00000 0);
-    --card-foreground: oklch(97.015% 0.00000 0);
-    --border: oklch(26.032% 0.00000 0);
-    --custom-border-alt: oklch(33.289% 0.00000 0);
-    --input: oklch(100.000% 0.00000 0 / 0.251);
-    --ring: oklch(53.053% 0.26069 266.477);
-  }
-
-  [data-theme="highContrastDark"] {
-    --background: oklch(0.000% 0.00000 0);
-    --foreground: oklch(100.000% 0.00000 0);
-    --muted: oklch(30.000% 0.00000 0);
-    --muted-foreground: oklch(90.000% 0.00000 0);
-    --border: oklch(100.000% 0.00000 0);
-    --input: oklch(100.000% 0.00000 0);
-    --ring: oklch(100.000% 0.00000 0);
-  }
-
-  /* Override ALL Storybook fonts with maximum specificity */
   *,
   *::before,
   *::after,
@@ -467,42 +405,6 @@
     color: var(--foreground) !important;
   }
 
-  /* Docs headings - FIX for headings visibility */
-  /* [data-theme="dark"] .sbdocs h1,
-  [data-theme="dark"] .sbdocs h2,
-  [data-theme="dark"] .sbdocs h3,
-  [data-theme="dark"] .sbdocs h4,
-  [data-theme="dark"] .sbdocs h5,
-  [data-theme="dark"] .sbdocs h6,
-  [data-theme="dark"] .sbdocs-title,
-  [data-theme="dark"] .sbdocs-h1,
-  [data-theme="dark"] .sbdocs-h2,
-  [data-theme="dark"] .sbdocs-h3 {
-    color: var(--foreground) !important;
-  } */
-  /* 
-  [data-theme="highContrastDark"] .sbdocs h1,
-  [data-theme="highContrastDark"] .sbdocs h2,
-  [data-theme="highContrastDark"] .sbdocs h3,
-  [data-theme="highContrastDark"] .sbdocs h4,
-  [data-theme="highContrastDark"] .sbdocs h5,
-  [data-theme="highContrastDark"] .sbdocs h6,
-  [data-theme="highContrastDark"] .sbdocs-title,
-  [data-theme="highContrastDark"] .sbdocs-h1,
-  [data-theme="highContrastDark"] .sbdocs-h2,
-  [data-theme="highContrastDark"] .sbdocs-h3 {
-    color: var(--foreground) !important;
-  } */
-
-
-
-  /* [data-theme="highContrastDark"] .sbdocs p,
-  [data-theme="highContrastDark"] .sbdocs span,
-  [data-theme="highContrastDark"] .sbdocs li,
-  [data-theme="highContrastDark"] .sbdocs-p {
-    color: var(--muted-foreground) !important;
-  } */
-
   /* Table of Contents - FIX */
   [data-theme="dark"] .toc-wrapper,
   [data-theme="dark"] .toc-wrapper a,
@@ -560,56 +462,6 @@
   [data-theme="highContrastDark"] aside strong {
     color: var(--foreground) !important;
   }
-
-  /* Tables - FIX for table visibility */
-  [data-theme="dark"] table,
-  [data-theme="dark"] thead,
-  [data-theme="dark"] tbody,
-  [data-theme="dark"] tr,
-  [data-theme="dark"] th,
-  [data-theme="dark"] td {
-    color: var(--foreground) !important;
-    border-color: var(--border) !important;
-  }
-
-  [data-theme="dark"] th {
-    background-color: var(--muted) !important;
-    color: var(--foreground) !important;
-    font-weight: 600 !important;
-  }
-
-  [data-theme="dark"] tbody tr {
-    border-color: var(--border) !important;
-  }
-
-  [data-theme="dark"] tbody tr:hover {
-    background-color: var(--muted) !important;
-  }
-
-  [data-theme="highContrastDark"] table,
-  [data-theme="highContrastDark"] thead,
-  [data-theme="highContrastDark"] tbody,
-  [data-theme="highContrastDark"] tr,
-  [data-theme="highContrastDark"] th,
-  [data-theme="highContrastDark"] td {
-    color: var(--foreground) !important;
-    border-color: var(--border) !important;
-  }
-
-  [data-theme="highContrastDark"] th {
-    background-color: var(--muted) !important;
-    color: var(--foreground) !important;
-    font-weight: 600 !important;
-  }
-
-  [data-theme="highContrastDark"] tbody tr {
-    border-color: var(--border) !important;
-  }
-
-  [data-theme="highContrastDark"] tbody tr:hover {
-    background-color: var(--muted) !important;
-  }
-
   /* Preview area background - FIX */
   [data-theme="dark"] .sb-show-main,
   [data-theme="dark"] .sb-main-padded,
@@ -622,51 +474,6 @@
   [data-theme="highContrastDark"] #storybook-preview-wrapper {
     background-color: var(--background) !important;
   }
-
-  /* Search input and form controls - FIX */
-  /* [data-theme="dark"] input,
-  [data-theme="dark"] input[type="text"],
-  [data-theme="dark"] input[type="search"], */
-  /* [data-theme="dark"] textarea,
-  [data-theme="dark"] select {
-    background-color: var(--custom-background-input-30) !important;
-    color: var(--foreground) !important;
-    border-color: var(--input) !important;
-  } */
-
-  /* [data-theme="dark"] input::placeholder,
-  [data-theme="dark"] textarea::placeholder {
-    color: var(--muted-foreground) !important;
-  }
-
-  [data-theme="dark"] input:focus,
-  [data-theme="dark"] textarea:focus,
-  [data-theme="dark"] select:focus {
-    border-color: var(--ring) !important;
-    outline: none !important;
-  }
-
-  [data-theme="highContrastDark"] input,
-  [data-theme="highContrastDark"] input[type="text"],
-  [data-theme="highContrastDark"] input[type="search"],
-  [data-theme="highContrastDark"] textarea,
-  [data-theme="highContrastDark"] select {
-    background-color: var(--input) !important;
-    color: var(--foreground) !important;
-    border-color: var(--border) !important;
-  }
-
-  [data-theme="highContrastDark"] input::placeholder,
-  [data-theme="highContrastDark"] textarea::placeholder {
-    color: var(--muted-foreground) !important;
-  }
-
-  [data-theme="highContrastDark"] input:focus,
-  [data-theme="highContrastDark"] textarea:focus,
-  [data-theme="highContrastDark"] select:focus {
-    border-color: var(--ring) !important;
-    outline: none !important;
-  } */
 
   /* ============================================
      Bottom Panel Dark Mode (Console, Accessibility, etc.)
