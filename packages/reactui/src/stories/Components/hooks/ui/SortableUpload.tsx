@@ -265,11 +265,11 @@ export default function SortableImageUpload({
                         className="flex items-center justify-center w-10 h-10 mx-auto mb-3 rounded-full border border-border">
                         <CloudUpload className="size-4"/>
                     </div>
-                    <h3 className="text-sm font-semibold text-foreground mb-0.5">Choose a file or drag & drop</h3>
-                    <span className="block mb-3 text-xs font-normal text-secondary-foreground">
+                    <h3 className="text-sm font-semibold text-card-foreground mb-0.5">Choose a file or drag & drop</h3>
+                    <span className="block mb-3 text-xs font-normal text-muted-foreground">
             JPEG, PNG, up to {formatBytes(maxSize)}
           </span>
-                    <Button size="sm" variant="default" onClick={openFileDialog}>
+                    <Button size="sm" onClick={openFileDialog}>
                         Browse File
                     </Button>
                 </CardContent>
@@ -282,14 +282,14 @@ export default function SortableImageUpload({
                         <Card key={img.id} className="shadow-none rounded-md">
                             <CardContent className="flex items-center gap-2 p-3">
                                 <div
-                                    className="flex items-center justify-center w-8 h-8 rounded-md border border-border shrink-0">
+                                    className="flex items-center justify-center w-8 h-8 rounded-md bg-background border border-border shrink-0">
                                     <ImageIcon className="size-4 text-muted-foreground"/>
                                 </div>
                                 <div className="flex flex-col w-full gap-1.5">
                                     <div className="flex items-center justify-between w-full gap-2.5 -mt-2">
                                         <div className="flex items-center gap-2.5">
                                             <span
-                                                className="text-xs font-medium text-foreground leading-none">{img.file.name}</span>
+                                                className="text-xs font-medium text-card-foreground leading-none">{img.file.name}</span>
                                             <span className="text-xs font-normal text-muted-foreground leading-none">
                         {formatBytes(img.file.size)}
                       </span>
@@ -312,7 +312,7 @@ export default function SortableImageUpload({
                                         value={img.progress}
                                         className={cn(
                                             'h-1 transition-all duration-300',
-                                            '[&>div]:bg-zinc-950 dark:[&>div]:bg-zinc-50',
+                                            '[&>div]:bg-primary-alt dark:[&>div]:bg-primary-alt',
                                         )}
                                     />
                                 </div>

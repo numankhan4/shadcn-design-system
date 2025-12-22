@@ -56,13 +56,13 @@ export const Default: Story = {
       <EmptyContent>
         <div className="flex gap-2">
           <Button>Create Project</Button>
-          <Button variant="outline">Import Project</Button>
+          <Button variant="outline" className="hover:!bg-accent-alt">Import Project</Button>
         </div>
       </EmptyContent>
       <Button
         variant="link"
         asChild
-        className="text-muted-foreground"
+        className="text-muted-foreground hover:!bg-accent-alt"
         size="sm"
       >
         <a href="#">
@@ -93,7 +93,7 @@ export const Outline: Story = {
         </EmptyDescription>
       </EmptyHeader>
       <EmptyContent>
-        <Button variant="outline" size="sm">
+        <Button variant="outline" size="sm" className='hover:!bg-accent-alt'>
           Upload Files
         </Button>
       </EmptyContent>
@@ -122,7 +122,7 @@ background: "var(--Gradiants-primary-light, linear-gradient(17deg, var(--card) 1
         </EmptyDescription>
       </EmptyHeader>
       <EmptyContent>
-        <Button variant="outline" size="sm">
+        <Button variant="outline" size="sm" className="hover:!bg-accent-alt">
           <RefreshCcwIcon />
           Refresh
         </Button>
