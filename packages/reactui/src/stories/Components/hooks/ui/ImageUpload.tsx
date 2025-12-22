@@ -277,9 +277,9 @@ export default function ImageUpload({
                         className="flex items-center justify-center size-8 rounded-full border border-border mx-auto mb-3">
                         <CloudUpload className="size-4"/>
                     </div>
-                    <h3 className="text-2sm text-foreground font-semibold mb-0.5">Choose a file or drag & drop
+                    <h3 className="text-2sm text-card-foreground font-semibold mb-0.5">Choose a file or drag & drop
                         here.</h3>
-                    <span className="text-xs text-secondary-foreground font-normal block mb-3">
+                    <span className="text-xs text-muted-foreground font-normal block mb-3">
             JPEG, PNG, up to {formatBytes(maxSize)}.
           </span>
                     <Button size="sm" onClick={openFileDialog}>
@@ -295,14 +295,14 @@ export default function ImageUpload({
                         <Card key={imageFile.id} className="shadow-none rounded-md">
                             <CardContent className="flex items-center gap-2 p-3">
                                 <div
-                                    className="flex items-center justify-center size-[32px] rounded-md border border-border shrink-0">
+                                    className="flex items-center justify-center size-[32px] rounded-md border bg-background border-border shrink-0">
                                     <ImageIcon className="size-4 text-muted-foreground"/>
                                 </div>
                                 <div className="flex flex-col gap-1.5 w-full">
                                     <div className="flex items-center justify-between gap-2.5 -mt-2 w-full">
                                         <div className="flex items-center gap-2.5">
                                             <span
-                                                className="text-xs text-foreground font-medium leading-none">{imageFile.file.name}</span>
+                                                className="text-xs text-card-foreground font-medium leading-none">{imageFile.file.name}</span>
                                             <span className="text-xs text-muted-foreground font-normal leading-none">
                         {formatBytes(imageFile.file.size)}
                       </span>
@@ -317,7 +317,7 @@ export default function ImageUpload({
                                     </div>
                                     <Progress
                                         value={imageFile.progress}
-                                        className={cn('h-1 transition-all duration-300', '[&>div]:bg-zinc-950 dark:[&>div]:bg-zinc-50')}
+                                        className={cn('h-1 transition-all duration-300', '[&>div]:bg-primary-alt dark:[&>div]:bg-primary-alt')}
                                     />
                                 </div>
                             </CardContent>
