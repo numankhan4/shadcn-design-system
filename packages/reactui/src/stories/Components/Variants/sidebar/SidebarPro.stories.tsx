@@ -1231,7 +1231,7 @@ export const PinnedExpandedSidebar: Story = {
           <SidebarProColumn level={0}>
             <SidebarProHeader className={cn("p-4 gap-0", isMobile && "p-2")}>
               <VersionSwitcher layout={layout} versions={data.versions} defaultVersion={selectedVersion} />
-              <SidebarProHeaderSearch isShowSearchText={isShowLabel} placeholder="Search here" />
+              <SidebarProHeaderSearch isShowSearchText={isShowLabel && layout==="compact"} placeholder="Search here" />
             </SidebarProHeader>
             <SidebarProContent className="border-t-0">
               <SidebarProGroup className="px-2 py-0">
@@ -1243,7 +1243,7 @@ export const PinnedExpandedSidebar: Story = {
                     label="Home"
                     icon={<Home className="w-4 h-4" />}
                     path={["home"]}
-                    isShowLabel={isShowLabel}
+                    isShowLabel={isShowLabel && layout==="compact"}
                     labelClassname="text-md text-sidebar-foreground"
                   />
 
@@ -1253,7 +1253,7 @@ export const PinnedExpandedSidebar: Story = {
                     label="Documents"
                     icon={<FileText className="w-4 h-4" />}
                     path={["documents"]}
-                    isShowLabel={isShowLabel}
+                    isShowLabel={isShowLabel && layout==="compact"}
                     isHeading
                   >
                     <SidebarProMenuItem
@@ -1321,7 +1321,7 @@ export const PinnedExpandedSidebar: Story = {
                     icon={<Users className="w-4 h-4" />}
                     path={["users"]}
                     nestedMode="collapsible"
-                    isShowLabel={isShowLabel}
+                    isShowLabel={isShowLabel && layout==="compact"}
                   >
                     <SidebarProMenuItem
                       id="all-users"
@@ -1351,7 +1351,7 @@ export const PinnedExpandedSidebar: Story = {
                     label="Analytics"
                     icon={<BarChart className="w-4 h-4" />}
                     path={["analytics"]}
-                    isShowLabel={isShowLabel}
+                    isShowLabel={isShowLabel && layout==="compact"}
                   />
 
                   {/* Settings with collapsible mode */}
@@ -1361,7 +1361,7 @@ export const PinnedExpandedSidebar: Story = {
                     icon={<Settings className="w-4 h-4" />}
                     path={["settings"]}
                     nestedMode="collapsible"
-                    isShowLabel={isShowLabel}
+                    isShowLabel={isShowLabel && layout==="compact"}
                   >
                     <SidebarProMenuItem
                       id="general"
@@ -1380,7 +1380,7 @@ export const PinnedExpandedSidebar: Story = {
               </SidebarProGroup>
             </SidebarProContent>
             <SidebarProFooter className="border-0">
-              <NavBottom07 className="p-0" isShowLabel={isShowLabel} />
+              <NavBottom07 className="p-0"isShowLabel={isShowLabel && layout==="compact"} />
               <NavUser07
                 layout={layout}
                 size={isMobile ? "sm" : "lg"}
