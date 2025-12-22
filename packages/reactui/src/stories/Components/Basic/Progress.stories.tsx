@@ -150,7 +150,7 @@ export const Playground: Story = {
         default:
           return {
             backgroundColor: 'rgb(59 130 246 / 0.2)', // blue-500/20 (primary)
-            color: 'rgb(59 130 246)', // blue-500 (primary)
+            color: 'rgba(20, 52, 203, 1)', // blue-500 (primary)
           };
       }
     };

@@ -587,12 +587,12 @@ export const BadgeGroup: Story = {
                 {/* Small (sm) - 28px height variants */}
                 <div className="flex items-center justify-center gap-6">
                     {/* Small variant - Primary */}
-                    <div className="inline-flex items-center gap-2 rounded-sm bg-[#E9F3FF] dark:bg-[#181F34] p-1">
-                        <Badge className="bg-[#E9F3FF] dark:bg-[#0D227F] text-primary border-0 text-xs font-semibold px-1.5 py-0.5 rounded-sm">
+                    <div className="inline-flex items-center gap-2 rounded-sm bg-accent p-1">
+                        <Badge className="bg-primary text-primary-foreground border-0 text-xs font-semibold px-1.5 py-0.5 rounded-sm">
                             Badge
                         </Badge>
-                        <span className="font-medium text-xs text-theme-foreground text-primary dark:text-[#C7E2FF]">New feature</span>
-                        <Badge className="bg-[#E9F3FF] dark:bg-[#0D227F] text-primary border-0 text-xs font-semibold px-1.5 py-0.5 rounded-sm">
+                        <span className="font-medium text-xs text-theme-foreground text-primary">New feature</span>
+                        <Badge className="bg-primary text-primary-foreground border-0 text-xs font-semibold px-1.5 py-0.5 rounded-sm">
                             Badge
                         </Badge>
                     </div>
@@ -601,12 +601,12 @@ export const BadgeGroup: Story = {
                 {/* Medium (md) - 30px height variants */}
                 <div className="flex items-center justify-center gap-6">
                     {/* Medium variant - Primary */}
-                    <div className="inline-flex items-center gap-2 rounded-sm bg-[#E9F3FF] dark:bg-[#181F34] p-1">
-                        <Badge className="bg-[#E9F3FF] dark:bg-[#0D227F] text-primary border-0 text-xs font-semibold px-3 py-1 rounded-sm">
+                    <div className="inline-flex items-center gap-2 rounded-sm bg-accent p-1">
+                        <Badge className="bg-primary text-primary-foreground border-0 text-xs font-semibold px-3 py-1 rounded-sm">
                             Badge
                         </Badge>
-                        <span className="font-medium text-sm text-theme-foreground text-primary dark:text-[#C7E2FF]">New feature</span>
-                        <Badge className="bg-[#E9F3FF] dark:bg-[#0D227F] text-primary border-0 text-xs font-semibold px-3 py-1 rounded-sm">
+                        <span className="font-medium text-sm text-theme-foreground text-primary">New feature</span>
+                        <Badge className="bg-primary text-primary-foreground border-0 text-xs font-semibold px-3 py-1 rounded-sm">
                             Badge
                         </Badge>
                     </div>
@@ -618,24 +618,24 @@ export const BadgeGroup: Story = {
                 {/* Destructive Color Variants */}
                 <div className="flex items-center justify-center gap-6">
                     {/* Small - Destructive */}
-                    <div className="inline-flex items-center gap-2 rounded-sm bg-[#FAE8EB] dark:bg-[#302223] p-1">
-                        <Badge className="bg-[#F5D0D6] dark:bg-[#472C2D] text-destructive-alt border-0 text-xs px-1.5 py-0.5 rounded-sm">
+                    <div className="inline-flex items-center gap-2 rounded-sm bg-[var(--opacity-destructive-10)] p-1">
+                        <Badge className="bg-destructive text-white border-0 text-xs px-1.5 py-0.5 rounded-sm">
                             Badge
                         </Badge>
                         <span className="font-medium text-xs text-destructive-alt">New feature</span>
-                        <Badge className="bg-[#F5D0D6] dark:bg-[#472C2D] text-destructive-alt border-0 text-xs px-1.5 py-0.5 rounded-sm">
+                        <Badge className="bg-destructive text-white border-0 text-xs px-1.5 py-0.5 rounded-sm">
                             Badge
                         </Badge>
                     </div>
                 </div>
                 <div className="flex items-center justify-center gap-6">
                     {/* Medium - Destructive */}
-                    <div className="inline-flex items-center gap-2 rounded-sm bg-[#FAE8EB] dark:bg-[#302223] p-1">
-                        <Badge className="bg-[#F5D0D6] dark:bg-[#472C2D] text-destructive-alt border-0 text-xs px-3 py-1 rounded-sm">
+                    <div className="inline-flex items-center gap-2 rounded-sm bg-[var(--opacity-destructive-10)] p-1">
+                        <Badge className="bg-destructive text-white border-0 text-xs px-3 py-1 rounded-sm">
                             Badge
                         </Badge>
                         <span className="font-medium text-sm text-destructive-alt">New feature</span>
-                        <Badge className="bg-[#F5D0D6] dark:bg-[#472C2D] text-destructive-alt border-0 text-xs px-3 py-1 rounded-sm">
+                        <Badge className="bg-destructive text-white border-0 text-xs px-3 py-1 rounded-sm">
                             Badge
                         </Badge>
                     </div>
@@ -647,24 +647,24 @@ export const BadgeGroup: Story = {
                 {/* Secondary Color Variants */}
                 <div className="flex items-center justify-center gap-6">
                     {/* Small - Secondary */}
-                    <div className="inline-flex items-center gap-2 rounded-sm p-1 bg-[#F3F4F5] dark:bg-[#242526]">
-                        <Badge className="bg-[#DBDCE0] dark:bg-[#3A3B3F] text-foreground border-0 text-xs px-1.5 py-0.5 rounded-sm">
+                    <div className="inline-flex items-center gap-2 rounded-sm p-1 bg-[var(--opacity-secondary-10)]">
+                        <Badge className="bg-[var(--opacity-secondary-30)] text-secondary-foreground border-0 text-xs px-1.5 py-0.5 rounded-sm">
                             Badge
                         </Badge>
                         <span className="font-medium text-xs text-foreground">New feature</span>
-                        <Badge className="bg-[#DBDCE0] dark:bg-[#3A3B3F] text-foreground border-0 text-xs px-1.5 py-0.5 rounded-sm">
+                        <Badge className="bg-[var(--opacity-secondary-30)] text-secondary-foreground border-0 text-xs px-1.5 py-0.5 rounded-sm">
                             Badge
                         </Badge>
                     </div>
                 </div>
                 <div className="flex items-center justify-center gap-6">
                     {/* Medium - Secondary */}
-                    <div className="inline-flex items-center gap-2 rounded-sm p-1 bg-[#F3F4F5] dark:bg-[#242526]">
-                        <Badge className="bg-[#DBDCE0] dark:bg-[#3A3B3F] text-foreground border-0 text-xs px-3 py-1 rounded-sm">
+                    <div className="inline-flex items-center gap-2 rounded-sm p-1 bg-[var(--opacity-secondary-10)]">
+                        <Badge className="bg-[var(--opacity-secondary-30)] text-secondary-foreground border-0 text-xs px-3 py-1 rounded-sm">
                             Badge
                         </Badge>
                         <span className="font-medium text-sm text-foreground">New feature</span>
-                        <Badge className="bg-[#DBDCE0] dark:bg-[#3A3B3F] text-foreground border-0 text-xs px-3 py-1 rounded-sm">
+                        <Badge className="bg-[var(--opacity-secondary-30)] text-secondary-foreground border-0 text-xs px-3 py-1 rounded-sm">
                             Badge
                         </Badge>
                     </div>
@@ -676,24 +676,24 @@ export const BadgeGroup: Story = {
                 {/* Info Color Variants */}
                 <div className="flex items-center justify-center gap-6">
                     {/* Small - Info */}
-                    <div className="inline-flex items-center gap-2 rounded-sm bg-[#E7EFF3] dark:bg-[#1D2A2F] p-1">
-                        <Badge className="bg-[#CEDFE6] dark:bg-[#223C45] text-info-alt border-0 text-xs px-1.5 py-0.5 rounded-sm">
+                    <div className="inline-flex items-center gap-2 rounded-sm bg-[var(--opacity-info-10)] p-1">
+                        <Badge className="bg-info text-white border-0 text-xs px-1.5 py-0.5 rounded-sm">
                             Badge
                         </Badge>
                         <span className="font-medium text-xs text-info-alt">New feature</span>
-                        <Badge className="bg-[#CEDFE6] dark:bg-[#223C45] text-info-alt border-0 text-xs px-1.5 py-0.5 rounded-sm">
+                        <Badge className="bg-info text-white border-0 text-xs px-1.5 py-0.5 rounded-sm">
                             Badge
                         </Badge>
                     </div>
                 </div>
                 <div className="flex items-center justify-center gap-6">
                     {/* Medium - Info */}
-                    <div className="inline-flex items-center gap-2 rounded-sm bg-[#E7EFF3] dark:bg-[#1D2A2F] p-1">
-                        <Badge className="bg-[#CEDFE6] dark:bg-[#223C45] text-info-alt border-0 text-xs px-3 py-1 rounded-sm">
+                    <div className="inline-flex items-center gap-2 rounded-sm bg-[var(--opacity-info-10)] p-1">
+                        <Badge className="bg-info text-white border-0 text-xs px-3 py-1 rounded-sm">
                             Badge
                         </Badge>
                         <span className="font-medium text-sm text-info-alt">New feature</span>
-                        <Badge className="bg-[#CEDFE6] dark:bg-[#223C45] text-info-alt border-0 text-xs px-3 py-1 rounded-sm">
+                        <Badge className="bg-info text-white border-0 text-xs px-3 py-1 rounded-sm">
                             Badge
                         </Badge>
                     </div>
@@ -705,24 +705,24 @@ export const BadgeGroup: Story = {
                 {/* Success Color Variants */}
                 <div className="flex items-center justify-center gap-6">
                     {/* Small - Success */}
-                    <div className="inline-flex items-center gap-2 rounded-sm bg-[#E9F5EC] dark:bg-[#202C23] p-1">
-                        <Badge className="bg-[#D3EAD9] dark:bg-[#263F2C] text-success-alt border-0 text-xs px-1.5 py-0.5 rounded-sm">
+                    <div className="inline-flex items-center gap-2 rounded-sm bg-[var(--opacity-success-10)] p-1">
+                        <Badge className="bg-success text-white border-0 text-xs px-1.5 py-0.5 rounded-sm">
                             Badge
                         </Badge>
                         <span className="font-medium text-xs text-success-alt">New feature</span>
-                        <Badge className="bg-[#D3EAD9] dark:bg-[#263F2C] text-success-alt border-0 text-xs px-1.5 py-0.5 rounded-sm">
+                        <Badge className="bg-success text-white border-0 text-xs px-1.5 py-0.5 rounded-sm">
                             Badge
                         </Badge>
                     </div>
                 </div>
                 <div className="flex items-center justify-center gap-6">
                     {/* Medium - Success */}
-                    <div className="inline-flex items-center gap-2 rounded-sm bg-[#E9F5EC] dark:bg-[#202C23] p-1">
-                        <Badge className="bg-[#D3EAD9] dark:bg-[#263F2C] text-success-alt border-0 text-xs px-3 py-1 rounded-sm">
+                    <div className="inline-flex items-center gap-2 rounded-sm bg-[var(--opacity-success-10)] p-1">
+                        <Badge className="bg-success text-white border-0 text-xs px-3 py-1 rounded-sm">
                             Badge
                         </Badge>
                         <span className="font-medium text-sm text-success-alt">New feature</span>
-                        <Badge className="bg-[#D3EAD9] dark:bg-[#263F2C] text-success-alt border-0 text-xs px-3 py-1 rounded-sm">
+                        <Badge className="bg-success text-white border-0 text-xs px-3 py-1 rounded-sm">
                             Badge
                         </Badge>
                     </div>
@@ -734,24 +734,24 @@ export const BadgeGroup: Story = {
                 {/* Warning Color Variants */}
                 <div className="flex items-center justify-center gap-6">
                     {/* Small - Warning */}
-                    <div className="inline-flex items-center gap-2 rounded-sm bg-[#FFF2E6] dark:bg-[#30271D] p-1">
-                        <Badge className="bg-[#FEE5CC] dark:bg-[#473521] text-warning-alt border-0 text-xs px-1.5 py-0.5 rounded-sm">
+                    <div className="inline-flex items-center gap-2 rounded-sm bg-[var(--opacity-warning-10)] p-1">
+                        <Badge className="bg-warning text-white border-0 text-xs px-1.5 py-0.5 rounded-sm">
                             Badge
                         </Badge>
-                        <span className="font-medium text-xs text-[#A04C02]">New feature</span>
-                        <Badge className="bg-[#FEE5CC] dark:bg-[#473521] text-warning-alt border-0 text-xs px-1.5 py-0.5 rounded-sm">
+                        <span className="font-medium text-xs text-warning-alt">New feature</span>
+                        <Badge className="bg-warning text-white border-0 text-xs px-1.5 py-0.5 rounded-sm">
                             Badge
                         </Badge>
                     </div>
                 </div>
                 <div className="flex items-center justify-center gap-6">
                     {/* Medium - Warning */}
-                    <div className="inline-flex items-center gap-2 rounded-sm bg-[#FFF2E6] dark:bg-[#30271D] p-1">
-                        <Badge className="bg-[#FEE5CC] dark:bg-[#473521] text-warning-alt border-0 text-xs px-3 py-1 rounded-sm">
+                    <div className="inline-flex items-center gap-2 rounded-sm bg-[var(--opacity-warning-10)] p-1">
+                        <Badge className="bg-warning text-white border-0 text-xs px-3 py-1 rounded-sm">
                             Badge
                         </Badge>
-                        <span className="font-medium text-sm text-[#A04C02]">New feature</span>
-                        <Badge className="bg-[#FEE5CC] dark:bg-[#473521] text-warning-alt border-0 text-xs px-3 py-1 rounded-sm">
+                        <span className="font-medium text-sm text-warning-alt">New feature</span>
+                        <Badge className="bg-warning text-white border-0 text-xs px-3 py-1 rounded-sm">
                             Badge
                         </Badge>
                     </div>
