@@ -133,13 +133,19 @@ export const SidebarPro = ({
   const [temporarilyExpanded, setTemporarilyExpanded] = useState(false);
   const [isPinned, setIsPinned] = useState(false);
   const [isPinnedExplicitly, setIsPinnedExplicitly] = useState(false);
+  const [baseLayout, setBaseLayout] = useState<"compact" | "expanded">(layout);
+
+
+  useEffect(() => {
+    setBaseLayout(layout);
+  }, [layout])
 
   // Base layout calculation
-  const baseLayout = isMobile
-    ? "compact"
-    : state === "collapsed"
-      ? "compact"
-      : layout;
+  // const baseLayout = isMobile
+  //   ? "compact"
+  //   : state === "collapsed"
+  //     ? "compact"
+  //     : layout;
 
   // Effective layout includes temporary expansion on hover or when pinned
   const effectiveLayout = (temporarilyExpanded || isPinned) ? "expanded" : baseLayout;
@@ -1010,7 +1016,7 @@ export const SidebarProHeaderSearch = ({
   placeholder = "Search",
   className,
   isShowSearchText = false,
-  separatorClassName="w-full",
+  separatorClassName = "w-full",
 }: SidebarProHeaderSearchProps) => {
   const { temporarilyExpanded, effectiveLayout, setTemporarilyExpanded, searchQuery, setSearchQuery, interactionMode, nestedMode, isPinned } = useSidebarPro();
 
