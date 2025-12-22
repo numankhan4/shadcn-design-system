@@ -103,7 +103,7 @@ export const Default: Story = {
           </InputGroupButton>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <InputGroupButton variant="ghost">Auto</InputGroupButton>
+              <InputGroupButton className="rounded-md" variant="ghost">Auto</InputGroupButton>
             </DropdownMenuTrigger>
             <DropdownMenuContent
               side="top"
@@ -462,7 +462,7 @@ function ButtonExample() {
           <PopoverTrigger asChild>
             <InputGroupAddon>
               <InputGroupButton variant="secondary" className="rounded-full" size="icon-xs">
-                <InfoIcon />
+                <InfoIcon/>
               </InputGroupButton>
             </InputGroupAddon>
           </PopoverTrigger>
@@ -487,6 +487,7 @@ function ButtonExample() {
             <StarIcon
               data-favorite={isFavorite}
               className="data-[favorite=true]:fill-blue-600 data-[favorite=true]:stroke-blue-600 !rounded-full hover:bg-accent-alt"
+              strokeWidth={isFavorite ? 0 : 2}
             />
           </InputGroupButton>
         </InputGroupAddon>
@@ -1050,9 +1051,9 @@ export const DropdownExample: Story = {
               </InputGroupButton>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
-              <DropdownMenuItem>Settings</DropdownMenuItem>
-              <DropdownMenuItem>Copy path</DropdownMenuItem>
-              <DropdownMenuItem>Open location</DropdownMenuItem>
+              <DropdownMenuItem className="hover:!text-popover-foreground">Settings</DropdownMenuItem>
+              <DropdownMenuItem className="hover:!text-popover-foreground">Copy path</DropdownMenuItem>
+              <DropdownMenuItem className="hover:!text-popover-foreground">Open location</DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
         </InputGroupAddon>
@@ -1077,9 +1078,9 @@ export const DropdownExample: Story = {
               align="end"
               className="[--radius:0.95rem]"
             >
-              <DropdownMenuItem>Documentation</DropdownMenuItem>
-              <DropdownMenuItem>Blog Posts</DropdownMenuItem>
-              <DropdownMenuItem>Changelog</DropdownMenuItem>
+              <DropdownMenuItem className="hover:!text-popover-foreground">Documentation</DropdownMenuItem>
+              <DropdownMenuItem className="hover:!text-popover-foreground">Blog Posts</DropdownMenuItem>
+              <DropdownMenuItem className="hover:!text-popover-foreground">Changelog</DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
         </InputGroupAddon>
