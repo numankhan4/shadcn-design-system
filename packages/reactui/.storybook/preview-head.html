@@ -251,80 +251,65 @@
 
 
 <script>
-(function () {
-  if (!window.require) {
-    window.require = function () { return {}; };
-  }
-  if (!window.global) {
-    window.global = window;
-  }
+window.sbTheme = window.sbTheme || {};
+function isDark(theme){return theme==='dark'||theme==='highContrastDark';}
+</script>
 
-  function isDark(theme) {
-    return theme === 'dark' || theme === 'highContrastDark';
+<script>
+function applyManager(theme,size){
+  document.documentElement.setAttribute('data-theme',theme);
+  document.documentElement.classList.toggle('dark',isDark(theme));
+  if(size)document.documentElement.style.fontSize=size+'px';
+}
+function applyPreview(theme,size){
+  var iframe=document.querySelector('#storybook-preview-iframe');
+  if(!iframe||!iframe.contentDocument)return;
+  try{
+    var doc=iframe.contentDocument.documentElement;
+    doc.setAttribute('data-theme',theme);
+    doc.classList.toggle('dark',isDark(theme));
+    if(size)doc.style.fontSize=size+'px';
+  }catch(e){}
+}
+</script>
+
+<script>
+window.sbTheme.applyToManager=applyManager;
+window.sbTheme.applyToPreview=applyPreview;
+window.addEventListener('message',function(e){
+  if(e.data?.type==='STORYBOOK_THEME_CHANGE'){
+    applyManager(e.data.theme,e.data.textSize);
+    applyPreview(e.data.theme,e.data.textSize);
   }
+});
+</script>
 
-  function applyTheme(theme, size) {
-    document.documentElement.setAttribute('data-theme', theme);
-    document.documentElement.classList.toggle('dark', isDark(theme));
-    if (size) {
-      document.documentElement.style.fontSize = size + 'px';
-    }
-    try {
-      window.parent.postMessage(
-        { type: 'STORYBOOK_THEME_CHANGE', theme: theme, textSize: size || '16' },
-        '*'
-      );
-    } catch (e) {}
-  }
-
-  window.pvTheme = applyTheme;
-
-  window.addEventListener('message', function (e) {
-    if (e.data && e.data.type === 'STORYBOOK_THEME_APPLY') {
-      applyTheme(e.data.theme, e.data.textSize);
-    }
+<script>
+var channel=window.__STORYBOOK_ADDONS_CHANNEL__;
+if(channel){
+  channel.on('globalsUpdated',function(d){
+    if(!d.globals?.theme)return;
+    applyManager(d.globals.theme,d.globals.textSize);
+    applyPreview(d.globals.theme,d.globals.textSize);
   });
+  channel.emit('getGlobals');
+}
+</script>
 
-  var channel = window.__STORYBOOK_ADDONS_CHANNEL__;
-  if (channel) {
-    channel.on('globalsUpdated', function (d) {
-      if (!d.globals || !d.globals.theme) return;
-      applyTheme(d.globals.theme, d.globals.textSize);
-    });
-    channel.emit('getGlobals');
-  }
-
-  function hideToc() {
-    var isWelcome = window.location.href
-      .toLowerCase()
-      .indexOf('introduction-welcome') !== -1;
-
-    [
-      '.css-1wizkyk',
-      '.css-q7khkg',
-      '.toc-wrapper',
-      'p.css-ghy3je'
-    ].forEach(function (sel) {
-      document.querySelectorAll(sel).forEach(function (el) {
-        if (isWelcome) {
-          el.style.setProperty('display', 'none', 'important');
-        } else {
-          el.style.removeProperty('display');
-        }
-      });
-    });
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', hideToc);
-  } else {
-    hideToc();
-  }
-
-  new MutationObserver(function () {
-    setTimeout(hideToc, 50);
-  }).observe(document.documentElement, { childList: true, subtree: true });
-
-  setInterval(hideToc, 300);
-})();
+<script>
+function hideTocOnWelcome(){
+  var isWelcome=window.location.href.toLowerCase().includes('introduction-welcome');
+  ['.css-1wizkyk','.css-q7khkg','.toc-wrapper','p.css-ghy3je']
+  .forEach(sel=>document.querySelectorAll(sel)
+    .forEach(el=>{
+      if(isWelcome)el.style.setProperty('display','none','important');
+      else el.style.removeProperty('display');
+    }));
+}
+if(document.readyState==='loading')
+  document.addEventListener('DOMContentLoaded',hideTocOnWelcome);
+else hideTocOnWelcome();
+new MutationObserver(()=>setTimeout(hideTocOnWelcome,100))
+  .observe(document.body,{childList:true,subtree:true});
+setInterval(hideTocOnWelcome,500);
 </script>
