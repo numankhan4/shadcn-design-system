@@ -2,7 +2,7 @@
 import { useState, useRef, useEffect, createContext, useContext, ReactNode } from "react";
 import { ChevronRight, Home, User, Search, SearchIcon, ChevronLeft, PinOffIcon, PinIcon } from "@c4/shad-icons";
 
-import { Input } from "@c4/reactui";
+import { Input } from "../../ui/Input";
 import {
   Sidebar,
   SidebarContent,
@@ -16,7 +16,7 @@ import {
   SidebarFooter,
   useSidebar,
 } from "../../ui/sidebar";
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@c4/reactui";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "../../ui/collapsible";
 import { Button } from '../../ui/Button'
 // import { useIsMobile } from "@/hooks/use-mobile";
 
@@ -87,6 +87,7 @@ interface SidebarProContextType {
   isPinnedExplicitly: boolean;
   setIsPinnedExplicitly: (pinned: boolean) => void;
   setIsPinned: (pinned: boolean) => void;
+  compactSidebarWidth: number;
 }
 
 const SidebarProContext = createContext<SidebarProContextType | null>(null);
@@ -111,6 +112,7 @@ export interface SidebarProProps {
   logoIcon?: ReactNode;
   logoTitle?: string;
   logoSubtitle?: string;
+  compactSidebarWidth?: number;
 }
 
 export const SidebarPro = ({
@@ -124,6 +126,7 @@ export const SidebarPro = ({
   logoIcon,
   logoTitle = "Company",
   logoSubtitle = "Enterprise",
+  compactSidebarWidth = 64
 }: SidebarProProps) => {
   const isMobile = useIsMobile();
   const { state } = useSidebar();
@@ -452,7 +455,8 @@ export const SidebarPro = ({
     setTemporarilyExpanded,
     temporarilyExpanded,
     isPinnedExplicitly,
-    setIsPinnedExplicitly
+    setIsPinnedExplicitly,
+    compactSidebarWidth,
   };
 
   const positionClasses = {
@@ -465,7 +469,7 @@ export const SidebarPro = ({
     <SidebarProContext.Provider value={contextValue}>
       <div
         ref={sidebarRef}
-        className={cn(positionClasses[position], "z-40 flex", className)}
+        className={cn(positionClasses[position], "z-40 flex transition-all duration-300 ease-in-out", className)}
         onMouseEnter={handleSidebarMouseEnter}
         onMouseLeave={handleSidebarMouseLeave}
         onClick={handleSidebarClick}
@@ -527,15 +531,15 @@ export const SidebarProColumn = ({
   level,
   className,
 }: SidebarProColumnProps) => {
-  const { effectiveLayout } = useSidebarPro();
-  const columnWidth = effectiveLayout === "compact" ? 72 : 240;
+  const { effectiveLayout, compactSidebarWidth } = useSidebarPro();
+  const columnWidth = effectiveLayout === "compact" ? compactSidebarWidth : 240;
 
   if (level === 0) {
     // Root level uses Sidebar component - relative positioned
     return (
       <Sidebar
         collapsible="none"
-        className={cn("border-r border-sidebar-border relative shrink-0", className)}
+        className={cn("border-r border-sidebar-border relative shrink-0 transition-all duration-400 ease-in-out", className)}
         style={{
           width: `${columnWidth}px`,
           minWidth: `${columnWidth}px`,
@@ -551,7 +555,7 @@ export const SidebarProColumn = ({
   return (
     <div
       className={cn(
-        "flex flex-col h-full  bg-sidebar shrink-0",
+        "flex flex-col h-full bg-sidebar shrink-0 transition-all duration-400 ease-in-out",
         "shadow-[2px_0_8px_rgba(0,0,0,0.08)] dark:shadow-[2px_0_8px_rgba(0,0,0,0.3)]",
         className
       )}
@@ -686,7 +690,7 @@ export const SidebarProGroupLabel = ({
   }
 
   return (
-    <SidebarGroupLabel className={cn("px-2 text-xs font-medium text-muted-foreground uppercase tracking-wider", className)}>
+    <SidebarGroupLabel className={cn("px-2 text-xs font-medium text-muted-foreground  tracking-wider", className)}>
       {children}
     </SidebarGroupLabel>
   );
@@ -806,7 +810,7 @@ export const SidebarProMenuItem = ({
               className={cn(
                 "gap-2 h-7 px-2 py-1",
                 hovered && !active && "bg-sidebar-accent/50",
-                effectiveLayout === "compact" && "flex-col justify-center items-center h-auto p-2.5",
+                effectiveLayout === "compact" && "flex-col justify-center items-center h-auto px-0 py-2",
                 active && "bg-sidebar-accent font-medium",
                 isShowLabel && !temporarilyExpanded && "px-0"
               )}
@@ -835,9 +839,11 @@ export const SidebarProMenuItem = ({
           </CollapsibleTrigger>
         </SidebarMenuItem>
         <CollapsibleContent>
-          <div className={cn("ml-2 border-l border-border pl-2 mt-1", indicatorClassname)}>
-            <SidebarMenu>{children}</SidebarMenu>
-          </div>
+          <SidebarMenu>
+            <div className={cn("ml-2.5 border-l border-border pl-2 mt-1", indicatorClassname)}>
+              {children}
+            </div>
+          </SidebarMenu>
         </CollapsibleContent>
       </Collapsible>
     );
@@ -851,7 +857,7 @@ export const SidebarProMenuItem = ({
           className={cn(
             "gap-2 h-7 px-2 py-1",
             hovered && !active && "bg-sidebar-accent/50",
-            effectiveLayout === "compact" && "flex-col justify-center items-center h-auto p-2.5",
+            effectiveLayout === "compact" && "flex-col justify-center items-center h-auto px-0 py-2",
             active && "bg-sidebar-accent font-medium",
             childrenMatch && searchQuery && !itemMatches && "bg-primary/10 border-l-2 border-primary",
             isShowLabel && !temporarilyExpanded && "px-0"
@@ -997,12 +1003,14 @@ interface SidebarProHeaderSearchProps {
   placeholder?: string;
   className?: string;
   isShowSearchText?: boolean;
+  separatorClassName?: string;
 }
 
 export const SidebarProHeaderSearch = ({
   placeholder = "Search",
   className,
   isShowSearchText = false,
+  separatorClassName="w-full",
 }: SidebarProHeaderSearchProps) => {
   const { temporarilyExpanded, effectiveLayout, setTemporarilyExpanded, searchQuery, setSearchQuery, interactionMode, nestedMode, isPinned } = useSidebarPro();
 
@@ -1033,24 +1041,28 @@ export const SidebarProHeaderSearch = ({
   };
   if (effectiveLayout === "compact") {
     return (
-      <div className="hover:bg-sidebar-accent rounded-md p-2.5 ">
-        <button
-          onClick={handleSearchIconClick}
-          onMouseEnter={handleSearchIconMouseEnter}
-          className={cn(
-            "w-full mt-0 flex items-center justify-center transition-colors",
-            // !temporarilyExpanded && "mt-2",
-            className
-          )}
-          aria-label="Search"
-        >
-          <Search strokeWidth={2.5} className="w-4 h-4" />
-        </button>
-        {
-          isShowSearchText &&
-          <p className={cn("text-xs font-medium truncate text-center w-full leading-tight mt-1")}>Search</p>
+      <>
+        <div className="hover:bg-sidebar-accent rounded-md px-0 py-2 ">
+          <button
+            onClick={handleSearchIconClick}
+            onMouseEnter={handleSearchIconMouseEnter}
+            className={cn(
+              "w-full mt-0 flex items-center justify-center transition-colors",
+              className
+            )}
+            aria-label="Search"
+          >
+            <Search strokeWidth={2.5} className="w-4 h-4" />
+          </button>
+          {
+            isShowSearchText &&
+            <p className={cn("text-xs font-medium truncate text-center w-full leading-tight mt-1")}>Search</p>
+          }
+        </div>
+        {isShowSearchText &&
+          <div className={cn("w-8 mx-auto mt-4 border-t border-sidebar-border", separatorClassName)} />
         }
-      </div>
+      </>
     );
   }
 
