@@ -3,14 +3,7 @@
   This file contains styles and scripts for the Storybook preview iframe
   (where stories are rendered)
 -->
-<script>
-  if (typeof window !== 'undefined' && !window.require) {
-    window.require = function (m) { console.warn('require:', m); return {}; };
-  }
-</script>
-<script>
-  if (typeof window !== 'undefined' && !window.global) window.global = window;
-</script>
+
 
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
@@ -64,21 +57,25 @@
     background-color: var(--background) !important;
     color: var(--foreground) !important;
   }
-  [data-testid="tooltip"]{
+
+  [data-testid="tooltip"] {
     background-color: var(--background) !important;
-    box-shadow:var(--shadow-default-sm) !important;
+    box-shadow: var(--shadow-default-sm) !important;
   }
-  
+
   .sb-bar[data-test-id="sb-preview-toolbar"] {
     background-color: var(--background) !important;
   }
-     [data-testid="tooltip"] button span{
+
+  [data-testid="tooltip"] button span {
     color: var(--foreground) !important;
   }
-       [data-testid="tooltip"] a span{
+
+  [data-testid="tooltip"] a span {
     color: var(--foreground) !important;
   }
-      [data-theme="dark"] [data-testid="tooltip"] button span code{
+
+  [data-theme="dark"] [data-testid="tooltip"] button span code {
     background-color: var(--background) !important;
   }
 
@@ -104,78 +101,9 @@
     color: var(--foreground) !important;
   }
 
-  [data-theme="highContrastDark"] .sbdocs-wrapper,
-  [data-theme="highContrastDark"] .sbdocs-content,
-  [data-theme="highContrastDark"] .docs-story,
-  [data-theme="highContrastDark"] .sbdocs-preview,
-  [data-theme="highContrastDark"] .sbdocs-preview>div,
-  [data-theme="highContrastDark"] .sb-show-main {
-    background-color: var(--background) !important;
-    color: var(--foreground) !important;
-  }
-
-  /* Docs headings - FIX for headings visibility */
-  [data-theme="dark"] .sbdocs h1,
-  [data-theme="dark"] .sbdocs h2,
-  [data-theme="dark"] .sbdocs h3,
-  [data-theme="dark"] .sbdocs h4,
-  [data-theme="dark"] .sbdocs h5,
-  [data-theme="dark"] .sbdocs h6,
-  [data-theme="dark"] .sbdocs-title,
-  [data-theme="dark"] .sbdocs-h1,
-  [data-theme="dark"] .sbdocs-h2,
-  [data-theme="dark"] .sbdocs-h3 {
-    color: var(--foreground) !important;
-    border-color: var(--border) !important;
-  }
-
-  [data-theme="highContrastDark"] .sbdocs h1,
-  [data-theme="highContrastDark"] .sbdocs h2,
-  [data-theme="highContrastDark"] .sbdocs h3,
-  [data-theme="highContrastDark"] .sbdocs h4,
-  [data-theme="highContrastDark"] .sbdocs h5,
-  [data-theme="highContrastDark"] .sbdocs h6,
-  [data-theme="highContrastDark"] .sbdocs-title,
-  [data-theme="highContrastDark"] .sbdocs-h1,
-  [data-theme="highContrastDark"] .sbdocs-h2,
-  [data-theme="highContrastDark"] .sbdocs-h3 {
-    color: var(--foreground) !important;
-    border-color: var(--border) !important;
-  }
-
-  /* Docs paragraphs and text - FIX */
-  /* [data-theme="dark"] .sbdocs p,
-  [data-theme="dark"] .sbdocs span,
-  [data-theme="dark"] .sbdocs li,
-  [data-theme="dark"] .sbdocs a,
-  [data-theme="dark"] .sbdocs-p {
-    color: var(--muted-foreground) !important;
-  } */
-
-  [data-theme="highContrastDark"] .sbdocs p,
-  [data-theme="highContrastDark"] .sbdocs span,
-  [data-theme="highContrastDark"] .sbdocs li,
-  [data-theme="highContrastDark"] .sbdocs a,
-  [data-theme="highContrastDark"] .sbdocs-p {
-    color: var(--muted-foreground) !important;
-  }
-
-  /* Links - FIX */
-  /* [data-theme="dark"] a {
-    color: var(--primary) !important;
-  }
-
-  [data-theme="dark"] a:hover {
-    color: var(--foreground) !important;
-  }
-
-  [data-theme="highContrastDark"] a {
-    color: var(--primary) !important;
-  }
-
-  [data-theme="highContrastDark"] a:hover {
-    color: var(--foreground) !important;
-  } */
+  [data-theme="dark"] .docblock-code-toggle {
+    
+  }.sbdocs-wrapper,
 
   /* Tables - FIX for table visibility */
   [data-theme="dark"] table,
@@ -190,35 +118,9 @@
     background-color: transparent !important;
   }
 
-  [data-theme="highContrastDark"] table,
-  [data-theme="highContrastDark"] thead,
-  [data-theme="highContrastDark"] tbody,
-  [data-theme="highContrastDark"] tr,
-  [data-theme="highContrastDark"] th,
-  [data-theme="highContrastDark"] td,
-  [data-theme="highContrastDark"] .docblock-argstable {
-    color: var(--foreground) !important;
-    border-color: var(--border) !important;
-    background-color: transparent !important;
-  }
-
-  [data-theme="highContrastDark"] th {
-    background-color: var(--muted) !important;
-  }
-
-  [data-theme="highContrastDark"] tbody tr:nth-child(even) {
-    background-color: var(--muted) !important;
-  }
-
   /* Code blocks - FIX */
   [data-theme="dark"] pre,
   [data-theme="dark"] code {
-    background-color: var(--muted) !important;
-    color: var(--foreground) !important;
-  }
-
-  [data-theme="highContrastDark"] pre,
-  [data-theme="highContrastDark"] code {
     background-color: var(--muted) !important;
     color: var(--foreground) !important;
   }
@@ -248,6 +150,19 @@
     color: var(--foreground) !important;
   }
 </style>
+
+
+
+
+
+<script>
+  if (typeof window !== 'undefined' && !window.require) {
+    window.require = function (m) { console.warn('require:', m); return {}; };
+  }
+</script>
+<script>
+  if (typeof window !== 'undefined' && !window.global) window.global = window;
+</script>
 
 <script>
   window.pvTheme = function (t, s) {
@@ -286,4 +201,46 @@
   window.addEventListener('message', function (e) {
     if (e.data && e.data.type === 'STORYBOOK_THEME_APPLY') window.pvTheme(e.data.theme, e.data.textSize);
   });
+</script>
+<script>
+  // Hide TOC on Welcome page
+  function hideTocOnWelcomePage() {
+    const currentPath = window.location.href;
+    const isWelcomePage = currentPath.toLowerCase().includes('introduction-welcome');
+    
+    // Target the exact TOC containers by class
+    const selectors = [
+      '.css-1wizkyk',
+      '.css-q7khkg', 
+      '.toc-wrapper',
+      'p.css-ghy3je'
+    ];
+    
+    selectors.forEach(selector => {
+      document.querySelectorAll(selector).forEach(el => {
+        if (isWelcomePage) {
+          el.style.setProperty('display', 'none', 'important');
+        } else {
+          el.style.removeProperty('display');
+        }
+      });
+    });
+  }
+
+  // Run when DOM is ready
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', hideTocOnWelcomePage);
+  } else {
+    hideTocOnWelcomePage();
+  }
+  
+  // Watch for dynamic content changes
+  const tocObserver = new MutationObserver(() => {
+    setTimeout(hideTocOnWelcomePage, 50);
+  });
+  
+  tocObserver.observe(document.documentElement, { childList: true, subtree: true });
+  
+  // Periodic fallback check
+  setInterval(hideTocOnWelcomePage, 300);
 </script>
