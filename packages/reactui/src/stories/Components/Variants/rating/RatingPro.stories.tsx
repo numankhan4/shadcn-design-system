@@ -13,7 +13,7 @@ const Circle: React.FC<React.SVGProps<SVGSVGElement>> = (props) => (
 );
 
 const meta: Meta<typeof RatingPro> = {
-	title: "Variants/Rating Pro",
+	title: "Components/Variants/Rating Pro",
 	component: RatingPro,
 	tags: ["autodocs"],
 	parameters: {

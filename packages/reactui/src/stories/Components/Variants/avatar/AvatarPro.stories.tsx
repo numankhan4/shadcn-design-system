@@ -47,7 +47,7 @@ interface AvatarProStoryProps {
 }
 
 const meta: Meta<AvatarProStoryProps> = {
-    title: 'Variants/Avatar Pro',
+    title: 'Components/Variants/Avatar Pro',
     component: AvatarPro,
     parameters: {
         layout: 'centered',

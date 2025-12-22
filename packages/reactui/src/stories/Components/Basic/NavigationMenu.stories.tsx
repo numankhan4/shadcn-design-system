@@ -24,7 +24,7 @@ const meta: Meta<typeof NavigationMenu> = {
     docs: {
       description: {
         component:
-          'A navigation menu component for creating accessible, responsive navigation structures. Built on Radix UI with support for nested menus, keyboard navigation, and mobile-friendly layouts.',
+          'A navigation menu component for creating accessible, responsive navigation structures. Built on Radix UI with support for nested menus, keyboard navigation, and mobile-friendly layouts. A complete navigation menu showing all available features: dropdown menus with grids, simple lists, icon-based navigation, and responsive hidden items on mobile.',
       },
     },
   },
@@ -270,7 +270,7 @@ export const Default: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'A complete navigation menu showing all available features: dropdown menus with grids, simple lists, icon-based navigation, and responsive hidden items on mobile.',
+        story: '',
       },
       source: {
         code: `import {
