@@ -47,7 +47,7 @@ const meta = {
   render: (args) => (
     <DropdownMenu {...args}>
       <DropdownMenuTrigger>
-        <Button variant="outline">Open</Button>
+        <Button variant="outline" className="hover:!bg-accent-alt focus:!bg-accent-alt">Open</Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-44">
         <DropdownMenuLabel>My Account</DropdownMenuLabel>
@@ -80,7 +80,7 @@ export const WithShortcuts: Story = {
   render: (args) => (
     <DropdownMenu {...args}>
       <DropdownMenuTrigger>
-        <Button variant="outline">Open</Button>
+        <Button variant="outline" className="hover:!bg-accent-alt focus:!bg-accent-alt">Open</Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-44">
         <DropdownMenuLabel>Controls</DropdownMenuLabel>
@@ -104,7 +104,7 @@ export const WithSubmenus: Story = {
   render: (args) => (
     <DropdownMenu {...args}>
       <DropdownMenuTrigger>
-        <Button variant="outline">Open</Button>
+        <Button variant="outline" className="hover:!bg-accent-alt focus:!bg-accent-alt">Open</Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-44">
         <DropdownMenuItem>
@@ -150,7 +150,7 @@ export const WithRadioItems: Story = {
   render: (args) => (
     <DropdownMenu {...args}>
       <DropdownMenuTrigger>
-        <Button variant="outline">Open</Button>
+        <Button variant="outline" className="hover:!bg-accent-alt focus:!bg-accent-alt">Open</Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-44" align="start">
         <DropdownMenuLabel >Status</DropdownMenuLabel>
@@ -171,7 +171,7 @@ export const WithCheckboxes: Story = {
   render: (args) => (
     <DropdownMenu {...args}>
       <DropdownMenuTrigger>
-        <Button variant="outline">Open</Button>
+        <Button variant="outline" className="hover:!bg-accent-alt focus:!bg-accent-alt">Open</Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-44">
         <DropdownMenuCheckboxItem checked>
@@ -197,7 +197,7 @@ export const OpenDialog: Story = {
         <>
           <DropdownMenu modal={false}>
             <DropdownMenuTrigger asChild>
-              <Button variant="outline" aria-label="Open menu" size="icon">
+              <Button variant="outline" aria-label="Open menu" size="icon" className="hover:!bg-accent-alt focus:!bg-accent-alt">
                 <MoreHorizontalIcon />
               </Button>
             </DropdownMenuTrigger>
@@ -238,7 +238,7 @@ export const OpenDialog: Story = {
               </div>
               <DialogFooter>
                 <DialogClose asChild>
-                  <Button variant="outline">Cancel</Button>
+                  <Button variant="outline" className="hover:!bg-accent-alt focus:!bg-accent-alt">Cancel</Button>
                 </DialogClose>
                 <Button type="submit">Create</Button>
               </DialogFooter>
@@ -279,7 +279,7 @@ export const OpenDialog: Story = {
               </div>
               <DialogFooter>
                 <DialogClose asChild>
-                  <Button variant="outline">Cancel</Button>
+                  <Button variant="outline" className="hover:!bg-accent-alt focus:!bg-accent-alt">Cancel</Button>
                 </DialogClose>
                 <Button type="submit">Send Invite</Button>
               </DialogFooter>
