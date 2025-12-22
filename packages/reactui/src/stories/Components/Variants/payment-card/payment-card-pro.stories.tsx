@@ -13,7 +13,7 @@ import {
 } from "../../../../components/variants/payment-card/payment-card-pro"
 
 const meta: Meta<typeof PaymentCardPro> = {
-  title: 'Variants/PaymentCardPro',
+  title: 'Components/Variants/PaymentCardPro',
   component: PaymentCardPro,
   tags: ["autodocs"],
   parameters: {

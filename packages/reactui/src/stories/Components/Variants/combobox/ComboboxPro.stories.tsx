@@ -4,7 +4,7 @@ import { ComboboxPro, type ComboboxProOption, type ComboboxProGroup } from '../.
 import { User, Mail, Phone, MapPin, Building2, Code, Database, Cloud } from '@c4/shad-icons';
 
 const meta: Meta<typeof ComboboxPro> = {
-  title: 'Variants/ComboboxPro',
+  title: 'Components/Variants/ComboboxPro',
   component: ComboboxPro,
   parameters: {
     layout: 'centered',

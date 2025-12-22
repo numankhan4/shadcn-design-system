@@ -20,7 +20,7 @@ import {
 } from "../../../../components/variants/color-picker/index";
 
 const meta: Meta = {
-  title: "Variants/Color Picker",
+  title: "Components/Variants/Color Picker",
   component: ProColorPicker,
   tags: ["autodocs"],
   parameters: {

@@ -9,7 +9,7 @@ import { set } from 'react-hook-form';
 
 
 const meta: Meta<typeof TourPro> = {
-  title: 'Variants/TourPro',
+  title: 'Components/Variants/TourPro',
   component: TourPro,
   parameters: {
     layout: 'fullscreen',

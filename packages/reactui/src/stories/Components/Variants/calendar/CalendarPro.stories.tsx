@@ -45,7 +45,7 @@ interface CalendarProStoryProps {
 }
 
 const meta: Meta<CalendarProStoryProps> = {
-  title: 'Variants/Calendar Pro',
+  title: 'Components/Variants/Calendar Pro',
   component: CalendarPro,
   parameters: {
     layout: 'centered',
