@@ -12,11 +12,11 @@ const inlineEditVariants = cva(
   {
     variants: {
       size: {
-        xs: "text-xs min-h-6 gap-1",
-        sm: "text-sm min-h-8 gap-1.5",
-        base: "text-sm min-h-9 gap-2",
-        lg: "text-base min-h-10 gap-2",
-        xl: "text-lg min-h-12 gap-2.5",
+        xs: "!text-xs min-h-6 gap-1",
+        sm: "!text-sm min-h-8 gap-1",
+        base: "!text-sm min-h-8 gap-1",
+        lg: "!text-lg min-h-10 gap-1.5",
+        xl: "!text-xl min-h-12 gap-2",
       },
     },
     defaultVariants: {
@@ -32,7 +32,7 @@ const inputVariants = cva(
       size: {
         xs: "h-6 px-2 py-0.5 text-xs",
         sm: "h-8 px-2.5 py-1 text-sm",
-        base: "h-9 px-3 py-1 text-sm",
+        base: "h-8 px-3 py-1.5 text-sm",
         lg: "h-10 px-3.5 py-1.5 text-base",
         xl: "h-12 px-4 py-2 text-lg",
       },
@@ -104,6 +104,7 @@ export interface InlineEditProps
       placeholder?: string
       autoFocus?: boolean
       errorMessage?: string | null
+      size?: "xs" | "sm" | "base" | "lg" | "xl"
     },
     ref: React.Ref<any>
   ) => React.ReactNode
@@ -310,7 +311,7 @@ export const InlineEdit = React.forwardRef<HTMLDivElement, InlineEditProps>(
           ref={ref}
           className={cn(
             inlineEditVariants({ size }),
-            "group cursor-pointer border border-transparent hover:border-input rounded-md transition-colors",
+            "group cursor-pointer border border-transparent hover:border-input hover:bg-[var(--custom-background-input-30)] rounded-md transition-colors",
             alignItems === "center" ? "items-center" : "items-start",
             readViewFitContainerWidth && "w-full",
             disabled && "opacity-50 cursor-not-allowed",
@@ -367,42 +368,46 @@ export const InlineEdit = React.forwardRef<HTMLDivElement, InlineEditProps>(
       autoFocus: true,
       isInvalid: !!error,
       errorMessage: error || undefined,
+      size: size || undefined,
     }
 
     const editContent = editView
       ? editView(fieldProps, inputRef)
-      : (
-          <Input
-            ref={inputRef}
-            {...fieldProps}
-            aria-label={ariaLabel || label || "Edit value"}
-            aria-invalid={!!error}
-            maxLength={maxLength}
-            {...inputProps}
-            className={cn(
-              "flex-1 focus-visible:ring-[2px]",
-              hideActionButtons ? "rounded-md" : "rounded-none rounded-t-md rounded-bl-md relative z-[3]",
-              size === "xs" && "h-6 px-2 py-0.5 text-xs",
-              size === "sm" && "h-8 px-2.5 py-1 text-sm",
-              size === "base" && "h-9 px-3 py-2 text-sm",
-              size === "lg" && "h-10 px-3.5 py-2 text-base",
-              size === "xl" && "h-12 px-4 py-2.5 text-lg",
-              error && "border-destructive",
-              className
-            )}
-          />
-        )
+      : (() => {
+          const { size: _, ...inputFieldProps } = fieldProps
+          return (
+            <Input
+              ref={inputRef}
+              {...inputFieldProps}
+              aria-label={ariaLabel || label || "Edit value"}
+              aria-invalid={!!error}
+              maxLength={maxLength}
+              {...inputProps}
+              className={cn(
+                "flex-1 focus-visible:ring-[2px]",
+                hideActionButtons ? "rounded-md" : "rounded-none rounded-t-md rounded-bl-md relative z-[3]",
+                size === "xs" && "h-6 px-2 py-1 !text-xs",
+                size === "sm" && "h-8 px-2.5 py-1.5 !text-sm",
+                size === "base" && "h-8 px-3 py-1.5 !text-sm",
+                size === "lg" && "h-10 px-3.5 py-2.5 !text-lg",
+                size === "xl" && "h-12 px-4 py-3 !text-xl",
+                error && "border-destructive",
+                className
+              )}
+            />
+          )
+        })()
 
     // Tailwind v4 compliant action bar styles
-    const buttonBase = "inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive rounded-md"
+    const buttonBase = "inline-flex items-center justify-center gap-1 whitespace-nowrap text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive rounded-md"
     const actionSizeMap: Record<"sm"|"md"|"lg", string> = {
-      sm: "px-3 py-1 text-xs",
-      md: "px-4 py-2 text-sm",
-      lg: "px-5 py-3 text-base",
+      sm: "h-6 px-2 py-0.5 text-xs",
+      md: "h-7 px-2 py-1 text-xs",
+      lg: "h-10 px-4 py-2 text-base",
     }
     const cancelClasses = cn(
       buttonBase,
-      "border bg-background shadow-xs hover:bg-accent hover:text-accent-foreground dark:bg-input/30 dark:border-input dark:hover:bg-input/50",
+      "border bg-background shadow-xs hover:bg-accent hover:text-accent-foreground dark:border-input dark:hover:bg-accent",
       actionSizeMap[cancelButtonSize],
       cancelButtonClassName
     )
@@ -415,11 +420,11 @@ export const InlineEdit = React.forwardRef<HTMLDivElement, InlineEditProps>(
 
     const iconButtonBase = cn(
       buttonBase,
-      "size-9 p-0 border bg-background shadow-xs hover:bg-accent hover:text-accent-foreground dark:bg-input/30 dark:border-input dark:hover:bg-input/50"
+      "size-7 p-0 border bg-background shadow-xs hover:bg-accent hover:text-accent-foreground dark:border-input dark:hover:bg-accent"
     )
     const iconSaveClasses = cn(
       buttonBase,
-      "size-9 p-0 bg-primary text-primary-foreground hover:bg-primary/90"
+      "size-7 p-0 bg-primary text-primary-foreground hover:bg-primary/90"
     )
 
     return (
@@ -435,7 +440,7 @@ export const InlineEdit = React.forwardRef<HTMLDivElement, InlineEditProps>(
         {!hideActionButtons && (
         <div
           className={cn(
-            "inline-flex items-center gap-2 border border-muted bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background px-1.5 py-1 shadow-sm -mt-px rounded-bl-sm rounded-br-sm text-right justify-end",
+            "inline-flex items-center gap-1 border border-input !bg-card backdrop-blur supports-[backdrop-filter]:bg-background px-1.5 py-1 shadow-[var(--shadow-default-sm)] -mt-px rounded-bl-sm rounded-br-sm text-right justify-end",
             disabled && "opacity-50"
           )}
         >
@@ -449,7 +454,7 @@ export const InlineEdit = React.forwardRef<HTMLDivElement, InlineEditProps>(
                 aria-disabled={loading}
                 className={iconButtonBase}
               >
-                <X className="size-4" aria-hidden="true" />
+                <X className="size-3.5" aria-hidden="true" />
               </button>
               <button
                 type="button"
@@ -459,7 +464,7 @@ export const InlineEdit = React.forwardRef<HTMLDivElement, InlineEditProps>(
                 aria-disabled={loading}
                 className={iconSaveClasses}
               >
-                <Check className="size-4" aria-hidden="true" />
+                <Check className="size-3.5" aria-hidden="true" />
               </button>
             </>
           ) : (
