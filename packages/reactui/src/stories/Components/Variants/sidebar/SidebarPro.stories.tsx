@@ -343,7 +343,7 @@ function VersionSwitcher1({
             }
             {
               temporarilyExpanded &&
-              <SidebarProPinButton className="px-1.5 m-0 h-7" />
+              <SidebarProPinButton className="px-1.5 m-0 h-7 hover:bg-accent-alt" />
             }
           </div>
         </div>
@@ -412,7 +412,7 @@ function VersionSwitcher({
                   sideOffset={4}
                 >
                   {versions.map((version) => (
-                    <DropdownMenuItem key={version} onSelect={() => handleVersionSelect(version)}>
+                    <DropdownMenuItem key={version} onSelect={() => handleVersionSelect(version)} className="hover:bg-accent-alt">
                       v{version} {version === selectedVersion && <Check className="ml-auto" />}
                     </DropdownMenuItem>
                   ))}
@@ -421,7 +421,7 @@ function VersionSwitcher({
             }
             {
               (layout === "expanded" || temporarilyExpanded) &&
-              <SidebarProPinButton className="px-1.5 m-0  h-7" />
+              <SidebarProPinButton className="px-1.5 m-0  h-7 hover:bg-accent-alt" />
             }
           </div>
         </div>
@@ -1393,7 +1393,7 @@ export const PinnedExpandedSidebar: Story = {
         </SidebarPro>
 
         <main className="flex-1 p-7 bg-background overflow-auto">
-          <SidebarTrigger onClick={(e) => {
+          <SidebarTrigger className="hover:bg-accent-alt" onClick={(e) => {
             setLayout(layout === "compact" ? "expanded" : "compact")
             setInteractionMode(layout === "compact" ? "click" : "hover")
             setNestedMode(layout === "compact" ? "columns" : "collapsible")
@@ -1618,7 +1618,7 @@ export const PinnedExpandedWithHeadings: Story = {
         </SidebarPro>
 
         <main className="flex-1 p-7 bg-background overflow-auto">
-          <SidebarTrigger onClick={(e) => {
+          <SidebarTrigger className="hover:bg-accent-alt" onClick={(e) => {
             setLayout(layout === "compact" ? "expanded" : "compact")
             setInteractionMode(layout === "compact" ? "click" : "hover")
             setNestedMode(layout === "compact" ? "columns" : "collapsible")
@@ -1943,7 +1943,7 @@ export const WithoutLabel2Groups: Story = {
         </SidebarPro>
 
         <main className="flex-1 p-7 bg-background overflow-auto">
-          <SidebarTrigger onClick={(e) => {
+          <SidebarTrigger className="hover:bg-accent-alt" onClick={(e) => {
             setLayout(layout === "compact" ? "expanded" : "compact")
             setInteractionMode(layout === "compact" ? "click" : "hover")
             setNestedMode(layout === "compact" ? "columns" : "collapsible")
