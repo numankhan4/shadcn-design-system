@@ -150,7 +150,7 @@ function AvatarUploadStory({
             </div>
 
             <div className="text-center space-y-0.5">
-                <p className="text-sm font-medium">{currentFile ? 'Avatar uploaded' : 'Upload avatar'}</p>
+                <p className="text-sm font-medium text-card-foreground">{currentFile ? 'Avatar uploaded' : 'Upload avatar'}</p>
                 <p className="text-xs text-muted-foreground">PNG, JPG up to {formatBytes(maxSize)}</p>
             </div>
 
@@ -297,6 +297,7 @@ const meta: Meta<typeof UploadDemo> = {
     parameters: {
         layout: 'centered',
     },
+    tags: ['autodocs'],
 };
 
 export default meta;
@@ -333,6 +334,7 @@ export const GalleryUpload: Story = {
         accept: "image/*",
         multiple: true,
         title: "Upload images to gallery",
+        titleClassName: "text-card-foreground",
         subtitle: "Drag and drop images here or click to browse",
         supportText: "PNG, JPG, GIF up to 5MB each",
         showIcon: true,

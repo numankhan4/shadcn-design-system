@@ -12,12 +12,14 @@ import {Button} from "../../../../components/ui/Button";
 import {Alert, AlertDescription, AlertTitle} from "../../../../components/ui/alert";
 import {useFileUpload, formatBytes, FileMetadata} from "../../../../hooks/use-file-upload";
 import {cn} from "../../../../utils/cn";
+import { WithClassName } from '../../../../../dist/src/types/index';
 
 type GalleryProps = {
     maxFiles?: number;
     maxSize?: number;
     accept?: string;
     multiple?: boolean;
+    titleClassName?: string;
 };
 
 export function GalleryUploadStory({
@@ -25,6 +27,7 @@ export function GalleryUploadStory({
                                        maxSize = 5 * 1024 * 1024,
                                        accept = "image/*",
                                        multiple = true,
+                                       titleClassName = "",
                                    }: Readonly<GalleryProps>) {
     const [selectedImage, setSelectedImage] = useState<string | null>(null);
 
@@ -76,7 +79,7 @@ export function GalleryUploadStory({
             {/* Upload Dropzone */}
             <div
                 className={cn(
-                    "rounded-lg border border-dashed p-8 text-center transition-colors",
+                    "rounded-lg border border-dashed p-8 text-center transition-colors bg-card",
                     isDragging ? "border-primary bg-primary/5" : "border-muted-foreground/25 hover:border-muted-foreground/50"
                 )}
                 onDragEnter={handleDragEnter}
@@ -94,7 +97,7 @@ export function GalleryUploadStory({
                     </div>
 
                     <div className="space-y-2">
-                        <h3 className="text-lg font-semibold">Upload images to gallery</h3>
+                        <h3 className={cn("text-lg font-semibold", titleClassName)}>Upload images to gallery</h3>
                         <p className="text-sm text-muted-foreground">Drag and drop images here or click to browse</p>
                         <p className="text-xs text-muted-foreground">
                             PNG, JPG, GIF up to {formatBytes(maxSize)} each (max {maxFiles} files)
@@ -142,21 +145,21 @@ export function GalleryUploadStory({
                             <div
                                 className="absolute inset-0 flex items-center justify-center gap-2 rounded-lg bg-black/50 opacity-0 transition-opacity group-hover:opacity-100">
                                 {fileItem.preview && (
-                                    <Button variant="secondary" size="icon"
-                                            onClick={() => setSelectedImage(fileItem.preview!)} className="size-7">
+                                    <Button variant="secondary"  size="icon"
+                                            onClick={() => setSelectedImage(fileItem.preview!)} className="size-7 bg-background text-card-foreground">
                                         <ZoomInIcon/>
                                     </Button>
                                 )}
                                 <Button variant="secondary" size="icon" onClick={() => removeFile(fileItem.id)}
-                                        className="size-7">
+                                        className="size-7 bg-background text-card-foreground">
                                     <XIcon/>
                                 </Button>
                             </div>
                             {/* File Info */}
                             <div
-                                className="absolute bottom-0 left-0 right-0 rounded-b-lg bg-black/70 p-2 text-white opacity-0 transition-opacity group-hover:opacity-100">
-                                <p className="truncate text-xs font-medium">{fileItem.file.name}</p>
-                                <p className="text-xs text-gray-300">{formatBytes(fileItem.file.size)}</p>
+                                className="absolute bottom-0 left-0 right-0 rounded-b-lg bg-black p-2 text-white opacity-0 transition-opacity group-hover:opacity-100">
+                                <p className="truncate text-xs font-medium text-primary-foreground">{fileItem.file.name}</p>
+                                <p className="text-xs text-muted-foreground">{formatBytes(fileItem.file.size)}</p>
                             </div>
                         </div>
                     ))}
