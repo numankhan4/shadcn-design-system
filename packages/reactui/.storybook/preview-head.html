@@ -250,100 +250,63 @@
 
 
 
-<!-- Require shim (Storybook compatibility) -->
 <script>
-  if (typeof window !== 'undefined' && !window.require) {
-    window.require = function () {
-      return {};
-    };
+(function () {
+  if (!window.require) {
+    window.require = function () { return {}; };
   }
-</script>
-
-<!-- Global shim -->
-<script>
-  if (typeof window !== 'undefined' && !window.global) {
+  if (!window.global) {
     window.global = window;
   }
-</script>
 
-<!-- Preview Theme Controller -->
-<script>
-  (function previewThemeController() {
-    function isDark(theme) {
-      return theme === 'dark' || theme === 'highContrastDark';
+  function isDark(theme) {
+    return theme === 'dark' || theme === 'highContrastDark';
+  }
+
+  function applyTheme(theme, size) {
+    document.documentElement.setAttribute('data-theme', theme);
+    document.documentElement.classList.toggle('dark', isDark(theme));
+    if (size) {
+      document.documentElement.style.fontSize = size + 'px';
     }
+    try {
+      window.parent.postMessage(
+        { type: 'STORYBOOK_THEME_CHANGE', theme: theme, textSize: size || '16' },
+        '*'
+      );
+    } catch (e) {}
+  }
 
-    function applyTheme(theme, size) {
-      document.documentElement.setAttribute('data-theme', theme);
+  window.pvTheme = applyTheme;
 
-      if (size) {
-        document.documentElement.style.fontSize = size + 'px';
-      }
-
-      document.documentElement.classList.toggle('dark', isDark(theme));
-
-      try {
-        window.parent.postMessage(
-          {
-            type: 'STORYBOOK_THEME_CHANGE',
-            theme: theme,
-            textSize: size || '16'
-          },
-          '*'
-        );
-      } catch (e) {
-        /* ignore cross-origin errors */
-      }
+  window.addEventListener('message', function (e) {
+    if (e.data && e.data.type === 'STORYBOOK_THEME_APPLY') {
+      applyTheme(e.data.theme, e.data.textSize);
     }
+  });
 
-    // Expose single API
-    window.pvTheme = applyTheme;
-
-    // Listen for manager → preview messages
-    window.addEventListener('message', function (event) {
-      if (
-        event.data &&
-        event.data.type === 'STORYBOOK_THEME_APPLY'
-      ) {
-        applyTheme(event.data.theme, event.data.textSize);
-      }
+  var channel = window.__STORYBOOK_ADDONS_CHANNEL__;
+  if (channel) {
+    channel.on('globalsUpdated', function (d) {
+      if (!d.globals || !d.globals.theme) return;
+      applyTheme(d.globals.theme, d.globals.textSize);
     });
-
-    // Listen for Storybook globals
-    var channel = window.__STORYBOOK_ADDONS_CHANNEL__;
-    if (!channel) {
-      return;
-    }
-
-    channel.on('globalsUpdated', function (data) {
-      if (!data.globals || !data.globals.theme) {
-        return;
-      }
-
-      applyTheme(data.globals.theme, data.globals.textSize);
-    });
-
     channel.emit('getGlobals');
-  })();
-</script>
+  }
 
-<!-- Hide TOC on Welcome page -->
-<script>
-  function hideTocOnWelcomePage() {
-    var currentPath = window.location.href;
-    var isWelcomePage =
-      currentPath.toLowerCase().indexOf('introduction-welcome') !== -1;
+  function hideToc() {
+    var isWelcome = window.location.href
+      .toLowerCase()
+      .indexOf('introduction-welcome') !== -1;
 
-    var selectors = [
+    [
       '.css-1wizkyk',
       '.css-q7khkg',
       '.toc-wrapper',
       'p.css-ghy3je'
-    ];
-
-    selectors.forEach(function (selector) {
-      document.querySelectorAll(selector).forEach(function (el) {
-        if (isWelcomePage) {
+    ].forEach(function (sel) {
+      document.querySelectorAll(sel).forEach(function (el) {
+        if (isWelcome) {
           el.style.setProperty('display', 'none', 'important');
         } else {
           el.style.removeProperty('display');
@@ -353,19 +316,15 @@
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', hideTocOnWelcomePage);
+    document.addEventListener('DOMContentLoaded', hideToc);
   } else {
-    hideTocOnWelcomePage();
+    hideToc();
   }
 
-  var tocObserver = new MutationObserver(function () {
-    setTimeout(hideTocOnWelcomePage, 50);
-  });
+  new MutationObserver(function () {
+    setTimeout(hideToc, 50);
+  }).observe(document.documentElement, { childList: true, subtree: true });
 
-  tocObserver.observe(document.documentElement, {
-    childList: true,
-    subtree: true
-  });
-
-  setInterval(hideTocOnWelcomePage, 300);
+  setInterval(hideToc, 300);
+})();
 </script>
