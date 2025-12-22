@@ -148,7 +148,7 @@ import { cn } from "../../../../utils/cn";
 // };
 
 const meta: Meta<typeof SidebarPro> = {
-  title: 'Variants/SidebarPro',
+  title: 'Components/Variants/SidebarPro',
   component: SidebarPro,
   parameters: {
     layout: 'fullscreen',

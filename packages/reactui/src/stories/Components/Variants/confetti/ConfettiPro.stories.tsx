@@ -10,7 +10,7 @@ import { Button } from '../../../../components/ui/Button';
 import confetti from 'canvas-confetti';
 
 const meta: Meta = {
-  title: "Variants/ConfettiPro",
+  title: "Components/Variants/ConfettiPro",
   component: ConfettiPro,
   tags: ["autodocs"],
   parameters: {

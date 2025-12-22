@@ -56,6 +56,11 @@ This package provides customizable, themeable UI components based on ShadCN UI a
 - PostCSS is configured via `postcss.config.js` (do not override PostCSS config in `vite.config.js`).
 - If you see PostCSS errors, ensure all dependencies are aligned (see below).
 
+### Storybook Design Tokens Integration
+- Design tokens are **automatically synced** from `@c4/design-tokens` to Storybook's manager UI
+- The sync happens automatically when starting or building Storybook
+- See [STORYBOOK_TOKENS_SYNC.md](./docs/STORYBOOK_TOKENS_SYNC.md) for complete documentation
+
 ## Dependency Alignment (for troubleshooting)
 - `postcss`, `tailwindcss`, and `autoprefixer` must all be compatible (see package.json for working versions).
 - Do not override PostCSS plugins in `vite.config.js`—use `postcss.config.js` only.
