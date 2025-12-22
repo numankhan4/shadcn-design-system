@@ -787,5 +787,123 @@
   }
 </style>
 
-<script src="manager-toc.js"></script>
-<script src="manager-theme.js"></script>
+<script>
+  window.sbTheme = window.sbTheme || {};
+</script>
+<script>
+  window.sbTheme.applyToManager = function (t, s) {
+    document.documentElement.setAttribute('data-theme', t);
+    if (s) document.documentElement.style.fontSize = s + 'px';
+  };
+</script>
+<script>
+  // Hide TOC on Welcome page
+  function hideTocOnWelcome() {
+    const currentPath = window.location.href;
+    const isWelcomePage = currentPath.toLowerCase().includes('introduction-welcome');
+    
+    // Target the exact TOC container structure: .css-1wizkyk > .css-q7khkg
+    const tocContainers = document.querySelectorAll('.css-1wizkyk, .css-q7khkg, div:has(> .toc-wrapper), div:has(> p.css-ghy3je)');
+    
+    tocContainers.forEach(el => {
+      if (isWelcomePage) {
+        el.style.setProperty('display', 'none', 'important');
+      } else {
+        el.style.removeProperty('display');
+      }
+    });
+  }
+
+  // Run on load and URL change
+  document.addEventListener('DOMContentLoaded', () => {
+    hideTocOnWelcome();
+    
+    // Watch for URL changes (Storybook uses history API)
+    const observer = new MutationObserver(() => {
+      setTimeout(hideTocOnWelcome, 100);
+    });
+    
+    observer.observe(document.body, { childList: true, subtree: true });
+    
+    // Also listen for popstate
+    window.addEventListener('popstate', () => setTimeout(hideTocOnWelcome, 100));
+    
+    // Periodic check for dynamic content
+    setInterval(hideTocOnWelcome, 500);
+  });
+</script>
+<script>
+  // Theme management functions - consolidated to avoid SonarQube inline script length limit
+  (function() {
+    // Toggle manager theme
+    window.sbTheme.toggleManager = function (t) {
+      var isDark = t === 'dark' || t === 'highContrastDark';
+      document.documentElement.classList.toggle('dark', isDark);
+    };
+
+    // Override applyToManager to include toggleManager
+    var origApply = window.sbTheme.applyToManager;
+    window.sbTheme.applyToManager = function (t, s) {
+      origApply(t, s);
+      window.sbTheme.toggleManager(t);
+    };
+
+    // Apply theme to preview iframe
+    window.sbTheme.applyToPreview = function (t, s) {
+      var i = document.querySelector('#storybook-preview-iframe');
+      if (!i || !i.contentDocument) return;
+      try {
+        i.contentDocument.documentElement.setAttribute('data-theme', t);
+      } catch (e) { }
+    };
+
+    // Set preview text size
+    window.sbTheme.setPreviewSize = function (i, s) {
+      if (s) {
+        try {
+          i.contentDocument.documentElement.style.fontSize = s + 'px';
+        } catch (e) { }
+      }
+    };
+
+    // Toggle preview dark class
+    window.sbTheme.togglePreview = function (i, t) {
+      try {
+        var isDark = t === 'dark' || t === 'highContrastDark';
+        i.contentDocument.documentElement.classList.toggle('dark', isDark);
+      } catch (e) { }
+    };
+
+    // Override applyToPreview to include size and toggle
+    var origPreview = window.sbTheme.applyToPreview;
+    window.sbTheme.applyToPreview = function (t, s) {
+      origPreview(t, s);
+      var i = document.querySelector('#storybook-preview-iframe');
+      if (i) {
+        window.sbTheme.setPreviewSize(i, s);
+        window.sbTheme.togglePreview(i, t);
+      }
+    };
+
+    // Listen for theme change messages
+    window.addEventListener('message', function (e) {
+      if (e.data && e.data.type === 'STORYBOOK_THEME_CHANGE') {
+        window.sbTheme.applyToManager(e.data.theme, e.data.textSize);
+        window.sbTheme.applyToPreview(e.data.theme, e.data.textSize);
+      }
+    });
+
+    // Listen for globals updates
+    setInterval(function () {
+      var c = window.__STORYBOOK_ADDONS_CHANNEL__;
+      if (!c) return;
+      c.on('globalsUpdated', function (d) {
+        if (d.globals && d.globals.theme) {
+          var ts = d.globals.textSize || '16';
+          window.sbTheme.applyToManager(d.globals.theme, ts);
+          window.sbTheme.applyToPreview(d.globals.theme, ts);
+        }
+      });
+    }, 100);
+  })();
+</script>

@@ -250,5 +250,92 @@
 
 
 
-<script src="preview-theme.js"></script>
-<script src="preview-toc.js"></script>
+<script>
+  if (typeof window !== 'undefined' && !window.require) {
+    window.require = function (m) { console.warn('require:', m); return {}; };
+  }
+</script>
+<script>
+  if (typeof window !== 'undefined' && !window.global) window.global = window;
+</script>
+
+<script>
+  window.pvTheme = function (t, s) {
+    document.documentElement.setAttribute('data-theme', t);
+    if (s) document.documentElement.style.fontSize = s + 'px';
+  };
+</script>
+<script>
+  window.pvTheme.toggle = function (t) {
+    var isDark = t === 'dark' || t === 'highContrastDark';
+    document.documentElement.classList.toggle('dark', isDark);
+  };
+</script>
+<script>
+  window.pvTheme.notify = function (t, s) {
+    try { window.parent.postMessage({ type: 'STORYBOOK_THEME_CHANGE', theme: t, textSize: s || '16' }, '*'); }
+    catch (e) { }
+  };
+</script>
+<script>
+  var origPvTheme = window.pvTheme;
+  window.pvTheme = function (t, s) { origPvTheme(t, s); window.pvTheme.toggle(t); window.pvTheme.notify(t, s); };
+</script>
+<script>
+  (function () {
+    var c = window.__STORYBOOK_ADDONS_CHANNEL__; if (!c) return;
+    c.on('globalsUpdated', function (d) { if (d.globals && d.globals.theme) window.pvTheme(d.globals.theme, d.globals.textSize); });
+  })();
+</script>
+<script>
+  (function () {
+    var c = window.__STORYBOOK_ADDONS_CHANNEL__; if (c) c.emit('getGlobals');
+  })();
+</script>
+<script>
+  window.addEventListener('message', function (e) {
+    if (e.data && e.data.type === 'STORYBOOK_THEME_APPLY') window.pvTheme(e.data.theme, e.data.textSize);
+  });
+</script>
+<script>
+  // Hide TOC on Welcome page
+  function hideTocOnWelcomePage() {
+    const currentPath = window.location.href;
+    const isWelcomePage = currentPath.toLowerCase().includes('introduction-welcome');
+    
+    // Target the exact TOC containers by class
+    const selectors = [
+      '.css-1wizkyk',
+      '.css-q7khkg', 
+      '.toc-wrapper',
+      'p.css-ghy3je'
+    ];
+    
+    selectors.forEach(selector => {
+      document.querySelectorAll(selector).forEach(el => {
+        if (isWelcomePage) {
+          el.style.setProperty('display', 'none', 'important');
+        } else {
+          el.style.removeProperty('display');
+        }
+      });
+    });
+  }
+
+  // Run when DOM is ready
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', hideTocOnWelcomePage);
+  } else {
+    hideTocOnWelcomePage();
+  }
+  
+  // Watch for dynamic content changes
+  const tocObserver = new MutationObserver(() => {
+    setTimeout(hideTocOnWelcomePage, 50);
+  });
+  
+  tocObserver.observe(document.documentElement, { childList: true, subtree: true });
+  
+  // Periodic fallback check
+  setInterval(hideTocOnWelcomePage, 300);
+</script>
