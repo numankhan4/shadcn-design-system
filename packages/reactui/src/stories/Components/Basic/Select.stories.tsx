@@ -168,11 +168,11 @@ export const Playground: Story = {
               <SelectValue placeholder={args.placeholder} />
             </SelectTrigger>
             <SelectContent position={args.position} align={args.align}>
-              <SelectItem value="option1" className="hover:!bg-accent-alt">Option 1</SelectItem>
-              <SelectItem value="option2" className="hover:!bg-accent-alt">Option 2</SelectItem>
-              <SelectItem value="option3" className="hover:!bg-accent-alt">Option 3</SelectItem>
-              <SelectItem value="option4" className="hover:!bg-accent-alt">Option 4</SelectItem>
-              <SelectItem value="option5" className="hover:!bg-accent-alt">Option 5</SelectItem>
+              <SelectItem value="option1" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Option 1</SelectItem>
+              <SelectItem value="option2" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Option 2</SelectItem>
+              <SelectItem value="option3" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Option 3</SelectItem>
+              <SelectItem value="option4" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Option 4</SelectItem>
+              <SelectItem value="option5" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Option 5</SelectItem>
             </SelectContent>
           </Select>
         </div>
@@ -194,11 +194,11 @@ export const Default: Story = {
         <SelectValue placeholder="Select a fruit" />
       </SelectTrigger>
       <SelectContent>
-        <SelectItem value="apple" className="hover:!bg-accent-alt">Apple</SelectItem>
-        <SelectItem value="banana" className="hover:!bg-accent-alt">Banana</SelectItem>
-        <SelectItem value="orange" className="hover:!bg-accent-alt">Orange</SelectItem>
-        <SelectItem value="grape" className="hover:!bg-accent-alt">Grape</SelectItem>
-        <SelectItem value="mango" className="hover:!bg-accent-alt">Mango</SelectItem>
+        <SelectItem value="apple" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Apple</SelectItem>
+        <SelectItem value="banana" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Banana</SelectItem>
+        <SelectItem value="orange" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Orange</SelectItem>
+        <SelectItem value="grape" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Grape</SelectItem>
+        <SelectItem value="mango" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Mango</SelectItem>
       </SelectContent>
     </Select>
   ),
@@ -221,9 +221,9 @@ export const States: Story = {
             <SelectValue placeholder="Normal state" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="normal1" className="hover:!bg-accent-alt">Option 1</SelectItem>
-            <SelectItem value="normal2" className="hover:!bg-accent-alt">Option 2</SelectItem>
-            <SelectItem value="normal3" className="hover:!bg-accent-alt">Option 3</SelectItem>
+            <SelectItem value="normal1" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Option 1</SelectItem>
+            <SelectItem value="normal2" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Option 2</SelectItem>
+            <SelectItem value="normal3" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Option 3</SelectItem>
           </SelectContent>
         </Select>
       </div>
@@ -235,8 +235,8 @@ export const States: Story = {
             <SelectValue placeholder="Disabled state" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="disabled1" className="hover:!bg-accent-alt">Option 1</SelectItem>
-            <SelectItem value="disabled2" className="hover:!bg-accent-alt">Option 2</SelectItem>
+            <SelectItem value="disabled1" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Option 1</SelectItem>
+            <SelectItem value="disabled2" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Option 2</SelectItem>
           </SelectContent>
         </Select>
       </div>
@@ -248,9 +248,9 @@ export const States: Story = {
             <SelectValue placeholder="Select..." />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="pre-selected" className="hover:!bg-accent-alt">Pre-selected Option</SelectItem>
-            <SelectItem value="other1" className="hover:!bg-accent-alt">Other Option 1</SelectItem>
-            <SelectItem value="other2" className="hover:!bg-accent-alt">Other Option 2</SelectItem>
+            <SelectItem value="pre-selected" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Pre-selected Option</SelectItem>
+            <SelectItem value="other1" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Other Option 1</SelectItem>
+            <SelectItem value="other2" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Other Option 2</SelectItem>
           </SelectContent>
         </Select>
       </div>
@@ -262,9 +262,9 @@ export const States: Story = {
             <SelectValue placeholder="Some disabled items" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="enabled1" className="hover:!bg-accent-alt">Enabled Option 1</SelectItem>
-            <SelectItem value="disabled-item" disabled className="hover:!bg-accent-alt">Disabled Option</SelectItem>
-            <SelectItem value="enabled2" className="hover:!bg-accent-alt">Enabled Option 2</SelectItem>
+            <SelectItem value="enabled1" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Enabled Option 1</SelectItem>
+            <SelectItem value="disabled-item" disabled className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Disabled Option</SelectItem>
+            <SelectItem value="enabled2" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Enabled Option 2</SelectItem>
           </SelectContent>
         </Select>
       </div>
@@ -289,9 +289,9 @@ export const Sizes: Story = {
             <SelectValue placeholder="Extra small select (h-7)" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="xs1" className="hover:!bg-accent-alt">Extra Small Option 1</SelectItem>
-            <SelectItem value="xs2" className="hover:!bg-accent-alt">Extra Small Option 2</SelectItem>
-            <SelectItem value="xs3" className="hover:!bg-accent-alt">Extra Small Option 3</SelectItem>
+            <SelectItem value="xs1" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Extra Small Option 1</SelectItem>
+            <SelectItem value="xs2" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Extra Small Option 2</SelectItem>
+            <SelectItem value="xs3" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Extra Small Option 3</SelectItem>
           </SelectContent>
         </Select>
         <p className="text-xs text-muted-foreground">
@@ -306,9 +306,9 @@ export const Sizes: Story = {
             <SelectValue placeholder="Small select (h-8)" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="sm1" className="hover:!bg-accent-alt">Small Option 1</SelectItem>
-            <SelectItem value="sm2" className="hover:!bg-accent-alt">Small Option 2</SelectItem>
-            <SelectItem value="sm3" className="hover:!bg-accent-alt">Small Option 3</SelectItem>
+            <SelectItem value="sm1" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Small Option 1</SelectItem>
+            <SelectItem value="sm2" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Small Option 2</SelectItem>
+            <SelectItem value="sm3" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Small Option 3</SelectItem>
           </SelectContent>
         </Select>
         <p className="text-xs text-muted-foreground rounded-md text-sm">
@@ -323,9 +323,9 @@ export const Sizes: Story = {
             <SelectValue placeholder="Default select (h-9)" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="def1" className="hover:!bg-accent-alt">Default Option 1</SelectItem>
-            <SelectItem value="def2" className="hover:!bg-accent-alt">Default Option 2</SelectItem>
-            <SelectItem value="def3" className="hover:!bg-accent-alt">Default Option 3</SelectItem>
+            <SelectItem value="def1" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Default Option 1</SelectItem>
+            <SelectItem value="def2" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Default Option 2</SelectItem>
+            <SelectItem value="def3" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Default Option 3</SelectItem>
           </SelectContent>
         </Select>
         <p className="text-xs text-muted-foreground">
@@ -340,9 +340,9 @@ export const Sizes: Story = {
             <SelectValue placeholder="Large select (h-10)" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="lg1" className="hover:!bg-accent-alt">Large Option 1</SelectItem>
-            <SelectItem value="lg2" className="hover:!bg-accent-alt">Large Option 2</SelectItem>
-            <SelectItem value="lg3" className="hover:!bg-accent-alt">Large Option 3</SelectItem>
+            <SelectItem value="lg1" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Large Option 1</SelectItem>
+            <SelectItem value="lg2" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Large Option 2</SelectItem>
+            <SelectItem value="lg3" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Large Option 3</SelectItem>
           </SelectContent>
         </Select>
         <p className="text-xs text-muted-foreground">
@@ -369,24 +369,24 @@ export const WithGroups: Story = {
       <SelectContent>
         <SelectGroup>
           <SelectLabel>North America</SelectLabel>
-          <SelectItem value="est" className="hover:!bg-accent-alt">Eastern Standard Time (EST)</SelectItem>
-          <SelectItem value="cst" className="hover:!bg-accent-alt">Central Standard Time (CST)</SelectItem>
-          <SelectItem value="mst" className="hover:!bg-accent-alt">Mountain Standard Time (MST)</SelectItem>
-          <SelectItem value="pst" className="hover:!bg-accent-alt">Pacific Standard Time (PST)</SelectItem>
+          <SelectItem value="est" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Eastern Standard Time (EST)</SelectItem>
+          <SelectItem value="cst" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Central Standard Time (CST)</SelectItem>
+          <SelectItem value="mst" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Mountain Standard Time (MST)</SelectItem>
+          <SelectItem value="pst" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Pacific Standard Time (PST)</SelectItem>
         </SelectGroup>
         <SelectSeparator />
         <SelectGroup>
           <SelectLabel>Europe</SelectLabel>
-          <SelectItem value="gmt" className="hover:!bg-accent-alt">Greenwich Mean Time (GMT)</SelectItem>
-          <SelectItem value="cet" className="hover:!bg-accent-alt">Central European Time (CET)</SelectItem>
-          <SelectItem value="eet" className="hover:!bg-accent-alt">Eastern European Time (EET)</SelectItem>
+          <SelectItem value="gmt" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Greenwich Mean Time (GMT)</SelectItem>
+          <SelectItem value="cet" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Central European Time (CET)</SelectItem>
+          <SelectItem value="eet" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Eastern European Time (EET)</SelectItem>
         </SelectGroup>
         <SelectSeparator />
         <SelectGroup>
           <SelectLabel>Asia</SelectLabel>
-          <SelectItem value="ist" className="hover:!bg-accent-alt">India Standard Time (IST)</SelectItem>
-          <SelectItem value="jst" className="hover:!bg-accent-alt">Japan Standard Time (JST)</SelectItem>
-          <SelectItem value="cst-china" className="hover:!bg-accent-alt">China Standard Time (CST)</SelectItem>
+          <SelectItem value="ist" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >India Standard Time (IST)</SelectItem>
+          <SelectItem value="jst" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Japan Standard Time (JST)</SelectItem>
+          <SelectItem value="cst-china" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >China Standard Time (CST)</SelectItem>
         </SelectGroup>
       </SelectContent>
     </Select>
@@ -407,26 +407,26 @@ export const Scrollable: Story = {
         <SelectValue placeholder="Select a country" />
       </SelectTrigger>
       <SelectContent className="!max-h-[300px]">
-        <SelectItem value="us" className="hover:!bg-accent-alt">United States</SelectItem>
-        <SelectItem value="uk" className="hover:!bg-accent-alt">United Kingdom</SelectItem>
-        <SelectItem value="ca" className="hover:!bg-accent-alt">Canada</SelectItem>
-        <SelectItem value="au" className="hover:!bg-accent-alt">Australia</SelectItem>
-        <SelectItem value="de" className="hover:!bg-accent-alt">Germany</SelectItem>
-        <SelectItem value="fr" className="hover:!bg-accent-alt">France</SelectItem>
-        <SelectItem value="it" className="hover:!bg-accent-alt">Italy</SelectItem>
-        <SelectItem value="es" className="hover:!bg-accent-alt">Spain</SelectItem>
-        <SelectItem value="nl" className="hover:!bg-accent-alt">Netherlands</SelectItem>
-        <SelectItem value="se" className="hover:!bg-accent-alt">Sweden</SelectItem>
-        <SelectItem value="no" className="hover:!bg-accent-alt">Norway</SelectItem>
-        <SelectItem value="dk" className="hover:!bg-accent-alt">Denmark</SelectItem>
-        <SelectItem value="fi" className="hover:!bg-accent-alt">Finland</SelectItem>
-        <SelectItem value="pl" className="hover:!bg-accent-alt">Poland</SelectItem>
-        <SelectItem value="jp" className="hover:!bg-accent-alt">Japan</SelectItem>
-        <SelectItem value="cn" className="hover:!bg-accent-alt">China</SelectItem>
-        <SelectItem value="in" className="hover:!bg-accent-alt">India</SelectItem>
-        <SelectItem value="br" className="hover:!bg-accent-alt">Brazil</SelectItem>
-        <SelectItem value="mx" className="hover:!bg-accent-alt">Mexico</SelectItem>
-        <SelectItem value="ar" className="hover:!bg-accent-alt">Argentina</SelectItem>
+        <SelectItem value="us" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >United States</SelectItem>
+        <SelectItem value="uk" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >United Kingdom</SelectItem>
+        <SelectItem value="ca" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Canada</SelectItem>
+        <SelectItem value="au" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Australia</SelectItem>
+        <SelectItem value="de" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Germany</SelectItem>
+        <SelectItem value="fr" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >France</SelectItem>
+        <SelectItem value="it" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Italy</SelectItem>
+        <SelectItem value="es" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Spain</SelectItem>
+        <SelectItem value="nl" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Netherlands</SelectItem>
+        <SelectItem value="se" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Sweden</SelectItem>
+        <SelectItem value="no" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Norway</SelectItem>
+        <SelectItem value="dk" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Denmark</SelectItem>
+        <SelectItem value="fi" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Finland</SelectItem>
+        <SelectItem value="pl" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Poland</SelectItem>
+        <SelectItem value="jp" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Japan</SelectItem>
+        <SelectItem value="cn" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >China</SelectItem>
+        <SelectItem value="in" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >India</SelectItem>
+        <SelectItem value="br" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Brazil</SelectItem>
+        <SelectItem value="mx" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Mexico</SelectItem>
+        <SelectItem value="ar" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Argentina</SelectItem>
       </SelectContent>
     </Select>
   ),
@@ -449,10 +449,10 @@ export const WithLabels: Story = {
             <SelectValue placeholder="Select a framework" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="next" className="hover:!bg-accent-alt">Next.js</SelectItem>
-            <SelectItem value="react" className="hover:!bg-accent-alt">React</SelectItem>
-            <SelectItem value="vue" className="hover:!bg-accent-alt">Vue</SelectItem>
-            <SelectItem value="svelte" className="hover:!bg-accent-alt">Svelte</SelectItem>
+            <SelectItem value="next" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Next.js</SelectItem>
+            <SelectItem value="react" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >React</SelectItem>
+            <SelectItem value="vue" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Vue</SelectItem>
+            <SelectItem value="svelte" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Svelte</SelectItem>
           </SelectContent>
         </Select>
       </div>
@@ -469,10 +469,10 @@ export const WithLabels: Story = {
             <SelectValue placeholder="Select a language" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="typescript" className="hover:!bg-accent-alt">TypeScript</SelectItem>
-            <SelectItem value="javascript" className="hover:!bg-accent-alt">JavaScript</SelectItem>
-            <SelectItem value="python" className="hover:!bg-accent-alt">Python</SelectItem>
-            <SelectItem value="rust" className="hover:!bg-accent-alt">Rust</SelectItem>
+            <SelectItem value="typescript" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >TypeScript</SelectItem>
+            <SelectItem value="javascript" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >JavaScript</SelectItem>
+            <SelectItem value="python" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Python</SelectItem>
+            <SelectItem value="rust" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Rust</SelectItem>
           </SelectContent>
         </Select>
         <p className="text-sm text-muted-foreground">
@@ -517,10 +517,10 @@ export const InForms: Story = {
                 <SelectValue placeholder="Select a role" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="admin" className="hover:!bg-accent-alt">Administrator</SelectItem>
-                <SelectItem value="editor" className="hover:!bg-accent-alt">Editor</SelectItem>
-                <SelectItem value="viewer" className="hover:!bg-accent-alt">Viewer</SelectItem>
-                <SelectItem value="guest" className="hover:!bg-accent-alt">Guest</SelectItem>
+                <SelectItem value="admin" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Administrator</SelectItem>
+                <SelectItem value="editor" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Editor</SelectItem>
+                <SelectItem value="viewer" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Viewer</SelectItem>
+                <SelectItem value="guest" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Guest</SelectItem>
               </SelectContent>
             </Select>
           </div>
@@ -534,16 +534,16 @@ export const InForms: Story = {
               <SelectContent>
                 <SelectGroup>
                   <SelectLabel>Engineering</SelectLabel>
-                  <SelectItem value="frontend" className="hover:!bg-accent-alt">Frontend</SelectItem>
-                  <SelectItem value="backend" className="hover:!bg-accent-alt">Backend</SelectItem>
-                  <SelectItem value="devops" className="hover:!bg-accent-alt">DevOps</SelectItem>
+                  <SelectItem value="frontend" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Frontend</SelectItem>
+                  <SelectItem value="backend" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Backend</SelectItem>
+                  <SelectItem value="devops" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >DevOps</SelectItem>
                 </SelectGroup>
                 <SelectSeparator />
                 <SelectGroup>
                   <SelectLabel>Business</SelectLabel>
-                  <SelectItem value="sales" className="hover:!bg-accent-alt">Sales</SelectItem>
-                  <SelectItem value="marketing" className="hover:!bg-accent-alt">Marketing</SelectItem>
-                  <SelectItem value="support" className="hover:!bg-accent-alt">Support</SelectItem>
+                  <SelectItem value="sales" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Sales</SelectItem>
+                  <SelectItem value="marketing" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Marketing</SelectItem>
+                  <SelectItem value="support" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Support</SelectItem>
                 </SelectGroup>
               </SelectContent>
             </Select>
@@ -556,10 +556,10 @@ export const InForms: Story = {
                 <SelectValue placeholder="Select status" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="active" className="hover:!bg-accent-alt">🟢 Active</SelectItem>
-                <SelectItem value="inactive" className="hover:!bg-accent-alt">⚫ Inactive</SelectItem>
-                <SelectItem value="pending" className="hover:!bg-accent-alt">🟡 Pending</SelectItem>
-                <SelectItem value="suspended" className="hover:!bg-accent-alt">🔴 Suspended</SelectItem>
+                <SelectItem value="active" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >🟢 Active</SelectItem>
+                <SelectItem value="inactive" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >⚫ Inactive</SelectItem>
+                <SelectItem value="pending" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >🟡 Pending</SelectItem>
+                <SelectItem value="suspended" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >🔴 Suspended</SelectItem>
               </SelectContent>
             </Select>
           </div>
@@ -605,7 +605,7 @@ export const StatusSelector: Story = {
           </SelectTrigger>
           <SelectContent>
             {statuses.map((status) => (
-              <SelectItem key={status.value} value={status.value} className="hover:!bg-accent-alt">
+              <SelectItem key={status.value} value={status.value} className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >
                 <span className="flex items-center gap-2">
                   <span className={`w-2 h-2 rounded-full ${status.bg}`} />
                   <span className={status.color}>{status.label}</span>
@@ -651,9 +651,9 @@ export const Positioning: Story = {
             <SelectValue placeholder="Popper position" />
           </SelectTrigger>
           <SelectContent position="popper">
-            <SelectItem value="option1" className="hover:!bg-accent-alt">Option 1</SelectItem>
-            <SelectItem value="option2" className="hover:!bg-accent-alt">Option 2</SelectItem>
-            <SelectItem value="option3" className="hover:!bg-accent-alt">Option 3</SelectItem>
+            <SelectItem value="option1" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Option 1</SelectItem>
+            <SelectItem value="option2" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Option 2</SelectItem>
+            <SelectItem value="option3" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Option 3</SelectItem>
           </SelectContent>
         </Select>
         <p className="text-xs text-muted-foreground">
@@ -668,9 +668,9 @@ export const Positioning: Story = {
             <SelectValue placeholder="Item aligned" />
           </SelectTrigger>
           <SelectContent position="item-aligned">
-            <SelectItem value="option1" className="hover:!bg-accent-alt">Option 1</SelectItem>
-            <SelectItem value="option2" className="hover:!bg-accent-alt">Option 2</SelectItem>
-            <SelectItem value="option3" className="hover:!bg-accent-alt">Option 3</SelectItem>
+            <SelectItem value="option1" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Option 1</SelectItem>
+            <SelectItem value="option2" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Option 2</SelectItem>
+            <SelectItem value="option3" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Option 3</SelectItem>
           </SelectContent>
         </Select>
         <p className="text-xs text-muted-foreground">
@@ -685,9 +685,9 @@ export const Positioning: Story = {
             <SelectValue placeholder="Align start" />
           </SelectTrigger>
           <SelectContent align="start">
-            <SelectItem value="option1" className="hover:!bg-accent-alt">Option 1</SelectItem>
-            <SelectItem value="option2" className="hover:!bg-accent-alt">Option 2</SelectItem>
-            <SelectItem value="option3" className="hover:!bg-accent-alt">Option 3</SelectItem>
+            <SelectItem value="option1" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Option 1</SelectItem>
+            <SelectItem value="option2" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Option 2</SelectItem>
+            <SelectItem value="option3" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Option 3</SelectItem>
           </SelectContent>
         </Select>
       </div>
@@ -699,9 +699,9 @@ export const Positioning: Story = {
             <SelectValue placeholder="Align end" />
           </SelectTrigger>
           <SelectContent align="end">
-            <SelectItem value="option1" className="hover:!bg-accent-alt">Option 1</SelectItem>
-            <SelectItem value="option2" className="hover:!bg-accent-alt">Option 2</SelectItem>
-            <SelectItem value="option3" className="hover:!bg-accent-alt">Option 3</SelectItem>
+            <SelectItem value="option1" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Option 1</SelectItem>
+            <SelectItem value="option2" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Option 2</SelectItem>
+            <SelectItem value="option3" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Option 3</SelectItem>
           </SelectContent>
         </Select>
       </div>
@@ -726,11 +726,11 @@ export const WithIcons: Story = {
             <SelectValue placeholder="Select payment method" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="credit-card" className="hover:!bg-accent-alt">💳 Credit Card</SelectItem>
-            <SelectItem value="paypal" className="hover:!bg-accent-alt">🅿️ PayPal</SelectItem>
-            <SelectItem value="apple-pay" className="hover:!bg-accent-alt">🍎 Apple Pay</SelectItem>
-            <SelectItem value="google-pay" className="hover:!bg-accent-alt">🌐 Google Pay</SelectItem>
-            <SelectItem value="bank" className="hover:!bg-accent-alt">🏦 Bank Transfer</SelectItem>
+            <SelectItem value="credit-card" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >💳 Credit Card</SelectItem>
+            <SelectItem value="paypal" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >🅿️ PayPal</SelectItem>
+            <SelectItem value="apple-pay" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >🍎 Apple Pay</SelectItem>
+            <SelectItem value="google-pay" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >🌐 Google Pay</SelectItem>
+            <SelectItem value="bank" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >🏦 Bank Transfer</SelectItem>
           </SelectContent>
         </Select>
       </div>
@@ -742,10 +742,10 @@ export const WithIcons: Story = {
             <SelectValue placeholder="Select priority" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="low" className="hover:!bg-accent-alt">🔵 Low Priority</SelectItem>
-            <SelectItem value="medium" className="hover:!bg-accent-alt">🟡 Medium Priority</SelectItem>
-            <SelectItem value="high" className="hover:!bg-accent-alt">🟠 High Priority</SelectItem>
-            <SelectItem value="critical" className="hover:!bg-accent-alt">🔴 Critical</SelectItem>
+            <SelectItem value="low" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >🔵 Low Priority</SelectItem>
+            <SelectItem value="medium" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >🟡 Medium Priority</SelectItem>
+            <SelectItem value="high" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >🟠 High Priority</SelectItem>
+            <SelectItem value="critical" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >🔴 Critical</SelectItem>
           </SelectContent>
         </Select>
       </div>
@@ -759,16 +759,16 @@ export const WithIcons: Story = {
           <SelectContent>
             <SelectGroup>
               <SelectLabel>Documents</SelectLabel>
-              <SelectItem value="pdf" className="hover:!bg-accent-alt">📄 PDF Document</SelectItem>
-              <SelectItem value="doc" className="hover:!bg-accent-alt">📝 Word Document</SelectItem>
-              <SelectItem value="xls" className="hover:!bg-accent-alt">📊 Excel Spreadsheet</SelectItem>
+              <SelectItem value="pdf" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >📄 PDF Document</SelectItem>
+              <SelectItem value="doc" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >📝 Word Document</SelectItem>
+              <SelectItem value="xls" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >📊 Excel Spreadsheet</SelectItem>
             </SelectGroup>
             <SelectSeparator />
             <SelectGroup>
               <SelectLabel>Images</SelectLabel>
-              <SelectItem value="jpg" className="hover:!bg-accent-alt">🖼️ JPEG Image</SelectItem>
-              <SelectItem value="png" className="hover:!bg-accent-alt">🎨 PNG Image</SelectItem>
-              <SelectItem value="svg" className="hover:!bg-accent-alt">✨ SVG Vector</SelectItem>
+              <SelectItem value="jpg" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >🖼️ JPEG Image</SelectItem>
+              <SelectItem value="png" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >🎨 PNG Image</SelectItem>
+              <SelectItem value="svg" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >✨ SVG Vector</SelectItem>
             </SelectGroup>
           </SelectContent>
         </Select>
@@ -808,7 +808,7 @@ export const ComplexOptions: Story = {
             </SelectTrigger>
             <SelectContent>
               {options.map((option) => (
-                <SelectItem key={option.value} value={option.value} className="hover:!bg-accent-alt">
+                <SelectItem key={option.value} value={option.value} className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >
                   <div className="flex items-center justify-between gap-4">
                     <span className="font-medium">{option.name}</span>
                     <span className="text-xs text-muted-foreground">{option.price}</span>
