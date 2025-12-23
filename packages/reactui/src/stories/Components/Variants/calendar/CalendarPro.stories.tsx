@@ -125,7 +125,7 @@ const meta: Meta<CalendarProStoryProps> = {
   },
   decorators: [
     (Story) => (
-      <div style={{ padding: '2rem', maxWidth: '800px' }}>
+      <div style={{ padding: '2rem', maxWidth: '1200px' }}>
         <Story />
       </div>
     ),
@@ -187,6 +187,7 @@ export const Playground: Story = {
           selected={getSelected()}
           onSelect={handleSelect}
           className={args.className}
+          classNames={{ today: "bg-transparent "}}
         />
 
         <div className="p-4 bg-muted rounded-lg space-y-2">
@@ -252,11 +253,11 @@ function App() {
 export const Default: Story = {
   args: {
     mode: 'single',
-    size: 'sm',
+    size: 'md',
     className: 'border rounded-lg shadow-sm',
   },
   render: (args) => {
-    const [date, setDate] = React.useState<Date | undefined>();
+    const [date, setDate] = React.useState<Date | undefined>(new Date());
 
     return (
       <div className="space-y-4">
@@ -268,6 +269,7 @@ export const Default: Story = {
         </div>
         <CalendarPro
           {...args}
+          classNames={{ today: "bg-transparent"}}
           selected={date}
           onSelect={setDate}
         />
@@ -321,12 +323,14 @@ export const Small: Story = {
     }
   },
   render: (args) => {
-    const [selectedDates, setSelectedDates] = React.useState<Date[] | undefined>([]); 
+    const [selectedDates, setSelectedDates] = React.useState<Date | undefined>(new Date());
     return (
       <CalendarPro
         {...args}
         selected={selectedDates}
         onSelect={setSelectedDates}
+        classNames={{ today: "bg-transparent" }}
+
       />
     );
   },
@@ -334,8 +338,8 @@ export const Small: Story = {
 
 export const CaptionLayout: Story = {
   args: {
-    mode: 'single',
-    size: 'lg',
+    mode: 'multiple',
+    size: 'md',
     className: 'border rounded-lg shadow-sm',
     captionLayout: "dropdown"
   },
@@ -343,7 +347,7 @@ export const CaptionLayout: Story = {
     docs: {
       source: {
         code: `<CalendarPro 
-  mode="single" 
+  mode="multiple" 
   size="lg" 
   className="border rounded-lg shadow-sm"
   captionLayout="dropdown"
@@ -355,12 +359,13 @@ export const CaptionLayout: Story = {
     }
   },
   render: (args) => {
-    const [selectedDates, setSelectedDates] = React.useState<Date[] | undefined>([]); 
+    const [selectedDates, setSelectedDates] = React.useState<Date[] | undefined>([new Date(), new Date(new Date().setDate(new Date().getDate() + 3))]);
     return (
       <CalendarPro
         {...args}
         selected={selectedDates}
         onSelect={setSelectedDates}
+        classNames={{ today: "bg-transparent" }}
       />
     );
   },
@@ -387,7 +392,7 @@ export const MultipleSelection: Story = {
     }
   },
   render: (args) => {
-    const [selectedDates, setSelectedDates] = React.useState<Date[] | undefined>([]); 
+    const [selectedDates, setSelectedDates] = React.useState<Date[] | undefined>([]);
     return (
       <CalendarPro
         {...args}
@@ -416,7 +421,7 @@ export const WithSelection: Story = {
           defaultMonth={dateRange?.from}
           selected={dateRange}
           onSelect={setDateRange}
-          numberOfMonths={2}
+          numberOfMonths={3}
           className="rounded-lg border shadow-sm"
         />
         <div style={{ marginTop: '1rem', fontSize: '0.875rem' }}>
@@ -457,7 +462,7 @@ export const WithSelection: Story = {
 export const WithPresetsRange: Story = {
   render: (args) => {
     const [dateRange, setDateRange] = React.useState<DateRange | undefined>({
-      from: new Date(),
+      from: new Date(new Date().setDate(new Date().getDate() -1)),
       to: new Date(new Date().setDate(new Date().getDate() + 7)),
     });
 
@@ -481,7 +486,7 @@ export const WithPresetsRange: Story = {
           selected={dateRange}
           onSelect={handleSelect}
           size="md"
-          className="border rounded-md shadow-sm p-3"
+          className="border rounded-md shadow-sm"
           calendarClassName="p-0"
         />
         <div style={{ marginTop: '1rem', fontSize: '0.875rem' }}>
@@ -557,7 +562,7 @@ export const WithPresets: Story = {
           onSelect={handleSelect}
           size="md"
           numberOfMonths={2}
-          className="border rounded-lg shadow-sm p-3"
+          className="border rounded-lg shadow-sm"
           calendarClassName="p-0"
         />
         <div style={{ marginTop: '1rem', fontSize: '0.875rem' }}>
@@ -594,7 +599,7 @@ const handleSelect = (date: any) => {
   selected={dateRange}
   onSelect={handleSelect}
   size="md"
-  className="border rounded-md shadow-sm p-3"
+  className="border rounded-md shadow-sm"
   calendarClassName="p-0"
 />`,
       },
@@ -632,7 +637,7 @@ export const WithCaptionLayoutPresets: Story = {
           selected={dateRange}
           onSelect={handleSelect}
           size="md"
-          className="border rounded-md shadow-sm p-3"
+          className="border rounded-md shadow-sm "
           calendarClassName="p-0"
           captionLayout={args.captionLayout}
         />
@@ -706,12 +711,13 @@ export const WithCustomPresets: Story = {
           selected={dateRange}
           onSelect={handleSelect}
           size="md"
+          numberOfMonths={3}
           presets={[
             { label: 'Today', value: 'today' },
             { label: 'Yesterday', value: 'yesterday' },
             { label: 'This Week', value: 'this-week' },
           ]}
-          className="border rounded-md shadow-sm p-3"
+          className="border rounded-md shadow-sm"
           calendarClassName="p-0"
         />
         <div style={{ marginTop: '1rem', fontSize: '0.875rem' }}>
@@ -741,6 +747,7 @@ const customPresets = [
   selected={dateRange}
   onSelect={setDateRange}
   size="md"
+   numberOfMonths={3}
   presets={customPresets}
   className="border rounded-md shadow-sm p-3"
   calendarClassName="p-0"
@@ -767,7 +774,6 @@ export const WithPresetsHidden: Story = {
           size="md"
           showPresets={false}
           className="border rounded-md shadow-sm"
-          calendarClassName="p-4"
         />
       </div>
     );
@@ -787,7 +793,6 @@ export const WithPresetsHidden: Story = {
   size="md"
   showPresets={false}
   className="border rounded-md shadow-sm"
-  calendarClassName="p-4"
 />`,
       },
       description: {
