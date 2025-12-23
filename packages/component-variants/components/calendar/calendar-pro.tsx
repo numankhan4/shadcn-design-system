@@ -196,6 +196,7 @@ const CalendarWithPresets = React.forwardRef<
   selected,
   onSelect,
   mode = 'single',
+  presetClassName,
   ...props
 }, ref) => {
   const sizeClass = size ? sizeVariants[size as keyof typeof sizeVariants] : '';
@@ -205,7 +206,7 @@ const CalendarWithPresets = React.forwardRef<
   const handlePresetClick = (presetValue: string) => {
     setSelectedPreset(presetValue);
     const presetDate = getPresetDate(presetValue);
-    
+
     // Navigate calendar to show the preset date range
     if (presetDate) {
       if (typeof presetDate === 'object' && 'from' in presetDate) {
@@ -219,7 +220,6 @@ const CalendarWithPresets = React.forwardRef<
         setMonth(presetDate[0]);
       }
     }
-    
     if (onSelect) {
       onSelect(presetDate);
     }
@@ -259,26 +259,28 @@ const CalendarWithPresets = React.forwardRef<
   };
 
   return (
-    <div ref={ref} className={cn("flex gap-4", className)}>
-      {showPresets && presets.length > 0 && (
-        <div className="flex flex-col gap-2 min-w-[120px]">
-          {presets.map((preset: PresetOption) => (
-            <Button
-              key={preset.value}
-              variant="ghost"
-              size="sm"
-              className={cn(
-                "justify-start font-normal",
-                sizeClass,
-                isPresetActive(preset.value) && "bg-accent text-accent-foreground"
-              )}
-              onClick={() => handlePresetClick(preset.value)}
-            >
-              {preset.label}
-            </Button>
-          ))}
-        </div>
-      )}
+    <div ref={ref} className={cn("flex flex-col md:flex-row", className)}>
+      <div className='border-b md:border-b-0 md:border-r border-sidebar-border'>
+        {showPresets && presets.length > 0 && (
+          <div className={cn("flex flex-row w-[350px] flex-wrap md:flex-col md:w-auto gap-2 min-w-[120px] p-3 overflow-x-auto md:overflow-x-visible", presetClassName)}>
+            {presets.map((preset: PresetOption) => (
+              <Button
+                key={preset.value}
+                variant="ghost"
+                size="sm"
+                className={cn(
+                  "justify-start font-normal whitespace-nowrap",
+                  sizeClass,
+                  isPresetActive(preset.value) && "bg-accent text-accent-foreground"
+                )}
+                onClick={() => handlePresetClick(preset.value)}
+              >
+                {preset.label}
+              </Button>
+            ))}
+          </div>
+        )}
+      </div>
       <div>
         <Calendar
           mode={mode}
@@ -286,7 +288,7 @@ const CalendarWithPresets = React.forwardRef<
           onSelect={onSelect}
           month={month}
           onMonthChange={setMonth}
-          className={cn(sizeClass, calendarClassName)}
+          className={cn(sizeClass, calendarClassName,"p-3")}
           {...props}
         />
       </div>
@@ -315,7 +317,7 @@ export {
 // </CalendarProDayButton>
 
 // 3. Calendar with Presets:
-// <CalendarWithPresets 
+// <CalendarWithPresets
 //   mode="single"
 //   selected={selectedDate}
 //   onSelect={setSelectedDate}
@@ -323,7 +325,7 @@ export {
 // />
 
 // 4. Calendar with Custom Presets:
-// <CalendarWithPresets 
+// <CalendarWithPresets
 //   mode="range"
 //   selected={selectedRange}
 //   onSelect={setSelectedRange}
