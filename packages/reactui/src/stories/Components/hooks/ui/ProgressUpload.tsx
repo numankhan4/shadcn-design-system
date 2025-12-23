@@ -260,7 +260,7 @@ export default function ProgressUpload({
                     </div>
 
                     <div className="space-y-2">
-                        <h3 className="text-lg font-semibold">Upload your files</h3>
+                        <h3 className="text-md text-card-foreground font-semibold">Upload your files</h3>
                         <p className="text-sm text-muted-foreground">Drag and drop files here or click to browse</p>
                         <p className="text-xs text-muted-foreground">
                             Support for multiple file types up to {formatBytes(maxSize)} each
