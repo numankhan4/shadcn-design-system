@@ -13,7 +13,7 @@ const fs = require('fs');
 const path = require('path');
 
 // Paths
-const TOKENS_SOURCE = path.resolve(__dirname, '../../design-tokens/dist/tokens.css');
+const TOKENS_SOURCE = path.resolve(__dirname, '../../design-tokens/dist/tokens.theme.css');
 const MANAGER_TOKENS_DEST = path.resolve(__dirname, '../.storybook/static/manager-tokens.css');
 const BACKUP_DEST = path.resolve(__dirname, '../.storybook/manager-tokens.css');
 
