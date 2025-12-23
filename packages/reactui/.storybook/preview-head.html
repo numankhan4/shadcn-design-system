@@ -51,9 +51,9 @@
      ============================================ */
 
   /* Base background and text colors for preview iframe */
-  [data-theme="dark"] body,
-  [data-theme="dark"] #storybook-root,
-  [data-theme="dark"] #storybook-docs {
+  body,
+  #storybook-root,
+  #storybook-docs {
     background-color: var(--background) !important;
     color: var(--foreground) !important;
   }
@@ -75,78 +75,60 @@
     color: var(--foreground) !important;
   }
 
-  [data-theme="dark"] [data-testid="tooltip"] button span code {
+  [data-testid="tooltip"] button span code {
     background-color: var(--background) !important;
   }
 
-  [data-theme="highContrastDark"] body,
-  [data-theme="highContrastDark"] #storybook-root,
-  [data-theme="highContrastDark"] #storybook-docs {
+  body,
+  #storybook-root,
+  #storybook-docs {
     background-color: var(--background) !important;
     color: var(--foreground) !important;
   }
 
   /* Docs wrapper and content - FIX */
-  [data-theme="dark"] .sbdocs-wrapper,
-  [data-theme="dark"] .sbdocs-content,
-  [data-theme="dark"] .sbdocs-content .docblock-argstable,
-  [data-theme="dark"] .sbdocs-content .docblock-argstable thead,
-  [data-theme="dark"] .sbdocs-content .docblock-argstable tbody td,
-  [data-theme="dark"] .docs-story,
-  [data-theme="dark"] .docs-story>div,
-  [data-theme="dark"] .sbdocs-preview,
-  [data-theme="dark"] .sbdocs-preview>div,
-  [data-theme="dark"] .sb-show-main {
+  .sbdocs-wrapper,
+  .sbdocs-content,
+  .sbdocs-content .docblock-argstable,
+  .sbdocs-content .docblock-argstable thead,
+  .sbdocs-content .docblock-argstable tbody td,
+  .docs-story,
+  .docs-story>div,
+  .sbdocs-preview,
+  .sbdocs-preview>div,
+  .sb-show-main {
     background-color: var(--background) !important;
     color: var(--foreground) !important;
   }
 
-  [data-theme="dark"] .docblock-code-toggle {
-    
-  }.sbdocs-wrapper,
-
-  /* Tables - FIX for table visibility */
-  [data-theme="dark"] table,
-  [data-theme="dark"] thead,
-  [data-theme="dark"] tbody,
-  [data-theme="dark"] tr,
-  [data-theme="dark"] th,
-  [data-theme="dark"] td,
-  [data-theme="dark"] .docblock-argstable {
-    color: var(--foreground) !important;
-    border-color: var(--border) !important;
-    background-color: transparent !important;
+  pre,
+  code {
+    background-color: #101010 !important;
+    color: var(--foreground);
+    border: 1px solid;
+    border-color: var(--border); 
   }
 
-  /* Code blocks - FIX */
-  [data-theme="dark"] pre,
-  [data-theme="dark"] code {
-    background-color: var(--muted) !important;
-    color: var(--foreground) !important;
+  pre .token.imports,
+  pre .token.plain-text{
+    color: #FFFFFF;
   }
+  pre .docblock-source{
+    border: 0;
+  }
+
+
 
   /* Table of Contents - FIX */
-  [data-theme="dark"] .toc-wrapper,
-  [data-theme="dark"] .toc-wrapper h3,
-  [data-theme="dark"] .toc-wrapper a,
-  [data-theme="dark"] .toc-wrapper li {
+ .toc-wrapper,
+  .toc-wrapper h3,
+  .toc-wrapper a,
+  .toc-wrapper li {
     color: var(--muted-foreground) !important;
     background-color: transparent !important;
   }
 
-  [data-theme="dark"] .toc-wrapper a:hover {
-    color: var(--foreground) !important;
-  }
-
-  [data-theme="highContrastDark"] .toc-wrapper,
-  [data-theme="highContrastDark"] .toc-wrapper h3,
-  [data-theme="highContrastDark"] .toc-wrapper a,
-  [data-theme="highContrastDark"] .toc-wrapper li {
-    color: var(--muted-foreground) !important;
-    background-color: transparent !important;
-  }
-
-  [data-theme="highContrastDark"] .toc-wrapper a:hover {
+  .toc-wrapper a:hover {
     color: var(--foreground) !important;
   }
 </style>
@@ -207,15 +189,15 @@
   function hideTocOnWelcomePage() {
     const currentPath = window.location.href;
     const isWelcomePage = currentPath.toLowerCase().includes('introduction-welcome');
-    
+
     // Target the exact TOC containers by class
     const selectors = [
       '.css-1wizkyk',
-      '.css-q7khkg', 
+      '.css-q7khkg',
       '.toc-wrapper',
       'p.css-ghy3je'
     ];
-    
+
     selectors.forEach(selector => {
       document.querySelectorAll(selector).forEach(el => {
         if (isWelcomePage) {
@@ -233,14 +215,14 @@
   } else {
     hideTocOnWelcomePage();
   }
-  
+
   // Watch for dynamic content changes
   const tocObserver = new MutationObserver(() => {
     setTimeout(hideTocOnWelcomePage, 50);
   });
-  
+
   tocObserver.observe(document.documentElement, { childList: true, subtree: true });
-  
+
   // Periodic fallback check
   setInterval(hideTocOnWelcomePage, 300);
 </script>
