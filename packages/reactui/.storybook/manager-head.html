@@ -107,6 +107,14 @@
     filter: brightness(0) invert(1);
   }
 
+  [data-theme="highContrastDark"] [data-nodetype="component"] button>div:first-child::after,
+  [data-theme="highContrastDark"] [data-nodetype="document"] a>div:first-child::after,
+  [data-theme="highContrastDark"] [data-nodetype="story"] a>div:first-child::after,
+  [data-theme="highContrastDark"] [data-nodetype="document"] #introduction-welcome--docs>div:first-child::after,
+  [data-theme="highContrastDark"] [data-nodetype="document"] #design-tokens-getting-started--docs>div:first-child::after {
+    filter: brightness(0) invert(1);
+  }
+
   /* Hover state - change to white */
   [data-nodetype="component"] button:hover>div:first-child::after,
   [data-nodetype="document"] a:hover>div:first-child::after,
@@ -133,6 +141,12 @@
   [data-theme="dark"] [data-nodetype="document"] #introduction-usage-guide--docs>div:first-child::after,
   [data-theme="dark"] [data-nodetype="document"] #design-tokens-themes-usage--docs>div:first-child::after,
   [data-theme="dark"] [data-nodetype="component"] #foundation-themecustomizer>div:first-child::after {
+    filter: brightness(0) invert(1);
+  }
+
+  [data-theme="highContrastDark"] [data-nodetype="document"] #introduction-usage-guide--docs>div:first-child::after,
+  [data-theme="highContrastDark"] [data-nodetype="document"] #design-tokens-themes-usage--docs>div:first-child::after,
+  [data-theme="highContrastDark"] [data-nodetype="component"] #foundation-themecustomizer>div:first-child::after {
     filter: brightness(0) invert(1);
   }
 
@@ -163,6 +177,11 @@
     filter: brightness(0) invert(1);
   }
 
+  [data-theme="highContrastDark"] [data-nodetype="document"] #introduction-changelog--docs>div:first-child::after,
+  [data-theme="highContrastDark"] [data-nodetype="component"] #foundation-shadows>div:first-child::after {
+    filter: brightness(0) invert(1);
+  }
+
   [data-nodetype="document"] #introduction-changelog--docs:hover>div:first-child::after,
   [data-nodetype="component"] #foundation-shadows:hover>div:first-child::after {
     filter: brightness(0) invert(1);
@@ -174,12 +193,11 @@
      ============================================ */
 
   /* Base background and text colors */
-  [data-theme="dark"] body,
-  [data-theme="dark"] .sb-show-main {
+  body,
+  .sb-show-main {
     background-color: var(--background) !important;
     color: var(--foreground) !important;
   }
-
   .sb-bar[data-test-id="sb-preview-toolbar"] {
     background-color: var(--background) !important;
     box-shadow: none !important;
@@ -208,18 +226,9 @@
     color: var(--foreground) !important;
   }
 
-  [data-theme="dark"] [data-testid="tooltip"] button span code {
+  [data-testid="tooltip"] button span code {
     background-color: var(--background) !important;
   }
-
-
-
-  [data-theme="highContrastDark"] body,
-  [data-theme="highContrastDark"] .sb-show-main {
-    background-color: var(--background) !important;
-    color: var(--foreground) !important;
-  }
-
   /* Sidebar navigation background and text */
   nav {
     background-color: var(--sidebar) !important;
@@ -243,10 +252,9 @@
     text-transform: capitalize;
   }
 
-  [data-theme="dark"] nav [data-nodetype] svg {
+  nav [data-nodetype] svg {
     color: var(--card-foreground) !important;
   }
-
   /* Sidebar item hover states - FIX for hover visibility */
   [role="navigation"] button:hover,
   [role="navigation"] a:hover,
@@ -327,8 +335,8 @@
   }
 
   /* Toolbar (Top bar) - FIX for toolbar visibility */
-  [data-theme="dark"] [role="toolbar"],
-  [data-theme="dark"] header {
+  [role="toolbar"],
+  header {
     background-color: var(--card) !important;
     border-color: var(--border) !important;
     color: var(--foreground) !important;
@@ -342,136 +350,70 @@
   }
 
   /* Toolbar buttons, icons and all text - FIX */
-  [data-theme="dark"] [role="toolbar"] button,
-  [data-theme="dark"] [role="toolbar"] svg,
-  [data-theme="dark"] [role="toolbar"] span,
-  [data-theme="dark"] [role="toolbar"] div,
-  [data-theme="dark"] [role="toolbar"] a,
-  [data-theme="dark"] header button,
-  [data-theme="dark"] header svg,
-  [data-theme="dark"] header span,
-  [data-theme="dark"] header div,
-  [data-theme="dark"] header a {
+  [role="toolbar"] button,
+  [role="toolbar"] svg,
+  [role="toolbar"] span,
+  [role="toolbar"] div,
+  [role="toolbar"] a,
+  header button,
+  header svg,
+  header span,
+  header div,
+  header a {
     color: var(--muted-foreground) !important;
   }
 
-  [data-theme="dark"] [role="toolbar"] button:hover,
-  [data-theme="dark"] [role="toolbar"] button:hover *,
-  [data-theme="dark"] [role="toolbar"] a:hover,
-  [data-theme="dark"] [role="toolbar"] a:hover *,
-  [data-theme="dark"] header button:hover,
-  [data-theme="dark"] header button:hover *,
-  [data-theme="dark"] header a:hover,
-  [data-theme="dark"] header a:hover * {
+  [role="toolbar"] button:hover,
+  [role="toolbar"] button:hover *,
+  [role="toolbar"] a:hover,
+  [role="toolbar"] a:hover *,
+  header button:hover,
+  header button:hover *,
+  header a:hover,
+  header a:hover * {
     color: var(--foreground) !important;
   }
-
-  [data-theme="highContrastDark"] [role="toolbar"] button,
-  [data-theme="highContrastDark"] [role="toolbar"] svg,
-  [data-theme="highContrastDark"] [role="toolbar"] span,
-  [data-theme="highContrastDark"] [role="toolbar"] div,
-  [data-theme="highContrastDark"] [role="toolbar"] a,
-  [data-theme="highContrastDark"] header button,
-  [data-theme="highContrastDark"] header svg,
-  [data-theme="highContrastDark"] header span,
-  [data-theme="highContrastDark"] header div,
-  [data-theme="highContrastDark"] header a {
-    color: var(--muted-foreground) !important;
-  }
-
-  [data-theme="highContrastDark"] [role="toolbar"] button:hover,
-  [data-theme="highContrastDark"] [role="toolbar"] button:hover *,
-  [data-theme="highContrastDark"] [role="toolbar"] a:hover,
-  [data-theme="highContrastDark"] [role="toolbar"] a:hover *,
-  [data-theme="highContrastDark"] header button:hover,
-  [data-theme="highContrastDark"] header button:hover *,
-  [data-theme="highContrastDark"] header a:hover,
-  [data-theme="highContrastDark"] header a:hover * {
-    color: var(--foreground) !important;
-  }
-
   /* Docs page container background - FIX */
-  [data-theme="dark"] .sbdocs,
-  [data-theme="dark"] .docs-story,
-  [data-theme="dark"] .sb-main-padded {
-    background-color: var(--background) !important;
-    color: var(--foreground) !important;
-  }
-
-  [data-theme="highContrastDark"] .sbdocs,
-  [data-theme="highContrastDark"] .docs-story,
-  [data-theme="highContrastDark"] .sb-main-padded {
+  .sbdocs,
+  .docs-story,
+  .sb-main-padded {
     background-color: var(--background) !important;
     color: var(--foreground) !important;
   }
 
   /* Table of Contents - FIX */
-  [data-theme="dark"] .toc-wrapper,
-  [data-theme="dark"] .toc-wrapper a,
-  [data-theme="dark"] .toc-wrapper li {
+  .toc-wrapper,
+  .toc-wrapper a,
+  .toc-wrapper li {
     color: var(--muted-foreground) !important;
   }
 
-  [data-theme="dark"] .toc-wrapper a:hover {
+  .toc-wrapper a:hover {
     color: var(--foreground) !important;
   }
 
-  [data-theme="dark"] .toc-wrapper h3,
-  [data-theme="dark"] .toc-wrapper h4,
-  [data-theme="dark"] .toc-wrapper strong {
-    color: var(--foreground) !important;
-  }
-
-  [data-theme="highContrastDark"] .toc-wrapper,
-  [data-theme="highContrastDark"] .toc-wrapper a,
-  [data-theme="highContrastDark"] .toc-wrapper li {
-    color: var(--muted-foreground) !important;
-  }
-
-  [data-theme="highContrastDark"] .toc-wrapper a:hover {
-    color: var(--foreground) !important;
-  }
-
-  [data-theme="highContrastDark"] .toc-wrapper h3,
-  [data-theme="highContrastDark"] .toc-wrapper h4,
-  [data-theme="highContrastDark"] .toc-wrapper strong {
+  .toc-wrapper h3,
+  .toc-wrapper h4,
+  .toc-wrapper strong {
     color: var(--foreground) !important;
   }
 
   /* On This Page sidebar - FIX */
-  [data-theme="dark"] [data-title="On this page"],
-  [data-theme="dark"] [data-title="On this page"] *,
-  [data-theme="dark"] aside,
-  [data-theme="dark"] aside * {
+  [data-title="On this page"],
+  [data-title="On this page"] *,
+  aside,
+  aside * {
     color: var(--muted-foreground) !important;
   }
 
-  [data-theme="dark"] aside h3,
-  [data-theme="dark"] aside strong {
-    color: var(--foreground) !important;
-  }
-
-  [data-theme="highContrastDark"] [data-title="On this page"],
-  [data-theme="highContrastDark"] [data-title="On this page"] *,
-  [data-theme="highContrastDark"] aside,
-  [data-theme="highContrastDark"] aside * {
-    color: var(--muted-foreground) !important;
-  }
-
-  [data-theme="highContrastDark"] aside h3,
-  [data-theme="highContrastDark"] aside strong {
+  aside h3,
+  aside strong {
     color: var(--foreground) !important;
   }
   /* Preview area background - FIX */
-  [data-theme="dark"] .sb-show-main,
-  [data-theme="dark"] .sb-main-padded,
-  [data-theme="dark"] #storybook-preview-wrapper {
-    background-color: var(--background) !important;
-  }
-
-  [data-theme="highContrastDark"] .sb-show-main,
-  [data-theme="highContrastDark"] .sb-main-padded,
-  [data-theme="highContrastDark"] #storybook-preview-wrapper {
+  .sb-show-main,
+  .sb-main-padded,
+  #storybook-preview-wrapper {
     background-color: var(--background) !important;
   }
 
@@ -480,117 +422,85 @@
      ============================================ */
 
   /* Dark mode panel styles */
-  [data-theme="dark"] #storybook-panel-root {
+  #storybook-panel-root {
     background-color: var(--background) !important;
     color: var(--foreground) !important;
   }
 
-  [data-theme="dark"] #storybook-panel-root .sb-bar {
+  #storybook-panel-root .sb-bar {
     background-color: var(--background) !important;
     color: var(--foreground) !important;
     box-shadow: var(--sidebar-border) 0px -1px 0px 0px inset !important;
   }
 
-  [data-theme="dark"] #panel-tab-content,
-  [data-theme="dark"] #panel-tab-content .css-odaw9p,
-  [data-theme="dark"] #panel-tab-content .css-au2lan {
+  #panel-tab-content,
+  #panel-tab-content .css-odaw9p,
+  #panel-tab-content .css-au2lan {
     background-color: var(--background) !important;
     box-shadow: var(--sidebar-border) 0px -1px 0px 0px inset !important;
   }
 
-  [data-theme="dark"] #panel-tab-content .css-1f2g054,
-  [data-theme="dark"] #panel-tab-content .css-14cm0g6 {
+  #panel-tab-content .css-1f2g054,
+  #panel-tab-content .css-14cm0g6 {
     border-color: var(--border) !important;
   }
 
-  [data-theme="dark"] #storybook-panel-root button {
+  #storybook-panel-root button {
     color: var(--foreground) !important;
     background-color: transparent !important;
   }
 
-  [data-theme="dark"] #storybook-panel-root button:hover {
+  #storybook-panel-root button:hover {
     background-color: var(--muted) !important;
   }
 
-  [data-theme="dark"] #panel-tab-content table,
-  [data-theme="dark"] #panel-tab-content thead,
-  [data-theme="dark"] #panel-tab-content tbody,
-  [data-theme="dark"] #panel-tab-content tr,
-  [data-theme="dark"] #panel-tab-content th,
-  [data-theme="dark"] #panel-tab-content td {
+  #panel-tab-content table,
+  #panel-tab-content thead,
+  #panel-tab-content tbody,
+  #panel-tab-content tr,
+  #panel-tab-content th,
+  #panel-tab-content td {
     border-color: var(--border) !important;
     background-color: var(--background) !important;
     color: var(--foreground) !important;
   }
 
-  [data-theme="dark"] #panel-tab-content td span {
+  #panel-tab-content td span {
     color: var(--foreground) !important;
     background-color: var(--background);
   }
 
-  [data-theme="dark"] #panel-tab-content input,
-  [data-theme="dark"] #panel-tab-content input[type="text"],
-  [data-theme="dark"] #panel-tab-content input[type="search"],
-  [data-theme="dark"] #panel-tab-content textarea,
-  [data-theme="dark"] #panel-tab-content select,
-  [data-theme="dark"] #panel-tab-content select option {
+  #panel-tab-content input,
+  #panel-tab-content input[type="text"],
+  #panel-tab-content input[type="search"],
+  #panel-tab-content textarea,
+  #panel-tab-content select,
+  #panel-tab-content select option {
     background-color: var(--custom-background-input-30) !important;
     color: var(--foreground) !important;
     border-color: var(--input) !important;
   }
 
 
-  [data-theme="dark"] #panel-tab-content pre .token.string {
+  #panel-tab-content pre .token.string {
     color: rgb(146, 195, 121) !important;
   }
 
-  [data-theme="dark"] #panel-tab-content .language-jsx,
-  [data-theme="dark"] #panel-tab-content pre .token.operator,
-  [data-theme="dark"] #panel-tab-content pre .token.property,
-  [data-theme="dark"] #panel-tab-content pre .token.function,
-  [data-theme="dark"] #panel-tab-content pre .token.punctuation {
+  #panel-tab-content .language-jsx,
+  #panel-tab-content pre .token.operator,
+  #panel-tab-content pre .token.property,
+  #panel-tab-content pre .token.function,
+  #panel-tab-content pre .token.punctuation {
     color: var(--foreground) !important;
   }
 
-  [data-theme="dark"] #panel-tab-content #save-from-controls .css-11anjik {
+  #panel-tab-content #save-from-controls .css-11anjik {
     background-color: var(--background);
     border-color: var(--border);
   }
 
-  [data-theme="dark"] #panel-tab-content #save-from-controls [data-short-label="Unsaved changes"] {
+  #panel-tab-content #save-from-controls [data-short-label="Unsaved changes"] {
     color: var(--foreground);
-  }
-
-  /* High contrast dark mode panel styles */
-  [data-theme="highContrastDark"] #storybook-panel-root {
-    background-color: var(--background) !important;
-    color: var(--foreground) !important;
-  }
-
-  [data-theme="highContrastDark"] #storybook-panel-root .sb-bar {
-    background-color: var(--background) !important;
-    border-color: var(--border) !important;
-  }
-
-
-  [data-theme="highContrastDark"] #storybook-panel-root button {
-    color: var(--foreground) !important;
-    background-color: transparent !important;
-  }
-
-  [data-theme="highContrastDark"] #storybook-panel-root button:hover {
-    background-color: var(--muted) !important;
-  }
-
-  [data-theme="highContrastDark"] #storybook-panel-root table,
-  [data-theme="highContrastDark"] #storybook-panel-root thead,
-  [data-theme="highContrastDark"] #storybook-panel-root tbody,
-  [data-theme="highContrastDark"] #storybook-panel-root tr,
-  [data-theme="highContrastDark"] #storybook-panel-root th,
-  [data-theme="highContrastDark"] #storybook-panel-root td {
-    border-color: var(--border) !important;
-    background-color: transparent !important;
-    color: var(--foreground) !important;
   }
 </style>
 

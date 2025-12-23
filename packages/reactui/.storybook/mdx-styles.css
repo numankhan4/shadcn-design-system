@@ -190,18 +190,18 @@ code:not([class*="language-"]) {
   border-bottom: 1px solid var(--border) !important;
 }
 .docblock-argstable-body tr td select,
-[data-theme="dark"] .docblock-argstable-body tr td input,
+.docblock-argstable-body tr td input,
 .docblock-argstable-body tr td textarea,
-[data-theme="dark"] .docblock-argstable-body tr td label{
+.docblock-argstable-body tr td label{
     background-color: var(--custom-background-input-30) !important;
     color: var(--foreground) !important;
     border-color: var(--input) !important;
 }
-[data-theme="dark"] .docblock-argstable-body tr td label span,
-[data-theme="dark"] .docblock-argstable-body tr td label input:not(:checked) ~ span:last-of-type{
+.docblock-argstable-body tr td label span,
+.docblock-argstable-body tr td label input:not(:checked) ~ span:last-of-type{
    color: var(--foreground); 
 }
-[data-theme="dark"] .docblock-argstable-body tr td label input:not(:checked) ~ span:first-of-type{
+.docblock-argstable-body tr td label input:not(:checked) ~ span:first-of-type{
     
      color: #041145;
 }
@@ -219,7 +219,12 @@ code:not([class*="language-"]) {
     color: #FAFAFA !important;
     border-color: var(--border);
 }
-
+[data-theme="highContrastDark"] .docblock-argstable-body tr td button,
+[data-theme="highContrastDark"] .docblock-code-toggle{
+    background-color: #101010 !important;
+    color: #FAFAFA !important;
+    border-color: var(--border);
+}
 .docblock-argstable tbody tr:last-child {
   border-bottom: none !important;
 }
@@ -265,70 +270,12 @@ code:not([class*="language-"]) {
   color: hsl(47.9 95.8% 53.1%) !important;
 }
 
-/* ============================================
-   Custom Components
-   ============================================ */
-
-/* Feature cards */
-/* .feature-card {
-  padding: 1.5rem;
-  border-radius: var(--docs-radius);
-  border: 1px solid var(--border);
-  background: var(--background);
-  transition: all 0.2s ease;
-}
-
-.feature-card:hover {
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-  transform: translateY(-2px);
-}
-
 /* Grid layouts */
 .docs-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 1.5rem;
   margin: 2rem 0;
-} */
-
-/* ============================================
-   Table of Contents
-   ============================================ */
-
-/* .sbdocs-toc {
-  position: sticky !important;
-  top: 2rem !important;
-  padding: 1.5rem !important;
-  background: var(--muted) !important;
-  border-radius: var(--docs-radius) !important;
-  border: 1px solid var(--border) !important;
-}
-
-.sbdocs-toc h3 {
-  font-size: 0.875rem !important;
-  font-weight: 700 !important;
-  text-transform: uppercase !important;
-  letter-spacing: 0.05em !important;
-  color: var(--muted-foreground) !important;
-  margin-bottom: 1rem !important;
-}
-
-.sbdocs-toc-list {
-  list-style: none !important;
-  padding: 0 !important;
-  margin: 0 !important;
-}
-
-.sbdocs-toc-list a {
-  display: block !important;
-  padding: 0.5rem 0 !important;
-  font-size: 0.875rem !important;
-  color: var(--card-foreground) !important;
-  transition: color 0.2s ease !important;
-}
-
-.sbdocs-toc-list a:hover {
-  color: var(--primary) !important;
 } */
 
 /* ============================================
@@ -410,12 +357,6 @@ div[class*="css-"][class*="khkg"] {
   font-weight: 600 !important;
 }
 
-/* Regular TOC link color */
-/* .toc-wrapper .toc-link {
-  color: var(--docs-text-color) !important;
-  text-decoration: none !important;
-} */
-
 .toc-wrapper .toc-link:hover {
   color: hsl(var(--primary)) !important;
   background-color: hsl(var(--primary) / 0.05) !important;
@@ -477,56 +418,31 @@ div[class*="css-"][class*="khkg"] {
   animation: fadeIn 0.4s ease-out;
 }
 
-/* ============================================
-   Custom Scrollbar
-   ============================================ */
-
-/* .sbdocs-wrapper::-webkit-scrollbar {
-  width: 8px;
-}
-
-.sbdocs-wrapper::-webkit-scrollbar-track {
-  background: var(--muted);
-}
-
-.sbdocs-wrapper::-webkit-scrollbar-thumb {
-  background: var(--muted-foreground);
-  border-radius: 4px;
-}
-
-.sbdocs-wrapper::-webkit-scrollbar-thumb:hover {
-  background: var(--card-foreground);
-} */
 
 /* Tables */
-[data-theme="dark"] .docblock-argstable,
-[data-theme="dark"] .docblock-argstable thead,
-[data-theme="dark"] .docblock-argstable tbody,
-[data-theme="dark"] .docblock-argstable tr,
-[data-theme="dark"] .docblock-argstable th,
-[data-theme="dark"] .docblock-argstable td {
+.docblock-argstable,
+.docblock-argstable thead,
+.docblock-argstable tbody,
+.docblock-argstable tr,
+.docblock-argstable th,
+.docblock-argstable td {
   border-color: var(--border) !important;
   color: var(--card-foreground) !important;
 }
 
-[data-theme="dark"] .docblock-argstable-head th {
+.docblock-argstable-head th {
   color: var(--foreground) !important;
   background: var(--muted) !important;
 }
 
 /* Code blocks */
-[data-theme="dark"] code:not([class*="language-"]) {
-  background: var(--muted) !important;
-  color: var(--primary) !important;
-}
-
-[data-theme="dark"] .sbdocs-pre {
+.sbdocs-pre {
   background: var(--card) !important;
   border-color: var(--border) !important;
 }
 
 /* Story blocks */
-[data-theme="dark"] .docs-story {
+.docs-story {
   border-color: var(--border) !important;
   background: transparent !important;
 }
@@ -538,4 +454,28 @@ div[class*="css-"][class*="khkg"] {
 
 .sbdocs-wrapper::-webkit-scrollbar-thumb:hover {
   background: var(--muted-foreground);
+}
+
+/* mdx files style */
+
+.mdx-wrapper h1,
+.mdx-wrapper h2,
+.mdx-wrapper h3,
+.mdx-wrapper h4,
+.mdx-wrapper p,
+.mdx-wrapper li {
+  color: var(--foreground) !important;
+}
+
+[data-theme="dark"] .mdx-wrapper .docblock-source button {
+     background-color: #101010 !important;
+    color: #FAFAFA !important;
+    border-color: var(--border);
+    border-radius: 0;
+}
+[data-theme="highContrastDark"] .mdx-wrapper .docblock-source button {
+      background-color: #101010 !important;
+    color: #FAFAFA !important;
+    border-color: var(--border);
+    border-radius: 0;
 }

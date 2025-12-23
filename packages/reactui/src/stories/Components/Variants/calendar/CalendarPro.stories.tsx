@@ -187,7 +187,7 @@ export const Playground: Story = {
           selected={getSelected()}
           onSelect={handleSelect}
           className={args.className}
-          classNames={{ today: "bg-transparent "}}
+          classNames={{ today: "bg-transparent " }}
         />
 
         <div className="p-4 bg-muted rounded-lg space-y-2">
@@ -269,7 +269,7 @@ export const Default: Story = {
         </div>
         <CalendarPro
           {...args}
-          classNames={{ today: "bg-transparent"}}
+          classNames={{ today: "bg-transparent" }}
           selected={date}
           onSelect={setDate}
         />
@@ -462,7 +462,7 @@ export const WithSelection: Story = {
 export const WithPresetsRange: Story = {
   render: (args) => {
     const [dateRange, setDateRange] = React.useState<DateRange | undefined>({
-      from: new Date(new Date().setDate(new Date().getDate() -1)),
+      from: new Date(new Date().setDate(new Date().getDate() - 1)),
       to: new Date(new Date().setDate(new Date().getDate() + 7)),
     });
 
@@ -488,6 +488,24 @@ export const WithPresetsRange: Story = {
           size="md"
           className="border rounded-md shadow-sm"
           calendarClassName="p-0"
+          classNames={{
+            range_start: 'bg-accent dark:bg-accent rounded-l-full',
+            range_end: 'bg-accent dark:bg-accent rounded-r-full',
+            day_button:
+              `data-[range-end=true]:rounded-full! data-[range-start=true]:rounded-full! 
+            data-[range-start=true]:bg-primary! data-[range-start=true]:text-white!
+            data-[range-start=true]:dark:bg-primary! data-[range-start=true]:group-data-[focused=true]/day:ring-primary/50 
+            data-[range-start=true]:dark:group-data-[focused=true]/day:ring-primary/70 data-[range-end=true]:bg-primary! 
+            data-[range-end=true]:text-white! data-[range-end=true]:dark:bg-primary! 
+            data-[range-end=true]:group-data-[focused=true]/day:ring-primary/50
+            data-[range-end=true]:dark:group-data-[focused=true]/day:ring-primary/70 data-[range-middle=true]:rounded-none
+             data-[range-middle=true]:bg-accent data-[range-middle=true]:dark:bg-accent hover:rounded-full`,
+            today:
+              `bg-accent!
+              data-[selected-single=true]:bg-primary! 
+              dark:data-[selected-single=true]:bg-primary! [&_button[data-range-middle=true]]:bg-transparent!`
+
+          }}
         />
         <div style={{ marginTop: '1rem', fontSize: '0.875rem' }}>
           Selected: {dateRange?.from && dateRange?.to
