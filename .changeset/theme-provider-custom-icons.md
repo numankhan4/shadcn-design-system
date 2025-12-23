@@ -16,16 +16,3 @@ Added support for users to provide their own custom icons for light and dark the
 **Updated Components:**
 - `ThemeToggleButton` - Now accepts custom icon props
 - `ThemeSwitcher` - Forwards custom icon props to ThemeToggleButton
-
-**Usage Example:**
-```tsx
-import { ThemeSwitcher, ThemeProvider } from '@c4/reactui';
-import { CustomSunIcon, CustomMoonIcon } from './icons';
-
-<ThemeProvider switcherVariant="button">
-  <ThemeSwitcher 
-    lightIcon={<CustomSunIcon />}
-    darkIcon={<CustomMoonIcon />}
-  />
-</ThemeProvider>
-```
