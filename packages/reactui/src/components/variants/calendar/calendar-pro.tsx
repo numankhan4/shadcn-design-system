@@ -261,7 +261,7 @@ const CalendarWithPresets = React.forwardRef<
     <div ref={ref} className={cn("flex flex-col md:flex-row", className)}>
       <div className='border-b md:border-b-0 md:border-r border-sidebar-border'>
         {showPresets && presets.length > 0 && (
-          <div className={cn("flex flex-row w-[350px] flex-wrap md:flex-col md:w-auto gap-2 min-w-[120px] p-3 overflow-x-auto md:overflow-x-visible", presetClassName)}>
+          <div className={cn("flex flex-row max-w-[350px] w-auto flex-wrap md:flex-col md:w-auto md:max-w-auto gap-2 min-w-[120px] p-3 overflow-x-auto md:overflow-x-visible", presetClassName)}>
             {presets.map((preset: PresetOption) => (
               <Button
                 key={preset.value}
