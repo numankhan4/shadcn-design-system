@@ -97,7 +97,7 @@ export function GalleryUploadStory({
                     </div>
 
                     <div className="space-y-2">
-                        <h3 className={cn("text-lg font-semibold", titleClassName)}>Upload images to gallery</h3>
+                        <h3 className={cn("text-md font-semibold", titleClassName)}>Upload images to gallery</h3>
                         <p className="text-sm text-muted-foreground">Drag and drop images here or click to browse</p>
                         <p className="text-xs text-muted-foreground">
                             PNG, JPG, GIF up to {formatBytes(maxSize)} each (max {maxFiles} files)

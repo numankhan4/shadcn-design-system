@@ -37,7 +37,7 @@ const meta: Meta<typeof Command> = {
     return (
       <Command 
         {...args} 
-        className="min-w-[340px] md:w-[508px] md:w-[508px] max-w-full h-[376px] bg-[var(--background)] rounded-[8px] border border-[var(--input)]"
+        className="min-w-[340px] md:w-[508px] md:w-[508px] max-w-full bg-[var(--background)] rounded-[8px] border border-[var(--input)]"
         style={{
           boxShadow: 'var(--shadow-default-lg)',
         }}
@@ -59,7 +59,7 @@ const meta: Meta<typeof Command> = {
             </button>
           )}
         </div>
-        <CommandList className="max-h-[calc(376px-44px)] [&_[data-slot=command-group]]:px-2">
+        <CommandList className="[&_[data-slot=command-group]]:px-2">
           <CommandEmpty>No results found.</CommandEmpty>
           <CommandGroup 
             heading="Suggestions"
