@@ -1,7 +1,19 @@
-import type { Meta, StoryObj } from '@storybook/react';
-import { BellIcon, CloudIcon, PlusIcon, RefreshCcwIcon, SearchIcon, ArrowUpRightIcon, FolderCode } from "@c4/shad-icons";
+import type { Meta, StoryObj } from "@storybook/react";
+import {
+  BellIcon,
+  CloudIcon,
+  PlusIcon,
+  RefreshCcwIcon,
+  SearchIcon,
+  ArrowUpRightIcon,
+  FolderCode,
+} from "@c4/shad-icons";
 
-import { Avatar, AvatarFallback, AvatarImage } from "../../../components/ui/avatar";
+import {
+  Avatar,
+  AvatarFallback,
+  AvatarImage,
+} from "../../../components/ui/avatar";
 import { Button } from "../../../components/ui/Button";
 import {
   Empty,
@@ -45,7 +57,7 @@ export const Default: Story = {
     <Empty {...args}>
       <EmptyHeader>
         <EmptyMedia variant="icon">
-          <FolderCode className='text-primary-alt '/>
+          <FolderCode className="text-primary-alt " />
         </EmptyMedia>
         <EmptyTitle>No Projects Yet</EmptyTitle>
         <EmptyDescription>
@@ -56,36 +68,32 @@ export const Default: Story = {
       <EmptyContent>
         <div className="flex gap-2">
           <Button>Create Project</Button>
-          <Button variant="outline" className="hover:!bg-accent-alt">Import Project</Button>
+          <Button variant="outline" className="hover:!bg-accent-alt">
+            Import Project
+          </Button>
         </div>
       </EmptyContent>
-      <Button
-        variant="link"
-        asChild
-        className="text-muted-foreground hover:!bg-accent-alt"
-        size="sm"
-      >
+      <Button variant="link" asChild className="text-foreground" size="sm">
         <a href="#">
-          Learn More <ArrowUpRightIcon />
+          Learn More <ArrowUpRightIcon className="text-destructive" />
         </a>
       </Button>
     </Empty>
   ),
 };
 
-
 /**
  * Use the border utility class to create an outline empty state.
  */
 export const Outline: Story = {
   args: {
-    className: "border border-dashed min-w-full sm:min-w-2xl"
+    className: "border border-dashed min-w-full sm:min-w-2xl",
   },
   render: (args) => (
     <Empty {...args}>
       <EmptyHeader>
         <EmptyMedia variant="icon">
-          <CloudIcon className='text-primary-alt'/>
+          <CloudIcon className="text-primary-alt" />
         </EmptyMedia>
         <EmptyTitle>Cloud Storage Empty</EmptyTitle>
         <EmptyDescription>
@@ -93,7 +101,7 @@ export const Outline: Story = {
         </EmptyDescription>
       </EmptyHeader>
       <EmptyContent>
-        <Button variant="outline" size="sm" className='hover:!bg-accent-alt'>
+        <Button variant="outline" size="sm" className="hover:!bg-accent-alt">
           Upload Files
         </Button>
       </EmptyContent>
@@ -106,15 +114,19 @@ export const Outline: Story = {
  */
 export const Background: Story = {
   args: {
-    className: "h-full min-w-full sm:min-w-2xl"
-
+    className: "h-full min-w-full sm:min-w-2xl",
   },
   render: (args) => (
-    <Empty {...args} style={{
-background: "var(--Gradiants-primary-light, linear-gradient(17deg, var(--card) 11.48%, var(--custom-primary-light-gradient, #F4FAFF) 88.47%))"}}>
+    <Empty
+      {...args}
+      style={{
+        background:
+          "var(--Gradiants-primary-light, linear-gradient(17deg, var(--card) 11.48%, var(--custom-primary-light-gradient, #F4FAFF) 88.47%))",
+      }}
+    >
       <EmptyHeader>
         <EmptyMedia variant="icon">
-          <BellIcon className='text-primary-alt'/>
+          <BellIcon className="text-primary-alt" />
         </EmptyMedia>
         <EmptyTitle>No Notifications</EmptyTitle>
         <EmptyDescription>
@@ -165,7 +177,7 @@ export const WithAvatar: Story = {
  */
 export const AvatarGroup: Story = {
   render: (args) => (
-    <Empty {...args} className='p-3'>
+    <Empty {...args} className="p-3">
       <EmptyHeader>
         <EmptyMedia>
           <div className="*:data-[slot=avatar]:ring-background flex -space-x-2 *:data-[slot=avatar]:size-12 *:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:grayscale">
@@ -219,16 +231,22 @@ export const WithInputGroup: Story = {
       </EmptyHeader>
       <EmptyContent>
         <InputGroup className="">
-          <InputGroupInput placeholder="Try searching for pages..." className="text-sm placeholder:text-sm"/>
+          <InputGroupInput
+            placeholder="Try searching for pages..."
+            className="text-sm placeholder:text-sm"
+          />
           <InputGroupAddon>
             <SearchIcon />
           </InputGroupAddon>
           <InputGroupAddon align="inline-end">
-            <Kbd style={{borderRadius:4}}> / </Kbd>
+            <Kbd style={{ borderRadius: 4 }}> / </Kbd>
           </InputGroupAddon>
         </InputGroup>
-        <EmptyDescription>
-          Need help? <a href="#">Contact support</a>
+        <EmptyDescription className="[&>a]:no-underline">
+          Need help?
+          <Button variant="link" asChild className="text-foreground" size="sm">
+            <a href="#"> Contact support <ArrowUpRightIcon className="text-destructive" /></a>
+          </Button>
         </EmptyDescription>
       </EmptyContent>
     </Empty>
