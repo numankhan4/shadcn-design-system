@@ -307,7 +307,7 @@ export const FromLeft: Story = {
 
             <div className="flex flex-col gap-2 mt-auto">
               <Button className="!rounded-[10px] mt-5" onClick={() => setOpen(false)}>Save Changes</Button>
-              <Button variant="outline" className="!rounded-[10px] !border-input mb-3.5" onClick={() => setOpen(false)}>Cancel</Button>
+              <Button variant="outline" className="!rounded-[10px] !border-input mb-0" onClick={() => setOpen(false)}>Cancel</Button>
             </div>
           </div>
         </DrawerContent>
@@ -365,7 +365,7 @@ export const FromRight: Story = {
 
             <div className="flex flex-col gap-2 mt-auto">
               <Button className="!rounded-[10px] mt-5" onClick={() => setOpen(false)}>Save Changes</Button>
-              <Button variant="outline" className="!rounded-[10px] !border-input mb-3.5" onClick={() => setOpen(false)}>Cancel</Button>
+              <Button variant="outline" className="!rounded-[10px] !border-input mb-0" onClick={() => setOpen(false)}>Cancel</Button>
             </div>
           </div>
         </DrawerContent>
