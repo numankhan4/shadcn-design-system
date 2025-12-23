@@ -9,7 +9,8 @@ import {
     PlusIcon,
     User,
     X,
-    XIcon
+    XIcon,
+    ImageIcon
 } from '@c4/shad-icons';
 import {FileMetadata, FileWithPreview, formatBytes, useFileUpload} from "../../../hooks/use-file-upload";
 import {Alert, AlertDescription, AlertTitle} from "../../../components/ui/alert";
@@ -34,7 +35,7 @@ function UploadDemo() {
     const fileName = files[0]?.file.name || null;
 
     return (
-        <div className="flex flex-col items-center gap-2 p-6 border rounded-md bg-white">
+        <div className="flex flex-col items-center gap-2 p-6 border rounded-md bg-background    ">
             <div className="inline-flex items-center gap-2 align-top">
                 <div
                     className="border-input relative flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-md border"
@@ -50,7 +51,7 @@ function UploadDemo() {
                         />
                     ) : (
                         <div aria-hidden="true">
-                            <CircleUserRoundIcon className="opacity-60" size={16}/>
+                            <ImageIcon className="size-4 text-muted-foreground"/>
                         </div>
                     )}
                 </div>
@@ -64,7 +65,7 @@ function UploadDemo() {
 
             {fileName ? (
                 <div className="inline-flex gap-2 text-xs">
-                    <p className="text-muted-foreground truncate" aria-live="polite">
+                    <p className="!text-muted-foreground truncate" aria-live="polite">
                         {fileName}
                     </p>
                     <button

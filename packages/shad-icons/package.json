@@ -48,7 +48,7 @@
     "typescript": "^5.9.3"
   },
   "dependencies": {
-    "@c4/design-tokens": "workspace:*",
+    "@c4/design-tokens": "^1.1.0",
     "clsx": "^2.1.1",
     "tailwind-merge": "^3.3.1",
     "lucide-react": "^0.546.0",
