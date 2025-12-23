@@ -425,16 +425,16 @@ export function MyComponent() {
         >
           <BellIcon className="w-4 h-4"/>
           Notifications
-          <Badge variant="secondary" className="group-data-[state=active]:hidden">New</Badge>
-          <Badge variant="default" className="hidden group-data-[state=active]:inline-flex">New</Badge>
+          <Badge variant="secondary" className="group-data-[state=active]:hidden bg-primary-alt">New</Badge>
+          <Badge variant="default" className="hidden group-data-[state=active]:inline-flex bg-primary-alt">New</Badge>
         </TabsTrigger>
         <TabsTrigger
           value="updates"
           className="group flex-none flex items-center gap-2 bg-background dark:data-[state=active]:bg-background data-[state=active]:border-primary-alt data-[state=active]:text-primary-alt dark:data-[state=active]:text-primary-alt dark:data-[state=active]:border-primary-alt h-full rounded-none border-0 border-b-2 border-[--border] data-[state=active]:shadow-none px-2.5 py-1 font-medium text-sm text-foreground dark:text-foreground hover:text-foreground transition-colors whitespace-nowrap"
         >
           Updates
-          <Badge variant="secondary" className="group-data-[state=active]:hidden">5</Badge>
-          <Badge variant="default" className="hidden group-data-[state=active]:inline-flex">5</Badge>
+          <Badge variant="secondary" className="group-data-[state=active]:hidden bg-primary-alt">5</Badge>
+          <Badge variant="default" className="hidden group-data-[state=active]:inline-flex bg-primary-alt">5</Badge>
         </TabsTrigger>
       </TabsList>
       <TabsContent value="notifications">Notifications content.</TabsContent>
