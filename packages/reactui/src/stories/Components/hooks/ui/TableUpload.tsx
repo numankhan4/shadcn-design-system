@@ -250,11 +250,11 @@ export default function TableUpload({
                             Files ({uploadFiles.length})
                         </h3>
                         <div className="flex gap-2">
-                            <Button onClick={openFileDialog} variant="outline" size="sm" className='text-foreground' >
+                            <Button onClick={openFileDialog} variant="outline" size="sm" className='text-foreground hover:bg-accent-alt dark:hover:bg-accent-alt' >
                                 <CloudUpload className="stroke-destructive"/>
                                 Add files
                             </Button>
-                            <Button onClick={clearFiles} variant="outline" size="sm" className='text-foreground'>
+                            <Button onClick={clearFiles} variant="outline" size="sm" className='text-foreground hover:bg-accent-alt dark:hover:bg-accent-alt'>
                                 <Trash2 className="stroke-destructive"/>
                                 Remove all
                             </Button>
@@ -264,11 +264,11 @@ export default function TableUpload({
                     <div className="rounded-lg border bg-card">
                         <Table>
                             <TableHeader>
-                                <TableRow className="border-b transition-colors hover:bg-secondary-foreground  [&:has(td):hover]:bg-orange-900 data-[state=selected]:bg-orange-300 text-xs font-medium !text-muted-foreground">
-                                    <TableHead className="px-4 text-left rtl:text-right align-middle font-normal !text-muted-foreground [&:has([role=checkbox])]:pe-0 h-9">Name</TableHead>
-                                    <TableHead className="px-4 text-left rtl:text-right align-middle font-normal !text-muted-foreground [&:has([role=checkbox])]:pe-0 h-9">Type</TableHead>
-                                    <TableHead className="px-4 text-left rtl:text-right align-middle font-normal !text-muted-foreground [&:has([role=checkbox])]:pe-0 h-9">Size</TableHead>
-                                    <TableHead className="px-4 rtl:text-right align-middle font-normal !text-muted-foreground [&:has([role=checkbox])]:pe-0 h-9 w-[100px] text-end">Actions</TableHead>
+                                <TableRow className="border-b transition-colors hover:bg-secondary-foreground  [&:has(td):hover]:bg-orange-900 data-[state=selected]:bg-orange-300 text-sm font-medium !text-muted-foreground">
+                                    <TableHead className="px-4 text-left rtl:text-right align-middle font-medium !text-muted-foreground [&:has([role=checkbox])]:pe-0 h-9">Name</TableHead>
+                                    <TableHead className="px-4 text-left rtl:text-right align-middle font-medium !text-muted-foreground [&:has([role=checkbox])]:pe-0 h-9">Type</TableHead>
+                                    <TableHead className="px-4 text-left rtl:text-right align-middle font-medium !text-muted-foreground [&:has([role=checkbox])]:pe-0 h-9">Size</TableHead>
+                                    <TableHead className="px-4 rtl:text-right align-middle font-medium !text-muted-foreground [&:has([role=checkbox])]:pe-0 h-9 w-[100px] text-end">Actions</TableHead>
                                 </TableRow>
                             </TableHeader>
                             <TableBody>
@@ -278,7 +278,7 @@ export default function TableUpload({
                                             <div className="flex items-center gap-1">
                                                 <div
                                                     className={cn(
-                                                        'size-8 shrink-0 relative flex items-center justify-center text-muted-foreground/80',
+                                                        'size-8 shrink-0 relative flex items-center justify-center text-muted-foreground',
                                                     )}
                                                 >
                                                     {fileItem.status === 'uploading' ? (
