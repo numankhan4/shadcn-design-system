@@ -35,7 +35,7 @@ const meta: Meta<typeof PhoneNumberInput> = {
     argTypes: {
         size: {
             control: "select",
-            options: ["sm", "md", "lg"],
+            options: ["xs", "sm", "md", "lg"],
             description: "Size of the input field and country selector button",
             table: {
                 defaultValue: {summary: "md"},
@@ -159,6 +159,28 @@ export const Playground: Story = {
 /* -------------------------------------------------------------------------- */
 
 /**
+ * Extra Small size variant - extra compact phone input
+ */
+export const SizeExtraSmall: Story = {
+    render: () => {
+        const [value, setValue] = useState<E164Number | undefined>();
+        return (
+            <Field>
+                <FieldLabel className="text-xs font-medium">Extra Small (xs)</FieldLabel>
+                <PhoneNumberInput
+                    size="xs"
+                    value={value}
+                    onChange={setValue}
+                    defaultCountry="US"
+                    placeholder="Enter phone number"
+                />
+                <FieldDescription>Extra compact size variant (28px height)</FieldDescription>
+            </Field>
+        );
+    },
+};
+
+/**
  * Small size variant - compact phone input
  */
 export const SizeSmall: Story = {
@@ -166,7 +188,7 @@ export const SizeSmall: Story = {
         const [value, setValue] = useState<E164Number | undefined>();
         return (
             <Field>
-                <FieldLabel>Small Size</FieldLabel>
+                <FieldLabel className="text-sm font-medium">Small Size</FieldLabel>
                 <PhoneNumberInput
                     size="sm"
                     value={value}
@@ -188,7 +210,7 @@ export const SizeMedium: Story = {
         const [value, setValue] = useState<E164Number | undefined>();
         return (
             <Field>
-                <FieldLabel>Medium Size (Default)</FieldLabel>
+                <FieldLabel className="text-sm font-medium">Medium Size (Default)</FieldLabel>
                 <PhoneNumberInput
                     size="md"
                     value={value}
@@ -210,7 +232,7 @@ export const SizeLarge: Story = {
         const [value, setValue] = useState<E164Number | undefined>();
         return (
             <Field>
-                <FieldLabel>Large Size</FieldLabel>
+                <FieldLabel className="text-sm font-medium">Large Size</FieldLabel>
                 <PhoneNumberInput
                     size="lg"
                     value={value}
@@ -218,7 +240,7 @@ export const SizeLarge: Story = {
                     defaultCountry="US"
                     placeholder="Enter phone number"
                 />
-                <FieldDescription>Spacious size variant</FieldDescription>
+                <FieldDescription>Spacious size variant (40px height)</FieldDescription>
             </Field>
         );
     },
