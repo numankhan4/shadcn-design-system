@@ -1,5 +1,22 @@
 # @c4/component-variants
 
+## 1.1.0
+
+### Minor Changes
+
+- fa0242c: Developed a new component named CalendarPro/CalendarWithPresets, which extends the functionality of the Calendar component by adding enhanced preset features.
+- # Recent Enhancements & Improvements
+
+  **Dynamic Icon Rendering with ShadIconComponent**: Introduced new `ShadIconComponent` that supports both custom SVG icons from JSON and automatic fallback to lucide-react DynamicIcon. Component checks `lucide-icons-data.json` first for custom icon paths, then falls back to lucide-react, with full TypeScript typing and forwardRef support.
+
+  **Architectural Separation for Better Performance**: Separated extended shadcn component variations into dedicated `@c4/component-variants` package, allowing developers to install only needed components via CLI. This significantly reduces bundle size and improves build optimization with tree-shaking support.
+
+  **Advanced Pro Components Suite**: Introduced ComboboxPro with multi-select badge display, avatar/icon support, and advanced animations; CopyButtonPro with one-click clipboard integration and visual state transitions; TourPro for interactive product walkthroughs with smart positioning and collision detection; and FileTree component with modular Tree, Folder, and File composition, full keyboard navigation, and screen reader support.
+
+  **Enhanced Rating & PhoneNumberInput Components**: Added comprehensive rating component supporting both star mode (cumulative, fractional) and sentiment mode (single-select emoji ratings) with full keyboard navigation and ARIA compliance. Introduced international PhoneNumberInput with searchable country selector, flag icons, E.164 validation, and WCAG 2.1 AA accessibility compliance.
+
+  **Design Tokens & WCAG AAA Compliance**: Implemented comprehensive design tokens system with Tailwind CSS v4 integration, WCAG AAA color variables with `--opacity-*` prefix, multi-theme support (light, dark, high-contrast, high-contrast-dark), and sidebar color variables fixes. Updated all components in Storybook for accessibility compliance and optimized ReactUI package build with multi-format output (CJS + ESM) for improved tree-shaking.
+
 ## 1.0.1
 
 ### Patch Changes
