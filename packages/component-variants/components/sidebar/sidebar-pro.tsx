@@ -1,7 +1,7 @@
 'use client';
 import { useState, useRef, useEffect, createContext, useContext, ReactNode } from "react";
-import { ChevronRight, Home, User, Search, PinOffIcon, PinIcon } from "@c4/shad-icons";
-
+import { ChevronRightIcon, Home, User, SearchIcon, PinOffIcon, PinIcon } from "@c4/shad-icons";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@c4/reactui"
 import { Input } from "@c4/reactui";
 import {
   Sidebar,
@@ -88,6 +88,10 @@ interface SidebarProContextType {
   setIsPinnedExplicitly: (pinned: boolean) => void;
   setIsPinned: (pinned: boolean) => void;
   compactSidebarWidth: number;
+  sizes: {
+    [key: string]: string;
+  };
+  tooltipClassName?: string;
 }
 
 const SidebarProContext = createContext<SidebarProContextType | null>(null);
@@ -100,6 +104,12 @@ export const useSidebarPro = () => {
   return context;
 };
 
+const sizes = {
+  'xs': "h-7 text-xs",
+  'sm': "h-8 text-sm",
+  'md': "h-9 text-md",
+  'lg': "h-10 text-lg",
+}
 // Main SidebarPro Component
 export interface SidebarProProps {
   children: ReactNode;
@@ -113,6 +123,7 @@ export interface SidebarProProps {
   logoTitle?: string;
   logoSubtitle?: string;
   compactSidebarWidth?: number;
+  tooltipClassName?: string;
 }
 
 export const SidebarPro = ({
@@ -126,7 +137,8 @@ export const SidebarPro = ({
   logoIcon,
   logoTitle = "Company",
   logoSubtitle = "Enterprise",
-  compactSidebarWidth = 64
+  compactSidebarWidth = 64,
+  tooltipClassName = ""
 }: SidebarProProps) => {
   const isMobile = useIsMobile();
   const { state } = useSidebar();
@@ -251,6 +263,7 @@ export const SidebarPro = ({
   };
 
   const handleItemClick = (item: SidebarProMenuItemData) => {
+    console.log("Clicked item:", item);
     setActivePath(item.path);
     onItemClick?.(item);
 
@@ -463,6 +476,8 @@ export const SidebarPro = ({
     isPinnedExplicitly,
     setIsPinnedExplicitly,
     compactSidebarWidth,
+    sizes,
+    tooltipClassName,
   };
 
   const positionClasses = {
@@ -538,7 +553,7 @@ export const SidebarProColumn = ({
   className,
 }: SidebarProColumnProps) => {
   const { effectiveLayout, compactSidebarWidth } = useSidebarPro();
-  const columnWidth = effectiveLayout === "compact" ? compactSidebarWidth : 240;
+  const columnWidth = effectiveLayout === "compact" ? compactSidebarWidth : 256;
 
   if (level === 0) {
     // Root level uses Sidebar component - relative positioned
@@ -605,7 +620,7 @@ export const SidebarProHeader = ({
 
   return (
     <SidebarHeader
-      className={cn(showDivider && "border-b", className)}
+      className={cn("px-4 py-0 gap-0", effectiveLayout === "compact" && "p-2", showDivider && "border-b", className)}
       onClick={handleHeaderClick}
       onMouseEnter={handleHeaderMouseEnter}
     >
@@ -624,7 +639,8 @@ export const SidebarProContent = ({
   children,
   className,
 }: SidebarProContentProps) => {
-  return <SidebarContent className={cn("border-t", className)}>{children}</SidebarContent>;
+  const { effectiveLayout } = useSidebarPro();
+  return <SidebarContent className={cn("mt-2.5", effectiveLayout === "compact" && "mt-1", className)}>{children}</SidebarContent>;
 };
 
 // SidebarProFooter
@@ -696,7 +712,7 @@ export const SidebarProGroupLabel = ({
   }
 
   return (
-    <SidebarGroupLabel className={cn("px-2 text-xs font-medium text-muted-foreground  tracking-wider", className)}>
+    <SidebarGroupLabel className={cn("px-2 text-xs font-medium text-muted-foreground/70  tracking-wider", className)}>
       {children}
     </SidebarGroupLabel>
   );
@@ -762,6 +778,7 @@ export const SidebarProMenuItem = ({
     countMatchingChildren,
     searchQuery,
     temporarilyExpanded,
+    tooltipClassName
   } = useSidebarPro();
 
   const itemData: SidebarProMenuItemData = {
@@ -807,46 +824,64 @@ export const SidebarProMenuItem = ({
   const shouldRenderCollapsible = effectiveNestedMode === "collapsible" && children;
 
   if (shouldRenderCollapsible) {
+    const menuButton = (
+      <SidebarMenuButton
+        isActive={active}
+        className={cn(
+          "gap-2 h-7 px-2 py-1",
+          hovered && !active && "bg-sidebar-accent/50",
+          effectiveLayout === "compact" && "flex-col justify-center items-center h-auto px-0 py-2",
+          active && "bg-sidebar-accent font-medium",
+          isShowLabel && !temporarilyExpanded && "px-0"
+        )}
+        onMouseEnter={() => handleMouseEnter(id, level, !!children)}
+      >
+        {icon && (
+          <span className={cn("shrink-0", effectiveLayout === "compact" ? "text-xl" : "")}>
+            {icon}
+          </span>
+        )}
+        {effectiveLayout === "expanded" && (
+          <span className={cn("flex-1 text-sm truncate text-left", labelClassname)}>{label}</span>
+        )}
+        {effectiveLayout === "compact" && isShowLabel && (
+          <span className={cn("text-xs px-2 font-medium truncate text-center w-full leading-tight mt-0.5", labelClassname)}>{label}</span>
+        )}
+        {effectiveLayout === "expanded" && (
+          <ChevronRightIcon
+            className={cn(
+              "w-4 h-4 text-card-foreground transition-transform shrink-0 ml-auto",
+              expanded && "rotate-90"
+            )}
+          />
+        )}
+      </SidebarMenuButton>
+    );
+
     return (
       <Collapsible open={expanded} onOpenChange={() => handleItemClick(itemData)}>
         <SidebarMenuItem className={className}>
           <CollapsibleTrigger asChild>
-            <SidebarMenuButton
-              isActive={active}
-              className={cn(
-                "gap-2 h-7 px-2 py-1",
-                hovered && !active && "bg-sidebar-accent/50",
-                effectiveLayout === "compact" && "flex-col justify-center items-center h-auto px-0 py-2",
-                active && "bg-sidebar-accent font-medium",
-                isShowLabel && !temporarilyExpanded && "px-0"
-              )}
-              onMouseEnter={() => handleMouseEnter(id, level, !!children)}
-            >
-              {icon && (
-                <span className={cn("shrink-0", effectiveLayout === "compact" ? "text-xl" : "")}>
-                  {icon}
-                </span>
-              )}
-              {effectiveLayout === "expanded" && (
-                <span className={cn("flex-1 text-sm truncate text-left", labelClassname)}>{label}</span>
-              )}
-              {effectiveLayout === "compact" && isShowLabel && (
-                <span className={cn("text-xs px-2 font-medium truncate text-center w-full leading-tight mt-0.5", labelClassname)}>{label}</span>
-              )}
-              {effectiveLayout === "expanded" && (
-                <ChevronRight
-                  className={cn(
-                    "w-4 h-4 text-sidebar-foreground/50 transition-transform shrink-0 ml-auto",
-                    expanded && "rotate-90"
-                  )}
-                />
-              )}
-            </SidebarMenuButton>
+            {effectiveLayout === "compact" && !isShowLabel ? (
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  {menuButton}
+                </TooltipTrigger>
+                <TooltipContent className={cn("rounded-full bg-primary text-primary-foreground", tooltipClassName)}
+                  // arrowClassName="bg-primary fill-primary"
+                  side="right"
+                >
+                  <p>{label}</p>
+                </TooltipContent>
+              </Tooltip>
+            ) : (
+              menuButton
+            )}
           </CollapsibleTrigger>
         </SidebarMenuItem>
         <CollapsibleContent>
           <SidebarMenu>
-            <div className={cn("ml-2.5 border-l border-border pl-2 mt-1", indicatorClassname)}>
+            <div className={cn("ml-3 border-l border-border pl-2 mt-2", indicatorClassname)}>
               {children}
             </div>
           </SidebarMenu>
@@ -858,47 +893,81 @@ export const SidebarProMenuItem = ({
   return (
     <>
       <SidebarMenuItem className={className}>
-        <SidebarMenuButton
-          isActive={active}
-          className={cn(
-            "gap-2 h-7 px-2 py-1",
-            hovered && !active && "bg-sidebar-accent/50",
-            effectiveLayout === "compact" && "flex-col justify-center items-center h-auto px-0 py-2",
-            active && "bg-sidebar-accent font-medium",
-            childrenMatch && searchQuery && !itemMatches && "bg-primary/10 border-l-2 border-primary",
-            isShowLabel && !temporarilyExpanded && "px-0"
-          )}
-          onMouseEnter={() => handleMouseEnter(id, level, !!children)}
-          onClick={(e) => {
-            e.stopPropagation();
-            handleItemClick(itemData);
-          }}
-        >
-          {icon && (
-            <span className={cn("shrink-0", effectiveLayout === "compact" ? "text-xl" : "")}>
-              {icon}
-            </span>
-          )}
-          {effectiveLayout === "expanded" && (
-            <span className={cn("flex-1 text-sm truncate text-left", labelClassname)}>{label}</span>
-          )}
-          {effectiveLayout === "compact" && isShowLabel && (
-            <span className={cn("text-xs px-2 font-medium truncate text-center w-full leading-tight mt-0.5", labelClassname)}>{label}</span>
-          )}
-          {children && effectiveLayout === "expanded" && showChevron && (
-            <ChevronRight
-              className={cn(
-                "w-4 h-4 text-sidebar-foreground/50 transition-transform shrink-0 ml-auto",
-                (expanded && nestedMode === "columns") && "rotate-180",
-              )}
-            />
-          )}
-          {childrenMatch && searchQuery && !itemMatches && effectiveLayout === "expanded" && (
-            <span className="ml-auto px-1.5 py-0.5 text-[10px] font-medium bg-primary text-primary-foreground rounded shrink-0">
-              {countMatchingChildren(path)}
-            </span>
-          )}
-        </SidebarMenuButton>
+        {effectiveLayout === "compact" && !isShowLabel ? (
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <SidebarMenuButton
+                isActive={active}
+                className={cn(
+                  "gap-2 h-7 px-2 py-1",
+                  hovered && !active && "bg-sidebar-accent/50",
+                  "flex-col justify-center items-center h-auto px-0 py-2",
+                  active && "bg-sidebar-accent font-medium"
+                )}
+                onMouseEnter={() => handleMouseEnter(id, level, !!children)}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleItemClick(itemData);
+                }}
+                asChild
+              >
+                {icon && (
+                  <span className="shrink-0 text-xl">
+                    {icon}
+                  </span>
+                )}
+              </SidebarMenuButton>
+            </TooltipTrigger>
+            <TooltipContent className={cn("rounded-full bg-primary text-primary-foreground", tooltipClassName)}
+              // arrowClassName="bg-primary fill-primary" 
+              side="right"
+              >
+              <p>{label}</p>
+            </TooltipContent>
+          </Tooltip>
+        ) : (
+          <SidebarMenuButton
+            isActive={active}
+            className={cn(
+              "gap-2 h-7 px-2 py-1",
+              hovered && !active && "bg-sidebar-accent/50",
+              effectiveLayout === "compact" && "flex-col justify-center items-center h-auto px-0 py-2",
+              active && "bg-sidebar-accent font-medium",
+              childrenMatch && searchQuery && !itemMatches && "bg-primary/10 border-l-2 border-primary",
+              isShowLabel && !temporarilyExpanded && "px-0"
+            )}
+            onMouseEnter={() => handleMouseEnter(id, level, !!children)}
+            onClick={(e) => {
+              e.stopPropagation();
+              handleItemClick(itemData);
+            }}
+          >
+            {icon && (
+              <span className={cn("shrink-0", effectiveLayout === "compact" ? "text-xl" : "")}>
+                {icon}
+              </span>
+            )}
+            {effectiveLayout === "expanded" && (
+              <span className={cn("flex-1 text-sm truncate text-left", labelClassname)}>{label}</span>
+            )}
+            {effectiveLayout === "compact" && isShowLabel && (
+              <span className={cn("text-xs px-2 font-medium truncate text-center w-full leading-tight mt-0.5", labelClassname)}>{label}</span>
+            )}
+            {children && effectiveLayout === "expanded" && showChevron && (
+              <ChevronRightIcon
+                className={cn(
+                  "w-4 h-4 text-card-foreground transition-transform shrink-0 ml-auto",
+                  (expanded && nestedMode === "columns") && "rotate-180",
+                )}
+              />
+            )}
+            {childrenMatch && searchQuery && !itemMatches && effectiveLayout === "expanded" && (
+              <span className="ml-auto px-1.5 py-0.5 text-[10px] font-medium bg-primary text-primary-foreground rounded shrink-0">
+                {countMatchingChildren(path)}
+              </span>
+            )}
+          </SidebarMenuButton>
+        )}
       </SidebarMenuItem>
     </>
   );
@@ -927,7 +996,7 @@ export const DefaultSidebarProHeader = () => {
 
           {/* Search Input */}
           <div className="relative">
-            <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground pointer-events-none" />
+            <SearchIcon className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground pointer-events-none" />
             <Input
               type="search"
               placeholder="Search here"
@@ -1010,6 +1079,9 @@ interface SidebarProHeaderSearchProps {
   className?: string;
   isShowSearchText?: boolean;
   separatorClassName?: string;
+  searchTextClassName?: string;
+  inputClassName?: string;
+  size?: 'xs' | 'sm' | 'md' | 'lg';
 }
 
 export const SidebarProHeaderSearch = ({
@@ -1017,8 +1089,11 @@ export const SidebarProHeaderSearch = ({
   className,
   isShowSearchText = false,
   separatorClassName = "w-full",
+  searchTextClassName = "",
+  inputClassName = "",
+  size = 'sm'
 }: SidebarProHeaderSearchProps) => {
-  const { temporarilyExpanded, effectiveLayout, setTemporarilyExpanded, searchQuery, setSearchQuery, interactionMode, nestedMode, isPinned } = useSidebarPro();
+  const { effectiveLayout, setTemporarilyExpanded, searchQuery, setSearchQuery, interactionMode, nestedMode, isPinned, sizes, tooltipClassName } = useSidebarPro();
 
   const handleSearchIconClick = () => {
     if (interactionMode === "click" && nestedMode === "collapsible") {
@@ -1048,21 +1123,44 @@ export const SidebarProHeaderSearch = ({
   if (effectiveLayout === "compact") {
     return (
       <>
-        <div className="hover:bg-sidebar-accent rounded-md px-0 py-2 ">
-          <button
-            onClick={handleSearchIconClick}
-            onMouseEnter={handleSearchIconMouseEnter}
-            className={cn(
-              "w-full mt-0 flex items-center justify-center transition-colors",
-              className
-            )}
-            aria-label="Search"
-          >
-            <Search strokeWidth={2.5} className="w-4 h-4" />
-          </button>
+        <div className={cn("hover:bg-sidebar-accent rounded-md px-0 py-2 ", effectiveLayout === "compact" && "mt-5 py-2 mb-1", className)}>
+          {!isShowSearchText ? (
+            <Tooltip >
+              <TooltipTrigger asChild>
+                <button
+                  onClick={handleSearchIconClick}
+                  onMouseEnter={handleSearchIconMouseEnter}
+                  className={cn(
+                    "w-full mt-0 flex items-center justify-center transition-colors"
+                  )}
+                  aria-label="Search"
+                >
+                  <SearchIcon strokeWidth={2.5} className="w-4 h-4" />
+                </button>
+              </TooltipTrigger>
+              <TooltipContent
+                className={cn("rounded-full bg-primary text-primary-foreground", tooltipClassName)}
+                // arrowClassName="bg-primary fill-primary"
+                side="right"
+              >
+                <p>Search</p>
+              </TooltipContent>
+            </Tooltip>
+          ) : (
+            <button
+              onClick={handleSearchIconClick}
+              onMouseEnter={handleSearchIconMouseEnter}
+              className={cn(
+                "w-full mt-0 flex items-center justify-center transition-colors"
+              )}
+              aria-label="Search"
+            >
+              <SearchIcon strokeWidth={2} className="w-5 h-5" />
+            </button>
+          )}
           {
             isShowSearchText &&
-            <p className={cn("text-xs font-medium truncate text-center w-full leading-tight mt-1")}>Search</p>
+            <p className={cn("text-xs font-medium truncate text-center w-full leading-tight mt-2", searchTextClassName)}>Search</p>
           }
         </div>
         {isShowSearchText &&
@@ -1073,15 +1171,15 @@ export const SidebarProHeaderSearch = ({
   }
 
   return (
-    <div className={cn("relative", className)}>
-      <Search strokeWidth={2.5} className="absolute text-card-foreground left-2.5 top-1/2 -translate-y-1/2 w-4 h-4 pointer-events-none" />
+    <div className={cn("relative mt-1.5", className)}>
+      <SearchIcon strokeWidth={2} className="absolute text-card-foreground left-2.5 top-1/2 -translate-y-1/2 w-4 h-4 pointer-events-none" />
       <Input
         type="search"
         placeholder={placeholder}
         value={searchQuery}
         onChange={handleSearchChange}
         onBlur={handleSearchBlur}
-        className="h-7 pl-9 text-sm w-full"
+        className={cn("h-8 pl-9 text-sm w-full", sizes[size], inputClassName)}
       />
     </div>
   );
