@@ -367,9 +367,9 @@ export const Sizes: Story = {
     <div className="w-full max-w-96 space-y-4">
       <div className="space-y-4 px-4">
         <div className="space-y-2">
-          <Label className="text-sm font-medium">Extra Small (xs)</Label>
+          <Label className="text-xs font-medium">Extra Small (xs)</Label>
           <Input
-            className="h-7 px-2 py-1 text-xs"
+            className="h-7 px-2 py-1 !text-xs"
             placeholder="Extra small input..."
             aria-label="Extra small input"
           />
@@ -393,18 +393,19 @@ export const Sizes: Story = {
         <div className="space-y-2">
           <Label className="text-sm font-medium">Medium (md) - Default</Label>
           <Input
+            className="h-9 px-3 py-2 text-sm"
             placeholder="Medium input..."
             aria-label="Medium input"
           />
           <p className="text-xs text-muted-foreground">
-            Height: 36px • Padding: 12px • Font: 14px (responsive 16px mobile)
+            Height: 36px • Padding: 12px • Font: 14px
           </p>
         </div>
 
         <div className="space-y-2">
           <Label className="text-sm font-medium">Large (lg)</Label>
           <Input
-            className="h-10 px-4 py-2 text-base"
+            className="h-10 px-4 py-2 text-sm"
             placeholder="Large input..."
             aria-label="Large input"
           />
@@ -954,14 +955,14 @@ export const FileInputWithBrowseButton: Story = {
       <div className="w-full max-w-96 space-y-4">
         <div className="space-y-4 px-4">
           <div className="space-y-2">
-            <Label className="text-sm">Small (SM)</Label>
+            <Label className="text-xs font-medium">Extra Small (xs)</Label>
             <div className="relative">
               <Input
                 type="text"
                 value={fileName1}
                 placeholder="Select File"
                 readOnly
-                className="h-7 px-3 py-1.5 text-sm pr-28 cursor-pointer"
+                className="h-7 px-2 py-1 text-xs pr-28 cursor-pointer"
                 onClick={() => fileInputRef1.current?.click()}
               />
               <Button
@@ -982,14 +983,14 @@ export const FileInputWithBrowseButton: Story = {
           </div>
 
           <div className="space-y-2">
-            <Label className="text-sm">Medium (MD)</Label>
+            <Label className="text-sm font-medium">Small (sm)</Label>
             <div className="relative">
               <Input
                 type="text"
                 value={fileName2}
                 placeholder="Select File"
                 readOnly
-                className="pr-32 cursor-pointer py-1 h-8"
+                className="h-8 px-3 py-1.5 text-sm pr-32 cursor-pointer"
                 onClick={() => fileInputRef2.current?.click()}
               />
               <Button
@@ -1010,14 +1011,14 @@ export const FileInputWithBrowseButton: Story = {
           </div>
 
           <div className="space-y-2">
-            <Label className="text-sm">Large (LG)</Label>
+            <Label className="text-sm font-medium">Medium (md)</Label>
             <div className="relative">
               <Input
                 type="text"
                 value={fileName3}
                 placeholder="Select File"
                 readOnly
-                className="h-9 px-4 py-1 text-base pr-32 cursor-pointer"
+                className="h-9 px-3 py-2 text-sm pr-32 cursor-pointer"
                 onClick={() => fileInputRef3.current?.click()}
               />
               <Button
@@ -1038,14 +1039,14 @@ export const FileInputWithBrowseButton: Story = {
           </div>
 
           <div className="space-y-2">
-            <Label className="text-sm">Extra Large (XL)</Label>
+            <Label className="text-sm font-medium">Large (lg)</Label>
             <div className="relative">
               <Input
                 type="text"
                 value={fileName4}
                 placeholder="Select File"
                 readOnly
-                className="h-10 px-4 py-1 text-base pr-32 cursor-pointer"
+                className="h-10 px-4 py-2 text-sm pr-32 cursor-pointer"
                 onClick={() => fileInputRef4.current?.click()}
               />
               <Button
@@ -1065,14 +1066,14 @@ export const FileInputWithBrowseButton: Story = {
             </div>
           </div>
            <div className="space-y-2">
-            <Label className="text-sm">Disabled</Label>
+            <Label className="text-sm font-medium">Disabled</Label>
             <div className="relative">
               <Input
                 type="text"
                 value={fileName5}
                 placeholder="Select File"
                 readOnly
-                className="pr-32 cursor-pointer py-1 h-8"
+                className="h-8 px-3 py-1.5 text-sm pr-32 cursor-pointer"
                 onClick={() => fileInputRef5.current?.click()}
                 disabled
               />
