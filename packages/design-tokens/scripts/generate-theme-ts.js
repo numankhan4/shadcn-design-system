@@ -364,9 +364,11 @@ function main() {
       fs.mkdirSync(outputDir, { recursive: true });
     }
 
-    // Write TypeScript file
-    fs.writeFileSync(TS_OUTPUT_PATH, tsContent, 'utf-8');
-    console.log(`✅ Generated: ${TS_OUTPUT_PATH}`);
+    // Note: We don't write the TypeScript source file to dist as it's not needed
+    // and would cause bundler issues when consumers try to import
+    // Only the compiled JS and .d.ts files are needed
+    // fs.writeFileSync(TS_OUTPUT_PATH, tsContent, 'utf-8');
+    // console.log(`✅ Generated: ${TS_OUTPUT_PATH}`);
 
     // Generate JavaScript (CommonJS) content
     console.log('\n📝 Generating JavaScript (CommonJS) file...');

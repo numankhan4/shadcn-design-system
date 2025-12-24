@@ -8,13 +8,36 @@ import type { JSX } from 'react'
 import { Loader2Icon } from '@c4/shad-icons'
 import { toJsxRuntime } from 'hast-util-to-jsx-runtime'
 import { jsx, jsxs } from 'react/jsx-runtime'
-import { codeToHast } from 'shiki/bundle/web'
-import type { BundledLanguage } from 'shiki/bundle/web'
 
 // Hook Imports
 import { useShiki } from '../../hooks/useShiki'
 
+// Type imports only (lazy loaded at runtime)
+import type { BundledLanguage } from 'shiki'
+
+let codeToHastFn: any = null
+let shikiLoaded = false
+
+const loadShiki = async () => {
+  if (shikiLoaded && codeToHastFn) return codeToHastFn
+  
+  try {
+    const { codeToHast } = await import('shiki/bundle/web')
+    codeToHastFn = codeToHast
+    shikiLoaded = true
+    return codeToHast
+  } catch (error) {
+    console.error('Failed to load shiki:', error)
+    throw new Error(
+      'CodeBlock component requires "shiki" peer dependency. ' +
+      'Install with: pnpm add shiki'
+    )
+  }
+}
+
 export const highlight = async (code: string, lang: BundledLanguage) => {
+  const codeToHast = await loadShiki()
+  
   const out = await codeToHast(code, {
     lang,
     themes: {

@@ -5,6 +5,10 @@ const fs = require('fs');
 const path = require('path');
 const { oklch, parse } = require('culori');
 
+const logger = require('./logger');
+
+const operationLogger = logger.createOperationLogger('generate-tokens');
+
 // Utility: Normalize any string to valid CSS variable name
 function normalizeCssVarName(name) {
   return name
@@ -268,7 +272,12 @@ function generateOutputs({ defaultLight, defaultDark, hcLight, hcDark }) {
     );
 
     fs.writeFileSync(distExplorerPath, htmlContent);
-    console.log('✅ Copied colors-explorer.html to dist with fixed paths');
+    operationLogger.info({
+      action: 'explorer_copied',
+      source: 'explorer/explorer.html',
+      destination: 'dist/colors-explorer.html',
+      status: 'success'
+    });
   }
 
   // --- NEW: Write primitives.json ---
@@ -402,7 +411,12 @@ export default tokens;
 `;
 
   fs.writeFileSync(dtsPath, dts, "utf8");
-  console.log("✅ Generated dist/tokens.d.ts");
+  operationLogger.info({
+    action: 'type_definitions_generated',
+    file: 'dist/tokens.d.ts',
+    size: dts.length,
+    status: 'success'
+  });
 
   // Tailwind Config Extension (light mode only for now)
   // Group tokens by type for Tailwind v4 compatibility
@@ -787,6 +801,12 @@ function run() {
   }
 
   // Validate
+  const startTime = Date.now();
+  operationLogger.info({
+    action: 'validation_starting',
+    status: 'processing'
+  });
+
   validateTokens(defaultLight);
   validateTokens(defaultDark);
   validateTokens(hcLight);
@@ -797,7 +817,23 @@ function run() {
   globalThis._tailwindPrimitives = tailwindColors;
   generateOutputs({ defaultLight, defaultDark, hcLight, hcDark });
   delete globalThis._tailwindPrimitives;
-  console.log('✅ Design tokens generated and outputs written for Default and High Contrast themes, plus primitives.json and theme-variables.json.');
+
+  operationLogger.info({
+    action: 'tokens_generated',
+    defaultLight: Object.keys(defaultLight).length,
+    defaultDark: Object.keys(defaultDark).length,
+    highContrastLight: Object.keys(hcLight).length,
+    highContrastDark: Object.keys(hcDark).length,
+    status: 'success'
+  });
+
+  const duration = Date.now() - startTime;
+  operationLogger.info({
+    action: 'complete',
+    duration: `${duration}ms`,
+    totalTokens: Object.keys(defaultLight).length + Object.keys(defaultDark).length,
+    status: 'success'
+  });
 }
 
 run();

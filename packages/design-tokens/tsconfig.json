@@ -15,20 +15,13 @@
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
     "resolveJsonModule": true,
-    "jsx": "react-jsx"
+    "jsx": "react-jsx",
+    "baseUrl": ".",
+    "paths": {
+      "@c4/design-tokens": ["./dist"],
+      "@c4/design-tokens/*": ["./dist/*"]
+    }
   },
-  "baseUrl": ".",
-  "paths": {
-    "@c4/design-tokens": ["./dist"],
-    "@c4/design-tokens/*": ["./dist/*"]
-  },
-  "include": [
-    "src/**/*",
-    "src/explorer/**/*"
-  ],
-  "exclude": [
-    "node_modules",
-    "dist",
-    "scripts"
-  ]
+  "include": ["src/**/*", "src/explorer/**/*"],
+  "exclude": ["node_modules"]
 }

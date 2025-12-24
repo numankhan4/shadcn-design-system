@@ -16,6 +16,15 @@ const nextConfig = {
         // Use swcMinify if experiencing issues
         swcMinify: true,
     },
+    webpack: (config, { isServer }) => {
+        // Handle shiki as an external dependency to avoid bundling issues
+        config.externals = {
+            ...config.externals,
+            'shiki': 'shiki',
+            'shiki/bundle/web': 'shiki/bundle/web',
+        };
+        return config;
+    },
 };
 
 module.exports = nextConfig;

@@ -4,11 +4,13 @@ node_modules
 .pnpm-store
 
 # Build outputs
-dist
 .next
 .turbo
 out
 storybook-static
+
+# Note: dist/ is excluded globally except during Docker multi-stage builds
+# where COPY --from=builder preserves build artifacts
 
 # Cache directories
 .cache

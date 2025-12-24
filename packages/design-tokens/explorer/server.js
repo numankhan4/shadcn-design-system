@@ -2,7 +2,11 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 
+const logger = require('../scripts/logger');
+
 const PORT = 3002;
+
+const serverLogger = logger.createOperationLogger('explorer-server');
 
 const mimeTypes = {
     '.html': 'text/html',
@@ -26,9 +30,22 @@ const server = http.createServer((req, res) => {
             if (error.code === 'ENOENT') {
                 res.writeHead(404, { 'Content-Type': 'text/html' });
                 res.end('<h1>404 - File Not Found</h1>', 'utf-8');
+                serverLogger.warn({
+                    action: 'request_not_found',
+                    path: req.url,
+                    method: req.method,
+                    status: 404
+                });
             } else {
                 res.writeHead(500);
                 res.end('Server Error: ' + error.code);
+                serverLogger.error({
+                    action: 'request_error',
+                    path: req.url,
+                    method: req.method,
+                    error: error.code,
+                    status: 500
+                });
             }
         } else {
             res.writeHead(200, { 
@@ -36,12 +53,23 @@ const server = http.createServer((req, res) => {
                 'Access-Control-Allow-Origin': '*'
             });
             res.end(content, 'utf-8');
+            serverLogger.debug({
+                action: 'request_served',
+                path: req.url,
+                method: req.method,
+                contentType: contentType,
+                size: content.length,
+                status: 200
+            });
         }
     });
 });
 
 server.listen(PORT, () => {
-    console.log(`\n🎨 C4 Color Explorer running at:`);
-    console.log(`   http://localhost:${PORT}`);
-    console.log(`\n   Press Ctrl+C to stop\n`);
+    serverLogger.info({
+        action: 'server_started',
+        port: PORT,
+        url: `http://localhost:${PORT}`,
+        status: 'ready'
+    });
 });

@@ -1,0 +1,10 @@
+dist/config/theme.ts
+dist/**/*.ts
+!dist/**/*.d.ts
+!dist/**/*.d.mts
+src/
+scripts/
+explorer/
+*.json
+!dist/primitives.json
+!dist/theme-variables.json
