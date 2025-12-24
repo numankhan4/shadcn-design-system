@@ -283,70 +283,70 @@ export const Sizes: Story = {
   render: () => (
     <div className="space-y-6">
       <div className="space-y-2">
-        <Label className="text-sm">Extra Small Size</Label>
+        <Label className="text-xs font-medium">Extra Small Size</Label>
         <Select>
-          <SelectTrigger className="w-full max-w-xs !h-7 px-2.5 py-0.5 rounded-md text-xs">
+          <SelectTrigger className="w-72 !h-7 px-2.5 py-0.5 rounded-md text-xs font-medium">
             <SelectValue placeholder="Extra small select (h-7)" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="xs1" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Extra Small Option 1</SelectItem>
-            <SelectItem value="xs2" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Extra Small Option 2</SelectItem>
-            <SelectItem value="xs3" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Extra Small Option 3</SelectItem>
+            <SelectItem value="xs1" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt text-xs font-medium" >Extra Small Option 1</SelectItem>
+            <SelectItem value="xs2" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt text-xs font-medium" >Extra Small Option 2</SelectItem>
+            <SelectItem value="xs3" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt text-xs font-medium" >Extra Small Option 3</SelectItem>
           </SelectContent>
         </Select>
         <p className="text-xs text-muted-foreground">
-          Height: 28px (h-7) | Padding: 2px 10px (py-0.5 px-2.5) | Font: 12px (text-xs)
+          Height: 28px • Font: 12px
         </p>
       </div>
 
       <div className="space-y-2">
-        <Label className="text-sm">Small Size</Label>
+        <Label className="text-sm font-medium">Small Size</Label>
         <Select>
-          <SelectTrigger className="w-full max-w-xs rounded-md text-xs" size="sm">
+          <SelectTrigger className="w-72 h-8 rounded-md text-sm font-medium" size="sm">
             <SelectValue placeholder="Small select (h-8)" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="sm1" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Small Option 1</SelectItem>
-            <SelectItem value="sm2" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Small Option 2</SelectItem>
-            <SelectItem value="sm3" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Small Option 3</SelectItem>
+            <SelectItem value="sm1" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt text-sm font-medium" >Small Option 1</SelectItem>
+            <SelectItem value="sm2" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt text-sm font-medium" >Small Option 2</SelectItem>
+            <SelectItem value="sm3" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt text-sm font-medium" >Small Option 3</SelectItem>
           </SelectContent>
         </Select>
-        <p className="text-xs text-muted-foreground rounded-md text-sm">
-          Height: 32px (h-8) | Font: 12px (text-small) | Radius: 6px (rounded-sm)
+        <p className="text-xs text-muted-foreground">
+          Height: 32px • Font: 14px
         </p>
       </div>
 
       <div className="space-y-2">
-        <Label className="text-sm">Default Size</Label>
+        <Label className="text-sm font-medium">Default Size</Label>
         <Select>
-          <SelectTrigger className="w-full max-w-xs rounded-md text-sm" size="default">
+          <SelectTrigger className="w-72 h-9 rounded-md text-sm font-medium" size="default">
             <SelectValue placeholder="Default select (h-9)" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="def1" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Default Option 1</SelectItem>
-            <SelectItem value="def2" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Default Option 2</SelectItem>
-            <SelectItem value="def3" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Default Option 3</SelectItem>
+            <SelectItem value="def1" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt text-sm font-medium" >Default Option 1</SelectItem>
+            <SelectItem value="def2" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt text-sm font-medium" >Default Option 2</SelectItem>
+            <SelectItem value="def3" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt text-sm font-medium" >Default Option 3</SelectItem>
           </SelectContent>
         </Select>
         <p className="text-xs text-muted-foreground">
-          Height: 36px (h-9) | Font: 14px (text-sm) | Radius: 8px (rounded-md)
+          Height: 36px • Font: 14px
         </p>
       </div>
 
       <div className="space-y-2">
-        <Label className="text-sm">Large Size</Label>
+        <Label className="text-sm font-medium">Large Size</Label>
         <Select>
-          <SelectTrigger className="w-full max-w-xs !h-10 rounded-md text-sm" size="default">
+          <SelectTrigger className="w-72 !h-10 rounded-md text-sm font-medium" size="default">
             <SelectValue placeholder="Large select (h-10)" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="lg1" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Large Option 1</SelectItem>
-            <SelectItem value="lg2" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Large Option 2</SelectItem>
-            <SelectItem value="lg3" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt" >Large Option 3</SelectItem>
+            <SelectItem value="lg1" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt text-sm font-medium" >Large Option 1</SelectItem>
+            <SelectItem value="lg2" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt text-sm font-medium" >Large Option 2</SelectItem>
+            <SelectItem value="lg3" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt text-sm font-medium" >Large Option 3</SelectItem>
           </SelectContent>
         </Select>
         <p className="text-xs text-muted-foreground">
-          Height: 40px (h-10) | Font: 14px (text-sm) | Radius: 8px (rounded-md)
+          Height: 40px • Font: 14px
         </p>
       </div>
     </div>
