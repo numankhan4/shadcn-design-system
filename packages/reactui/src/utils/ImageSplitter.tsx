@@ -92,7 +92,7 @@ export default function ImageSplitter({
             <img
                 src={right}
                 alt={rightAlt}
-                className="absolute inset-0 w-full h-full object-cover select-none pointer-events-none"
+                className="absolute inset-0 w-full h-full object-cover select-none pointer-events-none rounded-tl-2xl rounded-bl-2xl"
                 draggable={false}
             />
 
