@@ -835,6 +835,10 @@ export const SidebarProMenuItem = ({
           isShowLabel && !temporarilyExpanded && "px-0"
         )}
         onMouseEnter={() => handleMouseEnter(id, level, !!children)}
+        onClick={(e) => {
+          e.stopPropagation();
+          handleItemClick(itemData);
+        }}
       >
         {icon && (
           <span className={cn("shrink-0", effectiveLayout === "compact" ? "text-xl" : "")}>
