@@ -264,7 +264,7 @@ export default function TableUpload({
                     <div className="rounded-lg border bg-card">
                         <Table>
                             <TableHeader>
-                                <TableRow className="border-b transition-colors hover:bg-secondary-foreground  [&:has(td):hover]:bg-orange-900 data-[state=selected]:bg-orange-300 text-sm font-medium !text-muted-foreground">
+                                <TableRow className="border-b transition-colors [&:has(td):hover]:bg-orange-900 data-[state=selected]:bg-orange-300 text-sm font-medium !text-muted-foreground">
                                     <TableHead className="px-4 text-left rtl:text-right align-middle font-medium !text-muted-foreground [&:has([role=checkbox])]:pe-0 h-9">Name</TableHead>
                                     <TableHead className="px-4 text-left rtl:text-right align-middle font-medium !text-muted-foreground [&:has([role=checkbox])]:pe-0 h-9">Type</TableHead>
                                     <TableHead className="px-4 text-left rtl:text-right align-middle font-medium !text-muted-foreground [&:has([role=checkbox])]:pe-0 h-9">Size</TableHead>
@@ -303,7 +303,7 @@ export default function TableUpload({
                                                                     strokeWidth="2"
                                                                     strokeDasharray={`${2 * Math.PI * 14}`}
                                                                     strokeDashoffset={`${2 * Math.PI * 14 * (1 - fileItem.progress / 100)}`}
-                                                                    className="text-primary transition-all duration-300"
+                                                                    className="text-primary-alt transition-all duration-300"
                                                                     strokeLinecap="round"
                                                                 />
                                                             </svg>
@@ -342,7 +342,7 @@ export default function TableUpload({
                                                 {fileItem.preview && (
                                                     <Button variant={'link'} size="icon" className="cursor-pointer group focus-visible:outline-hidden inline-flex items-center justify-center has-data-[arrow=true]:justify-between whitespace-nowrap text-sm font-medium ring-offset-background transition-[color,box-shadow] disabled:pointer-events-none disabled:opacity-60 [&_svg]:shrink-0 text-muted-foreground hover:text-foreground data-[state=open]:text-foreground shrink-0 rounded-md focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 p-0 [&_svg:not([class*=size-])]:size-4 size-8" asChild>
                                                         <a href={fileItem.preview} target="_blank">
-                                                            <Download className="size-3.5 stroke-muted-foreground"/>
+                                                            <Download className="size-4.5 text-muted-foreground"/>
                                                         </a>
                                                     </Button>
                                                 )}
@@ -353,7 +353,7 @@ export default function TableUpload({
                                                         size="icon"
                                                         className="size-8 text-destructive/80 hover:text-destructive"
                                                     >
-                                                        <RefreshCwIcon className="size-3.5 stroke-destructive" />
+                                                        <RefreshCwIcon className="size-4.5 text-destructive" />
                                                     </Button>
                                                 ) : (
                                                     <Button
@@ -362,7 +362,7 @@ export default function TableUpload({
                                                         size="icon"
                                                         className="cursor-pointer group focus-visible:outline-hidden inline-flex items-center justify-center has-data-[arrow=true]:justify-between whitespace-nowrap text-sm font-medium ring-offset-background transition-[color,box-shadow] disabled:pointer-events-none disabled:opacity-60 [&_svg]:shrink-0 text-muted-foreground hover:text-foreground data-[state=open]:text-foreground shrink-0 rounded-md focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 p-0 [&_svg:not([class*=size-])]:size-4 size-8"
                                                     >
-                                                        <Trash2 className="size-3.5 stroke-muted-foreground"/>
+                                                        <Trash2 className="size-4.5 text-muted-foreground"/>
                                                     </Button>
                                                 )}
                                             </div>

@@ -368,9 +368,9 @@ export default function ProgressUpload({
                                                 onClick={() => retryUpload(fileItem.id)}
                                                 variant="ghost"
                                                 size="icon"
-                                                className="size-6 text-muted-foreground hover:opacity-100 hover:bg-transparent"
+                                                className="size-6 hover:bg-transparent"
                                             >
-                                                <RefreshCwIcon className="size-3.5"/>
+                                                <RefreshCwIcon className="size-3.5 text-destructive" />
                                             </Button>
                                         </Alert>
                                     )}
