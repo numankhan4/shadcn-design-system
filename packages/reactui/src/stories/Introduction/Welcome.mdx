@@ -110,15 +110,16 @@ export const ComponentShowcase = () => {
                         </a>
 
                         {/* 2. Components */}
-                        <a  href="/docs/components-basic-accordion--docs">
+                       
                             <article
                                 className="
                                 rounded-2xl border bg-white dark:bg-[#1A1A1A]
-                                flex items-center justify-center
-                                min-h-[174px]
+                                flex items-start justify-center
+                                min-h-[174px] pt-7!
                             "
                                 aria-labelledby="components-title"
                             >
+                             <a  href="/docs/components-basic-accordion--docs">
                                 <div className="flex flex-col items-center text-center flex-1 gap-2.5">
                                     <img src="./s22.svg" className="size-7" alt="" aria-hidden="true"/>
                                     <h3 id="components-title" className="text-sm font-semibold ">
@@ -129,8 +130,9 @@ export const ComponentShowcase = () => {
                                         &nbsp;core components you can copy, own, and customize.
                                     </p>
                                 </div>
+                                 </a>
                             </article>
-                        </a>
+                       
 
                         {/* 3. JS Framework (masonry tall) */}
                         <article
@@ -170,7 +172,7 @@ export const ComponentShowcase = () => {
                         "
                             aria-labelledby="blocks-title"
                         >
-                        <a  href="/docs/foundation-color-explorer--default">
+                        <a  href="/docs/foundation-color-explorer--default" className="flex flex-col h-full">
                             <div className="relative flex flex-col items-center text-center flex-1 gap-2.5 py-8">
                                 <img src="./s24.svg" className="size-7" alt="" aria-hidden="true"/>
                                 <h3 id="blocks-title" className="text-sm font-semibold ">
@@ -206,7 +208,7 @@ export const ComponentShowcase = () => {
                         "
                             aria-labelledby="customization-title"
                         >
-                         <a  href="/docs/components-basic-accordion--docs">
+                         <a  href="/docs/components-basic-accordion--docs" className="flex flex-col h-full">
                             <div className="relative flex flex-col items-center text-center flex-1 gap-2.5 py-8">
                                 <img src="./s25.svg" className="size-7" alt="" aria-hidden="true"/>
                                 <h3 id="customization-title" className="text-sm font-semibold ">
@@ -288,6 +290,20 @@ export const ComponentShowcase = () => {
                         aria-label="Icon grid and modular icon design demonstration"
                     >
                         <img
+                            src="./Row.svg"
+                            alt=""
+                            aria-hidden="true"
+                            className="
+                            w-full
+                            h-auto
+                            block
+                            pointer-events-none
+                            select-none
+                            hidden
+                            dark:block
+                        "
+                        />
+                        <img
                             src="./Rows.svg"
                             alt=""
                             aria-hidden="true"
@@ -297,6 +313,7 @@ export const ComponentShowcase = () => {
                             block
                             pointer-events-none
                             select-none
+                            dark:hidden
                         "
                         />
                     </div>
