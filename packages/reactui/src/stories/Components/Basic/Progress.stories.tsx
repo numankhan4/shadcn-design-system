@@ -149,8 +149,8 @@ export const Playground: Story = {
           };
         default:
           return {
-            backgroundColor: 'rgb(59 130 246 / 0.2)', // blue-500/20 (primary)
-            color: 'rgb(59 130 246)', // blue-500 (primary)
+            backgroundColor: 'var(--opacity-primary-20)', // blue-500/20 (primary)
+            color: 'var(--primary-alt)', // blue-500 (primary-alt)
           };
       }
     };
@@ -219,7 +219,7 @@ export const Playground: Story = {
             className={getIndicatorClasses()}
             style={{
               transform: `translateX(-${100 - (percentage)}%)`,
-              backgroundColor: variantStyles.color || 'hsl(var(--primary))',
+              backgroundColor: variantStyles.color || 'hsl(var(--primary-alt))',
             }}
           />
         </div>
@@ -236,7 +236,7 @@ export const Playground: Story = {
 
 // Default progress
 export const Default: Story = {
-  render: () => <Progress value={33} className="w-80" />,
+  render: () => <Progress value={33} className="w-80 bg-opacity-primary-20" />,
   parameters: {
     docs: {
       description: {
@@ -252,19 +252,19 @@ export const DifferentValues: Story = {
     <div className="w-80 space-y-4">
       <div className="space-y-2">
         <Label>Starting (10%)</Label>
-        <Progress value={10} />
+        <Progress value={10} className="bg-opacity-primary-20" />
       </div>
       <div className="space-y-2">
         <Label>In Progress (45%)</Label>
-        <Progress value={45} />
+        <Progress value={45} className="bg-opacity-primary-20" />
       </div>
       <div className="space-y-2">
         <Label>Almost Done (80%)</Label>
-        <Progress value={80} />
+        <Progress value={80} className="bg-opacity-primary-20" />
       </div>
       <div className="space-y-2">
         <Label>Complete (100%)</Label>
-        <Progress value={100} />
+        <Progress value={100} className="bg-opacity-primary-20" />
       </div>
     </div>
   ),
@@ -323,7 +323,7 @@ export const FileUploadProgress: Story = {
             </div>
             <Progress 
               value={uploadProgress} 
-              className="w-full"
+              className="w-full bg-opacity-primary-20"
             />
           </div>
           
@@ -391,7 +391,7 @@ export const MultiStepProgress: Story = {
               <span>Step {currentStep} of {totalSteps}</span>
               <span>{Math.round(progress)}% Complete</span>
             </div>
-            <Progress value={progress} className="w-full" />
+            <Progress value={progress} className="w-full bg-opacity-primary-20" />
           </div>
 
           <div className="space-y-2">
@@ -428,8 +428,8 @@ export const MultiStepProgress: Story = {
                 key={index}
                 className={`h-1 rounded-full ${
                   index < currentStep 
-                    ? 'bg-primary' 
-                    : 'bg-muted'
+                    ? 'bg-primary-alt' 
+                    : 'bg-opacity-primary-20'
                 }`}
               />
             ))}
@@ -499,7 +499,7 @@ export const IndeterminateStates: Story = {
               </div>
               <Progress 
                 value={loadingStates.initializing ? null : 100} 
-                className={`w-full ${
+                className={`w-full bg-opacity-primary-20 ${
                   loadingStates.initializing 
                     ? '[&>div]:animate-pulse [&>div]:bg-gradient-to-r [&>div]:from-transparent [&>div]:via-blue-500 [&>div]:to-transparent' 
                     : ''
@@ -520,7 +520,7 @@ export const IndeterminateStates: Story = {
               </div>
               <Progress 
                 value={loadingStates.processing ? null : loadingStates.initializing ? 0 : 100} 
-                className={`w-full ${
+                className={`w-full bg-opacity-primary-20${
                   loadingStates.processing 
                     ? '[&>div]:animate-pulse [&>div]:bg-gradient-to-r [&>div]:from-transparent [&>div]:via-blue-500 [&>div]:to-transparent' 
                     : ''
@@ -543,7 +543,7 @@ export const IndeterminateStates: Story = {
               </div>
               <Progress 
                 value={loadingStates.finalizing ? null : loadingStates.complete ? 100 : 0} 
-                className={`w-full ${
+                className={`w-full bg-opacity-primary-20 ${
                   loadingStates.finalizing 
                     ? '[&>div]:animate-pulse [&>div]:bg-gradient-to-r [&>div]:from-transparent [&>div]:via-blue-500 [&>div]:to-transparent' 
                     : ''
@@ -630,7 +630,7 @@ export const DownloadProgress: Story = {
               
             <Progress 
               value={download.progress} 
-              className={`w-full ${
+              className={`w-full bg-opacity-primary-20 ${
                 download.status === 'complete' 
                   ? 'bg-green-100 [&>*]:bg-green-500' 
                   : download.status === 'downloading'
@@ -678,17 +678,17 @@ export const Sizes: Story = {
     <div className="w-80 space-y-6">
       <div className="space-y-2">
         <Label>Small (6px)</Label>
-        <Progress value={45} className="h-1.5" />
+        <Progress value={45} className="h-1.5 bg-opacity-primary-20" />
       </div>
 
       <div className="space-y-2">
         <Label>Medium - Default (8px)</Label>
-        <Progress value={45} className="h-2" />
+        <Progress value={45} className="h-2 bg-opacity-primary-20" />
       </div>
 
       <div className="space-y-2">
         <Label>Large (12px)</Label>
-        <Progress value={45} className="h-3" />
+        <Progress value={45} className="h-3 bg-opacity-primary-20" />
       </div>
     </div>
   ),
@@ -731,35 +731,35 @@ export const Variants: Story = {
     <div className="w-80 space-y-6">
       <div className="space-y-2">
         <Label>Default</Label>
-        <div className="w-full relative h-2 overflow-hidden rounded-full" style={{ backgroundColor: 'rgb(59 130 246 / 0.2)' }}>
-          <div className="h-full w-full flex-1 transition-all" style={{ transform: 'translateX(-40%)', backgroundColor: 'rgb(59 130 246)' }} />
+        <div className="w-full relative h-2 overflow-hidden rounded-full bg-opacity-primary-20" >
+          <div className="h-full w-full flex-1 transition-all bg-primary-alt" style={{ transform: 'translateX(-40%)'}} />
         </div>
       </div>
 
       <div className="space-y-2">
         <Label>Success</Label>
-        <div className="w-full relative h-2 overflow-hidden rounded-full" style={{ backgroundColor: 'rgb(34 197 94 / 0.2)' }}>
+        <div className="w-full relative h-2 overflow-hidden rounded-full bg-opacity-primary-20">
           <div className="h-full w-full flex-1 transition-all" style={{ transform: 'translateX(0%)', backgroundColor: 'rgb(34 197 94)' }} />
         </div>
       </div>
 
       <div className="space-y-2">
         <Label>Warning</Label>
-        <div className="w-full relative h-2 overflow-hidden rounded-full" style={{ backgroundColor: 'rgb(234 179 8 / 0.2)' }}>
+        <div className="w-full relative h-2 overflow-hidden rounded-full bg-opacity-primary-20">
           <div className="h-full w-full flex-1 transition-all" style={{ transform: 'translateX(-25%)', backgroundColor: 'rgb(234 179 8)' }} />
         </div>
       </div>
 
       <div className="space-y-2">
         <Label>Destructive</Label>
-        <div className="w-full relative h-2 overflow-hidden rounded-full" style={{ backgroundColor: 'rgb(239 68 68 / 0.2)' }}>
+        <div className="w-full relative h-2 overflow-hidden rounded-full bg-opacity-primary-20">
           <div className="h-full w-full flex-1 transition-all" style={{ transform: 'translateX(-70%)', backgroundColor: 'rgb(239 68 68)' }} />
         </div>
       </div>
 
       <div className="space-y-2">
         <Label>Custom Gradient</Label>
-        <div className="w-full relative h-2 overflow-hidden rounded-full" style={{ backgroundColor: 'rgb(147 51 234 / 0.2)' }}>
+        <div className="w-full relative h-2 overflow-hidden rounded-full bg-opacity-primary-20">
           <div className="h-full w-full flex-1 transition-all" style={{ 
             transform: 'translateX(-20%)', 
             background: 'linear-gradient(to right, rgb(147 51 234), rgb(236 72 153))'
@@ -812,7 +812,7 @@ export const AnimatedProgress: Story = {
             <Label>Animated Progress</Label>
             <span className="text-sm text-muted-foreground">{progress}%</span>
           </div>
-          <div className="w-full relative h-2 overflow-hidden rounded-full bg-blue-500/20">
+          <div className="w-full relative h-2 overflow-hidden rounded-full bg-opacity-primary-20">
             <div 
               className="h-full flex-1 transition-all duration-300 ease-out bg-blue-500"
               style={{ width: `${progress}%` }}
@@ -822,7 +822,7 @@ export const AnimatedProgress: Story = {
 
         <div className="space-y-2">
           <Label>Striped Animation</Label>
-          <div className="w-full relative h-2 overflow-hidden rounded-full bg-blue-500/20">
+          <div className="w-full relative h-2 overflow-hidden rounded-full bg-opacity-primary-20">
             <div 
               className={`h-full flex-1 transition-all duration-300 ease-out ${isRunning ? 'animate-pulse' : ''}`}
               style={{ 
@@ -836,7 +836,7 @@ export const AnimatedProgress: Story = {
 
         <div className="space-y-2">
           <Label>Pulse Animation</Label>
-          <div className="w-full relative h-2 overflow-hidden rounded-full bg-blue-500/20">
+          <div className="w-full relative h-2 overflow-hidden rounded-full bg-opacity-primary-20">
             <div 
               className={`h-full flex-1 transition-all duration-300 ease-out bg-blue-500 ${isRunning ? 'animate-pulse' : ''}`}
               style={{ width: `${progress}%` }}
@@ -885,7 +885,7 @@ export const CustomRanges: Story = {
           <Label>Custom Range (0-500)</Label>
           <Progress 
             value={(customValue / maxValue) * 100} 
-            className="w-full"
+            className="w-full bg-opacity-primary-20"
           />
           <div className="flex items-center justify-between text-sm text-muted-foreground">
             <span>{customValue} / {maxValue}</span>
@@ -897,7 +897,7 @@ export const CustomRanges: Story = {
           <Label>Points System (0-10000)</Label>
           <Progress 
             value={35} 
-            className="w-full"
+            className="w-full bg-opacity-primary-20"
           />
           <div className="flex items-center justify-between text-sm text-muted-foreground">
             <span>3,500 / 10,000 points</span>
@@ -909,7 +909,7 @@ export const CustomRanges: Story = {
           <Label>File Size (MB)</Label>
           <Progress 
             value={67} 
-            className="w-full"
+            className="w-full bg-opacity-primary-20"
           />
           <div className="flex items-center justify-between text-sm text-muted-foreground">
             <span>67.3 MB / 100 MB</span>

@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { Button } from '@c4/reactui';
 
 const meta: Meta<typeof CopyButtonPro> = {
-  title: 'Variants/CopyButtonPro',
+  title: 'Components/Variants/CopyButtonPro',
   component: CopyButtonPro,
    tags: ["autodocs"],
   parameters: {

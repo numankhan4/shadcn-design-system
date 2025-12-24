@@ -3,7 +3,7 @@ import { PaginationPro,PaginationProWithInput,  PaginationProPageSize, Paginatio
 import { useState } from 'react';
 
 const meta: Meta<typeof PaginationPro> = {
-  title: 'Variants/Pagination Pro',
+  title: 'Components/Variants/Pagination Pro',
   component: PaginationPro,
   decorators: [
     (Story) => (

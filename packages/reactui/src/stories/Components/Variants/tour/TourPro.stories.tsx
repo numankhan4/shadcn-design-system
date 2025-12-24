@@ -9,7 +9,7 @@ import { set } from 'react-hook-form';
 
 
 const meta: Meta<typeof TourPro> = {
-  title: 'Variants/TourPro',
+  title: 'Components/Variants/TourPro',
   component: TourPro,
   parameters: {
     layout: 'fullscreen',
@@ -1157,7 +1157,7 @@ export const SimpleTourAnnouncement: Story = {
         </div>
 
         <SimpleTour
-          className={`max-w-[514px] w-auto`}
+          className={`max-w-[514px] w-auto [&_button[aria-label^='Go_to_slide']:not(.bg-primary)]:!bg-opacity-secondary-20 [&_button[aria-label^='Go_to_slide']:not(.bg-primary):hover]:!bg-opacity-secondary-40`}
           steps={announcementSteps}
           open={showAnnouncement}
           onOpenChange={setShowAnnouncement}
@@ -1273,7 +1273,7 @@ export const SimpleTourSearchTemplate: Story = {
         </div>
 
         <SimpleTour
-          className={`max-w-[514px] w-auto`}
+          className={`max-w-[514px] w-auto [&_button[aria-label^='Go_to_slide']:not(.bg-primary)]:!bg-opacity-secondary-20 [&_button[aria-label^='Go_to_slide']:not(.bg-primary):hover]:!bg-opacity-secondary-40`}
           steps={announcementSteps}
           open={showAnnouncement}
           onOpenChange={setShowAnnouncement}
@@ -1575,7 +1575,7 @@ export const SimpleTourAnnouncementWithActions: Story = {
         </div>
 
         <SimpleTour
-          className={`w-[488px] max-w-[520px]`}
+          className={`w-[488px] max-w-[520px] [&_button[aria-label^='Go_to_slide']:not(.bg-primary)]:!bg-opacity-secondary-20 [&_button[aria-label^='Go_to_slide']:not(.bg-primary):hover]:!bg-opacity-secondary-40`}
           steps={announcementSteps}
           open={showAnnouncement}
           onOpenChange={setShowAnnouncement}

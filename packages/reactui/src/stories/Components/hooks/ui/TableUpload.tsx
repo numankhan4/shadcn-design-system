@@ -209,7 +209,7 @@ export default function TableUpload({
             {/* Upload Dropzone */}
             <div
                 className={cn(
-                    'relative rounded-lg border border-dashed p-6 text-center transition-colors sm:w-80 md:w-lg lg:w-lg xl:w-xl',
+                    'relative rounded-lg border border-dashed p-6 bg-card text-center transition-colors sm:w-80 md:w-lg lg:w-lg xl:w-xl',
                     isDragging
                         ? 'border-primary bg-primary/5'
                         : 'border-muted-foreground/25 hover:border-muted-foreground/50',
@@ -225,12 +225,12 @@ export default function TableUpload({
                         <Upload className="h-4 w-4 text-muted-foreground"/>
                     </div>
                     <div className="space-y-2">
-                        <p className="text-sm font-medium">
+                        <p className="text-sm font-medium text-card-foreground">
                             Drop files here or{' '}
                             <button
                                 type="button"
                                 onClick={openFileDialog}
-                                className="cursor-pointer text-primary underline-offset-4 hover:underline"
+                                className="cursor-pointer text-primary-alt underline-offset-4 hover:underline"
                             >
                                 browse files
                             </button>
@@ -246,29 +246,29 @@ export default function TableUpload({
             {uploadFiles.length > 0 && (
                 <div className="space-y-4">
                     <div className="flex items-center justify-between">
-                        <h3 className="text-sm font-medium">
+                        <h3 className="text-sm font-medium text-foreground">
                             Files ({uploadFiles.length})
                         </h3>
                         <div className="flex gap-2">
-                            <Button onClick={openFileDialog} variant="outline" size="sm">
-                                <CloudUpload/>
+                            <Button onClick={openFileDialog} variant="outline" size="sm" className='text-foreground hover:bg-accent-alt dark:hover:bg-accent-alt' >
+                                <CloudUpload className="stroke-destructive"/>
                                 Add files
                             </Button>
-                            <Button onClick={clearFiles} variant="outline" size="sm">
-                                <Trash2/>
+                            <Button onClick={clearFiles} variant="outline" size="sm" className='text-foreground hover:bg-accent-alt dark:hover:bg-accent-alt'>
+                                <Trash2 className="stroke-destructive"/>
                                 Remove all
                             </Button>
                         </div>
                     </div>
 
-                    <div className="rounded-lg border">
+                    <div className="rounded-lg border bg-card">
                         <Table>
                             <TableHeader>
-                                <TableRow className="border-b transition-colors hover:bg-secondary-foreground  [&:has(td):hover]:bg-orange-900 data-[state=selected]:bg-orange-300 text-xs font-medium text-muted-foreground">
-                                    <TableHead className="px-4 text-left rtl:text-right align-middle font-normal text-muted-foreground [&:has([role=checkbox])]:pe-0 h-9">Name</TableHead>
-                                    <TableHead className="px-4 text-left rtl:text-right align-middle font-normal text-muted-foreground [&:has([role=checkbox])]:pe-0 h-9">Type</TableHead>
-                                    <TableHead className="px-4 text-left rtl:text-right align-middle font-normal text-muted-foreground [&:has([role=checkbox])]:pe-0 h-9">Size</TableHead>
-                                    <TableHead className="px-4 rtl:text-right align-middle font-normal text-muted-foreground [&:has([role=checkbox])]:pe-0 h-9 w-[100px] text-end">Actions</TableHead>
+                                <TableRow className="border-b transition-colors hover:bg-secondary-foreground  [&:has(td):hover]:bg-orange-900 data-[state=selected]:bg-orange-300 text-sm font-medium !text-muted-foreground">
+                                    <TableHead className="px-4 text-left rtl:text-right align-middle font-medium !text-muted-foreground [&:has([role=checkbox])]:pe-0 h-9">Name</TableHead>
+                                    <TableHead className="px-4 text-left rtl:text-right align-middle font-medium !text-muted-foreground [&:has([role=checkbox])]:pe-0 h-9">Type</TableHead>
+                                    <TableHead className="px-4 text-left rtl:text-right align-middle font-medium !text-muted-foreground [&:has([role=checkbox])]:pe-0 h-9">Size</TableHead>
+                                    <TableHead className="px-4 rtl:text-right align-middle font-medium !text-muted-foreground [&:has([role=checkbox])]:pe-0 h-9 w-[100px] text-end">Actions</TableHead>
                                 </TableRow>
                             </TableHeader>
                             <TableBody>
@@ -278,7 +278,7 @@ export default function TableUpload({
                                             <div className="flex items-center gap-1">
                                                 <div
                                                     className={cn(
-                                                        'size-8 shrink-0 relative flex items-center justify-center text-muted-foreground/80',
+                                                        'size-8 shrink-0 relative flex items-center justify-center text-muted-foreground',
                                                     )}
                                                 >
                                                     {fileItem.status === 'uploading' ? (
@@ -291,7 +291,7 @@ export default function TableUpload({
                                                                     fill="none"
                                                                     stroke="currentColor"
                                                                     strokeWidth="2"
-                                                                    className="text-muted-foreground/20"
+                                                                    className="text-muted-foreground"
                                                                 />
                                                                 {/* Progress circle */}
                                                                 <circle
@@ -330,11 +330,11 @@ export default function TableUpload({
                                             </div>
                                         </TableCell>
                                         <TableCell className="py-2">
-                                            <Badge variant="secondary" className="text-xs">
+                                            <Badge className="text-xs bg-accent text-primary-alt">
                                                 {getFileTypeLabel(fileItem.file)}
                                             </Badge>
                                         </TableCell>
-                                        <TableCell className="py-2 text-sm text-muted-foreground">
+                                        <TableCell className="py-2 text-sm font-normal text-muted-foreground">
                                             {formatBytes(fileItem.file.size)}
                                         </TableCell>
                                         <TableCell className="py-2 pe-1">
@@ -342,7 +342,7 @@ export default function TableUpload({
                                                 {fileItem.preview && (
                                                     <Button variant={'link'} size="icon" className="cursor-pointer group focus-visible:outline-hidden inline-flex items-center justify-center has-data-[arrow=true]:justify-between whitespace-nowrap text-sm font-medium ring-offset-background transition-[color,box-shadow] disabled:pointer-events-none disabled:opacity-60 [&_svg]:shrink-0 text-muted-foreground hover:text-foreground data-[state=open]:text-foreground shrink-0 rounded-md focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 p-0 [&_svg:not([class*=size-])]:size-4 size-8" asChild>
                                                         <a href={fileItem.preview} target="_blank">
-                                                            <Download className="size-3.5"/>
+                                                            <Download className="size-3.5 stroke-muted-foreground"/>
                                                         </a>
                                                     </Button>
                                                 )}
@@ -353,7 +353,7 @@ export default function TableUpload({
                                                         size="icon"
                                                         className="size-8 text-destructive/80 hover:text-destructive"
                                                     >
-                                                        <RefreshCwIcon className="size-3.5"/>
+                                                        <RefreshCwIcon className="size-3.5 stroke-destructive" />
                                                     </Button>
                                                 ) : (
                                                     <Button
@@ -362,7 +362,7 @@ export default function TableUpload({
                                                         size="icon"
                                                         className="cursor-pointer group focus-visible:outline-hidden inline-flex items-center justify-center has-data-[arrow=true]:justify-between whitespace-nowrap text-sm font-medium ring-offset-background transition-[color,box-shadow] disabled:pointer-events-none disabled:opacity-60 [&_svg]:shrink-0 text-muted-foreground hover:text-foreground data-[state=open]:text-foreground shrink-0 rounded-md focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 p-0 [&_svg:not([class*=size-])]:size-4 size-8"
                                                     >
-                                                        <Trash2 className="size-3.5"/>
+                                                        <Trash2 className="size-3.5 stroke-muted-foreground"/>
                                                     </Button>
                                                 )}
                                             </div>

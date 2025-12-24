@@ -40,6 +40,26 @@ html {
   max-width: var(--docs-max-width) !important;
   font-family: 'Inter', sans-serif !important;
 }
+.sbdocs-wrapper .sbdocs-content + div{
+  width: 20rem;
+}
+.sbdocs-wrapper .sbdocs-content + div div{
+  width: 100%;
+}
+
+.sbdocs-wrapper .sbdocs-content .sbdocs-title,
+.sbdocs-wrapper .sbdocs-content .sbdocs-title+p{
+  color: var(--foreground) !important;
+}
+.sbdocs-wrapper .sbdocs-content .sbdocs-title + div h1,
+.sbdocs-wrapper .sbdocs-content .sbdocs-title + div h2,
+.sbdocs-wrapper .sbdocs-content .sbdocs-title + div h3,
+.sbdocs-wrapper .sbdocs-content .sbdocs-title + div p,
+.sbdocs-wrapper .sbdocs-content .sbdocs-title + div ul,
+.sbdocs-wrapper .sbdocs-content .sbdocs-title + div li{
+  color: var(--foreground) !important;
+}
+
 
 .sbdocs-preview{
   border: none !important;
@@ -61,97 +81,57 @@ html {
   background-color: var(--background) !important;
 } 
 
-/* ============================================
-   Typography Hierarchy
-   ============================================ */
-
-.sbdocs-h1 {
-  font-size: 2.75rem !important;
-  font-weight: 800 !important;
-  line-height: 1.2 !important;
-  margin-bottom: 1.5rem !important;
-  margin-top: 0 !important;
-  color: var(--foreground) !important;
-  letter-spacing: -0.02em !important;
+.sidebar-container,
+.sidebar-container div{
+  box-shadow: none !important;
 }
 
-.sbdocs-h2 {
-  font-size: 2rem !important;
-  font-weight: 700 !important;
-  line-height: 1.3 !important;
-  margin-top: 3rem !important;
-  margin-bottom: 1.25rem !important;
-  color: var(--foreground) !important;
-  border-bottom: 2px solid var(--border) !important;
-  padding-bottom: 0.75rem !important;
-  letter-spacing: -0.01em !important;
-}
-
-.sbdocs-h3 {
-  font-size: 1.5rem !important;
-  font-weight: 600 !important;
-  line-height: 1.4 !important;
-  margin-top: 2.5rem !important;
-  margin-bottom: 1rem !important;
+/* Target component variant headings and descriptions */
+/* Stories heading (h2) */
+[id^="anchor--components-"] ~ h2:not(.sb-story h2):not(.docs-story h2) {
   color: var(--foreground) !important;
 }
 
-.sbdocs-h4 {
-  font-size: 1.25rem !important;
-  font-weight: 600 !important;
-  line-height: 1.5 !important;
-  margin-top: 2rem !important;
-  margin-bottom: 0.75rem !important;
-  color: var(--card-foreground) !important;
+/* Variant headings (h3) and descriptions (p) - they're nested in divs after the anchor */
+[id^="anchor--components-"] ~ div > h3:not([class*="sb-"]):not([class*="docs-"]),
+[id^="anchor--components-"] ~ div > p:not([class*="sb-"]):not([class*="docs-"]):not([class*="css-"]), 
+[id^="anchor--components-"] ~ div > div:not([class*="sb-"]):not([class*="docs-"]):not([class*="css-"]) p,
+[id^="anchor--components-"] ~ div > div:not([class*="sb-"]):not([class*="docs-"]):not([class*="css-"]) li {
+  color: var(--foreground) !important;
 }
 
-.sbdocs-p {
-  font-size: 1rem !important;
-  line-height: 1.75 !important;
-  color: var(--card-foreground) !important;
-  margin-bottom: 1.25rem !important;
+/* More specific: target h3 with specific Storybook classes like css-wzniqs */
+[id^="anchor--components-"] ~ div h3[class*="css-"],
+[id^="anchor--components-"] ~ div > p:first-of-type {
+  color: var(--foreground) !important;
 }
 
-.sbdocs-ul,
-.sbdocs-ol {
-  margin-bottom: 1.5rem !important;
-  padding-left: 1.5rem !important;
+/* Exclude elements inside story preview containers */
+.sb-story h3,
+.sb-story p,
+.docs-story h3,
+.docs-story p,
+.sbdocs-preview h3,
+.sbdocs-preview p {
+  color: inherit !important;
 }
 
-.sbdocs-li {
-  font-size: 1rem !important;
-  line-height: 1.75 !important;
-  color: var(--card-foreground) !important;
-  margin-bottom: 0.5rem !important;
-}
 
-.sbdocs-a {
-  color: var(--primary) !important;
-  text-decoration: none !important;
-  font-weight: 500 !important;
-  transition: opacity 0.2s ease !important;
-}
-
-.sbdocs-a:hover {
-  opacity: 0.8 !important;
-  text-decoration: underline !important;
-}
 
 /* ============================================
    Story Blocks & Canvas
    ============================================ */
-
-   div#anchor--components-custom-signature--playground div.docs-story {
-    background: transparent !important;
-    background-color: transparent !important;
-   }
-
 .docs-story {
   border-radius: var(--docs-radius) !important;
   border: 1px solid var(--border) !important;
   overflow: hidden !important;
   margin: 2.5rem 0 !important;
   box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1) !important;
+  background: var(--background) !important;
+}
+
+.sbdocs.sbdocs-content [id^="anchor--components-"] .sbdocs.sbdocs-preview.sb-unstyled .docs-story {
+  background: var(--background) !important;
 }
 
 /* Canvas toolbar */
@@ -171,20 +151,6 @@ html {
    Code Blocks
    ============================================ */
 
-.sbdocs-pre {
-  border-radius: var(--docs-radius) !important;
-  padding: 1.5rem !important;
-  background: var(--card) !important;
-  margin: 1.5rem 0 !important;
-  overflow-x: auto !important;
-  font-size: 0.875rem !important;
-  line-height: 1.7 !important;
-}
-
-.sbdocs-code {
-  font-family: 'Fira Code', monospace !important;
-  font-size: 0.875rem !important;
-}
 
 /* Inline code */
 code:not([class*="language-"]) {
@@ -223,7 +189,42 @@ code:not([class*="language-"]) {
 .docblock-argstable tbody tr {
   border-bottom: 1px solid var(--border) !important;
 }
+.docblock-argstable-body tr td select,
+.docblock-argstable-body tr td input,
+.docblock-argstable-body tr td textarea,
+.docblock-argstable-body tr td label{
+    background-color: var(--custom-background-input-30) !important;
+    color: var(--foreground) !important;
+    border-color: var(--input) !important;
+}
+.docblock-argstable-body tr td label span,
+.docblock-argstable-body tr td label input:not(:checked) ~ span:last-of-type{
+   color: var(--foreground); 
+}
+.docblock-argstable-body tr td label input:not(:checked) ~ span:first-of-type{
+    
+     color: #041145;
+}
 
+.docblock-argstable-body tr td button{
+    background-color: #FFFFFF !important;
+    color: #041145 !important;
+    box-shadow: none;
+    border: 1px solid var(--border) !important;
+}
+
+[data-theme="dark"] .docblock-argstable-body tr td button,
+[data-theme="dark"] .docblock-code-toggle{
+    background-color: #101010 !important;
+    color: #FAFAFA !important;
+    border-color: var(--border);
+}
+[data-theme="highContrastDark"] .docblock-argstable-body tr td button,
+[data-theme="highContrastDark"] .docblock-code-toggle{
+    background-color: #101010 !important;
+    color: #FAFAFA !important;
+    border-color: var(--border);
+}
 .docblock-argstable tbody tr:last-child {
   border-bottom: none !important;
 }
@@ -269,71 +270,13 @@ code:not([class*="language-"]) {
   color: hsl(47.9 95.8% 53.1%) !important;
 }
 
-/* ============================================
-   Custom Components
-   ============================================ */
-
-/* Feature cards */
-.feature-card {
-  padding: 1.5rem;
-  border-radius: var(--docs-radius);
-  border: 1px solid var(--border);
-  background: var(--background);
-  transition: all 0.2s ease;
-}
-
-.feature-card:hover {
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-  transform: translateY(-2px);
-}
-
 /* Grid layouts */
 .docs-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 1.5rem;
   margin: 2rem 0;
-}
-
-/* ============================================
-   Table of Contents
-   ============================================ */
-
-.sbdocs-toc {
-  position: sticky !important;
-  top: 2rem !important;
-  padding: 1.5rem !important;
-  background: var(--muted) !important;
-  border-radius: var(--docs-radius) !important;
-  border: 1px solid var(--border) !important;
-}
-
-.sbdocs-toc h3 {
-  font-size: 0.875rem !important;
-  font-weight: 700 !important;
-  text-transform: uppercase !important;
-  letter-spacing: 0.05em !important;
-  color: var(--muted-foreground) !important;
-  margin-bottom: 1rem !important;
-}
-
-.sbdocs-toc-list {
-  list-style: none !important;
-  padding: 0 !important;
-  margin: 0 !important;
-}
-
-.sbdocs-toc-list a {
-  display: block !important;
-  padding: 0.5rem 0 !important;
-  font-size: 0.875rem !important;
-  color: var(--card-foreground) !important;
-  transition: color 0.2s ease !important;
-}
-
-.sbdocs-toc-list a:hover {
-  color: var(--primary) !important;
-}
+} */
 
 /* ============================================
    TOC Container Width Override (Dynamic Classes)
@@ -414,12 +357,6 @@ div[class*="css-"][class*="khkg"] {
   font-weight: 600 !important;
 }
 
-/* Regular TOC link color */
-/* .toc-wrapper .toc-link {
-  color: var(--docs-text-color) !important;
-  text-decoration: none !important;
-} */
-
 .toc-wrapper .toc-link:hover {
   color: hsl(var(--primary)) !important;
   background-color: hsl(var(--primary) / 0.05) !important;
@@ -457,18 +394,6 @@ div[class*="css-"][class*="khkg"] {
     padding: 2rem 1.5rem !important;
   }
 
-  .sbdocs-h1 {
-    font-size: 2rem !important;
-  }
-
-  .sbdocs-h2 {
-    font-size: 1.5rem !important;
-  }
-
-  .sbdocs-h3 {
-    font-size: 1.25rem !important;
-  }
-
   .docs-grid {
     grid-template-columns: 1fr;
   }
@@ -493,160 +418,34 @@ div[class*="css-"][class*="khkg"] {
   animation: fadeIn 0.4s ease-out;
 }
 
-/* ============================================
-   Custom Scrollbar
-   ============================================ */
-
-.sbdocs-wrapper::-webkit-scrollbar {
-  width: 8px;
-}
-
-.sbdocs-wrapper::-webkit-scrollbar-track {
-  background: var(--muted);
-}
-
-.sbdocs-wrapper::-webkit-scrollbar-thumb {
-  background: var(--muted-foreground);
-  border-radius: 4px;
-}
-
-.sbdocs-wrapper::-webkit-scrollbar-thumb:hover {
-  background: var(--card-foreground);
-}
-
-/* ============================================
-   DARK MODE FIXES
-   ============================================ */
-
-/* All text elements in dark mode */
-/* [data-theme="dark"] .sbdocs *, */
-[data-theme="dark"] .sbdocs h1,
-[data-theme="dark"] .sbdocs h2,
-[data-theme="dark"] .sbdocs h3,
-[data-theme="dark"] .sbdocs h4,
-[data-theme="dark"] .sbdocs h5,
-[data-theme="dark"] .sbdocs h6,
-/* [data-theme="dark"] .sbdocs p, */
-/* [data-theme="dark"] .sbdocs ul,
-[data-theme="dark"] .sbdocs li, */
-[data-theme="dark"] .sbdocs-h1,
-[data-theme="dark"] .sbdocs-h2,
-[data-theme="dark"] .sbdocs-h3,
-[data-theme="dark"] .sbdocs-h4 {
-  color: var(--foreground) !important;
-}
-
-/* [data-theme="dark"] .sbdocs p,
-[data-theme="dark"] .sbdocs span,
-[data-theme="dark"] .sbdocs li,
-[data-theme="dark"] .sbdocs-p,
-[data-theme="dark"] .sbdocs-li {
-  color: var(--card-foreground) !important;
-} */
-
-/* [data-theme="dark"] .sbdocs button,
-[data-theme="dark"] .sbdocs select {
-  background-color: var(--color-background);
-  color: var(--docs-text-color) !important;
-} */
-
-/* Links */
-[data-theme="dark"] .sbdocs a,
-[data-theme="dark"] .sbdocs-a {
-  color: var(--primary) !important;
-}
 
 /* Tables */
-[data-theme="dark"] .docblock-argstable,
-[data-theme="dark"] .docblock-argstable thead,
-[data-theme="dark"] .docblock-argstable tbody,
-[data-theme="dark"] .docblock-argstable tr,
-[data-theme="dark"] .docblock-argstable th,
-[data-theme="dark"] .docblock-argstable td {
+.docblock-argstable,
+.docblock-argstable thead,
+.docblock-argstable tbody,
+.docblock-argstable tr,
+.docblock-argstable th,
+.docblock-argstable td {
   border-color: var(--border) !important;
   color: var(--card-foreground) !important;
 }
 
-[data-theme="dark"] .docblock-argstable-head th {
+.docblock-argstable-head th {
   color: var(--foreground) !important;
   background: var(--muted) !important;
 }
 
 /* Code blocks */
-[data-theme="dark"] code:not([class*="language-"]) {
-  background: var(--muted) !important;
-  color: var(--primary) !important;
-}
-
-[data-theme="dark"] .sbdocs-pre {
+.sbdocs-pre {
   background: var(--card) !important;
   border-color: var(--border) !important;
 }
 
 /* Story blocks */
-[data-theme="dark"] .docs-story {
+.docs-story {
   border-color: var(--border) !important;
   background: transparent !important;
 }
-
-/* High Contrast Dark Mode */
-[data-theme="highContrastDark"] .sbdocs *,
-[data-theme="highContrastDark"] .sbdocs h1,
-[data-theme="highContrastDark"] .sbdocs h2,
-[data-theme="highContrastDark"] .sbdocs h3,
-[data-theme="highContrastDark"] .sbdocs h4,
-[data-theme="highContrastDark"] .sbdocs h5,
-[data-theme="highContrastDark"] .sbdocs h6,
-[data-theme="highContrastDark"] .sbdocs-h1,
-[data-theme="highContrastDark"] .sbdocs-h2,
-[data-theme="highContrastDark"] .sbdocs-h3,
-[data-theme="highContrastDark"] .sbdocs-h4 {
-  color: var(--foreground) !important;
-}
-
-[data-theme="highContrastDark"] .sbdocs p,
-[data-theme="highContrastDark"] .sbdocs span,
-[data-theme="highContrastDark"] .sbdocs li,
-[data-theme="highContrastDark"] .sbdocs-p,
-[data-theme="highContrastDark"] .sbdocs-li {
-  color: var(--card-foreground) !important;
-}
-
-[data-theme="highContrastDark"] .sbdocs a,
-[data-theme="highContrastDark"] .sbdocs-a {
-  color: var(--primary) !important;
-}
-
-[data-theme="highContrastDark"] .docblock-argstable,
-[data-theme="highContrastDark"] .docblock-argstable thead,
-[data-theme="highContrastDark"] .docblock-argstable tbody,
-[data-theme="highContrastDark"] .docblock-argstable tr,
-[data-theme="highContrastDark"] .docblock-argstable th,
-[data-theme="highContrastDark"] .docblock-argstable td {
-  border-color: var(--border) !important;
-  color: var(--card-foreground) !important;
-}
-
-[data-theme="highContrastDark"] .docblock-argstable-head th {
-  color: var(--foreground) !important;
-  background: var(--muted) !important;
-}
-
-[data-theme="highContrastDark"] code:not([class*="language-"]) {
-  background: var(--muted) !important;
-  color: var(--primary) !important;
-}
-
-[data-theme="highContrastDark"] .sbdocs-pre {
-  background: var(--card) !important;
-  border-color: var(--border) !important;
-}
-
-[data-theme="highContrastDark"] .docs-story {
-  border-color: var(--border) !important;
-  background: transparent !important;
-}
-
 
 .sbdocs-wrapper::-webkit-scrollbar-thumb {
   background: var(--border);
@@ -655,4 +454,28 @@ div[class*="css-"][class*="khkg"] {
 
 .sbdocs-wrapper::-webkit-scrollbar-thumb:hover {
   background: var(--muted-foreground);
+}
+
+/* mdx files style */
+
+.mdx-wrapper h1,
+.mdx-wrapper h2,
+.mdx-wrapper h3,
+.mdx-wrapper h4,
+.mdx-wrapper p,
+.mdx-wrapper li {
+  color: var(--foreground) !important;
+}
+
+[data-theme="dark"] .mdx-wrapper .docblock-source button {
+     background-color: #101010 !important;
+    color: #FAFAFA !important;
+    border-color: var(--border);
+    border-radius: 0;
+}
+[data-theme="highContrastDark"] .mdx-wrapper .docblock-source button {
+      background-color: #101010 !important;
+    color: #FAFAFA !important;
+    border-color: var(--border);
+    border-radius: 0;
 }

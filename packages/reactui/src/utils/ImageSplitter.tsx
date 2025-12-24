@@ -32,10 +32,12 @@ export default function ImageSplitter({
     // Animation loop for smooth mask movement
     const updateSmooth = () => {
         setDividerX(prev => {
-            // during drag → follow instantly
+            // during drag → follow instantly with no easing
             if (dragging.current) return targetX.current;
 
             // after drag → ease smoothly
+            const diff = Math.abs(targetX.current - prev);
+            if (diff < 0.1) return targetX.current; // snap to target when very close
             return prev + (targetX.current - prev) * 0.25;
         });
 
@@ -90,7 +92,7 @@ export default function ImageSplitter({
             <img
                 src={right}
                 alt={rightAlt}
-                className="absolute inset-0 w-full h-full object-cover select-none pointer-events-none"
+                className="absolute inset-0 w-full h-full object-cover select-none pointer-events-none rounded-tl-2xl rounded-bl-2xl"
                 draggable={false}
             />
 
@@ -98,19 +100,21 @@ export default function ImageSplitter({
             <img
                 src={left}
                 alt={leftAlt}
-                className="absolute inset-0 w-full h-full object-cover select-none pointer-events-none"
+                className="absolute inset-0 w-full h-full object-cover select-none pointer-events-none transition-none"
                 draggable={false}
                 style={{
-                    clipPath: `inset(0 ${100 - dividerX}% 0 0)`
+                    clipPath: `inset(0 ${100 - dividerX}% 0 0)`,
+                    willChange: "clip-path"
                 }}
             />
 
             {/* Vertical divider line */}
             <div
-                className="absolute top-0 h-full w-0.5 bg-white z-20"
+                className="absolute top-0 h-full w-0.5 bg-white z-20 transition-none"
                 style={{
                     left: `${dividerX}%`,
-                    transform: "translateX(-50%)"
+                    transform: "translateX(-50%)",
+                    willChange: "left"
                 }}
             />
 
@@ -119,10 +123,11 @@ export default function ImageSplitter({
                 variant="secondary"
                 size="icon"
                 onPointerDown={handleDown}
-                className="absolute top-1/2 -translate-y-1/2 w-6 h-5 rounded-sm bg-black text-white shadow border z-30 cursor-col-resize hover:bg-black"
+                className="absolute top-1/2 -translate-y-1/2 w-6 h-5 rounded-sm bg-black text-white shadow border z-30 cursor-col-resize hover:bg-black transition-none"
                 style={{
                     left: `${dividerX}%`,
-                    transform: "translate(-50%, -50%)"
+                    transform: "translate(-50%, -50%)",
+                    willChange: "left"
                 }}
             >
                <ChevronsLeftRight />

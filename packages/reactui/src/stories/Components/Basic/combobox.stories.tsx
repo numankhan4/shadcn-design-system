@@ -90,7 +90,7 @@ const BasicCombobox = ({
                     variant="outline"
                     role="combobox"
                     aria-expanded={open}
-                    className={cn(width, 'justify-between hover:bg-accent-alt')}
+                    className={cn(width, 'justify-between bg-popover!')}
                 >
                     {value ? items.find((item) => item.value === value)?.label : placeholder}
                     <ChevronsUpDownIcon className="ml-2 size-4 shrink-0 opacity-50"/>
@@ -145,7 +145,7 @@ const PopoverCombobox = ({
             <p className="text-sm text-muted-foreground whitespace-nowrap">Status</p>
             <Popover open={open} onOpenChange={setOpen}>
                 <PopoverTrigger asChild>
-                    <Button variant="outline" className="w-full sm:w-[150px] justify-start hover:bg-accent-alt">
+                    <Button variant="outline" className="w-full sm:w-[150px] justify-start bg-popover!">
                         {selectedStatus ? <>{selectedStatus.label}</> : <>{placeholder}</>}
                     </Button>
                 </PopoverTrigger>
@@ -203,7 +203,7 @@ const DropdownCombobox = ({
             </p>
             <DropdownMenu open={open} onOpenChange={setOpen}>
                 <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" size="sm" className="self-end sm:self-auto hover:bg-accent-alt">
+                    <Button variant="ghost" size="sm" className="self-end sm:self-auto bg-popover!">
                         <MoreHorizontalIcon className="size-4"/>
                     </Button>
                 </DropdownMenuTrigger>
@@ -264,7 +264,7 @@ const ResponsiveCombobox = ({
         return (
             <Popover open={open} onOpenChange={setOpen}>
                 <PopoverTrigger asChild>
-                    <Button variant="outline" className="w-full sm:w-[150px] justify-start hover:bg-accent-alt">
+                    <Button variant="outline" className="w-full sm:w-[150px] justify-start bg-popover!">
                         {selectedStatus ? <>{selectedStatus.label}</> : <>{placeholder}</>}
                     </Button>
                 </PopoverTrigger>
@@ -278,7 +278,7 @@ const ResponsiveCombobox = ({
     return (
         <Drawer open={open} onOpenChange={setOpen}>
             <DrawerTrigger asChild>
-                <Button variant="outline" className="w-full sm:w-[150px] justify-start hover:bg-accent-alt">
+                <Button variant="outline" className="w-full sm:w-[150px] justify-start bg-popover!">
                     {selectedStatus ? <>{selectedStatus.label}</> : <>{placeholder}</>}
                 </Button>
             </DrawerTrigger>
@@ -398,23 +398,23 @@ export const Basic: Story = {
 // All Sizes Combobox Component
 const AllSizesCombobox = () => {
     const sizes = [
-        { size: 'xs', height: 'h-7', fontSize: 'text-xs', label: 'Extra Small (xs)', specs: 'Height: 28px • Font: 16px' },
-        { size: 'sm', height: 'h-8', fontSize: 'text-sm', label: 'Small (sm)', specs: 'Height: 32px • Font: 20px' },
-        { size: 'md', height: 'h-9', fontSize: 'text-sm', label: 'Medium (md)', specs: 'Height: 36px • Font: 20px' },
-        { size: 'lg', height: 'h-10', fontSize: 'text-sm', label: 'Large (lg)', specs: 'Height: 40px • Font: 20px' },
+        { size: 'xs', height: 'h-7', fontSize: 'text-xs font-medium', labelSize: 'text-xs', label: 'Extra Small (xs)', specs: 'Height: 28px • Font: 12px' },
+        { size: 'sm', height: 'h-8', fontSize: 'text-sm font-medium', labelSize: 'text-sm', label: 'Small (sm)', specs: 'Height: 32px • Font: 14px' },
+        { size: 'md', height: 'h-9', fontSize: 'text-sm font-medium', labelSize: 'text-sm', label: 'Medium (md)', specs: 'Height: 36px • Font: 14px' },
+        { size: 'lg', height: 'h-10', fontSize: 'text-sm font-medium', labelSize: 'text-sm', label: 'Large (lg)', specs: 'Height: 40px • Font: 14px' },
     ];
 
     return (
         <div className="w-full max-w-4xl space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {sizes.map(({ size, height, fontSize, label, specs }) => {
+                {sizes.map(({ size, height, fontSize, labelSize, label, specs }) => {
                     const [open, setOpen] = React.useState(false);
                     const [value, setValue] = React.useState('');
 
                     return (
                         <div key={size} className="space-y-2">
                             <div className="flex items-center justify-between">
-                                <p className="text-sm font-medium">{label}</p>
+                                <p className={cn(labelSize, "font-medium")}>{label}</p>
                                 <p className="text-xs text-muted-foreground">{specs}</p>
                             </div>
                             <Popover open={open} onOpenChange={setOpen}>

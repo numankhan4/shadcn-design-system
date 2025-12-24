@@ -242,7 +242,7 @@ export default function ProgressUpload({
             {/* Upload Area */}
             <div
                 className={cn(
-                    'relative rounded-lg border border-dashed p-8 text-center transition-colors',
+                    'relative rounded-lg border border-dashed p-8 text-center transition-colors bg-card',
                     isDragging ? 'border-primary bg-primary/5' : 'border-muted-foreground/25 hover:border-muted-foreground/50',
                 )}
                 onDragEnter={handleDragEnter}
@@ -260,7 +260,7 @@ export default function ProgressUpload({
                     </div>
 
                     <div className="space-y-2">
-                        <h3 className="text-lg font-semibold">Upload your files</h3>
+                        <h3 className="text-md text-card-foreground font-semibold">Upload your files</h3>
                         <p className="text-sm text-muted-foreground">Drag and drop files here or click to browse</p>
                         <p className="text-xs text-muted-foreground">
                             Support for multiple file types up to {formatBytes(maxSize)} each
@@ -281,17 +281,17 @@ export default function ProgressUpload({
                         <h4 className="text-sm font-medium">Upload Progress</h4>
                         <div className="flex items-center gap-2">
                             {completedCount > 0 && (
-                                <Badge>
+                                <Badge className="bg-opacity-success-10 text-success-alt">
                                     Completed: {completedCount}
                                 </Badge>
                             )}
                             {errorCount > 0 && (
-                                <Badge variant="destructive">
+                                <Badge className="bg-opacity-destructive-10 text-destructive-alt">
                                     Failed: {errorCount}
                                 </Badge>
                             )}
                             {uploadingCount > 0 && (
-                                <Badge variant="secondary">
+                                <Badge className="bg-opacity-secondary-10 text-foreground">
                                     Uploading: {uploadingCount}
                                 </Badge>
                             )}

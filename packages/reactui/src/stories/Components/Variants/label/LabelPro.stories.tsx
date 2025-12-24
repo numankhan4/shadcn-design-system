@@ -36,7 +36,7 @@ interface LabelProStoryProps {
 }
 
 const meta: Meta<LabelProStoryProps> = {
-    title: 'Variants/Label Pro',
+    title: 'Components/Variants/Label Pro',
     component: LabelPro,
     parameters: {
         layout: 'centered',

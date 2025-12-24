@@ -9,7 +9,8 @@ import {
     PlusIcon,
     User,
     X,
-    XIcon
+    XIcon,
+    ImageIcon
 } from '@c4/shad-icons';
 import {FileMetadata, FileWithPreview, formatBytes, useFileUpload} from "../../../hooks/use-file-upload";
 import {Alert, AlertDescription, AlertTitle} from "../../../components/ui/alert";
@@ -34,7 +35,7 @@ function UploadDemo() {
     const fileName = files[0]?.file.name || null;
 
     return (
-        <div className="flex flex-col items-center gap-2 p-6 border rounded-md bg-white">
+        <div className="flex flex-col items-center gap-2 p-6 border rounded-md bg-background    ">
             <div className="inline-flex items-center gap-2 align-top">
                 <div
                     className="border-input relative flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-md border"
@@ -50,7 +51,7 @@ function UploadDemo() {
                         />
                     ) : (
                         <div aria-hidden="true">
-                            <CircleUserRoundIcon className="opacity-60" size={16}/>
+                            <ImageIcon className="size-4 text-muted-foreground"/>
                         </div>
                     )}
                 </div>
@@ -64,7 +65,7 @@ function UploadDemo() {
 
             {fileName ? (
                 <div className="inline-flex gap-2 text-xs">
-                    <p className="text-muted-foreground truncate" aria-live="polite">
+                    <p className="!text-muted-foreground truncate" aria-live="polite">
                         {fileName}
                     </p>
                     <button
@@ -150,7 +151,7 @@ function AvatarUploadStory({
             </div>
 
             <div className="text-center space-y-0.5">
-                <p className="text-sm font-medium">{currentFile ? 'Avatar uploaded' : 'Upload avatar'}</p>
+                <p className="text-sm font-medium text-card-foreground">{currentFile ? 'Avatar uploaded' : 'Upload avatar'}</p>
                 <p className="text-xs text-muted-foreground">PNG, JPG up to {formatBytes(maxSize)}</p>
             </div>
 
@@ -297,6 +298,7 @@ const meta: Meta<typeof UploadDemo> = {
     parameters: {
         layout: 'centered',
     },
+    tags: ['autodocs'],
 };
 
 export default meta;
@@ -333,6 +335,7 @@ export const GalleryUpload: Story = {
         accept: "image/*",
         multiple: true,
         title: "Upload images to gallery",
+        titleClassName: "text-card-foreground",
         subtitle: "Drag and drop images here or click to browse",
         supportText: "PNG, JPG, GIF up to 5MB each",
         showIcon: true,
