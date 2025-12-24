@@ -34,7 +34,7 @@ export const Default: Story = {
   render: (args) => (
     <Textarea 
       {...args}
-      className="[&::-webkit-resizer]:bg-gray-400 dark:[&::-webkit-resizer]:bg-gray-600"
+      className="min-h-[60px] [&::-webkit-resizer]:bg-gray-400 dark:[&::-webkit-resizer]:bg-gray-600"
     />
   ),
 };
@@ -47,7 +47,7 @@ export const WithPlaceholder: Story = {
   render: (args) => (
     <Textarea 
       {...args}
-      className="[&::-webkit-resizer]:bg-gray-400 dark:[&::-webkit-resizer]:bg-gray-600"
+      className="min-h-[60px] [&::-webkit-resizer]:bg-gray-400 dark:[&::-webkit-resizer]:bg-gray-600"
     />
   ),
 };
@@ -60,7 +60,7 @@ export const Disabled: Story = {
   render: (args) => (
     <Textarea 
       {...args}
-      className="[&::-webkit-resizer]:bg-gray-400 dark:[&::-webkit-resizer]:bg-gray-600"
+      className="min-h-[60px] [&::-webkit-resizer]:bg-gray-400 dark:[&::-webkit-resizer]:bg-gray-600"
     />
   ),
 };
@@ -73,7 +73,7 @@ export const WithError: Story = {
       <Textarea 
         {...args}
         id="feedback" 
-        className="border-red-500 focus-visible:ring-red-500 [&::-webkit-resizer]:bg-gray-400 dark:[&::-webkit-resizer]:bg-gray-600" 
+        className="min-h-[60px] border-red-500 focus-visible:ring-red-500 [&::-webkit-resizer]:bg-gray-400 dark:[&::-webkit-resizer]:bg-gray-600" 
       />
       <p className="text-sm text-red-500">This field is required.</p>
     </div>
@@ -96,7 +96,7 @@ export const WithCharacterCount: Story = {
           onChange={(e) => setValue(e.target.value)}
           maxLength={maxChars}
           placeholder="Type something..."
-          className="[&::-webkit-resizer]:bg-gray-400 dark:[&::-webkit-resizer]:bg-gray-600"
+          className="min-h-[60px] [&::-webkit-resizer]:bg-gray-400 dark:[&::-webkit-resizer]:bg-gray-600"
         />
         <p className={`text-sm ${value.length === maxChars ? "text-red-500" : "text-slate-500"}`}>
           {value.length}/{maxChars} characters
@@ -122,7 +122,7 @@ export const AutoResize: Story = {
         value={value}
         onChange={handleChange}
         style={{ overflow: "hidden" }}
-        className="[&::-webkit-resizer]:bg-gray-400 dark:[&::-webkit-resizer]:bg-gray-600"
+        className="min-h-[60px] [&::-webkit-resizer]:bg-gray-400 dark:[&::-webkit-resizer]:bg-gray-600"
       />
     );
   },
@@ -137,7 +137,7 @@ export const WithLabel: Story = {
         {...args}
         id="message" 
         aria-describedby="message-desc"
-        className="[&::-webkit-resizer]:bg-gray-400 dark:[&::-webkit-resizer]:bg-gray-600"
+        className="min-h-[60px] [&::-webkit-resizer]:bg-gray-400 dark:[&::-webkit-resizer]:bg-gray-600"
       />
       <p id="message-desc" className="text-sm text-slate-500">
         Please keep your message concise and relevant.
