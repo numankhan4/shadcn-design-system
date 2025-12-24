@@ -24,9 +24,10 @@ const inputVariants = cva(
     {
         variants: {
             size: {
-                sm: "h-8 text-sm px-2",
-                md: "h-9 text-base px-3",
-                lg: "h-11 text-lg px-4",
+                xs: "h-7 !text-xs px-2",
+                sm: "h-8 text-sm px-3",
+                md: "h-9 text-sm px-3",
+                lg: "h-10 text-sm px-4",
             },
             filled: {
                 true: "bg-input/80 hover:bg-input/90 dark:bg-input/20 dark:hover:bg-input/30",
@@ -95,7 +96,7 @@ interface CountrySelectProps {
     onChange: (country: CountryCode) => void;
     labels?: Record<string, string>;
     unicodeFlags?: boolean;
-    size?: "sm" | "md" | "lg";
+    size?: "xs" | "sm" | "md" | "lg";
     filled?: boolean;
     pill?: boolean;
 }
@@ -298,7 +299,7 @@ export const CountrySelect: React.FC<CountrySelectProps> = ({
 /************************************
  * CustomPhoneInput (Input wrapper)
  ************************************/
-const CustomPhoneInput = forwardRef<HTMLInputElement, CustomInputProps & { size?: "sm" | "md" | "lg" }>(
+const CustomPhoneInput = forwardRef<HTMLInputElement, CustomInputProps & { size?: "xs" | "sm" | "md" | "lg" }>(
     ({value, onChange, placeholder, showError, size = "md", ...rest}, ref) => {
         return (
             <Input
@@ -309,7 +310,7 @@ const CustomPhoneInput = forwardRef<HTMLInputElement, CustomInputProps & { size?
                 placeholder={placeholder}
                 aria-invalid={!!showError}
                 className={cn(
-                    inputVariants({size: (size as "sm" | "md" | "lg")}),
+                    inputVariants({size: (size as "xs" | "sm" | "md" | "lg")}),
                     "pr-10 rounded-l-none",
                     showError && "border-destructive focus-visible:ring-destructive/40"
                 )}
@@ -396,7 +397,7 @@ const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(
                         focusInputOnCountrySelection={focusInputOnCountrySelection}
                         inputComponent={CustomPhoneInput}
                         countrySelectComponent={CountrySelect}
-                        countrySelectProps={{...countrySelectProps, size: size as "sm" | "md" | "lg", filled, pill}}
+                        countrySelectProps={{...countrySelectProps, size: size as "xs" | "sm" | "md" | "lg", filled, pill}}
                         numberInputProps={{showError, size, filled, pill}}
                         {...inputProps}
                     />
