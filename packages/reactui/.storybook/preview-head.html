@@ -51,9 +51,9 @@
      ============================================ */
 
   /* Base background and text colors for preview iframe */
-  body,
   #storybook-root,
-  #storybook-docs {
+  #storybook-docs,
+  body.sb-show-main {
     background-color: var(--background) !important;
     color: var(--foreground) !important;
   }
@@ -78,14 +78,6 @@
   [data-testid="tooltip"] button span code {
     background-color: var(--background) !important;
   }
-
-  body,
-  #storybook-root,
-  #storybook-docs {
-    background-color: var(--background) !important;
-    color: var(--foreground) !important;
-  }
-
   /* Docs wrapper and content - FIX */
   .sbdocs-wrapper,
   .sbdocs-content,
@@ -96,7 +88,7 @@
   .docs-story>div,
   .sbdocs-preview,
   .sbdocs-preview>div,
-  .sb-show-main {
+  #storybook-preview-wrapper .sb-show-main {
     background-color: var(--background) !important;
     color: var(--foreground) !important;
   }
