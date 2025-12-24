@@ -32,14 +32,14 @@ const meta = {
   },
   render: (args) => (
     <ToggleGroup {...args}>
-      <ToggleGroupItem value="bold" aria-label="Toggle bold" className='hover:bg-accent-alt hover:text-foreground border-input'>
-        <BoldIcon className="h-4 w-4" />
+      <ToggleGroupItem value="bold" aria-label="Toggle bold" className='hover:bg-accent-alt hover:text-foreground data-[state=on]:bg-accent-alt border-input'>
+        <BoldIcon className="h-4 w-4 text-card-foreground" />
       </ToggleGroupItem>
-      <ToggleGroupItem value="italic" aria-label="Toggle italic" className='hover:bg-accent-alt hover:text-foreground border-input'>
-        <ItalicIcon className="h-4 w-4" />
+      <ToggleGroupItem value="italic" aria-label="Toggle italic" className='hover:bg-accent-alt hover:text-foreground data-[state=on]:bg-accent-alt border-input'>
+        <ItalicIcon className="h-4 w-4 text-card-foreground" />
       </ToggleGroupItem>
-      <ToggleGroupItem value="underline" aria-label="Toggle underline" className='hover:bg-accent-alt hover:text-foreground border-input'>
-        <UnderlineIcon className="h-4 w-4" />
+      <ToggleGroupItem value="underline" aria-label="Toggle underline" className='hover:bg-accent-alt hover:text-foreground data-[state=on]:bg-accent-alt border-input'>
+        <UnderlineIcon className="h-4 w-4 text-card-foreground" />
       </ToggleGroupItem>
     </ToggleGroup>
   ),
@@ -76,42 +76,42 @@ export const Sizes: Story = {
       <div className='mb-2'>
         <p className='mb-1'>Small</p>
         <ToggleGroup type="multiple" size="sm">
-          <ToggleGroupItem value="bold" aria-label="Toggle bold" className="hover:bg-accent-alt hover:text-foreground border-input">
-            <BoldIcon className="h-4 w-4" />
+          <ToggleGroupItem value="bold" aria-label="Toggle bold" className="hover:bg-accent-alt hover:text-foreground data-[state=on]:bg-accent-alt border-input">
+            <BoldIcon className="h-4 w-4 text-card-foreground" />
           </ToggleGroupItem>
-          <ToggleGroupItem value="italic" aria-label="Toggle italic" className="hover:bg-accent-alt hover:text-foreground border-input">
-            <ItalicIcon className="h-4 w-4" />
+          <ToggleGroupItem value="italic" aria-label="Toggle italic" className="hover:bg-accent-alt hover:text-foreground data-[state=on]:bg-accent-alt border-input">
+            <ItalicIcon className="h-4 w-4 text-card-foreground" />
           </ToggleGroupItem>
-          <ToggleGroupItem value="underline" aria-label="Toggle underline" className="hover:bg-accent-alt hover:text-foreground border-input">
-            <UnderlineIcon className="h-4 w-4" />
+          <ToggleGroupItem value="underline" aria-label="Toggle underline" className="hover:bg-accent-alt hover:text-foreground data-[state=on]:bg-accent-alt border-input">
+            <UnderlineIcon className="h-4 w-4 text-card-foreground" />
           </ToggleGroupItem>
         </ToggleGroup>
       </div>
       <div className='mb-2'>
         <p className='mb-1'>Default</p>
         <ToggleGroup type="multiple" size="default">
-          <ToggleGroupItem value="bold" aria-label="Toggle bold" className="hover:bg-accent-alt hover:text-foreground border-input">
-            <BoldIcon className="h-4 w-4" />
+          <ToggleGroupItem value="bold" aria-label="Toggle bold" className="hover:bg-accent-alt hover:text-foreground data-[state=on]:bg-accent-alt border-input">
+            <BoldIcon className="h-4 w-4 text-card-foreground" />
           </ToggleGroupItem>
-          <ToggleGroupItem value="italic" aria-label="Toggle italic" className="hover:bg-accent-alt hover:text-foreground border-input">
-            <ItalicIcon className="h-4 w-4" />
+          <ToggleGroupItem value="italic" aria-label="Toggle italic" className="hover:bg-accent-alt hover:text-foreground data-[state=on]:bg-accent-alt border-input">
+            <ItalicIcon className="h-4 w-4 text-card-foreground" />
           </ToggleGroupItem>
-          <ToggleGroupItem value="underline" aria-label="Toggle underline" className="hover:bg-accent-alt hover:text-foreground border-input">
-            <UnderlineIcon className="h-4 w-4" />
+          <ToggleGroupItem value="underline" aria-label="Toggle underline" className="hover:bg-accent-alt hover:text-foreground data-[state=on]:bg-accent-alt border-input">
+            <UnderlineIcon className="h-4 w-4 text-card-foreground" />
           </ToggleGroupItem>
         </ToggleGroup>
       </div>
       <div>
         <p className='mb-1'>Large</p>
         <ToggleGroup type="multiple" size="lg">
-          <ToggleGroupItem value="bold" aria-label="Toggle bold" className="hover:bg-accent-alt hover:text-foreground border-input">
-            <BoldIcon className="h-4 w-4" />
+          <ToggleGroupItem value="bold" aria-label="Toggle bold" className="hover:bg-accent-alt hover:text-foreground data-[state=on]:bg-accent-alt border-input">
+            <BoldIcon className="h-4 w-4 text-card-foreground" />
           </ToggleGroupItem>
-          <ToggleGroupItem value="italic" aria-label="Toggle italic" className="hover:bg-accent-alt hover:text-foreground border-input">
-            <ItalicIcon className="h-4 w-4" />
+          <ToggleGroupItem value="italic" aria-label="Toggle italic" className="hover:bg-accent-alt hover:text-foreground data-[state=on]:bg-accent-alt border-input">
+            <ItalicIcon className="h-4 w-4 text-card-foreground" />
           </ToggleGroupItem>
-          <ToggleGroupItem value="underline" aria-label="Toggle underline" className="hover:bg-accent-alt hover:text-foreground border-input">
-            <UnderlineIcon className="h-4 w-4" />
+          <ToggleGroupItem value="underline" aria-label="Toggle underline" className="hover:bg-accent-alt hover:text-foreground data-[state=on]:bg-accent-alt border-input">
+            <UnderlineIcon className="h-4 w-4 text-card-foreground" />
           </ToggleGroupItem>
         </ToggleGroup>
       </div>
