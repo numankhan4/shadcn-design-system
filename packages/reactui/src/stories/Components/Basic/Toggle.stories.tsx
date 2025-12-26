@@ -16,9 +16,9 @@ const meta: Meta<typeof Toggle> = {
     },
   },
   args: {
-    children: <BoldIcon className="h-4 w-4" />,
+    children: <BoldIcon className="h-4 w-4 text-card-foreground" />,
     "aria-label": "Toggle bold",
-    className: "hover:bg-accent-alt hover:text-foreground border-input",
+    className: "hover:bg-accent-alt hover:text-foreground data-[state=on]:bg-accent-alt border-input",
   },
   parameters: {
     layout: "centered",
@@ -51,20 +51,20 @@ export const Sizes: Story = {
     <div className="flex items-center gap-4">
       <div className='mr-2'>
         <p className='mb-1'>Small</p>
-        <Toggle size="sm" aria-label="Toggle bold small" className="hover:bg-accent-alt hover:text-foreground border-input">
-          <BoldIcon className="h-4 w-4" />
+        <Toggle size="sm" aria-label="Toggle bold small" className="hover:bg-accent-alt hover:text-foreground data-[state=on]:bg-accent-alt border-input">
+          <BoldIcon className="h-4 w-4 text-card-foreground" />
         </Toggle>
       </div>
       <div className='mr-2'>
         <p className='mb-1'>Default</p>
-        <Toggle size="default" aria-label="Toggle bold default" className="hover:bg-accent-alt hover:text-foreground border-input">
-          <BoldIcon className="h-4 w-4" />
+        <Toggle size="default" aria-label="Toggle bold default" className="hover:bg-accent-alt hover:text-foreground data-[state=on]:bg-accent-alt border-input">
+          <BoldIcon className="h-4 w-4 text-card-foreground" />
         </Toggle>
       </div>
       <div className='mr-2'>
         <p className='mb-1'>Large</p>
-        <Toggle size="lg" aria-label="Toggle bold large" className="hover:bg-accent-alt hover:text-foreground border-input">
-          <BoldIcon className="h-4 w-4" />
+        <Toggle size="lg" aria-label="Toggle bold large" className="hover:bg-accent-alt hover:text-foreground data-[state=on]:bg-accent-alt border-input">
+          <BoldIcon className="h-4 w-4 text-card-foreground" />
         </Toggle>
       </div>
     </div>
@@ -78,8 +78,9 @@ export const Sizes: Story = {
 export const Outline: Story = {
   args: {
     variant: "outline",
-    children: <ItalicIcon className="h-4 w-4" />,
+    children: <ItalicIcon className="h-4 w-4 text-card-foreground" />,
     "aria-label": "Toggle italic",
+    className: "hover:bg-accent-alt hover:text-foreground data-[state=on]:bg-accent-alt border-input",
   },
 };
 
@@ -89,8 +90,8 @@ export const Outline: Story = {
 export const WithText: Story = {
   render: (args) => (
     <Toggle {...args}>
-      <ItalicIcon className="h-4 w-4" />
-      Italic
+      <ItalicIcon className="h-4 w-4 text-card-foreground" />
+      <span className="text-foreground">Italic</span>
     </Toggle>
   ),
   args: { ...Outline.args },
