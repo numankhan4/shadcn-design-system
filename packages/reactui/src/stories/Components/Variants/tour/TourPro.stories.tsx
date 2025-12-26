@@ -5,7 +5,6 @@ import { Button } from '@c4/reactui';
 import Illustrate from "./Illustration";
 import TourSvg from "./Tour";
 import Illustration2 from './Illustration2';
-import { set } from 'react-hook-form';
 
 
 const meta: Meta<typeof TourPro> = {
@@ -255,7 +254,7 @@ export const CompleteTour: Story = {
       <div className="min-h-screen bg-background p-8">
         <div className="max-w-6xl mx-auto space-y-8">
           {/* Header */}
-          <div id="welcome-section" className="bg-card p-8 rounded-lg shadow-sm border">
+          <div id="welcome-section" className="bg-card p-8 rounded-lg [box-shadow:var(--shadow-default-md)] border">
             <h1 className="text-4xl font-bold mb-2">Welcome Dashboard</h1>
             <p className="text-muted-foreground">
               Your central hub for all activities
@@ -264,7 +263,7 @@ export const CompleteTour: Story = {
 
           {/* Navigation Menu */}
           <div className="flex gap-4">
-            <div id="navigation-menu" className="bg-card p-6 rounded-lg shadow-sm border flex-1">
+            <div id="navigation-menu" className="bg-card p-6 rounded-lg [box-shadow:var(--shadow-default-md)] border flex-1">
               <h2 className="text-xl font-semibold mb-4">Navigation</h2>
               <ul className="space-y-2">
                 <li className="p-2 hover:bg-accent rounded cursor-pointer">Home</li>
@@ -277,7 +276,7 @@ export const CompleteTour: Story = {
             {/* Main Content */}
             <div className="flex-[2] space-y-4">
               {/* Search Bar */}
-              <div id="search-bar" className="bg-card p-4 rounded-lg shadow-sm border">
+              <div id="search-bar" className="bg-card p-4 rounded-lg [box-shadow:var(--shadow-default-md)] border">
                 <input
                   type="text"
                   placeholder="Search..."
@@ -286,7 +285,7 @@ export const CompleteTour: Story = {
               </div>
 
               {/* User Profile */}
-              <div id="user-profile" className="bg-card p-6 rounded-lg shadow-sm border">
+              <div id="user-profile" className="bg-card p-6 rounded-lg [box-shadow:var(--shadow-default-md)] border">
                 <div className="flex items-center gap-4">
                   <div className="w-16 h-16 bg-primary rounded-full flex items-center justify-center text-primary-foreground text-2xl font-bold">
                     U
@@ -301,7 +300,7 @@ export const CompleteTour: Story = {
           </div>
 
           {/* Tour Controls */}
-          <div className="bg-card p-6 rounded-lg shadow-sm border">
+          <div className="bg-card p-6 rounded-lg [box-shadow:var(--shadow-default-md)] border">
             <h2 className="text-xl font-semibold mb-4">Product Tour Controls</h2>
             <div className="flex gap-4">
               <Button onClick={startTour}>
@@ -342,9 +341,9 @@ export const CompleteTour: Story = {
           showSpotlight={true}
           size="lg"
           titleClassName='text-card-foreground text-lg'
-          descriptionClassName='text-md text-muted-foreground font-normal leading-5'
+          descriptionClassName='text-base text-muted-foreground font-normal leading-5'
           onComplete={handleTourComplete}
-          className='w-[300px] sm:w-[375px] shadow-lg '
+          className='w-[300px] sm:w-[375px] [box-shadow:var(--shadow-default-md)] gap-0'
         />
 
       </div>
@@ -438,7 +437,9 @@ export const BasicTour: Story = {
           steps={steps}
           open={tourOpen}
           onOpenChange={setTourOpen}
-          className='w-[375px] shadow-lg'
+          titleClassName='text-card-foreground text-lg'
+          descriptionClassName='text-base text-muted-foreground font-normal leading-5'
+          className='w-[375px] [box-shadow:var(--shadow-default-md)] gap-0'
         />
       </div>
     );
@@ -549,7 +550,9 @@ export const AdvancedTargeting: Story = {
           open={tourOpen}
           onOpenChange={setTourOpen}
           showSpotlight={true}
-          className='w-[375px]'
+          titleClassName='text-card-foreground text-lg'
+          descriptionClassName='text-base text-muted-foreground font-normal leading-5'
+          className='w-[375px] [box-shadow:var(--shadow-default-md)] gap-0'
         />
       </div>
     );
@@ -637,7 +640,9 @@ export const WithoutSpotlight: Story = {
           open={tourOpen}
           onOpenChange={setTourOpen}
           showSpotlight={false}
-          className='w-[375px] shadow-lg '
+          className='w-[375px] [box-shadow:var(--shadow-default-md)] gap-0'
+          titleClassName='text-card-foreground text-lg'
+          descriptionClassName='text-base text-muted-foreground font-normal leading-5'
         />
       </div>
     );
@@ -739,7 +744,7 @@ export const SizeVariants: Story = {
           open={tourOpen}
           onOpenChange={setTourOpen}
           size={size}
-          className='w-[375px]'
+          className='w-[375px] [box-shadow:var(--shadow-default-md)] gap-0'
         />
       </div>
     );
@@ -878,7 +883,9 @@ export const CustomActions: Story = {
           steps={steps}
           open={tourOpen}
           onOpenChange={setTourOpen}
-          className='w-[375px]'
+           titleClassName='text-card-foreground text-lg'
+          descriptionClassName='text-base text-muted-foreground font-normal leading-5'
+          className='w-[375px] [box-shadow:var(--shadow-default-md)] gap-0'
         />
       </div>
     );
@@ -1033,7 +1040,8 @@ export const ControlledTour: Story = {
           currentStep={currentStep}
           onStepChange={setCurrentStep}
           onComplete={() => alert('Tour completed!')}
-          className='w-[375px]'
+          descriptionClassName='text-base'
+          className='w-[375px] [box-shadow:var(--shadow-default-md)] gap-0'
         />
       </div>
     );
@@ -1157,7 +1165,7 @@ export const SimpleTourAnnouncement: Story = {
         </div>
 
         <SimpleTour
-          className={`max-w-[514px] w-auto [&_button[aria-label^='Go_to_slide']:not(.bg-primary)]:!bg-opacity-secondary-20 [&_button[aria-label^='Go_to_slide']:not(.bg-primary):hover]:!bg-opacity-secondary-40`}
+          className={`max-w-[424px] w-auto [&_button[aria-label^='Go_to_slide']:not(.bg-primary)]:!bg-opacity-secondary-20 [&_button[aria-label^='Go_to_slide']:not(.bg-primary):hover]:!bg-opacity-secondary-40`}
           steps={announcementSteps}
           open={showAnnouncement}
           onOpenChange={setShowAnnouncement}
@@ -1169,9 +1177,9 @@ export const SimpleTourAnnouncement: Story = {
             console.log('Announcement snoozed!');
             setShowAnnouncement(false);
           }}
-          descriptionClassName='text-md text-muted-foreground font-normal'
+          descriptionClassName='text-md text-muted-foreground font-normal mb-8'
           snoozeLabel='Snooze'
-          titleClassName='text-[1.5rem] font-bold text-card-foreground'
+          titleClassName='text-[1.5rem] font-bold text-card-foreground mb-6'
           snoozeButtonClassName='px-0 text-foreground hover:text-foreground/90 dark:hover:bg-transparent hover:bg-transparent'
           isShowIllustration
         />
@@ -1232,7 +1240,7 @@ export const SimpleTourAnnouncement: Story = {
  */
 const Illustration = () => (
   <div className='p-3'>
-    <Illustration2 className='object-contain' width={490} height={334} />
+    <Illustration2 className='object-contain w-full h-fit' />
   </div>
 )
 export const SimpleTourSearchTemplate: Story = {
@@ -1273,7 +1281,7 @@ export const SimpleTourSearchTemplate: Story = {
         </div>
 
         <SimpleTour
-          className={`max-w-[514px] w-auto [&_button[aria-label^='Go_to_slide']:not(.bg-primary)]:!bg-opacity-secondary-20 [&_button[aria-label^='Go_to_slide']:not(.bg-primary):hover]:!bg-opacity-secondary-40`}
+          className={`max-w-[514px]  w-auto [&_button[aria-label^='Go_to_slide']:not(.bg-primary)]:!bg-opacity-secondary-20 [&_button[aria-label^='Go_to_slide']:not(.bg-primary):hover]:!bg-opacity-secondary-40`}
           steps={announcementSteps}
           open={showAnnouncement}
           onOpenChange={setShowAnnouncement}
@@ -1286,9 +1294,13 @@ export const SimpleTourSearchTemplate: Story = {
             setShowAnnouncement(false);
           }}
           snoozeLabel='Close'
-          titleClassName='text-[1.5rem] font-bold text-card-foreground'
+          titleClassName='text-[1.5rem] font-bold text-card-foreground mb-4'
+          descriptionClassName='text-md text-muted-foreground font-normal mb-8'
+          cardContentClassName="px-8 py-4"
+          badgeClassName="mb-4"
           snoozeButtonClassName='px-0 text-foreground hover:text-foreground/90 dark:hover:bg-transparent hover:bg-transparent'
           isShowIllustration
+          isPaginationDots={false}
         />
       </div>
     );
@@ -1453,10 +1465,10 @@ export const SimpleTourAnnouncementSlider: Story = {
             console.log('Announcement snoozed!');
             setShowAnnouncement(false);
           }}
-          cardContentClassName="px-6"
+          cardContentClassName="p-6"
           titleClassName='text-[1.5rem] font-bold text-card-foreground'
           snoozeButtonClassName='px-0 text-foreground hover:text-foreground/90 dark:hover:bg-transparent hover:bg-transparent'
-          descriptionClassName='text-md text-muted-foreground font-normal'
+          descriptionClassName='text-md text-muted-foreground font-normal mb-5'
           isPaginationDots={false}
           snoozeLabel='Close'
           dotsInline={true}
@@ -1583,7 +1595,8 @@ export const SimpleTourAnnouncementWithActions: Story = {
             console.log('Announcement completed!');
             setShowAnnouncement(false);
           }}
-          cardContentClassName="px-6"
+          cardContentClassName="p-6"
+          titleClassName='text-[1.5rem] font-bold text-card-foreground'
           descriptionClassName='text-md text-muted-foreground font-normal'
           onSnooze={() => {
             console.log('Announcement snoozed!');
@@ -1591,7 +1604,6 @@ export const SimpleTourAnnouncementWithActions: Story = {
           }}
           isPaginationDots={false}
           snoozeLabel='Show me later'
-          titleClassName='text-[1.5rem] font-bold text-card-foreground'
           snoozeButtonClassName='px-0 text-foreground hover:text-foreground/90 dark:hover:bg-transparent hover:bg-transparent'
           dotsInline={true}
 
@@ -1694,7 +1706,7 @@ export const SimpleTourAnnouncementWithActions: Story = {
  */
 const IllustrationTwo = () => (
   <div >
-    <Illustrate className="object-contain" height={334} width={490} />
+    <Illustrate className="object-contain w-full h-fit " />
   </div>
 )
 export const SimpleTourWithProgressBar: Story = {
@@ -1732,7 +1744,7 @@ export const SimpleTourWithProgressBar: Story = {
         </div>
 
         <SimpleTour
-          className={`w-auto max-w-[512px] gap-0`}
+          className={`w-auto max-w-[412px] gap-0`}
           steps={announcementSteps}
           open={showAnnouncement}
           onOpenChange={setShowAnnouncement}
@@ -1744,7 +1756,8 @@ export const SimpleTourWithProgressBar: Story = {
             console.log('Announcement snoozed!');
             setShowAnnouncement(false);
           }}
-          titleClassName='text-[1.5rem] font-bold text-card-foreground'
+          cardContentClassName='p-6'
+          titleClassName='text-[1.5rem] font-bold text-card-foreground mb-2'
           snoozeButtonClassName='px-0 text-foreground hover:text-foreground/90 dark:hover:bg-transparent hover:bg-transparent'
           descriptionClassName='text-md font-normal text-muted-foreground'
           isPaginationDots={false}
