@@ -70,7 +70,7 @@ function UploadDemo() {
                     </p>
                     <button
                         onClick={() => removeFile(files[0]?.id)}
-                        className="cursor-pointer text-destructive font-medium hover:underline"
+                        className="cursor-pointer text-destructive-alt font-medium hover:underline"
                         aria-label={`Remove ${fileName}`}
                     >
                         Remove

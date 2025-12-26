@@ -139,7 +139,8 @@ const NavigationMenuDefaultComponent = ({ viewport = false }) => {
                   className="bg-accent-alt flex h-full w-full flex-col justify-end rounded-md p-4 no-underline outline-hidden transition-all duration-200 select-none hover:bg-accent-alt focus:bg-accent-alt focus:shadow-md md:p-6"
                   href="/"
                 >
-                  <img src="i2c-logo.svg" alt="i2c Logo" className="mb-2 h-6 w-[30px] " />
+                  <img src="i2c-logo.svg" alt="i2c Logo" className="mb-2 h-6 w-[30px] dark:hidden" />
+                  <img src="i2c-logo-Dark.svg" alt="i2c Logo" className="mb-2 h-6 w-[30px] hidden dark:block" />
                   <p className="text-muted-foreground text-sm leading-tight font-normal">
                     Beautifully designed components built with Tailwind CSS.
                   </p>
