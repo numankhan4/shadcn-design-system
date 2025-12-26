@@ -54,7 +54,7 @@ html {
 .sbdocs-wrapper .sbdocs-content .sbdocs-title + div h1,
 .sbdocs-wrapper .sbdocs-content .sbdocs-title + div h2,
 .sbdocs-wrapper .sbdocs-content .sbdocs-title + div h3,
-.sbdocs-wrapper .sbdocs-content .sbdocs-title + div p,
+.sbdocs-wrapper .sbdocs-content .sbdocs-title + div,
 .sbdocs-wrapper .sbdocs-content .sbdocs-title + div ul,
 .sbdocs-wrapper .sbdocs-content .sbdocs-title + div li{
   color: var(--foreground) !important;
@@ -108,11 +108,11 @@ html {
 
 /* Exclude elements inside story preview containers */
 .sb-story h3,
-.sb-story p,
+.sb-story,
 .docs-story h3,
-.docs-story p,
+.docs-story,
 .sbdocs-preview h3,
-.sbdocs-preview p {
+.sbdocs-preview {
   color: inherit !important;
 }
 
