@@ -282,8 +282,26 @@ function VersionSwitcher1({
   layout?: "expanded" | "compact";
 }) {
   const [selectedVersion, setSelectedVersion] = useState(defaultVersion);
+  const [isDarkTheme, setIsDarkTheme] = useState(false);
   const { temporarilyExpanded, togglePin, isPinnedExplicitly, setIsPinned } = useSidebarPro()
   const { isMobile } = useSidebar();
+
+  // Detect theme changes
+  useEffect(() => {
+    const checkTheme = () => {
+      setIsDarkTheme(document.documentElement.classList.contains('dark'));
+    };
+    
+    checkTheme();
+    
+    const observer = new MutationObserver(checkTheme);
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['class']
+    });
+    
+    return () => observer.disconnect();
+  }, []);
 
   const handleOpenChange = (open: boolean) => {
     // Only toggle pin if opening the dropdown and not already pinned
@@ -307,7 +325,7 @@ function VersionSwitcher1({
               <div className="flex items-center">
                 <div className="flex items-center gap-2">
                   <div className="w-9 h-8 rounded-lg flex items-center justify-center shrink-0">
-                    <Logo />
+                    <Logo isDark={isDarkTheme}  />
                   </div>
                   {temporarilyExpanded &&
                     <div className="flex-1 min-w-0">
@@ -365,8 +383,26 @@ function VersionSwitcher({
   layout?: "expanded" | "compact";
 }) {
   const [selectedVersion, setSelectedVersion] = useState(defaultVersion);
+  const [isDarkTheme, setIsDarkTheme] = useState(false);
   const { togglePin, isPinnedExplicitly, temporarilyExpanded } = useSidebarPro()
   const { isMobile } = useSidebar();
+
+  // Detect theme changes
+  useEffect(() => {
+    const checkTheme = () => {
+      setIsDarkTheme(document.documentElement.classList.contains('dark'));
+    };
+    
+    checkTheme();
+    
+    const observer = new MutationObserver(checkTheme);
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['class']
+    });
+    
+    return () => observer.disconnect();
+  }, []);
 
 
 
@@ -385,7 +421,7 @@ function VersionSwitcher({
               <div className="flex items-center">
                 <div className="flex items-center gap-2">
                   <div className="w-9 h-8 rounded-lg flex items-center justify-center shrink-0">
-                    <Logo />
+                    <Logo isDark={isDarkTheme} />
                   </div>
                   {(layout === "expanded" || temporarilyExpanded) &&
                     <div className="flex-1 min-w-0">
