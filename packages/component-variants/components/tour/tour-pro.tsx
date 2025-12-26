@@ -109,9 +109,9 @@ const Spotlight: React.FC<SpotlightProps> = ({ target, padding = 8, onClick }) =
 
 // Size variant styles
 const sizeVariants = {
-  sm: "text-xs",
-  md: "text-sm",
-  lg: "text-base",
+  sm: "text-s,",
+  md: "text-md",
+  lg: "text-lg",
 } as const;
 
 // Tour popover content component
@@ -150,8 +150,8 @@ const TourContent: React.FC<TourContentProps> = ({
   };
 
   return (
-    <Card className={cn("w-80 max-w-[90vw] bg-background shadow-xl border p-0 overflow-hidden", className)}>
-      <CardContent className='bg-accent/40 dark:bg-background p-0' >
+    <Card className={cn("w-80 max-w-[90vw] bg-background [box-shadow:var(--shadow-default-md)] border p-0 overflow-hidden rounded-lg m-3", className)}>
+      <CardContent className='bg-accent dark:bg-background p-0' >
         <div className={cn('flex justify-end pt-2 pr-2', !step.illustration && 'pb-3')}>
           <BaseButton
             variant="ghost"
@@ -172,7 +172,7 @@ const TourContent: React.FC<TourContentProps> = ({
       <CardHeader className="pb-8 bg-background">
         <div className="flex items-start justify-between gap-2">
           <div className="flex-1">
-            <CardTitle className={cn("text-lg font-medium tracking-tight text-foreground", sizeVariants[size], titleClassName)}>
+            <CardTitle className={cn("text-lg font-medium tracking-tight text-foreground leading-8 mt-4", sizeVariants[size], titleClassName)}>
               {step.title}
             </CardTitle>
             <CardDescription className={cn("mt-4 text-base text-muted-foreground leading-relaxed", sizeVariants[size], descriptionClassName)}>
@@ -185,7 +185,7 @@ const TourContent: React.FC<TourContentProps> = ({
       <CardContent className="pt-0 pb-4 bg-background">
         <div className="flex items-center justify-between gap-2">
           <div className="flex gap-2">
-            <div className="text-sm whitespace-nowrap">
+            <div className="text-sm text-foreground whitespace-nowrap">
               {currentStep + 1} of {totalSteps}
             </div>
           </div>
@@ -193,7 +193,7 @@ const TourContent: React.FC<TourContentProps> = ({
             {actions.back && onBack && (
               <BaseButton
                 variant="outline"
-                size="sm"
+                size="lg"
                 onClick={onBack}
                 className="px-6 py-2.5"
               >
@@ -202,7 +202,7 @@ const TourContent: React.FC<TourContentProps> = ({
             )}
             {actions.next && onNext && (
               <BaseButton
-                size="sm"
+                size="lg"
                 onClick={onNext}
                 className="bg-primary px-6 py-2.5 shadow-sm"
               >
@@ -211,7 +211,7 @@ const TourContent: React.FC<TourContentProps> = ({
             )}
             {actions.finish && onFinish && (
               <BaseButton
-                size="sm"
+                size="lg"
                 onClick={onFinish}
                 className="px-6 py-2.5"
               >
@@ -531,8 +531,8 @@ const TitleWithDots: React.FC<TitleWithDotsProps> = ({
     // Show title and dots in flex row
     return (
       <>
-        <div className="flex items-start justify-between gap-4">
-          <h2 className={cn("text-lg font-medium tracking-tight text-foreground", titleClassName)}>
+        <div className="flex items-start justify-between gap-4 mb-2">
+          <h2 className={cn("text-lg font-medium tracking-tight text-foreground leading-8", titleClassName)}>
             {title}
           </h2>
           <PaginationDots
@@ -542,7 +542,7 @@ const TitleWithDots: React.FC<TitleWithDotsProps> = ({
           />
         </div>
         {/* Description */}
-        <p className={cn("text-base text-muted-foreground leading-relaxed",descriptionClassName)}>
+        <p className={cn("text-base text-muted-foreground leading-6",descriptionClassName)}>
           {description}
         </p>
       </>
@@ -551,12 +551,12 @@ const TitleWithDots: React.FC<TitleWithDotsProps> = ({
 
   // Show title, then dots below
   return (
-    <div className="space-y-4">
-      <h2 className={cn("text-lg font-medium tracking-tight text-foreground", titleClassName)}>
+    <div className="">
+      <h2 className={cn("text-lg font-medium tracking-tight text-foreground leading-8", titleClassName)}>
         {title}
       </h2>
       {/* Description */}
-      <p className={cn("text-base font-medium text-muted-foreground leading-relaxed",descriptionClassName)}>
+      <p className={cn("text-base font-medium text-muted-foreground leading-6",descriptionClassName)}>
         {description}
       </p>
       {showDots &&
@@ -578,10 +578,10 @@ export const DefaultIllustration = () => (
       <div className="absolute -left-11 top-3 w-52 h-52 rounded-full bg-accent" />
 
       {/* Main circle - center */}
-      <div className="shadow-lg absolute left-[150px] top-35 -translate-x-1/2 -translate-y-1/2 w-48 h-48 rounded-full" style={{background:"var(--custom-border-alt)"}} />
+      <div className="[box-shadow:var(--shadow-default-md)] absolute left-[150px] top-35 -translate-x-1/2 -translate-y-1/2 w-48 h-48 rounded-full" style={{background:"var(--custom-border-alt)"}} />
 
       {/* Small circle - top right */}
-      <div className="shadow-lg absolute -right-7 -top-9 w-44 h-44 rounded-full" style={{background:"var(--custom-border-alt)"}} />
+      <div className="[box-shadow:var(--shadow-default-md)] absolute -right-7 -top-9 w-44 h-44 rounded-full" style={{background:"var(--custom-border-alt)"}} />
     </div>
   </div>
 );
@@ -680,7 +680,7 @@ export const SimpleTour = React.forwardRef<HTMLDivElement, SimpleTourProps>(
           <Card
             ref={ref}
             className={cn(
-              "w-[400px] max-w-2xl overflow-hidden shadow-2xl pointer-events-auto animate-in zoom-in-95 py-0 m-0 border-t-0",
+              "w-[400px] bg-background max-w-2xl rounded-lg overflow-hidden shadow-sm pointer-events-auto animate-in zoom-in-95 py-0 m-0 border-t-0",
               className
             )}
           >
@@ -702,17 +702,17 @@ export const SimpleTour = React.forwardRef<HTMLDivElement, SimpleTourProps>(
               }
 
               {/* Content Area */}
-              <div className={cn("p-8 space-y-6",cardContentClassName)}>
+              <div className={cn("p-8 space-y-8",cardContentClassName)}>
                 {/* Badge */}
                 {currentContent.badge && (
-                  <div className="flex justify-start">
+                  // <div className=" ">
                     <Badge
                       variant="secondary"
-                      className={cn("bg-accent text-primary px-4 py-1 text-sm font-medium", badgeClassName)}
+                      className={cn("flex justify-start bg-accent text-primary px-3 py-1 text-xs font-medium mb-6", badgeClassName)}
                     >
                       {currentContent.badge}
                     </Badge>
-                  </div>
+                  // </div>
                 )}
 
                 {/* Title with optional inline dots */}
@@ -738,7 +738,7 @@ export const SimpleTour = React.forwardRef<HTMLDivElement, SimpleTourProps>(
                 {/* Action Buttons */}
                 {
                   isActionButtons &&
-                  <div className="flex items-center justify-between pt-4">
+                  <div className="flex items-center justify-between">
                     <BaseButton
                       variant={snoozeButtonVariant}
                       size={snoozeButtonSize}
