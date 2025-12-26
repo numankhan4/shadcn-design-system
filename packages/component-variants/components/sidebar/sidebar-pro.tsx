@@ -864,7 +864,13 @@ export const SidebarProMenuItem = ({
           <CollapsibleTrigger asChild>
             {effectiveLayout === "compact" && !isShowLabel ? (
               <Tooltip>
-                <TooltipTrigger asChild>
+                <TooltipTrigger
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleItemClick(itemData);
+                  }}
+                  asChild
+                >
                   {menuButton}
                 </TooltipTrigger>
                 <TooltipContent className={cn("rounded-full bg-primary text-primary-foreground", tooltipClassName)}
@@ -921,7 +927,7 @@ export const SidebarProMenuItem = ({
             <TooltipContent className={cn("rounded-full bg-primary text-primary-foreground", tooltipClassName)}
               // arrowClassName="bg-primary fill-primary" 
               side="right"
-              >
+            >
               <p>{label}</p>
             </TooltipContent>
           </Tooltip>

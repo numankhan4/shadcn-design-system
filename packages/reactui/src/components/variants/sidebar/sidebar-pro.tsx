@@ -106,10 +106,10 @@ export const useSidebarPro = () => {
 };
 
 const sizes = {
-  'xs':"h-7 text-xs",
-  'sm':"h-8 text-sm",
-  'md':"h-9 text-md",
-  'lg':"h-10 text-lg",
+  'xs': "h-7 text-xs",
+  'sm': "h-8 text-sm",
+  'md': "h-9 text-md",
+  'lg': "h-10 text-lg",
 }
 // Main SidebarPro Component
 export interface SidebarProProps {
@@ -124,7 +124,7 @@ export interface SidebarProProps {
   logoTitle?: string;
   logoSubtitle?: string;
   compactSidebarWidth?: number;
-  tooltipClassName?:string;
+  tooltipClassName?: string;
 }
 
 export const SidebarPro = ({
@@ -139,7 +139,7 @@ export const SidebarPro = ({
   logoTitle = "Company",
   logoSubtitle = "Enterprise",
   compactSidebarWidth = 64,
-  tooltipClassName=""
+  tooltipClassName = ""
 }: SidebarProProps) => {
   const isMobile = useIsMobile();
   const { state } = useSidebar();
@@ -621,7 +621,7 @@ export const SidebarProHeader = ({
 
   return (
     <SidebarHeader
-      className={cn("px-4 py-0 gap-0", effectiveLayout === "compact" && "p-2",showDivider && "border-b", className)}
+      className={cn("px-4 py-0 gap-0", effectiveLayout === "compact" && "p-2", showDivider && "border-b", className)}
       onClick={handleHeaderClick}
       onMouseEnter={handleHeaderMouseEnter}
     >
@@ -865,11 +865,16 @@ export const SidebarProMenuItem = ({
           <CollapsibleTrigger asChild>
             {effectiveLayout === "compact" && !isShowLabel ? (
               <Tooltip>
-                <TooltipTrigger asChild>
+                <TooltipTrigger
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleItemClick(itemData);
+                  }}
+                  asChild>
                   {menuButton}
                 </TooltipTrigger>
-                <TooltipContent  className={cn("rounded-full bg-primary text-primary-foreground", tooltipClassName)} 
-                arrowClassName="bg-primary fill-primary" side="right">
+                <TooltipContent className={cn("rounded-full bg-primary text-primary-foreground", tooltipClassName)}
+                  arrowClassName="bg-primary fill-primary" side="right">
                   <p>{label}</p>
                 </TooltipContent>
               </Tooltip>
@@ -908,7 +913,6 @@ export const SidebarProMenuItem = ({
                   e.stopPropagation();
                   handleItemClick(itemData);
                 }}
-                asChild
               >
                 {icon && (
                   <span className="shrink-0 text-xl">
@@ -917,8 +921,8 @@ export const SidebarProMenuItem = ({
                 )}
               </SidebarMenuButton>
             </TooltipTrigger>
-            <TooltipContent  className={cn("rounded-full bg-primary text-primary-foreground", tooltipClassName)} 
-                arrowClassName="bg-primary fill-primary" side="right">
+            <TooltipContent className={cn("rounded-full bg-primary text-primary-foreground", tooltipClassName)}
+              arrowClassName="bg-primary fill-primary" side="right">
               <p>{label}</p>
             </TooltipContent>
           </Tooltip>
@@ -1086,11 +1090,11 @@ export const SidebarProHeaderSearch = ({
   className,
   isShowSearchText = false,
   separatorClassName = "w-full",
-  searchTextClassName="",
-  inputClassName="",
+  searchTextClassName = "",
+  inputClassName = "",
   size = 'sm'
 }: SidebarProHeaderSearchProps) => {
-  const { effectiveLayout, setTemporarilyExpanded, searchQuery, setSearchQuery, interactionMode, nestedMode, isPinned,sizes,tooltipClassName } = useSidebarPro();
+  const { effectiveLayout, setTemporarilyExpanded, searchQuery, setSearchQuery, interactionMode, nestedMode, isPinned, sizes, tooltipClassName } = useSidebarPro();
 
   const handleSearchIconClick = () => {
     if (interactionMode === "click" && nestedMode === "collapsible") {
@@ -1120,7 +1124,7 @@ export const SidebarProHeaderSearch = ({
   if (effectiveLayout === "compact") {
     return (
       <>
-        <div className={cn("hover:bg-sidebar-accent rounded-md px-0 py-2 ", effectiveLayout=== "compact" && "mt-5 py-2 mb-1", className)}>
+        <div className={cn("hover:bg-sidebar-accent rounded-md px-0 py-2 ", effectiveLayout === "compact" && "mt-5 py-2 mb-1", className)}>
           {!isShowSearchText ? (
             <Tooltip >
               <TooltipTrigger asChild>
@@ -1135,8 +1139,8 @@ export const SidebarProHeaderSearch = ({
                   <SearchIcon strokeWidth={2.5} className="w-4 h-4" />
                 </button>
               </TooltipTrigger>
-              <TooltipContent 
-                className={cn("rounded-full bg-primary text-primary-foreground", tooltipClassName)} 
+              <TooltipContent
+                className={cn("rounded-full bg-primary text-primary-foreground", tooltipClassName)}
                 arrowClassName="bg-primary fill-primary"
                 side="right"
               >
@@ -1176,7 +1180,7 @@ export const SidebarProHeaderSearch = ({
         value={searchQuery}
         onChange={handleSearchChange}
         onBlur={handleSearchBlur}
-        className={cn("h-8 pl-9 text-sm w-full", sizes[size],inputClassName)}
+        className={cn("h-8 pl-9 text-sm w-full", sizes[size], inputClassName)}
       />
     </div>
   );
