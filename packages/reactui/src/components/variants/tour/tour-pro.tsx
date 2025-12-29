@@ -149,9 +149,9 @@ const TourContent: React.FC<TourContentProps> = ({
             variant="ghost"
             size="sm"
             onClick={onSkip}
-            className="h-5 w-5 p-2 ring-0 rounded-sm"
+            className="h-5 w-5 p-1.5 ring-0 rounded-sm"
           >
-            <XIcon className='text-muted-foreground' size={8} />
+            <XIcon className='text-muted-foreground h-2 w-2' />
           </BaseButton>
         </div>
         {
@@ -161,8 +161,8 @@ const TourContent: React.FC<TourContentProps> = ({
           </div>
         }
       </CardContent>
-      <CardHeader className="pb-8 bg-background">
-        <div className="flex items-start justify-between gap-2">
+      <CardHeader className="pb-8 bg-background gap-0">
+        <div className="flex items-start justify-between">
           <div className="flex-1">
             <CardTitle className={cn("text-lg font-medium tracking-tight text-foreground leading-8 mt-4", sizeVariants[size], titleClassName)}>
               {step.title}
@@ -174,8 +174,8 @@ const TourContent: React.FC<TourContentProps> = ({
 
         </div>
       </CardHeader>
-      <CardContent className="pt-0 pb-4 bg-background">
-        <div className="flex items-center justify-between gap-2">
+      <CardContent className="pt-0 pb-6 bg-background">
+        <div className="flex items-center justify-between">
           <div className="flex gap-2">
             <div className="text-sm text-foreground whitespace-nowrap">
               {currentStep + 1} of {totalSteps}
@@ -523,7 +523,7 @@ const TitleWithDots: React.FC<TitleWithDotsProps> = ({
     // Show title and dots in flex row
     return (
       <>
-        <div className="flex items-start justify-between gap-4 mb-2">
+        <div className="flex items-start justify-between mb-0">
           <h2 className={cn("text-lg font-medium tracking-tight text-foreground leading-8", titleClassName)}>
             {title}
           </h2>
@@ -723,7 +723,7 @@ export const SimpleTour = React.forwardRef<HTMLDivElement, SimpleTourProps>(
 
                 {
                   currentContent.content &&
-                  <div className='mt-5'>
+                  <div >
                     {currentContent.content}
                   </div>
                 }
