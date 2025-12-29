@@ -236,7 +236,7 @@ export const Playground: Story = {
 
 // Default progress
 export const Default: Story = {
-  render: () => <Progress value={33} className="w-80 bg-opacity-primary-20" />,
+  render: () => <Progress value={33} aria-label="Progress: 33%" className="w-80 bg-opacity-primary-20" />,
   parameters: {
     docs: {
       description: {
@@ -252,19 +252,19 @@ export const DifferentValues: Story = {
     <div className="w-80 space-y-4">
       <div className="space-y-2">
         <Label>Starting (10%)</Label>
-        <Progress value={10} className="bg-opacity-primary-20" />
+        <Progress value={10} aria-label="Progress: 10%" className="bg-opacity-primary-20" />
       </div>
       <div className="space-y-2">
         <Label>In Progress (45%)</Label>
-        <Progress value={45} className="bg-opacity-primary-20" />
+        <Progress value={45} aria-label="Progress: 45%" className="bg-opacity-primary-20" />
       </div>
       <div className="space-y-2">
         <Label>Almost Done (80%)</Label>
-        <Progress value={80} className="bg-opacity-primary-20" />
+        <Progress value={80} aria-label="Progress: 80%" className="bg-opacity-primary-20" />
       </div>
       <div className="space-y-2">
         <Label>Complete (100%)</Label>
-        <Progress value={100} className="bg-opacity-primary-20" />
+        <Progress value={100} aria-label="Progress: 100%" className="bg-opacity-primary-20" />
       </div>
     </div>
   ),
@@ -322,7 +322,8 @@ export const FileUploadProgress: Story = {
               <span>{Math.round(uploadProgress)}%</span>
             </div>
             <Progress 
-              value={uploadProgress} 
+              value={uploadProgress}
+              aria-label="Upload progress"
               className="w-full bg-opacity-primary-20"
             />
           </div>
@@ -391,7 +392,7 @@ export const MultiStepProgress: Story = {
               <span>Step {currentStep} of {totalSteps}</span>
               <span>{Math.round(progress)}% Complete</span>
             </div>
-            <Progress value={progress} className="w-full bg-opacity-primary-20" />
+            <Progress value={progress} aria-label={`Account setup progress: Step ${currentStep} of ${totalSteps}`} className="w-full bg-opacity-primary-20" />
           </div>
 
           <div className="space-y-2">
@@ -498,7 +499,8 @@ export const IndeterminateStates: Story = {
                 )}
               </div>
               <Progress 
-                value={loadingStates.initializing ? null : 100} 
+                value={loadingStates.initializing ? null : 100}
+                aria-label="Initializing process"
                 className={`w-full bg-opacity-primary-20 ${
                   loadingStates.initializing 
                     ? '[&>div]:animate-pulse [&>div]:bg-gradient-to-r [&>div]:from-transparent [&>div]:via-blue-500 [&>div]:to-transparent' 
@@ -519,7 +521,8 @@ export const IndeterminateStates: Story = {
                 )}
               </div>
               <Progress 
-                value={loadingStates.processing ? null : loadingStates.initializing ? 0 : 100} 
+                value={loadingStates.processing ? null : loadingStates.initializing ? 0 : 100}
+                aria-label="Processing data"
                 className={`w-full bg-opacity-primary-20${
                   loadingStates.processing 
                     ? '[&>div]:animate-pulse [&>div]:bg-gradient-to-r [&>div]:from-transparent [&>div]:via-blue-500 [&>div]:to-transparent' 
@@ -542,7 +545,8 @@ export const IndeterminateStates: Story = {
                 )}
               </div>
               <Progress 
-                value={loadingStates.finalizing ? null : loadingStates.complete ? 100 : 0} 
+                value={loadingStates.finalizing ? null : loadingStates.complete ? 100 : 0}
+                aria-label="Finalizing process"
                 className={`w-full bg-opacity-primary-20 ${
                   loadingStates.finalizing 
                     ? '[&>div]:animate-pulse [&>div]:bg-gradient-to-r [&>div]:from-transparent [&>div]:via-blue-500 [&>div]:to-transparent' 
@@ -629,7 +633,8 @@ export const DownloadProgress: Story = {
               </div>
               
             <Progress 
-              value={download.progress} 
+              value={download.progress}
+              aria-label={`Download progress for ${download.name}: ${Math.round(download.progress)}%`}
               className={`w-full bg-opacity-primary-20 ${
                 download.status === 'complete' 
                   ? 'bg-green-100 [&>*]:bg-green-500' 
@@ -678,17 +683,17 @@ export const Sizes: Story = {
     <div className="w-80 space-y-6">
       <div className="space-y-2">
         <Label>Small (6px)</Label>
-        <Progress value={45} className="h-1.5 bg-opacity-primary-20" />
+        <Progress value={45} aria-label="Progress: 45% (small size)" className="h-1.5 bg-opacity-primary-20" />
       </div>
 
       <div className="space-y-2">
         <Label>Medium - Default (8px)</Label>
-        <Progress value={45} className="h-2 bg-opacity-primary-20" />
+        <Progress value={45} aria-label="Progress: 45% (medium size)" className="h-2 bg-opacity-primary-20" />
       </div>
 
       <div className="space-y-2">
         <Label>Large (12px)</Label>
-        <Progress value={45} className="h-3 bg-opacity-primary-20" />
+        <Progress value={45} aria-label="Progress: 45% (large size)" className="h-3 bg-opacity-primary-20" />
       </div>
     </div>
   ),
@@ -816,6 +821,11 @@ export const AnimatedProgress: Story = {
             <div 
               className="h-full flex-1 transition-all duration-300 ease-out bg-blue-500"
               style={{ width: `${progress}%` }}
+              role="progressbar"
+              aria-label={`Animated progress: ${progress}%`}
+              aria-valuenow={progress}
+              aria-valuemin={0}
+              aria-valuemax={100}
             />
           </div>
         </div>
@@ -830,6 +840,11 @@ export const AnimatedProgress: Story = {
                 background: 'repeating-linear-gradient(45deg, #3b82f6 0px, #3b82f6 8px, #1d4ed8 8px, #1d4ed8 16px)',
                 backgroundSize: '16px 16px'
               }}
+              role="progressbar"
+              aria-label={`Striped progress: ${progress}%`}
+              aria-valuenow={progress}
+              aria-valuemin={0}
+              aria-valuemax={100}
             />
           </div>
         </div>
@@ -840,6 +855,11 @@ export const AnimatedProgress: Story = {
             <div 
               className={`h-full flex-1 transition-all duration-300 ease-out bg-blue-500 ${isRunning ? 'animate-pulse' : ''}`}
               style={{ width: `${progress}%` }}
+              role="progressbar"
+              aria-label={`Pulse progress: ${progress}%`}
+              aria-valuenow={progress}
+              aria-valuemin={0}
+              aria-valuemax={100}
             />
           </div>
         </div>
@@ -884,7 +904,8 @@ export const CustomRanges: Story = {
         <div className="space-y-2">
           <Label>Custom Range (0-500)</Label>
           <Progress 
-            value={(customValue / maxValue) * 100} 
+            value={(customValue / maxValue) * 100}
+            aria-label={`Custom range progress: ${customValue} of ${maxValue}`}
             className="w-full bg-opacity-primary-20"
           />
           <div className="flex items-center justify-between text-sm text-muted-foreground">
@@ -896,7 +917,8 @@ export const CustomRanges: Story = {
         <div className="space-y-2">
           <Label>Points System (0-10000)</Label>
           <Progress 
-            value={35} 
+            value={35}
+            aria-label="Points progress: 3,500 of 10,000 points"
             className="w-full bg-opacity-primary-20"
           />
           <div className="flex items-center justify-between text-sm text-muted-foreground">
@@ -908,7 +930,8 @@ export const CustomRanges: Story = {
         <div className="space-y-2">
           <Label>File Size (MB)</Label>
           <Progress 
-            value={67} 
+            value={67}
+            aria-label="File size progress: 67.3 of 100 MB"
             className="w-full bg-opacity-primary-20"
           />
           <div className="flex items-center justify-between text-sm text-muted-foreground">
@@ -918,8 +941,9 @@ export const CustomRanges: Story = {
         </div>
 
         <div className="space-y-2">
-          <Label>Custom Value Control</Label>
+          <Label htmlFor="custom-value-input">Custom Value Control</Label>
           <Input 
+            id="custom-value-input"
             type="number" 
             min="0" 
             max={maxValue}

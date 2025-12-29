@@ -219,7 +219,7 @@ export default function TableUpload({
                 onDragOver={handleDragOver}
                 onDrop={handleDrop}
             >
-                <input {...getInputProps()} className="sr-only"/>
+                <input {...getInputProps()} className="sr-only" aria-label="Upload files"/>
                 <div className="flex flex-col items-center gap-4">
                     <div  className={cn("flex h-12 w-12 items-center justify-center rounded-full", isDragging ? "bg-primary/10 duration-150 ease-in" : "bg-secondary duration-150 ease-out")}>
                         <Upload className="h-4 w-4 text-muted-foreground"/>
@@ -341,7 +341,7 @@ export default function TableUpload({
                                             <div className="flex items-center gap-1">
                                                 {fileItem.preview && (
                                                     <Button variant={'link'} size="icon" className="cursor-pointer group focus-visible:outline-hidden inline-flex items-center justify-center has-data-[arrow=true]:justify-between whitespace-nowrap text-sm font-medium ring-offset-background transition-[color,box-shadow] disabled:pointer-events-none disabled:opacity-60 [&_svg]:shrink-0 text-muted-foreground hover:text-foreground data-[state=open]:text-foreground shrink-0 rounded-md focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 p-0 [&_svg:not([class*=size-])]:size-4 size-8" asChild>
-                                                        <a href={fileItem.preview} target="_blank">
+                                                        <a href={fileItem.preview} target="_blank" aria-label={`Download ${fileItem.file.name}`}>
                                                             <Download className="size-4.5 text-muted-foreground"/>
                                                         </a>
                                                     </Button>
@@ -352,6 +352,7 @@ export default function TableUpload({
                                                         onClick={() => retryUpload(fileItem.id)}
                                                         size="icon"
                                                         className="size-8 text-destructive/80 hover:text-destructive"
+                                                        aria-label={`Retry upload ${fileItem.file.name}`}
                                                     >
                                                         <RefreshCwIcon className="size-4.5 text-destructive" />
                                                     </Button>
@@ -361,6 +362,7 @@ export default function TableUpload({
                                                         onClick={() => removeUploadFile(fileItem.id)}
                                                         size="icon"
                                                         className="cursor-pointer group focus-visible:outline-hidden inline-flex items-center justify-center has-data-[arrow=true]:justify-between whitespace-nowrap text-sm font-medium ring-offset-background transition-[color,box-shadow] disabled:pointer-events-none disabled:opacity-60 [&_svg]:shrink-0 text-muted-foreground hover:text-foreground data-[state=open]:text-foreground shrink-0 rounded-md focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 p-0 [&_svg:not([class*=size-])]:size-4 size-8"
+                                                        aria-label={`Remove ${fileItem.file.name}`}
                                                     >
                                                         <Trash2 className="size-4.5 text-muted-foreground"/>
                                                     </Button>
