@@ -1408,8 +1408,8 @@ export const OutlinedBreadcrumb: Story = {
         </BreadcrumbItem>
         <BreadcrumbSeparator />
         <BreadcrumbItem>
-          <BreadcrumbPage className="flex items-center gap-2 text-primary">
-            <FileIcon className="size-4 text-primary" />
+          <BreadcrumbPage className="flex items-center gap-2 text-primary-alt">
+            <FileIcon className="size-4 text-primary-alt" />
             Add Document
           </BreadcrumbPage>
         </BreadcrumbItem>
