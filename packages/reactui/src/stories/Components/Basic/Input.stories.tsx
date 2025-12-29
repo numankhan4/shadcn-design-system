@@ -528,8 +528,8 @@ export const InputTypes: Story = {
         <DateInputField />
 
         <div className="space-y-2">
-          <Label className="text-sm">File</Label>
-          <Input type="file" />
+          <Label htmlFor="file-input-type" className="text-sm">File</Label>
+          <Input id="file-input-type" type="file" />
         </div>
       </div>
     </div>
@@ -559,8 +559,8 @@ export const States: Story = {
         </div>
 
         <div className="space-y-2">
-          <Label className="text-sm">Read Only</Label>
-          <Input value="Read only value" readOnly />
+          <Label htmlFor="require" className="text-sm">Read Only</Label>
+          <Input id="require" value="Read only value" readOnly />
         </div>
 
         <div className="space-y-2">
@@ -692,7 +692,7 @@ export const WithButtons: Story = {
         </CardHeader>
         <CardContent>
           <div className="flex flex-col sm:flex-row sm:items-center gap-2">
-            <Input type="file" className="flex-1" />
+            <Input id="file-upload-input" type="file" className="flex-1" aria-label="Upload documents" />
             <Button variant="outline" size="sm" className="sm:w-auto">
               Upload
             </Button>
@@ -896,23 +896,23 @@ export const FileInput: Story = {
     <div className="w-full max-w-96 space-y-4">
       <div className="space-y-4 px-4">
         <div className="space-y-2">
-          <Label className="text-sm">Single File</Label>
-          <Input type="file" />
+          <Label htmlFor="file-input-single" className="text-sm">Single File</Label>
+          <Input id="file-input-single" type="file" />
         </div>
 
         <div className="space-y-2">
-          <Label className="text-sm">Multiple Files</Label>
-          <Input type="file" multiple />
+          <Label htmlFor="file-input-multiple" className="text-sm">Multiple Files</Label>
+          <Input id="file-input-multiple" type="file" multiple />
         </div>
 
         <div className="space-y-2">
-          <Label className="text-sm">Image Files Only</Label>
-          <Input type="file" accept="image/*" />
+          <Label htmlFor="file-input-images" className="text-sm">Image Files Only</Label>
+          <Input id="file-input-images" type="file" accept="image/*" />
         </div>
 
         <div className="space-y-2">
-          <Label className="text-sm">Document Files</Label>
-          <Input type="file" accept=".pdf,.doc,.docx,.txt" />
+          <Label htmlFor="file-input-documents" className="text-sm">Document Files</Label>
+          <Input id="file-input-documents" type="file" accept=".pdf,.doc,.docx,.txt" />
         </div>
       </div>
     </div>
@@ -978,6 +978,7 @@ export const FileInputWithBrowseButton: Story = {
                 type="file"
                 className="hidden"
                 onChange={(e) => handleFileChange(e, setFileName1)}
+                aria-label="Extra small file upload"
               />
             </div>
           </div>
@@ -1006,6 +1007,7 @@ export const FileInputWithBrowseButton: Story = {
                 type="file"
                 className="hidden"
                 onChange={(e) => handleFileChange(e, setFileName2)}
+                aria-label="Small file upload"
               />
             </div>
           </div>
@@ -1034,6 +1036,7 @@ export const FileInputWithBrowseButton: Story = {
                 type="file"
                 className="hidden"
                 onChange={(e) => handleFileChange(e, setFileName3)}
+                aria-label="Medium file upload"
               />
             </div>
           </div>
@@ -1062,6 +1065,7 @@ export const FileInputWithBrowseButton: Story = {
                 type="file"
                 className="hidden"
                 onChange={(e) => handleFileChange(e, setFileName4)}
+                aria-label="Large file upload"
               />
             </div>
           </div>
@@ -1091,6 +1095,7 @@ export const FileInputWithBrowseButton: Story = {
                 type="file"
                 className="hidden"
                 onChange={(e) => handleFileChange(e, setFileName5)}
+                aria-label="Disabled file upload"
               />
             </div>
           </div>

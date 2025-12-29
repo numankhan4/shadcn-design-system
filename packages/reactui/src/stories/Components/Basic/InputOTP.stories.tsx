@@ -107,9 +107,12 @@ export const Default: Story = {
     const { maxLength: _ignored, render: _render, children: _children, ...inputProps } = args;
 
     return (
-      <InputOTP {...inputProps} maxLength={total} pattern="^\d+$">
-        {renderSplitGroups(firstGroup, secondGroup)}
-      </InputOTP>
+      <div className="flex flex-col gap-2">
+        <Label>Enter One-Time Password</Label>
+        <InputOTP {...inputProps} maxLength={total} pattern="^\d+$" aria-label="One-time password">
+          {renderSplitGroups(firstGroup, secondGroup)}
+        </InputOTP>
+      </div>
     );
   },
   parameters: {
@@ -154,9 +157,12 @@ export const Disabled: Story = {
     const { maxLength: _ignored, render: _render, children: _children, ...inputProps } = args;
 
     return (
-      <InputOTP {...inputProps} maxLength={total} pattern="^\d+$">
-        {renderSplitGroups(firstGroup, secondGroup)}
-      </InputOTP>
+      <div className="flex flex-col gap-2">
+        <Label>Enter One-Time Password (Disabled)</Label>
+        <InputOTP {...inputProps} maxLength={total} pattern="^\d+$" aria-label="Disabled one-time password">
+          {renderSplitGroups(firstGroup, secondGroup)}
+        </InputOTP>
+      </div>
     );
   },
 };
@@ -165,9 +171,9 @@ export const DifferentLengths: Story = {
   render: () => (
     <div className="flex flex-col gap-4">
       {[4, 6, 8].map((len) => (
-        <div key={len}>
-          <h5>Length = {len}</h5>
-          <InputOTP maxLength={len} pattern="^\d+$">
+        <div key={len} className="flex flex-col gap-2">
+          <Label>Length = {len}</Label>
+          <InputOTP maxLength={len} pattern="^\d+$" aria-label={`One-time password with ${len} digits`}>
             <InputOTPGroup>
               {Array.from({ length: Math.ceil(len / 2) }).map((_, i) => (
                 <InputOTPSlot key={i} index={i} />
@@ -195,7 +201,8 @@ export const Controlled: Story = {
     const { maxLength: _ignored, render: _render, children: _children, ...inputProps } = args;
 
     return (
-      <>
+      <div className="flex flex-col gap-3">
+        <Label>Enter One-Time Password</Label>
         <InputOTP
           {...inputProps}
           maxLength={total}
@@ -208,6 +215,7 @@ export const Controlled: Story = {
             // you can handle submit after full fill
             console.log('OTP complete:', val);
           }}
+          aria-label="One-time password input"
         >
           {renderSplitGroups(firstGroup, secondGroup)}
         </InputOTP>
@@ -218,7 +226,7 @@ export const Controlled: Story = {
             <>You entered: {value}</>
           )}
         </div>
-      </>
+      </div>
     );
   },
   parameters: {
@@ -280,9 +288,12 @@ export const AlphanumericPattern: Story = {
     const { maxLength: _ignored, render: _render, children: _children, ...inputProps } = args;
 
     return (
-      <InputOTP {...inputProps} maxLength={total}>
-        {renderSplitGroups(firstGroup, secondGroup)}
-      </InputOTP>
+      <div className="flex flex-col gap-2">
+        <Label>Enter Alphanumeric Code</Label>
+        <InputOTP {...inputProps} maxLength={total} aria-label="Alphanumeric one-time code">
+          {renderSplitGroups(firstGroup, secondGroup)}
+        </InputOTP>
+      </div>
     );
   },
 };
@@ -294,13 +305,16 @@ export const WithoutSeparator: Story = {
     const { maxLength: _ignored, render: _render, children: _children, ...inputProps } = args;
 
     return (
-      <InputOTP {...inputProps} maxLength={total} pattern="^\d+$">
-        <InputOTPGroup>
-          {Array.from({ length: total }).map((_, index) => (
-            <InputOTPSlot key={index} index={index} />
-          ))}
-        </InputOTPGroup>
-      </InputOTP>
+      <div className="flex flex-col gap-2">
+        <Label>Enter One-Time Password</Label>
+        <InputOTP {...inputProps} maxLength={total} pattern="^\d+$" aria-label="One-time password without separator">
+          <InputOTPGroup>
+            {Array.from({ length: total }).map((_, index) => (
+              <InputOTPSlot key={index} index={index} />
+            ))}
+          </InputOTPGroup>
+        </InputOTP>
+      </div>
     );
   },
 };
@@ -385,7 +399,7 @@ export const InputOTPResend: Story = {
       </InputOTP>
       <p className='text-muted-foreground text-xs'>
         Didn&apos;t get the code?{' '}
-          <a href='javascript:void(0)' onClick={() => alert("OTP sent again")} className='text-primary-alt! hover:underline'>
+          <a href='javascript:void(0)' onClick={() => alert("OTP sent again")} className='text-primary-alt! underline hover:no-underline'>
           Resend code
         </a>
       </p>
@@ -485,7 +499,7 @@ export const InputOTPWithResendTimer: Story = {
                 e.preventDefault()
                 handleResend()
               }}
-              className='text-primary-alt! hover:underline'
+              className='text-primary-alt! underline hover:no-underline'
             >
               Resend code
             </a>
