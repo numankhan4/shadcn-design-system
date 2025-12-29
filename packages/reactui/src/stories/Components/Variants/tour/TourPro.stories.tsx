@@ -1177,7 +1177,7 @@ export const SimpleTourAnnouncement: Story = {
             console.log('Announcement snoozed!');
             setShowAnnouncement(false);
           }}
-          badgeClassName="mx-4"
+          badgeClassName="mx-2"
           descriptionClassName='text-md text-muted-foreground font-normal mb-8 px-2'
           snoozeLabel='Snooze'
           titleClassName='text-[1.5rem] font-medium text-card-foreground mb-6 px-2 leading-8'
