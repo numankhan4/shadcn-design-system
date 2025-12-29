@@ -1,5 +1,5 @@
 {
-  "timestamp": "2025-12-29T09:27:41.664Z",
+  "timestamp": "2025-12-29T10:17:51.072Z",
   "summary": {
     "totalComponents": 9,
     "totalChanges": 3,
@@ -89,12 +89,12 @@
       "component": "badge",
       "variant": "variant/secondary",
       "method": "PARTIAL",
-      "original": "border-transparent bg-secondary text-secondary-foreground [a",
-      "updated": "border-transparent bg-secondary-30 text-secondary-foreground",
+      "original": "border-transparent bg-secondary-30 text-secondary-foreground",
+      "updated": "border-transparent bg-opacity-secondary-30 text-secondary-fo",
       "partialReplacements": [
         {
-          "find": "bg-secondary",
-          "replace": "bg-secondary-30",
+          "find": "bg-secondary-30",
+          "replace": "bg-opacity-secondary-30",
           "reason": "WCAG AAA compliant link color"
         }
       ],
