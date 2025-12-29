@@ -9289,8 +9289,11 @@
             {
               "name": "theme/input-dark",
               "type": "color",
-              "isAlias": false,
-              "value": "#FFFFFF40"
+              "isAlias": true,
+              "value": {
+                "collection": "💨 Tailwind",
+                "name": "colors/gray dark mode/800"
+              }
             },
             {
               "name": "theme/ring",
@@ -11576,8 +11579,11 @@
             {
               "name": "theme/input-dark",
               "type": "color",
-              "isAlias": false,
-              "value": "#FFFFFF4D"
+              "isAlias": true,
+              "value": {
+                "collection": "💨 Tailwind",
+                "name": "colors/gray dark mode/700"
+              }
             },
             {
               "name": "theme/ring",
@@ -16665,7 +16671,29 @@
               }
             },
             {
-              "name": "Landing Page Grid/1366 - 1439 (xl)",
+              "name": "Landing Page Grid/1366 - 1439 (xl)(24px)",
+              "type": "grid",
+              "isAlias": false,
+              "value": {
+                "layoutGrids": [
+                  {
+                    "pattern": "COLUMNS",
+                    "color": {
+                      "r": 255,
+                      "g": 0,
+                      "b": 0,
+                      "a": 0.1
+                    },
+                    "alignment": "STRETCH",
+                    "gutterSize": 24,
+                    "offset": 48,
+                    "count": 12
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Landing Page Grid/1366 - 1439 (xl)(32px)",
               "type": "grid",
               "isAlias": false,
               "value": {

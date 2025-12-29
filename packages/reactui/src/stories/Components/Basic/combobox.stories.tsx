@@ -110,7 +110,7 @@ const BasicCombobox = ({
                                         setValue(currentValue === value ? '' : currentValue);
                                         setOpen(false);
                                     }}
-                                    className='[&[data-selected="true"]]:bg-accent-alt'
+                                    className='[&[data-selected="true"]]:bg-accent-alt [&[data-selected="true"]]:text-popover-foreground'
                                 >
                                     {item.label}
                                     <CheckIcon
@@ -165,7 +165,7 @@ const PopoverCombobox = ({
                                             );
                                             setOpen(false);
                                         }}
-                                        className='[&[data-selected="true"]]:bg-accent-alt'
+                                        className='[&[data-selected="true"]]:bg-accent-alt  [&[data-selected="true"]]:text-popover-foreground'
                                     >
                                         {status.label}
                                     </CommandItem>
@@ -229,7 +229,7 @@ const DropdownCombobox = ({
                                                         setLabel(value);
                                                         setOpen(false);
                                                     }}
-                                                    className='[&[data-selected="true"]]:bg-accent-alt'
+                                                    className='[&[data-selected="true"]]:bg-accent-alt  [&[data-selected="true"]]:text-popover-foreground'
                                                 >
                                                     {l}
                                                 </CommandItem>
@@ -316,7 +316,7 @@ function StatusList({
                                 );
                                 setOpen(false);
                             }}
-                            className='[&[data-selected="true"]]:bg-accent-alt'
+                            className='[&[data-selected="true"]]:bg-accent-alt  [&[data-selected="true"]]:text-popover-foreground'
                         >
                             {status.label}
                         </CommandItem>

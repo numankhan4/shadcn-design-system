@@ -212,6 +212,23 @@
         ]
       }
     }
+  },
+  "badge": {
+    "variant": {
+
+      "secondary": {
+        "_method": "PARTIAL_REPLACEMENT",
+        "_description": "Badge secondary Background color update in core",
+        "_actualClasses": "bg-secondary",
+        "overrides": [
+          {
+            "find": "bg-secondary",
+            "replace": "bg-secondary-30",
+            "reason": "WCAG AAA compliant link color"
+          }
+        ]
+      }
+    }
   }
 }
  
