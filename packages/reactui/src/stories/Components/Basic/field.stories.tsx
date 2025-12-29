@@ -106,7 +106,7 @@ export const WithSelect: Story = {
     <Field {...args}>
       <FieldLabel>Department</FieldLabel>
       <Select>
-        <SelectTrigger>
+        <SelectTrigger aria-label="Choose department">
           <SelectValue placeholder="Choose department" />
         </SelectTrigger>
         <SelectContent>
@@ -331,7 +331,7 @@ export const ChoiceCard: Story = {
                   Run GPU workloads on a K8s configured cluster.
                 </FieldDescription>
               </FieldContent>
-              <RadioGroupItem value="kubernetes" id="kubernetes-r2h" />
+              <RadioGroupItem value="kubernetes" id="kubernetes-r2h" aria-label="Kubernetes" />
             </Field>
           </FieldLabel>
           <FieldLabel htmlFor="vm-z4k">
@@ -342,7 +342,7 @@ export const ChoiceCard: Story = {
                   Access a VM configured cluster to run GPU workloads.
                 </FieldDescription>
               </FieldContent>
-              <RadioGroupItem value="vm" id="vm-z4k" />
+              <RadioGroupItem value="vm" id="vm-z4k" aria-label="Virtual Machine" />
             </Field>
           </FieldLabel>
         </RadioGroup>

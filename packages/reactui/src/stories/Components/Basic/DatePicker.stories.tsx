@@ -629,6 +629,8 @@ export const WithinInput: Story = {
 					value={date ? format(date, "PPP") : ""}
 					readOnly
 					className="pr-10"
+					aria-label="Pick a date"
+					placeholder="Pick a date"
 				/>
 				<Popover open={open} onOpenChange={setOpen}>
 					<PopoverTrigger asChild>
