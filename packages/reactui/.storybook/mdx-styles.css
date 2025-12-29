@@ -154,10 +154,10 @@ html {
 
 /* Inline code */
 code:not([class*="language-"]) {
-  background: var(--muted) !important;
-  color: var(--primary) !important;
+  background: var(--accent-alt) !important;
+  border: 0 !important;
+  color: var(--color-primary-alt) !important;
   padding: 0.2em 0.4em !important;
-  border-radius: 4px !important;
   font-size: 0.875em !important;
   font-weight: 500 !important;
 }
