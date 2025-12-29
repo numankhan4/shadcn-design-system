@@ -702,7 +702,7 @@ export const SimpleTour = React.forwardRef<HTMLDivElement, SimpleTourProps>(
                   // <div className=" ">
                     <Badge
                       variant="secondary"
-                      className={cn("flex justify-start bg-accent text-primary px-3 py-1 text-xs font-medium mb-6", badgeClassName)}
+                      className={cn("flex justify-start bg-accent text-primary-alt px-3 py-1 text-xs font-medium mb-6", badgeClassName)}
                     >
                       {currentContent.badge}
                     </Badge>
