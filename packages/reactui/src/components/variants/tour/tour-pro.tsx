@@ -147,7 +147,7 @@ const TourContent: React.FC<TourContentProps> = ({
         <div className={cn('flex justify-end pt-2 pr-2', !step.illustration && 'pb-3')}>
           <BaseButton
             variant="ghost"
-            size="sm"
+            size="icon"
             onClick={onSkip}
             className="h-5 w-5 p-1.5 ring-0 rounded-sm"
           >
@@ -464,6 +464,7 @@ export interface SimpleTourProps {
   badgeClassName?: string;
   progressClassName?: string;
   cardContentClassName?: string;
+  actionButtonsClassName?: string;
 }
 
 // Pagination Dots Component
@@ -524,7 +525,7 @@ const TitleWithDots: React.FC<TitleWithDotsProps> = ({
     return (
       <>
         <div className="flex items-start justify-between mb-0">
-          <h2 className={cn("text-lg font-medium tracking-tight text-foreground leading-8", titleClassName)}>
+          <h2 className={cn("text-lg font-medium tracking-tight text-foreground ", titleClassName)}>
             {title}
           </h2>
           <PaginationDots
@@ -534,7 +535,7 @@ const TitleWithDots: React.FC<TitleWithDotsProps> = ({
           />
         </div>
         {/* Description */}
-        <p className={cn("text-base text-muted-foreground leading-6",descriptionClassName)}>
+        <p className={cn("text-base text-muted-foreground ",descriptionClassName)}>
           {description}
         </p>
       </>
@@ -544,11 +545,11 @@ const TitleWithDots: React.FC<TitleWithDotsProps> = ({
   // Show title, then dots below
   return (
     <div className="">
-      <h2 className={cn("text-lg font-medium tracking-tight text-foreground leading-8", titleClassName)}>
+      <h2 className={cn("text-lg font-medium tracking-tight text-foreground ", titleClassName)}>
         {title}
       </h2>
       {/* Description */}
-      <p className={cn("text-base font-medium text-muted-foreground leading-6",descriptionClassName)}>
+      <p className={cn("text-base font-medium text-muted-foreground ",descriptionClassName)}>
         {description}
       </p>
       {showDots &&
@@ -611,7 +612,8 @@ export const SimpleTour = React.forwardRef<HTMLDivElement, SimpleTourProps>(
       descriptionClassName="",
       badgeClassName="",
       progressClassName="",
-      cardContentClassName=""
+      cardContentClassName="",
+      actionButtonsClassName=""
     },
     ref
   ) => {
@@ -700,7 +702,7 @@ export const SimpleTour = React.forwardRef<HTMLDivElement, SimpleTourProps>(
                   // <div className=" ">
                     <Badge
                       variant="secondary"
-                      className={cn("flex justify-start bg-accent text-primary px-3 py-1 text-xs font-medium mb-6", badgeClassName)}
+                      className={cn("flex justify-start bg-accent text-primary-alt px-3 py-1 text-xs font-medium mb-6", badgeClassName)}
                     >
                       {currentContent.badge}
                     </Badge>
@@ -730,7 +732,7 @@ export const SimpleTour = React.forwardRef<HTMLDivElement, SimpleTourProps>(
                 {/* Action Buttons */}
                 {
                   isActionButtons &&
-                  <div className="flex items-center justify-between">
+                  <div className={cn("flex items-center justify-between", actionButtonsClassName)}>
                     <BaseButton
                       variant={snoozeButtonVariant}
                       size={snoozeButtonSize}
