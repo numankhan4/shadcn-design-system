@@ -883,7 +883,7 @@ export const CustomActions: Story = {
           steps={steps}
           open={tourOpen}
           onOpenChange={setTourOpen}
-           titleClassName='text-card-foreground text-lg'
+          titleClassName='text-card-foreground text-lg'
           descriptionClassName='text-base text-muted-foreground font-normal leading-5'
           className='w-[375px] [box-shadow:var(--shadow-default-md)] gap-0'
         />
@@ -1177,11 +1177,13 @@ export const SimpleTourAnnouncement: Story = {
             console.log('Announcement snoozed!');
             setShowAnnouncement(false);
           }}
-          descriptionClassName='text-md text-muted-foreground font-normal mb-8'
+          badgeClassName="mx-4"
+          descriptionClassName='text-md text-muted-foreground font-normal mb-8 px-2'
           snoozeLabel='Snooze'
-          titleClassName='text-[1.5rem] font-medium text-card-foreground mb-6'
+          titleClassName='text-[1.5rem] font-medium text-card-foreground mb-6 px-2 leading-8'
           snoozeButtonClassName='px-0 text-foreground hover:text-foreground/90 dark:hover:bg-transparent hover:bg-transparent'
           isShowIllustration
+          actionButtonsClassName="mx-2"
         />
       </div>
     );
@@ -1294,7 +1296,7 @@ export const SimpleTourSearchTemplate: Story = {
             setShowAnnouncement(false);
           }}
           snoozeLabel='Close'
-          titleClassName='text-[1.5rem] font-bold text-card-foreground mb-4'
+          titleClassName='text-[1.5rem] font-bold text-card-foreground mb-4 leading-8'
           descriptionClassName='text-md text-muted-foreground font-normal mb-8'
           cardContentClassName="px-8 pt-4 pb-8"
           badgeClassName="mb-4"
@@ -1390,28 +1392,32 @@ export const SimpleTourSearchTemplate: Story = {
 
 const SimpleTourSliderContentContainer = () => (
   <div className="p-4 rounded-lg bg-accent/20">
-    <h2 className="text-lg font-medium mb-4">
+    <h2 className="text-lg font-medium mb-5">
       What are you looking for?
     </h2>
 
     <div className="flex flex-col gap-5">
       <Button
+        size={'sm'}
         variant="secondary"
-        className="bg-accent text-xs font-medium text-primary hover:bg-accent/70 rounded-md px-3 py-1 w-fit"
+        className="bg-accent text-xs font-medium text-primary hover:bg-accent/70 rounded-md px-3 py-1 leading-4 h-auto w-fit"
       >
         Design Resources
       </Button>
 
       <Button
+        size={'sm'}
         variant="secondary"
-        className="bg-accent text-xs font-medium text-primary hover:bg-accent/70 rounded-md px-3 py-1 w-fit"
+        className="bg-accent text-xs font-medium text-primary hover:bg-accent/70 rounded-md px-3 py-1 leading-4 h-auto w-fit"
       >
         Developer's Guide
       </Button>
 
       <Button
         variant="secondary"
-        className="bg-accent text-xs font-medium text-primary hover:bg-accent/70 rounded-md px-3 py-1 w-fit"
+        size={'sm'}
+
+        className="bg-accent text-xs font-medium text-primary hover:bg-accent/70 rounded-md px-3 py-1 leading-4 h-auto w-fit"
       >
         Human Interface Guidelines
       </Button>
@@ -1438,7 +1444,7 @@ export const SimpleTourAnnouncementSlider: Story = {
         description: "Explore our expanded component library with more variants and customization options.",
         content: <SimpleTourSliderContentContainer />
       },
-       {
+      {
         title: "Welcome to i2c Design System",
         description: "Tell us about your team so we can direct you to the particular section.",
         content: <SimpleTourSliderContentContainer />
@@ -1458,7 +1464,7 @@ export const SimpleTourAnnouncementSlider: Story = {
         </div>
 
         <SimpleTour
-          className={`w-auto max-w-[520px]`}
+          className={`w-[520px] max-w-[520px]`}
           steps={announcementSteps}
           open={showAnnouncement}
           onOpenChange={setShowAnnouncement}
@@ -1762,7 +1768,7 @@ export const SimpleTourWithProgressBar: Story = {
             setShowAnnouncement(false);
           }}
           cardContentClassName='px-6 py-6'
-          titleClassName='text-[1.25rem] font-bold text-card-foreground leading-7 mb-2'
+          titleClassName='text-lg font-bold text-card-foreground leading-7 mb-2'
           snoozeButtonClassName='px-0 text-foreground hover:text-foreground/90 dark:hover:bg-transparent hover:bg-transparent'
           descriptionClassName='text-sm font-normal leading-5 text-muted-foreground'
           isPaginationDots={false}
