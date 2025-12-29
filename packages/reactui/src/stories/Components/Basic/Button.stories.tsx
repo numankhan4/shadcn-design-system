@@ -501,10 +501,10 @@ export default function Large() {
 export const Icon: Story = {
   render: () => (
     <div className="flex items-center gap-2">
-      <Button className="size-7"><PlaySquareIcon className="size-3.5" /></Button>
-      <Button size="icon-sm"><PlaySquareIcon /></Button>
-      <Button size="icon"><PlaySquareIcon /></Button>
-      <Button size="icon-lg"><PlaySquareIcon /></Button>
+      <Button className="size-7" aria-label="Play"><PlaySquareIcon className="size-3.5" /></Button>
+      <Button size="icon-sm" aria-label="Play"><PlaySquareIcon /></Button>
+      <Button size="icon" aria-label="Play"><PlaySquareIcon /></Button>
+      <Button size="icon-lg" aria-label="Play"><PlaySquareIcon /></Button>
     </div>
   ),
   parameters: {
@@ -519,16 +519,16 @@ import { PlaySquareIcon } from "@c4/shad-icons";
 export default function Icon() {
   return (
     <div className="flex items-center gap-2">
-      <Button className="size-7">
+      <Button className="size-7" aria-label="Play">
         <PlaySquareIcon className="size-3.5" />
       </Button>
-      <Button size="icon-sm">
+      <Button size="icon-sm" aria-label="Play">
         <PlaySquareIcon />
       </Button>
-      <Button size="icon">
+      <Button size="icon" aria-label="Play">
         <PlaySquareIcon />
       </Button>
-      <Button size="icon-lg">
+      <Button size="icon-lg" aria-label="Play">
         <PlaySquareIcon />
       </Button>
     </div>
