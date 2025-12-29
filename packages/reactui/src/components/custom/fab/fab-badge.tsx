@@ -4,7 +4,6 @@ import * as React from "react"
 import { cn } from "../../../utils/cn"
 import { useFABContext } from "./fab-context"
 import { Badge } from "../../ui/badge"
-import type { VariantProps } from "class-variance-authority"
 
 // Get Badge variant types
 type BadgeVariant = "default" | "secondary" | "destructive" | "outline"
