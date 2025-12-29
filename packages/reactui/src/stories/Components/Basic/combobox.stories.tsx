@@ -413,7 +413,7 @@ const AllSizesCombobox = () => {
 
                     return (
                         <div key={size} className="space-y-2">
-                            <div className="flex items-center justify-between">
+                            <div className="flex items-center justify-between mb-1">
                                 <p className={cn(labelSize, "font-medium")}>{label}</p>
                                 <p className="text-xs text-muted-foreground">{specs}</p>
                             </div>

@@ -369,7 +369,7 @@ export const Sizes: Story = {
         <div className="space-y-2">
           <Label className="text-xs font-medium">Extra Small (xs)</Label>
           <Input
-            className="h-7 px-2 py-1 !text-xs"
+            className="h-7 px-2.5 py-1 !text-xs"
             placeholder="Extra small input..."
             aria-label="Extra small input"
           />
@@ -405,7 +405,7 @@ export const Sizes: Story = {
         <div className="space-y-2">
           <Label className="text-sm font-medium">Large (lg)</Label>
           <Input
-            className="h-10 px-4 py-2 text-sm"
+            className="h-10 px-3.5 py-2 text-sm"
             placeholder="Large input..."
             aria-label="Large input"
           />
