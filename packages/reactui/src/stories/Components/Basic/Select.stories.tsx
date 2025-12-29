@@ -283,9 +283,9 @@ export const Sizes: Story = {
   render: () => (
     <div className="space-y-6">
       <div className="space-y-2">
-        <Label className="text-xs font-medium">Extra Small Size</Label>
+        <Label className="text-xs font-medium mb-1">Extra Small Size</Label>
         <Select>
-          <SelectTrigger className="w-72 !h-7 px-2.5 py-0.5 rounded-md text-xs font-medium" aria-label="Select extra small option">
+          <SelectTrigger className="w-72 !h-7 px-2.5 py-0.5 rounded-md text-xs" aria-label="Select extra small option">
             <SelectValue placeholder="Extra small select (h-7)" />
           </SelectTrigger>
           <SelectContent>
@@ -300,9 +300,9 @@ export const Sizes: Story = {
       </div>
 
       <div className="space-y-2">
-        <Label className="text-sm font-medium">Small Size</Label>
+        <Label className="text-sm font-medium mb-1">Small Size</Label>
         <Select>
-          <SelectTrigger className="w-72 h-8 rounded-md text-sm font-medium" size="sm" aria-label="Select small option">
+          <SelectTrigger className="w-72 h-8 rounded-md text-sm" size="sm" aria-label="Select small option">
             <SelectValue placeholder="Small select (h-8)" />
           </SelectTrigger>
           <SelectContent>
@@ -317,9 +317,9 @@ export const Sizes: Story = {
       </div>
 
       <div className="space-y-2">
-        <Label className="text-sm font-medium">Default Size</Label>
+        <Label className="text-sm font-medium mb-1">Default Size</Label>
         <Select>
-          <SelectTrigger className="w-72 h-9 rounded-md text-sm font-medium" size="default" aria-label="Select default option">
+          <SelectTrigger className="w-72 h-9 rounded-md text-sm" size="default" aria-label="Select default option">
             <SelectValue placeholder="Default select (h-9)" />
           </SelectTrigger>
           <SelectContent>
@@ -334,9 +334,9 @@ export const Sizes: Story = {
       </div>
 
       <div className="space-y-2">
-        <Label className="text-sm font-medium">Large Size</Label>
+        <Label className="text-sm font-medium mb-1">Large Size</Label>
         <Select>
-          <SelectTrigger className="w-72 !h-10 rounded-md text-sm font-medium" size="default" aria-label="Select large option">
+          <SelectTrigger className="w-72 !h-10 rounded-md text-sm px-3.5" size="default" aria-label="Select large option">
             <SelectValue placeholder="Large select (h-10)" />
           </SelectTrigger>
           <SelectContent>
