@@ -156,7 +156,7 @@ const TourContent: React.FC<TourContentProps> = ({
         </div>
         {
           step?.illustration &&
-          <div className="px-8 pb-8 pt-2">
+          <div className="px-8 pb-8 pt-3">
             {step.illustration}
           </div>
         }
@@ -680,7 +680,7 @@ export const SimpleTour = React.forwardRef<HTMLDivElement, SimpleTourProps>(
           >
             {
               isProgressBar &&
-              <Progress className={cn('h-1',progressClassName)} value={((currentSlide + 1) / steps.length) * 100} />
+              <Progress  className={cn('h-1',progressClassName)} value={((currentSlide + 1) / steps.length) * 100} />
             }
             <CardContent className="p-0">
               {/* Illustration Area */}
