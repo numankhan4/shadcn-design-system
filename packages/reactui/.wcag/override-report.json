@@ -1,9 +1,9 @@
 {
-  "timestamp": "2025-12-18T10:25:51.381Z",
+  "timestamp": "2025-12-29T09:27:41.664Z",
   "summary": {
-    "totalComponents": 8,
-    "totalChanges": 1,
-    "successfulComponents": 1,
+    "totalComponents": 9,
+    "totalChanges": 3,
+    "successfulComponents": 2,
     "skippedComponents": 7
   },
   "details": [
@@ -20,7 +20,7 @@
       "component": "button",
       "variant": "variant/ghost",
       "method": "FULL",
-      "original": "hover:bg-accent text-foreground hover:text-accent-foreground",
+      "original": "hover:bg-accent hover:text-accent-foreground dark:hover:bg-a",
       "updated": "hover:bg-accent text-foreground hover:text-accent-foreground",
       "fullReplacements": 1,
       "status": "✅ Applied"
@@ -53,11 +53,7 @@
     {
       "component": "dropdown-menu",
       "location": "DropdownMenuSubTrigger",
-      "method": "DIRECT_CLASS",
-      "find": "data-[state=open]:bg-accent",
-      "replace": "data-[state=open]:bg-accent-alt",
-      "reason": "WCAG AAA compliant open background color",
-      "status": "✅ Applied"
+      "status": "⚠️ No matching classes found"
     },
     {
       "component": "dropdown-menu",
@@ -88,6 +84,21 @@
       "component": "context-menu",
       "location": "ContextMenuRadioItem",
       "status": "⚠️ No matching classes found"
+    },
+    {
+      "component": "badge",
+      "variant": "variant/secondary",
+      "method": "PARTIAL",
+      "original": "border-transparent bg-secondary text-secondary-foreground [a",
+      "updated": "border-transparent bg-secondary-30 text-secondary-foreground",
+      "partialReplacements": [
+        {
+          "find": "bg-secondary",
+          "replace": "bg-secondary-30",
+          "reason": "WCAG AAA compliant link color"
+        }
+      ],
+      "status": "✅ Applied"
     }
   ]
 }
