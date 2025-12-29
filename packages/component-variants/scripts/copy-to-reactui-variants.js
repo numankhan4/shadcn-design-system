@@ -11,7 +11,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const sourceDir = path.join(__dirname, '../components');
-const destDir = path.join(__dirname, '../../reactui/src/components/variants');
+const destDir = path.join(__dirname, '../../../apps/storybook/components/variants');
 
 // Create readline interface for user input
 const rl = readline.createInterface({
