@@ -164,7 +164,7 @@ const TourContent: React.FC<TourContentProps> = ({
         </div>
         {
           step?.illustration &&
-          <div className="px-8 pb-8 pt-2">
+          <div className="px-8 pb-8 pt-3">
             {step.illustration}
           </div>
         }
