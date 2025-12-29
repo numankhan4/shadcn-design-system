@@ -358,12 +358,12 @@ export const ShapesAndSizes: Story = {
                     </p>
                     <div className="flex flex-wrap items-center gap-3">
                         {/* Small (sm) - 49x20 */}
-                        <Badge className="h-5 px-2 text-xs rounded-full">
+                        <Badge className="h-5 px-1.5 text-xs rounded-full">
                             Badge
                         </Badge>
 
                         {/* Medium (md) - 53x22 - Default */}
-                        <Badge className="h-[22px] px-2.5 text-xs rounded-full">
+                        <Badge className="h-[22px] px-2 text-xs rounded-full">
                             Badge
                         </Badge>
 
