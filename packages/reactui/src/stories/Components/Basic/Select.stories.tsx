@@ -283,9 +283,9 @@ export const Sizes: Story = {
   render: () => (
     <div className="space-y-6">
       <div className="space-y-2">
-        <Label className="text-xs font-medium">Extra Small Size</Label>
+        <Label className="text-xs font-medium mb-1">Extra Small Size</Label>
         <Select>
-          <SelectTrigger className="w-72 !h-7 px-2.5 py-0.5 rounded-md text-xs font-medium">
+          <SelectTrigger className="w-72 !h-7 px-2.5 py-0.5 rounded-md text-xs">
             <SelectValue placeholder="Extra small select (h-7)" />
           </SelectTrigger>
           <SelectContent>
@@ -300,9 +300,9 @@ export const Sizes: Story = {
       </div>
 
       <div className="space-y-2">
-        <Label className="text-sm font-medium">Small Size</Label>
+        <Label className="text-sm font-medium mb-1">Small Size</Label>
         <Select>
-          <SelectTrigger className="w-72 h-8 rounded-md text-sm font-medium" size="sm">
+          <SelectTrigger className="w-72 h-8 rounded-md text-sm" size="sm">
             <SelectValue placeholder="Small select (h-8)" />
           </SelectTrigger>
           <SelectContent>
@@ -317,9 +317,9 @@ export const Sizes: Story = {
       </div>
 
       <div className="space-y-2">
-        <Label className="text-sm font-medium">Default Size</Label>
+        <Label className="text-sm font-medium mb-1">Default Size</Label>
         <Select>
-          <SelectTrigger className="w-72 h-9 rounded-md text-sm font-medium" size="default">
+          <SelectTrigger className="w-72 h-9 rounded-md text-sm" size="default">
             <SelectValue placeholder="Default select (h-9)" />
           </SelectTrigger>
           <SelectContent>
@@ -334,9 +334,9 @@ export const Sizes: Story = {
       </div>
 
       <div className="space-y-2">
-        <Label className="text-sm font-medium">Large Size</Label>
+        <Label className="text-sm font-medium mb-1">Large Size</Label>
         <Select>
-          <SelectTrigger className="w-72 !h-10 rounded-md text-sm font-medium" size="default">
+          <SelectTrigger className="w-72 !h-10 rounded-md text-sm px-3.5" size="default">
             <SelectValue placeholder="Large select (h-10)" />
           </SelectTrigger>
           <SelectContent>
