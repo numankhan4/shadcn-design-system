@@ -222,8 +222,8 @@
         "_actualClasses": "bg-secondary",
         "overrides": [
           {
-            "find": "bg-secondary",
-            "replace": "bg-secondary-30",
+            "find": "bg-secondary-30",
+            "replace": "bg-opacity-secondary-30",
             "reason": "WCAG AAA compliant link color"
           }
         ]
