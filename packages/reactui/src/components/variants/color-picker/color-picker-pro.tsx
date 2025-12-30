@@ -313,7 +313,7 @@ const ColorArea = React.forwardRef<HTMLDivElement, ColorAreaProps>(
           className="absolute w-4 h-4 -ml-2 -mt-2 border-2 border-white rounded-full shadow-lg pointer-events-none"
           style={pointerPosition}
         >
-          <div className="absolute inset-0.5 rounded-full border" />
+          <div className="absolute inset-0.5 rounded-full border border-black/20" />
         </div>
       </div>
     );
@@ -406,7 +406,7 @@ const ColorAreaforsmall = React.forwardRef<HTMLDivElement, ColorAreaProps>(
           }}
         />
         <div
-          className="absolute w-7 h-7 -ml-3.5 -mt-2 border-2 border-white rounded-full shadow-lg pointer-events-none"
+          className="absolute w-4 h-4 -ml-2 -mt-2 border-2 border-white rounded-full shadow-lg pointer-events-none"
           style={pointerPosition}
         >
           <div className="absolute inset-0.5 rounded-full border border-black/20" />
@@ -706,11 +706,8 @@ const ColorSliderWithoutText = React.forwardRef<HTMLDivElement, ColorSliderProps
           tabIndex={0}
         >
           <div
-            className="absolute top-1/2 -translate-y-1/2 w-7 h-7 -ml-2 rounded-full border-2 border-primary-foreground transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring pointer-events-none"
-            style={{ 
-              left: `${getPointerPosition()}%`,
-              backgroundColor: type === 'hue' ? `hsl(${value}, 100%, 50%)` : undefined
-            }}
+            className="absolute top-1/2 -translate-y-1/2 w-5 h-5 -ml-2 rounded-full border border-primary/50 bg-background transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring pointer-events-none"
+            style={{ left: `${getPointerPosition()}%` }}
           />
         </div>
       </div>
@@ -806,7 +803,7 @@ export const ColorPickerForSmall = React.forwardRef<HTMLDivElement, ColorPickerP
           globalThis.window !== undefined &&
             (document.body.classList.contains('dark') ||
               globalThis.window.matchMedia('(prefers-color-scheme: dark)').matches)
-            ? 'border-[var(--border)]'
+            ? 'border-[var(--colors-neutral-100)]'
             : ''
         )}
         aria-label={ariaLabel || "Color picker"}
@@ -837,6 +834,7 @@ export const ColorPickerForSmall = React.forwardRef<HTMLDivElement, ColorPickerP
           saturation={hsv.s}
           value={hsv.v}
           onChange={(s, v) => updateColorFromHSV({ h: hsv.h, s, v })}
+          aria-label="Saturation and value"
         />
 
         {/* Hue Slider */}
@@ -844,13 +842,14 @@ export const ColorPickerForSmall = React.forwardRef<HTMLDivElement, ColorPickerP
           type="hue"
           value={hsv.h}
           onChange={(h) => updateColorFromHSV({ ...hsv, h })}
+          aria-label="Current color value"
         />
           <div className="flex-1 mt-2">
             <Input
               value={outputStrings[format]}
               readOnly
               className="font-mono text-sm border   bg-background"
-              onClick={(e) => e.currentTarget.select()}
+              onClick={(e) => e.currentTarget.select()} 
             />
           </div>
 
@@ -861,6 +860,7 @@ export const ColorPickerForSmall = React.forwardRef<HTMLDivElement, ColorPickerP
             value={alpha}
             onChange={setAlpha}
             color={rgb}
+            aria-label="Alpha slider"
           />
         )}
 
