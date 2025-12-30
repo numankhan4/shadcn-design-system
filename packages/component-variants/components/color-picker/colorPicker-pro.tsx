@@ -257,10 +257,12 @@ export const ColorPicker = ({
   );
 };
 
-export type ColorPickerSelectionProps = HTMLAttributes<HTMLDivElement>;
+export type ColorPickerSelectionProps = Omit<HTMLAttributes<HTMLDivElement>, 'aria-label'> & {
+  'aria-label'?: string;
+};
 
 export const ColorPickerSelection = memo(
-  ({ className, ...props }: ColorPickerSelectionProps) => {
+  ({ className, 'aria-label': ariaLabel = 'Color selection', ...props }: ColorPickerSelectionProps) => {
     const containerRef = useRef<HTMLDivElement>(null);
     const [isDragging, setIsDragging] = useState(false);
     const { hue, saturation, lightness, setSaturation, setLightness } = useColorPicker();
@@ -301,22 +303,19 @@ export const ColorPickerSelection = memo(
       const rgb = hsvToRgb({ h: hue, s: 100, v: 100 });
       return rgbToHex(rgb);
     }, [hue]);
-    // Detect dark mode using a CSS class on body or via window.matchMedia
+    // Dark mode detection
     const isDark = typeof globalThis !== 'undefined' &&
       (document.body.classList.contains('dark') ||
         globalThis.matchMedia('(prefers-color-scheme: dark)').matches);
     // Vibrant gradient for dark mode (matches reference)
     const darkBg = `linear-gradient(to top, rgba(40,40,60,0.8), transparent), linear-gradient(to right, #fff, ${backgroundColor})`;
     const lightBg = `linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, ${backgroundColor})`;
-    // Add a subtle box shadow for depth in dark mode
-    const extraStyle = isDark ? {
-      boxShadow: '0 2px 16px 0 rgba(0,0,0,0.6), 0 0 0 1px #222',
-      border: '1px solid #333',
-    } : {};
     return (
       <div
         ref={containerRef}
-        className={cn('relative cursor-crosshair rounded', className)}
+        role="button"
+        tabIndex={0}
+        className={cn('relative cursor-crosshair rounded h-[240px]', className)}
         onPointerDown={e => {
           e.preventDefault();
           setIsDragging(true);
@@ -324,17 +323,50 @@ export const ColorPickerSelection = memo(
         }}
         style={{
           background: isDark ? darkBg : lightBg,
-          height: '240px',
-          ...extraStyle
         }}
-        {...props}
+        aria-label={ariaLabel}
+        onKeyDown={(e) => {
+          // Add keyboard navigation
+          const step = e.shiftKey ? 10 : 1;
+          const rect = containerRef.current?.getBoundingClientRect();
+          if (!rect) return;
+          
+          let newX = position.x;
+          let newY = position.y;
+          
+          switch (e.key) {
+            case 'ArrowLeft':
+              e.preventDefault();
+              newX = Math.max(0, position.x - step / 100);
+              break;
+            case 'ArrowRight':
+              e.preventDefault();
+              newX = Math.min(1, position.x + step / 100);
+              break;
+            case 'ArrowUp':
+              e.preventDefault();
+              newY = Math.max(0, position.y - step / 100);
+              break;
+            case 'ArrowDown':
+              e.preventDefault();
+              newY = Math.min(1, position.y + step / 100);
+              break;
+            default:
+              return;
+          }
+          
+          const newS = newX * 100;
+          const newV = 100 - newY * 100;
+          const hsl = hsvToHsl({ h: hue, s: newS, v: newV });
+          setSaturation(hsl.s);
+          setLightness(hsl.l);
+        }}
       >
         <div
           className={cn("pointer-events-none absolute h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white")}
           style={{
             left: `${position.x * 100}%`,
             top: `${position.y * 100}%`,
-            boxShadow: isDark ? "0 0 0 2px #222, 0 0 0 4px #fff2" : "0 0 0 1px rgba(0,0,0,0.5)"
           }}
         />
       </div>
@@ -348,6 +380,7 @@ export type ColorPickerHueProps = ComponentProps<typeof Slider.Root>;
 
 export const ColorPickerHue = ({
   className,
+  'aria-label': ariaLabel = 'Hue',
   ...props
 }: ColorPickerHueProps) => {
   const { hue, setHue } = useColorPicker();
@@ -369,7 +402,10 @@ export const ColorPickerHue = ({
       >
         <Slider.Range className="absolute h-full" />
       </Slider.Track>
-      <Slider.Thumb className="block h-4 w-4 rounded-full border border-primary/50 bg-background shadow transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50" />
+      <Slider.Thumb 
+        className="block h-4 w-4 rounded-full border border-primary-foreground bg-white shadow transition-colors focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50" 
+        aria-label={ariaLabel}
+      />
     </Slider.Root>
   );
 };
@@ -378,6 +414,7 @@ export type ColorPickerAlphaProps = ComponentProps<typeof Slider.Root>;
 
 export const ColorPickerAlpha = ({
   className,
+  'aria-label': ariaLabel = 'Alpha transparency',
   ...props
 }: ColorPickerAlphaProps) => {
   const { alpha, setAlpha } = useColorPicker();
@@ -399,7 +436,10 @@ export const ColorPickerAlpha = ({
       >
         <Slider.Range className="absolute h-full rounded-full bg-transparent" />
       </Slider.Track>
-      <Slider.Thumb className="block h-4 w-4 rounded-full border border-primary/50 bg-background shadow transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50" />
+      <Slider.Thumb 
+        className="block h-4 w-4 rounded-full border border-primary-foreground bg-white shadow transition-colors focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50" 
+        aria-label={ariaLabel}
+      />
     </Slider.Root>
   );
 };
@@ -408,6 +448,7 @@ export type ColorPickerEyeDropperProps = ComponentProps<typeof Button>;
 
 export const ColorPickerEyeDropper = ({
   className,
+  'aria-label': ariaLabel = 'Pick color from screen',
   ...props
 }: ColorPickerEyeDropperProps) => {
   const { setHue, setSaturation, setLightness, setAlpha } = useColorPicker();
@@ -431,11 +472,12 @@ export const ColorPickerEyeDropper = ({
 
   return (
     <Button
-      className={cn('shrink-0 text-muted-foreground', className)}
+      className={cn('shrink-0 text-foreground', className)}
       onClick={handleEyeDropper}
       size="icon"
       variant="outline"
       type="button"
+      aria-label={ariaLabel}
       {...props}
     >
       <PipetteIcon size={16} />
@@ -450,18 +492,24 @@ const formats = ['hex', 'rgb', 'css', 'hsl'];
 
 export const ColorPickerOutput = ({
   className,
+  'aria-label': ariaLabel = 'Color format',
   ...props
 }: ColorPickerOutputProps) => {
   const { mode, setMode } = useColorPicker();
+  const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <Select onValueChange={setMode} value={mode}>
-      <SelectTrigger className="h-8 w-20 shrink-0 text-xs" {...props}>
+    <Select onValueChange={setMode} value={mode} open={isOpen} onOpenChange={setIsOpen}>
+      <SelectTrigger 
+        className={cn('!h-7 w-18 shrink-0 !text-xs transition-colors !border-input !px-[10px] !py-[6px] [&>svg]:opacity-100!', isOpen ? 'text-foreground' : 'text-muted-foreground', '[&>svg]:text-muted-foreground')} 
+        aria-label={ariaLabel}
+        {...props}
+      >
         <SelectValue placeholder="Mode" />
       </SelectTrigger>
       <SelectContent>
         {formats.map((format) => (
-          <SelectItem className="text-xs" key={format} value={format}>
+          <SelectItem className="!text-xs" key={format} value={format}>
             {format.toUpperCase()}
           </SelectItem>
         ))}
@@ -472,20 +520,21 @@ export const ColorPickerOutput = ({
 
 type PercentageInputProps = ComponentProps<typeof Input>;
 
-const PercentageInput = ({ className, ...props }: PercentageInputProps) => {
+const PercentageInput = ({ className, 'aria-label': ariaLabel = 'Alpha percentage', ...props }: PercentageInputProps) => {
   return (
     <div className="relative">
       <Input
         readOnly
         type="text"
+        aria-label={ariaLabel}
         {...props}
         className={cn(
-          'h-8 w-14 rounded-l-none px-2 text-xs shadow-none',
+          'h-7 w-14 rounded-l-none px-2 !text-xs !text-muted-foreground shadow-none',
           'no-focus', // <-- this disables all focus outlines
           className
         )}
       />
-      <span className="-translate-y-1/2 absolute top-1/2 right-2 text-muted-foreground text-xs">
+      <span className="-translate-y-1/2 absolute top-1/2 right-2 text-muted-foreground !text-xs">
         %
       </span>
     </div>
@@ -509,16 +558,17 @@ export const ColorPickerFormat = ({
     return (
       <div
         className={cn(
-          '-space-x-px relative flex w-full items-center rounded-md shadow-sm',
+          '-space-x-px relative flex w-full items-center rounded-md',
           className
         )}
         {...props}
       >
         <Input
-          className="h-8 rounded-r-none   px-2 text-xs shadow-none"
+          className="h-7 rounded-r-none px-2 !text-xs text-muted-foreground shadow-none border-input border-r-0"
           readOnly
           type="text"
           value={hex}
+          aria-label="Hex color value"
         />
         <PercentageInput value={alpha} />
       </div>
@@ -541,17 +591,20 @@ export const ColorPickerFormat = ({
       >
         {rgb.map((value, index) => {
           const labels = ['r', 'g', 'b'];
+          const ariaLabels = ['Red value', 'Green value', 'Blue value'];
           return (
             <Input
               className={cn(
-                'h-8 rounded-r-none   px-2 text-xs shadow-none',
+                'h-7 rounded-r-none px-2 !text-xs !text-muted-foreground shadow-none border-input',
                 index && 'rounded-l-none',
+                index < rgb.length - 1 && 'border-r-0',
                 className
               )}
               key={labels[index]}
               readOnly
               type="text"
               value={value}
+              aria-label={ariaLabels[index]}
             />
           );
         })}
@@ -569,11 +622,12 @@ export const ColorPickerFormat = ({
     return (
       <div className={cn('w-full rounded-md shadow-sm', className)} {...props}>
         <Input
-          className="h-8 w-full   px-2 text-xs shadow-none"
+          className="h-7 w-full px-2 !text-xs !text-muted-foreground shadow-none border-input"
           readOnly
           type="text"
           value={`rgba(${rgb.join(', ')}, ${alpha}%)`}
           {...props}
+          aria-label="CSS color value"
         />
       </div>
     );
@@ -595,17 +649,20 @@ export const ColorPickerFormat = ({
       >
         {hsl.map((value, index) => {
           const labels = ['h', 's', 'l'];
+          const ariaLabels = ['Hue value', 'Saturation value', 'Lightness value'];
           return (
             <Input
               className={cn(
-                'h-8 rounded-r-none   px-2 text-xs shadow-none',
+                'h-7 rounded-r-none px-2 !text-xs !text-muted-foreground shadow-none border-input',
                 index && 'rounded-l-none',
+                index < hsl.length - 1 && 'border-r-0',
                 className
               )}
               key={labels[index]}
               readOnly
               type="text"
               value={value}
+              aria-label={ariaLabels[index]}
             />
           );
         })}

@@ -381,6 +381,9 @@ export const TourPro = React.forwardRef<HTMLDivElement, TourProProps>((
       <Popover open={popoverOpen} onOpenChange={setPopoverOpen}>
         <PopoverTrigger asChild>
           <div
+            role="button"
+            tabIndex={-1}
+            aria-hidden="true"
             style={{
               position: 'fixed',
               left: highlightRect?.left || 0,
@@ -680,7 +683,7 @@ export const SimpleTour = React.forwardRef<HTMLDivElement, SimpleTourProps>(
           >
             {
               isProgressBar &&
-              <Progress  className={cn('h-1',progressClassName)} value={((currentSlide + 1) / steps.length) * 100} />
+              <Progress className={cn('h-1',progressClassName)} value={((currentSlide + 1) / steps.length) * 100} />
             }
             <CardContent className="p-0">
               {/* Illustration Area */}

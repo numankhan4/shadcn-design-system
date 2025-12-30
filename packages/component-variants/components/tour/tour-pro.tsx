@@ -389,6 +389,9 @@ export const TourPro = React.forwardRef<HTMLDivElement, TourProProps>((
       <Popover open={popoverOpen} onOpenChange={setPopoverOpen}>
         <PopoverTrigger asChild>
           <div
+            role="button"
+            tabIndex={-1}
+            aria-hidden="true"
             style={{
               position: 'fixed',
               left: highlightRect?.left || 0,
