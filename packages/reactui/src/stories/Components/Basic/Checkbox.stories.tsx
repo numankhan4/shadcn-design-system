@@ -245,21 +245,21 @@ export const Playground: Story = {
 };
 
 // Default checkbox
-export const Default: Story = {
-  render: () => (
-    <div className="flex items-center space-x-2">
-      <Checkbox id="terms" />
-      <Label htmlFor="terms">Accept terms and conditions</Label>
-    </div>
-  ),
-  parameters: {
-    docs: {
-      description: {
-        story: 'The default checkbox with a label.'
+  export const Default: Story = {
+    render: () => (
+      <div className="flex items-center space-x-2">
+        <Checkbox id="terms" />
+        <Label htmlFor="terms">Accept terms and conditions</Label>
+      </div>
+    ),
+    parameters: {
+      docs: {
+        description: {
+          story: 'The default checkbox with a label.'
+        }
       }
     }
-  }
-};
+  };
 
 // With text
 export const WithText: Story = {
@@ -599,11 +599,12 @@ export const WithCards: Story = {
             >
               <CardHeader>
                 <div className="flex items-center justify-between">
-                  <CardTitle className="text-lg">{plan.name}</CardTitle>
+                  <CardTitle className="text-lg" id={`plan-label-${plan.id}`}>{plan.name}</CardTitle>
                   <Checkbox 
                     checked={selectedPlans.includes(plan.id)}
                     onCheckedChange={(checked) => handlePlanToggle(plan.id, checked)}
                     onClick={(e) => e.stopPropagation()}
+                    aria-labelledby={`plan-label-${plan.id}`}
                   />
                 </div>
                 <CardDescription className="text-2xl font-bold">

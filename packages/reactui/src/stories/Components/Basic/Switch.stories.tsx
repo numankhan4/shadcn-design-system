@@ -992,6 +992,7 @@ export const WithIconLabels: Story = {
           id="theme-toggle"
           checked={darkMode}
           onCheckedChange={setDarkMode}
+          aria-label={`Switch to ${darkMode ? 'light' : 'dark'} mode`}
         />
         <span className="text-sm font-medium">🌙 Dark</span>
       </div>
@@ -1018,6 +1019,7 @@ export default function SwitchWithIconLabelsDemo() {
         id="theme-toggle"
         checked={darkMode}
         onCheckedChange={setDarkMode}
+        aria-label={\`Switch to \${darkMode ? 'light' : 'dark'} mode\`}
       />
       <span className="text-sm font-medium">🌙 Dark</span>
     </div>
@@ -1677,7 +1679,7 @@ export const DualToggleLabel: Story = {
       <div className="group inline-flex items-center gap-2" data-state={checked ? "checked" : "unchecked"}>
         <span
           id={`${id}-yes`}
-          className="group-data-[state=checked]:text-muted-foreground/70 cursor-pointer text-right text-sm font-medium"
+          className="group-data-[state=checked]:text-muted-foreground cursor-pointer text-right text-sm font-medium"
           aria-controls={id}
           onClick={() => setChecked(false)}
         >
@@ -1686,7 +1688,7 @@ export const DualToggleLabel: Story = {
         <Switch id={id} checked={checked} onCheckedChange={toggleSwitch} aria-labelledby={`${id}-yes ${id}-no`} />
         <span
           id={`${id}-no`}
-          className="group-data-[state=unchecked]:text-muted-foreground/70 cursor-pointer text-left text-sm font-medium"
+          className="group-data-[state=unchecked]:text-muted-foreground cursor-pointer text-left text-sm font-medium"
           aria-controls={id}
           onClick={() => setChecked(true)}
         >
@@ -1717,7 +1719,7 @@ export default function SwitchDualToggleLabelDemo() {
     <div className="group inline-flex items-center gap-2" data-state={checked ? "checked" : "unchecked"}>
       <span
         id={\`\${id}-yes\`}
-        className="group-data-[state=checked]:text-muted-foreground/70 cursor-pointer text-right text-sm font-medium"
+        className="group-data-[state=checked]:text-muted-foreground cursor-pointer text-right text-sm font-medium"
         aria-controls={id}
         onClick={() => setChecked(false)}
       >
@@ -1726,7 +1728,7 @@ export default function SwitchDualToggleLabelDemo() {
       <Switch id={id} checked={checked} onCheckedChange={toggleSwitch} aria-labelledby={\`\${id}-yes \${id}-no\`} />
       <span
         id={\`\${id}-no\`}
-        className="group-data-[state=unchecked]:text-muted-foreground/70 cursor-pointer text-left text-sm font-medium"
+        className="group-data-[state=unchecked]:text-muted-foreground cursor-pointer text-left text-sm font-medium"
         aria-controls={id}
         onClick={() => setChecked(true)}
       >
