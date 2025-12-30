@@ -181,9 +181,9 @@ const logoSizeClasses = {
 
 const statusColors: Record<PaymentCardProStatus, string> = {
   success: "bg-success text-white",
-  warning: "bg-amber-500 text-white",
-  error: "bg-red-500 text-white",
-  info: "bg-blue-500 text-white",
+  warning: "bg-warning text-white",
+  error: "bg-destructive text-white",
+  info: "bg-primary-alt text-white",
   default: "bg-gray-400 text-white",
 }
 

@@ -120,6 +120,7 @@ export default function DefaultColorPicker() {
         showEyeDropper={false}
         defaultValue="#522424"
         className="w-full rounded-md border bg-card p-4 [box-shadow:var(--shadow-default-md)]"
+        aria-label="Color picker"
       >
         <ProColorPickerSelection className="aspect-square w-full overflow-hidden rounded-md" />
         <div className="flex items-center gap-4">
@@ -172,6 +173,7 @@ export default function SmallColorPicker() {
         showFormatSwitch={false}
         showEyeDropper={false}
         className="rounded-lg border bg-card p-4 [box-shadow:var(--shadow-default-md)]"
+        aria-label="Small color picker"
       />
     );
   },

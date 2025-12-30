@@ -834,6 +834,7 @@ export const ColorPickerForSmall = React.forwardRef<HTMLDivElement, ColorPickerP
           saturation={hsv.s}
           value={hsv.v}
           onChange={(s, v) => updateColorFromHSV({ h: hsv.h, s, v })}
+          aria-label="Saturation and value"
         />
 
         {/* Hue Slider */}
@@ -841,13 +842,14 @@ export const ColorPickerForSmall = React.forwardRef<HTMLDivElement, ColorPickerP
           type="hue"
           value={hsv.h}
           onChange={(h) => updateColorFromHSV({ ...hsv, h })}
+          aria-label="Current color value"
         />
           <div className="flex-1 mt-2">
             <Input
               value={outputStrings[format]}
               readOnly
               className="font-mono text-sm border   bg-background"
-              onClick={(e) => e.currentTarget.select()}
+              onClick={(e) => e.currentTarget.select()} 
             />
           </div>
 
@@ -858,6 +860,7 @@ export const ColorPickerForSmall = React.forwardRef<HTMLDivElement, ColorPickerP
             value={alpha}
             onChange={setAlpha}
             color={rgb}
+            aria-label="Alpha slider"
           />
         )}
 
