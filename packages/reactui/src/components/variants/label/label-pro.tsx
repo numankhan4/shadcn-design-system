@@ -1,6 +1,6 @@
 import * as React from 'react';
-import {Label} from '../../ui/label';
-import {FieldLabel} from "../../ui/field";
+import { Label } from '../../ui/label';
+import { FieldLabel } from '../../ui/field';
 
 
 /* -------------------------------------------------------
@@ -24,7 +24,7 @@ const sizeVariants = {
  * Required Indicator Color Variants
  * ----------------------------------------------------- */
 const requiredColorVariants = {
-    destructive: 'text-destructive',
+    destructive: 'text-destructive-alt',
     primary: 'text-primary',
     muted: 'text-muted-foreground',
     accent: 'text-accent-foreground',
@@ -78,13 +78,13 @@ export const LabelPro = React.forwardRef<
     const hasError = Boolean(error);
 
     const requiredIndicator = required && (
-        <div
+        <span
             className={cn(
                 'flex items-center gap-0.5 select-none',
                 'relative left-px -top-1',
                 requiredColorVariants[requiredColor]
             )}
-            aria-label="required"
+            aria-hidden="true"
         >
             {Array.from({length: Math.max(1, requiredCount)}).map((_, i) => (
                 <svg
@@ -99,7 +99,7 @@ export const LabelPro = React.forwardRef<
                     <circle cx="2" cy="2" r="2" fill="currentColor"/>
                 </svg>
             ))}
-        </div>
+        </span>
     );
 
     return (
@@ -109,7 +109,7 @@ export const LabelPro = React.forwardRef<
                 className={cn(
                     'flex items-center gap-0.5',
                     sizeVariants[size],
-                    hasError && 'text-destructive',
+                    hasError && 'text-destructive-alt',
                     className
                 )}
                 aria-invalid={hasError}
@@ -126,7 +126,7 @@ export const LabelPro = React.forwardRef<
                     id="label-pro-error"
                     role="alert"
                     aria-live="polite"
-                    className="text-xs text-destructive"
+                    className="text-xs text-destructive-alt"
                 >
                     {error}
                 </p>

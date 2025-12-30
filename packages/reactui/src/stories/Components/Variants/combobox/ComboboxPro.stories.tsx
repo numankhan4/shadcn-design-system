@@ -150,7 +150,7 @@ const styledOptions: ComboboxProOption[] = [
     value: 'success', 
     label: 'Success State', 
     icon: Phone,
-    style: { badgeColor: '#10b981', iconColor: '#fff' }
+    style: { badgeColor: 'var(--success-alt)', iconColor: '#fff' }
   },
   { 
     value: 'warning', 
