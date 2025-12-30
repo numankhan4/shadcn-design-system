@@ -164,7 +164,7 @@ export const Playground: Story = {
             disabled={args.disabled}
             defaultValue={args.defaultValue}
           >
-            <SelectTrigger ref={triggerRef} id="playground-select" className="w-full" size={args.size}>
+            <SelectTrigger ref={triggerRef} id="playground-select" className="w-full" size={args.size} aria-label="default">
               <SelectValue placeholder={args.placeholder} />
             </SelectTrigger>
             <SelectContent position={args.position} align={args.align}>
@@ -181,7 +181,7 @@ export const Playground: Story = {
           <div className="text-xs text-muted-foreground">
             Selected Value: <span className="font-mono font-semibold text-foreground">{value}</span>
           </div>
-        )}
+        )} 
       </div>
     );
   },
@@ -190,7 +190,7 @@ export const Playground: Story = {
 export const Default: Story = {
   render: () => (
     <Select>
-      <SelectTrigger className="w-full max-w-xs">
+      <SelectTrigger className="w-full max-w-xs" aria-label="Select a fruit">
         <SelectValue placeholder="Select a fruit" />
       </SelectTrigger>
       <SelectContent>
@@ -217,7 +217,7 @@ export const States: Story = {
       <div className="space-y-2">
         <Label className="text-sm">Normal</Label>
         <Select>
-          <SelectTrigger className="w-full max-w-xs">
+          <SelectTrigger className="w-full max-w-xs" aria-label="Select normal option">
             <SelectValue placeholder="Normal state" />
           </SelectTrigger>
           <SelectContent>
@@ -231,7 +231,7 @@ export const States: Story = {
       <div className="space-y-2">
         <Label className="text-sm">Disabled</Label>
         <Select disabled>
-          <SelectTrigger className="w-full max-w-xs">
+          <SelectTrigger className="w-full max-w-xs" aria-label="Select disabled option">
             <SelectValue placeholder="Disabled state" />
           </SelectTrigger>
           <SelectContent>
@@ -244,7 +244,7 @@ export const States: Story = {
       <div className="space-y-2">
         <Label className="text-sm">With Default Value</Label>
         <Select defaultValue="pre-selected">
-          <SelectTrigger className="w-full max-w-xs">
+          <SelectTrigger className="w-full max-w-xs" aria-label="Select with default value">
             <SelectValue placeholder="Select..." />
           </SelectTrigger>
           <SelectContent>
@@ -258,7 +258,7 @@ export const States: Story = {
       <div className="space-y-2">
         <Label className="text-sm">With Disabled Items</Label>
         <Select>
-          <SelectTrigger className="w-full max-w-xs">
+          <SelectTrigger className="w-full max-w-xs" aria-label="Select with some disabled items">
             <SelectValue placeholder="Some disabled items" />
           </SelectTrigger>
           <SelectContent>
@@ -285,7 +285,7 @@ export const Sizes: Story = {
       <div className="space-y-2">
         <Label className="text-xs font-medium mb-1">Extra Small Size</Label>
         <Select>
-          <SelectTrigger className="w-72 !h-7 px-2.5 py-0.5 rounded-md text-xs">
+          <SelectTrigger className="w-72 !h-7 px-2.5 py-0.5 rounded-md text-xs" aria-label="Select extra small option">
             <SelectValue placeholder="Extra small select (h-7)" />
           </SelectTrigger>
           <SelectContent>
@@ -302,7 +302,7 @@ export const Sizes: Story = {
       <div className="space-y-2">
         <Label className="text-sm font-medium mb-1">Small Size</Label>
         <Select>
-          <SelectTrigger className="w-72 h-8 rounded-md text-sm" size="sm">
+          <SelectTrigger className="w-72 h-8 rounded-md text-sm" size="sm" aria-label="Select small option">
             <SelectValue placeholder="Small select (h-8)" />
           </SelectTrigger>
           <SelectContent>
@@ -319,7 +319,7 @@ export const Sizes: Story = {
       <div className="space-y-2">
         <Label className="text-sm font-medium mb-1">Default Size</Label>
         <Select>
-          <SelectTrigger className="w-72 h-9 rounded-md text-sm" size="default">
+          <SelectTrigger className="w-72 h-9 rounded-md text-sm" size="default" aria-label="Select default option">
             <SelectValue placeholder="Default select (h-9)" />
           </SelectTrigger>
           <SelectContent>
@@ -336,7 +336,7 @@ export const Sizes: Story = {
       <div className="space-y-2">
         <Label className="text-sm font-medium mb-1">Large Size</Label>
         <Select>
-          <SelectTrigger className="w-72 !h-10 rounded-md text-sm px-3.5" size="default">
+          <SelectTrigger className="w-72 !h-10 rounded-md text-sm px-3.5" size="default" aria-label="Select large option">
             <SelectValue placeholder="Large select (h-10)" />
           </SelectTrigger>
           <SelectContent>
@@ -363,7 +363,7 @@ export const Sizes: Story = {
 export const WithGroups: Story = {
   render: () => (
     <Select>
-      <SelectTrigger className="w-full max-w-xs">
+      <SelectTrigger className="w-full max-w-xs" aria-label="Select a timezone">
         <SelectValue placeholder="Select a timezone" />
       </SelectTrigger>
       <SelectContent>
@@ -403,7 +403,7 @@ export const WithGroups: Story = {
 export const Scrollable: Story = {
   render: () => (
     <Select>
-      <SelectTrigger className="w-full max-w-xs">
+      <SelectTrigger className="w-full max-w-xs" aria-label="Select a country">
         <SelectValue placeholder="Select a country" />
       </SelectTrigger>
       <SelectContent className="!max-h-[300px]">
@@ -445,7 +445,7 @@ export const WithLabels: Story = {
       <div className="space-y-2">
         <Label htmlFor="framework">Framework</Label>
         <Select>
-          <SelectTrigger id="framework">
+          <SelectTrigger id="framework" aria-label="Select a framework">
             <SelectValue placeholder="Select a framework" />
           </SelectTrigger>
           <SelectContent>
@@ -465,7 +465,7 @@ export const WithLabels: Story = {
           </span>
         </Label>
         <Select>
-          <SelectTrigger id="language">
+          <SelectTrigger id="language" aria-label="Select a language">
             <SelectValue placeholder="Select a language" />
           </SelectTrigger>
           <SelectContent>
@@ -513,7 +513,7 @@ export const InForms: Story = {
               </span>
             </Label>
             <Select value={formData.role} onValueChange={(value) => setFormData(prev => ({ ...prev, role: value }))}>
-              <SelectTrigger id="role" className="w-full">
+              <SelectTrigger id="role" className="w-full" aria-label="Select a role">
                 <SelectValue placeholder="Select a role" />
               </SelectTrigger>
               <SelectContent>
@@ -528,7 +528,7 @@ export const InForms: Story = {
           <div className="space-y-2">
             <Label htmlFor="department">Department</Label>
             <Select value={formData.department} onValueChange={(value) => setFormData(prev => ({ ...prev, department: value }))}>
-              <SelectTrigger id="department" className="w-full">
+              <SelectTrigger id="department" className="w-full" aria-label="Select department">
                 <SelectValue placeholder="Select department" />
               </SelectTrigger>
               <SelectContent>
@@ -552,7 +552,7 @@ export const InForms: Story = {
           <div className="space-y-2">
             <Label htmlFor="status">Status</Label>
             <Select value={formData.status} onValueChange={(value) => setFormData(prev => ({ ...prev, status: value }))}>
-              <SelectTrigger id="status" className="w-full">
+              <SelectTrigger id="status" className="w-full" aria-label="Select status">
                 <SelectValue placeholder="Select status" />
               </SelectTrigger>
               <SelectContent>
@@ -600,7 +600,7 @@ export const StatusSelector: Story = {
     return (
       <div className="w-80 space-y-4">
         <Select value={status} onValueChange={setStatus}>
-          <SelectTrigger>
+          <SelectTrigger aria-label="Select status">
             <SelectValue placeholder="Select status" />
           </SelectTrigger>
           <SelectContent>
@@ -647,7 +647,7 @@ export const Positioning: Story = {
       <div className="space-y-2">
         <Label className="text-sm">Popper Positioning (Default)</Label>
         <Select>
-          <SelectTrigger className="w-full max-w-xs">
+          <SelectTrigger className="w-full max-w-xs" aria-label="Select popper position">
             <SelectValue placeholder="Popper position" />
           </SelectTrigger>
           <SelectContent position="popper">
@@ -664,7 +664,7 @@ export const Positioning: Story = {
       <div className="space-y-2">
         <Label className="text-sm">Item Aligned Positioning</Label>
         <Select>
-          <SelectTrigger className="w-full max-w-xs">
+          <SelectTrigger className="w-full max-w-xs" aria-label="Select item aligned">
             <SelectValue placeholder="Item aligned" />
           </SelectTrigger>
           <SelectContent position="item-aligned">
@@ -681,7 +681,7 @@ export const Positioning: Story = {
       <div className="space-y-2">
         <Label className="text-sm">Align Start</Label>
         <Select>
-          <SelectTrigger className="w-full max-w-xs">
+          <SelectTrigger className="w-full max-w-xs" aria-label="Select align start">
             <SelectValue placeholder="Align start" />
           </SelectTrigger>
           <SelectContent align="start">
@@ -695,7 +695,7 @@ export const Positioning: Story = {
       <div className="space-y-2">
         <Label className="text-sm">Align End</Label>
         <Select>
-          <SelectTrigger className="w-full max-w-xs">
+          <SelectTrigger className="w-full max-w-xs" aria-label="Select align end">
             <SelectValue placeholder="Align end" />
           </SelectTrigger>
           <SelectContent align="end">
@@ -722,7 +722,7 @@ export const WithIcons: Story = {
       <div className="space-y-2">
         <Label>Payment Method</Label>
         <Select>
-          <SelectTrigger>
+          <SelectTrigger aria-label="Select payment method">
             <SelectValue placeholder="Select payment method" />
           </SelectTrigger>
           <SelectContent>
@@ -738,7 +738,7 @@ export const WithIcons: Story = {
       <div className="space-y-2">
         <Label>Priority Level</Label>
         <Select>
-          <SelectTrigger>
+          <SelectTrigger aria-label="Select priority">
             <SelectValue placeholder="Select priority" />
           </SelectTrigger>
           <SelectContent>
@@ -753,7 +753,7 @@ export const WithIcons: Story = {
       <div className="space-y-2">
         <Label>File Type</Label>
         <Select>
-          <SelectTrigger>
+          <SelectTrigger aria-label="Select file type">
             <SelectValue placeholder="Select file type" />
           </SelectTrigger>
           <SelectContent>
@@ -803,7 +803,7 @@ export const ComplexOptions: Story = {
         <div className="space-y-2">
           <Label>Subscription Plan</Label>
           <Select value={selected} onValueChange={setSelected}>
-            <SelectTrigger>
+            <SelectTrigger aria-label="Choose a subscription plan">
               <SelectValue placeholder="Choose a plan" />
             </SelectTrigger>
             <SelectContent>

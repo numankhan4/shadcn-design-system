@@ -951,7 +951,7 @@ export const CalendarFeatures: Story = {
                             <Label htmlFor="weekStart">Week starts on:</Label>
                             <Select value={weekStartsOn.toString()}
                                     onValueChange={(value) => setWeekStartsOn(parseInt(value) as 0 | 1 | 2 | 3 | 4 | 5 | 6)}>
-                                <SelectTrigger className="w-full">
+                                <SelectTrigger id="weekStart" className="w-full" aria-label="Select day week starts on">
                                     <SelectValue/>
                                 </SelectTrigger>
                                 <SelectContent>
@@ -970,7 +970,7 @@ export const CalendarFeatures: Story = {
                             <Label htmlFor="numberOfMonths">Number of months:</Label>
                             <Select value={numberOfMonths.toString()}
                                     onValueChange={(value) => setNumberOfMonths(parseInt(value))}>
-                                <SelectTrigger className="w-full">
+                                <SelectTrigger id="numberOfMonths" className="w-full" aria-label="Select number of months to display">
                                     <SelectValue/>
                                 </SelectTrigger>
                                 <SelectContent>

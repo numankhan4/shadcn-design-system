@@ -83,7 +83,7 @@ export const Default: Story = {
         <InputGroupAddon align="inline-end">
           <Tooltip>
             <TooltipTrigger asChild>
-              <InputGroupButton className="rounded-full" size="icon-xs">
+              <InputGroupButton className="rounded-full" size="icon-xs" aria-label="More information">
                 <InfoIcon className="h-4 w-4" strokeWidth={2} />
               </InputGroupButton>
             </TooltipTrigger>
@@ -98,6 +98,7 @@ export const Default: Story = {
             variant="outline"
             className="rounded-full"
             size="icon-xs"
+            aria-label="Add attachment"
           >
             <span>+</span>
           </InputGroupButton>
@@ -442,7 +443,7 @@ function ButtonExample() {
   return (
     <div className="grid w-full max-w-sm gap-6">
       <InputGroup>
-        <InputGroupInput placeholder="https://i2cinc.com/shadcn" readOnly />
+        <InputGroupInput placeholder="https://i2cinc.com/shadcn" readOnly aria-label="Shareable link" />
         <InputGroupAddon align="inline-end">
           <InputGroupButton
             aria-label="Copy"
@@ -461,7 +462,7 @@ function ButtonExample() {
         <Popover>
           <PopoverTrigger asChild>
             <InputGroupAddon>
-              <InputGroupButton variant="secondary" className="rounded-full" size="icon-xs">
+              <InputGroupButton variant="secondary" className="rounded-full" size="icon-xs" aria-label="Connection security information">
                 <InfoIcon/>
               </InputGroupButton>
             </InputGroupAddon>
@@ -477,12 +478,13 @@ function ButtonExample() {
         <InputGroupAddon className="text-muted-foreground pl-1.5">
           https://
         </InputGroupAddon>
-        <InputGroupInput id="input-secure-19" />
+        <InputGroupInput id="input-secure-19" aria-label="Website URL with security check" />
         <InputGroupAddon align="inline-end">
           <InputGroupButton
             onClick={() => setIsFavorite(!isFavorite)}
             size="icon-xs"
             className="rounded-full"
+            aria-label={isFavorite ? "Remove from favorites" : "Add to favorites"}
           >
             <StarIcon
               data-favorite={isFavorite}
@@ -493,7 +495,7 @@ function ButtonExample() {
         </InputGroupAddon>
       </InputGroup>
       <InputGroup>
-        <InputGroupInput placeholder="Type to search..." />
+        <InputGroupInput placeholder="Type to search..." aria-label="Search query input" />
         <InputGroupAddon align="inline-end">
           <InputGroupButton  className="rounded-md" variant="secondary">Search</InputGroupButton>
         </InputGroupAddon>
@@ -840,18 +842,18 @@ export const LoadingSpinner: Story = {
           <Spinner/>
         </InputGroupAddon>
       </InputGroup>
-      <InputGroup data-disabled>
+      <InputGroup >
         <InputGroupInput
           placeholder="Saving changes..."
           disabled
           aria-label="Saving indicator"
         />
         <InputGroupAddon align="inline-end">
-          <InputGroupText className="text-xs">Saving...</InputGroupText>
+          <InputGroupText className="text-xs text-foreground">Saving...</InputGroupText>
           <Spinner/>
         </InputGroupAddon>
       </InputGroup>
-      <InputGroup data-disabled>
+      <InputGroup>
         <InputGroupInput
           placeholder="Refreshing data..."
           disabled
@@ -861,7 +863,7 @@ export const LoadingSpinner: Story = {
           <Spinner/>
         </InputGroupAddon>
         <InputGroupAddon align="inline-end">
-          <InputGroupText className="text-muted-foreground text-xs">
+          <InputGroupText className="text-foreground text-xs">
             Please wait...
           </InputGroupText>
         </InputGroupAddon>
@@ -897,7 +899,7 @@ export function InputGroupSpinner() {
       <InputGroup data-disabled>
         <InputGroupInput placeholder="Saving changes..." disabled aria-label="Saving indicator" />
         <InputGroupAddon align="inline-end">
-          <InputGroupText className="text-xs">Saving...</InputGroupText>
+          <InputGroupText className="text-xs text-foreground">Saving...</InputGroupText>
           <div className="animate-spin text-sm" aria-label="Loading">⊙</div>
         </InputGroupAddon>
       </InputGroup>
@@ -908,7 +910,7 @@ export function InputGroupSpinner() {
           <div className="animate-spin text-sm" aria-label="Loading">⊙</div>
         </InputGroupAddon>
         <InputGroupAddon align="inline-end">
-          <InputGroupText className="text-muted-foreground text-xs">Please wait...</InputGroupText>
+          <InputGroupText className="text-foreground text-xs">Please wait...</InputGroupText>
         </InputGroupAddon>
       </InputGroup>
     </div>

@@ -213,18 +213,18 @@ export const TablePagination: Story = {
           <Pagination className='w-fit max-sm:mx-0'>
             <PaginationContent>
               <PaginationItem>
-                <PaginationLink  aria-label='Go to first page' size='icon' className='rounded-full'>
+                <PaginationLink href="#" aria-label='Go to first page' size='icon' className='rounded-full'>
                   <ChevronFirstIcon className='h-4 w-4' />
                 </PaginationLink>
               </PaginationItem>
               <PaginationItem>
-                <PaginationLink  aria-label='Go to previous page' size='icon' className='rounded-full'>
+                <PaginationLink href="#" aria-label='Go to previous page' size='icon' className='rounded-full'>
                   <ChevronLeftIcon className='h-4 w-4' />
                 </PaginationLink>
               </PaginationItem>
               {pages.map(page => (
                 <PaginationItem key={page}>
-                  <PaginationLink  isActive={page === 2} className='rounded-full'>
+                  <PaginationLink isActive={page === 2} className='rounded-full'>
                     {page}
                   </PaginationLink>
                 </PaginationItem>
@@ -240,12 +240,12 @@ export const TablePagination: Story = {
                 </Tooltip>
               </PaginationItem>
               <PaginationItem>
-                <PaginationLink  aria-label='Go to next page' size='icon' className='rounded-full'>
+                <PaginationLink href="#" aria-label='Go to next page' size='icon' className='rounded-full'>
                   <ChevronRightIcon className='h-4 w-4' />
                 </PaginationLink>
               </PaginationItem>
               <PaginationItem>
-                <PaginationLink  aria-label='Go to last page' size='icon' className='rounded-full'>
+                <PaginationLink href="#" aria-label='Go to last page' size='icon' className='rounded-full'>
                   <ChevronLastIcon className='h-4 w-4' />
                 </PaginationLink>
               </PaginationItem>

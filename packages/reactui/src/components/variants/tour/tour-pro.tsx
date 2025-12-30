@@ -143,7 +143,7 @@ const TourContent: React.FC<TourContentProps> = ({
 
   return (
     <Card className={cn("w-80 max-w-[90vw] bg-background [box-shadow:var(--shadow-default-md)] border p-0 overflow-hidden rounded-lg m-3", className)}>
-      <CardContent className='bg-accent dark:bg-background p-0' >
+      <CardContent className='bg-accent-alt p-0' >
         <div className={cn('flex justify-end pt-2 pr-2', !step.illustration && 'pb-3')}>
           <BaseButton
             variant="ghost"

@@ -39,7 +39,6 @@ function UploadDemo() {
             <div className="inline-flex items-center gap-2 align-top">
                 <div
                     className="border-input relative flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-md border"
-                    aria-label={previewUrl ? 'Preview of uploaded image' : 'Default user avatar'}
                 >
                     {previewUrl ? (
                         <img
@@ -126,7 +125,7 @@ function AvatarUploadStory({
                     onDrop={handleDrop}
                     onClick={openFileDialog}
                 >
-                    <input {...getInputProps()} className="sr-only"/>
+                    <input {...getInputProps()} className="sr-only" aria-label="Upload avatar image"/>
 
                     {previewUrl ? (
                         <img src={previewUrl} alt="Avatar" className="h-full w-full object-cover"/>
@@ -220,7 +219,7 @@ function CompactUploadStory({
                     Add files
                 </Button>
 
-                <input {...getInputProps()} className="sr-only"/>
+                <input {...getInputProps()} className="sr-only" aria-label="Upload files"/>
 
                 {/* Preview Area */}
                 <div className="flex flex-1 items-center gap-2">

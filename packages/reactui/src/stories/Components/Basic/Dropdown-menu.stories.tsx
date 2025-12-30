@@ -46,7 +46,7 @@ const meta = {
   argTypes: {},
   render: (args) => (
     <DropdownMenu {...args}>
-      <DropdownMenuTrigger>
+      <DropdownMenuTrigger asChild>
         <Button variant="outline" className="hover:!bg-accent-alt focus:!bg-accent-alt">Open</Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-44">
@@ -79,7 +79,7 @@ export const Default: Story = {};
 export const WithShortcuts: Story = {
   render: (args) => (
     <DropdownMenu {...args}>
-      <DropdownMenuTrigger>
+      <DropdownMenuTrigger asChild>
         <Button variant="outline" className="hover:!bg-accent-alt focus:!bg-accent-alt">Open</Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-44">
@@ -103,7 +103,7 @@ export const WithShortcuts: Story = {
 export const WithSubmenus: Story = {
   render: (args) => (
     <DropdownMenu {...args}>
-      <DropdownMenuTrigger>
+      <DropdownMenuTrigger asChild>
         <Button variant="outline" className="hover:!bg-accent-alt focus:!bg-accent-alt">Open</Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-44">
@@ -149,7 +149,7 @@ export const WithSubmenus: Story = {
 export const WithRadioItems: Story = {
   render: (args) => (
     <DropdownMenu {...args}>
-      <DropdownMenuTrigger>
+      <DropdownMenuTrigger asChild>
         <Button variant="outline" className="hover:!bg-accent-alt focus:!bg-accent-alt">Open</Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-44" align="start">
@@ -170,7 +170,7 @@ export const WithRadioItems: Story = {
 export const WithCheckboxes: Story = {
   render: (args) => (
     <DropdownMenu {...args}>
-      <DropdownMenuTrigger>
+      <DropdownMenuTrigger asChild>
         <Button variant="outline" className="hover:!bg-accent-alt focus:!bg-accent-alt">Open</Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-44">
