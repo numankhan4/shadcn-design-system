@@ -1,9 +1,9 @@
-'use client';
+﻿'use client';
 import { useState, useRef, useEffect, createContext, useContext, ReactNode } from "react";
 import { ChevronRightIcon, Home, User, Search, SearchIcon, ChevronLeft, PinOffIcon, PinIcon } from "@c4/shad-icons";
-import { Tooltip, TooltipContent, TooltipTrigger } from "../../ui/tooltip"
+import { Tooltip, TooltipContent, TooltipTrigger } from '@c4/reactui/components/ui/tooltip'
 
-import { Input } from "../../ui/Input";
+import { Input } from '@c4/reactui/components/ui/Input';
 import {
   Sidebar,
   SidebarContent,
@@ -16,8 +16,8 @@ import {
   SidebarHeader,
   SidebarFooter,
   useSidebar,
-} from "../../ui/sidebar";
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "../../ui/collapsible";
+} from '@c4/reactui/components/ui/sidebar';
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@c4/reactui/components/ui/collapsible';
 import { Button } from '@c4/reactui/components/ui/Button'
 // import { useIsMobile } from "@/hooks/use-mobile";
 
@@ -1263,3 +1263,5 @@ export const SidebarProPinButton = ({
 
 // Re-export types for backward compatibility
 export type HierarchicalMenuItemData = SidebarProMenuItemData;
+
+

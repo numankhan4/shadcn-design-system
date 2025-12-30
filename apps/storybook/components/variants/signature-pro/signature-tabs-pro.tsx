@@ -1,7 +1,7 @@
-"use client"
+﻿"use client"
 
 import * as React from "react"
-import { cn } from "../../../utils/cn"
+import { cn } from '@c4/reactui/lib/utils'
 import { useSignatureContext } from "./signature-context-pro"
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@c4/reactui"
 
@@ -120,3 +120,4 @@ export const SignatureTabs = React.forwardRef<HTMLDivElement, SignatureTabsProps
 )
 
 SignatureTabs.displayName = "SignatureTabs"
+

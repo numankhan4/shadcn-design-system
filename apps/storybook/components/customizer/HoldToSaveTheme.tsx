@@ -1,4 +1,4 @@
-// React Imports
+﻿// React Imports
 import { useState } from 'react'
 import type { MouseEvent } from 'react'
 
@@ -9,16 +9,9 @@ import { Hand, Trash2 } from '@c4/shad-icons'
 import type { ThemePreset, ThemeStyleProps } from '@c4/design-tokens/theme'
 
 // Component Imports
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  Input,
-  Button
-} from '../index'
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@c4/reactui/components/ui/Dialog"
+import { Input } from "@c4/reactui/components/ui/Input"
+import { Button } from "@c4/reactui/components/ui/Button"
 
 // Hook Imports
 import { useSettings } from '../../hooks/useSettings'
@@ -306,3 +299,4 @@ const HoldToSaveTheme = () => {
 }
 
 export default HoldToSaveTheme
+

@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 import { useState, useRef, useEffect, createContext, useContext, ReactNode } from "react";
 import { ChevronRightIcon, Home, User, SearchIcon, PinOffIcon, PinIcon } from "@c4/shad-icons";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@c4/reactui"
@@ -1268,3 +1268,5 @@ export const SidebarProPinButton = ({
 
 // Re-export types for backward compatibility
 export type HierarchicalMenuItemData = SidebarProMenuItemData;
+
+

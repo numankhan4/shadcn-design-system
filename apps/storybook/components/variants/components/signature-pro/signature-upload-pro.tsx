@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import * as React from "react"
 import { useSignatureContext, SignatureFile } from "./signature-context-pro"
@@ -346,3 +346,4 @@ export const SignatureUpload = React.forwardRef<HTMLDivElement, SignatureUploadP
 )
 
 SignatureUpload.displayName = "SignatureUpload"
+

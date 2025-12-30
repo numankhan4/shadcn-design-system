@@ -1,11 +1,11 @@
-"use client"
+﻿"use client"
 
 import * as React from "react"
-import { cn } from "../../../utils/cn"
+import { cn } from '@c4/reactui/lib/utils'
 import { useSignatureContext, SignatureFile } from "./signature-context-pro"
 import { UploadIcon, ImageIcon, X, ZoomIn } from "@c4/shad-icons"
-import { Button } from "../../ui/Button"
-import { useFileUpload, formatBytes } from "../../../hooks/use-file-upload"
+import { Button } from '@c4/reactui/components/ui/Button'
+import { useFileUpload, formatBytes } from '@c4/reactui/hooks/use-file-upload'
 
 export interface SignatureUploadProps extends React.HTMLAttributes<HTMLDivElement> {
   /** Upload area width */
@@ -342,3 +342,4 @@ export const SignatureUpload = React.forwardRef<HTMLDivElement, SignatureUploadP
 )
 
 SignatureUpload.displayName = "SignatureUpload"
+

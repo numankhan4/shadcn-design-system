@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file confetti-pro.tsx
  * @description Self-contained confetti button component with reusable hook
  * Based on canvas-confetti library with enhanced customization
@@ -433,7 +433,7 @@ FallingFromTopButton.displayName = 'FallingFromTopButton';
 // ============================================
 
 // 1. Basic Confetti Button (simplest usage):
-// <ConfettiPro>Celebrate! 🎉</ConfettiPro>
+// <ConfettiPro>Celebrate! ðŸŽ‰</ConfettiPro>
 
 // 2. Confetti with Custom Options:
 // <ConfettiPro
@@ -459,7 +459,7 @@ FallingFromTopButton.displayName = 'FallingFromTopButton';
 // <ConfettiPro
 //   options={{
 //     particleCount: 50,
-//     shapes: ['🎉', '⭐', '💫', '✨'],
+//     shapes: ['ðŸŽ‰', 'â­', 'ðŸ’«', 'âœ¨'],
 //     scalar: 2
 //   }}
 // >
@@ -533,7 +533,7 @@ FallingFromTopButton.displayName = 'FallingFromTopButton';
 //     scalar: 1.5
 //   }}
 // >
-//   Starry Effect ⭐
+//   Starry Effect â­
 // </ConfettiPro>
 
 // 10. Achievement Celebration Pattern:
@@ -552,6 +552,8 @@ FallingFromTopButton.displayName = 'FallingFromTopButton';
 //     origin: { y: 0.6 }
 //   }}
 // >
-//   Unlock Achievement 🏆
+//   Unlock Achievement ðŸ†
 // </ConfettiPro>
+
+
 

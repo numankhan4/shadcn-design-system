@@ -1,8 +1,8 @@
-// React Imports
+﻿// React Imports
 import { useMemo, useState } from 'react'
 
 // Component Imports
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../index'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@c4/reactui"
 
 type ThemeFontSelectProps = {
   fonts: Record<string, string>
@@ -45,3 +45,4 @@ const ThemeFontSelect = ({ fonts, defaultValue, currentFont, onFontChange }: The
 }
 
 export default ThemeFontSelect
+

@@ -1,4 +1,4 @@
-// React Imports
+﻿// React Imports
 import { useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 
@@ -7,15 +7,8 @@ import type { ThemeStyles, ThemeStyleProps } from '@c4/design-tokens/theme'
 import type { ColorFormat } from '../../utils/color-converter'
 
 // Component Imports
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-  Select, SelectContent, SelectItem, SelectTrigger, SelectValue
-} from '../index'
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@c4/reactui/components/ui/Dialog"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@c4/reactui/components/ui/select"
 import CodeBlock from './CodeBlock'
 import CopyButton from './CopyButton'
 
@@ -113,3 +106,4 @@ const ThemeVariablesDialog = ({ lightTheme, darkTheme, trigger, activeTheme }: T
 }
 
 export default ThemeVariablesDialog
+

@@ -1,13 +1,13 @@
-'use client'
+﻿'use client'
 
 // Third-party Imports
 import { Check, Copy } from '@c4/shad-icons'
 
 // Component Imports
-import { Button,Tooltip, TooltipContent, TooltipTrigger } from '../index'
+import { Button,Tooltip, TooltipContent, TooltipTrigger } from "@c4/reactui"
 
 // Hook Imports
-import { useCopy } from '../../hooks/useCopy'
+import { useCopy } from '@c4/reactui/hooks/useCopy'
 
 // Util Imports
 import { cn } from '../../utils/cn'
@@ -43,3 +43,4 @@ const CopyButton = ({ source, className, toast }: { source: string | null; class
 }
 
 export default CopyButton
+

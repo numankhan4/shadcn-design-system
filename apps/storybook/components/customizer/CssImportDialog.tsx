@@ -1,22 +1,14 @@
-// React Imports
+﻿// React Imports
 import { useState } from 'react'
 
 // Third-party Imports
 import { AlertCircle } from '@c4/shad-icons'
 
 // Component Imports
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  Button,
-  Textarea,
-  Alert,
-  AlertDescription
-} from '../index'
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@c4/reactui/components/ui/Dialog"
+import { Button } from "@c4/reactui/components/ui/Button"
+import { Textarea } from "@c4/reactui/components/ui/textarea"
+import { Alert, AlertDescription } from "@c4/reactui/components/ui/alert"
 
 type CssImportDialogProps = {
   open: boolean
@@ -116,3 +108,4 @@ const CssImportDialog = ({ open, onOpenChange, onImport }: CssImportDialogProps)
 }
 
 export default CssImportDialog
+

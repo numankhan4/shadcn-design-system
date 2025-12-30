@@ -1,4 +1,4 @@
-import * as React from 'react';
+﻿import * as React from 'react';
 import { Button } from '@c4/reactui/components/ui/Button';
 import { CopyIcon, CircleCheck } from '@c4/shad-icons';
 
@@ -248,3 +248,4 @@ export const CopyButtonPro = React.forwardRef<HTMLButtonElement, CopyButtonProPr
 );
 
 CopyButtonPro.displayName = 'CopyButtonPro';
+

@@ -1,4 +1,4 @@
-import * as React from 'react';
+﻿import * as React from 'react';
 import { useState } from 'react';
 import { Pagination, PaginationContent, PaginationEllipsis, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from '@c4/reactui/components/ui/pagination';
 import { Input } from '@c4/reactui/components/ui/Input';
@@ -712,3 +712,4 @@ export const PaginationProNavigation = React.forwardRef<
   );
 });
 PaginationProNavigation.displayName = 'PaginationProNavigation';
+

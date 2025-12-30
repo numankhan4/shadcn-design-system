@@ -1,4 +1,4 @@
-// React Imports
+﻿// React Imports
 import { useMemo, useCallback, useState } from 'react'
 
 // Third-party Imports
@@ -8,17 +8,9 @@ import { Dices, FileCode } from '@c4/shad-icons'
 import type { ThemePreset, ThemeStyleProps } from '@c4/design-tokens/theme'
 
 // Component Imports
-import {
-  Button,
-  Select,
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-  SelectLabel,
-  SelectTrigger,
-  SelectValue,
-  Badge
-} from '../index'
+import { Button } from "@c4/reactui/components/ui/Button"
+import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "@c4/reactui/components/ui/select"
+import { Badge } from "@c4/reactui/components/ui/badge"
 import CssImportDialog from './CssImportDialog'
 
 // Config Imports
@@ -197,3 +189,4 @@ const ThemePresetSelect = ({ presets, currentPreset, onPresetChange }: ThemePres
 }
 
 export default ThemePresetSelect
+

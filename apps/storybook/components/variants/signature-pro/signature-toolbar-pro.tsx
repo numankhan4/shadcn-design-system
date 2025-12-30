@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import * as React from "react"
 import { useSignatureContext } from "./signature-context-pro"
@@ -432,3 +432,4 @@ export const SignatureToolbar = React.forwardRef<HTMLDivElement, SignatureToolba
 )
 
 SignatureToolbar.displayName = "SignatureToolbar"
+

@@ -10,7 +10,7 @@ import {
     FieldSeparator,
     FieldSet,
 } from '@c4/reactui/components/ui/field';
-import PhoneNumberInput from '@c4/reactui/components/custom/index';
+import {ReactPhoneNumberInput as PhoneNumberInput} from '@c4/reactui/components/custom/index';
 import type {E164Number} from "libphonenumber-js";
 import {
     formatPhoneNumber,

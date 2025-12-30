@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import Color from 'color';
 import { PipetteIcon } from 'lucide-react';
@@ -233,7 +233,7 @@ export const ColorPicker = ({
                 aria-label="Copy color value"
                 disabled={disabled}
               >
-                {copied ? '✓' : '📋'}
+                {copied ? 'âœ“' : 'ðŸ“‹'}
               </Button>
             )}
           </div>
@@ -616,3 +616,5 @@ export const ColorPickerFormat = ({
 
   return null;
 };
+
+

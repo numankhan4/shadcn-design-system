@@ -1,4 +1,4 @@
-import * as React from 'react'
+﻿import * as React from 'react'
 import {Avatar, AvatarImage, AvatarFallback} from '@c4/reactui/components/ui/avatar'
 
 /* -------------------------------------------------------
@@ -310,3 +310,5 @@ export const AvatarPro = React.forwardRef<
     )
 })
 AvatarPro.displayName = 'AvatarPro'
+
+
