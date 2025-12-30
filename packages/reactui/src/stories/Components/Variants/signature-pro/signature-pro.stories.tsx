@@ -436,7 +436,7 @@ export const WithCallbacks: Story = {
             <h3 className="text-sm font-semibold mb-2">Event Log:</h3>
             <div className="space-y-1 text-xs font-mono max-h-40 overflow-y-auto">
               {events.length === 0 ? (
-                <p className="text-muted">No events yet. Start drawing!</p>
+                <p className="text-muted-foreground">No events yet. Start drawing!</p>
               ) : (
                 events.map((event, index) => (
                   <div key={index} className="text-gray-700 dark:text-gray-300">
