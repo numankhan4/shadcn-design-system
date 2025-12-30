@@ -3,7 +3,7 @@
 import {useState} from 'react';
 import Link from 'next/link';
 import {Badge, ThemeSwitcher} from '@c4/reactui';
-import {ThemeCustomizer} from '@c4/internal';
+import {ThemeCustomizer} from '@c4/internal/customizer';
 import {NavigationLink} from './Layout';
 import {mainNavigation, type NavItem} from '@/app/utils/navigation';
 

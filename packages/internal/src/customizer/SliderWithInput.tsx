@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react'
 
 // Component Imports
-import { Label, Input, Slider } from '@c4/reactui/components/ui/index'
+import { Label, Input, Slider } from '@c4/reactui'
 
 type SliderWithInputProps = {
   value: number

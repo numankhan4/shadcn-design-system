@@ -16,7 +16,7 @@ import {
   Textarea,
   Alert,
   AlertDescription
-} from '@c4/reactui/components/ui/index'
+} from '@c4/reactui'
 
 type CssImportDialogProps = {
   open: boolean

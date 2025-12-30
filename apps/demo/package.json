@@ -16,6 +16,7 @@
   },
   "dependencies": {
     "@c4/design-tokens": "workspace:*",
+    "@c4/internal": "workspace:*",
     "@c4/reactui": "workspace:*",
     "@c4/shad-icons": "workspace:*",
     "@tanstack/react-table": "^8.21.3",

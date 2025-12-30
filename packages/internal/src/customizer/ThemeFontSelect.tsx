@@ -2,7 +2,7 @@
 import { useMemo, useState } from 'react'
 
 // Component Imports
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@c4/reactui/components/ui/index'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@c4/reactui'
 
 type ThemeFontSelectProps = {
   fonts: Record<string, string>

@@ -4,7 +4,7 @@ import type { ReactNode } from 'react'
 
 // Type Imports
 import type { ThemeStyles, ThemeStyleProps } from '@c4/design-tokens/theme'
-import type { ColorFormat } from '@c4/reactui/utils/color-converter'
+import type { ColorFormat } from '../utils/color-converter'
 
 // Component Imports
 import {
@@ -15,7 +15,8 @@ import {
   DialogTitle,
   DialogTrigger,
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue
-} from '@c4/reactui/components/ui/index'
+} from '@c4/reactui'
+import { useSettings } from '@c4/reactui'
 import CodeBlock from './CodeBlock'
 import CopyButton from './CopyButton'
 
@@ -23,10 +24,8 @@ import CopyButton from './CopyButton'
 import { defaultLightThemeStyles, defaultDarkThemeStyles } from '@c4/design-tokens/theme.ts'
 
 // Util Imports
-import { generateThemeCode } from '@c4/reactui/utils/theme-style-generator'
-import { presets } from '@c4/reactui/utils/theme-presets'
-import { useSettings } from '@c4/reactui/hooks/useSettings'
-import { getShadowMap } from '@c4/reactui/utils/shadows'
+import { generateThemeCode } from '../utils/theme-style-generator'
+import { getShadowMap } from '../utils/shadows'
 
 type ThemeVariablesDialogProps = {
   lightTheme?: Partial<ThemeStyleProps>
@@ -35,10 +34,13 @@ type ThemeVariablesDialogProps = {
   activeTheme?: string | null
 }
 
-const ThemeVariablesDialog = ({ lightTheme, darkTheme, trigger, activeTheme }: ThemeVariablesDialogProps) => {
+const ThemeVariablesDialog = ({ lightTheme, darkTheme, trigger, activeTheme: _activeTheme }: ThemeVariablesDialogProps) => {
   // States
   const [colorFormat, setColorFormat] = useState<ColorFormat>('oklch')
   const { settings } = useSettings()
+
+  // Note: _activeTheme is intentionally unused but kept for future use
+  void _activeTheme
 
   const themeStyles: ThemeStyles = {
     light: { ...defaultLightThemeStyles, ...lightTheme },
