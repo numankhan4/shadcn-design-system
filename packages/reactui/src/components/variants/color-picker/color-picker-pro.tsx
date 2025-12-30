@@ -900,6 +900,7 @@ export const ColorPickerForSmall = React.forwardRef<HTMLDivElement, ColorPickerP
                     {channel}
                   </Label>
                   <Input
+                    aria-label={`RGB ${channel} input`}
                     id={`rgb-${channel}`}
                     type="number"
                     min={0}
