@@ -1,21 +1,33 @@
-// mediaQuery.stories.tsx
 import type { Meta, StoryObj } from '@storybook/react';
+import { useState } from 'react';
 import { useMediaQuery } from '../../../hooks/use-media-query';
 import { Badge } from '../../../components/ui/badge';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '../../../components/ui/card';
-import { cn } from '../../../utils/cn';
-import { Monitor, Smartphone, Tablet, Moon, Sun, Eye, EyeOff, RotateCcw } from '@c4/shad-icons';
-import { useState } from 'react';
 import { Button } from '../../../components/ui/Button';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '../../../components/ui/card';
 import { Input } from '../../../components/ui/Input';
 import { Label } from '../../../components/ui/Label';
+import { cn } from '../../../utils/cn';
+import { Monitor, Smartphone, Tablet, Moon, Sun, Eye, EyeOff, RotateCcw } from '@c4/shad-icons';
 
 // ------------------------------------------------------
-// Example 1: Breakpoint Indicator
-// Shows current viewport breakpoint using multiple useMediaQuery calls
+// Example 1: Breakpoint Indicator Demo
 // ------------------------------------------------------
 
+/**
+ * BreakpointIndicator - Displays current viewport breakpoint
+ * 
+ * Shows how to use multiple useMediaQuery hooks to detect
+ * different breakpoints and display the active one.
+ * 
+ * @example
+ * ```tsx
+ * const isXs = useMediaQuery('(max-width: 639px)');
+ * const isSm = useMediaQuery('(min-width: 640px) and (max-width: 767px)');
+ * const isMd = useMediaQuery('(min-width: 768px) and (max-width: 1023px)');
+ * ```
+ */
 function BreakpointIndicator() {
+    // Define multiple media queries for different breakpoints
     const isXs = useMediaQuery('(max-width: 639px)');
     const isSm = useMediaQuery('(min-width: 640px) and (max-width: 767px)');
     const isMd = useMediaQuery('(min-width: 768px) and (max-width: 1023px)');
@@ -88,10 +100,25 @@ function BreakpointIndicator() {
 
 // ------------------------------------------------------
 // Example 2: Responsive Grid Demo
-// Demonstrates a card grid that adapts columns based on breakpoints
 // ------------------------------------------------------
 
+/**
+ * ResponsiveGridDemo - Adapts grid columns based on viewport
+ * 
+ * Demonstrates how to use useMediaQuery to change layout
+ * based on screen size (1→2→4 columns).
+ * 
+ * @example
+ * ```tsx
+ * const isMobile = useMediaQuery('(max-width: 639px)');
+ * const isTablet = useMediaQuery('(min-width: 640px) and (max-width: 1023px)');
+ * const isDesktop = useMediaQuery('(min-width: 1024px)');
+ * 
+ * const columns = isMobile ? 1 : isTablet ? 2 : 4;
+ * ```
+ */
 function ResponsiveGridDemo() {
+    // Query for different device types
     const isMobile = useMediaQuery('(max-width: 639px)');
     const isTablet = useMediaQuery('(min-width: 640px) and (max-width: 1023px)');
     const isDesktop = useMediaQuery('(min-width: 1024px)');
@@ -141,10 +168,24 @@ function ResponsiveGridDemo() {
 
 // ------------------------------------------------------
 // Example 3: System Preferences Demo
-// Detects color scheme, reduced motion, and orientation
 // ------------------------------------------------------
 
+/**
+ * SystemPreferencesDemo - Detects browser/OS preferences
+ * 
+ * Shows how to detect system preferences like dark mode,
+ * reduced motion, orientation, and more using media queries.
+ * 
+ * @example
+ * ```tsx
+ * const prefersDark = useMediaQuery('(prefers-color-scheme: dark)');
+ * const prefersReducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
+ * const isPortrait = useMediaQuery('(orientation: portrait)');
+ * const supportsHover = useMediaQuery('(hover: hover)');
+ * ```
+ */
 function SystemPreferencesDemo() {
+    // Query for various system preferences
     const prefersDark = useMediaQuery('(prefers-color-scheme: dark)');
     const prefersLight = useMediaQuery('(prefers-color-scheme: light)');
     const prefersReducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
@@ -234,12 +275,27 @@ function SystemPreferencesDemo() {
 
 // ------------------------------------------------------
 // Example 4: Custom Query Tester
-// Interactive input to test any media query
 // ------------------------------------------------------
 
+/**
+ * CustomQueryTester - Interactive media query testing tool
+ * 
+ * Allows testing any CSS media query in real-time with
+ * preset examples and custom input.
+ * 
+ * @example
+ * ```tsx
+ * const [query, setQuery] = useState('(min-width: 768px)');
+ * const matches = useMediaQuery(query);
+ * 
+ * // Result: matches is true/false based on current viewport
+ * ```
+ */
 function CustomQueryTester({ initialQuery = '(min-width: 768px)' }: { initialQuery?: string }) {
     const [query, setQuery] = useState(initialQuery);
     const [appliedQuery, setAppliedQuery] = useState(initialQuery);
+    
+    // Test the applied media query
     const matches = useMediaQuery(appliedQuery);
 
     const presetQueries = [
@@ -324,10 +380,23 @@ function CustomQueryTester({ initialQuery = '(min-width: 768px)' }: { initialQue
 
 // ------------------------------------------------------
 // Example 5: Responsive Navigation Demo
-// Shows how navigation changes based on screen size
 // ------------------------------------------------------
 
+/**
+ * ResponsiveNavigationDemo - Mobile vs Desktop navigation
+ * 
+ * Shows how to create responsive navigation that switches
+ * between horizontal nav (desktop) and hamburger menu (mobile).
+ * 
+ * @example
+ * ```tsx
+ * const isMobile = useMediaQuery('(max-width: 767px)');
+ * 
+ * return isMobile ? <HamburgerMenu /> : <HorizontalNav />;
+ * ```
+ */
 function ResponsiveNavigationDemo() {
+    // Query for mobile viewport
     const isMobile = useMediaQuery('(max-width: 767px)');
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -414,13 +483,54 @@ function ResponsiveNavigationDemo() {
 }
 
 // ------------------------------------------------------
-// Storybook Config
+// Storybook Meta Configuration
 // ------------------------------------------------------
 
 const meta: Meta = {
     title: 'Components/Hooks/useMediaQuery',
     parameters: {
         layout: 'centered',
+        docs: {
+            description: {
+                component: `
+# useMediaQuery Hook
+
+A React hook that enables responsive behavior by listening to CSS media queries.
+
+## Basic Usage
+
+\`\`\`tsx
+import { useMediaQuery } from '@c4/reactui/hooks';
+
+function MyComponent() {
+  const isMobile = useMediaQuery('(max-width: 768px)');
+  
+  return (
+    <div>
+      {isMobile ? <MobileView /> : <DesktopView />}
+    </div>
+  );
+}
+\`\`\`
+
+## Features
+
+- ✅ Responds to viewport size changes in real-time
+- ✅ Supports any valid CSS media query
+- ✅ Works with system preferences (dark mode, reduced motion, etc.)
+- ✅ SSR-safe with proper hydration
+- ✅ Automatic cleanup of event listeners
+
+## Common Use Cases
+
+- Responsive layouts based on screen size
+- Detecting dark/light mode preferences
+- Adapting to system accessibility settings
+- Device orientation detection
+- Hover capability detection (mouse vs touch)
+                `,
+            },
+        },
     },
     tags: ['autodocs'],
 };
@@ -434,7 +544,43 @@ export const BreakpointDemo: Story = {
     parameters: {
         docs: {
             description: {
-                story: 'Displays the current viewport breakpoint. Resize the browser to see it update in real-time.',
+                story: `
+Displays the current viewport breakpoint using multiple media queries.
+
+**Implementation:**
+\`\`\`tsx
+const isXs = useMediaQuery('(max-width: 639px)');
+const isSm = useMediaQuery('(min-width: 640px) and (max-width: 767px)');
+const isMd = useMediaQuery('(min-width: 768px) and (max-width: 1023px)');
+\`\`\`
+
+Resize your browser window to see the active breakpoint change in real-time.
+                `,
+            },
+            source: {
+                code: `import { useMediaQuery } from '@c4/reactui/hooks';
+
+function BreakpointIndicator() {
+  const isXs = useMediaQuery('(max-width: 639px)');
+  const isSm = useMediaQuery('(min-width: 640px) and (max-width: 767px)');
+  const isMd = useMediaQuery('(min-width: 768px) and (max-width: 1023px)');
+  const isLg = useMediaQuery('(min-width: 1024px) and (max-width: 1279px)');
+  const isXl = useMediaQuery('(min-width: 1280px) and (max-width: 1535px)');
+  const is2xl = useMediaQuery('(min-width: 1536px)');
+
+  const breakpoints = [
+    { name: 'xs', active: isXs },
+    { name: 'sm', active: isSm },
+    { name: 'md', active: isMd },
+    { name: 'lg', active: isLg },
+    { name: 'xl', active: isXl },
+    { name: '2xl', active: is2xl },
+  ];
+
+  const current = breakpoints.find(bp => bp.active);
+
+  return <div>Current: {current?.name}</div>;
+}`,
             },
         },
     },
@@ -446,7 +592,43 @@ export const ResponsiveGrid: Story = {
         layout: 'padded',
         docs: {
             description: {
-                story: 'A card grid that adapts its column count based on screen size: 1 column on mobile, 2 on tablet, 4 on desktop.',
+                story: `
+Adapts grid layout based on viewport size: 1 column on mobile, 2 on tablet, 4 on desktop.
+
+**Implementation:**
+\`\`\`tsx
+const isMobile = useMediaQuery('(max-width: 639px)');
+const isTablet = useMediaQuery('(min-width: 640px) and (max-width: 1023px)');
+const isDesktop = useMediaQuery('(min-width: 1024px)');
+
+const cols = isMobile ? 1 : isTablet ? 2 : 4;
+\`\`\`
+
+Perfect for responsive card grids, image galleries, or any layout that needs to adapt to screen size.
+                `,
+            },
+            source: {
+                code: `import { useMediaQuery } from '@c4/reactui/hooks';
+
+function ResponsiveGrid() {
+  const isMobile = useMediaQuery('(max-width: 639px)');
+  const isTablet = useMediaQuery('(min-width: 640px) and (max-width: 1023px)');
+  const isDesktop = useMediaQuery('(min-width: 1024px)');
+
+  const cols = isMobile ? 1 : isTablet ? 2 : 4;
+
+  return (
+    <div style={{ 
+      display: 'grid', 
+      gridTemplateColumns: \`repeat(\${cols}, 1fr)\`,
+      gap: '1rem'
+    }}>
+      {items.map(item => (
+        <div key={item.id}>{item.content}</div>
+      ))}
+    </div>
+  );
+}`,
             },
         },
     },
@@ -457,7 +639,45 @@ export const SystemPreferences: Story = {
     parameters: {
         docs: {
             description: {
-                story: 'Detects various system preferences including color scheme, reduced motion, orientation, and more.',
+                story: `
+Detects various system and browser preferences using media queries.
+
+**Detectable Preferences:**
+- Color scheme (dark/light mode)
+- Reduced motion preference
+- Device orientation (portrait/landscape)
+- High contrast mode
+- Hover capability (mouse vs touch)
+
+**Implementation:**
+\`\`\`tsx
+const prefersDark = useMediaQuery('(prefers-color-scheme: dark)');
+const prefersReducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
+const isPortrait = useMediaQuery('(orientation: portrait)');
+const supportsHover = useMediaQuery('(hover: hover)');
+\`\`\`
+
+Use these to create accessible, user-friendly experiences that respect system preferences.
+                `,
+            },
+            source: {
+                code: `import { useMediaQuery } from '@c4/reactui/hooks';
+
+function SystemPreferences() {
+  const prefersDark = useMediaQuery('(prefers-color-scheme: dark)');
+  const prefersReducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
+  const isPortrait = useMediaQuery('(orientation: portrait)');
+  const supportsHover = useMediaQuery('(hover: hover)');
+
+  return (
+    <div>
+      <div>Theme: {prefersDark ? 'Dark' : 'Light'}</div>
+      <div>Motion: {prefersReducedMotion ? 'Reduced' : 'Normal'}</div>
+      <div>Orientation: {isPortrait ? 'Portrait' : 'Landscape'}</div>
+      <div>Input: {supportsHover ? 'Mouse' : 'Touch'}</div>
+    </div>
+  );
+}`,
             },
         },
     },
@@ -477,7 +697,46 @@ export const CustomQuery: Story = {
     parameters: {
         docs: {
             description: {
-                story: 'Interactive tester for any CSS media query. Enter a query or select from presets to see live results.',
+                story: `
+Interactive tester for experimenting with any CSS media query.
+
+**Try these queries:**
+- \`(min-width: 768px)\` - Minimum width
+- \`(max-width: 640px)\` - Maximum width  
+- \`(prefers-color-scheme: dark)\` - Dark mode
+- \`(orientation: portrait)\` - Portrait orientation
+- \`(hover: hover)\` - Hover support
+- \`(pointer: coarse)\` - Touch device
+- \`(min-resolution: 2dppx)\` - Retina display
+
+**Implementation:**
+\`\`\`tsx
+const [query, setQuery] = useState('(min-width: 768px)');
+const matches = useMediaQuery(query);
+
+// matches updates automatically when query changes or viewport changes
+\`\`\`
+                `,
+            },
+            source: {
+                code: `import { useState } from 'react';
+import { useMediaQuery } from '@c4/reactui/hooks';
+
+function CustomQueryTester() {
+  const [query, setQuery] = useState('(min-width: 768px)');
+  const matches = useMediaQuery(query);
+
+  return (
+    <div>
+      <input 
+        value={query} 
+        onChange={(e) => setQuery(e.target.value)}
+        placeholder="Enter media query"
+      />
+      <div>Result: {matches ? 'MATCHES' : 'NO MATCH'}</div>
+    </div>
+  );
+}`,
             },
         },
     },
@@ -489,7 +748,59 @@ export const ResponsiveNavigation: Story = {
         layout: 'padded',
         docs: {
             description: {
-                story: 'Demonstrates a navigation component that switches between horizontal (desktop) and hamburger menu (mobile) layouts.',
+                story: `
+Demonstrates adaptive navigation that switches between desktop and mobile layouts.
+
+**Desktop (≥768px):** Horizontal navigation bar  
+**Mobile (<768px):** Hamburger menu with dropdown
+
+**Implementation:**
+\`\`\`tsx
+const isMobile = useMediaQuery('(max-width: 767px)');
+
+return isMobile ? (
+  <MobileNav /> // Hamburger menu
+) : (
+  <DesktopNav /> // Horizontal nav
+);
+\`\`\`
+
+A common pattern for responsive headers, sidebars, and navigation menus.
+                `,
+            },
+            source: {
+                code: `import { useState } from 'react';
+import { useMediaQuery } from '@c4/reactui/hooks';
+
+function ResponsiveNav() {
+  const isMobile = useMediaQuery('(max-width: 767px)');
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  return (
+    <nav>
+      {isMobile ? (
+        // Mobile: Hamburger menu
+        <div>
+          <button onClick={() => setMenuOpen(!menuOpen)}>
+            ☰
+          </button>
+          {menuOpen && (
+            <div>
+              <a href="/">Home</a>
+              <a href="/about">About</a>
+            </div>
+          )}
+        </div>
+      ) : (
+        // Desktop: Horizontal nav
+        <div>
+          <a href="/">Home</a>
+          <a href="/about">About</a>
+        </div>
+      )}
+    </nav>
+  );
+}`,
             },
         },
     },
