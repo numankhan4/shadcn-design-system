@@ -491,7 +491,7 @@ function DataTableDemo({
   const [columnVisibility, setColumnVisibility] = React.useState<VisibilityState>({});
   const [rowSelection, setRowSelection] = React.useState({});
   const [pagination, setPagination] = React.useState<PaginationState>({
-    pageIndex: 0,
+    pageIndex: 1,
     pageSize: 3,
   });
   const [search, setSearch] = React.useState("");
@@ -1771,6 +1771,7 @@ const DraggableTableHead = ({ header, table }: { header: any; table: any }) => {
           {...attributes}
           {...listeners}
           className="cursor-grab active:cursor-grabbing p-1 hover:bg-muted rounded"
+          aria-label="Drag to reorder column"
         >
           <GripVerticalIcon className="h-4 w-4 text-muted-foreground" />
         </button>
@@ -1831,6 +1832,7 @@ const ComprehensiveDataTableDemo = () => {
           <button
             onClick={row.getToggleExpandedHandler()}
             className="flex items-center justify-center hover:bg-muted rounded p-1"
+            aria-label={row.getIsExpanded() ? "Collapse row" : "Expand row"}
           >
             {row.getIsExpanded() ? (
               <ChevronDownIcon className="h-4 w-4" />
@@ -1986,9 +1988,9 @@ const ComprehensiveDataTableDemo = () => {
         if (row.original.isSeparator) return null;
         const status = row.getValue("status") as string;
         const statusColors: Record<string, string> = {
-          Active: "text-green-600 bg-green-50",
-          Inactive: "text-red-600 bg-red-50",
-          "On Leave": "text-yellow-600 bg-yellow-50",
+          Active: "text-success-alt bg-green-50",
+          Inactive: "text-destructive bg-destructive-alt",
+          "On Leave": "text-warning bg-yellow-50",
         };
         return (
           <span
@@ -2267,7 +2269,7 @@ const ComprehensiveDataTableDemo = () => {
                 ?.setFilterValue(value === "all" ? [] : [value]);
             }}
           >
-            <SelectTrigger className="w-full sm:w-[160px] h-9">
+            <SelectTrigger className="w-full sm:w-[160px] h-9" aria-label="Filter by status">
               <SelectValue placeholder="Filter status" />
             </SelectTrigger>
             <SelectContent>
@@ -2330,7 +2332,7 @@ const ComprehensiveDataTableDemo = () => {
               if (value === "excel") exportToExcel();
             }}
           >
-            <SelectTrigger className="w-full sm:w-auto h-9">
+            <SelectTrigger className="w-full sm:w-auto h-9" aria-label="export button">
               <SelectValue placeholder="Export" />
             </SelectTrigger>
             <SelectContent>
@@ -2519,7 +2521,7 @@ const ComprehensiveDataTableDemo = () => {
         </div>
         <div className="order-1 sm:order-2">
           <PaginationProGroup
-            currentPage={table.getState().pagination.pageIndex + 1}
+            currentPage={table.getState().pagination.pageIndex + 2}
             totalPages={Math.max(1, Math.ceil(table.getFilteredRowModel().rows.length / table.getState().pagination.pageSize))}
             onPageChange={(page) => table.setPageIndex(page - 1)}
             pageSize={table.getState().pagination.pageSize}
@@ -2739,6 +2741,7 @@ const DraggableTableHead = ({ header, table }: { header: any; table: any }) => {
           {...attributes}
           {...listeners}
           className="cursor-grab active:cursor-grabbing p-1 hover:bg-muted rounded"
+          aria-label="Drag to reorder column"
         >
           <GripVerticalIcon className="h-4 w-4 text-muted-foreground" />
         </button>
@@ -2796,6 +2799,7 @@ export default function ComprehensiveDataTableDemo() {
           <button
             onClick={row.getToggleExpandedHandler()}
             className="flex items-center justify-center hover:bg-muted rounded p-1"
+            aria-label={row.getIsExpanded() ? "Collapse row" : "Expand row"}
           >
             {row.getIsExpanded() ? (
               <ChevronDownIcon className="h-4 w-4" />
@@ -2951,7 +2955,7 @@ export default function ComprehensiveDataTableDemo() {
         if (row.original.isSeparator) return null
         const status = row.getValue("status") as string
         const statusColors: Record<string, string> = {
-          Active: "text-green-600 bg-green-50",
+          Active: "text-success-alt bg-green-50",
           Inactive: "text-red-600 bg-red-50",
           "On Leave": "text-yellow-600 bg-yellow-50",
         }
@@ -3228,7 +3232,7 @@ export default function ComprehensiveDataTableDemo() {
                 ?.setFilterValue(value === "all" ? [] : [value])
             }}
           >
-            <SelectTrigger className="w-full sm:w-[160px] h-9">
+            <SelectTrigger className="w-full sm:w-[160px] h-9" aria-label="Filter by status">
               <SelectValue placeholder="Filter status" />
             </SelectTrigger>
             <SelectContent>
@@ -4435,11 +4439,11 @@ const columnFilterColumns: ColumnDef<ColumnFilterItem>[] = [
       const availability = row.getValue("availability") as string;
       const styles = {
         "In Stock":
-          "bg-green-600/10 text-green-600 focus-visible:ring-green-600/20 dark:bg-green-400/10 dark:text-green-400 dark:focus-visible:ring-green-400/40 [a&]:hover:bg-green-600/5 dark:[a&]:hover:bg-green-400/5",
+          "bg-success-alt text-white focus-visible:ring-green-600/20 dark:bg-green-400/10 dark:text-green-400 dark:focus-visible:ring-green-400/40 [a&]:hover:bg-green-600/5 dark:[a&]:hover:bg-green-400/5",
         "Out of Stock":
-          "bg-destructive/10 [a&]:hover:bg-destructive/5 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 text-destructive",
+          "bg-destructive/10 text-white [a&]:hover:bg-destructive/5 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 text-destructive",
         Limited:
-          "bg-amber-600/10 text-amber-600 focus-visible:ring-amber-600/20 dark:bg-amber-400/10 dark:text-amber-400 dark:focus-visible:ring-amber-400/40 [a&]:hover:bg-amber-600/5 dark:[a&]:hover:bg-amber-400/5",
+          "bg-warning text-white focus-visible:ring-amber-600/20 dark:bg-amber-400/10 dark:text-amber-400 dark:focus-visible:ring-amber-400/40 [a&]:hover:bg-amber-600/5 dark:[a&]:hover:bg-amber-400/5",
       }[availability];
       return (
         <Badge
@@ -6502,14 +6506,18 @@ const DraggableTableHeader = ({ header }: any) => {
   return (
     <TableHead colSpan={header.colSpan} style={style} ref={setNodeRef}>
       <div className='flex items-center gap-2'>
-        <button {...attributes} {...listeners} className='cursor-grab active:cursor-grabbing'>
+        <button {...attributes} {...listeners} className='cursor-grab active:cursor-grabbing' aria-label="Drag to reorder column">
           <GripVerticalIcon className='h-4 w-4' />
         </button>
         <div className='flex items-center'>
           {header.isPlaceholder ? null : flexRender(header.column.columnDef.header, header.getContext())}
         </div>
         {header.column.getCanSort() && (
-          <button onClick={header.column.getToggleSortingHandler()} className='ml-auto'>
+          <button 
+            onClick={header.column.getToggleSortingHandler()} 
+            className='ml-auto'
+            aria-label={Sort by {header.column.id}}
+          >
             {{
               asc: <ChevronUpIcon className='h-4 w-4' />,
               desc: <ChevronDownIcon className='h-4 w-4' />
@@ -7276,7 +7284,7 @@ const paginatedColumns: ColumnDef<PaginatedItem>[] = [
 
       const styles = {
         "In Stock":
-          "bg-green-600/10 text-green-600 focus-visible:ring-green-600/20 dark:bg-green-400/10 dark:text-green-400 dark:focus-visible:ring-green-400/40 [a&]:hover:bg-green-600/5 dark:[a&]:hover:bg-green-400/5",
+          "bg-green-600/10 text-success-alt focus-visible:ring-green-600/20 dark:bg-green-400/10 dark:text-green-400 dark:focus-visible:ring-green-400/40 [a&]:hover:bg-green-600/5 dark:[a&]:hover:bg-green-400/5",
         "Out of Stock":
           "bg-destructive/10 [a&]:hover:bg-destructive/5 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 text-destructive",
         Limited:
@@ -7456,7 +7464,7 @@ function PaginatedDataTableDemo() {
               table.setPageSize(Number(value));
             }}
           >
-            <SelectTrigger id={id} className="w-[70px] h-9">
+            <SelectTrigger id={id} className="w-[70px] h-9" aria-label="dropdown button">
               <SelectValue placeholder="Select number of results" />
             </SelectTrigger>
             <SelectContent className="[&_*[role=option]]:pr-8 [&_*[role=option]]:pl-2 [&_*[role=option]>span]:right-2 [&_*[role=option]>span]:left-auto">
@@ -7631,7 +7639,7 @@ const paginatedColumns: ColumnDef<PaginatedItem>[] = [
 
       const styles = {
         'In Stock':
-          'bg-green-600/10 text-green-600 focus-visible:ring-green-600/20 dark:bg-green-400/10 dark:text-green-400 dark:focus-visible:ring-green-400/40 [a&]:hover:bg-green-600/5 dark:[a&]:hover:bg-green-400/5',
+          'bg-green-600/10 text-success-alt focus-visible:ring-green-600/20 dark:bg-green-400/10 dark:text-green-400 dark:focus-visible:ring-green-400/40 [a&]:hover:bg-green-600/5 dark:[a&]:hover:bg-green-400/5',
         'Out of Stock':
           'bg-destructive/10 [a&]:hover:bg-destructive/5 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 text-destructive',
         Limited:
@@ -8271,7 +8279,7 @@ const paginatedColumns: ColumnDef<PaginatedItem>[] = [
 
       const styles = {
         'In Stock':
-          'bg-green-600/10 text-green-600 focus-visible:ring-green-600/20 dark:bg-green-400/10 dark:text-green-400 dark:focus-visible:ring-green-400/40 [a&]:hover:bg-green-600/5 dark:[a&]:hover:bg-green-400/5',
+          'bg-green-600/10 text-success-alt focus-visible:ring-green-600/20 dark:bg-green-400/10 dark:text-green-400 dark:focus-visible:ring-green-400/40 [a&]:hover:bg-green-600/5 dark:[a&]:hover:bg-green-400/5',
         'Out of Stock':
           'bg-destructive/10 [a&]:hover:bg-destructive/5 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 text-destructive',
         Limited:
@@ -8665,11 +8673,11 @@ const exportPaymentColumns: ColumnDef<ExportPayment>[] = [
 
       const styles = {
         success:
-          "bg-green-600/10 text-green-600 focus-visible:ring-green-600/20 dark:bg-green-400/10 dark:text-green-400 dark:focus-visible:ring-green-400/40 [a&]:hover:bg-green-600/5 dark:[a&]:hover:bg-green-400/5",
+          "bg-success-alt text-white focus-visible:ring-green-600/20 dark:bg-green-400/10 dark:text-green-400 dark:focus-visible:ring-green-400/40 [a&]:hover:bg-green-600/5 dark:[a&]:hover:bg-green-400/5",
         failed:
-          "bg-destructive/10 [a&]:hover:bg-destructive/5 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 text-destructive",
+          "bg-destructive text-white [a&]:hover:bg-destructive/5 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40",
         processing:
-          "bg-amber-600/10 text-amber-600 focus-visible:ring-amber-600/20 dark:bg-amber-400/10 dark:text-amber-400 dark:focus-visible:ring-amber-400/40 [a&]:hover:bg-amber-600/5 dark:[a&]:hover:bg-amber-400/5",
+          "bg-warning text-white focus-visible:ring-amber-600/20 dark:bg-amber-400/10 dark:text-amber-400 dark:focus-visible:ring-amber-400/40 [a&]:hover:bg-amber-600/5 dark:[a&]:hover:bg-amber-400/5",
       }[status];
 
       return (
@@ -8836,7 +8844,7 @@ const DataTableWithExportDemo = () => {
           </div>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="outline" size="sm">
+              <Button variant="outline" size="sm" aria-label="export button">
                 <DownloadIcon className="mr-2 h-4 w-4" />
                 Export
               </Button>
@@ -9023,7 +9031,7 @@ const columns: ColumnDef<ExportPayment>[] = [
     cell: ({ row }) => {
       const status = row.getValue('status') as string;
       const styles = {
-        success: 'bg-green-600/10 text-green-600',
+        success: 'bg-green-600/10 text-success-alt',
         failed: 'bg-destructive/10 text-destructive',
         processing: 'bg-amber-600/10 text-amber-600'
       }[status];
@@ -9153,7 +9161,7 @@ export default function DataTableWithExportDemo() {
           )}
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant='outline' size='sm'>
+              <Button variant='outline' size='sm' aria-label="export button">
                 <DownloadIcon className='mr-2 h-4 w-4' />
                 Export
               </Button>
@@ -10003,6 +10011,7 @@ const nestedRowsColumns: ColumnDef<OrganizationAccount>[] = [
             <button
               onClick={row.getToggleExpandedHandler()}
               className="flex items-center justify-center hover:bg-muted rounded p-0.5 -ml-1"
+              aria-label={row.getIsExpanded() ? "Collapse row" : "Expand row"}
             >
               {row.getIsExpanded() ? (
                 <ChevronDownIcon className="h-4 w-4 shrink-0" />
@@ -10308,6 +10317,7 @@ const columns: ColumnDef<OrganizationAccount>[] = [
             <button
               onClick={row.getToggleExpandedHandler()}
               className="flex items-center justify-center hover:bg-muted rounded p-0.5 -ml-1"
+              aria-label={row.getIsExpanded() ? "Collapse row" : "Expand row"}
             >
               {row.getIsExpanded() ? (
                 <ChevronDownIcon className="h-4 w-4 shrink-0" />
@@ -11111,7 +11121,7 @@ const rowSeparatorColumns: ColumnDef<ServiceItem>[] = [
       return (
         <span
           className={
-            value === "Active" ? "text-green-600" : "text-muted-foreground"
+            value === "Active" ? "text-success-alt" : "text-muted-foreground"
           }
         >
           {value}
@@ -11378,7 +11388,7 @@ const columns: ColumnDef<ServiceItem>[] = [
       if (row.original.isSeparator) return null;
       const value = row.getValue('alerts') as string;
       return (
-        <span className={value === 'Active' ? 'text-green-600' : 'text-muted-foreground'}>
+        <span className={value === 'Active' ? 'text-success-alt' : 'text-muted-foreground'}>
           {value}
         </span>
       );
@@ -11391,7 +11401,7 @@ const columns: ColumnDef<ServiceItem>[] = [
       if (row.original.isSeparator) return null;
       const value = row.getValue('fraudCenter') as string;
       return (
-        <span className={value === 'Active' ? 'text-green-600' : 'text-muted-foreground'}>
+        <span className={value === 'Active' ? 'text-success-alt' : 'text-muted-foreground'}>
           {value}
         </span>
       );
@@ -11680,7 +11690,7 @@ const richCellColumns: ColumnDef<DeviceInfo>[] = [
       const status = row.getValue("status") as string;
       const statusStyles =
         {
-          Active: "text-green-600",
+          Active: "text-success-alt",
           Inactive: "text-muted-foreground",
           Deactivated: "text-destructive",
           Suspended: "text-purple-600",
@@ -11698,6 +11708,7 @@ const richCellColumns: ColumnDef<DeviceInfo>[] = [
         <button
           onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
           className="ml-1"
+          aria-label="Sort by timestamps"
         >
           <svg
             className="h-4 w-4"
@@ -11742,7 +11753,7 @@ const richCellColumns: ColumnDef<DeviceInfo>[] = [
     id: "actions",
     header: "Action",
     cell: () => (
-      <button className="p-1 hover:bg-muted rounded">
+      <button className="p-1 hover:bg-muted rounded" aria-label="Refresh device">
         <svg
           className="h-5 w-5"
           fill="none"
@@ -11985,7 +11996,7 @@ const columns: ColumnDef<DeviceInfo>[] = [
     cell: ({ row }) => {
       const status = row.getValue('status') as string;
       const statusStyles = {
-        'Active': 'text-green-600',
+        'Active': 'text-success-alt',
         'Inactive': 'text-muted-foreground',
         'Deactivated': 'text-destructive',
         'Suspended': 'text-purple-600',
@@ -12213,7 +12224,7 @@ const dualHeaderColumns: ColumnDef<DualHeaderServiceData>[] = [
       return (
         <span
           className={
-            value === "Active" ? "text-green-600" : "text-muted-foreground"
+            value === "Active" ? "text-success-alt" : "text-muted-foreground"
           }
         >
           {value}
@@ -12229,7 +12240,7 @@ const dualHeaderColumns: ColumnDef<DualHeaderServiceData>[] = [
       return (
         <span
           className={
-            value === "Active" ? "text-green-600" : "text-muted-foreground"
+            value === "Active" ? "text-success-alt" : "text-muted-foreground"
           }
         >
           {value}
@@ -12332,7 +12343,7 @@ const DataTableWithDualHeadersDemo = () => {
                     <span
                       className={
                         row.getValue("alertsAlerts") === "Active"
-                          ? "text-green-600"
+                          ? "text-success-alt"
                           : "text-muted-foreground"
                       }
                     >
@@ -12343,7 +12354,7 @@ const DataTableWithDualHeadersDemo = () => {
                     <span
                       className={
                         row.getValue("alertsFraudCenter") === "Active"
-                          ? "text-green-600"
+                          ? "text-success-alt"
                           : "text-muted-foreground"
                       }
                     >
@@ -12493,7 +12504,7 @@ const columns: ColumnDef<DualHeaderServiceData>[] = [
     cell: ({ row }) => {
       const value = row.getValue('alertsAlerts') as string;
       return (
-        <span className={value === 'Active' ? 'text-green-600' : 'text-muted-foreground'}>
+        <span className={value === 'Active' ? 'text-success-alt' : 'text-muted-foreground'}>
           {value}
         </span>
       );
@@ -12505,7 +12516,7 @@ const columns: ColumnDef<DualHeaderServiceData>[] = [
     cell: ({ row }) => {
       const value = row.getValue('alertsFraudCenter') as string;
       return (
-        <span className={value === 'Active' ? 'text-green-600' : 'text-muted-foreground'}>
+        <span className={value === 'Active' ? 'text-success-alt' : 'text-muted-foreground'}>
           {value}
         </span>
       );
@@ -12575,12 +12586,12 @@ export default function DataTableWithDualHeadersDemo() {
                   <TableCell>{row.getValue('valuesMaxValue')}</TableCell>
                   <TableCell className='border-r'>{row.getValue('valuesExtraPercent')}</TableCell>
                   <TableCell>
-                    <span className={row.getValue('alertsAlerts') === 'Active' ? 'text-green-600' : 'text-muted-foreground'}>
+                    <span className={row.getValue('alertsAlerts') === 'Active' ? 'text-success-alt' : 'text-muted-foreground'}>
                       {row.getValue('alertsAlerts')}
                     </span>
                   </TableCell>
                   <TableCell className='border-r'>
-                    <span className={row.getValue('alertsFraudCenter') === 'Active' ? 'text-green-600' : 'text-muted-foreground'}>
+                    <span className={row.getValue('alertsFraudCenter') === 'Active' ? 'text-success-alt' : 'text-muted-foreground'}>
                       {row.getValue('alertsFraudCenter')}
                     </span>
                   </TableCell>
@@ -12757,6 +12768,7 @@ const nestedTableColumns: ColumnDef<MemberData>[] = [
       <button
         onClick={row.getToggleExpandedHandler()}
         className="flex items-center justify-center hover:bg-muted rounded p-1"
+        aria-label={row.getIsExpanded() ? "Collapse row" : "Expand row"}
       >
         {row.getIsExpanded() ? (
           <ChevronDownIcon className="h-4 w-4" />
@@ -13091,6 +13103,7 @@ const columns: ColumnDef<MemberData>[] = [
       <button
         onClick={row.getToggleExpandedHandler()}
         className='flex items-center justify-center hover:bg-muted rounded p-1'
+        aria-label={row.getIsExpanded() ? "Collapse row" : "Expand row"}
       >
         {row.getIsExpanded() ? (
           <ChevronDownIcon className='h-4 w-4' />
