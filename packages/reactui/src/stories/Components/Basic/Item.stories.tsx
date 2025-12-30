@@ -485,7 +485,7 @@ export const WithDropdown: Story = {
                 <Item {...args} size="sm" className="w-full p-2">
                   <ItemMedia>
                     <Avatar className="size-8">
-                      <AvatarImage src={person.avatar} className="grayscale" />
+                      <AvatarImage src={person.avatar} alt={person.username} className="grayscale" />
                       <AvatarFallback>
                         {person.username.charAt(0)}
                       </AvatarFallback>
