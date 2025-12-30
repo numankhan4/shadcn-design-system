@@ -1,6 +1,6 @@
-import * as React from 'react';
+﻿import * as React from 'react';
 import {Label} from '@c4/reactui/components/ui/label';
-import {FieldLabel} from "../../ui/field";
+import {FieldLabel} from '@c4/reactui/components/ui/field';
 
 
 /* -------------------------------------------------------
@@ -136,3 +136,5 @@ export const LabelPro = React.forwardRef<
 });
 
 LabelPro.displayName = 'LabelPro';
+
+

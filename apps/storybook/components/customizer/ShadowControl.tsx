@@ -1,7 +1,7 @@
-// Component Imports
+﻿// Component Imports
 import SliderWithInput from './SliderWithInput'
 import { ColorSwatch } from './ThemeColorPanel'
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '../index'
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@c4/reactui"
 
 type ShadowControlProps = {
   shadowColor: string
@@ -98,3 +98,4 @@ const ShadowControl = (props: ShadowControlProps) => {
 }
 
 export default ShadowControl
+

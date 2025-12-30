@@ -18,17 +18,11 @@ import ThemeColorPanel from './ThemeColorPanel'
 import HoldToSaveTheme from './HoldToSaveTheme'
 import ThemePresetSelect from './ThemePresetSelect'
 import ThemeVariablesDialog from './ThemeVariablesDialog'
-import {
-  Tabs,
-  TabsContent,
-  TabsList,
-  TabsTrigger,
-  ToggleGroup,
-  ToggleGroupItem,
-  Label,
-  Button,
-  ScrollArea
-} from "../index"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@c4/reactui/components/ui/tabs"
+import { ToggleGroup, ToggleGroupItem } from "@c4/reactui/components/ui/toggle-group"
+import { Label } from "@c4/reactui/components/ui/label"
+import { Button } from "@c4/reactui/components/ui/Button"
+import { ScrollArea } from "@c4/reactui/components/ui/scroll-area"
 
 // Config Imports
 import { DEFAULT_FONT_SANS, DEFAULT_FONT_SERIF, DEFAULT_FONT_MONO } from '../../config/theme'

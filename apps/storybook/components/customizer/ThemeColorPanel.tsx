@@ -1,4 +1,4 @@
-// Third-party Imports
+﻿// Third-party Imports
 import { useState, useEffect, useCallback } from 'react'
 import type { InputHTMLAttributes } from 'react'
 
@@ -6,7 +6,7 @@ import type { InputHTMLAttributes } from 'react'
 import type { ThemePreset, ThemeStyleProps } from '@c4/design-tokens/theme'
 
 // Component Imports
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '../index'
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@c4/reactui"
 
 // Hook Imports
 import { useSettings } from '../../hooks/useSettings'
@@ -328,3 +328,4 @@ const ThemeColorPanel = () => {
 }
 
 export default ThemeColorPanel
+

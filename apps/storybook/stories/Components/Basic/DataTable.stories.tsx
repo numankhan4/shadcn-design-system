@@ -92,7 +92,7 @@ import {
   PaginationItem,
   PaginationEllipsis,
 } from "@c4/reactui/components/ui/pagination"; 
-import { PaginationProGroup, PaginationProInfo, PaginationProNavigation, PaginationProPageSize,PaginationProWithInput } from '../../components/variants/pagination/pagination-pro';
+import { PaginationProGroup, PaginationProInfo, PaginationProNavigation, PaginationProPageSize,PaginationProWithInput } from '../../../components/variants/pagination/pagination-pro';
 import { Button } from "@c4/reactui/components/ui/Button";
 import { Input } from "@c4/reactui/components/ui/Input";
 import {

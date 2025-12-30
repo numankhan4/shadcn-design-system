@@ -1,8 +1,8 @@
-// React Imports
+﻿// React Imports
 import { useEffect, useState } from 'react'
 
 // Component Imports
-import { Label, Input, Slider } from '../index'
+import { Label, Input, Slider } from "@c4/reactui"
 
 type SliderWithInputProps = {
   value: number
@@ -64,3 +64,4 @@ const SliderWithInput = ({ value, onChange, min, max, step = 1, label, unit = 'p
 }
 
 export default SliderWithInput
+

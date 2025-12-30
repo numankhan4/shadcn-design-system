@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import * as React from "react"
 import { Card, Badge } from "@c4/reactui"
@@ -298,7 +298,7 @@ export const PaymentCardProNumber = React.forwardRef<HTMLDivElement, PaymentCard
       // Calculate how to split middle dots (2 + 4 for 6 dots, adjust for other counts)
       let middleDotsFormatted = ""
       if (middleMaskCount > 0) {
-        const dots = Array(middleMaskCount).fill("•").join("")
+        const dots = Array(middleMaskCount).fill("â€¢").join("")
         // Split as 2 + remaining (typically 2 + 4 for 16-digit cards)
         const firstGroup = dots.substring(0, 2)
         const secondGroup = dots.substring(2)
@@ -324,14 +324,14 @@ export const PaymentCardProNumber = React.forwardRef<HTMLDivElement, PaymentCard
 
     switch (effectiveMaskType) {
       case "full":
-        displayNumber = cardNumber.replace(/./g, "•")
+        displayNumber = cardNumber.replace(/./g, "â€¢")
         break
       case "last-four":
         // Mask all but last 4 digits
         if (cardNumber.length > 4) {
           const last4 = cardNumber.substring(cardNumber.length - 4)
           const maskLength = cardNumber.length - 4
-          displayNumber = "•".repeat(maskLength) + last4
+          displayNumber = "â€¢".repeat(maskLength) + last4
         }
         break
       case "custom":
@@ -341,7 +341,7 @@ export const PaymentCardProNumber = React.forwardRef<HTMLDivElement, PaymentCard
           if (!isNaN(start) && !isNaN(end)) {
             displayNumber =
               cardNumber.substring(0, start) +
-              "•".repeat(end - start) +
+              "â€¢".repeat(end - start) +
               cardNumber.substring(end)
           }
         }
@@ -391,7 +391,7 @@ export const PaymentCardProValidity = React.forwardRef<HTMLDivElement, PaymentCa
   ({ validity, validityLabel = "VALID THRU", className }, ref) => {
     const { size, maskValidity, variant } = usePaymentCardProContext()
 
-    const displayValidity = maskValidity ? "••/••" : validity
+    const displayValidity = maskValidity ? "â€¢â€¢/â€¢â€¢" : validity
 
     const labelSizeClasses = {
       sm: "text-xs",
@@ -425,7 +425,7 @@ export const PaymentCardProCVV = React.forwardRef<HTMLDivElement, PaymentCardPro
   ({ cvv, cvvLabel = "CVV", className }, ref) => {
     const { size, maskCVV, variant } = usePaymentCardProContext()
 
-    const displayCVV = maskCVV ? "•••" : cvv
+    const displayCVV = maskCVV ? "â€¢â€¢â€¢" : cvv
 
     const labelSizeClasses = {
       sm: "text-xs",
@@ -643,3 +643,5 @@ Usage Examples:
   <PaymentCardProFooter programName="Premium" cardNumber="5500000000000004" />
 </PaymentCardProGroup>
 */
+
+

@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import * as React from "react"
 import { 
@@ -552,3 +552,4 @@ export const SignatureRoot = React.forwardRef<SignatureRootRef, SignatureRootPro
 )
 
 SignatureRoot.displayName = "SignatureRoot"
+

@@ -1,4 +1,5 @@
 import type { StorybookConfig } from '@storybook/react-vite';
+import tailwindcss from '@tailwindcss/vite';
 
 // Official Storybook story ordering configuration
 const storyOrder = [
@@ -85,6 +86,18 @@ const config: StorybookConfig = {
 
   // Vite configuration
   async viteFinal(config) {
+    // Add Tailwind CSS Vite plugin with exclusion for shepherd.css
+    config.plugins = [
+      ...(config.plugins || []),
+      tailwindcss({
+        // Exclude shepherd.css from Tailwind processing
+        exclude: [
+          '**/shepherd.css',
+          /shepherd\.css$/,
+        ],
+      }),
+    ];
+
     // Add global define for CommonJS compatibility
     config.define = {
       ...config.define,

@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import * as React from "react"
 import { useSignatureContext } from "./signature-context-pro"
@@ -479,3 +479,4 @@ export const SignatureCanvas = React.forwardRef<HTMLCanvasElement, SignatureCanv
 )
 
 SignatureCanvas.displayName = "SignatureCanvas"
+

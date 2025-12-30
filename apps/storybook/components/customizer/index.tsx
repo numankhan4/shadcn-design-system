@@ -13,8 +13,8 @@ import 'shepherd.js/dist/css/shepherd.css'
 import ThemeControlPanel from './ThemeControlPanel'
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger, SheetClose, Button } from '@c4/reactui/components/index'
 
-// Styles Imports
-import './shepherd.css'
+// Styles Imports - Use ?raw to bypass Tailwind processing
+import shepherdStyles from './shepherd.css?raw'
 import { useSettings } from '../../hooks/useSettings'
 
 // Runtime Guard: Check if shepherd.js is available
@@ -118,24 +118,28 @@ export default function ThemeCustomizer() {
   }, [open, settings]);
 
   return (
-    <Sheet open={open} modal={false}>
-      <SheetTrigger asChild onClick={() => setOpen(true)}>
-        <Button className='cursor-pointer' aria-label='Theme customizer' data-tour='theme-customizer'>
-          <Palette className='h-4 w-4' />
-        </Button>
-      </SheetTrigger>
-      <SheetContent className='h-full w-full gap-0 sm:max-w-[400px] [&>button]:hidden'>
-        <SheetHeader className='min-h-(--header-height) flex-row items-center justify-between border-b border-dashed px-6'>
-          <SheetTitle>Theme Customizer</SheetTitle>
-          <SheetClose
-            className='hover:bg-muted flex size-7 cursor-pointer items-center justify-center rounded transition-colors'
-            onClick={() => { setOpen(false) }}
-          >
-            <X className='size-4' />
-          </SheetClose>
-        </SheetHeader>
-        <ThemeControlPanel />
-      </SheetContent>
-    </Sheet>
+    <>
+      {/* Inject shepherd.js custom styles */}
+      <style dangerouslySetInnerHTML={{ __html: shepherdStyles }} />
+      <Sheet open={open} modal={false}>
+        <SheetTrigger asChild onClick={() => setOpen(true)}>
+          <Button className='cursor-pointer' aria-label='Theme customizer' data-tour='theme-customizer'>
+            <Palette className='h-4 w-4' />
+          </Button>
+        </SheetTrigger>
+        <SheetContent className='h-full w-full gap-0 sm:max-w-[400px] [&>button]:hidden'>
+          <SheetHeader className='min-h-(--header-height) flex-row items-center justify-between border-b border-dashed px-6'>
+            <SheetTitle>Theme Customizer</SheetTitle>
+            <SheetClose
+              className='hover:bg-muted flex size-7 cursor-pointer items-center justify-center rounded transition-colors'
+              onClick={() => { setOpen(false) }}
+            >
+              <X className='size-4' />
+            </SheetClose>
+          </SheetHeader>
+          <ThemeControlPanel />
+        </SheetContent>
+      </Sheet>
+    </>
   )
 }

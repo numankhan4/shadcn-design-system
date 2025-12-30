@@ -1,4 +1,4 @@
-import * as React from 'react';
+﻿import * as React from 'react';
 import {Label, FieldLabel} from '@c4/reactui';
 
 
@@ -135,3 +135,5 @@ export const LabelPro = React.forwardRef<
 });
 
 LabelPro.displayName = 'LabelPro';
+
+

@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file color-picker.tsx
  * @description Interactive color selection component for React applications
  * Built with shadcn/ui principles, Tailwind CSS, and accessibility support
@@ -1404,3 +1404,5 @@ export { ColorArea, ColorSlider };
 
 // Alias for backward compatibility
 export { ColorPickerBeta as ColorPicker };
+
+

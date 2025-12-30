@@ -1,6 +1,6 @@
 import type { Preview } from '@storybook/react';
 // import { themes } from '@storybook/theming';
-import '@c4/reactui/index.css';
+import '../styles/globals.css';
 import './mdx-styles.css';
 
 const preview: Preview = {

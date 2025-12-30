@@ -1,10 +1,10 @@
-"use client";
+﻿"use client";
 
 import * as React from "react";
 import { Star } from "@c4/shad-icons";
 import { Slot } from "@radix-ui/react-slot";
 
-import { cn } from "../../../utils/cn";
+import { cn } from '@c4/reactui/lib/utils';
 /* -------------------------------------------------------
    Types
 ------------------------------------------------------- */
@@ -491,3 +491,4 @@ const RatingItemPro = React.forwardRef<HTMLDivElement, RatingItemProProps>(({
 RatingItemPro.displayName = "RatingItemPro";
 
 export { RatingPro, RatingItemPro };
+
