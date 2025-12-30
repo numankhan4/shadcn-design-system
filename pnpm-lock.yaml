@@ -552,6 +552,9 @@ importers:
         specifier: ^2.0.0
         version: 2.0.7(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
     devDependencies:
+      '@tailwindcss/postcss':
+        specifier: ^4.0.0
+        version: 4.1.16
       '@types/chroma-js':
         specifier: ^3.1.0
         version: 3.1.2
@@ -567,6 +570,9 @@ importers:
       postcss-cli:
         specifier: ^11.0.0
         version: 11.0.1(jiti@2.6.1)(postcss@8.5.6)
+      tailwindcss:
+        specifier: ^4.0.0
+        version: 4.1.16
       typescript:
         specifier: ^5.4.0
         version: 5.9.3

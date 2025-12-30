@@ -19,7 +19,7 @@ import {
   Input,
   Button
 } from '@c4/reactui'
-import { useSettings } from '@c4/reactui'
+import { useSettings } from '../hooks/useSettings'
 
 // Utils Imports
 import { toast } from '../utils/toast'

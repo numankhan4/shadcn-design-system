@@ -22,7 +22,7 @@ import {
 } from '@c4/reactui'
 
 // Hook Imports
-import { useSettings } from '@c4/reactui'
+import { useSettings } from '../hooks/useSettings'
 
 // Styles Imports
 import './shepherd.css'

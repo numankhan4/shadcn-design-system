@@ -27,7 +27,7 @@ import {
   Button,
   ScrollArea
 } from '@c4/reactui'
-import { useSettings } from '@c4/reactui'
+import { useSettings } from '../hooks/useSettings'
 
 // Config Imports
 import { DEFAULT_FONT_SANS, DEFAULT_FONT_SERIF, DEFAULT_FONT_MONO } from '../config/theme'

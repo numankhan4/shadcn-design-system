@@ -7,7 +7,7 @@ import type { ThemePreset, ThemeStyleProps } from '@c4/design-tokens/theme'
 
 // Component Imports
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@c4/reactui'
-import { useSettings } from '@c4/reactui'
+import { useSettings } from '../hooks/useSettings'
 
 // Utils Imports
 import { colorFormatter } from '../utils/color-converter'

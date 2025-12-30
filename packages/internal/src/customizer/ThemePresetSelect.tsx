@@ -20,7 +20,7 @@ import {
   Badge,
   cn
 } from '@c4/reactui'
-import { useSettings } from '@c4/reactui'
+import { useSettings } from '../hooks/useSettings'
 import CssImportDialog from './CssImportDialog'
 
 // Config Imports
