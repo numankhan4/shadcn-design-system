@@ -1487,7 +1487,7 @@ export const PinnedExpandedSidebar: Story = {
         </SidebarPro>
 
         <main className="flex-1 p-7 bg-background overflow-auto">
-          <SidebarTrigger className="hover:bg-accent-alt" onClick={(e) => {
+          <SidebarTrigger className="ml-8 hover:bg-accent-alt" onClick={(e) => {
             setLayout(layout === "compact" ? "expanded" : "compact")
             setInteractionMode(layout === "compact" ? "click" : "hover")
             setNestedMode(layout === "compact" ? "columns" : "collapsible")
@@ -1552,7 +1552,7 @@ export const PinnedExpandedWithHeadings: Story = {
           <SidebarProColumn level={0}>
             <SidebarProHeader className={cn(isMobile && "p-2")}>
               <VersionSwitcher layout={layout} versions={data.versions} defaultVersion={selectedVersion} />
-              <SidebarProHeaderSearch isShowSearchText={isShowLabel && layout === "compact"} placeholder="Search here" />
+              <SidebarProHeaderSearch inputClassName="bg-[var(--custom-background-input-30)] border-border " isShowSearchText={isShowLabel && layout === "compact"} placeholder="Search here" />
             </SidebarProHeader>
             <SidebarProContent >
               <SidebarProGroup className="px-2 py-0 ">
@@ -1760,7 +1760,7 @@ export const PinnedExpandedWithHeadings: Story = {
         </SidebarPro>
 
         <main className="flex-1 p-7 bg-background overflow-auto">
-          <SidebarTrigger className="hover:bg-accent-alt" onClick={(e) => {
+          <SidebarTrigger className="hover:bg-accent-alt ml-8" onClick={(e) => {
             setLayout(layout === "compact" ? "expanded" : "compact")
             setInteractionMode(layout === "compact" ? "click" : "hover")
             setNestedMode(layout === "compact" ? "columns" : "collapsible")
@@ -1821,7 +1821,7 @@ export const WithoutLabel2Groups: Story = {
           <SidebarProColumn level={0}>
             <SidebarProHeader className={cn(isMobile && "p-2")}>
               <VersionSwitcher layout={layout} versions={data.versions} defaultVersion={selectedVersion} />
-              <SidebarProHeaderSearch isShowSearchText={isShowLabel && layout === "compact"} placeholder="Search here" />
+              <SidebarProHeaderSearch inputClassName="bg-[var(--custom-background-input-30)] border-border " isShowSearchText={isShowLabel && layout === "compact"} placeholder="Search here" />
             </SidebarProHeader>
             <SidebarProContent >
               <SidebarProGroup className="px-2 py-0 ">
@@ -2141,7 +2141,7 @@ export const CompactWithLabelsAndHover: Story = {
           <SidebarProColumn level={0}>
             <SidebarProHeader className={cn(isMobile && "p-2")}>
               <VersionSwitcher layout={layout} versions={data.versions} defaultVersion={selectedVersion} />
-              <SidebarProHeaderSearch isShowSearchText={layout === "compact"} placeholder="Search here" />
+              <SidebarProHeaderSearch inputClassName="bg-[var(--custom-background-input-30)] border-border " isShowSearchText={layout === "compact"} placeholder="Search here" />
             </SidebarProHeader>
             <SidebarProContent >
               <SidebarProGroup className="px-2 py-0 ">
@@ -2402,7 +2402,7 @@ export const CompactWithClickMode: Story = {
           <SidebarProColumn level={0}>
             <SidebarProHeader className="pb-0 gap-0">
               <VersionSwitcher1 layout={layout} versions={data.versions} defaultVersion={selectedVersion} />
-              <SidebarProHeaderSearch placeholder="Search here" />
+              <SidebarProHeaderSearch inputClassName="bg-[var(--custom-background-input-30)] border-border " placeholder="Search here" />
             </SidebarProHeader>
             <SidebarProContent className="border-t-0 mt-3">
               <SidebarProGroup className="px-2 py-0">
@@ -2613,7 +2613,7 @@ export const CompactWithLabelsAndClick: Story = {
           <SidebarProColumn level={0}>
             <SidebarProHeader className={cn(isMobile && "p-2")}>
               <VersionSwitcher layout={layout} versions={data.versions} defaultVersion={selectedVersion} />
-              <SidebarProHeaderSearch isShowSearchText={layout === "compact"} placeholder="Search here" />
+              <SidebarProHeaderSearch inputClassName="bg-[var(--custom-background-input-30)] border-border " isShowSearchText={layout === "compact"} placeholder="Search here" />
             </SidebarProHeader>
             <SidebarProContent >
               <SidebarProGroup className="px-2 py-0 ">
@@ -2875,7 +2875,7 @@ export const CompactWithHoverMode: Story = {
           <SidebarProColumn level={0}>
             <SidebarProHeader className="pb-0 gap-0">
               <VersionSwitcher1 layout={layout} versions={data.versions} defaultVersion={selectedVersion} />
-              <SidebarProHeaderSearch className="" placeholder="Search here" />
+              <SidebarProHeaderSearch inputClassName="bg-[var(--custom-background-input-30)] border-border " placeholder="Search here" />
             </SidebarProHeader>
             <SidebarProContent className="border-t-0 mt-3">
               <SidebarProGroup className="px-2 py-0">
