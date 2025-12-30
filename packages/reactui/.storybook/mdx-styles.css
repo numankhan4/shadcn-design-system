@@ -56,6 +56,7 @@ html {
 .sbdocs-wrapper .sbdocs-content .sbdocs-title + div h3,
 .sbdocs-wrapper .sbdocs-content .sbdocs-title + div,
 .sbdocs-wrapper .sbdocs-content .sbdocs-title + div ul,
+.sbdocs-wrapper .sbdocs-content .sbdocs-title + div p,
 .sbdocs-wrapper .sbdocs-content .sbdocs-title + div li{
   color: var(--foreground) !important;
 }
@@ -479,3 +480,38 @@ div[class*="css-"][class*="khkg"] {
     border-color: var(--border);
     border-radius: 0;
 }
+
+.comboboxpro-props-table {
+    background: var(--background);
+    color: var(--foreground);
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 1rem;
+    margin-bottom: 2rem;
+  }
+  .comboboxpro-props-table thead tr th{
+    color: var(--foreground);
+  }
+  .comboboxpro-props-table th, .comboboxpro-props-table td {
+    border: 1px solid var(--border);
+    padding: 0.5rem 0.75rem;
+    text-align: left;
+  }
+  .comboboxpro-props-table tbody td {
+    color: var(--card-foreground) !important;
+  }
+  .comboboxpro-props-table th {
+    background: var(--muted);
+    color: var(--foreground);
+    font-weight: 600;
+  }
+  .comboboxpro-props-table tr:nth-child(even) td {
+    background: var(--muted-background, var(--background));
+  }
+  .comboboxpro-props-table code {
+    background: var(--code-bg, var(--muted));
+    color: var(--code-fg, var(--foreground));
+    border-radius: 4px;
+    padding: 0.1em 0.3em;
+    font-size: 0.95em;
+  }
