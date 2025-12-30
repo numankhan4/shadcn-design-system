@@ -539,14 +539,14 @@ function NavUser07({
   };
 
   return (
-    <SidebarProMenu className="py-2">
+    <SidebarProMenu className={cn("py-2")}>
       <SidebarMenuItem >
         <DropdownMenu onOpenChange={handleOpenChange}>
           <DropdownMenuTrigger asChild>
             <SidebarMenuButton
               size={temporarilyExpanded ? "lg" : size}
               className={cn("data-[state=open]:bg-sidebar-accent  data-[state=open]:text-sidebar-accent-foreground justify-center px-2 py-2 gap-2",
-                effectiveLayout === "compact" && "px-0 py-2 w-8 h-8 mx-auto"
+                effectiveLayout === "compact" && "px-2 py-2 w-8 h-8 mx-auto"
               )}
             >
               <Avatar className={temporarilyExpanded ? "h-8 w-8 rounded-lg" : avatarClassname}>
@@ -1473,21 +1473,21 @@ export const PinnedExpandedSidebar: Story = {
                 </SidebarProMenu>
               </SidebarProGroup>
             </SidebarProContent>
-            <SidebarProFooter className="border-0">
+            <SidebarProFooter className={cn("border-0 pb-0.5", layout==='compact'&& "pb-2.5")}>
               <NavBottom07 className="p-0" isMobile={isMobile} layout={layout} isShowLabel={isShowLabel && layout === "compact"} />
               <NavUser07
                 layout={layout}
                 size={isMobile || layout === "compact" ? "sm" : "lg"}
                 user={dataSidebar07.user}
-                avatarClassname={isMobile || layout === "compact" ? "h-6 w-6 rounded-lg" : "h-8 w-8 rounded-lg"}
+                avatarClassname={isMobile || layout === "compact" ? "h-8 w-8 rounded-lg" : "h-8 w-8 rounded-lg"}
               />
             </SidebarProFooter>
           </SidebarProColumn>
 
         </SidebarPro>
 
-        <main className="flex-1 p-7 bg-background overflow-auto">
-          <SidebarTrigger className="ml-8 hover:bg-accent-alt" onClick={(e) => {
+        <main className="flex-1 px-6 py-5 bg-background overflow-auto">
+          <SidebarTrigger className="hover:bg-accent-alt" onClick={(e) => {
             setLayout(layout === "compact" ? "expanded" : "compact")
             setInteractionMode(layout === "compact" ? "click" : "hover")
             setNestedMode(layout === "compact" ? "columns" : "collapsible")
@@ -1746,21 +1746,21 @@ export const PinnedExpandedWithHeadings: Story = {
                 </SidebarProMenu>
               </SidebarProGroup>
             </SidebarProContent>
-            <SidebarProFooter className="border-0">
+            <SidebarProFooter className={cn("border-0 pb-0.5", layout==='compact'&& "pb-2.5")}>
               <NavBottom07 className="p-0" isMobile={isMobile} layout={layout} isShowLabel={isShowLabel && layout === "compact"} />
               <NavUser07
                 layout={layout}
                 size={isMobile || layout === "compact" ? "sm" : "lg"}
                 user={dataSidebar07.user}
-                avatarClassname={isMobile || layout === "compact" ? "h-6 w-6 rounded-lg" : "h-8 w-8 rounded-lg"}
+                avatarClassname={isMobile || layout === "compact" ? "h-8 w-8 rounded-lg" : "h-8 w-8 rounded-lg"}
               />
             </SidebarProFooter>
           </SidebarProColumn>
 
         </SidebarPro>
 
-        <main className="flex-1 p-7 bg-background overflow-auto">
-          <SidebarTrigger className="hover:bg-accent-alt ml-8" onClick={(e) => {
+        <main className="flex-1 px-6 py-5 bg-background overflow-auto">
+          <SidebarTrigger className="hover:bg-accent-alt" onClick={(e) => {
             setLayout(layout === "compact" ? "expanded" : "compact")
             setInteractionMode(layout === "compact" ? "click" : "hover")
             setNestedMode(layout === "compact" ? "columns" : "collapsible")
@@ -2072,19 +2072,19 @@ export const WithoutLabel2Groups: Story = {
               </SidebarProGroup>
 
             </SidebarProContent>
-            <SidebarProFooter className="border-0">
+            <SidebarProFooter className={cn("border-0 pb-0.5", layout==='compact'&& "pb-2.5")}>
               <NavUser07
                 layout={layout}
                 size={isMobile || layout === "compact" ? "sm" : "lg"}
                 user={dataSidebar07.user}
-                avatarClassname={isMobile || layout === "compact" ? "h-5 w-5 rounded-lg" : "h-8 w-8 rounded-lg"}
+                avatarClassname={isMobile || layout === "compact" ? "h-8 w-8 rounded-lg" : "h-8 w-8 rounded-lg"}
               />
             </SidebarProFooter>
           </SidebarProColumn>
 
         </SidebarPro>
 
-        <main className="flex-1 p-7 bg-background overflow-auto">
+        <main className="flex-1 px-6 py-5 bg-background overflow-auto">
           <SidebarTrigger className="hover:bg-accent-alt" onClick={(e) => {
             setLayout(layout === "compact" ? "expanded" : "compact")
             setInteractionMode(layout === "compact" ? "click" : "hover")
@@ -2335,20 +2335,20 @@ export const CompactWithLabelsAndHover: Story = {
                 </SidebarProMenu>
               </SidebarProGroup>
             </SidebarProContent>
-            <SidebarProFooter className="border-0">
+            <SidebarProFooter className={cn("border-0 pb-0.5", layout==='compact'&& "pb-2.5")}>
               <NavBottom07 className="p-0" isMobile={isMobile} layout={layout} isShowLabel={layout === "compact"} />
               <NavUser07
                 layout={layout}
                 size={layout === "compact" ? "sm" : "lg"}
                 user={dataSidebar07.user}
-                avatarClassname={layout === "compact" ? "h-6 w-6 rounded-lg" : "h-8 w-8 rounded-lg"}
+                avatarClassname={layout === "compact" ? "h-8 w-8 rounded-lg" : "h-8 w-8 rounded-lg"}
               />
             </SidebarProFooter>
           </SidebarProColumn>
 
         </SidebarPro>
 
-        <main className="flex-1 p-7 bg-background overflow-auto">
+        <main className="flex-1 px-6 py-5 bg-background overflow-auto">
 
 
         </main>
@@ -2550,14 +2550,14 @@ export const CompactWithClickMode: Story = {
               </SidebarProGroup>
             </SidebarProContent>
             <NavBottom07   />
-            <SidebarProFooter className="border-0">
-              <NavUser07 avatarClassname="h-4 w-4 rounded-lg" size="sm" user={dataSidebar07.user} />
+            <SidebarProFooter className={cn("border-0 pb-0.5", layout==='compact'&& "pb-2.5")}>
+              <NavUser07 avatarClassname="h-8 w-8 rounded-lg" size="sm" user={dataSidebar07.user} />
             </SidebarProFooter>
           </SidebarProColumn>
 
         </SidebarPro>
 
-        <main className="flex-1 p-7 bg-background overflow-auto">
+        <main className="flex-1 px-6 py-5 bg-background overflow-auto">
           {/* <SidebarTrigger onClick={(e) => {
             setLayout(layout === "compact" ? "expanded" : "compact")
           }} /> */}
@@ -2807,20 +2807,20 @@ export const CompactWithLabelsAndClick: Story = {
                 </SidebarProMenu>
               </SidebarProGroup>
             </SidebarProContent>
-            <SidebarProFooter className="border-0">
+            <SidebarProFooter className={cn("border-0 pb-0.5", layout==='compact'&& "pb-2.5")}>
               <NavBottom07 isMobile={isMobile} className="p-0" layout={layout} isShowLabel={layout === "compact"} />
               <NavUser07
                 layout={layout}
                 size={layout === "compact" ? "sm" : "lg"}
                 user={dataSidebar07.user}
-                avatarClassname={layout === "compact" ? "h-6 w-6 rounded-lg" : "h-8 w-8 rounded-lg"}
+                avatarClassname={layout === "compact" ? "h-8 w-8 rounded-lg" : "h-8 w-8 rounded-lg"}
               />
             </SidebarProFooter>
           </SidebarProColumn>
 
         </SidebarPro>
 
-        <main className="flex-1 p-7 bg-background overflow-auto">
+        <main className="flex-1 px-6 py-5 bg-background overflow-auto">
           {/* <SidebarTrigger onClick={(e) => {
             setLayout(layout === "compact" ? "expanded" : "compact")
           }} /> */}
@@ -3023,14 +3023,14 @@ export const CompactWithHoverMode: Story = {
               </SidebarProGroup>
             </SidebarProContent>
             <NavBottom07 />
-            <SidebarProFooter className="border-0">
-              <NavUser07 avatarClassname="h-4 w-4 rounded-lg" size="sm" user={dataSidebar07.user} />
+            <SidebarProFooter className={cn("border-0 pb-0.5", layout==='compact'&& "pb-2.5")}>
+              <NavUser07 avatarClassname="h-8 w-8 rounded-lg" size="sm" user={dataSidebar07.user} />
             </SidebarProFooter>
           </SidebarProColumn>
 
         </SidebarPro>
 
-        <main className="flex-1 p-7 bg-background overflow-auto">
+        <main className="flex-1 px-6 py-5 bg-background overflow-auto">
           {/* <SidebarTrigger onClick={(e) => {
             setLayout(layout === "compact" ? "expanded" : "compact")
           }} /> */}

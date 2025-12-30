@@ -1536,7 +1536,7 @@ export const Sizes: Story = {
 										variant="outline"
 										data-empty={!xsDate}
 										className={cn(
-											"w-full justify-start text-left font-normal h-7 !px-2 !py-1 text-xs rounded-sm hover:!bg-accent-alt",
+											"w-full justify-start text-left font-normal h-7 !px-2.5 !py-1 text-xs rounded-sm hover:!bg-accent-alt",
 											xsDate ? "text-foreground hover:text-foreground" : "text-muted-foreground hover:text-muted-foreground"
 										)}
 									>
