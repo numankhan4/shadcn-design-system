@@ -108,7 +108,7 @@ export const Overview: Story = {
     const adjustedTotalComponents = summary.ui + groupedVariantCount + summary.custom;
 
     return (
-      <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 py-8">
+      <div className="min-h-screen bg-background from-slate-50 to-slate-100 py-8">
         <div className="w-full px-8">
           {/* Header */}
           <div className="mb-12">
@@ -164,7 +164,7 @@ export const Overview: Story = {
           {/* Component Categories */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 mb-12">
             {/* UI Components */}
-            <div className="bg-white rounded-lg shadow-md p-8">
+            <div className="bg-background border rounded-lg shadow-md p-8">
               <h3 className="text-2xl font-bold text-[var(--foreground)] mb-4">🎨 UI Components</h3>
               <p className="text-[var(--muted-foreground)] mb-4">
                 <span className="font-semibold text-[var(--info)]">{summary.ui} components</span> - shadcn default components
@@ -182,7 +182,7 @@ export const Overview: Story = {
             </div>
 
             {/* Variant Components */}
-            <div className="bg-white rounded-lg shadow-md p-8">
+            <div className="bg-background border rounded-lg shadow-md p-8">
               <h3 className="text-2xl font-bold text-[var(--foreground)] mb-4">✨ Variant Components</h3>
               <p className="text-[var(--muted-foreground)] mb-4">
                 <span className="font-semibold text-[var(--success)]">{groupedVariantCount} components</span> - Extended from shadcn
@@ -209,7 +209,7 @@ export const Overview: Story = {
             </div>
 
             {/* Custom Components */}
-            <div className="bg-white rounded-lg shadow-md p-8">
+            <div className="bg-background border rounded-lg shadow-md p-8">
               <h3 className="text-2xl font-bold text-[var(--foreground)] mb-4">🚀 Custom Components</h3>
               <p className="text-[var(--muted-foreground)] mb-4">
                 <span className="font-semibold text-[var(--theme-purple)]">{summary.custom} components</span> - Built from scratch
@@ -228,7 +228,7 @@ export const Overview: Story = {
           </div>
 
           {/* Custom Hooks */}
-          <div className="bg-white rounded-lg shadow-md p-8 mb-12">
+          <div className="bg-background border rounded-lg shadow-md p-8 mb-12">
             <h3 className="text-2xl font-bold text-[var(--foreground)] mb-4">🪝 Custom Hooks</h3>
             <p className="text-[var(--muted-foreground)] mb-6">
               <span className="font-semibold text-[var(--warning)]">{summary.hooks} hooks</span> - Reusable React hooks for common patterns
@@ -244,7 +244,7 @@ export const Overview: Story = {
           </div>
 
           {/* Component Details Table */}
-          <div className="bg-white rounded-lg shadow-md p-8 mb-12">
+          <div className="bg-background border rounded-lg shadow-md p-8 mb-12">
             <h3 className="text-2xl font-bold text-[var(--foreground)] mb-6">📋 Component Inventory</h3>
             
             {/* UI Components Table */}
@@ -260,7 +260,7 @@ export const Overview: Story = {
                   </thead>
                   <tbody>
                     {components.ui.map((comp, idx) => (
-                      <tr key={idx} className={`border-b border-[var(--border)] ${idx % 2 === 0 ? 'bg-[var(--accent)]' : 'bg-white'}`}>
+                      <tr key={idx} className={`border-b border-[var(--border)] ${idx % 2 === 0 ? 'bg-[var(--accent)]' : 'bg-background'}`}>
                         <td className="px-4 py-2 text-gray-500 font-medium">{idx + 1}</td>
                         <td className="px-4 py-2 text-[var(--foreground)]">{comp}</td>
                       </tr>
@@ -284,7 +284,7 @@ export const Overview: Story = {
                   </thead>
                   <tbody>
                     {Object.entries(groupedVariants).map(([baseName, subComponents], idx) => (
-                      <tr key={idx} className={`border-b border-[var(--border)] ${idx % 2 === 0 ? 'bg-[var(--accent)]' : 'bg-white'}`}>
+                      <tr key={idx} className={`border-b border-[var(--border)] ${idx % 2 === 0 ? 'bg-[var(--accent)]' : 'bg-background'}`}>
                         <td className="px-4 py-2 text-gray-500 font-medium">{idx + 1}</td>
                         <td className="px-4 py-2 text-[var(--foreground)] font-semibold">{formatComponentName(baseName)}</td>
                         <td className="px-4 py-2 text-gray-500 text-xs">
@@ -318,7 +318,7 @@ export const Overview: Story = {
                   </thead>
                   <tbody>
                     {components.custom.map((comp, idx) => (
-                      <tr key={idx} className={`border-b border-[var(--border)] ${idx % 2 === 0 ? 'bg-[var(--accent)]' : 'bg-white'}`}>
+                      <tr key={idx} className={`border-b border-[var(--border)] ${idx % 2 === 0 ? 'bg-[var(--accent)]' : 'bg-background'}`}>
                         <td className="px-4 py-2 text-gray-500 font-medium">{idx + 1}</td>
                         <td className="px-4 py-2 text-[var(--foreground)]">{comp}</td>
                       </tr>
@@ -330,11 +330,11 @@ export const Overview: Story = {
           </div>
 
           {/* Usage Section */}
-          <div className="bg-white rounded-lg shadow-md p-8 mb-12">
+          <div className="bg-background border rounded-lg shadow-md p-8 mb-12">
             <h3 className="text-2xl font-bold text-[var(--foreground)] mb-6">Usage</h3>
             <p className="text-[var(--muted-foreground)] mb-6">All components are available for import from the main package:</p>
-            <div className="bg-[var(--foreground)] rounded-lg p-4 !text-primary-foreground font-mono text-sm overflow-x-auto">
-              <pre className="whitespace-pre-wrap p-3 !text-primary-foreground">{`// UI components (shadcn default)
+            <div className="bg-[var(--background)] border rounded-lg p-4 !text-foreground font-mono text-sm overflow-x-auto">
+              <pre className="whitespace-pre-wrap p-3 !text-foreground">{`// UI components (shadcn default)
 import { Button, Input, Dialog, Card } from '@c4/reactui';
 
 // Variant components (extended from shadcn)
