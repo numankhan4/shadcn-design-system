@@ -539,14 +539,14 @@ function NavUser07({
   };
 
   return (
-    <SidebarProMenu className="py-2">
+    <SidebarProMenu className={cn("py-2")}>
       <SidebarMenuItem >
         <DropdownMenu onOpenChange={handleOpenChange}>
           <DropdownMenuTrigger asChild>
             <SidebarMenuButton
               size={temporarilyExpanded ? "lg" : size}
               className={cn("data-[state=open]:bg-sidebar-accent  data-[state=open]:text-sidebar-accent-foreground justify-center px-2 py-2 gap-2",
-                effectiveLayout === "compact" && "px-0 py-2 w-8 h-8 mx-auto"
+                effectiveLayout === "compact" && "px-2 py-2 w-8 h-8 mx-auto"
               )}
             >
               <Avatar className={temporarilyExpanded ? "h-8 w-8 rounded-lg" : avatarClassname}>
@@ -1473,7 +1473,7 @@ export const PinnedExpandedSidebar: Story = {
                 </SidebarProMenu>
               </SidebarProGroup>
             </SidebarProContent>
-            <SidebarProFooter className="border-0">
+            <SidebarProFooter className={cn("border-0 pb-0.5", layout==='compact'&& "pb-2.5")}>
               <NavBottom07 className="p-0" isMobile={isMobile} layout={layout} isShowLabel={isShowLabel && layout === "compact"} />
               <NavUser07
                 layout={layout}
@@ -1746,7 +1746,7 @@ export const PinnedExpandedWithHeadings: Story = {
                 </SidebarProMenu>
               </SidebarProGroup>
             </SidebarProContent>
-            <SidebarProFooter className="border-0">
+            <SidebarProFooter className={cn("border-0 pb-0.5", layout==='compact'&& "pb-2.5")}>
               <NavBottom07 className="p-0" isMobile={isMobile} layout={layout} isShowLabel={isShowLabel && layout === "compact"} />
               <NavUser07
                 layout={layout}
@@ -2072,7 +2072,7 @@ export const WithoutLabel2Groups: Story = {
               </SidebarProGroup>
 
             </SidebarProContent>
-            <SidebarProFooter className="border-0">
+            <SidebarProFooter className={cn("border-0 pb-0.5", layout==='compact'&& "pb-2.5")}>
               <NavUser07
                 layout={layout}
                 size={isMobile || layout === "compact" ? "sm" : "lg"}
@@ -2335,7 +2335,7 @@ export const CompactWithLabelsAndHover: Story = {
                 </SidebarProMenu>
               </SidebarProGroup>
             </SidebarProContent>
-            <SidebarProFooter className="border-0">
+            <SidebarProFooter className={cn("border-0 pb-0.5", layout==='compact'&& "pb-2.5")}>
               <NavBottom07 className="p-0" isMobile={isMobile} layout={layout} isShowLabel={layout === "compact"} />
               <NavUser07
                 layout={layout}
@@ -2550,7 +2550,7 @@ export const CompactWithClickMode: Story = {
               </SidebarProGroup>
             </SidebarProContent>
             <NavBottom07   />
-            <SidebarProFooter className="border-0">
+            <SidebarProFooter className={cn("border-0 pb-0.5", layout==='compact'&& "pb-2.5")}>
               <NavUser07 avatarClassname="h-8 w-8 rounded-lg" size="sm" user={dataSidebar07.user} />
             </SidebarProFooter>
           </SidebarProColumn>
@@ -2807,7 +2807,7 @@ export const CompactWithLabelsAndClick: Story = {
                 </SidebarProMenu>
               </SidebarProGroup>
             </SidebarProContent>
-            <SidebarProFooter className="border-0">
+            <SidebarProFooter className={cn("border-0 pb-0.5", layout==='compact'&& "pb-2.5")}>
               <NavBottom07 isMobile={isMobile} className="p-0" layout={layout} isShowLabel={layout === "compact"} />
               <NavUser07
                 layout={layout}
@@ -3023,7 +3023,7 @@ export const CompactWithHoverMode: Story = {
               </SidebarProGroup>
             </SidebarProContent>
             <NavBottom07 />
-            <SidebarProFooter className="border-0">
+            <SidebarProFooter className={cn("border-0 pb-0.5", layout==='compact'&& "pb-2.5")}>
               <NavUser07 avatarClassname="h-8 w-8 rounded-lg" size="sm" user={dataSidebar07.user} />
             </SidebarProFooter>
           </SidebarProColumn>
