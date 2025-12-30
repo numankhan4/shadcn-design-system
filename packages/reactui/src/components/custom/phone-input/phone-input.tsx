@@ -140,7 +140,7 @@ export const Flag = React.memo(({country, countryName, unicodeFlags = false}: Fl
 
     return (
         <span
-            className="flex h-4 w-6 overflow-hidden rounded-sm bg-foreground/20 [&_svg:not([class*='size-'])]:size-full">
+            className="flex h-3 w-4 my-0.5 overflow-hidden bg-foreground/20 [&_svg:not([class*='size-'])]:size-full">
             {FlagSvg ? (
                 <span className={'[&_svg]:h-full [&_svg]:w-full'}>
                     <FlagSvg
@@ -247,7 +247,7 @@ export const CountrySelect: React.FC<CountrySelectProps> = ({
                     disabled={disabled}
                     className={cn(
                         inputVariants({size, filled, pill}),
-                        "flex items-center gap-1 rounded-e-none rounded-s-md border-r-0 focus:z-10",
+                        "flex items-center gap-1 rounded-e-none rounded-s-md border-r-0 focus:z-10 p-3",
                         pill ? "rounded-full rounded-r-none" : "rounded-s-md rounded-e-none",
                         "focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
                         disabled && "opacity-70 cursor-not-allowed"
@@ -257,7 +257,7 @@ export const CountrySelect: React.FC<CountrySelectProps> = ({
                         <Flag country={selectedCountry} countryName={selectedCountry} unicodeFlags={unicodeFlags}/>
                     ) : (
                         <span
-                            className="flex h-4 w-6 overflow-hidden rounded-sm bg-foreground/20 [&_svg]:h-full [&_svg]:w-full"/>
+                            className="flex h-3 w-4 my-0.5 overflow-hidden rounded-xs bg-foreground/20 [&_svg]:h-full [&_svg]:w-full"/>
                     )}
                     <ChevronsUpDownIcon
                         className={cn("-mr-1 size-3.5", disabled ? "hidden" : "opacity-100")}
@@ -311,7 +311,7 @@ const CustomPhoneInput = forwardRef<HTMLInputElement, CustomInputProps & { size?
                 aria-invalid={!!showError}
                 className={cn(
                     inputVariants({size: (size as "xs" | "sm" | "md" | "lg")}),
-                    "pr-10 rounded-l-none",
+                    "pr-10 rounded-l-none", size === "xs" && "pl-2.5", size==="sm" && 'pl-3', size=== "lg" && "pl-3.5",size=== "md" && "pl-3",
                     showError && "border-destructive focus-visible:ring-destructive/40"
                 )}
             />

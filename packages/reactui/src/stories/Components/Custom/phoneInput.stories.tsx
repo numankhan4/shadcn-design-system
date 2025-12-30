@@ -166,7 +166,7 @@ export const SizeExtraSmall: Story = {
     render: () => {
         const [value, setValue] = useState<E164Number | undefined>();
         return (
-            <Field>
+            <Field className="gap-1">
                 <FieldLabel className="text-xs font-medium">Extra Small (xs)</FieldLabel>
                 <PhoneNumberInput
                     size="xs"
@@ -188,7 +188,7 @@ export const SizeSmall: Story = {
     render: () => {
         const [value, setValue] = useState<E164Number | undefined>();
         return (
-            <Field>
+            <Field className="gap-1">
                 <FieldLabel className="text-sm font-medium">Small Size</FieldLabel>
                 <PhoneNumberInput
                     size="sm"
@@ -210,7 +210,7 @@ export const SizeMedium: Story = {
     render: () => {
         const [value, setValue] = useState<E164Number | undefined>();
         return (
-            <Field>
+            <Field className="gap-1">
                 <FieldLabel className="text-sm font-medium">Medium Size (Default)</FieldLabel>
                 <PhoneNumberInput
                     size="md"
@@ -232,7 +232,7 @@ export const SizeLarge: Story = {
     render: () => {
         const [value, setValue] = useState<E164Number | undefined>();
         return (
-            <Field>
+            <Field className="gap-1">
                 <FieldLabel className="text-sm font-medium">Large Size</FieldLabel>
                 <PhoneNumberInput
                     size="lg"
