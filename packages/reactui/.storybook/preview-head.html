@@ -88,47 +88,50 @@
   .docs-story,
   .docs-story>div,
   .sbdocs-preview,
-  .sbdocs-preview>div,
+  /* .sbdocs-preview>div, */
   #storybook-preview-wrapper .sb-show-main {
     background-color: var(--background) !important;
     color: var(--foreground) !important;
   }
 
-  pre,
+  /* pre,
   code {
+    background-color: #101010 !important;
     color: var(--foreground);
     border: 1px solid;
     border-color: var(--border);
-  }
-
-  [data-theme="dark"] pre,
-  [data-theme="dark"] code {
-    background-color: #101010 !important;
-  }
-
-  [data-theme="highContrastDark"] pre,
-  [data-theme="highContrastDark"] code {
-    background-color: #101010 !important;
-  }
-
-  pre span[class=""] {
+  } */
+  /* pre span[class=""] {
     color: var(--foreground) !important;
   }
 
   pre span[class=""],
   pre span:not([class*=" "]) {
     color: var(--foreground) !important;
-  }
+  } */
 
-  pre .token.imports,
+  /* pre .token.imports,
   pre .token.plain-text,
    pre .token.function,
   pre .token.punctuation {
      color: var(--foreground) !important;
-  }
+  } */
 
   pre .docblock-source {
-    border: 0;
+    border: 1px solid var(--border) !important;
+  }
+
+  [data-theme="dark"] pre .docblock-source pre {
+    background-color: #101010 !important;
+    color: var(--foreground) !important;
+    border: 1px solid var(--border) !important;
+  }
+
+  [data-theme="dark"] pre .docblock-source pre .token.imports,
+  [data-theme="dark"] pre .docblock-source pre .token.plain-text,
+  [data-theme="dark"] pre .docblock-source pre .token.function,
+  [data-theme="dark"] pre .docblock-source pre .token.punctuation {
+    color: var(--foreground) !important;
   }
 
 
