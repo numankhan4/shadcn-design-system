@@ -369,7 +369,7 @@ function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
 			<SidebarContent>
 				{data.navMain.map((item) => (
 					<SidebarGroup key={item.title}>
-						<SidebarGroupLabel>{item.title}</SidebarGroupLabel>
+						<SidebarGroupLabel className="text-sidebar-foreground/80">{item.title}</SidebarGroupLabel>
 						<SidebarGroupContent>
 							<SidebarMenu>
 								{item.items.map((item) => (
@@ -1832,7 +1832,7 @@ function NavMain04({
 }) {
 	return (
 		<SidebarGroup>
-			<SidebarGroupLabel>Platform</SidebarGroupLabel>
+			<SidebarGroupLabel className="text-sidebar-foreground/80">Platform</SidebarGroupLabel>
 			<SidebarMenu>
 				{items.map((item) => (
 					<Collapsible key={item.title} asChild defaultOpen={item.isActive}>
@@ -1887,7 +1887,7 @@ function NavProjects04({
 
 	return (
 		<SidebarGroup className="group-data-[collapsible=icon]:hidden">
-			<SidebarGroupLabel>Projects</SidebarGroupLabel>
+			<SidebarGroupLabel className="text-sidebar-foreground/80">Projects</SidebarGroupLabel>
 			<SidebarMenu>
 				{projects.map((item) => (
 					<SidebarMenuItem key={item.name}>
@@ -3607,7 +3607,7 @@ function NavFavorites06({
 
 	return (
 		<SidebarGroup className="group-data-[collapsible=icon]:hidden">
-			<SidebarGroupLabel>Favorites</SidebarGroupLabel>
+			<SidebarGroupLabel className="text-sidebar-foreground/80">Favorites</SidebarGroupLabel>
 			<SidebarMenu>
 				{favorites.map((item) => (
 					<SidebarMenuItem key={item.name}>
@@ -3652,7 +3652,7 @@ function NavFavorites06({
 					</SidebarMenuItem>
 				))}
 				<SidebarMenuItem>
-					<SidebarMenuButton className="text-sidebar-foreground/70">
+					<SidebarMenuButton className="text-sidebar-foreground/80">
 						<MoreHorizontal />
 						<span>More</span>
 					</SidebarMenuButton>
@@ -3677,12 +3677,12 @@ function NavWorkspaces06({
 }) {
 	return (
 		<SidebarGroup>
-			<SidebarGroupLabel>Workspaces</SidebarGroupLabel>
+			<SidebarGroupLabel className="text-sidebar-foreground/80">Workspaces</SidebarGroupLabel>
 			<SidebarGroupContent>
 				<SidebarMenu>
 					{workspaces.map((workspace) => (
-						<Collapsible key={workspace.name}>
-							<SidebarMenuItem>
+						<SidebarMenuItem key={workspace.name}>
+							<Collapsible>
 								<SidebarMenuButton asChild>
 									<a href="#">
 										<span>{workspace.emoji}</span>
@@ -3693,11 +3693,12 @@ function NavWorkspaces06({
 									<SidebarMenuAction
 										className="bg-sidebar-accent text-sidebar-accent-foreground left-2 data-[state=open]:rotate-90"
 										showOnHover
+										aria-label={`Toggle ${workspace.name} pages`}
 									>
 										<ChevronRight />
 									</SidebarMenuAction>
 								</CollapsibleTrigger>
-								<SidebarMenuAction showOnHover>
+								<SidebarMenuAction showOnHover aria-label={`Add page to ${workspace.name}`}>
 									<Plus />
 								</SidebarMenuAction>
 								<CollapsibleContent>
@@ -3714,11 +3715,11 @@ function NavWorkspaces06({
 										))}
 									</SidebarMenuSub>
 								</CollapsibleContent>
-							</SidebarMenuItem>
-						</Collapsible>
+							</Collapsible>
+						</SidebarMenuItem>
 					))}
 					<SidebarMenuItem>
-						<SidebarMenuButton className="text-sidebar-foreground/70">
+						<SidebarMenuButton className="text-sidebar-foreground/80">
 							<MoreHorizontal />
 							<span>More</span>
 						</SidebarMenuButton>
@@ -3739,12 +3740,12 @@ function NavActions06() {
 	return (
 		<div className="flex items-center gap-2 text-sm">
 			<div className="text-muted-foreground hidden font-medium md:inline-block">Edit Oct 08</div>
-			<Button variant="ghost" size="icon" className="h-7 w-7">
+			<Button variant="ghost" size="icon" className="h-7 w-7" aria-label="Add to favorites">
 				<Star />
 			</Button>
 			<Popover open={isOpen} onOpenChange={setIsOpen}>
 				<PopoverTrigger asChild>
-					<Button variant="ghost" size="icon" className="data-[state=open]:bg-accent h-7 w-7">
+					<Button variant="ghost" size="icon" className="data-[state=open]:bg-accent h-7 w-7" aria-label="More actions">
 						<MoreHorizontal />
 					</Button>
 				</PopoverTrigger>
@@ -4158,16 +4159,18 @@ function Tree07({ item }: { item: string | any[] }) {
 
 	if (!items.length) {
 		return (
-			<SidebarMenuButton isActive={name === "button.tsx"} className="data-[active=true]:bg-transparent">
-				<File />
-				{name}
-			</SidebarMenuButton>
+			<SidebarMenuItem>
+				<SidebarMenuButton isActive={name === "button.tsx"} className="data-[active=true]:bg-transparent">
+					<File />
+					{name}
+				</SidebarMenuButton>
+			</SidebarMenuItem>
 		);
 	}
 
 	return (
 		<SidebarMenuItem>
-			<Collapsible
+			<Collapsible	
 				className="group/collapsible [&[data-state=open]>button>svg:first-child]:rotate-90"
 				defaultOpen={name === "components" || name === "ui"}
 			>
@@ -4195,7 +4198,7 @@ function AppSidebar07({ ...props }: React.ComponentProps<typeof Sidebar>) {
 		<Sidebar {...props}>
 			<SidebarContent>
 				<SidebarGroup>
-					<SidebarGroupLabel>Changes</SidebarGroupLabel>
+					<SidebarGroupLabel className="text-sidebar-foreground/80">Changes</SidebarGroupLabel>
 					<SidebarGroupContent>
 						<SidebarMenu>
 							{data07.changes.map((item, index) => (
@@ -4211,7 +4214,7 @@ function AppSidebar07({ ...props }: React.ComponentProps<typeof Sidebar>) {
 					</SidebarGroupContent>
 				</SidebarGroup>
 				<SidebarGroup>
-					<SidebarGroupLabel>Files</SidebarGroupLabel>
+					<SidebarGroupLabel className="text-sidebar-foreground/80">Files</SidebarGroupLabel>
 					<SidebarGroupContent>
 						<SidebarMenu>
 							{data07.tree.map((item, index) => (
@@ -5345,7 +5348,7 @@ function AppSidebar10({ ...props }: React.ComponentProps<typeof Sidebar>) {
 		<Sidebar {...props}>
 			<SidebarContent>
 				<SidebarGroup>
-					<SidebarGroupLabel>Table of Contents</SidebarGroupLabel>
+					<SidebarGroupLabel className="text-sidebar-foreground/80">Table of Contents</SidebarGroupLabel>
 					<SidebarGroupContent>
 						<SidebarMenu>
 							{data10.navMain.map((item) => (
@@ -5763,8 +5766,8 @@ function AppSidebarCollapsible05({ ...props }: React.ComponentProps<typeof Sideb
 				<SidebarGroup>
 					<SidebarMenu>
 						{dataSidebar05.navMain.map((item, index) => (
-							<Collapsible key={item.title} defaultOpen={index === 1} className="group/collapsible">
-								<SidebarMenuItem>
+							<SidebarMenuItem key={item.title}>
+								<Collapsible defaultOpen={index === 1} className="group/collapsible">
 									<CollapsibleTrigger asChild>
 										<SidebarMenuButton>
 											{item.title}{" "}
@@ -5785,8 +5788,8 @@ function AppSidebarCollapsible05({ ...props }: React.ComponentProps<typeof Sideb
 											</SidebarMenuSub>
 										</CollapsibleContent>
 									) : null}
-								</SidebarMenuItem>
-							</Collapsible>
+								</Collapsible>
+							</SidebarMenuItem>
 						))}
 					</SidebarMenu>
 				</SidebarGroup>
@@ -6135,7 +6138,7 @@ function AppSidebarDropdown06({ ...props }: React.ComponentProps<typeof Sidebar>
 			<SidebarFooter>
 				<div className="border-sidebar-border bg-sidebar-accent/50 p-4 rounded-lg border">
 					<h4 className="font-medium text-sm">Newsletter</h4>
-					<p className="text-sidebar-foreground/70 text-xs">Subscribe to our newsletter for updates.</p>
+					<p className="text-sidebar-foreground/80 text-xs">Subscribe to our newsletter for updates.</p>
 					<form className="mt-2 space-y-2">
 						<Input type="email" placeholder="Email" className="h-8 text-xs" />
 						<Button size="sm" variant="outline" className="w-full h-7 text-xs">
@@ -6617,11 +6620,11 @@ function NavMain07({
 }) {
 	return (
 		<SidebarGroup>
-			<SidebarGroupLabel>Platform</SidebarGroupLabel>
+			<SidebarGroupLabel className="text-sidebar-foreground/80">Platform</SidebarGroupLabel>
 			<SidebarMenu>
 				{items.map((item) => (
-					<Collapsible key={item.title} asChild defaultOpen={item.isActive} className="group/collapsible">
-						<SidebarMenuItem>
+					<SidebarMenuItem key={item.title}>
+						<Collapsible defaultOpen={item.isActive} className="group/collapsible">
 							<CollapsibleTrigger asChild>
 								<SidebarMenuButton tooltip={item.title}>
 									{item.icon && <item.icon />}
@@ -6632,47 +6635,45 @@ function NavMain07({
 							<CollapsibleContent>
 								<SidebarMenuSub>
 									{item.items?.map((subItem) => (
-										<Collapsible
-											key={subItem.title}
-											asChild
-											defaultOpen={false}
-											className="group/nested"
-										>
-											<SidebarMenuSubItem>
-												{subItem.items ? (
-													<>
-														<CollapsibleTrigger asChild>
-															<SidebarMenuSubButton>
+										<SidebarMenuSubItem key={subItem.title}>
+											{subItem.items ? (
+												<Collapsible
+													defaultOpen={false}
+													className="group/nested"
+												>
+													<CollapsibleTrigger asChild>
+														<SidebarMenuSubButton asChild>
+															<button type="button">
 																<span>{subItem.title}</span>
 																<ChevronRight className="ml-auto transition-transform duration-200 group-data-[state=open]/nested:rotate-90" />
-															</SidebarMenuSubButton>
-														</CollapsibleTrigger>
-														<CollapsibleContent>
-															<SidebarMenuSub>
-																{subItem.items.map((nestedItem) => (
-																	<SidebarMenuSubItem key={nestedItem.title}>
-																		<SidebarMenuSubButton asChild>
-																			<a href={nestedItem.url}>{nestedItem.title}</a>
-																		</SidebarMenuSubButton>
-																	</SidebarMenuSubItem>
-																))}
-															</SidebarMenuSub>
-														</CollapsibleContent>
-													</>
-												) : (
-													<SidebarMenuSubButton asChild>
-														<a href={subItem.url}>
-															<span>{subItem.title}</span>
-														</a>
-													</SidebarMenuSubButton>
-												)}
-											</SidebarMenuSubItem>
-										</Collapsible>
+															</button>
+														</SidebarMenuSubButton>
+													</CollapsibleTrigger>
+													<CollapsibleContent>
+														<SidebarMenuSub>
+															{subItem.items.map((nestedItem) => (
+																<SidebarMenuSubItem key={nestedItem.title}>
+																	<SidebarMenuSubButton asChild>
+																		<a href={nestedItem.url}>{nestedItem.title}</a>
+																	</SidebarMenuSubButton>
+																</SidebarMenuSubItem>
+															))}
+														</SidebarMenuSub>
+													</CollapsibleContent>
+												</Collapsible>
+											) : (
+												<SidebarMenuSubButton asChild>
+													<a href={subItem.url}>
+														<span>{subItem.title}</span>
+													</a>
+												</SidebarMenuSubButton>
+											)}
+										</SidebarMenuSubItem>
 									))}
 								</SidebarMenuSub>
 							</CollapsibleContent>
-						</SidebarMenuItem>
-					</Collapsible>
+						</Collapsible>
+					</SidebarMenuItem>
 				))}
 			</SidebarMenu>
 		</SidebarGroup>
@@ -6686,7 +6687,7 @@ function NavProjects07({
 }) {
 	return (
 		<SidebarGroup className="group-data-[collapsible=icon]:hidden">
-			<SidebarGroupLabel>Projects</SidebarGroupLabel>
+			<SidebarGroupLabel className="text-sidebar-foreground/80">Projects</SidebarGroupLabel>
 			<SidebarMenu>
 				{projects.map((item) => (
 					<SidebarMenuItem key={item.name}>
@@ -6722,8 +6723,8 @@ function NavProjects07({
 					</SidebarMenuItem>
 				))}
 				<SidebarMenuItem>
-					<SidebarMenuButton className="text-sidebar-foreground/70">
-						<MoreHorizontal className="text-sidebar-foreground/70" />
+					<SidebarMenuButton className="text-sidebar-foreground/80">
+						<MoreHorizontal className="text-sidebar-foreground/80" />
 						<span>More</span>
 					</SidebarMenuButton>
 				</SidebarMenuItem>
@@ -7363,7 +7364,7 @@ function NavMain08({
 }) {
 	return (
 		<SidebarGroup>
-			<SidebarGroupLabel>Platform</SidebarGroupLabel>
+			<SidebarGroupLabel className="text-sidebar-foreground/80">Platform</SidebarGroupLabel>
 			<SidebarMenu>
 				{items.map((item) => (
 					<Collapsible key={item.title} asChild defaultOpen={item.isActive} className="group/collapsible">
@@ -7403,7 +7404,7 @@ function NavProjects08({
 }) {
 	return (
 		<SidebarGroup className="group-data-[collapsible=icon]:hidden">
-			<SidebarGroupLabel>Projects</SidebarGroupLabel>
+			<SidebarGroupLabel className="text-sidebar-foreground/80">Projects</SidebarGroupLabel>
 			<SidebarMenu>
 				{projects.map((item) => (
 					<SidebarMenuItem key={item.name}>
@@ -7439,8 +7440,8 @@ function NavProjects08({
 					</SidebarMenuItem>
 				))}
 				<SidebarMenuItem>
-					<SidebarMenuButton className="text-sidebar-foreground/70">
-						<MoreHorizontal className="text-sidebar-foreground/70" />
+					<SidebarMenuButton className="text-sidebar-foreground/80">
+						<MoreHorizontal className="text-sidebar-foreground/80" />
 						<span>More</span>
 					</SidebarMenuButton>
 				</SidebarMenuItem>
@@ -7722,7 +7723,7 @@ export const InsetSecondaryNavBlock: Story = {
 function NavMain({ items }: { items: typeof data.navMain }) {
   return (
     <SidebarGroup>
-      <SidebarGroupLabel>Platform</SidebarGroupLabel>
+      <SidebarGroupLabel className="text-sidebar-foreground/80">Platform</SidebarGroupLabel>
       <SidebarMenu>
         {items.map((item) => (
           <Collapsible
@@ -7763,7 +7764,7 @@ function NavMain({ items }: { items: typeof data.navMain }) {
 function NavProjects({ projects }: { projects: typeof data.projects }) {
   return (
     <SidebarGroup className="group-data-[collapsible=icon]:hidden">
-      <SidebarGroupLabel>Projects</SidebarGroupLabel>
+      <SidebarGroupLabel className="text-sidebar-foreground/80">Projects</SidebarGroupLabel>
       <SidebarMenu>
         {projects.map((item) => (
           <SidebarMenuItem key={item.name}>

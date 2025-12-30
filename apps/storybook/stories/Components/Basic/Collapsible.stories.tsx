@@ -248,48 +248,53 @@ export const BorderedWithCheckbox: Story = {
               </CollapsibleTrigger>
               <CollapsibleContent>
                 <div className="flex h-8 items-center justify-between px-4 py-2 pl-12 text-sm hover:bg-[color-mix(in_srgb,var(--accent)_50%,transparent)]">
-                  <span>Button.tsx</span>
+                  <span id="file-button-tsx">Button.tsx</span>
                   <Checkbox 
                     checked={selectedItems.includes('Button.tsx')}
                     onCheckedChange={() => toggleSelection('Button.tsx')}
                     className="border-[var(--input)] shadow-[0_1px_2px_0_rgba(20,52,203,0.05)]"
+                    aria-labelledby="file-button-tsx"
                   />
                 </div>
                 <div className="flex h-8 items-center justify-between px-4 py-2 pl-12 text-sm hover:bg-[color-mix(in_srgb,var(--accent)_50%,transparent)]">
-                  <span>Input.tsx</span>
+                  <span id="file-input-tsx">Input.tsx</span>
                   <Checkbox 
                     checked={selectedItems.includes('Input.tsx')}
                     onCheckedChange={() => toggleSelection('Input.tsx')}
                     className="border-[var(--input)] shadow-[0_1px_2px_0_rgba(20,52,203,0.05)]"
+                    aria-labelledby="file-input-tsx"
                   />
                 </div>
               </CollapsibleContent>
             </Collapsible>
             
             <div className="flex h-8 items-center justify-between px-4 py-2 pl-8 text-sm hover:bg-[color-mix(in_srgb,var(--accent)_50%,transparent)]">
-              <span>App.tsx</span>
+              <span id="file-app-tsx">App.tsx</span>
               <Checkbox 
                 checked={selectedItems.includes('App.tsx')}
                 onCheckedChange={() => toggleSelection('App.tsx')}
                 className="border-[var(--input)] shadow-[0_1px_2px_0_rgba(20,52,203,0.05)]"
+                aria-labelledby="file-app-tsx"
               />
             </div>
 
             <div className="flex h-8 items-center justify-between px-4 py-2 pl-8 text-sm hover:bg-[color-mix(in_srgb,var(--accent)_50%,transparent)]">
-              <span>package.json</span>
+              <span id="file-package-json">package.json</span>
               <Checkbox 
                 checked={selectedItems.includes('package.json')}
                 onCheckedChange={() => toggleSelection('package.json')}
                 className="border-[var(--input)] shadow-[0_1px_2px_0_rgba(20,52,203,0.05)]"
+                aria-labelledby="file-package-json"
               />
             </div>
 
             <div className="flex h-8 items-center justify-between px-4 py-2 pl-8 text-sm hover:bg-[color-mix(in_srgb,var(--accent)_50%,transparent)]">
-              <span>README.md</span>
+              <span id="file-readme-md">README.md</span>
               <Checkbox 
                 checked={selectedItems.includes('README.md')}
                 onCheckedChange={() => toggleSelection('README.md')}
                 className="border-[var(--input)] shadow-[0_1px_2px_0_rgba(20,52,203,0.05)]"
+                aria-labelledby="file-readme-md"
               />
             </div>
           </CollapsibleContent>

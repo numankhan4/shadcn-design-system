@@ -84,7 +84,7 @@ export const Outline: Story = {
       <Item {...args} variant="outline">
         <ItemMedia>
           <Avatar className="size-10">
-            <AvatarImage src="https://github.com/shadcn.png" />
+            <AvatarImage src="https://github.com/shadcn.png" alt="shadcn avatar" />
             <AvatarFallback>CN</AvatarFallback>
           </Avatar>
         </ItemMedia>
@@ -149,11 +149,11 @@ export const Muted: Story = {
 export const Small: Story = {
   render: (args) => (
     <div className="flex w-full max-w-md flex-col gap-6">
-      <ItemGroup>
-        <Item {...args} variant="outline" size="sm">
+      <ItemGroup role="list">
+        <Item {...args} variant="outline" size="sm" role="listitem">
           <ItemMedia>
             <Avatar className="size-8">
-              <AvatarImage src="https://github.com/shadcn.png" />
+              <AvatarImage src="https://github.com/shadcn.png" alt="shadcn avatar" />
               <AvatarFallback>CN</AvatarFallback>
             </Avatar>
           </ItemMedia>
@@ -163,10 +163,10 @@ export const Small: Story = {
           </ItemContent>
         </Item>
         <ItemSeparator />
-        <Item variant="outline" size="sm">
+        <Item variant="outline" size="sm" role="listitem">
           <ItemMedia>
             <Avatar className="size-8">
-              <AvatarImage src="https://github.com/maxleiter.png" />
+              <AvatarImage src="https://github.com/maxleiter.png" alt="maxleiter avatar" />
               <AvatarFallback>ML</AvatarFallback>
             </Avatar>
           </ItemMedia>
@@ -215,7 +215,7 @@ export const WithAvatar: Story = {
       <Item {...args} variant="outline">
         <ItemMedia>
           <Avatar className="size-10">
-            <AvatarImage src="https://github.com/evilrabbit.png" />
+            <AvatarImage src="https://github.com/evilrabbit.png" alt="Evil Rabbit avatar" />
             <AvatarFallback>ER</AvatarFallback>
           </Avatar>
         </ItemMedia>
@@ -301,7 +301,7 @@ export const WithImage: Story = {
 
     return (
       <div className="flex w-full max-w-md flex-col gap-6">
-        <ItemGroup className="gap-4">
+        <ItemGroup className="gap-4" role="list">
           {music.map((song) => (
             <Item
               key={song.title}
@@ -364,13 +364,13 @@ export const WithGroup: Story = {
 
     return (
       <div className="flex w-full max-w-md flex-col gap-6">
-        <ItemGroup>
+        <ItemGroup role="list">
           {people.map((person, index) => (
             <React.Fragment key={person.username}>
-              <Item {...args}>
+              <Item {...args} role="listitem">
                 <ItemMedia>
                   <Avatar>
-                    <AvatarImage src={person.avatar} className="grayscale" />
+                    <AvatarImage src={person.avatar} alt={person.username} className="grayscale" />
                     <AvatarFallback>{person.username.charAt(0)}</AvatarFallback>
                   </Avatar>
                 </ItemMedia>
@@ -379,7 +379,7 @@ export const WithGroup: Story = {
                   <ItemDescription>{person.email}</ItemDescription>
                 </ItemContent>
                 <ItemActions>
-                  <Button variant="ghost" size="icon" className="rounded-full">
+                  <Button variant="ghost" size="icon" className="rounded-full" aria-label="Add person">
                     <PlusIcon />
                   </Button>
                 </ItemActions>
@@ -424,9 +424,9 @@ export const WithHeader: Story = {
 
     return (
       <div className="flex w-full max-w-xl flex-col gap-6">
-        <ItemGroup className="grid grid-cols-3 gap-4">
+        <ItemGroup className="grid grid-cols-3 gap-4" role="list">
           {models.map((model) => (
-            <Item key={model.name} {...args} variant="outline">
+            <Item key={model.name} {...args} variant="outline" role="listitem">
               <ItemHeader>
                 <img
                   src={model.image}

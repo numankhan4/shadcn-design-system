@@ -62,7 +62,7 @@ const meta: Meta<CalendarProStoryProps> = {
     numberOfMonths: 1,
     showOutsideDays: true,
     disabled: false,
-    className: 'border rounded-lg shadow-sm',
+    className: 'border rounded-lg [box-shadow:var(--shadow-default-md)]',
   },
   argTypes: {
     size: {
@@ -240,7 +240,7 @@ function App() {
       size="md"
       selected={date}
       onSelect={setDate}
-      className="border rounded-lg shadow-sm"
+      className="border rounded-lg [box-shadow:var(--shadow-default-md)]"
     />
   );
 }`,
@@ -254,7 +254,7 @@ export const Default: Story = {
   args: {
     mode: 'single',
     size: 'md',
-    className: 'border rounded-lg shadow-sm',
+    className: 'border rounded-lg [box-shadow:var(--shadow-default-md)]',
   },
   render: (args) => {
     const [date, setDate] = React.useState<Date | undefined>(new Date());
@@ -291,7 +291,7 @@ export const Default: Story = {
 <CalendarPro 
   mode="${mode}" 
   size="${size}" 
-  className="border rounded-lg shadow-sm"
+  className="border rounded-lg [box-shadow:var(--shadow-default-md)]"
 />`;
         },
       },
@@ -306,7 +306,7 @@ export const Small: Story = {
   args: {
     mode: 'single',
     size: 'sm',
-    className: 'border rounded-lg shadow-sm',
+    className: 'border rounded-lg [box-shadow:var(--shadow-default-md)]',
   },
   parameters: {
     docs: {
@@ -314,7 +314,7 @@ export const Small: Story = {
         code: `<CalendarPro 
   mode="single" 
   size="sm" 
-  className="border rounded-lg shadow-sm"
+  className="border rounded-lg [box-shadow:var(--shadow-default-md)]"
 />`,
       },
       description: {
@@ -340,7 +340,7 @@ export const CaptionLayout: Story = {
   args: {
     mode: 'multiple',
     size: 'md',
-    className: 'border rounded-lg shadow-sm',
+    className: 'border rounded-lg [box-shadow:var(--shadow-default-md)]',
     captionLayout: "dropdown"
   },
   parameters: {
@@ -349,7 +349,7 @@ export const CaptionLayout: Story = {
         code: `<CalendarPro 
   mode="multiple" 
   size="lg" 
-  className="border rounded-lg shadow-sm"
+  className="border rounded-lg [box-shadow:var(--shadow-default-md)]"
   captionLayout="dropdown"
 />`,
       },
@@ -375,7 +375,7 @@ export const MultipleSelection: Story = {
   args: {
     mode: 'multiple',
     size: 'md',
-    className: 'border rounded-lg shadow-sm',
+    className: 'border rounded-lg [box-shadow:var(--shadow-default-md)]',
   },
   parameters: {
     docs: {
@@ -383,7 +383,7 @@ export const MultipleSelection: Story = {
         code: `<CalendarPro 
   mode="multiple" 
   size="md" 
-  className="border rounded-lg shadow-sm"
+  className="border rounded-lg [box-shadow:var(--shadow-default-md)]"
 />`,
       },
       description: {
@@ -422,7 +422,7 @@ export const WithSelection: Story = {
           selected={dateRange}
           onSelect={setDateRange}
           numberOfMonths={3}
-          className="rounded-lg border shadow-sm"
+          className="rounded-lg border [box-shadow:var(--shadow-default-md)]"
         />
         <div style={{ marginTop: '1rem', fontSize: '0.875rem' }}>
           Selected: {dateRange ? `${dateRange.from?.toLocaleDateString()} - ${dateRange.to?.toLocaleDateString()}` : 'None'}
@@ -432,7 +432,7 @@ export const WithSelection: Story = {
   },
   args: {
     size: 'md',
-    className: 'border rounded-lg shadow-sm',
+    className: 'border rounded-lg [box-shadow:var(--shadow-default-md)]',
   },
   parameters: {
     docs: {
@@ -449,7 +449,7 @@ export const WithSelection: Story = {
   selected={dateRange}
   onSelect={setDateRange}
   numberOfMonths={2}
-  className="rounded-lg border shadow-sm"
+  className="rounded-lg border [box-shadow:var(--shadow-default-md)]"
 />`,
       },
       description: {
@@ -486,7 +486,7 @@ export const WithPresetsRange: Story = {
           selected={dateRange}
           onSelect={handleSelect}
           size="md"
-          className="border rounded-md shadow-sm"
+          className="border rounded-md [box-shadow:var(--shadow-default-md)]"
           calendarClassName="p-0"
           classNames={{
             range_start: 'bg-accent dark:bg-accent rounded-l-full',
@@ -501,7 +501,7 @@ export const WithPresetsRange: Story = {
             data-[range-end=true]:dark:group-data-[focused=true]/day:ring-primary/70 data-[range-middle=true]:rounded-none
              data-[range-middle=true]:bg-accent data-[range-middle=true]:dark:bg-accent hover:rounded-full`,
             today:
-              `bg-accent!
+              `rounded-lg bg-accent!
               data-[selected-single=true]:bg-primary! 
               dark:data-[selected-single=true]:bg-primary! [&_button[data-range-middle=true]]:bg-transparent!`
 
@@ -541,7 +541,7 @@ const handleSelect = (date: any) => {
   selected={dateRange}
   onSelect={handleSelect}
   size="md"
-  className="border rounded-lg shadow-sm p-3"
+  className="border rounded-lg [box-shadow:var(--shadow-default-md)] p-3"
   calendarClassName="p-0"
 />`,
       },
@@ -580,7 +580,7 @@ export const WithPresets: Story = {
           onSelect={handleSelect}
           size="md"
           numberOfMonths={2}
-          className="border rounded-lg shadow-sm"
+          className="border rounded-lg [box-shadow:var(--shadow-default-md)]"
           calendarClassName="p-0"
         />
         <div style={{ marginTop: '1rem', fontSize: '0.875rem' }}>
@@ -617,7 +617,7 @@ const handleSelect = (date: any) => {
   selected={dateRange}
   onSelect={handleSelect}
   size="md"
-  className="border rounded-md shadow-sm"
+  className="border rounded-md [box-shadow:var(--shadow-default-md)]"
   calendarClassName="p-0"
 />`,
       },
@@ -655,7 +655,7 @@ export const WithCaptionLayoutPresets: Story = {
           selected={dateRange}
           onSelect={handleSelect}
           size="md"
-          className="border rounded-md shadow-sm "
+          className="border rounded-md [box-shadow:var(--shadow-default-md)] "
           calendarClassName="p-0"
           captionLayout={args.captionLayout}
         />
@@ -694,7 +694,7 @@ const handleSelect = (date: any) => {
   selected={dateRange}
   onSelect={handleSelect}
   size="md"
-  className="border rounded-md shadow-sm p-3"
+  className="border rounded-md [box-shadow:var(--shadow-default-md)] p-3"
   calendarClassName="p-0"
 />`,
       },
@@ -735,7 +735,7 @@ export const WithCustomPresets: Story = {
             { label: 'Yesterday', value: 'yesterday' },
             { label: 'This Week', value: 'this-week' },
           ]}
-          className="border rounded-md shadow-sm"
+          className="border rounded-md [box-shadow:var(--shadow-default-md)]"
           calendarClassName="p-0"
         />
         <div style={{ marginTop: '1rem', fontSize: '0.875rem' }}>
@@ -767,7 +767,7 @@ const customPresets = [
   size="md"
    numberOfMonths={3}
   presets={customPresets}
-  className="border rounded-md shadow-sm p-3"
+  className="border rounded-md [box-shadow:var(--shadow-default-md)] p-3"
   calendarClassName="p-0"
 />`,
       },
@@ -791,7 +791,7 @@ export const WithPresetsHidden: Story = {
           onSelect={setSelected}
           size="md"
           showPresets={false}
-          className="border rounded-md shadow-sm"
+          className="border rounded-md [box-shadow:var(--shadow-default-md)]"
         />
       </div>
     );
@@ -810,7 +810,7 @@ export const WithPresetsHidden: Story = {
   onSelect={setSelected}
   size="md"
   showPresets={false}
-  className="border rounded-md shadow-sm"
+  className="border rounded-md [box-shadow:var(--shadow-default-md)]"
 />`,
       },
       description: {

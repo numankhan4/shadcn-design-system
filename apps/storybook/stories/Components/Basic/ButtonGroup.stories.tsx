@@ -106,7 +106,7 @@ export const sizes: Story = {
         <Button variant="outline" className="!bg-background !border-[var(--border)] h-[28px] px-2 py-1.5 text-xs gap-1 hover:!bg-secondary hover:!opacity-80">
           Group
         </Button>
-        <Button variant="outline" className="!bg-background !border-[var(--border)] size-[28px] hover:!bg-secondary hover:!opacity-80">
+        <Button variant="outline" className="!bg-background !border-[var(--border)] size-[28px] hover:!bg-secondary hover:!opacity-80" aria-label="Add">
           <PlusIcon />
         </Button>
       </ButtonGroup>
@@ -120,7 +120,7 @@ export const sizes: Story = {
         <Button variant="outline" size="sm" className="!bg-background !border-[var(--border)] hover:!bg-secondary hover:!opacity-80">
           Group
         </Button>
-        <Button variant="outline" size="icon-sm" className="!bg-background !border-[var(--border)] hover:!bg-secondary hover:!opacity-80">
+        <Button variant="outline" size="icon-sm" className="!bg-background !border-[var(--border)] hover:!bg-secondary hover:!opacity-80" aria-label="Add">
           <PlusIcon />
         </Button>
       </ButtonGroup>
@@ -128,7 +128,7 @@ export const sizes: Story = {
         <Button variant="outline" className="!bg-background !border-[var(--border)] hover:!bg-secondary hover:!opacity-80">Default</Button>
         <Button variant="outline" className="!bg-background !border-[var(--border)] hover:!bg-secondary hover:!opacity-80">Button</Button>
         <Button variant="outline" className="!bg-background !border-[var(--border)] hover:!bg-secondary hover:!opacity-80">Group</Button>
-        <Button variant="outline" size="icon" className="!bg-background !border-[var(--border)] hover:!bg-secondary hover:!opacity-80">
+        <Button variant="outline" size="icon" className="!bg-background !border-[var(--border)] hover:!bg-secondary hover:!opacity-80" aria-label="Add">
           <PlusIcon />
         </Button>
       </ButtonGroup>
@@ -142,7 +142,7 @@ export const sizes: Story = {
         <Button variant="outline" size="lg" className="!bg-background !border-[var(--border)] hover:!bg-secondary hover:!opacity-80">
           Group
         </Button>
-        <Button variant="outline" size="icon-lg" className="!bg-background !border-[var(--border)] hover:!bg-secondary hover:!opacity-80">
+        <Button variant="outline" size="icon-lg" className="!bg-background !border-[var(--border)] hover:!bg-secondary hover:!opacity-80" aria-label="Add">
           <PlusIcon />
         </Button>
       </ButtonGroup>
@@ -156,10 +156,10 @@ export const sizes: Story = {
 export const Orientation: Story = {
   render: (args) => (
     <ButtonGroup {...args}>
-      <Button variant="outline" size="icon" className="!bg-background !border-[var(--border)] hover:!bg-secondary hover:!opacity-80">
+      <Button variant="outline" size="icon" className="!bg-background !border-[var(--border)] hover:!bg-secondary hover:!opacity-80" aria-label="Add">
         <PlusIcon />
       </Button>
-      <Button variant="outline" size="icon" className="!bg-background !border-[var(--border)] hover:!bg-secondary hover:!opacity-80">
+      <Button variant="outline" size="icon" className="!bg-background !border-[var(--border)] hover:!bg-secondary hover:!opacity-80" aria-label="More options">
         <MoreHorizontalIcon />
       </Button>
     </ButtonGroup>
@@ -229,7 +229,7 @@ export const Split: Story = {
     <ButtonGroup>
       <Button variant="secondary">Button</Button>
       <ButtonGroupSeparator />
-      <Button size="icon" variant="secondary">
+      <Button size="icon" variant="secondary" aria-label="Add">
         <PlusIcon />
       </Button>
     </ButtonGroup>
@@ -261,7 +261,7 @@ export const WithInputGroup: Story = {
       <TooltipProvider>
         <ButtonGroup className="[--radius:9999rem]">
           <ButtonGroup>
-            <Button variant="outline" size="icon" className="!bg-background !border-[var(--border)] hover:!bg-secondary hover:!opacity-80">
+            <Button variant="outline" size="icon" aria-label="Add" className="!bg-background !border-[var(--border)] hover:!bg-secondary hover:!opacity-80">
               <PlusIcon />
             </Button>
           </ButtonGroup>
@@ -284,6 +284,7 @@ export const WithInputGroup: Story = {
                       data-active={voiceEnabled}
                       className="data-[active=true]:bg-orange-100 data-[active=true]:text-orange-700 dark:data-[active=true]:bg-orange-800 dark:data-[active=true]:text-orange-100"
                       aria-pressed={voiceEnabled}
+                      aria-label="Toggle voice mode"
                     >
                       <AudioLinesIcon />
                     </InputGroupButton>
@@ -308,7 +309,7 @@ export const WithDropdownMenu: Story = {
       <Button variant="outline" className="!bg-background !border-[var(--border)] px-4 py-2 hover:!bg-secondary hover:!opacity-80">FollowIcon</Button>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button variant="outline" className="!bg-background !border-[var(--border)] !pl-2 !pr-2 hover:!bg-secondary hover:!opacity-80">
+          <Button variant="outline" className="!bg-background !border-[var(--border)] !pl-2 !pr-2 hover:!bg-secondary hover:!opacity-80" aria-label="More options">
             <ChevronDownIcon />
           </Button>
         </DropdownMenuTrigger>
@@ -344,8 +345,11 @@ export const WithSelect: Story = {
     return (
       <ButtonGroup>
       <ButtonGroup>
+        <label htmlFor="currency-select" className="sr-only">Select currency</label>
         <Select value={currency} onValueChange={setCurrency}>
-          <SelectTrigger className="font-mono">{currency}</SelectTrigger>
+          <SelectTrigger id="currency-select" className="font-mono" aria-label="Select currency">
+            {currency}
+          </SelectTrigger>
           <SelectContent className="min-w-24">
             {CURRENCIES.map((currency) => (
               <SelectItem key={currency.value} value={currency.value}>
@@ -355,7 +359,7 @@ export const WithSelect: Story = {
             ))}
           </SelectContent>
         </Select>
-        <Input placeholder="10.00" pattern="[0-9]*" />
+        <Input placeholder="10.00" pattern="[0-9]*" aria-label="Amount" />
       </ButtonGroup>
       <ButtonGroup>
         <Button aria-label="Send" size="icon" variant="outline" className="!bg-background !border-[var(--border)] hover:!bg-secondary hover:!opacity-80">
@@ -477,7 +481,7 @@ export const OtherVariations: Story = {
             <ButtonGroup>
               <Tooltip>
                 <TooltipTrigger asChild>
-                  <Button variant="outline" size="icon" className="!bg-background !border-[var(--border)] hover:!bg-secondary hover:!opacity-80">
+                  <Button variant="outline" size="icon" aria-label="Select" className="!bg-background !border-[var(--border)] hover:!bg-secondary hover:!opacity-80">
                     <MousePointerClickIcon className="size-4" />
                   </Button>
                 </TooltipTrigger>
@@ -485,7 +489,7 @@ export const OtherVariations: Story = {
               </Tooltip>
               <Tooltip>
                 <TooltipTrigger asChild>
-                  <Button variant="outline" size="icon" className="!bg-background !border-[var(--border)] hover:!bg-secondary hover:!opacity-80">
+                  <Button variant="outline" size="icon" aria-label="Square" className="!bg-background !border-[var(--border)] hover:!bg-secondary hover:!opacity-80">
                     <SquareIcon className="size-4" />
                   </Button>
                 </TooltipTrigger>
@@ -493,7 +497,7 @@ export const OtherVariations: Story = {
               </Tooltip>
               <Tooltip>
                 <TooltipTrigger asChild>
-                  <Button variant="outline" size="icon" className="!bg-background !border-[var(--border)] hover:!bg-secondary hover:!opacity-80">
+                  <Button variant="outline" size="icon" aria-label="Lasso" className="!bg-background !border-[var(--border)] hover:!bg-secondary hover:!opacity-80">
                     <LassoIcon className="size-4" />
                   </Button>
                 </TooltipTrigger>
@@ -501,7 +505,7 @@ export const OtherVariations: Story = {
               </Tooltip>
               <Tooltip>
                 <TooltipTrigger asChild>
-                  <Button variant="outline" size="icon" className="!bg-background !border-[var(--border)] hover:!bg-secondary hover:!opacity-80">
+                  <Button variant="outline" size="icon" aria-label="Crop" className="!bg-background !border-[var(--border)] hover:!bg-secondary hover:!opacity-80">
                     <CropIcon className="size-4" />
                   </Button>
                 </TooltipTrigger>
@@ -509,7 +513,7 @@ export const OtherVariations: Story = {
               </Tooltip>
               <Tooltip>
                 <TooltipTrigger asChild>
-                  <Button variant="outline" size="icon" className="!bg-background !border-[var(--border)] hover:!bg-secondary hover:!opacity-80">
+                  <Button variant="outline" size="icon" aria-label="Duplicate" className="!bg-background !border-[var(--border)] hover:!bg-secondary hover:!opacity-80">
                     <FilesIcon className="size-4" />
                   </Button>
                 </TooltipTrigger>
@@ -517,7 +521,7 @@ export const OtherVariations: Story = {
               </Tooltip>
               <Tooltip>
                 <TooltipTrigger asChild>
-                  <Button variant="outline" size="icon" className="!bg-background !border-[var(--border)] hover:!bg-secondary hover:!opacity-80">
+                  <Button variant="outline" size="icon" aria-label="More" className="!bg-background !border-[var(--border)] hover:!bg-secondary hover:!opacity-80">
                     <EllipsisIcon className="size-4" />
                   </Button>
                 </TooltipTrigger>

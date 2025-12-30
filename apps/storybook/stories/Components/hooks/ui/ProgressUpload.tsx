@@ -250,7 +250,7 @@ export default function ProgressUpload({
                 onDragOver={handleDragOver}
                 onDrop={handleDrop}
             >
-                <input {...getInputProps()} className="sr-only"/>
+                <input {...getInputProps()} className="sr-only" aria-label="Upload files"/>
 
                 <div className="flex flex-col items-center gap-4">
                     <div
@@ -341,6 +341,7 @@ export default function ProgressUpload({
                                                 variant="ghost"
                                                 size="icon"
                                                 className="size-6 text-muted-foreground hover:opacity-100 hover:bg-transparent"
+                                                aria-label={`Remove ${fileItem.file.name}`}
                                             >
                                                 <XIcon className="size-4"/>
                                             </Button>

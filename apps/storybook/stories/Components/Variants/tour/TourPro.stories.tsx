@@ -5,7 +5,6 @@ import { Button } from '@c4/reactui';
 import Illustrate from "./Illustration";
 import TourSvg from "./Tour";
 import Illustration2 from './Illustration2';
-import { set } from 'react-hook-form';
 
 
 const meta: Meta<typeof TourPro> = {
@@ -255,7 +254,7 @@ export const CompleteTour: Story = {
       <div className="min-h-screen bg-background p-8">
         <div className="max-w-6xl mx-auto space-y-8">
           {/* Header */}
-          <div id="welcome-section" className="bg-card p-8 rounded-lg shadow-sm border">
+          <div id="welcome-section" className="bg-card p-8 rounded-lg [box-shadow:var(--shadow-default-md)] border">
             <h1 className="text-4xl font-bold mb-2">Welcome Dashboard</h1>
             <p className="text-muted-foreground">
               Your central hub for all activities
@@ -264,7 +263,7 @@ export const CompleteTour: Story = {
 
           {/* Navigation Menu */}
           <div className="flex gap-4">
-            <div id="navigation-menu" className="bg-card p-6 rounded-lg shadow-sm border flex-1">
+            <div id="navigation-menu" className="bg-card p-6 rounded-lg [box-shadow:var(--shadow-default-md)] border flex-1">
               <h2 className="text-xl font-semibold mb-4">Navigation</h2>
               <ul className="space-y-2">
                 <li className="p-2 hover:bg-accent rounded cursor-pointer">Home</li>
@@ -277,7 +276,7 @@ export const CompleteTour: Story = {
             {/* Main Content */}
             <div className="flex-[2] space-y-4">
               {/* Search Bar */}
-              <div id="search-bar" className="bg-card p-4 rounded-lg shadow-sm border">
+              <div id="search-bar" className="bg-card p-4 rounded-lg [box-shadow:var(--shadow-default-md)] border">
                 <input
                   type="text"
                   placeholder="Search..."
@@ -286,7 +285,7 @@ export const CompleteTour: Story = {
               </div>
 
               {/* User Profile */}
-              <div id="user-profile" className="bg-card p-6 rounded-lg shadow-sm border">
+              <div id="user-profile" className="bg-card p-6 rounded-lg [box-shadow:var(--shadow-default-md)] border">
                 <div className="flex items-center gap-4">
                   <div className="w-16 h-16 bg-primary rounded-full flex items-center justify-center text-primary-foreground text-2xl font-bold">
                     U
@@ -301,7 +300,7 @@ export const CompleteTour: Story = {
           </div>
 
           {/* Tour Controls */}
-          <div className="bg-card p-6 rounded-lg shadow-sm border">
+          <div className="bg-card p-6 rounded-lg [box-shadow:var(--shadow-default-md)] border">
             <h2 className="text-xl font-semibold mb-4">Product Tour Controls</h2>
             <div className="flex gap-4">
               <Button onClick={startTour}>
@@ -342,9 +341,9 @@ export const CompleteTour: Story = {
           showSpotlight={true}
           size="lg"
           titleClassName='text-card-foreground text-lg'
-          descriptionClassName='text-md text-muted-foreground font-normal leading-5'
+          descriptionClassName='text-sm text-muted-foreground font-normal leading-5'
           onComplete={handleTourComplete}
-          className='w-[300px] sm:w-[375px] shadow-lg '
+          className='w-[300px] sm:w-[375px] [box-shadow:var(--shadow-default-md)] gap-0'
         />
 
       </div>
@@ -438,123 +437,15 @@ export const BasicTour: Story = {
           steps={steps}
           open={tourOpen}
           onOpenChange={setTourOpen}
-          className='w-[375px] shadow-lg'
+          titleClassName='text-card-foreground text-lg'
+          descriptionClassName='text-base text-muted-foreground font-normal leading-5'
+          className='w-[375px] [box-shadow:var(--shadow-default-md)] gap-0'
         />
       </div>
     );
   },
 };
 
-/**
- * Advanced Tour with Different Targeting Methods
- * 
- * Showcases the flexibility of element targeting strategies available in TourPro.
- * 
- * **Features Demonstrated:**
- * - **CSS Class Selector**: Target elements using class names (.dynamic-element)
- * - **React Ref**: Direct element reference using useRef hook
- * - **Data Attribute**: Target using custom data attributes ([data-tour="special"])
- * - **Interaction Control**: Demonstrates disableInteraction property
- * - **Spotlight Effect**: Active spotlight highlighting
- * 
- * **Targeting Methods Explained:**
- * 
- * 1. **Class Selector** (`.dynamic-element`):
- *    - Most flexible for multiple or dynamically generated elements
- *    - Targets the first matching element
- *    - Good for components that may re-render
- * 
- * 2. **React Ref** (`() => targetRef.current`):
- *    - Direct, type-safe reference to specific element
- *    - Best performance (no DOM query needed)
- *    - Ideal for controlled, specific targeting
- *    - Most reliable for dynamic content
- * 
- * 3. **Data Attribute** (`[data-tour="special"]`):
- *    - Semantic targeting using custom attributes
- *    - Doesn't pollute CSS classes
- *    - Great for tour-specific element marking
- *    - Easy to add/remove without affecting styles
- * 
- * **Behavior:**
- * 1. **Step 1**: Targets element by class - user can interact normally
- * 2. **Step 2**: Targets element by ref - user can interact normally
- * 3. **Step 3**: Targets by data attribute - interaction disabled
- * 
- * **User Interactions:**
- * - Step 3 demonstrates `disableInteraction: true` - users cannot click the highlighted element
- * - All other interactions follow standard tour navigation
- * - Spotlight clearly shows which element is being targeted
- * 
- * **Implementation Notes:**
- * - Shows three different targeting approaches in one tour
- * - Demonstrates when to use each targeting method
- * - Ref targeting requires function that returns the element
- * - Data attributes provide clean separation of concerns
- */
-export const AdvancedTargeting: Story = {
-  render: () => {
-    const [tourOpen, setTourOpen] = React.useState(false);
-    const targetRef = React.useRef<HTMLDivElement>(null);
-
-    const advancedSteps: TourStep[] = [
-      {
-        target: '.dynamic-element',
-        title: 'Dynamic Element',
-        description: 'This targets elements by class name',
-        position: 'top',
-        illustration: <TourSvg />
-      },
-      {
-        target: () => targetRef.current,
-        title: 'Referenced Element',
-        description: 'This uses a React ref to target the element',
-        position: 'bottom',
-        illustration: <TourSvg />
-      },
-      {
-        target: '[data-tour="special"]',
-        title: 'Special Feature',
-        description: 'This targets elements by data attribute',
-        position: 'left',
-        disableInteraction: true,
-        illustration: <TourSvg />
-      },
-    ];
-
-    return (
-      <div className="p-8">
-        <div className="max-w-2xl mx-auto space-y-4">
-          <h2 className="text-2xl font-bold mb-6">Advanced Targeting Methods</h2>
-
-          <div className="dynamic-element bg-card p-4 rounded border">
-            <strong>Dynamic Element</strong> (targeted by class selector)
-          </div>
-
-          <div ref={targetRef} className="bg-card p-4 rounded border">
-            <strong>Referenced Element</strong> (targeted using React ref)
-          </div>
-
-          <div data-tour="special" className="bg-card p-4 rounded border">
-            <strong>Special Feature</strong> (targeted by data attribute)
-          </div>
-
-          <Button onClick={() => setTourOpen(true)}>
-            Start Advanced Tour
-          </Button>
-        </div>
-
-        <TourPro
-          steps={advancedSteps}
-          open={tourOpen}
-          onOpenChange={setTourOpen}
-          showSpotlight={true}
-          className='w-[375px]'
-        />
-      </div>
-    );
-  },
-};
 
 
 /**
@@ -637,7 +528,9 @@ export const WithoutSpotlight: Story = {
           open={tourOpen}
           onOpenChange={setTourOpen}
           showSpotlight={false}
-          className='w-[375px] shadow-lg '
+          className='w-[300px] sm:w-[375px] [box-shadow:var(--shadow-default-md)] gap-0'
+          titleClassName='text-card-foreground text-lg'
+          descriptionClassName='text-base text-muted-foreground font-normal leading-5'
         />
       </div>
     );
@@ -739,151 +632,13 @@ export const SizeVariants: Story = {
           open={tourOpen}
           onOpenChange={setTourOpen}
           size={size}
-          className='w-[375px]'
+          className='w-[300px] sm:w-[375px] [box-shadow:var(--shadow-default-md)] gap-0'
         />
       </div>
     );
   },
 };
 
-/**
- * Custom Actions
- * 
- * Demonstrates per-step customization of action buttons to create tailored navigation experiences.
- * 
- * **Features Demonstrated:**
- * - Default actions configuration (all buttons visible)
- * - Selective button hiding (removing skip button)
- * - Final step configuration (finish instead of next)
- * - Progressive action patterns
- * 
- * **Action Button Types:**
- * 
- * 1. **Skip Button**:
- *    - Allows users to exit tour at any time
- *    - Set `skip: false` to prevent skipping critical steps
- *    - Use when steps must be viewed in sequence
- * 
- * 2. **Back Button**:
- *    - Navigate to previous step
- *    - Automatically hidden on first step
- *    - Set `back: false` to prevent backward navigation
- * 
- * 3. **Next Button**:
- *    - Advance to next step
- *    - Set `next: false` to replace with finish button
- *    - Use for standard progression
- * 
- * 4. **Finish Button**:
- *    - Complete and close the tour
- *    - Set `finish: true` on final step
- *    - Triggers onComplete callback
- * 
- * **Step Configurations:**
- * 
- * **Step 1** - Default Actions:
- * - Skip: ✓ (allow early exit)
- * - Back: ✓ (disabled automatically on first step)
- * - Next: ✓ (advance to next step)
- * 
- * **Step 2** - No Skip:
- * - Skip: ✗ (force viewing)
- * - Back: ✓ (can return to step 1)
- * - Next: ✓ (advance to step 3)
- * 
- * **Step 3** - Final Step:
- * - Skip: ✗ (no need to skip on last step)
- * - Back: ✓ (can review previous)
- * - Next: ✗ (replaced by finish)
- * - Finish: ✓ (complete tour)
- * 
- * **Behavior:**
- * 1. **Action Visibility**: Buttons show/hide based on configuration
- * 2. **Automatic Adjustments**: First step back button auto-disabled
- * 3. **Finish Trigger**: Finish button calls onComplete and closes tour
- * 4. **Flexible Control**: Each step can have unique action set
- * 
- * **Use Cases:**
- * - **Mandatory Steps**: Disable skip for critical information
- * - **Linear Flows**: Remove back button for one-way processes
- * - **Completion Actions**: Use finish button for final confirmation
- * - **Progressive Disclosure**: Guide users through required sequence
- * 
- * **Implementation Notes:**
- * - Actions configured per step via `actions` property
- * - Boolean values control button visibility
- * - Last step typically has finish instead of next
- * - Default behavior is all buttons visible
- */
-export const CustomActions: Story = {
-  render: () => {
-    const [tourOpen, setTourOpen] = React.useState(false);
-
-    const steps: TourStep[] = [
-      {
-        target: '#step-1',
-        title: 'Step 1 - Default Actions',
-        description: 'This step has all default action buttons',
-        position: 'bottom',
-        illustration: <TourSvg />
-      },
-      {
-        target: '#step-2',
-        title: 'Step 2 - No Skip',
-        description: 'This step has no skip button',
-        position: 'bottom',
-        illustration: <TourSvg />,
-        actions: {
-          skip: false,
-          back: true,
-          next: true,
-        },
-      },
-      {
-        target: '#step-3',
-        title: 'Step 3 - Finish',
-        description: 'This is the final step with a finish button',
-        position: 'bottom',
-        illustration: <TourSvg />,
-        actions: {
-          skip: false,
-          back: true,
-          next: false,
-          finish: true,
-        },
-      },
-    ];
-
-    return (
-      <div className="p-8">
-        <div className="max-w-2xl mx-auto space-y-4">
-          <h2 className="text-2xl font-bold mb-6">Custom Actions</h2>
-
-          <div id="step-1" className="bg-card p-4 rounded border">
-            Step 1 Element
-          </div>
-          <div id="step-2" className="bg-card p-4 rounded border">
-            Step 2 Element
-          </div>
-          <div id="step-3" className="bg-card p-4 rounded border">
-            Step 3 Element
-          </div>
-
-          <Button onClick={() => setTourOpen(true)}>
-            Start Tour with Custom Actions
-          </Button>
-        </div>
-
-        <TourPro
-          steps={steps}
-          open={tourOpen}
-          onOpenChange={setTourOpen}
-          className='w-[375px]'
-        />
-      </div>
-    );
-  },
-};
 
 /**
  * Controlled Tour
@@ -1001,7 +756,7 @@ export const ControlledTour: Story = {
           <div id="ctrl-3" className="bg-card p-4 rounded border">Element 3</div>
 
           <div className="space-y-2">
-            <div className="flex gap-2">
+            <div className="flex gap-2 flex-wrap">
               <Button onClick={() => setTourOpen(!tourOpen)}>
                 {tourOpen ? 'Close' : 'Open'} Tour
               </Button>
@@ -1033,7 +788,8 @@ export const ControlledTour: Story = {
           currentStep={currentStep}
           onStepChange={setCurrentStep}
           onComplete={() => alert('Tour completed!')}
-          className='w-[375px]'
+          descriptionClassName='text-base'
+          className='w-[300px] sm:w-[375px] [box-shadow:var(--shadow-default-md)] gap-0'
         />
       </div>
     );
@@ -1157,7 +913,7 @@ export const SimpleTourAnnouncement: Story = {
         </div>
 
         <SimpleTour
-          className={`max-w-[514px] w-auto [&_button[aria-label^='Go_to_slide']:not(.bg-primary)]:!bg-opacity-secondary-20 [&_button[aria-label^='Go_to_slide']:not(.bg-primary):hover]:!bg-opacity-secondary-40`}
+          className={`max-w-[424px] w-auto [&_button[aria-label^='Go_to_slide']:not(.bg-primary)]:!bg-opacity-secondary-20 [&_button[aria-label^='Go_to_slide']:not(.bg-primary):hover]:!bg-opacity-secondary-40`}
           steps={announcementSteps}
           open={showAnnouncement}
           onOpenChange={setShowAnnouncement}
@@ -1169,11 +925,13 @@ export const SimpleTourAnnouncement: Story = {
             console.log('Announcement snoozed!');
             setShowAnnouncement(false);
           }}
-          descriptionClassName='text-md text-muted-foreground font-normal'
+          badgeClassName="mx-2"
+          descriptionClassName='text-md text-muted-foreground font-normal mb-8 px-2'
           snoozeLabel='Snooze'
-          titleClassName='text-[1.5rem] font-bold text-card-foreground'
+          titleClassName='text-[1.5rem] font-medium text-card-foreground mb-6 px-2 leading-8'
           snoozeButtonClassName='px-0 text-foreground hover:text-foreground/90 dark:hover:bg-transparent hover:bg-transparent'
           isShowIllustration
+          actionButtonsClassName="mx-2"
         />
       </div>
     );
@@ -1232,7 +990,7 @@ export const SimpleTourAnnouncement: Story = {
  */
 const Illustration = () => (
   <div className='p-3'>
-    <Illustration2 className='object-contain' width={490} height={334} />
+    <Illustration2 className='object-contain w-full h-fit' />
   </div>
 )
 export const SimpleTourSearchTemplate: Story = {
@@ -1273,7 +1031,7 @@ export const SimpleTourSearchTemplate: Story = {
         </div>
 
         <SimpleTour
-          className={`max-w-[514px] w-auto [&_button[aria-label^='Go_to_slide']:not(.bg-primary)]:!bg-opacity-secondary-20 [&_button[aria-label^='Go_to_slide']:not(.bg-primary):hover]:!bg-opacity-secondary-40`}
+          className={`max-w-[514px]  w-auto [&_button[aria-label^='Go_to_slide']:not(.bg-primary)]:!bg-opacity-secondary-20 [&_button[aria-label^='Go_to_slide']:not(.bg-primary):hover]:!bg-opacity-secondary-40`}
           steps={announcementSteps}
           open={showAnnouncement}
           onOpenChange={setShowAnnouncement}
@@ -1286,9 +1044,13 @@ export const SimpleTourSearchTemplate: Story = {
             setShowAnnouncement(false);
           }}
           snoozeLabel='Close'
-          titleClassName='text-[1.5rem] font-bold text-card-foreground'
+          titleClassName='text-[1.5rem] font-bold text-card-foreground mb-4 leading-8'
+          descriptionClassName='text-md text-muted-foreground font-normal mb-8'
+          cardContentClassName="px-8 pt-4 pb-8"
+          badgeClassName="mb-4"
           snoozeButtonClassName='px-0 text-foreground hover:text-foreground/90 dark:hover:bg-transparent hover:bg-transparent'
           isShowIllustration
+          isPaginationDots={false}
         />
       </div>
     );
@@ -1377,29 +1139,33 @@ export const SimpleTourSearchTemplate: Story = {
  */
 
 const SimpleTourSliderContentContainer = () => (
-  <div className="p-6 rounded-lg bg-accent/20">
-    <h2 className="text-xl font-semibold mb-4">
+  <div className="p-4 rounded-lg " style={{background:"var(--custom-accent-alt)"}}>
+    <h2 className="text-lg font-medium mb-5">
       What are you looking for?
     </h2>
 
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-5">
       <Button
+        size={'sm'}
         variant="secondary"
-        className="bg-accent text-primary hover:bg-accent/70 rounded-xl px-4 py-2 w-fit"
+        className="bg-accent text-xs font-medium text-primary-alt hover:bg-accent/70 rounded-md px-3 py-1 leading-4 h-auto w-fit"
       >
         Design Resources
       </Button>
 
       <Button
+        size={'sm'}
         variant="secondary"
-        className="bg-accent text-primary hover:bg-accent/70 rounded-xl px-4 py-2 w-fit"
+        className="bg-accent text-xs font-medium text-primary-alt hover:bg-accent/70 rounded-md px-3 py-1 leading-4 h-auto w-fit"
       >
         Developer's Guide
       </Button>
 
       <Button
         variant="secondary"
-        className="bg-accent text-primary hover:bg-accent/70 rounded-xl px-4 py-2 w-fit"
+        size={'sm'}
+
+        className="bg-accent text-xs font-medium text-primary-alt hover:bg-accent/70 rounded-md px-3 py-1 leading-4 h-auto w-fit"
       >
         Human Interface Guidelines
       </Button>
@@ -1425,6 +1191,11 @@ export const SimpleTourAnnouncementSlider: Story = {
         title: "Powerful New Components",
         description: "Explore our expanded component library with more variants and customization options.",
         content: <SimpleTourSliderContentContainer />
+      },
+      {
+        title: "Welcome to i2c Design System",
+        description: "Tell us about your team so we can direct you to the particular section.",
+        content: <SimpleTourSliderContentContainer />
       }
     ];
 
@@ -1441,7 +1212,7 @@ export const SimpleTourAnnouncementSlider: Story = {
         </div>
 
         <SimpleTour
-          className={`w-auto max-w-[520px]`}
+          className={`w-[520px] max-w-[520px]`}
           steps={announcementSteps}
           open={showAnnouncement}
           onOpenChange={setShowAnnouncement}
@@ -1453,10 +1224,10 @@ export const SimpleTourAnnouncementSlider: Story = {
             console.log('Announcement snoozed!');
             setShowAnnouncement(false);
           }}
-          cardContentClassName="px-6"
-          titleClassName='text-[1.5rem] font-bold text-card-foreground'
+          cardContentClassName="px-6 py-6"
+          titleClassName='text-xl font-medium leading-7 text-card-foreground mb-2'
           snoozeButtonClassName='px-0 text-foreground hover:text-foreground/90 dark:hover:bg-transparent hover:bg-transparent'
-          descriptionClassName='text-md text-muted-foreground font-normal'
+          descriptionClassName='text-sm font-normal leading-5 text-muted-foreground mb-5'
           isPaginationDots={false}
           snoozeLabel='Close'
           dotsInline={true}
@@ -1583,15 +1354,15 @@ export const SimpleTourAnnouncementWithActions: Story = {
             console.log('Announcement completed!');
             setShowAnnouncement(false);
           }}
-          cardContentClassName="px-6"
-          descriptionClassName='text-md text-muted-foreground font-normal'
+          cardContentClassName="px-6 py-6"
+          titleClassName='text-lg font-medium text-card-foreground leading-7 mb-2'
+          descriptionClassName='text-sm font-normal leading-5 text-muted-foreground'
           onSnooze={() => {
             console.log('Announcement snoozed!');
             setShowAnnouncement(false);
           }}
           isPaginationDots={false}
           snoozeLabel='Show me later'
-          titleClassName='text-[1.5rem] font-bold text-card-foreground'
           snoozeButtonClassName='px-0 text-foreground hover:text-foreground/90 dark:hover:bg-transparent hover:bg-transparent'
           dotsInline={true}
 
@@ -1694,7 +1465,7 @@ export const SimpleTourAnnouncementWithActions: Story = {
  */
 const IllustrationTwo = () => (
   <div >
-    <Illustrate className="object-contain" height={334} width={490} />
+    <Illustrate className="object-contain w-full h-fit " />
   </div>
 )
 export const SimpleTourWithProgressBar: Story = {
@@ -1732,7 +1503,7 @@ export const SimpleTourWithProgressBar: Story = {
         </div>
 
         <SimpleTour
-          className={`w-auto max-w-[512px] gap-0`}
+          className={`w-auto max-w-[412px] gap-0`}
           steps={announcementSteps}
           open={showAnnouncement}
           onOpenChange={setShowAnnouncement}
@@ -1744,13 +1515,15 @@ export const SimpleTourWithProgressBar: Story = {
             console.log('Announcement snoozed!');
             setShowAnnouncement(false);
           }}
-          titleClassName='text-[1.5rem] font-bold text-card-foreground'
+          cardContentClassName='px-6 py-6'
+          titleClassName='text-lg font-bold text-card-foreground leading-7 mb-2'
           snoozeButtonClassName='px-0 text-foreground hover:text-foreground/90 dark:hover:bg-transparent hover:bg-transparent'
-          descriptionClassName='text-md font-normal text-muted-foreground'
+          descriptionClassName='text-sm font-normal leading-5 text-muted-foreground'
           isPaginationDots={false}
           snoozeLabel='Show me later'
           isProgressBar
           isShowIllustration
+          progressClassName='[&>*]:bg-primary'
         />
       </div>
     );

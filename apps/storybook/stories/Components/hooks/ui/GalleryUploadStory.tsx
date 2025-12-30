@@ -87,7 +87,7 @@ export function GalleryUploadStory({
                 onDragOver={handleDragOver}
                 onDrop={handleDrop}
             >
-                <input {...getInputProps()} className="sr-only"/>
+                <input {...getInputProps()} className="sr-only" aria-label="Upload images to gallery"/>
 
                 <div className="flex flex-col items-center gap-4">
                     <div
@@ -145,13 +145,23 @@ export function GalleryUploadStory({
                             <div
                                 className="absolute inset-0 flex items-center justify-center gap-2 rounded-lg bg-black/50 opacity-0 transition-opacity group-hover:opacity-100">
                                 {fileItem.preview && (
-                                    <Button variant="secondary"  size="icon"
-                                            onClick={() => setSelectedImage(fileItem.preview!)} className="size-7 bg-background text-card-foreground">
+                                    <Button 
+                                        variant="secondary" 
+                                        size="icon"
+                                        onClick={() => setSelectedImage(fileItem.preview!)} 
+                                        className="size-7 bg-background text-card-foreground"
+                                        aria-label={`Preview ${fileItem.file.name}`}
+                                    >
                                         <ZoomInIcon/>
                                     </Button>
                                 )}
-                                <Button variant="secondary" size="icon" onClick={() => removeFile(fileItem.id)}
-                                        className="size-7 bg-background text-card-foreground">
+                                <Button 
+                                    variant="secondary" 
+                                    size="icon" 
+                                    onClick={() => removeFile(fileItem.id)}
+                                    className="size-7 bg-background text-card-foreground"
+                                    aria-label={`Remove ${fileItem.file.name}`}
+                                >
                                     <XIcon/>
                                 </Button>
                             </div>

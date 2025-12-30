@@ -226,6 +226,7 @@ export default function ImageUpload({
                                 variant="outline"
                                 size="icon"
                                 className="shadow-sm absolute top-2 right-2 size-6 opacity-0 group-hover:opacity-100 rounded-full"
+                                aria-label={`Remove ${defaultImg.alt}`}
                             >
                                 <XIcon className="size-3.5"/>
                             </Button>
@@ -251,6 +252,7 @@ export default function ImageUpload({
                                         variant="outline"
                                         size="icon"
                                         className="shadow-sm absolute top-2 end-2 size-6 opacity-0 group-hover:opacity-100 rounded-full"
+                                        aria-label={`Remove ${imageFile.file.name}`}
                                     >
                                         <XIcon className="size-3.5"/>
                                     </Button>
@@ -311,7 +313,7 @@ export default function ImageUpload({
                                             )}
                                         </div>
                                         <Button onClick={() => removeImage(imageFile.id)} variant="ghost" size="icon"
-                                                className="size-6">
+                                                className="size-6" aria-label={`Remove ${imageFile.file.name}`}>
                                             <CircleX className="size-3.5"/>
                                         </Button>
                                     </div>

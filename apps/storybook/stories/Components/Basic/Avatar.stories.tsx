@@ -32,7 +32,7 @@ const badgeColors = {
   green: 'bg-green-500',
   red: 'bg-red-500', 
   yellow: 'bg-yellow-500',
-  blue: 'bg-blue-500',
+  blue: 'bg-primary-alt',
 };
 
 const meta: Meta<AvatarPlaygroundProps> = {
@@ -181,7 +181,7 @@ const badgeColors = {
   green: 'bg-green-500',
   red: 'bg-red-500',
   yellow: 'bg-yellow-500',
-  blue: 'bg-blue-500',
+  blue: 'bg-primary-alt',
 };
 
 export default function AvatarPlayground() {
@@ -646,7 +646,7 @@ export const CustomFallback: Story = {
       </Avatar>
       <Avatar>
         <AvatarImage src="broken-link" alt="User" />
-        <AvatarFallback className="bg-blue-500 text-white font-bold">
+        <AvatarFallback className="bg-primary-alt text-white font-bold">
           JS
         </AvatarFallback>
       </Avatar>
@@ -685,7 +685,7 @@ export default function CustomFallbackAvatar() {
       </Avatar>
       <Avatar>
         <AvatarImage src="broken-link" alt="User" />
-        <AvatarFallback className="bg-blue-500 text-white font-bold">
+        <AvatarFallback className="bg-primary-alt text-white font-bold">
           JS
         </AvatarFallback>
       </Avatar>
@@ -711,7 +711,7 @@ const FallbackDelayComponent = () => {
     <div className="space-y-4">
       <button
         onClick={() => setShowBroken(!showBroken)}
-        className="px-3 py-2 text-sm bg-blue-500 text-white rounded hover:bg-blue-600"
+        className="px-3 py-2 text-sm bg-primary-alt text-white rounded hover:bg-blue-600"
       >
         {showBroken ? 'Show Working Image' : 'Break Image'}
       </button>
@@ -777,7 +777,7 @@ export default function FallbackDelayDemo() {
     <div className="space-y-4">
       <button
         onClick={() => setShowBroken(!showBroken)}
-        className="px-3 py-2 text-sm bg-blue-500 text-white rounded hover:bg-blue-600"
+        className="px-3 py-2 text-sm bg-primary-alt text-white rounded hover:bg-blue-600"
       >
         {showBroken ? 'Show Working Image' : 'Break Image'}
       </button>
@@ -845,7 +845,7 @@ export const Showcase: Story = {
             <AvatarFallback>VC</AvatarFallback>
           </Avatar>
           <Avatar>
-            <AvatarFallback className="bg-blue-500 text-white">JD</AvatarFallback>
+            <AvatarFallback className="bg-primary-alt text-white">JD</AvatarFallback>
           </Avatar>
         </div>
       </div>
@@ -945,7 +945,7 @@ export default function AvatarShowcase() {
             <AvatarFallback>VC</AvatarFallback>
           </Avatar>
           <Avatar>
-            <AvatarFallback className="bg-blue-500 text-white">JD</AvatarFallback>
+            <AvatarFallback className="bg-primary-alt text-white">JD</AvatarFallback>
           </Avatar>
         </div>
       </div>

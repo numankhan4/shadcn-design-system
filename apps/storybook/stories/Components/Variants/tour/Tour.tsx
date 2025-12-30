@@ -6,6 +6,7 @@ const TourSvg = (props:any) => (
     height={238}
     viewBox="0 0 311 238"
     fill="none"
+    className="object-contain w-full h-fit"
     {...props}
   >
     <g clipPath="url(#clip0_31982_20444)">
