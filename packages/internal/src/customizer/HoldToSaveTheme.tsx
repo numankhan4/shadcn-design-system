@@ -18,14 +18,12 @@ import {
   DialogTitle,
   Input,
   Button
-} from '@c4/reactui/components/ui/index'
-
-// Hook Imports
-import { useSettings } from '@c4/reactui/hooks/useSettings'
+} from '@c4/reactui'
+import { useSettings } from '@c4/reactui'
 
 // Utils Imports
-import { toast } from '@c4/reactui/utils/toast'
-import { presets } from '@c4/reactui/utils/theme-presets'
+import { toast } from '../utils/toast'
+import { presets } from '../utils/theme-presets'
 
 type SaveThemeDialogProps = {
   isOpen: boolean

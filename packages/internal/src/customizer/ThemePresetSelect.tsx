@@ -17,20 +17,18 @@ import {
   SelectLabel,
   SelectTrigger,
   SelectValue,
-  Badge
-} from '@c4/reactui/components/ui/index'
+  Badge,
+  cn
+} from '@c4/reactui'
+import { useSettings } from '@c4/reactui'
 import CssImportDialog from './CssImportDialog'
 
 // Config Imports
-import { defaultThemeState } from '@c4/reactui/config/theme'
-
-// Hook Imports
-import { useSettings } from '@c4/reactui/hooks/useSettings'
+import { defaultThemeState } from '../config/theme'
 
 // Util Imports
-import { toast } from '@c4/reactui/utils/toast'
-import { cn } from '@c4/reactui/lib/utils'
-import { parseCssInput, parseLetterSpacing, parseShadowVariables } from '@c4/reactui/utils/parse-css-input'
+import { toast } from '../utils/toast'
+import { parseCssInput, parseLetterSpacing, parseShadowVariables } from '../utils/parse-css-input'
 
 type ThemePresetSelectProps = {
   presets: Record<string, ThemePreset>

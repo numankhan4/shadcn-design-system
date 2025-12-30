@@ -159,6 +159,9 @@ importers:
       '@c4/design-tokens':
         specifier: workspace:*
         version: link:../../packages/design-tokens
+      '@c4/internal':
+        specifier: workspace:*
+        version: link:../../packages/internal
       '@c4/reactui':
         specifier: workspace:*
         version: link:../../packages/reactui
@@ -274,6 +277,9 @@ importers:
       '@c4/design-tokens':
         specifier: workspace:*
         version: link:../../packages/design-tokens
+      '@c4/internal':
+        specifier: workspace:*
+        version: link:../../packages/internal
       '@c4/reactui':
         specifier: workspace:*
         version: link:../../packages/reactui
@@ -509,6 +515,61 @@ importers:
       vite:
         specifier: ^7.1.12
         version: 7.1.12(@types/node@24.9.2)(jiti@2.6.1)(lightningcss@1.30.2)(terser@5.44.1)(yaml@2.8.1)
+
+  packages/internal:
+    dependencies:
+      '@c4/design-tokens':
+        specifier: workspace:*
+        version: link:../design-tokens
+      '@c4/reactui':
+        specifier: workspace:*
+        version: link:../reactui
+      '@c4/shad-icons':
+        specifier: workspace:*
+        version: link:../shad-icons
+      '@floating-ui/dom':
+        specifier: ^1.6.5
+        version: 1.7.4
+      chroma-js:
+        specifier: ^3.1.2
+        version: 3.1.2
+      hast-util-to-jsx-runtime:
+        specifier: ^2.3.0
+        version: 2.3.6
+      react:
+        specifier: ^18.0.0 || ^19.0.0
+        version: 19.2.0
+      react-dom:
+        specifier: ^18.0.0 || ^19.0.0
+        version: 19.2.0(react@19.2.0)
+      shepherd.js:
+        specifier: ^14.3.0
+        version: 14.5.1
+      shiki:
+        specifier: ^3.2.1
+        version: 3.15.0
+      sonner:
+        specifier: ^2.0.0
+        version: 2.0.7(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
+    devDependencies:
+      '@types/chroma-js':
+        specifier: ^3.1.0
+        version: 3.1.2
+      '@types/react':
+        specifier: ^19.0.0
+        version: 19.2.2
+      '@types/react-dom':
+        specifier: ^19.0.0
+        version: 19.2.2(@types/react@19.2.2)
+      postcss:
+        specifier: ^8.4.38
+        version: 8.5.6
+      postcss-cli:
+        specifier: ^11.0.0
+        version: 11.0.1(jiti@2.6.1)(postcss@8.5.6)
+      typescript:
+        specifier: ^5.4.0
+        version: 5.9.3
 
   packages/reactui:
     dependencies:

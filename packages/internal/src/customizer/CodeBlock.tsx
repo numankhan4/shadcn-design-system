@@ -12,7 +12,7 @@ import { codeToHast } from 'shiki/bundle/web'
 import type { BundledLanguage } from 'shiki/bundle/web'
 
 // Hook Imports
-import { useShiki } from '@c4/reactui/hooks/useShiki'
+import { useShiki } from '../hooks'
 
 export const highlight = async (code: string, lang: BundledLanguage) => {
   const out = await codeToHast(code, {

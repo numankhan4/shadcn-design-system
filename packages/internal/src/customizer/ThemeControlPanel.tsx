@@ -26,17 +26,15 @@ import {
   Label,
   Button,
   ScrollArea
-} from '@c4/reactui/components/ui/index'
+} from '@c4/reactui'
+import { useSettings } from '@c4/reactui'
 
 // Config Imports
-import { DEFAULT_FONT_SANS, DEFAULT_FONT_SERIF, DEFAULT_FONT_MONO } from '@c4/reactui/config/theme'
-
-// Hook Imports
-import { useSettings } from '@c4/reactui/hooks/useSettings'
+import { DEFAULT_FONT_SANS, DEFAULT_FONT_SERIF, DEFAULT_FONT_MONO } from '../config/theme'
 
 // Util Imports
-import { presets } from '@c4/reactui/utils/theme-presets'
-import { getAppliedThemeFont, sansSerifFonts, serifFonts, monoFonts } from '@c4/reactui/utils/theme-fonts'
+import { presets } from '../utils/theme-presets'
+import { getAppliedThemeFont, sansSerifFonts, serifFonts, monoFonts } from '../utils/theme-fonts'
 
 type Mode = 'light' | 'dark'
 

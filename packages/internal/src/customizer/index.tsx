@@ -19,15 +19,13 @@ import {
   SheetTrigger,
   SheetClose,
   Button
-} from '@c4/reactui/components/ui/index'
+} from '@c4/reactui'
 
 // Hook Imports
-import { useSettings } from '@c4/reactui/hooks/useSettings'
+import { useSettings } from '@c4/reactui'
 
 // Styles Imports
 import './shepherd.css'
-
-// Runtime Guard: Check if shepherd.js is available
 if (!Shepherd) {
   throw new Error(
     'ThemeCustomizer component requires "shepherd.js" peer dependency. ' +
@@ -35,7 +33,7 @@ if (!Shepherd) {
   )
 }
 
-export default function ThemeCustomizer() {
+function ThemeCustomizer() {
   // States
   const [open, setOpen] = useState(false)
   const { settings } = useSettings()
@@ -149,3 +147,6 @@ export default function ThemeCustomizer() {
     </Sheet>
   )
 }
+
+export { ThemeCustomizer }
+export default ThemeCustomizer

@@ -4,13 +4,11 @@
 import { Check, Copy } from '@c4/shad-icons'
 
 // Component Imports
-import { Button, Tooltip, TooltipContent, TooltipTrigger } from '@c4/reactui/components/ui/index'
+import { Button, Tooltip, TooltipContent, TooltipTrigger } from '@c4/reactui'
+import { cn } from '@c4/reactui/lib/utils'
 
 // Hook Imports
-import { useCopy } from '@c4/reactui/hooks/useCopy'
-
-// Util Imports
-import { cn } from '@c4/reactui/lib/utils'
+import { useCopy } from '../hooks'
 
 const CopyButton = ({ source, className, toast }: { source: string | null; className?: string; toast?: string }) => {
   // Hooks

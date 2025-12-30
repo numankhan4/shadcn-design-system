@@ -6,13 +6,11 @@ import type { InputHTMLAttributes } from 'react'
 import type { ThemePreset, ThemeStyleProps } from '@c4/design-tokens/theme'
 
 // Component Imports
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@c4/reactui/components/ui/index'
-
-// Hook Imports
-import { useSettings } from '@c4/reactui/hooks/useSettings'
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@c4/reactui'
+import { useSettings } from '@c4/reactui'
 
 // Utils Imports
-import { colorFormatter } from '@c4/reactui/utils/color-converter'
+import { colorFormatter } from '../utils/color-converter'
 
 type ColorSwatchProps = {
   label: string
