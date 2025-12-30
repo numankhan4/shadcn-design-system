@@ -2,6 +2,13 @@ import React, { useState, useEffect, useMemo } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import themeVariables from '@c4/design-tokens/theme-variables.json';
 import primitives from '@c4/design-tokens/primitives.json';
+import {
+    Button
+} from "../../components/ui/Button";
+import { SearchIcon, CircleCheck } from '@c4/shad-icons';
+import { Input } from '../../components/ui/input';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../../components/ui/select';
+import { Label } from '../../components/ui/label';
 
 // -----------------------------------------------------------------------------
 // Color Conversion Utilities
@@ -149,7 +156,7 @@ const ColorExplorer: React.FC = () => {
     const [currentTheme, setCurrentTheme] = useState('light');
     const [currentTab, setCurrentTab] = useState<TabType>('theme');
     const [copyFormat, setCopyFormat] = useState<CopyFormat>('var');
-    const [toast, setToast] = useState<string | null>(null);
+    const [toast, setToast] = useState<React.ReactNode>(null);
     const [loading, setLoading] = useState(true);
 
     // Load color data
@@ -286,10 +293,10 @@ const ColorExplorer: React.FC = () => {
     }, [filteredColors]);
 
     // Copy to clipboard
-    const copyToClipboard = (text: string, message?: string) => {
+    const copyToClipboard = (text: string, message?: string | React.ReactNode) => {
         navigator.clipboard.writeText(text).then(() => {
             setToast(message || `Copied: ${text}`);
-            setTimeout(() => setToast(null), 2000);
+            setTimeout(() => setToast(null), 3000);
         }).catch(err => {
             console.error('Failed to copy:', err);
         });
@@ -298,33 +305,51 @@ const ColorExplorer: React.FC = () => {
     // Handle color card click
     const handleColorClick = (name: string, value: string | number, format: CopyFormat) => {
         let textToCopy: string;
-        let message: string;
-        
+        let message: React.ReactNode;
+
         switch (format) {
             case 'var':
                 textToCopy = `var(${name})`;
-                message = `✓ Copied CSS Variable: var(${name})`;
+                message = <div className='flex items-center'>
+                            <CircleCheck className='mr-1 w-5 h-5' />
+                            <div className='mr-2'>Copied CSS Variable:</div>  <b>var({name})</b>
+                        </div>;
                 break;
             case 'className':
                 textToCopy = getClassName(name);
-                message = `✓ Copied Class Name: ${textToCopy}`;
+                message = <div className='flex items-center'>
+                            <CircleCheck className='mr-1 w-5 h-5' />
+                            <div className='mr-2'>Copied Class Name:</div> <b>{textToCopy}</b>
+                        </div>;
                 break;
             case 'hex':
                 textToCopy = convertColor(String(value), 'hex');
-                message = `✓ Copied HEX: ${textToCopy}`;
+                message = <div className='flex items-center'>
+                <CircleCheck className='mr-1 w-5 h-5' />
+                <div className='mr-2'>Copied HEX:</div> <b>{textToCopy}</b>
+                </div>;
                 break;
             case 'rgb':
                 textToCopy = convertColor(String(value), 'rgb');
-                message = `✓ Copied RGB: ${textToCopy}`;
+                message = <div className='flex items-center'>
+                            <CircleCheck className='mr-1 w-5 h-5' />
+                            <div className='mr-2'>Copied RGB:</div> <b>{textToCopy}</b>
+                        </div>;
                 break;
             case 'hsl':
                 textToCopy = convertColor(String(value), 'hsl');
-                message = `✓ Copied HSL: ${textToCopy}`;
+                message = <div className='flex items-center'>
+                <CircleCheck className='mr-1 w-5 h-5' />
+                <div className='mr-2'>Copied HSL:</div> <b>{textToCopy}</b>
+                </div>;
                 break;
             case 'oklch':
             default:
                 textToCopy = String(value);
-                message = `✓ Copied OKLCH: ${textToCopy}`;
+                message = <div className='flex items-center'>
+                <CircleCheck className='mr-1 w-5 h-5' />
+                <div className='mr-2'>Copied OKLCH:</div> <b>{textToCopy}</b>
+                </div>;
         }
         copyToClipboard(textToCopy, message);
     };
@@ -335,18 +360,18 @@ const ColorExplorer: React.FC = () => {
                 .color-card-hover:hover .copy-indicator {
                     opacity: 1 !important;
                 }
-                @keyframes slideIn {
+                @keyframes slideInTop {
                     from {
-                        transform: translateX(100%);
+                        transform: translateX(-50%) translateY(-40px);
                         opacity: 0;
                     }
                     to {
-                        transform: translateX(0);
+                        transform: translateX(-50%) translateY(0);
                         opacity: 1;
                     }
                 }
             `}</style>
-            <div style={{ minHeight: '100vh', width: '100vw', backgroundColor: '#f8fafc' }}>
+            <div style={{ backgroundColor: 'var(--background)' }}>
                 {/* Header */}
                 {/*<header style={{
                     background: 'linear-gradient(135deg, #1434cb 0%, #0d24a3 100%)',
@@ -363,329 +388,266 @@ const ColorExplorer: React.FC = () => {
                     </p>
                 </header>*/}
 
-            {/* Tabs */}
-            <div style={{
-                display: 'flex',
-                justifyContent: 'center',
-                gap: '0.5rem',
-                padding: '1.5rem',
-                background: 'white',
-                borderBottom: '1px solid #e2e8f0'
-            }}>
-                <button
-                    onClick={() => setCurrentTab('theme')}
-                    style={{
-                        padding: '0.75rem 2rem',
-                        border: '2px solid #e2e8f0',
-                        background: currentTab === 'theme' ? '#1434cb' : 'white',
-                        color: currentTab === 'theme' ? 'white' : '#64748b',
-                        cursor: 'pointer',
-                        borderRadius: '8px',
-                        fontSize: '1rem',
-                        fontWeight: 500,
-                        transition: 'all 0.2s ease'
-                    }}
-                >
-                    Theme Colors
-                </button>
-                <button
-                    onClick={() => setCurrentTab('primitive')}
-                    style={{
-                        padding: '0.75rem 2rem',
-                        border: '2px solid #e2e8f0',
-                        background: currentTab === 'primitive' ? '#1434cb' : 'white',
-                        color: currentTab === 'primitive' ? 'white' : '#64748b',
-                        cursor: 'pointer',
-                        borderRadius: '8px',
-                        fontSize: '1rem',
-                        fontWeight: 500,
-                        transition: 'all 0.2s ease'
-                    }}
-                >
-                    Primitive Colors
-                </button>
-            </div>
-
-            {/* Controls */}
-            <div style={{
-                background: 'white',
-                padding: '1.5rem',
-                boxShadow: '0 2px 10px rgba(0, 0, 0, 0.05)',
-                position: 'sticky',
-                top: 0,
-                zIndex: 100,
-                borderBottom: '1px solid #e2e8f0'
-            }}>
+                {/* Tabs */}
                 <div style={{
-                    maxWidth: '1400px',
-                    margin: '0 auto',
-                    display: 'grid',
-                    gridTemplateColumns: '1fr auto',
-                    gap: '1rem',
-                    alignItems: 'center'
+                    display: 'flex',
+                    justifyContent: 'center',
+                    gap: '0.5rem',
+                    padding: '1.5rem',
+                    background: 'var(--background)',
+                    borderBottom: '1px solid var(--border)'
                 }}>
-                    {/* Search */}
-                    <div style={{ position: 'relative' }}>
-                        <svg
-                            style={{
-                                position: 'absolute',
-                                left: '0.75rem',
-                                top: '50%',
-                                transform: 'translateY(-50%)',
-                                color: '#64748b',
-                                pointerEvents: 'none'
-                            }}
-                            width="20"
-                            height="20"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                        >
-                            <circle cx="11" cy="11" r="8" />
-                            <path d="m21 21-4.35-4.35" />
-                        </svg>
-                        <input
-                            type="text"
-                            value={searchQuery}
-                            onChange={(e) => setSearchQuery(e.target.value)}
-                            placeholder="Search colors..."
-                            style={{
-                                width: '100%',
-                                padding: '0.75rem 1rem 0.75rem 2.5rem',
-                                border: '2px solid #e2e8f0',
-                                borderRadius: '8px',
-                                fontSize: '1rem',
-                                outline: 'none',
-                                background: '#f8fafc'
-                            }}
-                        />
-                    </div>
-
-                    {/* Theme Selector (only for Theme tab) */}
-                    {currentTab === 'theme' && (
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                            <label style={{ fontWeight: 500, color: '#64748b' }}>Theme:</label>
-                            <select
-                                value={currentTheme}
-                                onChange={(e) => setCurrentTheme(e.target.value)}
-                                style={{
-                                    padding: '0.75rem 1rem',
-                                    border: '2px solid #e2e8f0',
-                                    borderRadius: '8px',
-                                    fontSize: '1rem',
-                                    background: 'white',
-                                    cursor: 'pointer',
-                                    outline: 'none'
-                                }}
-                            >
-                                <option value="light">Light</option>
-                                <option value="dark">Dark</option>
-                                <option value="highContrast">High Contrast</option>
-                                <option value="highContrastDark">High Contrast Dark</option>
-                            </select>
-                        </div>
-                    )}
+                    <Button
+                        onClick={() => setCurrentTab('theme')}
+                        size="lg"
+                        variant={currentTab === 'theme' ? 'default' : 'outline'}
+                    >
+                        Theme Colors
+                    </Button>
+                    <Button
+                        onClick={() => setCurrentTab('primitive')}
+                        variant={currentTab === 'primitive' ? 'default' : 'outline'}
+                        size="lg"
+                    >
+                        Primitive Colors
+                    </Button>
                 </div>
-            </div>
 
-            {/* Stats */}
-            <div style={{
-                textAlign: 'center',
-                padding: '1rem',
-                background: 'white',
-                fontSize: '1rem',
-                color: '#64748b',
-                borderBottom: '1px solid #e2e8f0'
-            }}>
-                {loading ? 'Loading colors...' : `Showing ${Object.keys(filteredColors).length} colors`}
-            </div>
-
-            {/* Main Content */}
-            <main style={{ maxWidth: '1400px', margin: '2rem auto', padding: '0 1rem' }}>
-                {loading ? (
-                    <div style={{ textAlign: 'center', padding: '2rem', color: '#64748b' }}>
-                        Loading...
-                    </div>
-                ) : Object.keys(filteredColors).length === 0 ? (
-                    <div style={{ textAlign: 'center', padding: '4rem 2rem', color: '#64748b' }}>
-                        <h3 style={{ fontSize: '1.5rem', marginBottom: '0.5rem' }}>No colors found</h3>
-                        <p>Try adjusting your search terms</p>
-                    </div>
-                ) : (
+                {/* Controls */}
+                <div style={{
+                    background: 'var(--background)',
+                    padding: '1.5rem',
+                    borderBottom: '1px solid var(--border)'
+                }}>
                     <div style={{
+                        maxWidth: '1400px',
+                        margin: '0 auto',
                         display: 'grid',
-                        gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))',
+                        gridTemplateColumns: '1fr auto',
                         gap: '1rem',
-                        marginBottom: '2rem'
+                        alignItems: 'center'
                     }}>
-                        {Object.entries(groupedColors).map(([groupName, group]) => {
-                            const title = getGroupTitle(groupName);
+                        {/* Search */}
+                        <div className="relative">
+                            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">
+                                <SearchIcon className="w-4 h-4" strokeWidth={2} />
+                            </span>
+                            <Input id="search-icon" type="search" placeholder="Search..." value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} className="h-10 px-3.5 py-2 text-sm pl-8" />
+                        </div>
 
-                            return (
-                                <React.Fragment key={groupName}>
-                                    {/* Group Separator */}
-                                    <div style={{
-                                        gridColumn: '1 / -1',
-                                        display: 'flex',
-                                        alignItems: 'center',
-                                        gap: '1rem',
-                                        margin: '2rem 0 1rem 0',
-                                        paddingTop: '1rem'
-                                    }}>
+                        {/* Theme Selector (only for Theme tab) */}
+                        {currentTab === 'theme' && (
+
+                            <Select value={currentTheme} onValueChange={(e) => setCurrentTheme(e)}>
+                                    <SelectTrigger className="w-72 !h-10 rounded-md text-sm px-3.5" aria-label="Theme Selector">
+                                    <SelectValue placeholder="Theme" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                    <SelectItem value="light" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt text-sm font-medium">Light</SelectItem>
+                                    <SelectItem value="dark" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt text-sm font-medium">Dark</SelectItem>
+                                    <SelectItem value="highContrast" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt text-sm font-medium">High Contrast</SelectItem>
+                                    <SelectItem value="highContrastDark" className="hover:!bg-accent-alt focus:!bg-accent-alt data-[state=checked]:!bg-accent-alt text-sm font-medium">High Contrast Dark</SelectItem>
+                                </SelectContent>
+                            </Select>
+                        )}
+                    </div>
+                </div>
+
+                {/* Stats */}
+                <div style={{
+                    textAlign: 'center',
+                    padding: '1rem',
+                    background: 'var(--background)',
+                    fontSize: '1rem',
+                    color: 'var(--muted-foreground)',
+                    borderBottom: '1px solid var(--border)'
+                }}>
+                    {loading ? 'Loading colors...' : `Showing ${Object.keys(filteredColors).length} colors`}
+                </div>
+
+                {/* Main Content */}
+                <main style={{ maxWidth: '1400px', margin: '2rem auto', padding: '0 1rem' }}>
+                    {loading ? (
+                        <div style={{ textAlign: 'center', padding: '2rem', color: 'var(--muted-foreground)' }}>
+                            Loading...
+                        </div>
+                    ) : Object.keys(filteredColors).length === 0 ? (
+                        <div style={{ textAlign: 'center', padding: '4rem 2rem', color: 'var(--muted-foreground)' }}>
+                            <h3 style={{ fontSize: '1.5rem', marginBottom: '0.5rem' }}>No colors found</h3>
+                            <p>Try adjusting your search terms</p>
+                        </div>
+                    ) : (
+                        <div style={{
+                            display: 'grid',
+                            gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))',
+                            gap: '1rem',
+                            marginBottom: '2rem'
+                        }}>
+                            {Object.entries(groupedColors).map(([groupName, group]) => {
+                                const title = getGroupTitle(groupName);
+
+                                return (
+                                    <React.Fragment key={groupName}>
+                                        {/* Group Separator */}
                                         <div style={{
-                                            fontSize: '1.125rem',
-                                            fontWeight: 600,
-                                            color: '#1e293b',
-                                            whiteSpace: 'nowrap'
+                                            gridColumn: '1 / -1',
+                                            display: 'flex',
+                                            alignItems: 'center',
+                                            gap: '1rem',
+                                            margin: '2rem 0 1rem 0',
+                                            paddingTop: '1rem'
                                         }}>
-                                            {title}
+                                            <div style={{
+                                                fontSize: '1.125rem',
+                                                fontWeight: 600,
+                                                color: 'var(--foreground)',
+                                                whiteSpace: 'nowrap'
+                                            }}>
+                                                {title}
+                                            </div>
+                                            <div style={{
+                                                flex: 1,
+                                                height: '2px',
+                                                background: 'linear-gradient(to right, var(--border), transparent)'
+                                            }} />
+                                            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                                                <Label style={{ fontSize: '0.875rem', color: 'var(--muted-foreground)' }}>
+                                                    Copy as:
+                                                </Label>
+                                                <Select
+                                                    value={copyFormat}
+                                                    onValueChange={(value) => setCopyFormat(value as CopyFormat)}
+                                                >
+                                                        <SelectTrigger className="w-40 !h-8 rounded-md text-sm px-3.5" aria-label="Copy Format Selector">
+                                                        <SelectValue placeholder="Select format" />
+                                                    </SelectTrigger>
+                                                    <SelectContent>
+                                                        <SelectItem value="var">CSS Variable</SelectItem>
+                                                        <SelectItem value="className">Class Name</SelectItem>
+                                                        <SelectItem value="hex">HEX</SelectItem>
+                                                        <SelectItem value="rgb">RGB</SelectItem>
+                                                        <SelectItem value="hsl">HSL</SelectItem>
+                                                        <SelectItem value="oklch">OKLCH</SelectItem>
+                                                    </SelectContent>
+                                                </Select>
+                                            </div>
                                         </div>
-                                        <div style={{
-                                            flex: 1,
-                                            height: '2px',
-                                            background: 'linear-gradient(to right, #e2e8f0, transparent)'
-                                        }} />
-                                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                                            <label style={{ fontSize: '0.875rem', color: '#64748b' }}>
-                                                Copy as:
-                                            </label>
-                                            <select
-                                                value={copyFormat}
-                                                onChange={(e) => setCopyFormat(e.target.value as CopyFormat)}
+
+                                        {/* Color Cards */}
+                                        {group.map(([name, value]) => (
+                                            <div
+                                                key={name}
+                                                className="color-card-hover"
+                                                onClick={() => handleColorClick(name, value, copyFormat)}
                                                 style={{
-                                                    padding: '0.5rem 0.75rem',
-                                                    border: '2px solid #e2e8f0',
-                                                    borderRadius: '6px',
-                                                    fontSize: '0.875rem',
-                                                    background: 'white',
+                                                    background: 'var(--background)',
+                                                    border: '2px solid var(--border)',
+                                                    borderRadius: '12px',
+                                                    overflow: 'hidden',
                                                     cursor: 'pointer',
-                                                    outline: 'none'
+                                                    transition: 'all 0.2s ease',
+                                                    position: 'relative'
+                                                }}
+                                                onMouseEnter={(e) => {
+                                                    e.currentTarget.style.borderColor = 'var(--primary)';
+                                                    e.currentTarget.style.transform = 'translateY(-2px)';
+                                                    e.currentTarget.style.boxShadow = '0 8px 20px rgba(20, 52, 203, 0.15)';
+                                                }}
+                                                onMouseLeave={(e) => {
+                                                    e.currentTarget.style.borderColor = 'var(--border)';
+                                                    e.currentTarget.style.transform = 'translateY(0)';
+                                                    e.currentTarget.style.boxShadow = 'none';
                                                 }}
                                             >
-                                                <option value="var">CSS Variable</option>
-                                                <option value="className">Class Name</option>
-                                                <option value="hex">HEX</option>
-                                                <option value="rgb">RGB</option>
-                                                <option value="hsl">HSL</option>
-                                                <option value="oklch">OKLCH</option>
-                                            </select>
-                                        </div>
-                                    </div>
-
-                                    {/* Color Cards */}
-                                    {group.map(([name, value]) => (
-                                        <div
-                                            key={name}
-                                            className="color-card-hover"
-                                            onClick={() => handleColorClick(name, value, copyFormat)}
-                                            style={{
-                                                background: 'white',
-                                                border: '2px solid #e2e8f0',
-                                                borderRadius: '12px',
-                                                overflow: 'hidden',
-                                                cursor: 'pointer',
-                                                transition: 'all 0.2s ease',
-                                                position: 'relative'
-                                            }}
-                                            onMouseEnter={(e) => {
-                                                e.currentTarget.style.borderColor = '#1434cb';
-                                                e.currentTarget.style.transform = 'translateY(-2px)';
-                                                e.currentTarget.style.boxShadow = '0 8px 20px rgba(20, 52, 203, 0.15)';
-                                            }}
-                                            onMouseLeave={(e) => {
-                                                e.currentTarget.style.borderColor = '#e2e8f0';
-                                                e.currentTarget.style.transform = 'translateY(0)';
-                                                e.currentTarget.style.boxShadow = 'none';
-                                            }}
-                                        >
-                                            {/* Color Preview */}
-                                            <div style={{
-                                                width: '100%',
-                                                height: '120px',
-                                                position: 'relative',
-                                                backgroundColor: String(value)
-                                            }}>
+                                                {/* Color Preview */}
                                                 <div style={{
-                                                    position: 'absolute',
-                                                    top: '0.5rem',
-                                                    right: '0.5rem',
-                                                    background: 'rgba(20, 52, 203, 0.9)',
-                                                    color: 'white',
-                                                    padding: '0.25rem 0.5rem',
-                                                    borderRadius: '4px',
-                                                    fontSize: '0.75rem',
-                                                    opacity: 0,
-                                                    pointerEvents: 'none',
-                                                    transition: 'opacity 0.2s ease'
-                                                }}
-                                                className="copy-indicator"
-                                                >
-                                                    Click to copy
+                                                    width: '100%',
+                                                    height: '120px',
+                                                    position: 'relative',
+                                                    backgroundColor: String(value)
+                                                }}>
+                                                    <div style={{
+                                                        position: 'absolute',
+                                                        top: '0.5rem',
+                                                        right: '0.5rem',
+                                                        background: 'rgba(20, 52, 203, 0.9)',
+                                                        color: 'white',
+                                                        padding: '0.25rem 0.5rem',
+                                                        borderRadius: '4px',
+                                                        fontSize: '0.75rem',
+                                                        opacity: 0,
+                                                        pointerEvents: 'none',
+                                                        transition: 'opacity 0.2s ease'
+                                                    }}
+                                                        className="copy-indicator"
+                                                    >
+                                                        Click to copy
+                                                    </div>
+                                                </div>
+
+                                                {/* Color Info */}
+                                                <div style={{ padding: '1rem' }}>
+                                                    <div style={{
+                                                        fontSize: '0.875rem',
+                                                        fontWeight: 600,
+                                                        color: 'var(--foreground)',
+                                                        marginBottom: '0.5rem',
+                                                        wordBreak: 'break-word'
+                                                    }}>
+                                                        {name.replace(/^--/, '')}
+                                                    </div>
+                                                    <div style={{
+                                                        fontFamily: "'Courier New', monospace",
+                                                        fontSize: '0.75rem',
+                                                        color: 'var(--muted-foreground)',
+                                                        wordBreak: 'break-all'
+                                                    }}>
+                                                        {(() => {
+                                                            switch (copyFormat) {
+                                                                case 'var':
+                                                                    return `var(${name})`;
+                                                                case 'className':
+                                                                    return getClassName(name);
+                                                                case 'hex':
+                                                                    return convertColor(String(value), 'hex');
+                                                                case 'rgb':
+                                                                    return convertColor(String(value), 'rgb');
+                                                                case 'hsl':
+                                                                    return convertColor(String(value), 'hsl');
+                                                                case 'oklch':
+                                                                default:
+                                                                    return value;
+                                                            }
+                                                        })()}
+                                                    </div>
                                                 </div>
                                             </div>
+                                        ))}
+                                    </React.Fragment>
+                                );
+                            })}
+                        </div>
+                    )}
+                </main>
 
-                                            {/* Color Info */}
-                                            <div style={{ padding: '1rem' }}>
-                                                <div style={{
-                                                    fontSize: '0.875rem',
-                                                    fontWeight: 600,
-                                                    color: '#1e293b',
-                                                    marginBottom: '0.5rem',
-                                                    wordBreak: 'break-word'
-                                                }}>
-                                                    {name.replace(/^--/, '')}
-                                                </div>
-                                                <div style={{
-                                                    fontFamily: "'Courier New', monospace",
-                                                    fontSize: '0.75rem',
-                                                    color: '#64748b',
-                                                    wordBreak: 'break-all'
-                                                }}>
-                                                    {(() => {
-                                                        switch (copyFormat) {
-                                                            case 'var':
-                                                                return `var(${name})`;
-                                                            case 'className':
-                                                                return getClassName(name);
-                                                            case 'hex':
-                                                                return convertColor(String(value), 'hex');
-                                                            case 'rgb':
-                                                                return convertColor(String(value), 'rgb');
-                                                            case 'hsl':
-                                                                return convertColor(String(value), 'hsl');
-                                                            case 'oklch':
-                                                            default:
-                                                                return value;
-                                                        }
-                                                    })()}
-                                                </div>
-                                            </div>
-                                        </div>
-                                    ))}
-                                </React.Fragment>
-                            );
-                        })}
+                {/* Toast */}
+                {toast && (
+                    <div style={{
+                        position: 'fixed',
+                        top: '0.5rem',
+                        left: '50%',
+                        transform: 'translateX(-50%)',
+                        background: 'var(--primary)',
+                        color: '#FFFFFF',
+                        padding: '0.75rem 1rem',
+                        borderRadius: '8px',
+                        boxShadow: '0 4px 12px rgba(20, 52, 203, 0.3)',
+                        zIndex: 2000,
+                        animation: 'slideInTop 0.3s ease'
+                    }}>
+                        {toast}
                     </div>
                 )}
-            </main>
-
-            {/* Toast */}
-            {toast && (
-                <div style={{
-                    position: 'fixed',
-                    bottom: '2rem',
-                    right: '2rem',
-                    background: '#1434cb',
-                    color: 'white',
-                    padding: '1rem 1.5rem',
-                    borderRadius: '8px',
-                    boxShadow: '0 4px 12px rgba(20, 52, 203, 0.3)',
-                    zIndex: 2000,
-                    animation: 'slideIn 0.3s ease'
-                }}>
-                    {toast}
-                </div>
-            )}
             </div>
         </>
     );
