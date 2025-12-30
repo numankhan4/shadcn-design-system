@@ -426,7 +426,7 @@ export function MyComponent() {
           <BellIcon className="w-4 h-4"/>
           Notifications
           <Badge variant="secondary" className="group-data-[state=active]:hidden bg-[var(--opacity-secondary-30)]">New</Badge>
-          <Badge variant="default" className="hidden group-data-[state=active]:inline-flex bg-primary-alt">New</Badge>
+          <Badge variant="default" className="hidden group-data-[state=active]:inline-flex">New</Badge>
         </TabsTrigger>
         <TabsTrigger
           value="updates"
@@ -434,7 +434,7 @@ export function MyComponent() {
         >
           Updates
           <Badge variant="secondary" className="group-data-[state=active]:hidden bg-[var(--opacity-secondary-30)]">5</Badge>
-          <Badge variant="default" className="hidden group-data-[state=active]:inline-flex bg-primary-alt">5</Badge>
+          <Badge variant="default" className="hidden group-data-[state=active]:inline-flex">5</Badge>
         </TabsTrigger>
       </TabsList>
       <TabsContent value="notifications">Notifications content.</TabsContent>

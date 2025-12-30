@@ -198,7 +198,7 @@ export const Sizes: Story = {
           
           return (
             <div key={size} className="space-y-2">
-              <label className="text-sm font-medium uppercase">{size}</label>
+              <label className={`${size === 'xs' ? 'text-xs' : 'text-sm'} font-medium uppercase`}>{size}</label>
               <ComboboxPro
                 options={frameworks}
                 onValueChange={setValue}
