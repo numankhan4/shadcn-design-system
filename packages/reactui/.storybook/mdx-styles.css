@@ -61,12 +61,16 @@ html {
   color: var(--foreground) !important;
 }
 
-
+.sb-preparing-docs{
+  background-color: var(--background) !important;
+  color: var(--foreground) !important;
+}
 .sbdocs-preview{
   border: none !important;
   box-shadow: none !important;
 }
 .sbdocs-preview .sb-bar{
+  background-color: var(--background);
   box-shadow: none !important;
   border-bottom: 1px solid var(--border) !important;
 }
