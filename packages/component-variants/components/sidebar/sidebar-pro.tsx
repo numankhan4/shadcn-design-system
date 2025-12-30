@@ -513,7 +513,7 @@ export const SidebarPro = ({
               <SidebarProColumn key={key} level={level}>
                 {(effectiveLayout === "expanded") && (
                   <div className={cn(
-                    "sticky top-0 z-10 h-10 bg-sidebar border-b border-sidebar-border border-r px-3 py-2.5",
+                    "sticky top-0 z-10 h-17 bg-sidebar border-b border-sidebar-border border-r px-4 py-6",
                     shouldHideBorder && "border-r-0"
                   )}>
                     {
@@ -828,10 +828,10 @@ export const SidebarProMenuItem = ({
       <SidebarMenuButton
         isActive={active}
         className={cn(
-          "gap-2 h-7 px-2 py-1",
+          "gap-2 h-7 px-2 py-2",
           hovered && !active && "bg-sidebar-accent/50",
           effectiveLayout === "compact" && "flex-col justify-center items-center h-auto px-0 py-2",
-          active && "bg-sidebar-accent font-medium",
+          active && "bg-sidebar-accent ",
           isShowLabel && !temporarilyExpanded && "px-0"
         )}
         onMouseEnter={() => handleMouseEnter(id, level, !!children)}
@@ -842,7 +842,7 @@ export const SidebarProMenuItem = ({
           </span>
         )}
         {effectiveLayout === "expanded" && (
-          <span className={cn("flex-1 text-sm truncate text-left", labelClassname)}>{label}</span>
+          <span className={cn("flex-1 text-sm truncate text-left text-sidebar-foreground", labelClassname)}>{label}</span>
         )}
         {effectiveLayout === "compact" && isShowLabel && (
           <span className={cn("text-xs px-2 font-medium truncate text-center w-full leading-tight mt-0.5", labelClassname)}>{label}</span>
@@ -869,14 +869,12 @@ export const SidebarProMenuItem = ({
                     e.stopPropagation();
                     handleItemClick(itemData);
                   }}
-                  asChild
-                >
+                  asChild>
                   {menuButton}
                 </TooltipTrigger>
                 <TooltipContent className={cn("rounded-full bg-primary text-primary-foreground", tooltipClassName)}
                   // arrowClassName="bg-primary fill-primary"
-                  side="right"
-                >
+                  side="right">
                   <p>{label}</p>
                 </TooltipContent>
               </Tooltip>
@@ -886,11 +884,11 @@ export const SidebarProMenuItem = ({
           </CollapsibleTrigger>
         </SidebarMenuItem>
         <CollapsibleContent>
-          <SidebarMenu>
-            <div className={cn("ml-3 border-l border-border pl-2 mt-2", indicatorClassname)}>
+          <div className={cn("ml-3.5 border-l border-border pl-2 mt-2", indicatorClassname)}>
+            <SidebarMenu>
               {children}
-            </div>
-          </SidebarMenu>
+            </SidebarMenu>
+          </div>
         </CollapsibleContent>
       </Collapsible>
     );
@@ -905,17 +903,16 @@ export const SidebarProMenuItem = ({
               <SidebarMenuButton
                 isActive={active}
                 className={cn(
-                  "gap-2 h-7 px-2 py-1",
+                  "gap-2 h-7 px-2 py-2",
                   hovered && !active && "bg-sidebar-accent/50",
                   "flex-col justify-center items-center h-auto px-0 py-2",
-                  active && "bg-sidebar-accent font-medium"
+                  active && "bg-sidebar-accent "
                 )}
                 onMouseEnter={() => handleMouseEnter(id, level, !!children)}
                 onClick={(e) => {
                   e.stopPropagation();
                   handleItemClick(itemData);
                 }}
-                asChild
               >
                 {icon && (
                   <span className="shrink-0 text-xl">
@@ -926,8 +923,7 @@ export const SidebarProMenuItem = ({
             </TooltipTrigger>
             <TooltipContent className={cn("rounded-full bg-primary text-primary-foreground", tooltipClassName)}
               // arrowClassName="bg-primary fill-primary" 
-              side="right"
-            >
+              side="right">
               <p>{label}</p>
             </TooltipContent>
           </Tooltip>
@@ -938,7 +934,7 @@ export const SidebarProMenuItem = ({
               "gap-2 h-7 px-2 py-1",
               hovered && !active && "bg-sidebar-accent/50",
               effectiveLayout === "compact" && "flex-col justify-center items-center h-auto px-0 py-2",
-              active && "bg-sidebar-accent font-medium",
+              active && "bg-sidebar-accent ",
               childrenMatch && searchQuery && !itemMatches && "bg-primary/10 border-l-2 border-primary",
               isShowLabel && !temporarilyExpanded && "px-0"
             )}
@@ -954,7 +950,7 @@ export const SidebarProMenuItem = ({
               </span>
             )}
             {effectiveLayout === "expanded" && (
-              <span className={cn("flex-1 text-sm truncate text-left", labelClassname)}>{label}</span>
+              <span className={cn("flex-1 text-sm truncate text-left text-sidebar-foreground", labelClassname)}>{label}</span>
             )}
             {effectiveLayout === "compact" && isShowLabel && (
               <span className={cn("text-xs px-2 font-medium truncate text-center w-full leading-tight mt-0.5", labelClassname)}>{label}</span>
@@ -1178,7 +1174,7 @@ export const SidebarProHeaderSearch = ({
 
   return (
     <div className={cn("relative mt-1.5", className)}>
-      <SearchIcon strokeWidth={2} className="absolute text-card-foreground left-2.5 top-1/2 -translate-y-1/2 w-4 h-4 pointer-events-none" />
+      <SearchIcon strokeWidth={2} className="absolute text-card-foreground left-3 top-1/2 -translate-y-1/2 w-4 h-4 pointer-events-none" />
       <Input
         type="search"
         placeholder={placeholder}
