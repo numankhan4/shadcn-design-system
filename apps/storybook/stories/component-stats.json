@@ -4,7 +4,7 @@
     "variants": 20,
     "custom": 5,
     "totalComponents": 81,
-    "hooks": 8
+    "hooks": 3
   },
   "components": {
     "ui": [
@@ -98,12 +98,7 @@
   "hooks": [
     "use-file-upload",
     "use-media-query",
-    "use-mobile",
-    "use-theme",
-    "useCopy",
-    "useLocalStorage",
-    "useObjectCookie",
-    "useShiki"
+    "use-mobile"
   ],
-  "generatedAt": "2025-12-30T12:43:24.110Z"
+  "generatedAt": "2025-12-30T14:34:34.863Z"
 }

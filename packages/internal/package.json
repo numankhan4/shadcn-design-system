@@ -11,6 +11,7 @@
       "import": "./dist/index.js",
       "require": "./dist/index.js"
     },
+    "./index.css": "./dist/index.css",
     "./customizer": {
       "import": "./dist/customizer/index.js",
       "require": "./dist/customizer/index.js"
@@ -27,13 +28,17 @@
     "./config": {
       "import": "./dist/config/index.js",
       "require": "./dist/config/index.js"
+    },
+    "./context": {
+      "import": "./dist/context/index.js",
+      "require": "./dist/context/index.js"
     }
   },
   "files": [
     "dist"
   ],
   "scripts": {
-    "build": "tsc && npx postcss ./src/customizer/shepherd.css -o ./dist/customizer/shepherd.css --env production",
+    "build": "tsc && npx postcss ./src/index.css -o ./dist/index.css --env production",
     "dev": "tsc --watch",
     "typecheck": "tsc --noEmit"
   },
@@ -53,11 +58,13 @@
     "react-dom": "^18.0.0 || ^19.0.0"
   },
   "devDependencies": {
+    "@tailwindcss/postcss": "^4.0.0",
     "@types/chroma-js": "^3.1.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
-    "typescript": "^5.4.0",
     "postcss": "^8.4.38",
-    "postcss-cli": "^11.0.0"
+    "postcss-cli": "^11.0.0",
+    "tailwindcss": "^4.0.0",
+    "typescript": "^5.4.0"
   }
 }

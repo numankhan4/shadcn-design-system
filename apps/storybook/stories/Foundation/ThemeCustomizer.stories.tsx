@@ -1,7 +1,7 @@
 import * as React from "react";
 import type { Meta, StoryObj } from '@storybook/react';
-import ThemeCustomizer from '../../components/customizer';
-import { SettingsProvider } from '../../contexts/settingsContext';
+import ThemeCustomizer from '@c4/internal/customizer';
+import { SettingsProvider } from '@c4/internal';
 import { Input } from '@c4/reactui/components/ui/Input';
 import { Button } from '@c4/reactui/components/ui/Button';
 import { Label } from '@c4/reactui/components/ui/label';

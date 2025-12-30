@@ -72,5 +72,3 @@ export * from './ui/sonner';
 // Custom Components
 export * from './custom';
 
-// Theme Customizer
-export { default as ThemeCustomizer } from './customizer';

@@ -16,7 +16,7 @@ import {
   DialogTrigger,
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue
 } from '@c4/reactui'
-import { useSettings } from '@c4/reactui'
+import { useSettings } from '../hooks/useSettings'
 import CodeBlock from './CodeBlock'
 import CopyButton from './CopyButton'
 
