@@ -77,13 +77,13 @@ export const LabelPro = React.forwardRef<
     const hasError = Boolean(error);
 
     const requiredIndicator = required && (
-        <div
+        <span
             className={cn(
                 'flex items-center gap-0.5 select-none',
                 'relative left-px -top-1',
                 requiredColorVariants[requiredColor]
             )}
-            aria-label="required"
+            aria-hidden="true"
         >
             {Array.from({length: Math.max(1, requiredCount)}).map((_, i) => (
                 <svg
@@ -98,7 +98,7 @@ export const LabelPro = React.forwardRef<
                     <circle cx="2" cy="2" r="2" fill="currentColor"/>
                 </svg>
             ))}
-        </div>
+        </span>
     );
 
     return (
