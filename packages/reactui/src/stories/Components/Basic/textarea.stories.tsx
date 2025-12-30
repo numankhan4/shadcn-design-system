@@ -73,9 +73,11 @@ export const WithError: Story = {
       <Textarea 
         {...args}
         id="feedback" 
-        className="min-h-[60px] border-red-500 focus-visible:ring-red-500 [&::-webkit-resizer]:bg-gray-400 dark:[&::-webkit-resizer]:bg-gray-600" 
+        className="min-h-[60px] border-destructive focus-visible:ring-destructive [&::-webkit-resizer]:bg-gray-400 dark:[&::-webkit-resizer]:bg-gray-600" 
+        aria-describedby="feedback-error"
+        aria-invalid="true"
       />
-      <p className="text-sm text-red-500">This field is required.</p>
+      <p id="feedback-error" className="text-sm text-destructive">This field is required.</p>
     </div>
   ),
 };
@@ -131,7 +133,7 @@ export const AutoResize: Story = {
 /** Proper form labeling for accessibility. */
 export const WithLabel: Story = {
   render: (args) => (
-    <div className="grid w-full gap-1.5">
+    <div className="grid w-full gap-2.5">
       <Label htmlFor="message">Your message</Label>
       <Textarea 
         {...args}

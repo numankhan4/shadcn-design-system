@@ -46,7 +46,7 @@ export const Basic: Story = {
 							date ? "text-foreground hover:text-foreground" : "text-muted-foreground hover:text-muted-foreground"
 						)}
 					>
-						<CalendarIcon className="text-muted-foreground"/>
+						<CalendarIcon className="text-muted-foreground size-4"/>
 						{date ? format(date, "PPP") : <span>Pick a date</span>}
 					</Button>
 				</PopoverTrigger>
@@ -94,7 +94,7 @@ export function DatePickerDemo() {
             date ? "text-foreground hover:text-foreground" : "text-muted-foreground hover:text-muted-foreground"
           )}
         >
-          <CalendarIcon className="text-muted-foreground"/>
+          <CalendarIcon className="text-muted-foreground size-4"/>
           {date ? format(date, "PPP") : <span>Pick a date</span>}
         </Button>
       </PopoverTrigger>
@@ -129,7 +129,7 @@ export const WithIcon: Story = {
 							date ? "text-foreground hover:text-foreground" : "text-muted-foreground hover:text-muted-foreground"
 						)}
 					>
-						<CalendarIcon className="text-muted-foreground"/>
+						<CalendarIcon className="text-muted-foreground size-4"/>
 						{date ? format(date, "PPP") : <span>Pick a date</span>}
 					</Button>
 				</PopoverTrigger>
@@ -176,7 +176,7 @@ export function DatePickerWithIcon() {
             date ? "text-foreground hover:text-foreground" : "text-muted-foreground hover:text-muted-foreground"
           )}
         >
-          <CalendarIcon className="text-muted-foreground" />
+          <CalendarIcon className="text-muted-foreground size-4" />
           {date ? format(date, "PPP") : <span>Pick a date</span>}
         </Button>
       </PopoverTrigger>
@@ -354,7 +354,7 @@ export const PickerWithInput: Story = {
 								variant="ghost"
 								className="absolute top-1/2 right-2 size-6 -translate-y-1/2 hover:!bg-accent-alt hover:text-foreground"
 							>
-								<CalendarIcon className="size-3 hover:text-muted-foreground.5 hover:!text-muted-foreground" />
+								<CalendarIcon className="size-4 hover:text-muted-foreground.5 hover:!text-muted-foreground" />
 								<span className="sr-only">Select date</span>
 							</Button>
 						</PopoverTrigger>
@@ -455,7 +455,7 @@ export function PickerWithInput() {
               variant="ghost"
               className="absolute top-1/2 right-2 size-6 -translate-y-1/2"
             >
-              <CalendarIcon className="size-3 hover:text-muted-foreground.5 hover:!text-muted-foreground" />
+              <CalendarIcon className="size-4 hover:text-muted-foreground.5 hover:!text-muted-foreground" />
               <span className="sr-only">Select date</span>
             </Button>
           </PopoverTrigger>
@@ -581,7 +581,7 @@ export function DateAndTimePicker() {
               )}
             >
               {date ? date.toLocaleDateString() : "Select date"}
-              <ChevronDown className="text-muted-foreground" />
+              <ChevronDown className="text-muted-foreground size-4" />
             </Button>
           </PopoverTrigger>
           <PopoverContent className="w-auto overflow-hidden p-0" align="start">
@@ -629,6 +629,8 @@ export const WithinInput: Story = {
 					value={date ? format(date, "PPP") : ""}
 					readOnly
 					className="pr-10"
+					aria-label="Pick a date"
+					placeholder="Pick a date"
 				/>
 				<Popover open={open} onOpenChange={setOpen}>
 					<PopoverTrigger asChild>
@@ -737,7 +739,7 @@ export const RangePicker: Story = {
 							date.from ? "text-foreground hover:text-foreground" : "text-muted-foreground hover:text-muted-foreground"
 						)}
 					>
-						<CalendarIcon className="text-muted-foreground"/>
+						<CalendarIcon className="text-muted-foreground size-4"/>
 						{date.from ? (
 							date.to ? (
 								<>
@@ -803,7 +805,7 @@ export function DateRangePicker() {
             date.from ? "text-foreground hover:text-foreground" : "text-muted-foreground hover:text-muted-foreground"
           )}
         >
-          <CalendarIcon className="text-muted-foreground"/>
+          <CalendarIcon className="text-muted-foreground size-4"/>
           {date.from ? (
             date.to ? (
               <>
@@ -1115,7 +1117,7 @@ export const DisabledDates: Story = {
 							date ? "text-foreground hover:text-foreground" : "text-muted-foreground hover:text-muted-foreground"
 						)}
 					>
-						<CalendarIcon className="text-muted-foreground"/>
+						<CalendarIcon className="text-muted-foreground size-4"/>
 						{date ? format(date, "PPP") : <span>Pick a date</span>}
 					</Button>
 				</PopoverTrigger>
@@ -1166,7 +1168,7 @@ export function DisabledDatesPicker() {
             date ? "text-foreground hover:text-foreground" : "text-muted-foreground hover:text-muted-foreground"
           )}
         >
-          <CalendarIcon className="text-muted-foreground"/>
+          <CalendarIcon className="text-muted-foreground size-4"/>
           {date ? format(date, "PPP") : <span>Pick a date</span>}
         </Button>
       </PopoverTrigger>
@@ -1204,7 +1206,7 @@ export const WithDefaultMonth: Story = {
 							date ? "text-foreground hover:text-foreground" : "text-muted-foreground hover:text-muted-foreground"
 						)}
 					>
-						<CalendarIcon className="text-muted-foreground"/>
+						<CalendarIcon className="text-muted-foreground size-4"/>
 						{date ? format(date, "PPP") : <span>Pick a date</span>}
 					</Button>
 				</PopoverTrigger>
@@ -1253,7 +1255,7 @@ export function DatePickerWithDefaultMonth() {
             date ? "text-foreground hover:text-foreground" : "text-muted-foreground hover:text-muted-foreground"
           )}
         >
-          <CalendarIcon className="text-muted-foreground"/>
+          <CalendarIcon className="text-muted-foreground size-4"/>
           {date ? format(date, "PPP") : <span>Pick a date</span>}
         </Button>
       </PopoverTrigger>
@@ -1342,7 +1344,7 @@ export const MultiMonth: Story = {
 							date ? "text-foreground hover:text-foreground" : "text-muted-foreground hover:text-muted-foreground"
 						)}
 					>
-						<CalendarIcon className="text-muted-foreground"/>
+						<CalendarIcon className="text-muted-foreground size-4"/>
 						{date ? format(date, "PPP") : <span>Pick a date</span>}
 					</Button>
 				</PopoverTrigger>
@@ -1391,7 +1393,7 @@ export function MultiMonthDatePicker() {
             date ? "text-foreground hover:text-foreground" : "text-muted-foreground hover:text-muted-foreground"
           )}
         >
-          <CalendarIcon className="text-muted-foreground"/>
+          <CalendarIcon className="text-muted-foreground size-4"/>
           {date ? format(date, "PPP") : <span>Pick a date</span>}
         </Button>
       </PopoverTrigger>
@@ -1424,7 +1426,7 @@ export const TimePicker: Story = {
 						className="w-[180px] justify-between text-left font-normal hover:!bg-accent-alt hover:text-foreground"
 					>
 						<span>{time}</span>
-						<Clock className="text-muted-foreground"/>
+						<Clock className="text-muted-foreground size-4"/>
 					</Button>
 				</PopoverTrigger>
 				<PopoverContent className="w-auto p-4">
@@ -1524,7 +1526,7 @@ export const Sizes: Story = {
 					<div className="grid grid-cols-1 md:grid-cols-2 gap-6">
 						{/* Extra Small (xs) */}
 						<div className="space-y-3">
-							<div className="space-y-1">
+							<div className="space-y-1 mb-1">
 								<Label className="text-xs font-medium">Extra Small</Label>
 								<p className="text-xs text-muted-foreground">Height: 28px | Font: 12px | Icon: 12px</p>
 							</div>
@@ -1534,11 +1536,11 @@ export const Sizes: Story = {
 										variant="outline"
 										data-empty={!xsDate}
 										className={cn(
-											"w-full justify-start text-left font-normal h-7 px-2 text-xs rounded-sm hover:!bg-accent-alt",
+											"w-full justify-start text-left font-normal h-7 !px-2 !py-1 text-xs rounded-sm hover:!bg-accent-alt",
 											xsDate ? "text-foreground hover:text-foreground" : "text-muted-foreground hover:text-muted-foreground"
 										)}
 									>
-										<CalendarIcon className="size-3 text-muted-foreground" />
+										<CalendarIcon className="size-4 text-muted-foreground" />
 										{xsDate ? format(xsDate, "PPP") : <span>Pick a date</span>}
 									</Button>
 								</PopoverTrigger>
@@ -1554,7 +1556,7 @@ export const Sizes: Story = {
 
 						{/* Small (sm) */}
 						<div className="space-y-3">
-							<div className="space-y-1">
+							<div className="space-y-1 mb-1">
 								<Label className="text-sm font-medium">Small</Label>
 								<p className="text-xs text-muted-foreground">Height: 32px | Font: 14px | Icon: 14px</p>
 							</div>
@@ -1564,11 +1566,11 @@ export const Sizes: Story = {
 										variant="outline"
 										data-empty={!smDate}
 										className={cn(
-											"w-full justify-start text-left font-normal h-8 px-2.5 text-sm rounded-sm hover:!bg-accent-alt",
+											"w-full justify-start text-left font-normal h-8 !px-3 !py-1.5 text-sm rounded-sm hover:!bg-accent-alt",
 											smDate ? "text-foreground hover:text-foreground" : "text-muted-foreground hover:text-muted-foreground"
 										)}
 									>
-										<CalendarIcon className="size-3 text-muted-foreground" />
+										<CalendarIcon className="size-4 text-muted-foreground" />
 										{smDate ? format(smDate, "PPP") : <span>Pick a date</span>}
 									</Button>
 								</PopoverTrigger>
@@ -1584,7 +1586,7 @@ export const Sizes: Story = {
 
 						{/* Medium (md) */}
 						<div className="space-y-3">
-							<div className="space-y-1">
+							<div className="space-y-1 mb-1">
 								<Label className="text-sm font-medium">Medium (Default)</Label>
 								<p className="text-xs text-muted-foreground">Height: 36px | Font: 14px | Icon: 16px</p>
 							</div>
@@ -1594,7 +1596,7 @@ export const Sizes: Story = {
 										variant="outline"
 										data-empty={!mdDate}
 										className={cn(
-											"w-full justify-start text-left font-normal h-9 px-3 text-sm rounded-md hover:!bg-accent-alt",
+											"w-full justify-start text-left font-normal h-9 !px-3 !py-2 text-sm rounded-md hover:!bg-accent-alt",
 											mdDate ? "text-foreground hover:text-foreground" : "text-muted-foreground hover:text-muted-foreground"
 										)}
 									>
@@ -1614,7 +1616,7 @@ export const Sizes: Story = {
 
 						{/* Large (lg) */}
 						<div className="space-y-3">
-							<div className="space-y-1">
+							<div className="space-y-1 mb-1">
 								<Label className="text-sm font-medium">Large</Label>
 								<p className="text-xs text-muted-foreground">Height: 40px | Font: 14px | Icon: 16px</p>
 							</div>
@@ -1624,7 +1626,7 @@ export const Sizes: Story = {
 										variant="outline"
 										data-empty={!lgDate}
 										className={cn(
-											"w-full justify-start text-left font-normal !h-10 px-3.5 text-sm rounded-lg hover:!bg-accent-alt",
+											"w-full justify-start text-left font-normal !h-10 !px-3.5 !py-2.5 text-sm rounded-lg hover:!bg-accent-alt",
 											lgDate ? "text-foreground hover:text-foreground" : "text-muted-foreground hover:text-muted-foreground"
 										)}
 									>
@@ -1650,7 +1652,7 @@ export const Sizes: Story = {
 					<div className="grid grid-cols-1 md:grid-cols-2 gap-6">
 						{/* Extra Small (xs) */}
 						<div className="space-y-3">
-							<div className="space-y-1">
+							<div className="space-y-1 mb-1">
 								<Label className="text-xs font-medium">Extra Small</Label>
 								<p className="text-xs text-muted-foreground">Height: 28px | Font: 12px | Icon: 12px</p>
 							</div>
@@ -1658,10 +1660,10 @@ export const Sizes: Story = {
 								<PopoverTrigger asChild>
 									<Button
 										variant="outline"
-										className="w-full justify-between text-left font-normal h-7 px-2 text-xs rounded-sm hover:!bg-accent-alt hover:text-foreground"
+										className="w-full justify-between text-left font-normal h-7 !px-2.5 !py-1 text-xs rounded-sm hover:!bg-accent-alt hover:text-foreground"
 									>
 										<span>{xsTime}</span>
-										<Clock className="size-3 text-muted-foreground" />
+										<Clock className="size-4 text-muted-foreground" />
 									</Button>
 								</PopoverTrigger>
 								<PopoverContent className="w-auto p-4">
@@ -1681,7 +1683,7 @@ export const Sizes: Story = {
 
 						{/* Small (sm) */}
 						<div className="space-y-3">
-							<div className="space-y-1">
+							<div className="space-y-1 mb-1">
 								<Label className="text-sm font-medium">Small</Label>
 								<p className="text-xs text-muted-foreground">Height: 32px | Font: 14px | Icon: 14px</p>
 							</div>
@@ -1689,10 +1691,10 @@ export const Sizes: Story = {
 								<PopoverTrigger asChild>
 									<Button
 										variant="outline"
-										className="w-full justify-between text-left font-normal h-8 px-2.5 text-sm rounded-sm hover:!bg-accent-alt hover:text-foreground"
+										className="w-full justify-between text-left font-normal h-8 !px-3 !py-1.5 text-sm rounded-sm hover:!bg-accent-alt hover:text-foreground"
 									>
 										<span>{smTime}</span>
-										<Clock className="size-3.5 text-muted-foreground" />
+										<Clock className="size-4 text-muted-foreground" />
 									</Button>
 								</PopoverTrigger>
 								<PopoverContent className="w-auto p-4">
@@ -1712,7 +1714,7 @@ export const Sizes: Story = {
 
 						{/* Medium (md) */}
 						<div className="space-y-3">
-							<div className="space-y-1">
+							<div className="space-y-1 mb-1">
 								<Label className="text-sm font-medium">Medium (Default)</Label>
 								<p className="text-xs text-muted-foreground">Height: 36px | Font: 14px | Icon: 16px</p>
 							</div>
@@ -1720,7 +1722,7 @@ export const Sizes: Story = {
 								<PopoverTrigger asChild>
 									<Button
 										variant="outline"
-										className="w-full justify-between text-left font-normal h-9 px-3 text-sm rounded-md hover:!bg-accent-alt hover:text-foreground"
+										className="w-full justify-between text-left font-normal h-9 !px-3 !py-2 text-sm rounded-md hover:!bg-accent-alt hover:text-foreground"
 									>
 										<span>{mdTime}</span>
 										<Clock className="size-4 text-muted-foreground" />
@@ -1743,7 +1745,7 @@ export const Sizes: Story = {
 
 						{/* Large (lg) */}
 						<div className="space-y-3">
-							<div className="space-y-1">
+							<div className="space-y-1 mb-1">
 								<Label className="text-sm font-medium">Large</Label>
 								<p className="text-xs text-muted-foreground">Height: 40px | Font: 14px | Icon: 16px</p>
 							</div>
@@ -1751,7 +1753,7 @@ export const Sizes: Story = {
 								<PopoverTrigger asChild>
 									<Button
 										variant="outline"
-										className="w-full justify-between text-left font-normal !h-10 px-3.5 text-sm rounded-lg hover:!bg-accent-alt hover:text-foreground"
+										className="w-full justify-between text-left font-normal !h-10 !px-3.5 !py-2.5 text-sm rounded-lg hover:!bg-accent-alt hover:text-foreground"
 									>
 										<span>{lgTime}</span>
 										<Clock className="size-4 text-muted-foreground" />
@@ -1883,7 +1885,7 @@ export const NaturalLanguagePicker: Story = {
 								variant="ghost"
 								className="absolute top-1/2 right-2 size-6 -translate-y-1/2 hover:!bg-accent-alt hover:text-foreground"
 							>
-								<CalendarIcon className="size-3 hover:text-muted-foreground.5" />
+								<CalendarIcon className="size-4 hover:text-muted-foreground.5" />
 								<span className="sr-only">Select date</span>
 							</Button>
 						</PopoverTrigger>
@@ -1980,7 +1982,7 @@ export function NaturalLanguagePicker() {
               variant="ghost"
               className="absolute top-1/2 right-2 size-6 -translate-y-1/2"
             >
-              <CalendarIcon className="size-3 hover:text-muted-foreground.5" />
+              <CalendarIcon className="size-4 hover:text-muted-foreground.5" />
               <span className="sr-only">Select date</span>
             </Button>
           </PopoverTrigger>
