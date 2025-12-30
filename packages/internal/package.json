@@ -1,0 +1,45 @@
+{
+  "name": "@c4/internal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Internal development tools for C4 Design System - NOT FOR PUBLIC USE",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "require": "./dist/index.js"
+    },
+    "./customizer": {
+      "import": "./dist/customizer/index.js",
+      "require": "./dist/customizer/index.js"
+    },
+    "./customizer/*": "./dist/customizer/*"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc && npx postcss ./src/customizer/shepherd.css -o ./dist/customizer/shepherd.css --env production",
+    "dev": "tsc --watch",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@floating-ui/dom": "^1.6.5",
+    "shepherd.js": "^14.3.0"
+  },
+  "peerDependencies": {
+    "@c4/reactui": "workspace:*",
+    "@c4/shad-icons": "workspace:*",
+    "react": "^18.0.0 || ^19.0.0",
+    "react-dom": "^18.0.0 || ^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.4.0",
+    "postcss": "^8.4.38",
+    "postcss-cli": "^11.0.0"
+  }
+}
