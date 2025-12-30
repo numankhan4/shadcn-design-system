@@ -78,6 +78,7 @@
   [data-testid="tooltip"] button span code {
     background-color: var(--background) !important;
   }
+
   /* Docs wrapper and content - FIX */
   .sbdocs-wrapper,
   .sbdocs-content,
@@ -95,24 +96,45 @@
 
   pre,
   code {
-    background-color: #101010 !important;
     color: var(--foreground);
     border: 1px solid;
-    border-color: var(--border); 
+    border-color: var(--border);
+  }
+
+  [data-theme="dark"] pre,
+  [data-theme="dark"] code {
+    background-color: #101010 !important;
+  }
+
+  [data-theme="highContrastDark"] pre,
+  [data-theme="highContrastDark"] code {
+    background-color: #101010 !important;
+  }
+
+  pre span[class=""] {
+    color: var(--foreground) !important;
+  }
+
+  pre span[class=""],
+  pre span:not([class*=" "]) {
+    color: var(--foreground) !important;
   }
 
   pre .token.imports,
-  pre .token.plain-text{
-    color: #FFFFFF;
+  pre .token.plain-text,
+   pre .token.function,
+  pre .token.punctuation {
+     color: var(--foreground) !important;
   }
-  pre .docblock-source{
+
+  pre .docblock-source {
     border: 0;
   }
 
 
 
   /* Table of Contents - FIX */
- .toc-wrapper,
+  .toc-wrapper,
   .toc-wrapper h3,
   .toc-wrapper a,
   .toc-wrapper li {
