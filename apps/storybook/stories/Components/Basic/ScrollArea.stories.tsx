@@ -288,15 +288,19 @@ export default function ScrollAreaPlayground() {
         <ScrollArea
           className={`${getRadiusClass()} ${getBorderClass()} ${getPaddingClass()}`}
           style={containerStyle}
+          role="region"
+          aria-label="Scrollable content area"
           {...scrollAreaProps}
         >
-          {renderContent()}
-          {args.orientation === 'horizontal' && (
-            <ScrollBar orientation="horizontal" />
-          )}
-          {args.orientation === 'both' && (
-            <ScrollBar orientation="horizontal" />
-          )}
+          <div tabIndex={0}>
+            {renderContent()}
+            {args.orientation === 'horizontal' && (
+              <ScrollBar orientation="horizontal" />
+            )}
+            {args.orientation === 'both' && (
+              <ScrollBar orientation="horizontal" />
+            )}
+          </div>
         </ScrollArea>
 
         <div className="text-sm text-muted-foreground space-y-1">
@@ -327,8 +331,8 @@ export default function DefaultScrollArea() {
   ];
 
   return (
-    <ScrollArea className="h-72 w-48 rounded-md border">
-      <div className="p-4">
+    <ScrollArea className="h-72 w-48 rounded-md border" role="region" aria-label="Scrollable tags list">
+      <div className="p-4" tabIndex={0}>
         <h4 className="mb-4 text-sm leading-none font-medium">Tags</h4>
         {versions.map((tag) => (
           <React.Fragment key={tag}>
@@ -372,9 +376,9 @@ export default function DefaultScrollArea() {
     ];
 
     return (
-       <ScrollArea className="h-72 w-48 rounded-md border">
-      <div className="p-4">
-        <h4 className="mb-4 text-sm leading-none font-medium">Tags</h4>
+       <ScrollArea className="h-72 w-48 rounded-md border" role="region" aria-label="Scrollable versions list">
+      <div className="p-4" tabIndex={0}>
+        <h4 className="mb-4 text-sm leading-none font-medium">Versions</h4>
         {versions.map((tag) => (
           <React.Fragment key={tag}>
             <div className="text-sm">{tag}</div>
@@ -404,8 +408,8 @@ export default function HorizontalGallery() {
   ];
 
   return (
-    <ScrollArea className="w-full max-w-[343px] lg:max-w-96 rounded-md border whitespace-nowrap">
-      <div className="flex w-max space-x-2 sm:space-x-3 md:space-x-4 p-2 sm:p-3 md:p-4">
+    <ScrollArea className="w-full max-w-[343px] lg:max-w-96 rounded-md border whitespace-nowrap" role="region" aria-label="Scrollable gallery of images">
+      <div className="flex w-max space-x-2 sm:space-x-3 md:space-x-4 p-2 sm:p-3 md:p-4" tabIndex={0}>
         {images.map((image) => (
           <figure key={image.id} className="shrink-0">
             <div className="overflow-hidden rounded-md">
@@ -447,8 +451,8 @@ export default function HorizontalGallery() {
     ];
 
     return (
-      <ScrollArea className="w-full max-w-[343px] lg:max-w-96 rounded-md border whitespace-nowrap">
-        <div className="flex w-max space-x-2 sm:space-x-3 md:space-x-4 p-2 sm:p-3 md:p-4">
+      <ScrollArea className="w-full max-w-[343px] lg:max-w-96 rounded-md border whitespace-nowrap" role="region" aria-label="Scrollable gallery of images">
+        <div className="flex w-max space-x-2 sm:space-x-3 md:space-x-4 p-2 sm:p-3 md:p-4" tabIndex={0}>
           {images.map((image) => (
             <figure key={image.id} className="shrink-0">
               <div className="overflow-hidden rounded-md">

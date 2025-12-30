@@ -90,6 +90,7 @@ const BasicCombobox = ({
                     variant="outline"
                     role="combobox"
                     aria-expanded={open}
+                    aria-label={value ? items.find((item) => item.value === value)?.label : placeholder}
                     className={cn(width, 'justify-between bg-popover!')}
                 >
                     {value ? items.find((item) => item.value === value)?.label : placeholder}
@@ -110,7 +111,7 @@ const BasicCombobox = ({
                                         setValue(currentValue === value ? '' : currentValue);
                                         setOpen(false);
                                     }}
-                                    className='[&[data-selected="true"]]:bg-accent-alt'
+                                    className='[&[data-selected="true"]]:bg-accent-alt [&[data-selected="true"]]:text-popover-foreground'
                                 >
                                     {item.label}
                                     <CheckIcon
@@ -145,7 +146,11 @@ const PopoverCombobox = ({
             <p className="text-sm text-muted-foreground whitespace-nowrap">Status</p>
             <Popover open={open} onOpenChange={setOpen}>
                 <PopoverTrigger asChild>
-                    <Button variant="outline" className="w-full sm:w-[150px] justify-start bg-popover!">
+                    <Button 
+                      variant="outline" 
+                      className="w-full sm:w-[150px] justify-start bg-popover!"
+                      aria-label={selectedStatus ? selectedStatus.label : placeholder}
+                    >
                         {selectedStatus ? <>{selectedStatus.label}</> : <>{placeholder}</>}
                     </Button>
                 </PopoverTrigger>
@@ -165,7 +170,7 @@ const PopoverCombobox = ({
                                             );
                                             setOpen(false);
                                         }}
-                                        className='[&[data-selected="true"]]:bg-accent-alt'
+                                        className='[&[data-selected="true"]]:bg-accent-alt  [&[data-selected="true"]]:text-popover-foreground'
                                     >
                                         {status.label}
                                     </CommandItem>
@@ -203,7 +208,12 @@ const DropdownCombobox = ({
             </p>
             <DropdownMenu open={open} onOpenChange={setOpen}>
                 <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" size="sm" className="self-end sm:self-auto bg-popover!">
+                    <Button 
+                      variant="ghost" 
+                      size="sm" 
+                      className="self-end sm:self-auto bg-popover!"
+                      aria-label="Open task actions menu"
+                    >
                         <MoreHorizontalIcon className="size-4"/>
                     </Button>
                 </DropdownMenuTrigger>
@@ -229,7 +239,7 @@ const DropdownCombobox = ({
                                                         setLabel(value);
                                                         setOpen(false);
                                                     }}
-                                                    className='[&[data-selected="true"]]:bg-accent-alt'
+                                                    className='[&[data-selected="true"]]:bg-accent-alt  [&[data-selected="true"]]:text-popover-foreground'
                                                 >
                                                     {l}
                                                 </CommandItem>
@@ -264,7 +274,11 @@ const ResponsiveCombobox = ({
         return (
             <Popover open={open} onOpenChange={setOpen}>
                 <PopoverTrigger asChild>
-                    <Button variant="outline" className="w-full sm:w-[150px] justify-start bg-popover!">
+                    <Button 
+                      variant="outline" 
+                      className="w-full sm:w-[150px] justify-start bg-popover!"
+                      aria-label={selectedStatus ? selectedStatus.label : placeholder}
+                    >
                         {selectedStatus ? <>{selectedStatus.label}</> : <>{placeholder}</>}
                     </Button>
                 </PopoverTrigger>
@@ -278,7 +292,11 @@ const ResponsiveCombobox = ({
     return (
         <Drawer open={open} onOpenChange={setOpen}>
             <DrawerTrigger asChild>
-                <Button variant="outline" className="w-full sm:w-[150px] justify-start bg-popover!">
+                <Button 
+                  variant="outline" 
+                  className="w-full sm:w-[150px] justify-start bg-popover!"
+                  aria-label={selectedStatus ? selectedStatus.label : placeholder}
+                >
                     {selectedStatus ? <>{selectedStatus.label}</> : <>{placeholder}</>}
                 </Button>
             </DrawerTrigger>
@@ -316,7 +334,7 @@ function StatusList({
                                 );
                                 setOpen(false);
                             }}
-                            className='[&[data-selected="true"]]:bg-accent-alt'
+                            className='[&[data-selected="true"]]:bg-accent-alt  [&[data-selected="true"]]:text-popover-foreground'
                         >
                             {status.label}
                         </CommandItem>
@@ -413,7 +431,7 @@ const AllSizesCombobox = () => {
 
                     return (
                         <div key={size} className="space-y-2">
-                            <div className="flex items-center justify-between">
+                            <div className="flex items-center justify-between mb-1">
                                 <p className={cn(labelSize, "font-medium")}>{label}</p>
                                 <p className="text-xs text-muted-foreground">{specs}</p>
                             </div>

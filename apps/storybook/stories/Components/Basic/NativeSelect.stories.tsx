@@ -36,7 +36,7 @@ type Story = StoryObj<typeof meta>;
 
 // Default Native Select Component
 const NativeSelectDefaultComponent = () => (
-  <NativeSelect>
+  <NativeSelect aria-label="Select status">
     <NativeSelectOption value="">Select status</NativeSelectOption>
     <NativeSelectOption value="todo">Todo</NativeSelectOption>
     <NativeSelectOption value="in-progress">In Progress</NativeSelectOption>
@@ -76,7 +76,7 @@ function NativeSelectDemo() {
 
 // Native Select with Groups Component
 const NativeSelectWithGroupsComponent = () => (
-  <NativeSelect>
+  <NativeSelect aria-label="Select department">
     <NativeSelectOption value="">Select department</NativeSelectOption>
     <NativeSelectOptGroup label="Engineering">
       <NativeSelectOption value="frontend">Frontend</NativeSelectOption>
@@ -138,7 +138,7 @@ function NativeSelectGroups() {
 
 // Native Select Disabled Component
 const NativeSelectDisabledComponent = () => (
-  <NativeSelect disabled>
+  <NativeSelect disabled aria-label="Select priority">
     <NativeSelectOption value="">Select priority</NativeSelectOption>
     <NativeSelectOption value="low">Low</NativeSelectOption>
     <NativeSelectOption value="medium">Medium</NativeSelectOption>
@@ -178,7 +178,7 @@ function NativeSelectDisabled() {
 
 // Native Select Disabled Options Component
 const NativeSelectDisabledOptionsComponent = () => (
-  <NativeSelect>
+  <NativeSelect aria-label="Select a fruit">
     <NativeSelectOption value="">Select a fruit</NativeSelectOption>
     <NativeSelectOption value="apple">Apple</NativeSelectOption>
     <NativeSelectOption value="banana">Banana</NativeSelectOption>
@@ -224,7 +224,7 @@ function NativeSelectDisabledOptions() {
 
 // Native Select Invalid Component
 const NativeSelectInvalidComponent = () => (
-  <NativeSelect aria-invalid="true">
+  <NativeSelect aria-invalid="true" aria-label="Select role">
     <NativeSelectOption value="">Select role</NativeSelectOption>
     <NativeSelectOption value="admin">Admin</NativeSelectOption>
     <NativeSelectOption value="editor">Editor</NativeSelectOption>
@@ -307,7 +307,7 @@ function NativeSelectAccessible() {
 
 // Native Select Multiple Groups Component
 const NativeSelectMultipleGroupsComponent = () => (
-  <NativeSelect>
+  <NativeSelect aria-label="Select a food">
     <NativeSelectOption value="">Select a food</NativeSelectOption>
     <NativeSelectOptGroup label="Fruits">
       <NativeSelectOption value="apple">Apple</NativeSelectOption>

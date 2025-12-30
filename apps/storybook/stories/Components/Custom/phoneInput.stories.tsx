@@ -131,6 +131,7 @@ export const Playground: Story = {
                     value={value}
                     onChange={setValue}
                     placeholder="Enter phone number"
+                    defaultCountry={args.defaultCountry || "US"}
                 />
                 <FieldDescription>
                     {value ? (
@@ -408,6 +409,7 @@ export const Default: Story = {
                     value={value}
                     onChange={setValue}
                     placeholder="Enter mobile number"
+                    defaultCountry="US"
                 />
                 <FieldDescription>Basic phone input with default country (US)</FieldDescription>
             </Field>
@@ -550,6 +552,7 @@ export const FormattingDemo: Story = {
                     value={value}
                     onChange={setValue}
                     placeholder="Enter phone number"
+                    defaultCountry="US"
                 />
                 <FieldDescription>
                     <div className="mt-2 grid gap-1 text-sm">
@@ -579,6 +582,7 @@ export const ValidationDemo: Story = {
                     value={value}
                     onChange={setValue}
                     placeholder="Enter phone number"
+                    defaultCountry="US"
                     error={
                         value
                             ? isValidPhoneNumber(value)

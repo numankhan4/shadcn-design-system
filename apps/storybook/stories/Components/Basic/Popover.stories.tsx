@@ -22,7 +22,7 @@ const meta = {
 
   render: (args) => (
     <Popover {...args}>
-      <PopoverTrigger><Button variant="outline">Open</Button></PopoverTrigger>
+      <PopoverTrigger asChild><Button variant="outline">Open</Button></PopoverTrigger>
       <PopoverContent>Place content for the popover here.</PopoverContent>
     </Popover>
   ),

@@ -1,6 +1,6 @@
 'use client';
 
-import React, {useCallback, useState} from 'react';
+import React, {useCallback, useEffect, useRef, useState} from 'react';
 import {Alert, AlertDescription, AlertTitle} from '@c4/reactui/components/ui/alert';
 import {Button} from '@c4/reactui/components/ui/Button';
 import {Card, CardContent} from '@c4/reactui/components/ui/card';
@@ -187,9 +187,41 @@ export default function SortableImageUpload({
     };
 
     const roundedClass = rounded === 'none' ? '' : `rounded-${rounded}`;
+    
+    const sortableContainerRef = useRef<HTMLDivElement>(null);
+
+    // Remove interactive attributes from sortable items to fix nested interactive controls issue
+    useEffect(() => {
+        const container = sortableContainerRef.current;
+        if (!container) return;
+
+        const removeSortableInteractiveAttrs = () => {
+            const sortableItems = container.querySelectorAll('[data-slot="sortable-item"]');
+            sortableItems.forEach((item) => {
+                item.removeAttribute('role');
+                item.removeAttribute('tabindex');
+                item.removeAttribute('aria-roledescription');
+                item.removeAttribute('aria-pressed');
+                item.removeAttribute('aria-describedby');
+            });
+        };
+
+        // Remove attributes immediately
+        removeSortableInteractiveAttrs();
+
+        // Also observe for changes in case attributes are re-added
+        const observer = new MutationObserver(removeSortableInteractiveAttrs);
+        observer.observe(container, {
+            attributes: true,
+            attributeFilter: ['role', 'tabindex', 'aria-roledescription', 'aria-pressed', 'aria-describedby'],
+            subtree: true,
+        });
+
+        return () => observer.disconnect();
+    }, [allImages]);
 
     return (
-        <div className={cn('max-w-lg', className)}>
+        <div className={cn('max-w-lg', className)} ref={sortableContainerRef}>
             <div className="mb-4 text-center text-sm text-muted-foreground">
                 Upload up to {maxFiles} images. Drag and drop to reorder.
             </div>
@@ -210,12 +242,19 @@ export default function SortableImageUpload({
                 className={`grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-2 2xl:grid-cols-4 gap-2.5`}
             >
                 {allImages.map((item) => (
-                    <SortableItem key={item.id} value={item.id}>
+                    <SortableItem 
+                        key={item.id} 
+                        value={item.id}
+                        className="[&[data-slot='sortable-item']]:!pointer-events-none [&[data-slot='sortable-item']]:!outline-none"
+                        asChild
+                    >
                         <div
                             className={cn(
-                                'gap-0 p-0 flex-col text-card-foreground border border-border black/5 flex items-center justify-center rounded-md bg-accent/50 shadow-none shrink-0 relative group',
+                                'gap-0 p-0 flex-col text-card-foreground border border-border black/5 flex items-center justify-center rounded-md bg-accent/50 shadow-none shrink-0 relative group pointer-events-auto',
                                 roundedClass,
                             )}
+                            role="group"
+                            aria-label={`${item.alt} image`}
                         >
                             <img
                                 src={item.src}
@@ -225,16 +264,20 @@ export default function SortableImageUpload({
                                     hoverEffect && 'group-hover:scale-105',
                                 )}
                             />
-                            <SortableItemHandle className="absolute top-2 left-2 opacity-0 group-hover:opacity-100">
-                                <Button size="icon" variant="outline" className="size-6 rounded-full">
+                            <SortableItemHandle className="absolute top-2 left-2 opacity-0 group-hover:opacity-100" asChild>
+                                <Button size="icon" variant="outline" className="size-6 rounded-full" aria-label={`Reorder ${item.alt}`}>
                                     <GripVertical className="size-3.5"/>
                                 </Button>
                             </SortableItemHandle>
                             <Button
-                                onClick={() => removeImage(item.id)}
+                                onClick={(e) => {
+                                    e.stopPropagation();
+                                    removeImage(item.id);
+                                }}
                                 variant="outline"
                                 size="icon"
                                 className="absolute top-2 right-2 size-6 opacity-0 group-hover:opacity-100 rounded-full shadow-sm"
+                                aria-label={`Remove ${item.alt}`}
                             >
                                 <XIcon className="size-3.5"/>
                             </Button>
@@ -304,6 +347,7 @@ export default function SortableImageUpload({
                                             variant="ghost"
                                             size="icon"
                                             className="size-6"
+                                            aria-label={`Remove ${img.file.name}`}
                                         >
                                             <CircleX className="size-3.5"/>
                                         </Button>

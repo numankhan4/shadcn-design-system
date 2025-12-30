@@ -429,46 +429,69 @@ export const VerticalStepper: Story = {
                                         {/* Step-specific content */}
                                         {index === 0 && (
                                             <div className="space-y-3">
-                                                <input
-                                                    type="text"
-                                                    placeholder="Campaign Name"
-                                                    className="w-full px-3 py-2 text-sm border rounded-md bg-white dark:bg-transparent"
-                                                />
-                                                <select className="w-full px-3 py-2 text-sm border rounded-md bg-white dark:bg-transparent">
-                                                    <option>Google Search</option>
-                                                    <option>Google Display</option>
-                                                    <option>YouTube</option>
-                                                </select>
+                                                <div>
+                                                    <label htmlFor="campaign-name" className="block text-sm font-medium mb-1">Campaign Name</label>
+                                                    <input
+                                                        id="campaign-name"
+                                                        type="text"
+                                                        placeholder="Campaign Name"
+                                                        className="w-full px-3 py-2 text-sm border rounded-md bg-white dark:bg-transparent"
+                                                    />
+                                                </div>
+                                                <div>
+                                                    <label htmlFor="campaign-network" className="block text-sm font-medium mb-1">Network</label>
+                                                    <select id="campaign-network" className="w-full px-3 py-2 text-sm border rounded-md bg-white dark:bg-transparent">
+                                                        <option>Google Search</option>
+                                                        <option>Google Display</option>
+                                                        <option>YouTube</option>
+                                                    </select>
+                                                </div>
                                             </div>
                                         )}
 
                                         {index === 1 && (
                                             <div className="space-y-3">
-                                                <input
-                                                    type="text"
-                                                    placeholder="Ad Group Name"
-                                                    className="w-full px-3 py-2 text-sm border rounded-md bg-white dark:bg-transparent"
-                                                />
-                                                <input
-                                                    type="text"
-                                                    placeholder="Keywords (comma separated)"
-                                                    className="w-full px-3 py-2 text-sm border rounded-md bg-white dark:bg-transparent"
-                                                />
+                                                <div>
+                                                    <label htmlFor="ad-group-name" className="block text-sm font-medium mb-1">Ad Group Name</label>
+                                                    <input
+                                                        id="ad-group-name"
+                                                        type="text"
+                                                        placeholder="Ad Group Name"
+                                                        className="w-full px-3 py-2 text-sm border rounded-md bg-white dark:bg-transparent"
+                                                    />
+                                                </div>
+                                                <div>
+                                                    <label htmlFor="keywords" className="block text-sm font-medium mb-1">Keywords</label>
+                                                    <input
+                                                        id="keywords"
+                                                        type="text"
+                                                        placeholder="Keywords (comma separated)"
+                                                        className="w-full px-3 py-2 text-sm border rounded-md bg-white dark:bg-transparent"
+                                                    />
+                                                </div>
                                             </div>
                                         )}
 
                                         {index === 2 && (
                                             <div className="space-y-3">
-                                                <input
-                                                    type="text"
-                                                    placeholder="Ad Headline"
-                                                    className="w-full px-3 py-2 text-sm border rounded-md bg-white dark:bg-transparent"
-                                                />
-                                                <textarea
-                                                    placeholder="Ad Description"
-                                                    rows={3}
-                                                    className="w-full px-3 py-2 text-sm border rounded-md bg-white dark:bg-transparent"
-                                                />
+                                                <div>
+                                                    <label htmlFor="ad-headline" className="block text-sm font-medium mb-1">Ad Headline</label>
+                                                    <input
+                                                        id="ad-headline"
+                                                        type="text"
+                                                        placeholder="Ad Headline"
+                                                        className="w-full px-3 py-2 text-sm border rounded-md bg-white dark:bg-transparent"
+                                                    />
+                                                </div>
+                                                <div>
+                                                    <label htmlFor="ad-description" className="block text-sm font-medium mb-1">Ad Description</label>
+                                                    <textarea
+                                                        id="ad-description"
+                                                        placeholder="Ad Description"
+                                                        rows={3}
+                                                        className="w-full px-3 py-2 text-sm border rounded-md bg-white dark:bg-transparent"
+                                                    />
+                                                </div>
                                             </div>
                                         )}
 
@@ -606,6 +629,7 @@ export const MobileStepperProgress: Story = {
                     position="static"
                     onBack={() => setActiveStep(prev => Math.max(0, prev - 1))}
                     onNext={() => setActiveStep(prev => Math.min(steps - 1, prev + 1))}
+                    aria-label={`Survey progress: question ${activeStep + 1} of ${steps}`}
                 />
             </div>
         )
@@ -704,7 +728,7 @@ export const WithErrorStates: Story = {
                                 <p className="text-red-700 mb-4">
                                     Please fix the following errors:
                                 </p>
-                                <ul className="list-disc list-inside text-sm text-red-600 space-y-1">
+                                <ul className="list-disc list-inside text-sm text-red-700 space-y-1">
                                     <li>Invalid card number</li>
                                     <li>Expiration date has passed</li>
                                 </ul>
@@ -1356,7 +1380,7 @@ export const RouterIntegration: Story = {
                 <div className="mt-6 space-y-3">
                     <div className="p-4 bg-gray-100 rounded-lg dark:bg-transparent">
                         <h4 className="text-sm font-semibold mb-2">How to use with Next.js App Router:</h4>
-                        <pre className="text-xs bg-white p-3 rounded border overflow-x-auto dark:bg-transparent">
+                        <pre className="text-xs bg-white p-3 rounded border overflow-x-auto !bg-background">
 {`import { useRouter, usePathname } from "next/navigation"
 import { MultiStepRouter } from "@c4/reactui"
 
@@ -1379,7 +1403,7 @@ export default function OnboardingLayout() {
             </pre>
                     </div>
 
-                    <div className="p-4 bg-gray-100 rounded-lg dark:bg-transparent">
+                    <div className="p-4 bg-gray-100 rounded-lg bg-background">
                         <h4 className="text-sm font-semibold mb-2">Quick Test:</h4>
                         <div className="flex flex-wrap gap-2">
                             {routes.map((route, index) => (

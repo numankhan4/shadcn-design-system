@@ -6,6 +6,7 @@ const Illustration2 = (props:any) => (
     height="334"
     fill="none"
     viewBox="0 0 490 334"
+    {...props}
   >
     <g clipPath="url(#clip0_31982_20621)">
       <mask

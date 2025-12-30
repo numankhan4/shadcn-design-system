@@ -766,7 +766,7 @@ export const CompleteExample: Story = {
 
         <div className="pt-4 border-t">
           <h3 className="text-sm font-medium mb-2">Form Data</h3>
-          <pre className="text-xs bg-muted p-4 rounded-md overflow-auto">
+          <pre className="text-xs text-foreground !bg-background p-4 rounded-md overflow-auto">
             {JSON.stringify(formData, null, 2)}
           </pre>
         </div>
@@ -774,17 +774,3 @@ export const CompleteExample: Story = {
     )
   },
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-

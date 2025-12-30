@@ -1,11 +1,50 @@
-import { forwardRef } from 'react';
-import { DynamicIcon } from 'lucide-react/dynamic';
-import type { IconName } from 'lucide-react/dynamic';
+import { forwardRef, lazy, Suspense } from 'react';
 import { LucideProps } from 'lucide-react'
 import lucideIconsData from '../lucide-icons-data.json';
 
+
+
+export type LucideIconName = string;
+
+/**
+ * Convert kebab-case to PascalCase for Lucide icon names
+ * @param name Kebab-case icon name (e.g., "arrow-right")
+ * @returns PascalCase icon name (e.g., "ArrowRight")
+ */
+const toPascalCase = (name: string): string => {
+    return name
+        .split('-')
+        .map(word => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
+        .join('');
+};
+
+const loadIcon = (name: string) =>
+    lazy(() =>
+        import("lucide-react").then((mod) => {
+            const pascalName = toPascalCase(name);
+            const IconComponent = (mod as any)[pascalName];
+            
+            if (!IconComponent) {
+                console.warn(`Lucide icon "${pascalName}" (from "${name}") not found in lucide-react`);
+                // Return a fallback circle-help icon
+                return { default: (mod as any).CircleHelp ?? (() => null) };
+            }
+            
+            return { default: IconComponent };
+        })
+    );
+
+export function DynamicLazyIcon({ name, ...rest }: { name: string, [key: string]: any }) {
+    const IconComponent = loadIcon(name);
+    return (
+        <Suspense fallback={null}>
+            <IconComponent {...rest} />
+        </Suspense>
+    );
+}
+
 interface ShadIconProps extends LucideProps {
-    name?: IconName | string;
+    name?: string;
 }
 
 export const ShadIconComponent = forwardRef<SVGSVGElement, ShadIconProps>(({
@@ -18,7 +57,7 @@ export const ShadIconComponent = forwardRef<SVGSVGElement, ShadIconProps>(({
     ...rest
 }, ref) => {
     const iconData = lucideIconsData.icons.find(icon => icon.name === name);
-    
+
     if (iconData?.paths) {
         // Render custom SVG component from JSON data
         return (
@@ -50,16 +89,19 @@ export const ShadIconComponent = forwardRef<SVGSVGElement, ShadIconProps>(({
         );
     }
 
-    // Fallback to DynamicIcon from lucide-react
+    // Fallback: Icon not found in JSON - try loading from lucide-react dynamically
+    console.warn(`Icon "${name}" not found in lucide-icons-data.json, attempting dynamic load from lucide-react`);
+
     return (
-        <DynamicIcon
-            name={name as IconName}
-            color={color}
+        <DynamicLazyIcon
+            name={name}
             size={size}
+            color={color}
             strokeWidth={strokeWidth}
             className={className}
-            {...rest}
-        />
+            absoluteStrokeWidth={absoluteStrokeWidth}
+            ref={ref}
+            {...rest} />
     );
 });
 
