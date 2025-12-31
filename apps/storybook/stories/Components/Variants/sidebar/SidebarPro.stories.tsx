@@ -283,8 +283,8 @@ function VersionSwitcher1({
 }) {
   const [selectedVersion, setSelectedVersion] = useState(defaultVersion);
   const [isDarkTheme, setIsDarkTheme] = useState(false);
-  const { temporarilyExpanded, togglePin, isPinnedExplicitly, setIsPinned } = useSidebarPro()
-  const { isMobile } = useSidebar();
+  const { temporarilyExpanded, togglePin, setTemporarilyExpanded, isPinnedExplicitly, interactionMode, nestedMode, isPinned, effectiveLayout } = useSidebarPro()
+  // const { isMobile } = useSidebar();
 
   // Detect theme changes
   useEffect(() => {
@@ -303,10 +303,12 @@ function VersionSwitcher1({
     return () => observer.disconnect();
   }, []);
 
-  const handleOpenChange = (open: boolean) => {
-    // Only toggle pin if opening the dropdown and not already pinned
+  const handleOpenChange = () => {
     if (!isPinnedExplicitly) {
       togglePin();
+    }
+    if (interactionMode === "click" && nestedMode === "collapsible" && effectiveLayout === "compact" && !isPinned) {
+      setTemporarilyExpanded(!temporarilyExpanded);
     }
   };
 
@@ -330,7 +332,7 @@ function VersionSwitcher1({
                   {temporarilyExpanded &&
                     <div className="flex-1 min-w-0">
                       <h2 className="text-sm font-semibold text-sidebar-foreground  truncate">i2c Inc</h2>
-                      <p className="text-xs text-sidebar-foreground truncate">Enterprise</p>
+                      <p className="text-xs font-light text-sidebar-foreground truncate">Enterprise</p>
                     </div>
                   }
                 </div>
@@ -339,18 +341,18 @@ function VersionSwitcher1({
           </div>
           <div className={cn("flex items-center justify-end items-center gap-1.5 w-full", !temporarilyExpanded && "w-0")}>
             {
-              temporarilyExpanded &&
+            
               <DropdownMenu onOpenChange={handleOpenChange}>
                 <DropdownMenuTrigger className="p-0 m-0 w-fit" asChild>
                   <SidebarMenuButton
                     size="sm"
-                    className="hover:bg-transparent "
+                    className="hover:bg-transparent focus-visible:ring-0"
                   >
                     <ChevronsUpDownIcon strokeWidth={2.5} className="mx-auto w-4 h-4" />
                   </SidebarMenuButton>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent className="w-[--radix-dropdown-menu-trigger-width]"
-                  side={isMobile ? "bottom" : "right"}
+                  side={"bottom" }
                   align="end"
                   sideOffset={4}
                 >
@@ -384,8 +386,8 @@ function VersionSwitcher({
 }) {
   const [selectedVersion, setSelectedVersion] = useState(defaultVersion);
   const [isDarkTheme, setIsDarkTheme] = useState(false);
-  const { togglePin, isPinnedExplicitly, temporarilyExpanded } = useSidebarPro()
-  const { isMobile } = useSidebar();
+ const { temporarilyExpanded, togglePin, setTemporarilyExpanded, isPinnedExplicitly, interactionMode, nestedMode, isPinned, effectiveLayout } = useSidebarPro()
+  // const { isMobile } = useSidebar();
 
   // Detect theme changes
   useEffect(() => {
@@ -405,7 +407,14 @@ function VersionSwitcher({
   }, []);
 
 
-
+ const handleOpenChange = () => {
+    if (!isPinnedExplicitly) {
+      togglePin();
+    }
+    if (interactionMode === "click" && nestedMode === "collapsible" && effectiveLayout === "compact" && !isPinned) {
+      setTemporarilyExpanded(!temporarilyExpanded);
+    }
+  };
   const handleVersionSelect = (version: string) => {
 
     setSelectedVersion(version)
@@ -426,7 +435,7 @@ function VersionSwitcher({
                   {(layout === "expanded" || temporarilyExpanded) &&
                     <div className="flex-1 min-w-0">
                       <h2 className="text-sm font-semibold text-sidebar-foreground  truncate">i2c Inc</h2>
-                      <p className="text-xs text-sidebar-foreground truncate">Enterprise</p>
+                      <p className="text-xs font-light text-sidebar-foreground truncate">Enterprise</p>
                     </div>
                   }
                 </div>
@@ -436,17 +445,17 @@ function VersionSwitcher({
           <div className={cn("flex items-center justify-end items-center gap-1.5 w-full", (layout !== "expanded" && !temporarilyExpanded) && "w-0")}>
             {
               (layout === "expanded" || temporarilyExpanded) &&
-              <DropdownMenu>
+              <DropdownMenu onOpenChange={handleOpenChange}>
                 <DropdownMenuTrigger className="p-0 m-0 w-fit" asChild>
                   <SidebarMenuButton
                     size="sm"
-                    className="hover:bg-transparent "
+                    className="hover:bg-transparent focus-visible:ring-0"
                   >
                     <ChevronsUpDownIcon strokeWidth={2.5} className="mx-auto w-4 h-4" />
                   </SidebarMenuButton>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent className="w-[--radix-dropdown-menu-trigger-width]"
-                  side={isMobile ? "bottom" : "right"}
+                  side={ "bottom"}
                   align="end"
                   sideOffset={4}
                 >
@@ -460,7 +469,7 @@ function VersionSwitcher({
             }
             {
               (layout === "expanded" || temporarilyExpanded) &&
-              <SidebarProPinButton className="px-1.5 m-0  h-7 hover:bg-accent-alt" />
+              <SidebarProPinButton className="px-0 m-0  h-7 w-7 hover:bg-accent-alt" />
             }
           </div>
         </div>
@@ -469,14 +478,14 @@ function VersionSwitcher({
   );
 }
 
-function NavBottom07({ isShowLabel = false, layout = "expanded", className = "p-2" }: { isShowLabel?: boolean, layout?: "compact" | "expanded", className?: string }) {
+function NavBottom07({ isShowLabel = false, layout = "expanded", className = "p-2", isMobile }: { isShowLabel?: boolean, layout?: "compact" | "expanded", className?: string, isMobile?: boolean }) {
   return (
     <SidebarProGroup className={className}>
       <SidebarProMenu>
         <SidebarProMenuItem
           id="settings-2"
           label="Settings"
-          icon={<FrameIcon strokeWidth={2} className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+          icon={<FrameIcon strokeWidth={2} className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
           path={["settings-2"]}
           labelClassname="text-md text-sidebar-foreground "
           isShowLabel={isShowLabel}
@@ -484,7 +493,7 @@ function NavBottom07({ isShowLabel = false, layout = "expanded", className = "p-
         <SidebarProMenuItem
           id="get-help-2"
           label="Get Help"
-          icon={<ChartPieIcon strokeWidth={2} className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+          icon={<ChartPieIcon strokeWidth={2} className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
           isShowLabel={isShowLabel}
           path={["get-help-2"]}
           labelClassname="text-md text-sidebar-foreground"
@@ -530,14 +539,14 @@ function NavUser07({
   };
 
   return (
-    <SidebarProMenu>
+    <SidebarProMenu className={cn("py-2")}>
       <SidebarMenuItem >
         <DropdownMenu onOpenChange={handleOpenChange}>
           <DropdownMenuTrigger asChild>
             <SidebarMenuButton
               size={temporarilyExpanded ? "lg" : size}
-              className={cn("data-[state=open]:bg-sidebar-accent bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground justify-center px-2 py-1",
-                effectiveLayout === "compact" && "px-0 py-2 w-8 h-8 mx-auto"
+              className={cn("data-[state=open]:bg-sidebar-accent  data-[state=open]:text-sidebar-accent-foreground justify-center px-2 py-2 gap-2",
+                effectiveLayout === "compact" && "px-2 py-2 w-8 h-8 mx-auto"
               )}
             >
               <Avatar className={temporarilyExpanded ? "h-8 w-8 rounded-lg" : avatarClassname}>
@@ -549,8 +558,8 @@ function NavUser07({
               {(temporarilyExpanded || layout === "expanded") &&
                 <>
                   <div className="grid flex-1 text-left text-sm leading-tight">
-                    <span className="truncate font-semibold">{user.name}</span>
-                    <span className="truncate text-xs">{user.email}</span>
+                    <span className="truncate text-sm font-medium">{user.name}</span>
+                    <span className="truncate text-xs font-light">{user.email}</span>
                   </div>
                   <ChevronsUpDownIcon className="ml-auto size-4 text-card-foreground" />
                 </>
@@ -1265,22 +1274,22 @@ export const PinnedExpandedSidebar: Story = {
           logoIcon={<Home className="w-5 h-5 text-primary" />}
           logoTitle="Company"
           logoSubtitle="Enterprise"
-          compactSidebarWidth={isShowLabel ? 72 : 48}
+          compactSidebarWidth={isShowLabel ? 72 : 52}
         >
           <SidebarProColumn level={0}>
             <SidebarProHeader className={cn(isMobile && "p-2")}>
               <VersionSwitcher layout={layout} versions={data.versions} defaultVersion={selectedVersion} />
-              <SidebarProHeaderSearch isShowSearchText={isShowLabel && layout === "compact"} placeholder="Search here" />
+              <SidebarProHeaderSearch inputClassName="bg-[var(--custom-background-input-30)] border-border " isShowSearchText={isShowLabel && layout === "compact"} placeholder="Search here" />
             </SidebarProHeader>
             <SidebarProContent >
               <SidebarProGroup className="px-2 py-0 ">
                 <SidebarProGroupLabel >Platform</SidebarProGroupLabel>
-                <SidebarProMenu className="gap-2">
+                <SidebarProMenu className="gap-1">
                   {/* Playground */}
                   <SidebarProMenuItem
                     id="playground"
                     label="Playground"
-                    icon={<CodeIcon strokeWidth={2} className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                    icon={<CodeIcon strokeWidth={2} className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                     path={["playground"]}
                     isShowLabel={isShowLabel && layout === "compact"}
                     labelClassname="text-md text-sidebar-foreground"
@@ -1336,7 +1345,7 @@ export const PinnedExpandedSidebar: Story = {
                   <SidebarProMenuItem
                     id="documents"
                     label="Documents"
-                    icon={<FileText className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                    icon={<FileText className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                     path={["documents"]}
                     isShowLabel={isShowLabel && layout === "compact"}
                     isHeading
@@ -1344,21 +1353,21 @@ export const PinnedExpandedSidebar: Story = {
                     <SidebarProMenuItem
                       id="projects"
                       label="Projects"
-                      icon={<FolderOpen className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                      icon={<FolderOpen className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                       path={["documents", "projects"]}
 
                     >
                       <SidebarProMenuItem
                         id="project-1"
                         label="Project Alpha"
-                        icon={<File className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                        icon={<File className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                         path={["documents", "projects", "project-1"]}
                       // isHeading
                       />
                       <SidebarProMenuItem
                         id="project-2"
                         label="Project Beta"
-                        icon={<File className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                        icon={<File className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                         path={["documents", "projects", "project-2"]}
                       // isHeading
                       />
@@ -1367,26 +1376,26 @@ export const PinnedExpandedSidebar: Story = {
                     <SidebarProMenuItem
                       id="templates"
                       label="Templates"
-                      icon={<File className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                      icon={<File className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                       path={["documents", "templates"]}
                       nestedMode="collapsible"
                     >
                       <SidebarProMenuItem
                         id="template-1"
                         label="Report Template"
-                        icon={<File className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                        icon={<File className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                         path={["documents", "templates", "template-1"]}
                       />
                       <SidebarProMenuItem
                         id="template-2"
                         label="Invoice Template"
-                        icon={<File className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                        icon={<File className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                         path={["documents", "templates", "template-2"]}
                       />
                       <SidebarProMenuItem
                         id="template-3"
                         label="Proposal Template"
-                        icon={<File className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                        icon={<File className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                         path={["documents", "templates", "template-3"]}
                       />
                     </SidebarProMenuItem>
@@ -1394,7 +1403,7 @@ export const PinnedExpandedSidebar: Story = {
                     <SidebarProMenuItem
                       id="archive"
                       label="Archive"
-                      icon={<Database className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                      icon={<Database className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                       path={["documents", "archive"]}
                     />
                   </SidebarProMenuItem>
@@ -1403,7 +1412,7 @@ export const PinnedExpandedSidebar: Story = {
                   <SidebarProMenuItem
                     id="users"
                     label="Users"
-                    icon={<Users className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                    icon={<Users className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                     path={["users"]}
                     nestedMode="collapsible"
                     isShowLabel={isShowLabel && layout === "compact"}
@@ -1411,20 +1420,20 @@ export const PinnedExpandedSidebar: Story = {
                     <SidebarProMenuItem
                       id="all-users"
                       label="All Users"
-                      icon={<Users className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                      icon={<Users className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                       path={["users", "all-users"]}
                     />
                     <SidebarProMenuItem
                       id="roles"
                       label="Roles"
-                      icon={<Cog className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                      icon={<Cog className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                       path={["users", "roles"]}
                       nestedMode="collapsible"
                     >
                       <SidebarProMenuItem
                         id="admin-perms"
                         label="Admin"
-                        icon={<Cog className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                        icon={<Cog className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                         path={["users", "roles", "admin-perms"]}
                       />
                     </SidebarProMenuItem>
@@ -1434,7 +1443,7 @@ export const PinnedExpandedSidebar: Story = {
                   <SidebarProMenuItem
                     id="analytics"
                     label="Analytics"
-                    icon={<BarChart className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                    icon={<BarChart className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                     path={["analytics"]}
                     isShowLabel={isShowLabel && layout === "compact"}
                   />
@@ -1443,7 +1452,7 @@ export const PinnedExpandedSidebar: Story = {
                   <SidebarProMenuItem
                     id="settings"
                     label="Settings"
-                    icon={<Settings className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                    icon={<Settings className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                     path={["settings"]}
                     nestedMode="collapsible"
                     isShowLabel={isShowLabel && layout === "compact"}
@@ -1451,33 +1460,33 @@ export const PinnedExpandedSidebar: Story = {
                     <SidebarProMenuItem
                       id="general"
                       label="General"
-                      icon={<Cog className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                      icon={<Cog className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                       path={["settings", "general"]}
                     />
                     <SidebarProMenuItem
                       id="security"
                       label="Security"
-                      icon={<Cog className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                      icon={<Cog className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                       path={["settings", "security"]}
                     />
                   </SidebarProMenuItem>
                 </SidebarProMenu>
               </SidebarProGroup>
             </SidebarProContent>
-            <SidebarProFooter className="border-0">
-              <NavBottom07 className="p-0" layout={layout} isShowLabel={isShowLabel && layout === "compact"} />
+            <SidebarProFooter className={cn("border-0 pb-0.5", layout==='compact'&& "pb-2.5")}>
+              <NavBottom07 className="p-0" isMobile={isMobile} layout={layout} isShowLabel={isShowLabel && layout === "compact"} />
               <NavUser07
                 layout={layout}
                 size={isMobile || layout === "compact" ? "sm" : "lg"}
                 user={dataSidebar07.user}
-                avatarClassname={isMobile || layout === "compact" ? "h-6 w-6 rounded-lg" : "h-8 w-8 rounded-lg"}
+                avatarClassname={isMobile || layout === "compact" ? "h-8 w-8 rounded-lg" : "h-8 w-8 rounded-lg"}
               />
             </SidebarProFooter>
           </SidebarProColumn>
 
         </SidebarPro>
 
-        <main className="flex-1 p-7 bg-background overflow-auto">
+        <main className="flex-1 px-6 py-5 bg-background overflow-auto">
           <SidebarTrigger className="hover:bg-accent-alt" onClick={(e) => {
             setLayout(layout === "compact" ? "expanded" : "compact")
             setInteractionMode(layout === "compact" ? "click" : "hover")
@@ -1543,17 +1552,17 @@ export const PinnedExpandedWithHeadings: Story = {
           <SidebarProColumn level={0}>
             <SidebarProHeader className={cn(isMobile && "p-2")}>
               <VersionSwitcher layout={layout} versions={data.versions} defaultVersion={selectedVersion} />
-              <SidebarProHeaderSearch isShowSearchText={isShowLabel && layout === "compact"} placeholder="Search here" />
+              <SidebarProHeaderSearch inputClassName="bg-[var(--custom-background-input-30)] border-border " isShowSearchText={isShowLabel && layout === "compact"} placeholder="Search here" />
             </SidebarProHeader>
             <SidebarProContent >
               <SidebarProGroup className="px-2 py-0 ">
                 <SidebarProGroupLabel >Platform</SidebarProGroupLabel>
-                <SidebarProMenu className="gap-2">
+                <SidebarProMenu className="gap-1">
                   {/* Playground */}
                   <SidebarProMenuItem
                     id="playground"
                     label="Playground"
-                    icon={<CodeIcon strokeWidth={2} className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                    icon={<CodeIcon strokeWidth={2} className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                     path={["playground"]}
                     isShowLabel={isShowLabel && layout === "compact"}
                     labelClassname="text-md text-sidebar-foreground"
@@ -1609,7 +1618,7 @@ export const PinnedExpandedWithHeadings: Story = {
                   <SidebarProMenuItem
                     id="documents"
                     label="Documents"
-                    icon={<FileText className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                    icon={<FileText className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                     path={["documents"]}
                     isShowLabel={isShowLabel && layout === "compact"}
                     isHeading
@@ -1617,21 +1626,21 @@ export const PinnedExpandedWithHeadings: Story = {
                     <SidebarProMenuItem
                       id="projects"
                       label="Projects"
-                      icon={<FolderOpen className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                      icon={<FolderOpen className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                       path={["documents", "projects"]}
 
                     >
                       <SidebarProMenuItem
                         id="project-1"
                         label="Project Alpha"
-                        icon={<File className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                        icon={<File className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                         path={["documents", "projects", "project-1"]}
                       // isHeading
                       />
                       <SidebarProMenuItem
                         id="project-2"
                         label="Project Beta"
-                        icon={<File className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                        icon={<File className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                         path={["documents", "projects", "project-2"]}
                       // isHeading
                       />
@@ -1640,26 +1649,26 @@ export const PinnedExpandedWithHeadings: Story = {
                     <SidebarProMenuItem
                       id="templates"
                       label="Templates"
-                      icon={<File className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                      icon={<File className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                       path={["documents", "templates"]}
                       nestedMode="collapsible"
                     >
                       <SidebarProMenuItem
                         id="template-1"
                         label="Report Template"
-                        icon={<File className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                        icon={<File className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                         path={["documents", "templates", "template-1"]}
                       />
                       <SidebarProMenuItem
                         id="template-2"
                         label="Invoice Template"
-                        icon={<File className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                        icon={<File className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                         path={["documents", "templates", "template-2"]}
                       />
                       <SidebarProMenuItem
                         id="template-3"
                         label="Proposal Template"
-                        icon={<File className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                        icon={<File className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                         path={["documents", "templates", "template-3"]}
                       />
                     </SidebarProMenuItem>
@@ -1667,7 +1676,7 @@ export const PinnedExpandedWithHeadings: Story = {
                     <SidebarProMenuItem
                       id="archive"
                       label="Archive"
-                      icon={<Database className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                      icon={<Database className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                       path={["documents", "archive"]}
                     />
                   </SidebarProMenuItem>
@@ -1676,7 +1685,7 @@ export const PinnedExpandedWithHeadings: Story = {
                   <SidebarProMenuItem
                     id="users"
                     label="Users"
-                    icon={<Users className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                    icon={<Users className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                     path={["users"]}
                     nestedMode="collapsible"
                     isShowLabel={isShowLabel && layout === "compact"}
@@ -1684,20 +1693,20 @@ export const PinnedExpandedWithHeadings: Story = {
                     <SidebarProMenuItem
                       id="all-users"
                       label="All Users"
-                      icon={<Users className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                      icon={<Users className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                       path={["users", "all-users"]}
                     />
                     <SidebarProMenuItem
                       id="roles"
                       label="Roles"
-                      icon={<Cog className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                      icon={<Cog className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                       path={["users", "roles"]}
                       nestedMode="collapsible"
                     >
                       <SidebarProMenuItem
                         id="admin-perms"
                         label="Admin"
-                        icon={<Cog className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                        icon={<Cog className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                         path={["users", "roles", "admin-perms"]}
                       />
                     </SidebarProMenuItem>
@@ -1707,7 +1716,7 @@ export const PinnedExpandedWithHeadings: Story = {
                   <SidebarProMenuItem
                     id="analytics"
                     label="Analytics"
-                    icon={<BarChart className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                    icon={<BarChart className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                     path={["analytics"]}
                     isShowLabel={isShowLabel && layout === "compact"}
                   />
@@ -1716,7 +1725,7 @@ export const PinnedExpandedWithHeadings: Story = {
                   <SidebarProMenuItem
                     id="settings"
                     label="Settings"
-                    icon={<Settings className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                    icon={<Settings className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                     path={["settings"]}
                     nestedMode="collapsible"
                     isShowLabel={isShowLabel && layout === "compact"}
@@ -1724,33 +1733,33 @@ export const PinnedExpandedWithHeadings: Story = {
                     <SidebarProMenuItem
                       id="general"
                       label="General"
-                      icon={<Cog className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                      icon={<Cog className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                       path={["settings", "general"]}
                     />
                     <SidebarProMenuItem
                       id="security"
                       label="Security"
-                      icon={<Cog className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                      icon={<Cog className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                       path={["settings", "security"]}
                     />
                   </SidebarProMenuItem>
                 </SidebarProMenu>
               </SidebarProGroup>
             </SidebarProContent>
-            <SidebarProFooter className="border-0">
-              <NavBottom07 className="p-0" layout={layout} isShowLabel={isShowLabel && layout === "compact"} />
+            <SidebarProFooter className={cn("border-0 pb-0.5", layout==='compact'&& "pb-2.5")}>
+              <NavBottom07 className="p-0" isMobile={isMobile} layout={layout} isShowLabel={isShowLabel && layout === "compact"} />
               <NavUser07
                 layout={layout}
                 size={isMobile || layout === "compact" ? "sm" : "lg"}
                 user={dataSidebar07.user}
-                avatarClassname={isMobile || layout === "compact" ? "h-6 w-6 rounded-lg" : "h-8 w-8 rounded-lg"}
+                avatarClassname={isMobile || layout === "compact" ? "h-8 w-8 rounded-lg" : "h-8 w-8 rounded-lg"}
               />
             </SidebarProFooter>
           </SidebarProColumn>
 
         </SidebarPro>
 
-        <main className="flex-1 p-7 bg-background overflow-auto">
+        <main className="flex-1 px-6 py-5 bg-background overflow-auto">
           <SidebarTrigger className="hover:bg-accent-alt" onClick={(e) => {
             setLayout(layout === "compact" ? "expanded" : "compact")
             setInteractionMode(layout === "compact" ? "click" : "hover")
@@ -1807,22 +1816,22 @@ export const WithoutLabel2Groups: Story = {
           logoIcon={<Home className="w-5 h-5 text-primary" />}
           logoTitle="Company"
           logoSubtitle="Enterprise"
-          compactSidebarWidth={isMobile ? 48 : 72}
+          compactSidebarWidth={isMobile ? 52 : 72}
         >
           <SidebarProColumn level={0}>
             <SidebarProHeader className={cn(isMobile && "p-2")}>
               <VersionSwitcher layout={layout} versions={data.versions} defaultVersion={selectedVersion} />
-              <SidebarProHeaderSearch isShowSearchText={isShowLabel && layout === "compact"} placeholder="Search here" />
+              <SidebarProHeaderSearch inputClassName="bg-[var(--custom-background-input-30)] border-border " isShowSearchText={isShowLabel && layout === "compact"} placeholder="Search here" />
             </SidebarProHeader>
             <SidebarProContent >
               <SidebarProGroup className="px-2 py-0 ">
                 <SidebarProGroupLabel >Platform</SidebarProGroupLabel>
-                <SidebarProMenu className="gap-2">
+                <SidebarProMenu className="gap-1">
                   {/* Home */}
                   <SidebarProMenuItem
                     id="home"
                     label="Home"
-                    icon={<Home className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                    icon={<Home className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                     path={["home"]}
                     labelClassname="text-md text-sidebar-foreground"
                     isShowLabel={isShowLabel && layout === "compact"}
@@ -1832,7 +1841,7 @@ export const WithoutLabel2Groups: Story = {
                   <SidebarProMenuItem
                     id="documents"
                     label="Documents"
-                    icon={<FileText className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                    icon={<FileText className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                     path={["documents"]}
                     isShowLabel={isShowLabel && layout === "compact"}
                     isHeading
@@ -1840,21 +1849,21 @@ export const WithoutLabel2Groups: Story = {
                     <SidebarProMenuItem
                       id="projects"
                       label="Projects"
-                      icon={<FolderOpen className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                      icon={<FolderOpen className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                       path={["documents", "projects"]}
                       isHeading
                     >
                       <SidebarProMenuItem
                         id="project-1"
                         label="Project Alpha"
-                        icon={<File className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                        icon={<File className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                         path={["documents", "projects", "project-1"]}
                       // isHeading
                       />
                       <SidebarProMenuItem
                         id="project-2"
                         label="Project Beta"
-                        icon={<File className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                        icon={<File className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                         path={["documents", "projects", "project-2"]}
                       // isHeading
                       />
@@ -1863,26 +1872,26 @@ export const WithoutLabel2Groups: Story = {
                     <SidebarProMenuItem
                       id="templates"
                       label="Templates"
-                      icon={<File className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                      icon={<File className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                       path={["documents", "templates"]}
                       nestedMode="collapsible"
                     >
                       <SidebarProMenuItem
                         id="template-1"
                         label="Report Template"
-                        icon={<File className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                        icon={<File className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                         path={["documents", "templates", "template-1"]}
                       />
                       <SidebarProMenuItem
                         id="template-2"
                         label="Invoice Template"
-                        icon={<File className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                        icon={<File className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                         path={["documents", "templates", "template-2"]}
                       />
                       <SidebarProMenuItem
                         id="template-3"
                         label="Proposal Template"
-                        icon={<File className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                        icon={<File className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                         path={["documents", "templates", "template-3"]}
                       />
                     </SidebarProMenuItem>
@@ -1890,7 +1899,7 @@ export const WithoutLabel2Groups: Story = {
                     <SidebarProMenuItem
                       id="archive"
                       label="Archive"
-                      icon={<Database className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                      icon={<Database className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                       path={["documents", "archive"]}
                     />
                   </SidebarProMenuItem>
@@ -1899,7 +1908,7 @@ export const WithoutLabel2Groups: Story = {
                   <SidebarProMenuItem
                     id="users"
                     label="Users"
-                    icon={<Users className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                    icon={<Users className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                     path={["users"]}
                     nestedMode="collapsible"
                     isShowLabel={isShowLabel && layout === "compact"}
@@ -1908,20 +1917,20 @@ export const WithoutLabel2Groups: Story = {
                     <SidebarProMenuItem
                       id="all-users"
                       label="All Users"
-                      icon={<Users className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                      icon={<Users className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                       path={["users", "all-users"]}
                     />
                     <SidebarProMenuItem
                       id="roles"
                       label="Roles"
-                      icon={<Cog className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                      icon={<Cog className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                       path={["users", "roles"]}
                       nestedMode="collapsible"
                     >
                       <SidebarProMenuItem
                         id="admin-perms"
                         label="Admin"
-                        icon={<Cog className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                        icon={<Cog className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                         path={["users", "roles", "admin-perms"]}
                       />
                     </SidebarProMenuItem>
@@ -1932,7 +1941,7 @@ export const WithoutLabel2Groups: Story = {
                   <SidebarProMenuItem
                     id="settings"
                     label="Settings"
-                    icon={<Settings className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                    icon={<Settings className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                     path={["settings"]}
                     nestedMode="collapsible"
                     isShowLabel={isShowLabel && layout === "compact"}
@@ -1940,13 +1949,13 @@ export const WithoutLabel2Groups: Story = {
                     <SidebarProMenuItem
                       id="general"
                       label="General"
-                      icon={<Cog className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                      icon={<Cog className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                       path={["settings", "general"]}
                     />
                     <SidebarProMenuItem
                       id="security"
                       label="Security"
-                      icon={<Cog className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                      icon={<Cog className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                       path={["settings", "security"]}
                     />
                   </SidebarProMenuItem>
@@ -1954,11 +1963,11 @@ export const WithoutLabel2Groups: Story = {
               </SidebarProGroup>
               <SidebarProGroup className="px-2 py-0 ">
                 <div className={cn("mx-auto my-2 border-t border-sidebar-border w-full")}></div>
-                <SidebarProMenu className="gap-2" >
+                <SidebarProMenu className="gap-1" >
                   <SidebarProMenuItem
                     id="dashboard"
                     label="Dashboard"
-                    icon={<Home className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                    icon={<Home className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                     path={["dashboard"]}
                     labelClassname="text-md text-sidebar-foreground"
                     isShowLabel={isShowLabel && layout === "compact"}
@@ -1968,7 +1977,7 @@ export const WithoutLabel2Groups: Story = {
                   <SidebarProMenuItem
                     id="reports"
                     label="Reports"
-                    icon={<FileText className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                    icon={<FileText className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                     path={["reports"]}
                     isHeading
                     isShowLabel={isShowLabel && layout === "compact"}
@@ -1976,20 +1985,20 @@ export const WithoutLabel2Groups: Story = {
                     <SidebarProMenuItem
                       id="campaigns"
                       label="Campaigns"
-                      icon={<FolderOpen className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                      icon={<FolderOpen className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                       path={["reports", "campaigns"]}
                       isHeading
                     >
                       <SidebarProMenuItem
                         id="campaign-q1"
                         label="Q1 Campaign"
-                        icon={<File className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                        icon={<File className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                         path={["reports", "campaigns", "campaign-q1"]}
                       />
                       <SidebarProMenuItem
                         id="campaign-q2"
                         label="Q2 Campaign"
-                        icon={<File className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                        icon={<File className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                         path={["reports", "campaigns", "campaign-q2"]}
                       />
                     </SidebarProMenuItem>
@@ -1997,26 +2006,26 @@ export const WithoutLabel2Groups: Story = {
                     <SidebarProMenuItem
                       id="forms"
                       label="Forms"
-                      icon={<File className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                      icon={<File className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                       path={["reports", "forms"]}
                       nestedMode="collapsible"
                     >
                       <SidebarProMenuItem
                         id="feedback-form"
                         label="Feedback Form"
-                        icon={<File className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                        icon={<File className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                         path={["reports", "forms", "feedback-form"]}
                       />
                       <SidebarProMenuItem
                         id="survey-form"
                         label="Survey Form"
-                        icon={<File className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                        icon={<File className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                         path={["reports", "forms", "survey-form"]}
                       />
                       <SidebarProMenuItem
                         id="contact-form"
                         label="Contact Form"
-                        icon={<File className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                        icon={<File className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                         path={["reports", "forms", "contact-form"]}
                       />
                     </SidebarProMenuItem>
@@ -2024,7 +2033,7 @@ export const WithoutLabel2Groups: Story = {
                     <SidebarProMenuItem
                       id="history"
                       label="History"
-                      icon={<Database className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                      icon={<Database className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                       path={["reports", "history"]}
                     />
                   </SidebarProMenuItem>
@@ -2033,7 +2042,7 @@ export const WithoutLabel2Groups: Story = {
                   <SidebarProMenuItem
                     id="team"
                     label="Team"
-                    icon={<Users className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                    icon={<Users className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                     path={["team"]}
                     nestedMode="collapsible"
                     isShowLabel={isShowLabel && layout === "compact"}
@@ -2041,20 +2050,20 @@ export const WithoutLabel2Groups: Story = {
                     <SidebarProMenuItem
                       id="members"
                       label="Members"
-                      icon={<Users className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                      icon={<Users className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                       path={["team", "members"]}
                     />
                     <SidebarProMenuItem
                       id="permissions"
                       label="Permissions"
-                      icon={<Cog className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                      icon={<Cog className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                       path={["team", "permissions"]}
                       nestedMode="collapsible"
                     >
                       <SidebarProMenuItem
                         id="admin-perms"
                         label="Admin"
-                        icon={<Cog className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                        icon={<Cog className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                         path={["team", "permissions", "admin-perms"]}
                       />
                     </SidebarProMenuItem>
@@ -2063,19 +2072,19 @@ export const WithoutLabel2Groups: Story = {
               </SidebarProGroup>
 
             </SidebarProContent>
-            <SidebarProFooter className="border-0">
+            <SidebarProFooter className={cn("border-0 pb-0.5", layout==='compact'&& "pb-2.5")}>
               <NavUser07
                 layout={layout}
                 size={isMobile || layout === "compact" ? "sm" : "lg"}
                 user={dataSidebar07.user}
-                avatarClassname={isMobile || layout === "compact" ? "h-5 w-5 rounded-lg" : "h-8 w-8 rounded-lg"}
+                avatarClassname={isMobile || layout === "compact" ? "h-8 w-8 rounded-lg" : "h-8 w-8 rounded-lg"}
               />
             </SidebarProFooter>
           </SidebarProColumn>
 
         </SidebarPro>
 
-        <main className="flex-1 p-7 bg-background overflow-auto">
+        <main className="flex-1 px-6 py-5 bg-background overflow-auto">
           <SidebarTrigger className="hover:bg-accent-alt" onClick={(e) => {
             setLayout(layout === "compact" ? "expanded" : "compact")
             setInteractionMode(layout === "compact" ? "click" : "hover")
@@ -2132,17 +2141,17 @@ export const CompactWithLabelsAndHover: Story = {
           <SidebarProColumn level={0}>
             <SidebarProHeader className={cn(isMobile && "p-2")}>
               <VersionSwitcher layout={layout} versions={data.versions} defaultVersion={selectedVersion} />
-              <SidebarProHeaderSearch isShowSearchText={layout === "compact"} placeholder="Search here" />
+              <SidebarProHeaderSearch inputClassName="bg-[var(--custom-background-input-30)] border-border " isShowSearchText={layout === "compact"} placeholder="Search here" />
             </SidebarProHeader>
             <SidebarProContent >
               <SidebarProGroup className="px-2 py-0 ">
                 <SidebarProGroupLabel >Platform</SidebarProGroupLabel>
-                <SidebarProMenu className="gap-2">
+                <SidebarProMenu className="gap-1">
                   {/* Playground */}
                   <SidebarProMenuItem
                     id="playground"
                     label="Playground"
-                    icon={<CodeIcon strokeWidth={2} className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                    icon={<CodeIcon strokeWidth={2} className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                     path={["playground"]}
                     isShowLabel={layout === "compact"}
                     labelClassname="text-md text-sidebar-foreground"
@@ -2198,7 +2207,7 @@ export const CompactWithLabelsAndHover: Story = {
                   <SidebarProMenuItem
                     id="documents"
                     label="Documents"
-                    icon={<FileText className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                    icon={<FileText className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                     path={["documents"]}
                     isShowLabel={layout === "compact"}
                     isHeading
@@ -2206,21 +2215,21 @@ export const CompactWithLabelsAndHover: Story = {
                     <SidebarProMenuItem
                       id="projects"
                       label="Projects"
-                      icon={<FolderOpen className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                      icon={<FolderOpen className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                       path={["documents", "projects"]}
 
                     >
                       <SidebarProMenuItem
                         id="project-1"
                         label="Project Alpha"
-                        icon={<File className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                        icon={<File className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                         path={["documents", "projects", "project-1"]}
                       // isHeading
                       />
                       <SidebarProMenuItem
                         id="project-2"
                         label="Project Beta"
-                        icon={<File className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                        icon={<File className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                         path={["documents", "projects", "project-2"]}
                       // isHeading
                       />
@@ -2229,26 +2238,26 @@ export const CompactWithLabelsAndHover: Story = {
                     <SidebarProMenuItem
                       id="templates"
                       label="Templates"
-                      icon={<File className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                      icon={<File className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                       path={["documents", "templates"]}
                       nestedMode="collapsible"
                     >
                       <SidebarProMenuItem
                         id="template-1"
                         label="Report Template"
-                        icon={<File className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                        icon={<File className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                         path={["documents", "templates", "template-1"]}
                       />
                       <SidebarProMenuItem
                         id="template-2"
                         label="Invoice Template"
-                        icon={<File className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                        icon={<File className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                         path={["documents", "templates", "template-2"]}
                       />
                       <SidebarProMenuItem
                         id="template-3"
                         label="Proposal Template"
-                        icon={<File className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                        icon={<File className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                         path={["documents", "templates", "template-3"]}
                       />
                     </SidebarProMenuItem>
@@ -2256,7 +2265,7 @@ export const CompactWithLabelsAndHover: Story = {
                     <SidebarProMenuItem
                       id="archive"
                       label="Archive"
-                      icon={<Database className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                      icon={<Database className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                       path={["documents", "archive"]}
                     />
                   </SidebarProMenuItem>
@@ -2265,7 +2274,7 @@ export const CompactWithLabelsAndHover: Story = {
                   <SidebarProMenuItem
                     id="users"
                     label="Users"
-                    icon={<Users className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                    icon={<Users className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                     path={["users"]}
                     nestedMode="collapsible"
                     isShowLabel={layout === "compact"}
@@ -2273,20 +2282,20 @@ export const CompactWithLabelsAndHover: Story = {
                     <SidebarProMenuItem
                       id="all-users"
                       label="All Users"
-                      icon={<Users className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                      icon={<Users className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                       path={["users", "all-users"]}
                     />
                     <SidebarProMenuItem
                       id="roles"
                       label="Roles"
-                      icon={<Cog className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                      icon={<Cog className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                       path={["users", "roles"]}
                       nestedMode="collapsible"
                     >
                       <SidebarProMenuItem
                         id="admin-perms"
                         label="Admin"
-                        icon={<Cog className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                        icon={<Cog className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                         path={["users", "roles", "admin-perms"]}
                       />
                     </SidebarProMenuItem>
@@ -2296,7 +2305,7 @@ export const CompactWithLabelsAndHover: Story = {
                   <SidebarProMenuItem
                     id="analytics"
                     label="Analytics"
-                    icon={<BarChart className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                    icon={<BarChart className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                     path={["analytics"]}
                     isShowLabel={layout === "compact"}
                   />
@@ -2305,7 +2314,7 @@ export const CompactWithLabelsAndHover: Story = {
                   <SidebarProMenuItem
                     id="settings"
                     label="Settings"
-                    icon={<Settings className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                    icon={<Settings className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                     path={["settings"]}
                     nestedMode="collapsible"
                     isShowLabel={layout === "compact"}
@@ -2313,33 +2322,33 @@ export const CompactWithLabelsAndHover: Story = {
                     <SidebarProMenuItem
                       id="general"
                       label="General"
-                      icon={<Cog className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                      icon={<Cog className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                       path={["settings", "general"]}
                     />
                     <SidebarProMenuItem
                       id="security"
                       label="Security"
-                      icon={<Cog className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                      icon={<Cog className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                       path={["settings", "security"]}
                     />
                   </SidebarProMenuItem>
                 </SidebarProMenu>
               </SidebarProGroup>
             </SidebarProContent>
-            <SidebarProFooter className="border-0">
-              <NavBottom07 className="p-0" layout={layout} isShowLabel={layout === "compact"} />
+            <SidebarProFooter className={cn("border-0 pb-0.5", layout==='compact'&& "pb-2.5")}>
+              <NavBottom07 className="p-0" isMobile={isMobile} layout={layout} isShowLabel={layout === "compact"} />
               <NavUser07
                 layout={layout}
                 size={layout === "compact" ? "sm" : "lg"}
                 user={dataSidebar07.user}
-                avatarClassname={layout === "compact" ? "h-6 w-6 rounded-lg" : "h-8 w-8 rounded-lg"}
+                avatarClassname={layout === "compact" ? "h-8 w-8 rounded-lg" : "h-8 w-8 rounded-lg"}
               />
             </SidebarProFooter>
           </SidebarProColumn>
 
         </SidebarPro>
 
-        <main className="flex-1 p-7 bg-background overflow-auto">
+        <main className="flex-1 px-6 py-5 bg-background overflow-auto">
 
 
         </main>
@@ -2388,17 +2397,17 @@ export const CompactWithClickMode: Story = {
           logoIcon={<Home className="w-5 h-5 text-primary" />}
           logoTitle="Company"
           logoSubtitle="Enterprise"
-          compactSidebarWidth={48}
+          compactSidebarWidth={52}
         >
           <SidebarProColumn level={0}>
             <SidebarProHeader className="pb-0 gap-0">
               <VersionSwitcher1 layout={layout} versions={data.versions} defaultVersion={selectedVersion} />
-              <SidebarProHeaderSearch placeholder="Search here" />
+              <SidebarProHeaderSearch inputClassName="bg-[var(--custom-background-input-30)] border-border " placeholder="Search here" />
             </SidebarProHeader>
             <SidebarProContent className="border-t-0 mt-3">
               <SidebarProGroup className="px-2 py-0">
                 <SidebarProGroupLabel >Platform</SidebarProGroupLabel>
-                <SidebarProMenu className="gap-2">
+                <SidebarProMenu className="gap-1">
                   {/* Home */}
                   <SidebarProMenuItem
                     id="home"
@@ -2540,15 +2549,15 @@ export const CompactWithClickMode: Story = {
                 </SidebarProMenu>
               </SidebarProGroup>
             </SidebarProContent>
-            <NavBottom07 />
-            <SidebarProFooter className="border-0">
-              <NavUser07 avatarClassname="h-4 w-4 rounded-lg" size="sm" user={dataSidebar07.user} />
+            <NavBottom07   />
+            <SidebarProFooter className={cn("border-0 pb-0.5", layout==='compact'&& "pb-2.5")}>
+              <NavUser07 avatarClassname="h-8 w-8 rounded-lg" size="sm" user={dataSidebar07.user} />
             </SidebarProFooter>
           </SidebarProColumn>
 
         </SidebarPro>
 
-        <main className="flex-1 p-7 bg-background overflow-auto">
+        <main className="flex-1 px-6 py-5 bg-background overflow-auto">
           {/* <SidebarTrigger onClick={(e) => {
             setLayout(layout === "compact" ? "expanded" : "compact")
           }} /> */}
@@ -2604,17 +2613,17 @@ export const CompactWithLabelsAndClick: Story = {
           <SidebarProColumn level={0}>
             <SidebarProHeader className={cn(isMobile && "p-2")}>
               <VersionSwitcher layout={layout} versions={data.versions} defaultVersion={selectedVersion} />
-              <SidebarProHeaderSearch isShowSearchText={layout === "compact"} placeholder="Search here" />
+              <SidebarProHeaderSearch inputClassName="bg-[var(--custom-background-input-30)] border-border " isShowSearchText={layout === "compact"} placeholder="Search here" />
             </SidebarProHeader>
             <SidebarProContent >
               <SidebarProGroup className="px-2 py-0 ">
                 <SidebarProGroupLabel >Platform</SidebarProGroupLabel>
-                <SidebarProMenu className="gap-2">
+                <SidebarProMenu className="gap-1">
                   {/* Playground */}
                   <SidebarProMenuItem
                     id="playground"
                     label="Playground"
-                    icon={<CodeIcon strokeWidth={2} className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                    icon={<CodeIcon strokeWidth={2} className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                     path={["playground"]}
                     isShowLabel={layout === "compact"}
                     labelClassname="text-md text-sidebar-foreground"
@@ -2670,7 +2679,7 @@ export const CompactWithLabelsAndClick: Story = {
                   <SidebarProMenuItem
                     id="documents"
                     label="Documents"
-                    icon={<FileText className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                    icon={<FileText className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                     path={["documents"]}
                     isShowLabel={layout === "compact"}
                     isHeading
@@ -2678,21 +2687,21 @@ export const CompactWithLabelsAndClick: Story = {
                     <SidebarProMenuItem
                       id="projects"
                       label="Projects"
-                      icon={<FolderOpen className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                      icon={<FolderOpen className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                       path={["documents", "projects"]}
 
                     >
                       <SidebarProMenuItem
                         id="project-1"
                         label="Project Alpha"
-                        icon={<File className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                        icon={<File className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                         path={["documents", "projects", "project-1"]}
                       // isHeading
                       />
                       <SidebarProMenuItem
                         id="project-2"
                         label="Project Beta"
-                        icon={<File className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                        icon={<File className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                         path={["documents", "projects", "project-2"]}
                       // isHeading
                       />
@@ -2701,26 +2710,26 @@ export const CompactWithLabelsAndClick: Story = {
                     <SidebarProMenuItem
                       id="templates"
                       label="Templates"
-                      icon={<File className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                      icon={<File className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                       path={["documents", "templates"]}
                       nestedMode="collapsible"
                     >
                       <SidebarProMenuItem
                         id="template-1"
                         label="Report Template"
-                        icon={<File className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                        icon={<File className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                         path={["documents", "templates", "template-1"]}
                       />
                       <SidebarProMenuItem
                         id="template-2"
                         label="Invoice Template"
-                        icon={<File className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                        icon={<File className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                         path={["documents", "templates", "template-2"]}
                       />
                       <SidebarProMenuItem
                         id="template-3"
                         label="Proposal Template"
-                        icon={<File className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                        icon={<File className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                         path={["documents", "templates", "template-3"]}
                       />
                     </SidebarProMenuItem>
@@ -2728,7 +2737,7 @@ export const CompactWithLabelsAndClick: Story = {
                     <SidebarProMenuItem
                       id="archive"
                       label="Archive"
-                      icon={<Database className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                      icon={<Database className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                       path={["documents", "archive"]}
                     />
                   </SidebarProMenuItem>
@@ -2737,7 +2746,7 @@ export const CompactWithLabelsAndClick: Story = {
                   <SidebarProMenuItem
                     id="users"
                     label="Users"
-                    icon={<Users className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                    icon={<Users className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                     path={["users"]}
                     nestedMode="collapsible"
                     isShowLabel={layout === "compact"}
@@ -2745,20 +2754,20 @@ export const CompactWithLabelsAndClick: Story = {
                     <SidebarProMenuItem
                       id="all-users"
                       label="All Users"
-                      icon={<Users className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                      icon={<Users className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                       path={["users", "all-users"]}
                     />
                     <SidebarProMenuItem
                       id="roles"
                       label="Roles"
-                      icon={<Cog className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                      icon={<Cog className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                       path={["users", "roles"]}
                       nestedMode="collapsible"
                     >
                       <SidebarProMenuItem
                         id="admin-perms"
                         label="Admin"
-                        icon={<Cog className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                        icon={<Cog className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                         path={["users", "roles", "admin-perms"]}
                       />
                     </SidebarProMenuItem>
@@ -2768,7 +2777,7 @@ export const CompactWithLabelsAndClick: Story = {
                   <SidebarProMenuItem
                     id="analytics"
                     label="Analytics"
-                    icon={<BarChart className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                    icon={<BarChart className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                     path={["analytics"]}
                     isShowLabel={layout === "compact"}
                   />
@@ -2777,7 +2786,7 @@ export const CompactWithLabelsAndClick: Story = {
                   <SidebarProMenuItem
                     id="settings"
                     label="Settings"
-                    icon={<Settings className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                    icon={<Settings className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                     path={["settings"]}
                     nestedMode="collapsible"
                     isShowLabel={layout === "compact"}
@@ -2785,33 +2794,33 @@ export const CompactWithLabelsAndClick: Story = {
                     <SidebarProMenuItem
                       id="general"
                       label="General"
-                      icon={<Cog className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                      icon={<Cog className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                       path={["settings", "general"]}
                     />
                     <SidebarProMenuItem
                       id="security"
                       label="Security"
-                      icon={<Cog className={cn("w-4 h-4 text-card-foreground", layout === "compact" && "h-5 w-5")} />}
+                      icon={<Cog className={cn("w-4 h-4 text-card-foreground", !isMobile && layout === "compact" && "h-5 w-5",isMobile && layout==="compact" && "h-4 w-4")} />}
                       path={["settings", "security"]}
                     />
                   </SidebarProMenuItem>
                 </SidebarProMenu>
               </SidebarProGroup>
             </SidebarProContent>
-            <SidebarProFooter className="border-0">
-              <NavBottom07 className="p-0" layout={layout} isShowLabel={layout === "compact"} />
+            <SidebarProFooter className={cn("border-0 pb-0.5", layout==='compact'&& "pb-2.5")}>
+              <NavBottom07 isMobile={isMobile} className="p-0" layout={layout} isShowLabel={layout === "compact"} />
               <NavUser07
                 layout={layout}
                 size={layout === "compact" ? "sm" : "lg"}
                 user={dataSidebar07.user}
-                avatarClassname={layout === "compact" ? "h-6 w-6 rounded-lg" : "h-8 w-8 rounded-lg"}
+                avatarClassname={layout === "compact" ? "h-8 w-8 rounded-lg" : "h-8 w-8 rounded-lg"}
               />
             </SidebarProFooter>
           </SidebarProColumn>
 
         </SidebarPro>
 
-        <main className="flex-1 p-7 bg-background overflow-auto">
+        <main className="flex-1 px-6 py-5 bg-background overflow-auto">
           {/* <SidebarTrigger onClick={(e) => {
             setLayout(layout === "compact" ? "expanded" : "compact")
           }} /> */}
@@ -2861,17 +2870,17 @@ export const CompactWithHoverMode: Story = {
           logoIcon={<Home className="w-5 h-5 text-primary" />}
           logoTitle="Company"
           logoSubtitle="Enterprise"
-          compactSidebarWidth={48}
+          compactSidebarWidth={52}
         >
           <SidebarProColumn level={0}>
             <SidebarProHeader className="pb-0 gap-0">
               <VersionSwitcher1 layout={layout} versions={data.versions} defaultVersion={selectedVersion} />
-              <SidebarProHeaderSearch className="" placeholder="Search here" />
+              <SidebarProHeaderSearch inputClassName="bg-[var(--custom-background-input-30)] border-border " placeholder="Search here" />
             </SidebarProHeader>
             <SidebarProContent className="border-t-0 mt-3">
               <SidebarProGroup className="px-2 py-0">
                 <SidebarProGroupLabel >Platform</SidebarProGroupLabel>
-                <SidebarProMenu className="gap-2">
+                <SidebarProMenu className="gap-1">
                   {/* Home */}
                   <SidebarProMenuItem
                     id="home"
@@ -3014,14 +3023,14 @@ export const CompactWithHoverMode: Story = {
               </SidebarProGroup>
             </SidebarProContent>
             <NavBottom07 />
-            <SidebarProFooter className="border-0">
-              <NavUser07 avatarClassname="h-4 w-4 rounded-lg" size="sm" user={dataSidebar07.user} />
+            <SidebarProFooter className={cn("border-0 pb-0.5", layout==='compact'&& "pb-2.5")}>
+              <NavUser07 avatarClassname="h-8 w-8 rounded-lg" size="sm" user={dataSidebar07.user} />
             </SidebarProFooter>
           </SidebarProColumn>
 
         </SidebarPro>
 
-        <main className="flex-1 p-7 bg-background overflow-auto">
+        <main className="flex-1 px-6 py-5 bg-background overflow-auto">
           {/* <SidebarTrigger onClick={(e) => {
             setLayout(layout === "compact" ? "expanded" : "compact")
           }} /> */}

@@ -180,6 +180,7 @@ export const Playground: Story = {
             <div className="flex items-center justify-center p-8 border rounded-lg bg-muted/20">
                 <AvatarPro
                     src={args.src || 'https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png'}
+                    alt="Jane Doe"
                     fallback={args.fallback}
                     label={args.label || 'Jane Doe'}
                     description={args.description || 'Product Manager'}
@@ -243,6 +244,7 @@ export const Default: Story = {
     args: {
         src: 'https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png',
         label: 'John Doe',
+        alt: "John Doe",
         description: 'Software Engineer',
         size: 'md',
         shape: 'circle',
@@ -392,6 +394,7 @@ export const FallbackOnlyAvatar: Story = {
     render: () => (
         <AvatarPro
             fallback="HR"
+            alt=""
         />
     ),
     parameters: {
@@ -419,6 +422,7 @@ export const AvatarIcon: Story = {
                     <HomeIcon className="size-4"/>
                 </div>
             }
+            alt=""
         />
     ),
     parameters: {
@@ -437,6 +441,7 @@ export const StatusDots: Story = {
         <div className="flex gap-6">
             <AvatarPro
                 src={'https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-1.png'}
+                alt="User avatar"
             >
                 <span
                     className="border-background  absolute -right-0.5 -bottom-0.5 size-3 rounded-full border-2 bg-green-500"/>
@@ -444,6 +449,7 @@ export const StatusDots: Story = {
 
             <AvatarPro
                 src={'https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-2.png'}
+                alt="User avatar"
             >
                 <span
                     className="border-background  absolute -right-0.5 -bottom-0.5 size-3 rounded-full border-2 bg-amber-500"/>
@@ -451,6 +457,7 @@ export const StatusDots: Story = {
 
             <AvatarPro
                 src={'https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-3.png'}
+                alt="User avatar"
             >
                 <span
                     className="border-background  absolute -right-0.5 -bottom-0.5 size-3 rounded-full border-2 bg-destructive"/>
@@ -471,6 +478,7 @@ export const StatusRingWithCheck: Story = {
     render: () => (
         <AvatarPro
             src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png"
+            alt="Hallie Richards"
             fallback="HR"
             className="ring-offset-background ring-2 ring-green-600 ring-offset-2 dark:ring-green-400"
         >
@@ -1178,22 +1186,22 @@ export const SizeVariants: Story = {
                 <h3 className="font-bold text-xl mb-2">All Sizes - Right Position</h3>
                 <p className="text-sm text-muted-foreground mb-6">View all size variants stacked vertically with full context</p>
                 <div className="border rounded-lg p-6 bg-muted/30 space-y-4">
-                    <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png" fallback="XS"
+                    <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png" alt="User avatar" fallback="XS"
                                label="Extra Small"
                                description="Compact - 6 units (size-6)" size="xs" position="right"/>
-                    <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png" fallback="SM"
+                    <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png" alt="User avatar" fallback="SM"
                                label="Small" description="Minimal - 8 units (size-8)"
                                size="sm" position="right"/>
-                    <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png" fallback="MD"
+                    <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png" alt="User avatar" fallback="MD"
                                label="Medium" description="Default - 10 units (size-10)"
                                size="md" position="right"/>
-                    <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png" fallback="LG"
+                    <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png" alt="User avatar" fallback="LG"
                                label="Large" description="Prominent - 12 units (size-12)"
                                size="lg" position="right"/>
-                    <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png" fallback="XL"
+                    <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png" alt="User avatar" fallback="XL"
                                label="Extra Large"
                                description="Featured - 16 units (size-16)" size="xl" position="right"/>
-                    <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png" fallback="2X"
+                    <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png" alt="User avatar" fallback="2X"
                                label="2X Large" description="Hero - 20 units (size-20)"
                                size="2xl" position="right"/>
                 </div>
@@ -1207,27 +1215,27 @@ export const SizeVariants: Story = {
                     <div className="flex items-end gap-6">
                         <div className="flex flex-col items-center">
                             <p className="text-xs font-semibold text-muted-foreground mb-2 uppercase tracking-wide">xs</p>
-                            <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png" fallback="XS" size="xs" />
+                            <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png" alt="User avatar" fallback="XS" size="xs" />
                         </div>
                         <div className="flex flex-col items-center">
                             <p className="text-xs font-semibold text-muted-foreground mb-2 uppercase tracking-wide">sm</p>
-                            <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png" fallback="SM" size="sm" />
+                            <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png" alt="User avatar" fallback="SM" size="sm" />
                         </div>
                         <div className="flex flex-col items-center">
                             <p className="text-xs font-semibold text-muted-foreground mb-2 uppercase tracking-wide">md</p>
-                            <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png" fallback="MD" size="md" />
+                            <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png" alt="User avatar" fallback="MD" size="md" />
                         </div>
                         <div className="flex flex-col items-center">
                             <p className="text-xs font-semibold text-muted-foreground mb-2 uppercase tracking-wide">lg</p>
-                            <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png" fallback="LG" size="lg" />
+                            <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png" alt="User avatar" fallback="LG" size="lg" />
                         </div>
                         <div className="flex flex-col items-center">
                             <p className="text-xs font-semibold text-muted-foreground mb-2 uppercase tracking-wide">xl</p>
-                            <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png" fallback="XL" size="xl" />
+                            <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png" alt="User avatar" fallback="XL" size="xl" />
                         </div>
                         <div className="flex flex-col items-center">
                             <p className="text-xs font-semibold text-muted-foreground mb-2 uppercase tracking-wide">2xl</p>
-                            <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png" fallback="2X" size="2xl" />
+                            <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png" alt="User avatar" fallback="2X" size="2xl" />
                         </div>
                     </div>
                 </div>
@@ -1244,22 +1252,22 @@ export const SizeVariants: Story = {
                         <div className="flex gap-8 justify-around p-6 border rounded-lg bg-muted/30">
                             <div className="flex flex-col items-center gap-2">
                                 <p className="text-xs text-muted-foreground">Small</p>
-                                <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-3.png" fallback="SM"
+                                <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-3.png" alt="User avatar" fallback="SM"
                                            label="Small" description="Compact" size="sm" position="top" />
                             </div>
                             <div className="flex flex-col items-center gap-2">
                                 <p className="text-xs text-muted-foreground">Medium</p>
-                                <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-3.png" fallback="MD"
+                                <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-3.png" alt="User avatar" fallback="MD"
                                            label="Medium" description="Default" size="md" position="top" />
                             </div>
                             <div className="flex flex-col items-center gap-2">
                                 <p className="text-xs text-muted-foreground">Large</p>
-                                <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-3.png" fallback="LG"
+                                <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-3.png" alt="User avatar" fallback="LG"
                                            label="Large" description="Prominent" size="lg" position="top" />
                             </div>
                             <div className="flex flex-col items-center gap-2">
                                 <p className="text-xs text-muted-foreground">X-Large</p>
-                                <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-3.png" fallback="XL"
+                                <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-3.png" alt="User avatar" fallback="XL"
                                            label="X-Large" description="Featured" size="xl" position="top" />
                             </div>
                         </div>
@@ -1271,22 +1279,22 @@ export const SizeVariants: Story = {
                         <div className="flex gap-8 justify-around p-6 border rounded-lg bg-muted/30">
                             <div className="flex flex-col items-center gap-2">
                                 <p className="text-xs text-muted-foreground">Small</p>
-                                <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-1.png" fallback="SM"
+                                <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-1.png" alt="User avatar" fallback="SM"
                                            label="Small" description="Compact" size="sm" position="bottom" />
                             </div>
                             <div className="flex flex-col items-center gap-2">
                                 <p className="text-xs text-muted-foreground">Medium</p>
-                                <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-1.png" fallback="MD"
+                                <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-1.png" alt="User avatar" fallback="MD"
                                            label="Medium" description="Default" size="md" position="bottom" />
                             </div>
                             <div className="flex flex-col items-center gap-2">
                                 <p className="text-xs text-muted-foreground">Large</p>
-                                <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-1.png" fallback="LG"
+                                <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-1.png" alt="User avatar" fallback="LG"
                                            label="Large" description="Prominent" size="lg" position="bottom" />
                             </div>
                             <div className="flex flex-col items-center gap-2">
                                 <p className="text-xs text-muted-foreground">X-Large</p>
-                                <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-1.png" fallback="XL"
+                                <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-1.png" alt="User avatar" fallback="XL"
                                            label="X-Large" description="Featured" size="xl" position="bottom" />
                             </div>
                         </div>
@@ -1317,7 +1325,7 @@ export const SizeVariants: Story = {
                                 </li>
                             </ul>
                         </div>
-                        <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png" fallback="XS" size="xs" />
+                        <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png" alt="User avatar" fallback="XS" size="xs" />
                     </div>
 
                     {/* Small */}
@@ -1339,7 +1347,7 @@ export const SizeVariants: Story = {
                                 </li>
                             </ul>
                         </div>
-                        <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png" fallback="SM" size="sm" />
+                        <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png" alt="User avatar" fallback="SM" size="sm" />
                     </div>
 
                     {/* Medium */}
@@ -1361,7 +1369,7 @@ export const SizeVariants: Story = {
                                 </li>
                             </ul>
                         </div>
-                        <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png" fallback="MD" size="md" />
+                        <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png" alt="User avatar" fallback="MD" size="md" />
                     </div>
 
                     {/* Large */}
@@ -1383,7 +1391,7 @@ export const SizeVariants: Story = {
                                 </li>
                             </ul>
                         </div>
-                        <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png" fallback="LG" size="lg" />
+                        <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png" alt="User avatar" fallback="LG" size="lg" />
                     </div>
 
                     {/* Extra Large */}
@@ -1405,7 +1413,7 @@ export const SizeVariants: Story = {
                                 </li>
                             </ul>
                         </div>
-                        <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png" fallback="XL" size="xl" />
+                        <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png" alt="User avatar" fallback="XL" size="xl" />
                     </div>
 
                     {/* 2X Large */}
@@ -1427,7 +1435,7 @@ export const SizeVariants: Story = {
                                 </li>
                             </ul>
                         </div>
-                        <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png" fallback="2X" size="2xl" />
+                        <AvatarPro src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png" alt="User avatar" fallback="2X" size="2xl" />
                     </div>
                 </div>
             </div>
@@ -1534,6 +1542,7 @@ export const VariantStyles: Story = {
                         </div>
                         <AvatarPro
                             src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-5.png"
+                            alt="User avatar"
                             fallback="CIR"
                             label="Circle Style"
                             description="Fully rounded"
@@ -1551,6 +1560,7 @@ export const VariantStyles: Story = {
                         </div>
                         <AvatarPro
                             src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-3.png"
+                            alt="User avatar"
                             fallback="RND"
                             label="Rounded Style"
                             description="Medium radius"
@@ -1568,6 +1578,7 @@ export const VariantStyles: Story = {
                         </div>
                         <AvatarPro
                             src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-1.png"
+                            alt="User avatar"
                             fallback="SQR"
                             label="Square Style"
                             description="Sharp corners"

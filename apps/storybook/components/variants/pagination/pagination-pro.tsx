@@ -527,7 +527,7 @@ export const PaginationProWithInput = React.forwardRef<
             <PaginationPrevious 
               onClick={handlePrevious}
               className={cn(
-                'cursor-pointer [&>svg]:text-card-foreground! !gap-2',
+                'cursor-pointer [&>svg]:!text-card-foreground !gap-2',
                 currentPage <= 1 ? 'opacity-50 cursor-not-allowed' : ''
               )}
             >
@@ -540,6 +540,7 @@ export const PaginationProWithInput = React.forwardRef<
               onBlur={handleInputBlur}
               onKeyPress={handleInputKeyPress}
               className="w-14 text-center border rounded-[8px]"
+              aria-label="Page number"
             />
             <PaginationNext 
               onClick={handleNext}
@@ -578,6 +579,7 @@ export const PaginationProWithInput = React.forwardRef<
                 onBlur={handleInputBlur}
                 onKeyPress={handleInputKeyPress}
                 className="w-10 h-8 text-center border rounded-[8px] text-sm font-normal sm:px-2 px-0"
+                aria-label="Page number"
               />
               <PaginationNext 
                 onClick={handleNext}

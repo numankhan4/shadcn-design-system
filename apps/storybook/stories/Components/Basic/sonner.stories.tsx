@@ -157,7 +157,7 @@ export const CustomStyledVariants: Story = {
         <Button
           onClick={() =>
             toast.custom(() => (
-              <div className="w-full md:w-[495px] h-[72px] bg-background rounded-lg !border !border-opacity-50" style={{ boxShadow: "var(--shadow-default-lg)" }}>
+              <div className="w-full md:w-[495px] h-[72px] bg-card rounded-lg !border" style={{ boxShadow: "var(--shadow-default-lg)" }}>
                 <div className="flex items-center gap-2 p-3.5 h-full">
                   <ContrastIcon className="size-6 shrink-0 text-foreground" />
                   <div className="flex-1">
@@ -178,8 +178,8 @@ export const CustomStyledVariants: Story = {
         <Button
           onClick={() =>
             toast.custom(() => (
-              <div className="w-full md:w-[495px] h-[72px] bg-background rounded-lg !border !border-opacity-info-10" style={{ boxShadow: "var(--shadow-info-xs)" }}>
-                <div className="flex items-center gap-2 p-3.5 h-full bg-opacity-info-20 rounded-md">
+              <div className="w-full md:w-[495px] h-[72px] bg-background rounded-lg !border !border-opacity-info-20" style={{ boxShadow: "var(--shadow-info-xs)" }}>
+                <div className="flex items-center gap-2 p-3.5 h-full bg-opacity-info-10 rounded-md">
                   <ContrastIcon className="size-6 shrink-0 text-info-alt" />
                   <div className="flex-1">
                     <h5 className="text-sm font-medium text-info-alt">Uh oh! Something went wrong.</h5>
@@ -199,8 +199,8 @@ export const CustomStyledVariants: Story = {
         <Button
           onClick={() =>
             toast.custom(() => (
-              <div className="w-full md:w-[495px] h-[72px] bg-background rounded-lg !border !border-opacity-success-10" style={{ boxShadow: "var(--shadow-success-xs)" }}>
-                <div className="flex items-center gap-2 p-3.5 h-full bg-opacity-success-20 rounded-md">
+              <div className="w-full md:w-[495px] h-[72px] bg-background rounded-lg !border !border-opacity-success-20" style={{ boxShadow: "var(--shadow-success-xs)" }}>
+                <div className="flex items-center gap-2 p-3.5 h-full bg-opacity-success-10 rounded-md">
                   <ContrastIcon className="size-6 shrink-0 text-success-alt" />
                   <div className="flex-1">
                     <h5 className="text-sm font-medium text-success-alt">Uh oh! Something went wrong.</h5>
@@ -220,8 +220,8 @@ export const CustomStyledVariants: Story = {
         <Button
           onClick={() =>
             toast.custom(() => (
-              <div className="w-full md:w-[495px] h-[72px] bg-background rounded-lg !border !border-opacity-warning-10" style={{ boxShadow: "var(--shadow-warning-xs)" }}>
-                <div className="flex items-center gap-2 p-3.5 h-full bg-opacity-warning-20 rounded-md">
+              <div className="w-full md:w-[495px] h-[72px] bg-background rounded-lg !border !border-opacity-warning-20" style={{ boxShadow: "var(--shadow-warning-xs)" }}>
+                <div className="flex items-center gap-2 p-3.5 h-full bg-opacity-warning-10 rounded-md">
                   <ContrastIcon className="size-6 shrink-0 text-warning-alt" />
                   <div className="flex-1">
                     <h5 className="text-sm font-medium text-warning-alt">Uh oh! Something went wrong.</h5>
@@ -241,8 +241,8 @@ export const CustomStyledVariants: Story = {
         <Button
           onClick={() =>
             toast.custom(() => (
-              <div className="w-full md:w-[495px] h-[72px] bg-background rounded-lg !border !border-opacity-destructive-10" style={{ boxShadow: "var(--shadow-error-xs)" }}>
-                <div className="flex items-center gap-2 p-3.5 h-full bg-opacity-destructive-20 rounded-md">
+              <div className="w-full md:w-[495px] h-[72px] bg-background rounded-lg !border !border-opacity-destructive-20" style={{ boxShadow: "var(--shadow-error-xs)" }}>
+                <div className="flex items-center gap-2 p-3.5 h-full bg-opacity-destructive-10 rounded-md">
                   <ContrastIcon className="size-6 shrink-0 text-destructive-alt" />
                   <div className="flex-1">
                     <h5 className="text-sm font-medium text-destructive-alt">Uh oh! Something went wrong.</h5>
