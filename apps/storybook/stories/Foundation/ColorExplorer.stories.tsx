@@ -2,13 +2,11 @@ import React, { useState, useEffect, useMemo } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import themeVariables from '@c4/design-tokens/theme-variables.json';
 import primitives from '@c4/design-tokens/primitives.json';
-import {
-    Button
-} from "../../components/ui/Button";
+import { Button } from '@c4/reactui/components/ui/Button';
 import { SearchIcon, CircleCheck } from '@c4/shad-icons';
-import { Input } from '../../components/ui/input';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../../components/ui/select';
-import { Label } from '../../components/ui/label';
+import { Input } from '@c4/reactui/components/ui/Input';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@c4/reactui/components/ui/select';
+import { Label } from '@c4/reactui/components/ui/label';
 
 // -----------------------------------------------------------------------------
 // Color Conversion Utilities
