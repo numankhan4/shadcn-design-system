@@ -11,7 +11,6 @@
     "preview": "npx serve storybook-static",
     "verify": "node scripts/verify-setup.js",
     "sync-tokens": "node scripts/sync-tokens-to-storybook.js",
-    "watch-tokens": "node scripts/watch-tokens-to-storybook.js",
     "generate:component-stats": "node scripts/generate-component-stats.js",
     "test:visual": "test-storybook",
     "test:visual:update": "test-storybook --updateSnapshot",
