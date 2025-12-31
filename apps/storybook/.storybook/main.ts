@@ -133,6 +133,7 @@ const config: StorybookConfig = {
 
     config.server = {
       ...config.server,
+      host: true,
       allowedHosts,
     };
 
