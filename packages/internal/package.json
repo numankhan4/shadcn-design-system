@@ -38,7 +38,7 @@
     "dist"
   ],
   "scripts": {
-    "build": "tsc && npx postcss ./src/index.css -o ./dist/index.css --env production",
+    "build": "tsc && npx postcss ./src/index.css -o ./dist/index.css --env production && node -e \"require('fs').copyFileSync('./src/customizer/shepherd.css', './dist/customizer/shepherd.css')\"",
     "dev": "tsc --watch",
     "typecheck": "tsc --noEmit"
   },
