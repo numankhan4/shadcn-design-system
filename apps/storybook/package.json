@@ -4,7 +4,7 @@
   "private": true,
   "description": "Component documentation and visual testing for C4 design system",
   "scripts": {
-    "storybook": "pnpm run sync-tokens && pnpm run generate:component-stats && storybook dev -p 6006 --host 0.0.0.0",
+    "storybook": "pnpm run sync-tokens && pnpm run generate:component-stats && storybook dev -p 6006",
     "storybook:build": "pnpm run sync-tokens && pnpm run generate:component-stats && storybook build",
     "dev": "pnpm storybook",
     "build": "pnpm storybook:build",
