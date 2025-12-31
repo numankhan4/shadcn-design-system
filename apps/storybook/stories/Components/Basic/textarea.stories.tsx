@@ -133,7 +133,7 @@ export const AutoResize: Story = {
 /** Proper form labeling for accessibility. */
 export const WithLabel: Story = {
   render: (args) => (
-    <div className="grid w-full gap-1.5">
+    <div className="grid w-full gap-2.5">
       <Label htmlFor="message">Your message</Label>
       <Textarea 
         {...args}

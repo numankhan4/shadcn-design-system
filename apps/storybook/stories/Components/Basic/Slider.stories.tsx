@@ -685,11 +685,11 @@ export const TemperatureControl: Story = {
     const [temp, setTemp] = React.useState([72]);
 
     const getTempColor = (temperature: number) => {
-      if (temperature < 65) return 'text-blue-500';
-      if (temperature < 72) return 'text-cyan-500';
-      if (temperature < 78) return 'text-green-500';
-      if (temperature < 85) return 'text-orange-500';
-      return 'text-red-500';
+      if (temperature < 65) return 'text-blue-600';
+      if (temperature < 72) return 'text-cyan-600';
+      if (temperature < 78) return 'text-green-600';
+      if (temperature < 85) return 'text-orange-600';
+      return 'text-red-600';
     };
 
     const getTempLabel = (temperature: number) => {
@@ -721,6 +721,7 @@ export const TemperatureControl: Story = {
             min={60}
             max={90}
             step={1}
+            aria-label="Temperature"
           />
           <div className="flex justify-between text-xs text-muted-foreground">
             <span>60°F</span>

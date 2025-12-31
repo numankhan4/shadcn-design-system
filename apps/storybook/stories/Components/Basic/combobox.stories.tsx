@@ -451,7 +451,7 @@ const AllSizesCombobox = () => {
                                         {value ? frameworks.find((item) => item.value === value)?.label : 'Select framework...'}
                                         <ChevronsUpDownIcon className={cn(
                                             'ml-2 shrink-0 opacity-50',
-                                            size === 'xs' ? 'size-3' : size === 'sm' ? 'size-3.5' : 'size-4'
+                                            'size-4'
                                         )}/>
                                     </Button>
                                 </PopoverTrigger>
@@ -478,7 +478,7 @@ const AllSizesCombobox = () => {
                                                         <CheckIcon
                                                             className={cn(
                                                                 'ml-auto',
-                                                                size === 'xs' ? 'size-3' : size === 'sm' ? 'size-3.5' : 'size-4',
+                                                                'size-4',
                                                                 value === item.value ? 'opacity-100' : 'opacity-0'
                                                             )}
                                                         />

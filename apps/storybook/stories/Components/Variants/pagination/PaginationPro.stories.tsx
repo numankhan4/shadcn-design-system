@@ -141,7 +141,7 @@ function MyComponent() {
 // With Page Input - user can type page number
 export const PageInput: Story = {
   render: function WithPageInputStory() {
-    const [currentPage, setCurrentPage] = useState(1);
+    const [currentPage, setCurrentPage] = useState(2);
     const [pageSize, setPageSize] = useState(10);
     const totalItems = 100;
     const totalPages = Math.ceil(totalItems / pageSize);

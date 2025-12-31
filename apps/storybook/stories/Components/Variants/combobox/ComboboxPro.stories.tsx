@@ -80,36 +80,6 @@ const teamWithAvatars: ComboboxProOption[] = [
     label: 'Diana Prince',
     avatar: 'https://i.pravatar.cc/150?img=47'
   },
-  { 
-    value: 'john', 
-    label: 'John Doe',
-    avatar: 'https://i.pravatar.cc/150?img=12'
-  },
-  { 
-    value: 'jane', 
-    label: 'Jane Smith',
-    avatar: 'https://i.pravatar.cc/150?img=5'
-  },
-  { 
-    value: 'bob', 
-    label: 'Bob Johnson',
-    avatar: 'https://i.pravatar.cc/150?img=33'
-  },
-  { 
-    value: 'alice', 
-    label: 'Alice Williams',
-    avatar: 'https://i.pravatar.cc/150?img=9'
-  },
-  { 
-    value: 'charlie', 
-    label: 'Charlie Brown',
-    avatar: 'https://i.pravatar.cc/150?img=68'
-  },
-  { 
-    value: 'babar', 
-    label: 'Babar Ali',
-    avatar: 'https://i.pravatar.cc/150?img=47'
-  },
 ];
 
 const technologies: ComboboxProGroup[] = [
@@ -150,7 +120,7 @@ const styledOptions: ComboboxProOption[] = [
     value: 'success', 
     label: 'Success State', 
     icon: Phone,
-    style: { badgeColor: '#10b981', iconColor: '#fff' }
+    style: { badgeColor: 'var(--success-alt)', iconColor: '#fff' }
   },
   { 
     value: 'warning', 
@@ -198,7 +168,7 @@ export const Sizes: Story = {
           
           return (
             <div key={size} className="space-y-2">
-              <label className="text-sm font-medium uppercase">{size}</label>
+              <label className={`${size === 'xs' ? 'text-xs' : 'text-sm'} font-medium uppercase`}>{size}</label>
               <ComboboxPro
                 options={frameworks}
                 onValueChange={setValue}

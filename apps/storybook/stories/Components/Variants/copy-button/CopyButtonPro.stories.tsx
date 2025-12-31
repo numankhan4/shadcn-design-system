@@ -146,17 +146,17 @@ export const AllVariants: Story = {
         <div className="flex flex-wrap gap-4">
           <CopyButtonPro
             textToCopy="Blue theme"
-            textColor="text-blue-500"
+            textColor="text-primary-alt"
             variant="outline"
           />
           <CopyButtonPro
             textToCopy="Green theme"
-            textColor="text-green-500"
+            textColor="text-success-alt"
             variant="outline"
           />
           <CopyButtonPro
             textToCopy="Purple theme"
-            textColor="text-purple-500"
+            textColor="text-destructive-alt"
             variant="outline"
           />
         </div>
