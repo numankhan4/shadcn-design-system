@@ -1,10 +1,6 @@
 import * as React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { Slider } from "@c4/reactui/components/ui/slider";
-import { Label } from "@c4/reactui/components/ui/label";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@c4/reactui/components/ui/card";
-import { Badge } from "@c4/reactui/components/ui/badge";
-import { Button } from "@c4/reactui/components/ui/Button";
+import { Slider, Card, CardContent, CardDescription, CardHeader, CardTitle, Label, Button, Badge } from "@c4/reactui";
 
 interface SliderPlaygroundProps {
   disabled: boolean;
