@@ -64,7 +64,7 @@ export const ColorSwatch = ({ label, value, onChange }: ColorSwatchProps) => {
       </div>
       <div className='flex items-center gap-2'>
         <div
-          className='relative flex size-9.5 cursor-pointer items-center justify-center overflow-hidden rounded border'
+          className='relative flex w-9 h-9 cursor-pointer items-center justify-center overflow-hidden rounded border'
           style={{ backgroundColor: localValue }}
         >
           <DebouncedInput
