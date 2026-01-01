@@ -18,7 +18,7 @@ import { Meta } from '@storybook/blocks';
   <div className="bg-card border border-border rounded-lg p-6">
     <h3 className="font-semibold text-foreground mb-3">Prerequisites:</h3>
     <ul className="space-y-2 text-foreground">
-      <li className="flex items-center gap-2"><span className="text-primary">•</span> Node.js 18+ and npm 9+</li>
+      <li className="flex items-center gap-2"><span className="text-primary">•</span> Node.js 18+ and pnpm 8+</li>
       <li className="flex items-center gap-2"><span className="text-primary">•</span> Git knowledge and GitHub access</li>
       <li className="flex items-center gap-2"><span className="text-primary">•</span> Basic TypeScript and React experience</li>
       <li className="flex items-center gap-2"><span className="text-primary">•</span> Familiarity with Tailwind CSS</li>
@@ -31,22 +31,27 @@ import { Meta } from '@storybook/blocks';
   <h2 className="text-xl font-semibold text-foreground flex items-center gap-2"><span>🏗️</span> Repository Structure</h2>
   <pre className="bg-muted rounded-lg p-4 text-sm font-mono overflow-auto text-foreground border border-border">
 {`i2c-dsm-monorepo/
+├── apps/
+│   ├── demo/                   # 🚀 Next.js demo application
+│   └── storybook/              # 📚 Storybook documentation site
+│
 ├── packages/
 │   ├── design-tokens/          # 🎨 Design token definitions
-│   │   ├── src/tokens/         # Token source files (JSON/YAML)
-│   │   ├── build/              # Generated token outputs  
-│   │   └── dist/               # Published token package
+│   │   ├── src/                # Token source files
+│   │   └── dist/               # Generated CSS, JS, and Tailwind outputs
 │   │
-│   └── reactui/                # 🧩 React component library
-│       ├── src/
-│       │   ├── components/     # Component source code
-│       │   ├── stories/        # Storybook documentation
-│       │   └── tokens-generated/ # Auto-generated from design-tokens
-│       └── dist/               # Built component library
+│   ├── reactui/                # 🧩 React component library
+│   │   ├── src/components/     # Component source code
+│   │   └── dist/               # Built component library
+│   │
+│   ├── icons/                  # 🎯 Icon library (@c4/icons)
+│   ├── shad-icons/             # 🎯 Shadcn-style icons (@c4/shad-icons)
+│   ├── component-variants/     # 📦 Component variant definitions
+│   └── cli/                    # 🔧 CLI tools
 │
 ├── .github/                    # GitHub workflows and templates
 ├── docs/                       # Additional documentation
-└── tools/                      # Build scripts and utilities`}
+└── scripts/                    # Build and deployment scripts`}
   </pre>
 </section>
 
@@ -61,8 +66,8 @@ import { Meta } from '@storybook/blocks';
 git clone <repository-url>
 cd i2c-dsm-monorepo
 
-# Install dependencies (uses workspaces)
-npm install`}
+# Install dependencies (uses pnpm workspaces)
+pnpm install`}
     </pre>
   </div>
 
@@ -70,22 +75,24 @@ npm install`}
     <h3 className="font-semibold text-foreground">2. Build Design Tokens</h3>
     <pre className="bg-muted rounded-lg p-4 text-sm font-mono overflow-auto text-foreground border border-border">
 {`# Build tokens first (required for components)
-cd packages/design-tokens
-npm run build
+pnpm --filter @c4/design-tokens build
 
-# This generates CSS, TypeScript, and Tailwind config`}
+# Or build all packages at once
+pnpm build`}
     </pre>
   </div>
 
   <div className="bg-card border border-border rounded-lg p-6 space-y-4">
     <h3 className="font-semibold text-foreground">3. Start Development Environment</h3>
     <pre className="bg-muted rounded-lg p-4 text-sm font-mono overflow-auto text-foreground border border-border">
-{`# Start Storybook for component development
-cd packages/reactui
-npm run storybook
+{`# Start Storybook for component development (from root)
+pnpm dev:storybook
+
+# Or run everything in watch mode
+pnpm dev:watch
 
 # Or build the component library
-npm run build`}
+pnpm --filter @c4/reactui build`}
     </pre>
   </div>
 </section>
@@ -123,13 +130,14 @@ npm run build`}
   <div className="bg-card border border-border rounded-lg p-6 space-y-4">
     <h3 className="font-semibold text-foreground">File Watching & Hot Reload</h3>
     <pre className="bg-muted rounded-lg p-4 text-sm font-mono overflow-auto text-foreground border border-border">
-{`# Watch token changes and auto-rebuild
-cd packages/design-tokens
-npm run build:watch
+{`# Watch all packages concurrently (recommended)
+pnpm dev:watch
 
-# In another terminal, run Storybook
-cd packages/reactui  
-npm run storybook`}
+# Or watch design tokens only
+pnpm --filter @c4/design-tokens watch:enhanced
+
+# Run Storybook separately
+pnpm dev:storybook`}
     </pre>
     <p className="text-sm text-muted-foreground">Changes to design tokens will automatically:</p>
     <ul className="text-sm text-foreground space-y-1 ml-4">
@@ -150,10 +158,10 @@ npm run storybook`}
       <h3 className="font-semibold text-foreground">Adding Dependencies</h3>
       <pre className="bg-muted rounded-lg p-4 text-xs font-mono overflow-auto text-foreground border border-border">
 {`# Add to specific package
-npm install --workspace=@c4/reactui <pkg>
+pnpm --filter @c4/reactui add <pkg>
 
 # Add dev dependency to root
-npm install --save-dev <pkg>`}
+pnpm add -D <pkg> -w`}
       </pre>
     </div>
 
@@ -161,13 +169,13 @@ npm install --save-dev <pkg>`}
       <h3 className="font-semibold text-foreground">Version Management</h3>
       <pre className="bg-muted rounded-lg p-4 text-xs font-mono overflow-auto text-foreground border border-border">
 {`# Create a changeset
-npx changeset
+pnpm changeset
 
 # Version packages
-npx changeset version
+pnpm changeset:version
 
 # Publish packages
-npx changeset publish`}
+pnpm changeset:publish`}
       </pre>
     </div>
   </div>
@@ -249,13 +257,13 @@ const myComponentVariants = cva(
       <h3 className="font-semibold text-foreground">Build Validation</h3>
       <pre className="bg-muted rounded-lg p-4 text-xs font-mono overflow-auto text-foreground border border-border">
 {`# Type checking
-npm run type-check
+pnpm typecheck
 
 # Linting
-npm run lint
+pnpm lint
 
 # Build verification  
-npm run build`}
+pnpm build`}
       </pre>
     </div>
 
@@ -276,15 +284,15 @@ npm run build`}
   <h2 className="text-xl font-semibold text-foreground flex items-center gap-2"><span>📚</span> Next Steps</h2>
   
   <div className="grid gap-3 sm:grid-cols-2">
-    <a href="/?path=/docs/developer-architecture--docs" className="bg-card border border-border rounded-lg p-4 hover:border-primary transition-colors no-underline">
-      <span className="text-lg">🏗️</span>
-      <h3 className="font-semibold text-foreground mt-1">Architecture</h3>
-      <p className="text-sm text-muted-foreground">Deep dive into system design</p>
+    <a href="/?path=/docs/developer-development-checklist--docs" className="bg-card border border-border rounded-lg p-4 hover:border-primary transition-colors no-underline">
+      <span className="text-lg">✅</span>
+      <h3 className="font-semibold text-foreground mt-1">Development Checklist</h3>
+      <p className="text-sm text-muted-foreground">Step-by-step component checklist</p>
     </a>
-    <a href="/?path=/docs/developer-component-development--docs" className="bg-card border border-border rounded-lg p-4 hover:border-primary transition-colors no-underline">
-      <span className="text-lg">🧩</span>
-      <h3 className="font-semibold text-foreground mt-1">Component Development</h3>
-      <p className="text-sm text-muted-foreground">Detailed component guidelines</p>
+    <a href="/?path=/docs/developer-testing-guide--docs" className="bg-card border border-border rounded-lg p-4 hover:border-primary transition-colors no-underline">
+      <span className="text-lg">🧪</span>
+      <h3 className="font-semibold text-foreground mt-1">Testing Guide</h3>
+      <p className="text-sm text-muted-foreground">Accessibility and visual testing</p>
     </a>
     <a href="/?path=/docs/developer-theming--docs" className="bg-card border border-border rounded-lg p-4 hover:border-primary transition-colors no-underline">
       <span className="text-lg">🎨</span>

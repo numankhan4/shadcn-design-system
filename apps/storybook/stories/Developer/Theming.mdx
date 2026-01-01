@@ -73,28 +73,22 @@ npm install tailwindcss class-variance-authority clsx tailwind-merge`}
     <h3 className="font-semibold text-foreground">2. CSS Integration</h3>
     <pre className="bg-muted rounded-lg p-4 text-sm font-mono overflow-auto text-foreground border border-border">
 {`/* In your main CSS file */
-@import '@c4/design-tokens/css';
+@import '@c4/design-tokens/tokens.css';
 
-/* Or import from reactui */
-@import '@c4/reactui/dist/index.css';`}
+/* Or import from reactui (includes tokens) */
+@import '@c4/reactui/index.css';`}
     </pre>
   </div>
 
   <div className="bg-card border border-border rounded-lg p-6 space-y-4">
-    <h3 className="font-semibold text-foreground">3. Tailwind Configuration</h3>
+    <h3 className="font-semibold text-foreground">3. Tailwind CSS 4 Integration</h3>
     <pre className="bg-muted rounded-lg p-4 text-sm font-mono overflow-auto text-foreground border border-border">
-{`// tailwind.config.js
-const { getTailwindTheme } = require('@c4/design-tokens');
+{`/* app.css - Tailwind CSS v4 */
+@import 'tailwindcss';
+@import '@c4/design-tokens/tokens.css';
 
-module.exports = {
-  content: ['./src/**/*.{js,ts,jsx,tsx}'],
-  darkMode: ['class'],
-  theme: {
-    extend: {
-      ...getTailwindTheme(),
-    }
-  }
-};`}
+/* The design tokens provide CSS custom properties */
+/* that work with Tailwind's color utilities */`}
     </pre>
   </div>
 </section>
@@ -105,11 +99,8 @@ module.exports = {
   <div className="bg-card border border-border rounded-lg p-6 space-y-4">
     <pre className="bg-muted rounded-lg p-4 text-sm font-mono overflow-auto text-foreground border border-border">
 {`// App.tsx
-import '@c4/reactui/dist/index.css';
-import { ThemeProvider, initializeTheme } from '@c4/reactui';
-
-// Initialize default theme
-initializeTheme('light');
+import '@c4/reactui/index.css';
+import { ThemeProvider } from '@c4/reactui';
 
 function App() {
   return (
@@ -261,16 +252,20 @@ import { Sun, Moon } from '@c4/shad-icons'; // or your icon library
   <div className="bg-card border border-border rounded-lg p-6 space-y-4">
     <h3 className="font-semibold text-foreground">Programmatic Theme Switching</h3>
     <pre className="bg-muted rounded-lg p-4 text-sm font-mono overflow-auto text-foreground border border-border">
-{`import { applyTheme, getAvailableThemes, initializeTheme } from '@c4/design-tokens';
+{`import { useTheme, ThemeSwitcher } from '@c4/reactui';
 
-// Apply a theme
-applyTheme('dark');
-
-// Get all available themes
-const themes = getAvailableThemes(); // ['light', 'dark', 'contrast']
-
-// Initialize with specific theme
-initializeTheme('dark');`}
+function MyComponent() {
+  const { theme, setTheme } = useTheme();
+  
+  // Get current theme
+  console.log(theme); // 'light' | 'dark' | 'system'
+  
+  // Switch theme programmatically
+  setTheme('dark');
+  
+  // Or use the built-in switcher component
+  return <ThemeSwitcher />;
+}`}
     </pre>
   </div>
 
@@ -434,24 +429,23 @@ function CustomThemeSwitcher() {
   <div className="bg-warning/10 border border-warning/20 rounded-lg p-6 space-y-4">
     <h3 className="font-semibold text-foreground">"Cannot resolve @c4/design-tokens"</h3>
     <pre className="bg-muted rounded-lg p-4 text-sm font-mono overflow-auto text-foreground border border-border">
-{`# Ensure packages are built
-cd packages/design-tokens && npm run build
-cd packages/reactui && npm run build
-npm install`}
+{`# Ensure packages are built (from root)
+pnpm build
+
+# Or build individually
+pnpm --filter @c4/design-tokens build
+pnpm --filter @c4/reactui build`}
     </pre>
   </div>
 
   <div className="bg-warning/10 border border-warning/20 rounded-lg p-6 space-y-4">
     <h3 className="font-semibold text-foreground">Tailwind Classes Not Working</h3>
     <pre className="bg-muted rounded-lg p-4 text-sm font-mono overflow-auto text-foreground border border-border">
-{`// Ensure Tailwind config includes the theme
-const { getTailwindTheme } = require('@c4/design-tokens');
+{`/* Ensure CSS imports are correct */
+@import 'tailwindcss';
+@import '@c4/design-tokens/tokens.css';
 
-module.exports = {
-  theme: {
-    extend: { ...getTailwindTheme() }  // Required
-  }
-};`}
+/* Tokens provide CSS variables used by Tailwind utilities */`}
     </pre>
   </div>
 
@@ -478,13 +472,12 @@ function App() {
 
   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
     <div className="bg-card border border-border rounded-lg p-5 space-y-3">
-      <h4 className="font-semibold text-foreground">Design Tokens Functions</h4>
+      <h4 className="font-semibold text-foreground">Design Tokens Exports</h4>
       <ul className="space-y-1 text-sm text-foreground">
-        <li className="flex items-start gap-2"><span className="text-primary">•</span><code className="text-xs bg-muted px-1 rounded">applyTheme(name)</code></li>
-        <li className="flex items-start gap-2"><span className="text-primary">•</span><code className="text-xs bg-muted px-1 rounded">getAvailableThemes()</code></li>
-        <li className="flex items-start gap-2"><span className="text-primary">•</span><code className="text-xs bg-muted px-1 rounded">getCurrentTheme()</code></li>
-        <li className="flex items-start gap-2"><span className="text-primary">•</span><code className="text-xs bg-muted px-1 rounded">initializeTheme()</code></li>
-        <li className="flex items-start gap-2"><span className="text-primary">•</span><code className="text-xs bg-muted px-1 rounded">getTailwindTheme()</code></li>
+        <li className="flex items-start gap-2"><span className="text-primary">•</span><code className="text-xs bg-muted px-1 rounded">tokens.css</code> - CSS custom properties</li>
+        <li className="flex items-start gap-2"><span className="text-primary">•</span><code className="text-xs bg-muted px-1 rounded">tokens.theme.css</code> - Theme variants</li>
+        <li className="flex items-start gap-2"><span className="text-primary">•</span><code className="text-xs bg-muted px-1 rounded">theme</code> - Tailwind theme config</li>
+        <li className="flex items-start gap-2"><span className="text-primary">•</span><code className="text-xs bg-muted px-1 rounded">primitives.json</code> - Raw token data</li>
       </ul>
     </div>
     <div className="bg-card border border-border rounded-lg p-5 space-y-3">
@@ -492,6 +485,7 @@ function App() {
       <ul className="space-y-1 text-sm text-foreground">
         <li className="flex items-start gap-2"><span className="text-primary">•</span><code className="text-xs bg-muted px-1 rounded">&lt;ThemeProvider&gt;</code></li>
         <li className="flex items-start gap-2"><span className="text-primary">•</span><code className="text-xs bg-muted px-1 rounded">&lt;ThemeSwitcher&gt;</code></li>
+        <li className="flex items-start gap-2"><span className="text-primary">•</span><code className="text-xs bg-muted px-1 rounded">&lt;ThemeSelect&gt;</code></li>
         <li className="flex items-start gap-2"><span className="text-primary">•</span><code className="text-xs bg-muted px-1 rounded">&lt;ThemeToggleButton&gt;</code></li>
         <li className="flex items-start gap-2"><span className="text-primary">•</span><code className="text-xs bg-muted px-1 rounded">useTheme()</code></li>
       </ul>
@@ -531,15 +525,15 @@ function App() {
 <section className="space-y-4">
   <h2 className="text-xl font-semibold text-foreground flex items-center gap-2"><span>🚀</span> Next Steps</h2>
   <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-    <a href="/?path=/docs/developer-component-development--docs" className="block bg-card border border-border rounded-lg p-4 hover:border-primary transition-colors">
-      <span className="text-2xl">🧩</span>
-      <h4 className="font-medium text-foreground mt-2">Component Development</h4>
-      <p className="text-sm text-muted-foreground">Build theme-aware components</p>
+    <a href="/?path=/docs/developer-development-checklist--docs" className="block bg-card border border-border rounded-lg p-4 hover:border-primary transition-colors">
+      <span className="text-2xl">✅</span>
+      <h4 className="font-medium text-foreground mt-2">Development Checklist</h4>
+      <p className="text-sm text-muted-foreground">Step-by-step component checklist</p>
     </a>
-    <a href="/?path=/docs/developer-architecture--docs" className="block bg-card border border-border rounded-lg p-4 hover:border-primary transition-colors">
-      <span className="text-2xl">🏗️</span>
-      <h4 className="font-medium text-foreground mt-2">Architecture</h4>
-      <p className="text-sm text-muted-foreground">Understand the system design</p>
+    <a href="/?path=/docs/developer-testing-guide--docs" className="block bg-card border border-border rounded-lg p-4 hover:border-primary transition-colors">
+      <span className="text-2xl">🧪</span>
+      <h4 className="font-medium text-foreground mt-2">Testing Guide</h4>
+      <p className="text-sm text-muted-foreground">Accessibility and visual testing</p>
     </a>
     <a href="/?path=/docs/developer-maintenance--docs" className="block bg-card border border-border rounded-lg p-4 hover:border-primary transition-colors">
       <span className="text-2xl">🔧</span>
