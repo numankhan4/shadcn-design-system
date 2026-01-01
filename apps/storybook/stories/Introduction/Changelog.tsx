@@ -23,37 +23,38 @@ export const ChangelogViewer = () => {
     }));
   };
 
+  // Using design system semantic tokens for theme support
   const getSectionColors = (title: string): string => {
     const colorMap: Record<string, string> = {
-      'Major Changes': 'bg-red-50 text-red-700',
-      'Minor Changes': 'bg-blue-50 text-blue-700',
-      'Patch Changes': 'bg-gray-50 text-gray-700',
-      'Features': 'bg-emerald-50 text-emerald-700',
-      'Fixed': 'bg-orange-50 text-orange-700',
-      'Changed': 'bg-purple-50 text-purple-700',
+      'Major Changes': 'bg-[var(--opacity-destructive-10)] text-destructive',
+      'Minor Changes': 'bg-[var(--opacity-info-10)] text-info',
+      'Patch Changes': 'bg-muted text-muted-foreground',
+      'Features': 'bg-[var(--opacity-success-10)] text-success',
+      'Fixed': 'bg-[var(--opacity-warning-10)] text-warning',
+      'Changed': 'bg-[var(--opacity-neutral-10)] text-primary',
     };
     for (const [key, color] of Object.entries(colorMap)) {
       if (title.includes(key)) return color;
     }
-    return 'bg-blue-50 text-blue-700';
+    return 'bg-[var(--opacity-info-10)] text-info';
   };
 
   return (
-    <div className="sb-unstyled min-h-screen bg-slate-50 py-12 px-4">
+    <div className="sb-unstyled min-h-screen bg-background py-12 px-4">
       <div className="sb-unstyled max-w-6xl mx-auto space-y-8">
         <div className="sb-unstyled space-y-4 mb-8">
-          <h1 className="sb-unstyled text-4xl font-bold text-slate-900">C4 Design System Changelog</h1>
-          <p className="sb-unstyled text-lg text-slate-600">Track all updates across packages</p>
+          <h1 className="sb-unstyled text-4xl font-bold text-foreground">C4 Design System Changelog</h1>
+          <p className="sb-unstyled text-lg text-muted-foreground">Track all updates across packages</p>
         </div>
 
         {changelogData.map((item, idx) => (
-          <div key={idx} className="sb-unstyled bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all">
-            <div className="sb-unstyled bg-linear-to-r from-blue-600 to-blue-700 px-6 py-4 flex items-center justify-between">
+          <div key={idx} className="sb-unstyled bg-card border border-border rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all">
+            <div className="sb-unstyled bg-primary px-6 py-4 flex items-center justify-between">
               <div className="sb-unstyled flex items-center gap-3">
-                <h2 className="sb-unstyled text-2xl font-bold text-white">{item.icon} {item.packageName}</h2>
-                <span className="sb-unstyled text-white text-xl font-semibold">v{item.version}</span>
+                <h2 className="sb-unstyled text-2xl font-bold text-primary-foreground">{item.icon} {item.packageName}</h2>
+                <span className="sb-unstyled text-primary-foreground text-xl font-semibold">v{item.version}</span>
               </div>
-              {idx === 0 && <Badge className="sb-unstyled bg-white text-blue-700">Latest</Badge>}
+              {idx === 0 && <Badge variant="secondary" className="sb-unstyled">Latest</Badge>}
             </div>
 
             <div className="sb-unstyled px-6 py-6 space-y-6">
@@ -66,7 +67,7 @@ export const ChangelogViewer = () => {
                   const remaining = items.length - 5;
                   const hasMore = remaining > 0;
                   return (
-                    <div key={sectionTitle} className={'sb-unstyled rounded-lg p-4 border-2 border-slate-200 ' + colorClass}>
+                    <div key={sectionTitle} className={'sb-unstyled rounded-lg p-4 border-2 border-border ' + colorClass}>
                       <h3 className="sb-unstyled text-sm font-bold mb-3">{sectionTitle}</h3>
                       <ul className="sb-unstyled space-y-2">
                         {displayItems.map((changeItem, i) => (
@@ -79,7 +80,7 @@ export const ChangelogViewer = () => {
                       {hasMore && (
                         <button
                           onClick={() => toggleSection(sectionKey)}
-                          className="sb-unstyled text-xs font-semibold text-slate-700 hover:text-slate-900 mt-3 flex items-center gap-1 cursor-pointer underline"
+                          className="sb-unstyled text-xs font-semibold text-muted-foreground hover:text-foreground mt-3 flex items-center gap-1 cursor-pointer underline"
                         >
                           {isExpanded ? (
                             <>
