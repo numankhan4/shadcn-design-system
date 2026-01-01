@@ -171,12 +171,7 @@ type Story = StoryObj;
 
 const ColumnBlock: React.FC<{ index: number }> = ({ index }) => (
     <div
-        className="flex items-center justify-center h-16 rounded text-xs font-medium"
-        style={{
-            background: 'var(--accent)',
-            color: 'var(--popover-foreground)',
-            border: '1px solid var(--primary)'
-        }}
+        className="flex items-center justify-center h-16 rounded text-xs font-medium bg-primary text-primary-foreground border border-primary"
     >
         {index + 1}
     </div>
@@ -186,28 +181,26 @@ const BreakpointExample: React.FC<{ spec: BreakpointSpec }> = ({ spec }) => {
     const colCount = typeof spec.columns === "number" ? spec.columns : 12;
 
     return (
-        <section className="space-y-3 mb-6" aria-labelledby={`grid-heading-${spec.id}`}>
-            <h3 id={`grid-heading-${spec.id}`} className="text-base font-semibold flex items-center gap-2">
+        <section className="space-y-3 mb-6 bg-card border border-border rounded-xl p-6" aria-labelledby={`grid-heading-${spec.id}`}>
+            <h3 id={`grid-heading-${spec.id}`} className="text-base font-semibold text-foreground flex items-center gap-2">
                 <span>{spec.label}</span>
-                <span className="text-xs font-normal text-gray-500">({spec.range})</span>
+                <span className="text-xs font-normal text-muted-foreground">({spec.range})</span>
             </h3>
-            <p className="text-xs text-foreground leading-relaxed">
-                Columns: <strong>{spec.columns}</strong> · Gutter: <strong>{spec.gutterPx}px</strong> · Margin: <strong>{spec.marginPx}px</strong> · Container Width: <strong>{spec.containerWidth}</strong>
+            <p className="text-xs text-muted-foreground leading-relaxed">
+                Columns: <strong className="text-foreground">{spec.columns}</strong> · Gutter: <strong className="text-foreground">{spec.gutterPx}px</strong> · Margin: <strong className="text-foreground">{spec.marginPx}px</strong> · Container Width: <strong className="text-foreground">{spec.containerWidth}</strong>
             </p>
-            <div className="text-[12px] font-mono bg-secondary border border-gray-200 rounded px-2 py-1 inline-block">
+            <div className="text-[12px] font-mono bg-muted text-foreground border border-border rounded px-2 py-1 inline-block">
                 {spec.tailwind}
             </div>
             {spec.breakpointNote && (
-                <p className="text-[12px] text-foreground italic">{spec.breakpointNote}</p>
+                <p className="text-[12px] text-muted-foreground italic">{spec.breakpointNote}</p>
             )}
 
             {/* Grid container with brand color usage */}
             <div
-                className={`relative mx-auto grid border-2 border-dashed rounded-md ${spec.tailwind}`}
+                className={`relative mx-auto grid border-2 border-dashed border-border rounded-md bg-gradient-to-r from-accent/30 via-background to-accent/30 ${spec.tailwind}`}
                 style={{
                     gridTemplateColumns: `repeat(${colCount}, minmax(0, 1fr))`,
-                    borderColor: 'var(--popover-foreground)',
-                    background: 'linear-gradient(90deg,var(--accent) 0%, var(--background) 50%, var(--accent) 100%)'
                 }}
             >
 
@@ -224,7 +217,13 @@ const BreakpointExample: React.FC<{ spec: BreakpointSpec }> = ({ spec }) => {
 export const GridExamples: Story = {
     name: "Responsive Grid Layouts",
     render: () => (
-        <div className="space-y-16 p-4">
+        <div className="sb-unstyled space-y-8 p-6 max-w-6xl mx-auto">
+            <div className="text-center space-y-4 pb-6 border-b border-border">
+                <h1 className="text-3xl font-bold text-foreground">📐 Responsive Grid System</h1>
+                <p className="text-muted-foreground">
+                    Visual examples mapping Figma grid specifications to Tailwind v4 utilities.
+                </p>
+            </div>
             {specs.map((s) => (
                 <BreakpointExample key={s.id} spec={s} />
             ))}
