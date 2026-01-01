@@ -1,28 +1,83 @@
 import { Meta } from '@storybook/blocks';
 
 <Meta title="Introduction/Usage Guide" />
-<div className="mdx-wrapper">
 
-# 🚀 Getting Started
+<div className="sb-unstyled space-y-8 max-w-4xl mx-auto p-6">
 
-Learn how to install, import, and use Component4 Design System in your project.
-
-## Prerequisites:
-Before you begin, ensure you have:
-- <b>Node.js:</b> LTS version (18.x or 20.x recommended) - Check latest LTS
-- <b>Package Manager:</b> npm 8.x+, yarn 1.22+, or pnpm 8.x+
-- <b>React:</b> Version 18.x or 19.x
-- <b>Next.js:</b> Version 13.x, 14.x, or 15.x
-- <b>Tailwind CSS:</b> 4.x
-
-## 📦 Installation
-
-<div>
-  **🎯 Goal:** Get your app running with Component4 Design System in under 2 minutes!
+{/* Hero Section */}
+<div className="text-center space-y-4 pb-8 border-b border-border">
+  <h1 className="text-4xl font-bold text-foreground">🚀 Getting Started</h1>
+  <p className="text-lg text-muted-foreground">
+    Learn how to install, import, and use Component4 Design System in your project.
+  </p>
 </div>
 
-### Configure NPM Registry
-The C4 Design System is hosted on a private npm registry. Create the <b>.npmrc</b> file in the root directory of your project:
+{/* Prerequisites Card */}
+<div className="bg-card rounded-xl border border-border p-6 shadow-sm">
+  <h2 className="text-xl font-semibold text-foreground mb-4 flex items-center gap-2">
+    <span className="text-warning">⚡</span> Prerequisites
+  </h2>
+  <p className="text-muted-foreground mb-4">Before you begin, ensure you have:</p>
+  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+    <div className="flex items-center gap-3 p-3 bg-muted/30 rounded-lg">
+      <span className="text-success font-bold">✓</span>
+      <div>
+        <span className="font-medium text-foreground">Node.js</span>
+        <span className="text-muted-foreground text-sm ml-2">LTS (18.x or 20.x)</span>
+      </div>
+    </div>
+    <div className="flex items-center gap-3 p-3 bg-muted/30 rounded-lg">
+      <span className="text-success font-bold">✓</span>
+      <div>
+        <span className="font-medium text-foreground">Package Manager</span>
+        <span className="text-muted-foreground text-sm ml-2">npm 8.x+, yarn 1.22+, or pnpm 8.x+</span>
+      </div>
+    </div>
+    <div className="flex items-center gap-3 p-3 bg-muted/30 rounded-lg">
+      <span className="text-success font-bold">✓</span>
+      <div>
+        <span className="font-medium text-foreground">React</span>
+        <span className="text-muted-foreground text-sm ml-2">Version 18.x or 19.x</span>
+      </div>
+    </div>
+    <div className="flex items-center gap-3 p-3 bg-muted/30 rounded-lg">
+      <span className="text-success font-bold">✓</span>
+      <div>
+        <span className="font-medium text-foreground">Next.js</span>
+        <span className="text-muted-foreground text-sm ml-2">Version 13.x, 14.x, or 15.x</span>
+      </div>
+    </div>
+    <div className="flex items-center gap-3 p-3 bg-muted/30 rounded-lg md:col-span-2">
+      <span className="text-success font-bold">✓</span>
+      <div>
+        <span className="font-medium text-foreground">Tailwind CSS</span>
+        <span className="text-muted-foreground text-sm ml-2">Version 4.x</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+{/* Installation Section */}
+<div className="space-y-6">
+  <div className="flex items-center gap-3">
+    <span className="flex items-center justify-center w-10 h-10 rounded-full bg-primary text-primary-foreground font-bold">📦</span>
+    <h2 className="text-2xl font-bold text-foreground">Installation</h2>
+  </div>
+  
+  <div className="bg-[var(--opacity-info-10)] border border-info/20 rounded-lg p-4">
+    <p className="text-info font-medium">🎯 Goal: Get your app running with Component4 Design System in under 2 minutes!</p>
+  </div>
+
+  {/* Step 1 */}
+  <div className="space-y-4">
+    <div className="flex items-center gap-3">
+      <span className="flex items-center justify-center w-8 h-8 rounded-full bg-primary text-primary-foreground text-sm font-bold">1</span>
+      <h3 className="text-lg font-semibold text-foreground">Configure NPM Registry</h3>
+    </div>
+    
+    <p className="text-muted-foreground ml-11">
+      The C4 Design System is hosted on a private npm registry. Create a <code className="px-2 py-1 bg-muted rounded text-sm font-mono text-foreground">.npmrc</code> file in your project root:
+    </p>
 
 ```bash
 # NPM Registry Configuration for @c4 Design System
@@ -35,82 +90,100 @@ registry=https://registry.npmjs.org/
 @c4:registry=https://artifacts-local.i2cinc.com/repository/dd-npm-private/
 
 # Authentication for private registry (use environment variable in production)
-#$env:NPM_TOKEN
-#$env:NPM_TOKEN="your-actual-npm-token"
 //artifacts-local.i2cinc.com/repository/dd-npm-private/:_authToken=${NPM_TOKEN}
 
 # Security settings
 //artifacts-local.i2cinc.com/repository/dd-npm-private/:always-auth=true
 strict-ssl=true
-
 ```
+  </div>
 
----
+  {/* Configuration Explanation */}
+  <details className="bg-card border border-border rounded-lg overflow-hidden">
+    <summary className="p-4 cursor-pointer hover:bg-muted/30 transition-colors font-medium text-foreground flex items-center gap-2">
+      <span>📖</span> Understanding the Configuration
+    </summary>
+    <div className="p-4 pt-0 space-y-4 border-t border-border">
+      <div className="space-y-2">
+        <h4 className="font-semibold text-foreground">Default Registry (Public NPM)</h4>
+        <code className="block p-3 bg-muted rounded-lg text-sm font-mono">registry=https://registry.npmjs.org/</code>
+        <p className="text-sm text-muted-foreground">Sets the default registry for all non-scoped packages like <code className="text-foreground">react</code>, <code className="text-foreground">typescript</code>, or <code className="text-foreground">next</code>.</p>
+      </div>
+      
+      <div className="space-y-2">
+        <h4 className="font-semibold text-foreground">Scoped Registry (Private - C4 Packages)</h4>
+        <code className="block p-3 bg-muted rounded-lg text-sm font-mono text-wrap break-all">@c4:registry=https://artifacts-local.i2cinc.com/repository/dd-npm-private/</code>
+        <p className="text-sm text-muted-foreground">Packages starting with <code className="text-foreground">@c4/</code> will be fetched from your private internal registry.</p>
+      </div>
+      
+      <div className="space-y-2">
+        <h4 className="font-semibold text-foreground">Authentication Token</h4>
+        <code className="block p-3 bg-muted rounded-lg text-sm font-mono text-wrap break-all">//artifacts-local.i2cinc.com/.../:_authToken=$&#123;NPM_TOKEN&#125;</code>
+        <p className="text-sm text-muted-foreground">Uses environment variable for secure token management. Keep tokens out of version control!</p>
+      </div>
+      
+      <div className="space-y-2">
+        <h4 className="font-semibold text-foreground">Security Settings</h4>
+        <ul className="text-sm text-muted-foreground space-y-1 ml-4">
+          <li><code className="text-foreground">always-auth=true</code> — Forces authentication for all registry access</li>
+          <li><code className="text-foreground">strict-ssl=true</code> — Enforces SSL certificate verification</li>
+        </ul>
+      </div>
+    </div>
+  </details>
 
-## 1. Understanding the Configuration
-
-### Default Registry (Public NPM)
-
-```properties
-registry=https://registry.npmjs.org/
-```
-
-This sets the default registry for all non-scoped packages. When you install packages like `react`, `typescript`, or `next`, npm will fetch them from the public npm registry.
-
-### Scoped Registry (Private - C4 Packages)
-
-```properties
-@c4:registry=https://artifacts-local.i2cinc.com/repository/dd-npm-private/
-```
-
-This tells npm that any package starting with `@c4/` (like `@c4/reactui` or `@c4/design-tokens`) should be fetched from your private internal registry instead of the public one. This is called a "scoped package registry."
-
-### Authentication Token
-
-```properties
-//artifacts-local.i2cinc.com/repository/dd-npm-private/:_authToken=${NPM_TOKEN}
-```
-
-This line configures authentication for your private registry. The `${NPM_TOKEN}` is a placeholder that will be replaced by an environment variable. This allows you to:
-
-- Keep tokens out of version control (security best practice)
-- Use different tokens for different environments (dev, staging, production)
-- Easily rotate tokens without updating multiple files
-
-### Security Settings
-
-```properties
-//artifacts-local.i2cinc.com/repository/dd-npm-private/:always-auth=true
-strict-ssl=true
-```
-
-- `always-auth=true`: Forces npm to always send authentication credentials when accessing this registry, even for read operations. This ensures secure access to private packages.
-- `strict-ssl=true`: Enforces SSL certificate verification, preventing man-in-the-middle attacks and ensuring you're connecting to the legitimate registry server.
-
-## 2. Install Component4 packages
+  {/* Step 2 */}
+  <div className="space-y-4">
+    <div className="flex items-center gap-3">
+      <span className="flex items-center justify-center w-8 h-8 rounded-full bg-primary text-primary-foreground text-sm font-bold">2</span>
+      <h3 className="text-lg font-semibold text-foreground">Install Component4 packages</h3>
+    </div>
 
 ```bash
-
-
 npm install @c4/design-tokens@0.1.0 @c4/reactui@0.1.0 @c4/shad-icons@1.0.0
-``` 
-## 3. Install peer dependencies
-C4 components require specific dependencies based on your Next.js and Tailwind CSS version:
+```
+  </div>
+
+  {/* Step 3 */}
+  <div className="space-y-4">
+    <div className="flex items-center gap-3">
+      <span className="flex items-center justify-center w-8 h-8 rounded-full bg-primary text-primary-foreground text-sm font-bold">3</span>
+      <h3 className="text-lg font-semibold text-foreground">Install peer dependencies</h3>
+    </div>
+    
+    <p className="text-muted-foreground ml-11">C4 components require specific dependencies based on your Next.js and Tailwind CSS version:</p>
 
 ```bash
 npm install @tailwindcss/postcss tailwindcss tw-animate-css
-``` 
+```
 
-### What these packages do: 
-- `@tailwindcss/postcss` – PostCSS plugin for Tailwind CSS v4 integration with Next.js
-- `tailwindcss` – Core Tailwind CSS framework (v4)
-- `tw-animate-css` – Animation utilities for Tailwind CSS v4 (replaces `tailwindcss-animate`)
+    <div className="ml-11 grid grid-cols-1 gap-2 text-sm">
+      <div className="flex items-start gap-2">
+        <span className="text-info">•</span>
+        <span><code className="text-foreground font-mono">@tailwindcss/postcss</code> <span className="text-muted-foreground">— PostCSS plugin for Tailwind CSS v4</span></span>
+      </div>
+      <div className="flex items-start gap-2">
+        <span className="text-info">•</span>
+        <span><code className="text-foreground font-mono">tailwindcss</code> <span className="text-muted-foreground">— Core Tailwind CSS framework (v4)</span></span>
+      </div>
+      <div className="flex items-start gap-2">
+        <span className="text-info">•</span>
+        <span><code className="text-foreground font-mono">tw-animate-css</code> <span className="text-muted-foreground">— Animation utilities for Tailwind v4</span></span>
+      </div>
+    </div>
+  </div>
 
-## 4. Configure Tailwind CSS
-
-### Configure PostCSS
-
-Create or update `postcss.config.mjs` in your project root:
+  {/* Step 4 */}
+  <div className="space-y-4">
+    <div className="flex items-center gap-3">
+      <span className="flex items-center justify-center w-8 h-8 rounded-full bg-primary text-primary-foreground text-sm font-bold">4</span>
+      <h3 className="text-lg font-semibold text-foreground">Configure Tailwind CSS</h3>
+    </div>
+    
+    <div className="ml-11 space-y-4">
+      <div>
+        <h4 className="font-medium text-foreground mb-2">Configure PostCSS</h4>
+        <p className="text-sm text-muted-foreground mb-2">Create or update <code className="px-2 py-1 bg-muted rounded font-mono">postcss.config.mjs</code> in your project root:</p>
 
 ```javascript
 export default {
@@ -119,55 +192,78 @@ export default {
   }
 }
 ```
+      </div>
 
-### Import C4 Styles
-
-Import the C4 Design System styles in your root CSS file.
-
-Create or update your global CSS file (`app/globals.css` or `src/app/globals.css`):
+      <div>
+        <h4 className="font-medium text-foreground mb-2">Import C4 Styles</h4>
+        <p className="text-sm text-muted-foreground mb-2">Create or update your global CSS file (<code className="font-mono">app/globals.css</code>):</p>
 
 ```css
 @import "@c4/design-tokens/tokens.theme.css";
 @source "../node_modules/@c4/reactui";
 ```
+      </div>
+    </div>
+  </div>
 
-That's it! The C4 React UI package includes all necessary styles, including Tailwind base styles and component styles.
+  <div className="bg-[var(--opacity-success-10)] border border-success/20 rounded-lg p-4 flex items-center gap-3">
+    <span className="text-2xl">✅</span>
+    <p className="text-success font-medium">That's it! The C4 React UI package includes all necessary styles.</p>
+  </div>
+</div>
 
+{/* Divider */}
+<div className="border-t border-border my-8"></div>
 
-# Enhanced Theme System Usage
+{/* Theme System Section */}
+<div className="space-y-6">
+  <div className="text-center space-y-2">
+    <h2 className="text-2xl font-bold text-foreground">🎨 Enhanced Theme System</h2>
+    <p className="text-muted-foreground">Comprehensive theme management with system detection and multiple theme options.</p>
+  </div>
 
-This enhanced theme system provides comprehensive theme management with system theme detection and multiple theme options.
+  {/* Features Grid */}
+  <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+    <div className="p-3 bg-card border border-border rounded-lg text-center">
+      <span className="text-success text-lg">✓</span>
+      <p className="text-sm font-medium text-foreground mt-1">System Detection</p>
+    </div>
+    <div className="p-3 bg-card border border-border rounded-lg text-center">
+      <span className="text-success text-lg">✓</span>
+      <p className="text-sm font-medium text-foreground mt-1">Multiple Themes</p>
+    </div>
+    <div className="p-3 bg-card border border-border rounded-lg text-center">
+      <span className="text-success text-lg">✓</span>
+      <p className="text-sm font-medium text-foreground mt-1">Persistence</p>
+    </div>
+    <div className="p-3 bg-card border border-border rounded-lg text-center">
+      <span className="text-success text-lg">✓</span>
+      <p className="text-sm font-medium text-foreground mt-1">SSR Safe</p>
+    </div>
+    <div className="p-3 bg-card border border-border rounded-lg text-center">
+      <span className="text-success text-lg">✓</span>
+      <p className="text-sm font-medium text-foreground mt-1">TypeScript</p>
+    </div>
+    <div className="p-3 bg-card border border-border rounded-lg text-center">
+      <span className="text-success text-lg">✓</span>
+      <p className="text-sm font-medium text-foreground mt-1">Utility Hooks</p>
+    </div>
+  </div>
 
-## Features
-
-- ✅ **System Theme Detection** - Automatically detects user's OS theme preference
-- ✅ **Multiple Themes** - Light, Dark, High Contrast variants
-- ✅ **Persistence** - Saves theme preference to localStorage
-- ✅ **SSR Safe** - Prevents hydration mismatches
-- ✅ **TypeScript Support** - Full type safety
-- ✅ **Utility Hooks** - Multiple hooks for different use cases
-
-## Basic Setup
-
-### 1. Wrap your app with ThemeProvider
+  {/* Basic Setup */}
+  <div className="bg-card border border-border rounded-xl overflow-hidden">
+    <div className="bg-primary/10 px-4 py-3 border-b border-border">
+      <h3 className="font-semibold text-foreground">Basic Setup — Wrap your app with ThemeProvider</h3>
+    </div>
+    <div className="p-4">
 
 ```tsx
 'use client'
 import { ThemeProvider, ThemeSwitcher } from '@c4/reactui';
-  // If defaultTheme prop is skipped then system theme will be applied as a default theme
-  // default theme light | dark | highContrast | highContrastDark
-  /** themeDisplayNames = {
-    "light": "Light",
-    "dark": "Dark",
-    "highContrast": "High Contrast",
-    "highContrastDark": "High Contrast Dark",
-    "system": "System",
-  }*/
-  // allowAllThemes
-  // storageKey
+
 function App() {
   return (
-    <ThemeProvider defaultTheme="light" switcherVariant="select" >
+    <ThemeProvider defaultTheme="light" switcherVariant="select">
       <ThemeSwitcher />
       <YourAppContent />
     </ThemeProvider>
@@ -175,64 +271,82 @@ function App() {
 }
 ```
 
-## Available Hooks
+      <div className="mt-4 p-3 bg-muted/30 rounded-lg text-sm text-muted-foreground space-y-1">
+        <p><strong className="text-foreground">defaultTheme:</strong> light | dark | highContrast | highContrastDark | system</p>
+        <p><strong className="text-foreground">switcherVariant:</strong> select | button</p>
+      </div>
+    </div>
+  </div>
 
-### Main Theme Hook
+  {/* Hooks Section */}
+  <div className="space-y-4">
+    <h3 className="text-lg font-semibold text-foreground">Available Hooks</h3>
+    
+    <div className="grid gap-4">
+      {/* Main Hook */}
+      <div className="bg-card border border-border rounded-lg overflow-hidden">
+        <div className="px-4 py-2 bg-muted/30 border-b border-border">
+          <h4 className="font-medium text-foreground font-mono text-sm">useTheme()</h4>
+        </div>
+        <div className="p-4">
+
 ```tsx
 'use client'
 import { useTheme } from '@c4/reactui';
 
 function Component() {
   const { 
-    theme,
-    resolvedTheme,
-    systemTheme,
-    setTheme,
-    toggleTheme,
-    toggleContrastTheme,
-    cycleTheme,
-    lightCycleTheme,
-    contrastCycleTheme,
-    mounted,  
+    theme,           // Current theme setting
+    resolvedTheme,   // Actual resolved theme
+    systemTheme,     // OS preference
+    setTheme,        // Set specific theme
+    toggleTheme,     // Toggle light/dark
+    mounted,         // SSR safety check
   } = useTheme();
   
   return <div>Current theme: {resolvedTheme}</div>;
 }
 ```
+        </div>
+      </div>
 
-### Utility Hooks
+      {/* Utility Hooks */}
+      <div className="bg-card border border-border rounded-lg overflow-hidden">
+        <div className="px-4 py-2 bg-muted/30 border-b border-border">
+          <h4 className="font-medium text-foreground text-sm">Utility Hooks</h4>
+        </div>
+        <div className="p-4">
+
 ```tsx
 import { 
-  useIsDarkMode,
-  useIsLightMode, 
-  useIsHighContrast,
-  useSystemTheme,
-  useThemeClass,
+  useIsDarkMode,      // boolean
+  useIsLightMode,     // boolean  
+  useIsHighContrast,  // boolean
+  useSystemTheme,     // "light" | "dark"
+  useThemeClass,      // CSS class name
 } from '@c4/reactui';
 
 function Component() {
-  const isDark = useIsDarkMode();           // boolean
-  const isLight = useIsLightMode();         // boolean  
-  const isHighContrast = useIsHighContrast(); // boolean
-  const systemTheme = useSystemTheme();     // "light" | "dark"
-  const themeClass = useThemeClass();       // CSS class name
-  
-  return (
-    <div className={`theme-${themeClass}`}>
-      {isDark ? '🌙' : '☀️'} Theme: {themeClass}
-    </div>
-  );
+  const isDark = useIsDarkMode();
+  return <span>{isDark ? '🌙' : '☀️'}</span>;
 }
 ```
+        </div>
+      </div>
 
-### Standalone Usage (without Provider)
+      {/* Standalone Hook */}
+      <div className="bg-card border border-border rounded-lg overflow-hidden">
+        <div className="px-4 py-2 bg-muted/30 border-b border-border">
+          <h4 className="font-medium text-foreground font-mono text-sm">useStandaloneTheme() <span className="text-muted-foreground font-normal">— Without Provider</span></h4>
+        </div>
+        <div className="p-4">
+
 ```tsx
-import { useStandaloneTheme, useSystemTheme } from '@c4/reactui';
+import { useStandaloneTheme } from '@c4/reactui';
 
 function Component() {
   // Works without ThemeProvider wrapper
   const { theme, setTheme, toggleTheme } = useStandaloneTheme();
-  const systemTheme = useSystemTheme();
   
   return (
     <button onClick={toggleTheme}>
@@ -241,32 +355,45 @@ function Component() {
   );
 }
 ```
+        </div>
+      </div>
+    </div>
+  </div>
 
-## Theme Provider Props
+  {/* Available Themes */}
+  <div className="bg-card border border-border rounded-xl p-6">
+    <h3 className="font-semibold text-foreground mb-4">Available Themes</h3>
+    <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
+      <div className="p-3 bg-background border border-border rounded-lg text-center">
+        <span className="text-xl">☀️</span>
+        <p className="text-sm font-medium text-foreground mt-1">light</p>
+      </div>
+      <div className="p-3 bg-[#1b1b1b] border border-border rounded-lg text-center">
+        <span className="text-xl">🌙</span>
+        <p className="text-sm font-medium mt-1 text-[#ffffff]">dark</p>
+      </div>
+      <div className="p-3 bg-background border-2 border-foreground rounded-lg text-center">
+        <span className="text-xl">◐</span>
+        <p className="text-sm font-bold text-foreground mt-1">highContrast</p>
+      </div>
+      <div className="p-3 bg-[#1b1b1b] border-2 border-[#ffffff] rounded-lg text-center">
+        <span className="text-xl">◑</span>
+        <p className="text-sm font-bold mt-1 text-[#ffffff]">highContrastDark</p>
+      </div>
+      <div className="p-3 bg-gradient-to-r from-background to-[#1b1b1b] border border-border rounded-lg text-center">
+        <span className="text-xl">💻</span>
+        <p className="text-sm font-medium text-foreground mt-1">system</p>
+      </div>
+    </div>
+  </div>
 
-```tsx
-interface ThemeProviderProps {
- children: React.ReactNode;
-  defaultTheme?: ThemeName;
-  storageKey?: string;
-  /** Choose switcher type for ThemeSwitcher component */
-  switcherVariant?: 'select' | 'button';
-  themeDisplayNames?: Partial<Record<ThemeName, string>>;
-  allowAllThemes?: boolean;
-}
-```
-
-## Available Themes
-
-- `light` - Standard light theme
-- `dark` - Standard dark theme  
-- `highContrast` - High contrast light theme
-- `highContrastDark` - High contrast dark theme
-- `system` - Follow OS preference
-
-## CSS Classes Applied
-
-The theme system automatically applies CSS classes to `document.documentElement`:
+  {/* CSS Classes */}
+  <div className="bg-card border border-border rounded-xl overflow-hidden">
+    <div className="bg-muted/30 px-4 py-3 border-b border-border">
+      <h3 className="font-semibold text-foreground">CSS Classes Applied</h3>
+    </div>
+    <div className="p-4">
+      <p className="text-sm text-muted-foreground mb-3">The theme system automatically applies classes to <code className="font-mono text-foreground">document.documentElement</code>:</p>
 
 ```html
 <!-- Light theme -->
@@ -278,22 +405,36 @@ The theme system automatically applies CSS classes to `document.documentElement`
 <!-- High contrast -->
 <html data-theme="highContrast" class="highContrast">
 
-<!-- System theme (resolves to actual theme) -->
-<html data-theme="light" class="light"> <!-- if system prefers light -->
+<!-- System (resolves to actual theme) -->
+<html data-theme="light" class="light">
 ```
+    </div>
+  </div>
 
-## TypeScript Types
+  {/* Best Practices */}
+  <div className="bg-[var(--opacity-warning-10)] border border-warning/20 rounded-xl p-6">
+    <h3 className="font-semibold text-foreground mb-4 flex items-center gap-2">
+      <span>💡</span> Best Practices
+    </h3>
+    <ul className="space-y-2 text-sm">
+      <li className="flex items-start gap-2">
+        <span className="text-warning font-bold">1.</span>
+        <span className="text-foreground">Always use <code className="font-mono bg-warning/10 px-1 rounded">ThemeProvider</code> at the root of your app</span>
+      </li>
+      <li className="flex items-start gap-2">
+        <span className="text-warning font-bold">2.</span>
+        <span className="text-foreground">Check <code className="font-mono bg-warning/10 px-1 rounded">mounted</code> state for SSR safety when needed</span>
+      </li>
+      <li className="flex items-start gap-2">
+        <span className="text-warning font-bold">3.</span>
+        <span className="text-foreground">Use utility hooks for specific theme checks</span>
+      </li>
+      <li className="flex items-start gap-2">
+        <span className="text-warning font-bold">4.</span>
+        <span className="text-foreground">Use <code className="font-mono bg-warning/10 px-1 rounded">defaultTheme="system"</code> for best UX</span>
+      </li>
+    </ul>
+  </div>
+</div>
 
-```tsx
-type Theme = "light" | "dark" | "highContrast" | "highContrastDark" | "system";
-type ResolvedTheme = "light" | "dark" | "highContrast" | "highContrastDark";
-```
-
-## Best Practices
-
-1. **Always use ThemeProvider** at the root of your app
-2. **Check `mounted` state** for SSR safety when needed
-3. **Use utility hooks** for specific theme checks
-4. **Set `enableSystem={true}`** to respect user OS preferences
-5. **Use `defaultTheme="system"`** for best UX
 </div>
