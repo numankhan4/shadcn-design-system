@@ -81,19 +81,18 @@ git push origin feature/add-new-button`}
   <div className="bg-card border border-border rounded-lg p-6 space-y-4">
     <h3 className="font-semibold text-foreground">📦 Package Management</h3>
     <pre className="bg-muted rounded-lg p-4 text-xs font-mono overflow-auto text-foreground border border-border">
-{`# Check current versions
-pnpm changeset status
+{`# Check current versions and changeset status
+pnpm changeset:status
 
 # Preview what versions will be released
-pnpm version-packages --dry-run
+pnpm version:check
 
 # Manual release (for testing)
-pnpm changeset version
-pnpm changeset publish
+pnpm changeset:version
+pnpm changeset:publish
 
-# Check published versions
-npm view @c4/design-tokens versions --json
-npm view @c4/reactui versions --json`}
+# Full release workflow
+pnpm version:release`}
     </pre>
   </div>
 </section>
@@ -290,21 +289,17 @@ npm install @c4/reactui --registry http://your-registry.com`}
     <h3 className="font-semibold text-foreground">Troubleshooting Common Issues</h3>
     <pre className="bg-muted rounded-lg p-4 text-xs font-mono overflow-auto text-foreground border border-border">
 {`# Build failures
-npm run clean
-npm install
-npm run build
+pnpm clean
+pnpm install
+pnpm build
 
 # Changeset issues
 rm -rf .changeset/*.md
 pnpm changeset
 
-# Registry authentication
-npm logout
-npm login --registry http://your-private-registry.com
-
 # Token sync issues
-cd packages/design-tokens && npm run build
-cd packages/reactui && npm run build:tokens`}
+pnpm --filter @c4/design-tokens build
+pnpm --filter @c4/reactui build`}
     </pre>
   </div>
 </section>
@@ -318,11 +313,11 @@ cd packages/reactui && npm run build:tokens`}
       <h3 className="font-semibold text-foreground">Security Practices</h3>
       <pre className="bg-muted rounded-lg p-4 text-xs font-mono overflow-auto text-foreground border border-border">
 {`# Regular security audits
-npm audit
-npm audit fix
+pnpm audit
+pnpm audit --fix
 
-# Dependency vulnerability scanning
-npm run security-scan`}
+# Check for outdated dependencies
+pnpm outdated`}
       </pre>
     </div>
     <div className="bg-card border border-border rounded-lg p-6 space-y-3">
@@ -330,7 +325,7 @@ npm run security-scan`}
       <ul className="text-sm text-foreground space-y-1">
         <li className="flex items-center gap-2"><span className="text-success">✓</span> WCAG 2.1 AA compliance for all components</li>
         <li className="flex items-center gap-2"><span className="text-success">✓</span> Bundle size limits and performance budgets</li>
-        <li className="flex items-center gap-2"><span className="text-success">✓</span> IE11+ and modern browsers</li>
+        <li className="flex items-center gap-2"><span className="text-success">✓</span> Modern browsers (Chrome, Firefox, Safari, Edge)</li>
         <li className="flex items-center gap-2"><span className="text-success">✓</span> Complete API documentation and examples</li>
       </ul>
     </div>
@@ -347,15 +342,15 @@ npm run security-scan`}
       <h3 className="font-semibold text-foreground mt-1">Theming Guide</h3>
       <p className="text-sm text-muted-foreground">Custom theme creation</p>
     </a>
-    <a href="/?path=/docs/developer-component-development--docs" className="bg-card border border-border rounded-lg p-4 hover:border-primary transition-colors no-underline">
-      <span className="text-lg">🧩</span>
-      <h3 className="font-semibold text-foreground mt-1">Component Development</h3>
-      <p className="text-sm text-muted-foreground">Building components</p>
+    <a href="/?path=/docs/developer-development-checklist--docs" className="bg-card border border-border rounded-lg p-4 hover:border-primary transition-colors no-underline">
+      <span className="text-lg">✅</span>
+      <h3 className="font-semibold text-foreground mt-1">Development Checklist</h3>
+      <p className="text-sm text-muted-foreground">Component checklist</p>
     </a>
-    <a href="/?path=/docs/developer-architecture--docs" className="bg-card border border-border rounded-lg p-4 hover:border-primary transition-colors no-underline">
-      <span className="text-lg">🏗️</span>
-      <h3 className="font-semibold text-foreground mt-1">Architecture</h3>
-      <p className="text-sm text-muted-foreground">System design overview</p>
+    <a href="/?path=/docs/developer-testing-guide--docs" className="bg-card border border-border rounded-lg p-4 hover:border-primary transition-colors no-underline">
+      <span className="text-lg">🧪</span>
+      <h3 className="font-semibold text-foreground mt-1">Testing Guide</h3>
+      <p className="text-sm text-muted-foreground">Quality assurance</p>
     </a>
   </div>
 </section>
