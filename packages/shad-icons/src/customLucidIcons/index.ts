@@ -1,5 +1,5 @@
 // Auto-generated index file for custom Lucide icons
-// Generated at: 2026-01-01T06:47:08.012Z
+// Generated at: 2026-01-01T10:40:32.282Z
 
 export { AArrowDownIcon } from './AArrowDownIcon';
 export { AArrowUpIcon } from './AArrowUpIcon';

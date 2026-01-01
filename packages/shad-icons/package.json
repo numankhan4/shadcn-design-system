@@ -37,7 +37,8 @@
   },
   "peerDependencies": {
     "react": ">=18",
-    "react-dom": ">=18"
+    "react-dom": ">=18",
+    "lucide-react": ">=0.400.0"
   },
   "devDependencies": {
     "cheerio": "^1.0.0",
@@ -50,7 +51,6 @@
   "dependencies": {
     "clsx": "^2.1.1",
     "tailwind-merge": "^3.3.1",
-    "lucide-react": "^0.546.0",
     "cheerio": "^1.0.0",
     "fs-extra": "^11.2.0"
   }
