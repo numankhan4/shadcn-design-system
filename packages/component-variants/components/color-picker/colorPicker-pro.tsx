@@ -541,8 +541,6 @@ const PercentageInput = ({ className, 'aria-label': ariaLabel = 'Alpha percentag
   );
 };
 
-
-
 export type ColorPickerFormatProps = HTMLAttributes<HTMLDivElement>;
 
 export const ColorPickerFormat = ({
