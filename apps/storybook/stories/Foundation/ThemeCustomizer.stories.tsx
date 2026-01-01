@@ -140,16 +140,17 @@ A registration form with validation states demonstrating error handling and cond
         };
 
         return (
-            <Card className="w-full max-w-lg">
+            <div className="sb-unstyled bg-background text-foreground p-6 rounded-xl">
+            <Card className="w-full max-w-lg border-border bg-card">
                 <CardHeader className="space-y-1">
-                    <CardTitle className="text-2xl font-bold tracking-tight">Create an account</CardTitle>
-                    <CardDescription>Enter your details to get started</CardDescription>
+                    <CardTitle className="text-2xl font-bold tracking-tight text-foreground">Create an account</CardTitle>
+                    <CardDescription className="text-muted-foreground">Enter your details to get started</CardDescription>
                 </CardHeader>
                 <CardContent>
                     <form onSubmit={handleSubmit} className="space-y-4">
                         {/* Username */}
                         <div className="space-y-2">
-                            <Label htmlFor="username" className="flex items-center gap-2">
+                            <Label htmlFor="username" className="flex items-center gap-2 text-foreground">
                                 Username <Badge variant="secondary" className="text-xs">Required</Badge>
                             </Label>
                             <Input
@@ -170,7 +171,7 @@ A registration form with validation states demonstrating error handling and cond
 
                         {/* Email */}
                         <div className="space-y-2">
-                            <Label htmlFor="reg-email" className="flex items-center gap-2">
+                            <Label htmlFor="reg-email" className="flex items-center gap-2 text-foreground">
                                 Email <Badge variant="secondary" className="text-xs">Required</Badge>
                             </Label>
                             <Input
@@ -193,7 +194,7 @@ A registration form with validation states demonstrating error handling and cond
                         {/* Password Fields in Grid */}
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div className="space-y-2">
-                                <Label htmlFor="password">Password</Label>
+                                <Label htmlFor="password" className="text-foreground">Password</Label>
                                 <div className="relative">
                                     <LockIcon className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
                                     <Input
@@ -212,7 +213,7 @@ A registration form with validation states demonstrating error handling and cond
                             </div>
 
                             <div className="space-y-2">
-                                <Label htmlFor="confirm-password">Confirm</Label>
+                                <Label htmlFor="confirm-password" className="text-foreground">Confirm</Label>
                                 <Input
                                     id="confirm-password"
                                     type="password"
@@ -239,7 +240,7 @@ A registration form with validation states demonstrating error handling and cond
                             <div className="space-y-1">
                                 <Label 
                                     htmlFor="terms" 
-                                    className="text-sm font-normal leading-none cursor-pointer"
+                                    className="text-sm font-normal leading-none cursor-pointer text-foreground"
                                 >
                                     I agree to the{" "}
                                     <a href="#" className="text-primary underline hover:no-underline">
@@ -265,6 +266,7 @@ A registration form with validation states demonstrating error handling and cond
                     </form>
                 </CardContent>
             </Card>
+            </div>
         );
     },
 };
@@ -291,12 +293,13 @@ A payment form with card details and billing information.
         });
 
         return (
-            <Card className="w-full max-w-lg">
+            <div className="sb-unstyled bg-background text-foreground p-6 rounded-xl">
+            <Card className="w-full max-w-lg border-border bg-card">
                 <CardHeader>
                     <div className="flex items-start justify-between">
                         <div>
-                            <CardTitle className="text-2xl">Payment Details</CardTitle>
-                            <CardDescription className="mt-1.5">
+                            <CardTitle className="text-2xl text-foreground">Payment Details</CardTitle>
+                            <CardDescription className="mt-1.5 text-muted-foreground">
                                 Complete your purchase securely
                             </CardDescription>
                         </div>
@@ -313,25 +316,25 @@ A payment form with card details and billing information.
                 <CardContent>
                     <form className="space-y-6">
                         {/* Order Summary */}
-                        <div className="rounded-lg bg-muted/50 p-4 space-y-2">
+                        <div className="rounded-lg bg-muted p-4 space-y-2">
                             <div className="flex justify-between text-sm">
                                 <span className="text-muted-foreground">Subtotal</span>
-                                <span className="font-medium">$99.00</span>
+                                <span className="font-medium text-foreground">$99.00</span>
                             </div>
                             <div className="flex justify-between text-sm">
                                 <span className="text-muted-foreground">Tax</span>
-                                <span className="font-medium">$9.90</span>
+                                <span className="font-medium text-foreground">$9.90</span>
                             </div>
                             <Separator className="my-2" />
                             <div className="flex justify-between">
-                                <span className="font-semibold">Total</span>
-                                <span className="text-lg font-bold">$108.90</span>
+                                <span className="font-semibold text-foreground">Total</span>
+                                <span className="text-lg font-bold text-foreground">$108.90</span>
                             </div>
                         </div>
 
                         {/* Card Number */}
                         <div className="space-y-2">
-                            <Label htmlFor="cardNumber" className="flex items-center gap-2">
+                            <Label htmlFor="cardNumber" className="flex items-center gap-2 text-foreground">
                                 Card Number
                                 <Badge variant="secondary" className="text-xs">Required</Badge>
                             </Label>
@@ -350,7 +353,7 @@ A payment form with card details and billing information.
 
                         {/* Cardholder Name */}
                         <div className="space-y-2">
-                            <Label htmlFor="cardName">Cardholder Name</Label>
+                            <Label htmlFor="cardName" className="text-foreground">Cardholder Name</Label>
                             <Input
                                 id="cardName"
                                 placeholder="John Doe"
@@ -363,7 +366,7 @@ A payment form with card details and billing information.
                         {/* Expiry and CVV */}
                         <div className="grid grid-cols-2 gap-4">
                             <div className="space-y-2">
-                                <Label htmlFor="expiryDate">Expiry Date</Label>
+                                <Label htmlFor="expiryDate" className="text-foreground">Expiry Date</Label>
                                 <div className="relative">
                                     <CalendarIcon className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
                                     <Input
@@ -377,7 +380,7 @@ A payment form with card details and billing information.
                                 </div>
                             </div>
                             <div className="space-y-2">
-                                <Label htmlFor="cvv">CVV</Label>
+                                <Label htmlFor="cvv" className="text-foreground">CVV</Label>
                                 <Input
                                     id="cvv"
                                     type="password"
@@ -400,7 +403,7 @@ A payment form with card details and billing information.
                                         setPaymentData({ ...paymentData, saveCard: checked as boolean })
                                     }
                                 />
-                                <Label htmlFor="saveCard" className="text-sm font-normal cursor-pointer">
+                                <Label htmlFor="saveCard" className="text-sm font-normal cursor-pointer text-foreground">
                                     Save this card for future purchases
                                 </Label>
                             </div>
@@ -413,16 +416,16 @@ A payment form with card details and billing information.
                                         setPaymentData({ ...paymentData, billingAddress: checked as boolean })
                                     }
                                 />
-                                <Label htmlFor="billingAddress" className="text-sm font-normal cursor-pointer">
+                                <Label htmlFor="billingAddress" className="text-sm font-normal cursor-pointer text-foreground">
                                     Billing address same as shipping
                                 </Label>
                             </div>
                         </div>
 
                         {/* Security Notice */}
-                        <div className="flex items-start gap-3 rounded-lg bg-primary/5 p-3 border border-primary/20">
-                            <div className="size-5 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0 mt-0.5">
-                                <span className="text-primary text-xs">🔒</span>
+                        <div className="flex items-start gap-3 rounded-lg bg-info/10 p-3 border border-info/20">
+                            <div className="size-5 rounded-full bg-info/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <span className="text-info text-xs">🔒</span>
                             </div>
                             <p className="text-xs text-muted-foreground">
                                 Your payment information is encrypted and secure. We never store your full card details.
@@ -430,7 +433,7 @@ A payment form with card details and billing information.
                         </div>
                     </form>
                 </CardContent>
-                <CardFooter className="flex flex-col gap-3 border-t pt-6">
+                <CardFooter className="flex flex-col gap-3 border-t border-border pt-6">
                     <Button className="w-full" size="lg">
                         Complete Purchase - $108.90
                     </Button>
@@ -440,6 +443,7 @@ A payment form with card details and billing information.
                     </p>
                 </CardFooter>
             </Card>
+            </div>
         );
     },
 };
