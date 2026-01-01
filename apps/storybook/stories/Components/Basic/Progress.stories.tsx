@@ -493,7 +493,7 @@ export const IndeterminateStates: Story = {
               <div className="flex items-center justify-between text-sm">
                 <span>Initializing...</span>
                 {loadingStates.initializing ? (
-                  <span className="text-blue-600">In Progress</span>
+                  <span className="text-primary-alt">In Progress</span>
                 ) : (
                   <span className="text-green-600">Complete</span>
                 )}
