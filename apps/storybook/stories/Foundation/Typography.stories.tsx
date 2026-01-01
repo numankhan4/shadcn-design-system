@@ -209,21 +209,21 @@ const VarTable: React.FC<{ items: Record<string, string>; title?: string }> = ({
     const keys = Object.keys(items);
     if (!keys.length) return null;
     return (
-        <section style={{ marginTop: 24 }}>
-            {title && <h4 style={{ margin: '8px 0', fontSize: '16px' }}>{title}</h4>}
-            <div style={{ overflowX: 'auto', border: '1px solid var(--muted)', borderRadius: 'var(--radius-sm)' }}>
-                <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: 640 }}>
+        <section className="mt-6">
+            {title && <h4 className="my-2 text-base font-semibold text-foreground">{title}</h4>}
+            <div className="overflow-x-auto border border-border rounded-lg">
+                <table className="w-full border-collapse min-w-[640px]">
                     <thead>
-                    <tr style={{ background: 'var(--muted)', color: 'var(--muted-foreground)' }}>
-                        <th style={{ textAlign: 'left', padding: 10, fontSize: 'var(--font-size-small)' }}>Variable</th>
-                        <th style={{ textAlign: 'left', padding: 10, fontSize: 'var(--font-size-small)' }}>Resolved value</th>
+                    <tr className="bg-muted text-muted-foreground">
+                        <th className="text-left p-3 text-sm font-medium">Variable</th>
+                        <th className="text-left p-3 text-sm font-medium">Resolved value</th>
                     </tr>
                     </thead>
-                    <tbody>
+                    <tbody className="bg-card">
                     {keys.map((k) => (
-                        <tr key={k} style={{ borderTop: '1px solid rgba(0,0,0,0.04)' }}>
-                            <td style={{ padding: 10, fontFamily: 'var(--font-mono)', fontSize: 'var(--font-size-small)' }}>{k}</td>
-                            <td style={{ padding: 10, fontFamily: 'var(--font-mono)', fontSize: 'var(--font-size-small)' }}>{items[k]}</td>
+                        <tr key={k} className="border-t border-border">
+                            <td className="p-3 font-mono text-sm text-foreground">{k}</td>
+                            <td className="p-3 font-mono text-sm text-muted-foreground">{items[k]}</td>
                         </tr>
                     ))}
                     </tbody>
@@ -277,100 +277,102 @@ export const Default: Story = {
         ];
 
         const CodeBlock: React.FC<{ code: string }> = ({ code }) => (
-            <pre className="bg-muted/70 rounded-md p-3 text-[12px] font-mono overflow-auto whitespace-pre-wrap leading-relaxed">
+            <pre className="bg-muted rounded-lg p-4 text-[12px] font-mono overflow-auto whitespace-pre-wrap leading-relaxed text-foreground border border-border">
                 {code}
             </pre>
         );
 
         return (
-            <div className="font-sans text-foreground max-w-5xl mx-auto p-6 space-y-8">
-                <section className="space-y-2">
-                    <h2 className="text-xl font-semibold tracking-tight">Typography Foundation Tokens</h2>
-                    <p className="text-sm text-muted-foreground leading-relaxed">
-                        These CSS custom properties form the contract between design tokens and Tailwind utilities. Override them in <code>:root</code> (or a scoped theme selector) to globally affect headings, body text, code, and supporting UI without touching component code.
+            <div className="sb-unstyled font-sans text-foreground max-w-5xl mx-auto p-6 space-y-10">
+                {/* Header */}
+                <div className="text-center space-y-4 pb-6 border-b border-border">
+                    <h1 className="text-3xl font-bold text-foreground">📚 Typography Foundation Tokens</h1>
+                    <p className="text-muted-foreground">
+                        CSS custom properties that form the contract between design tokens and Tailwind utilities.
                     </p>
-                </section>
+                </div>
 
                 <section className="space-y-4">
-                    <h3 className="text-xs uppercase tracking-wider font-semibold text-muted-foreground">Font Families</h3>
+                    <h2 className="text-xl font-semibold text-foreground flex items-center gap-2">
+                        <span>🔤</span> Font Families
+                    </h2>
+                    <p className="text-sm text-muted-foreground leading-relaxed">
+                        Override these tokens in <code className="px-1 py-0.5 bg-muted rounded font-mono text-foreground text-xs">:root</code> to globally affect typography without touching component code.
+                    </p>
                     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                         {Object.entries(fonts).map(([k, v]) => {
                             const fontClass = k === '--font-sans' ? 'font-sans' : k === '--font-serif' ? 'font-serif' : k === '--font-mono' ? 'font-mono' : 'font-sans';
                             return (
-                                <div key={k} className="rounded-md border border-muted/60 bg-card p-4 shadow-sm flex flex-col gap-2">
-                                    <code className="text-[12px] bg-muted px-1 py-0.5 rounded font-mono break-all">{k}</code>
+                                <div key={k} className="rounded-lg border border-border bg-card p-4 flex flex-col gap-2">
+                                    <code className="text-[12px] bg-muted px-2 py-1 rounded font-mono break-all text-foreground">{k}</code>
                                     <div className="text-[12px] font-mono text-muted-foreground break-all">{v}</div>
-                                    <p className={`mt-1 text-sm leading-relaxed ${fontClass}`}>The quick brown fox jumps over the lazy dog. 0123456789.</p>
+                                    <p className={`mt-1 text-sm leading-relaxed text-foreground ${fontClass}`}>The quick brown fox jumps over the lazy dog. 0123456789.</p>
                                 </div>
                             );
                         })}
                     </div>
-                    <p className="text-xs text-muted-foreground">Utilities: <code>font-sans</code>, <code>font-serif</code>, <code>font-mono</code> resolve these variables automatically.</p>
+                    <p className="text-xs text-muted-foreground">Utilities: <code className="bg-muted px-1 rounded text-foreground">font-sans</code>, <code className="bg-muted px-1 rounded text-foreground">font-serif</code>, <code className="bg-muted px-1 rounded text-foreground">font-mono</code> resolve these variables automatically.</p>
                     <CodeBlock code={`:root {\n  --font-sans: Inter, ui-sans-serif, system-ui, sans-serif;\n  --font-serif: Inter, ui-serif, Georgia, serif;\n  --font-mono: Inter, ui-monospace, monospace;\n}`} />
                 </section>
 
                 <section className="space-y-4">
-                    <h3 className="text-xs uppercase tracking-wider font-semibold text-muted-foreground">Semantic Font Sizes</h3>
-                    <p className="text-sm">Design tokens use semantic names (<code>--font-size-h1</code>, <code>--font-size-paragraph</code>, etc.) which map closely to Tailwind's <code>text-*</code> scale for consistency.</p>
-                    <div className="overflow-x-auto rounded-md border border-muted/50">
+                    <h2 className="text-xl font-semibold text-foreground flex items-center gap-2">
+                        <span>📏</span> Semantic Font Sizes
+                    </h2>
+                    <p className="text-sm text-muted-foreground">Design tokens use semantic names which map closely to Tailwind's <code className="bg-muted px-1 rounded text-foreground">text-*</code> scale for consistency.</p>
+                    <div className="overflow-x-auto rounded-lg border border-border">
                         <table className="w-full text-sm border-collapse min-w-[640px]">
                             <thead>
-                                <tr className="bg-muted/60 text-muted-foreground">
-                                    <th className="text-left p-2 font-medium">Token</th>
-                                    <th className="text-left p-2 font-medium">PX</th>
-                                    <th className="text-left p-2 font-medium">Tailwind Utility</th>
-                                    <th className="text-left p-2 font-medium">Semantic Role</th>
-                                    <th className="text-left p-2 font-medium">Preview</th>
+                                <tr className="bg-muted text-muted-foreground">
+                                    <th className="text-left p-3 font-medium">Token</th>
+                                    <th className="text-left p-3 font-medium">PX</th>
+                                    <th className="text-left p-3 font-medium">Tailwind Utility</th>
+                                    <th className="text-left p-3 font-medium">Semantic Role</th>
+                                    <th className="text-left p-3 font-medium">Preview</th>
                                 </tr>
                             </thead>
-                            <tbody>
+                            <tbody className="bg-card">
                                 {fontSizeTokens.map(fs => (
-                                    <tr key={fs.token} className="border-t border-muted/40">
-                                        <td className="p-2 font-mono text-[12px]">{fs.token}</td>
-                                        <td className="p-2 text-[12px] font-mono">{fs.px}px</td>
-                                        <td className="p-2 text-[12px] font-mono"><code>{fs.tailwind}</code></td>
-                                        <td className="p-2">{fs.semantic}</td>
-                                        <td className="p-2"><span className={`${fs.tailwind} leading-snug inline-block`}>Aa</span></td>
+                                    <tr key={fs.token} className="border-t border-border">
+                                        <td className="p-3 font-mono text-[12px] text-foreground">{fs.token}</td>
+                                        <td className="p-3 text-[12px] font-mono text-muted-foreground">{fs.px}px</td>
+                                        <td className="p-3 text-[12px] font-mono"><code className="bg-muted px-1 rounded text-foreground">{fs.tailwind}</code></td>
+                                        <td className="p-3 text-foreground">{fs.semantic}</td>
+                                        <td className="p-3"><span className={`${fs.tailwind} leading-snug inline-block text-foreground`}>Aa</span></td>
                                     </tr>
                                 ))}
                             </tbody>
                         </table>
                     </div>
                     <CodeBlock code={`/* Override example: increase h1 size globally */\n:root { --font-size-h1: 40px; }\n/* Use in component */\n<h1 class="text-4xl">Heading</h1> <!-- now renders at 40px due to variable-based build -->`} />
-                    <p className="text-xs text-muted-foreground">If you rebuild Tailwind with a modified scale you can align the utilities directly; otherwise keep semantic tokens decoupled for downstream apps.</p>
                 </section>
 
                 <section className="space-y-4">
-                    <h3 className="text-xs uppercase tracking-wider font-semibold text-muted-foreground">Tailwind Core Text Scale Reference</h3>
-                    <p className="text-sm">Underlying Tailwind text utilities reference a scale implemented via CSS variables below (from your token build). Each utility (e.g. <code>text-lg</code>) sets <code>font-size</code> and a proportional line-height.</p>
-                    <CodeBlock code={`--text-xs: 0.75rem;  --text-xs--line-height: calc(1 / 0.75);\n--text-sm: 0.875rem;  --text-sm--line-height: calc(1.25 / 0.875);\n--text-base: 1rem;     --text-base--line-height: calc(1.5 / 1);\n--text-lg: 1.125rem;   --text-lg--line-height: calc(1.75 / 1.125);\n--text-xl: 1.25rem;    --text-xl--line-height: calc(1.75 / 1.25);\n--text-2xl: 1.5rem;    --text-2xl--line-height: calc(2 / 1.5);\n--text-3xl: 1.875rem;  --text-3xl--line-height: calc(2.25 / 1.875);\n--text-4xl: 2.25rem;   --text-4xl--line-height: calc(2.5 / 2.25);\n--text-5xl: 3rem;      --text-5xl--line-height: 1;\n--text-6xl: 3.75rem;   --text-6xl--line-height: 1;\n--text-7xl: 4.5rem;    --text-7xl--line-height: 1;\n--text-8xl: 6rem;      --text-8xl--line-height: 1;\n--text-9xl: 8rem;      --text-9xl--line-height: 1;`} />
-                    <p className="text-xs text-muted-foreground">Adjusting these directly impacts all corresponding <code>text-*</code> utilities—prefer semantic token overrides unless you intend to globally shift the scale.</p>
-                    <p className="text-xs">Reference: <a className="underline hover:text-primary" href="https://tailwindcss.com/docs/theme" target="_blank" rel="noreferrer">Tailwind Theme & Typography Docs</a></p>
-                </section>
-
-                <section className="space-y-4">
-                    <h3 className="text-xs uppercase tracking-wider font-semibold text-muted-foreground">Font Weights</h3>
+                    <h2 className="text-xl font-semibold text-foreground flex items-center gap-2">
+                        <span>⚖️</span> Font Weights
+                    </h2>
                     <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                         {fontWeights.map(fw => (
-                            <div key={fw.token} className="rounded border border-muted/50 p-3 bg-card flex flex-col gap-1">
-                                <code className="text-[12px] font-mono bg-muted px-1 py-0.5 rounded self-start">{fw.token}</code>
-                                <span className="text-sm" style={{ fontWeight: fw.value }}>The quick brown fox ({fw.value})</span>
-                                <span className="text-xs text-muted-foreground">Utility: <code>font-{String(fw.value).charAt(0) === '1' ? 'thin' : fw.value === 200 ? 'extralight' : fw.value === 300 ? 'light' : fw.value === 400 ? 'normal' : fw.value === 500 ? 'medium' : fw.value === 600 ? 'semibold' : fw.value === 700 ? 'bold' : fw.value === 800 ? 'extrabold' : 'black'}</code></span>
+                            <div key={fw.token} className="rounded-lg border border-border p-4 bg-card flex flex-col gap-2">
+                                <code className="text-[12px] font-mono bg-muted px-2 py-1 rounded self-start text-foreground">{fw.token}</code>
+                                <span className="text-sm text-foreground" style={{ fontWeight: fw.value }}>The quick brown fox ({fw.value})</span>
+                                <span className="text-xs text-muted-foreground">Utility: <code className="bg-muted px-1 rounded text-foreground">font-{String(fw.value).charAt(0) === '1' ? 'thin' : fw.value === 200 ? 'extralight' : fw.value === 300 ? 'light' : fw.value === 400 ? 'normal' : fw.value === 500 ? 'medium' : fw.value === 600 ? 'semibold' : fw.value === 700 ? 'bold' : fw.value === 800 ? 'extrabold' : 'black'}</code></span>
                             </div>
                         ))}
                     </div>
                     <CodeBlock code={`:root { --font-weight-medium: 500; } /* Change to 520 for variable font tweak */`} />
-                    <p className="text-xs text-muted-foreground">Use weight tokens for dynamic adjustments when working with variable fonts (e.g. fluid weights on scroll) by updating <code>:root</code>.</p>
                 </section>
 
                 <section className="space-y-4">
-                    <h3 className="text-xs uppercase tracking-wider font-semibold text-muted-foreground">Radius & Typography Surfaces</h3>
-                    <p className="text-sm">Although radius tokens are not strictly text styling, they shape typographic containers (badges, code blocks, callouts). Keep consistent rounding for visual rhythm.</p>
+                    <h2 className="text-xl font-semibold text-foreground flex items-center gap-2">
+                        <span>🔘</span> Radius & Typography Surfaces
+                    </h2>
+                    <p className="text-sm text-muted-foreground">Radius tokens shape typographic containers (badges, code blocks, callouts). Keep consistent rounding for visual rhythm.</p>
                     <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                         {radiusTokens.map(r => (
-                            <div key={r.token} className="rounded-md border border-muted/50 p-4 bg-card flex flex-col gap-1 items-start">
-                                <code className="text-[12px] font-mono bg-muted px-1 py-0.5 rounded">{r.token}</code>
-                                <div className="px-3 py-2 text-xs bg-muted/40" style={{ borderRadius: r.value }}>Badge / Code</div>
+                            <div key={r.token} className="rounded-lg border border-border p-4 bg-card flex flex-col gap-2 items-start">
+                                <code className="text-[12px] font-mono bg-muted px-2 py-1 rounded text-foreground">{r.token}</code>
+                                <div className="px-3 py-2 text-xs bg-muted text-foreground" style={{ borderRadius: r.value }}>Badge / Code</div>
                                 <p className="text-xs text-muted-foreground">{r.value} – {r.usage}</p>
                             </div>
                         ))}
@@ -378,15 +380,19 @@ export const Default: Story = {
                 </section>
 
                 <section className="space-y-4">
-                    <h3 className="text-xs uppercase tracking-wider font-semibold text-muted-foreground">Override Patterns</h3>
+                    <h2 className="text-xl font-semibold text-foreground flex items-center gap-2">
+                        <span>🔧</span> Override Patterns
+                    </h2>
                     <CodeBlock code={`/* 1. Global token override */\n:root { --font-size-paragraph: 15px; }\n/* 2. Theme-specific */\n[data-theme="dark"] { --font-size-h1: 38px; }\n/* 3. Component isolated (inline style or CSS module) */\n.article-title { font-size: var(--font-size-h2); }\n/* 4. Arbitrary Tailwind value using tokens */\n<h2 class="text-[length:var(--font-size-h2)]">Heading</h2>`} />
-                    <p className="text-xs text-muted-foreground">Prefer semantic tokens in components; arbitrary utilities (<code>text-[length:...]</code>) are best for prototypes or one-off exceptions.</p>
+                    <p className="text-xs text-muted-foreground">Prefer semantic tokens in components; arbitrary utilities are best for prototypes or one-off exceptions.</p>
                 </section>
 
                 <section className="space-y-4">
-                    <h3 className="text-xs uppercase tracking-wider font-semibold text-muted-foreground">Runtime Example</h3>
+                    <h2 className="text-xl font-semibold text-foreground flex items-center gap-2">
+                        <span>⚡</span> Runtime Example
+                    </h2>
                     <CodeBlock code={`// Increase base paragraph size due to user preference slider\ndocument.documentElement.style.setProperty('--font-size-paragraph', '17px');`} />
-                    <p className="text-xs text-muted-foreground">All paragraphs using <code>text-base</code> remain semantically correct while visually adjusting to the new token value.</p>
+                    <p className="text-xs text-muted-foreground">All paragraphs using <code className="bg-muted px-1 rounded text-foreground">text-base</code> remain semantically correct while visually adjusting to the new token value.</p>
                 </section>
             </div>
         );
@@ -403,28 +409,33 @@ export const FontFamily: Story = {
         ];
 
         const CodeBlock: React.FC<{ code: string }> = ({ code }) => (
-            <pre className="bg-muted rounded-md p-3 text-[12px] font-mono overflow-auto whitespace-pre-wrap">{code}</pre>
+            <pre className="bg-muted rounded-lg p-4 text-[12px] font-mono overflow-auto whitespace-pre-wrap leading-relaxed text-foreground border border-border">{code}</pre>
         );
 
         return (
-            <div className="font-sans text-foreground max-w-5xl mx-auto p-6 lg:p-10 space-y-10">
-                <header className="space-y-2">
-                    <h1 className="text-2xl font-semibold tracking-tight">Font Family & Overrides</h1>
-                    <p className="text-sm text-muted-foreground leading-relaxed">Guide to the provided font tokens (<code>--font-sans</code>, <code>--font-serif</code>, <code>--font-mono</code>) and the ways you can override them: global CSS, theme scope, Tailwind config, arbitrary utility, runtime, @font-face.</p>
-                </header>
+            <div className="sb-unstyled font-sans text-foreground max-w-5xl mx-auto p-6 space-y-10">
+                {/* Header */}
+                <div className="text-center space-y-4 pb-6 border-b border-border">
+                    <h1 className="text-3xl font-bold text-foreground">🔤 Font Family & Overrides</h1>
+                    <p className="text-muted-foreground">
+                        Guide to the provided font tokens (<code className="px-1 py-0.5 bg-muted rounded font-mono text-foreground text-xs">--font-sans</code>, <code className="px-1 py-0.5 bg-muted rounded font-mono text-foreground text-xs">--font-serif</code>, <code className="px-1 py-0.5 bg-muted rounded font-mono text-foreground text-xs">--font-mono</code>) and the ways you can override them.
+                    </p>
+                </div>
 
                 <section className="space-y-4">
-                    <h3 className="text-xs uppercase tracking-wider text-muted-foreground font-semibold">Quick Examples</h3>
+                    <h2 className="text-xl font-semibold text-foreground flex items-center gap-2">
+                        <span>✨</span> Quick Examples
+                    </h2>
                     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                         {fontPreviews.map(fp => (
-                            <div key={fp.token} className={`rounded-lg border border-muted/60 bg-card shadow-sm p-4 flex flex-col gap-2 ${fp.className}`}>
+                            <div key={fp.token} className={`rounded-lg border border-border bg-card p-4 flex flex-col gap-2 ${fp.className}`}>
                                 <div className="flex items-center justify-between">
-                                    <span className="text-sm font-medium">{fp.label}</span>
-                                    <code className="text-[10px] px-1 py-0.5 bg-muted rounded font-mono">{fp.className}</code>
+                                    <span className="text-sm font-medium text-foreground">{fp.label}</span>
+                                    <code className="text-[10px] px-1.5 py-0.5 bg-muted rounded font-mono text-foreground">{fp.className}</code>
                                 </div>
-                                <p className="text-[12px] text-muted-foreground">token: <code>{fp.token}</code></p>
-                                <p className="text-sm leading-relaxed">The quick brown fox jumps over the lazy dog. 0123456789 & symbols !?@#$</p>
-                                <div className="flex flex-wrap gap-2 mt-2">
+                                <p className="text-[12px] text-muted-foreground">token: <code className="text-foreground">{fp.token}</code></p>
+                                <p className="text-sm leading-relaxed text-foreground">The quick brown fox jumps over the lazy dog. 0123456789 & symbols !?@#$</p>
+                                <div className="flex flex-wrap gap-2 mt-2 text-foreground">
                                     <span className="text-xs font-light">Light</span>
                                     <span className="text-xs font-normal">Regular</span>
                                     <span className="text-xs font-medium">Medium</span>
@@ -436,78 +447,104 @@ export const FontFamily: Story = {
                     </div>
                 </section>
 
-                <section className="space-y-3">
-                    <h3 className="text-xs uppercase tracking-wider text-muted-foreground font-semibold">Arbitrary Utility</h3>
-                    <p className="text-sm">Use arbitrary values to prototype font stacks without global changes.</p>
+                <section className="space-y-4">
+                    <h2 className="text-xl font-semibold text-foreground flex items-center gap-2">
+                        <span>🎯</span> Arbitrary Utility
+                    </h2>
+                    <p className="text-sm text-muted-foreground">Use arbitrary values to prototype font stacks without global changes.</p>
                     <CodeBlock code={`<p class="font-[Inter,system-ui,-apple-system]">Using arbitrary font family</p>`} />
                     <CodeBlock code={`<p class="font-[var(--font-sans)]">Using var(--font-sans)</p>`} />
                 </section>
 
-                <section className="space-y-3">
-                    <h3 className="text-xs uppercase tracking-wider text-muted-foreground font-semibold">Global Override</h3>
-                    <p className="text-sm">Set tokens once in <code>:root</code> for app-wide consistency.</p>
+                <section className="space-y-4">
+                    <h2 className="text-xl font-semibold text-foreground flex items-center gap-2">
+                        <span>🌍</span> Global Override
+                    </h2>
+                    <p className="text-sm text-muted-foreground">Set tokens once in <code className="px-1 py-0.5 bg-muted rounded font-mono text-foreground text-xs">:root</code> for app-wide consistency.</p>
                     <CodeBlock code={`/* global.css */\n:root {\n  --font-sans: "Inter", system-ui, sans-serif;\n  --font-serif: "Merriweather", Georgia, serif;\n  --font-mono: "Fira Code", ui-monospace, monospace;\n}`} />
                 </section>
 
-                <section className="space-y-3">
-                    <h3 className="text-xs uppercase tracking-wider text-muted-foreground font-semibold">Fallback Stacks</h3>
-                    <p className="text-sm">Always include a graceful fallback chain.</p>
+                <section className="space-y-4">
+                    <h2 className="text-xl font-semibold text-foreground flex items-center gap-2">
+                        <span>🔗</span> Fallback Stacks
+                    </h2>
+                    <p className="text-sm text-muted-foreground">Always include a graceful fallback chain.</p>
                     <CodeBlock code={`--font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";`} />
                     <CodeBlock code={`body { font-family: var(--font-sans); }\nh1, h2 { font-family: var(--font-serif); }`} />
                 </section>
 
-                <section className="space-y-3">
-                    <h3 className="text-xs uppercase tracking-wider text-muted-foreground font-semibold">Override Methods</h3>
-                    <ul className="text-sm list-disc pl-5 space-y-1">
-                        <li><strong>Global CSS</strong> — change tokens in <code>:root</code>.</li>
-                        <li><strong>Theme Scope</strong> — override inside <code>[data-theme="dark"]</code>.</li>
-                        <li><strong>Tailwind Config</strong> — extend <code>fontFamily</code> with token references.</li>
-                        <li><strong>Arbitrary Utility</strong> — e.g. <code>font-[Lora,serif]</code> for trials.</li>
-                        <li><strong>Runtime JS</strong> — set via <code>document.documentElement.style.setProperty</code>.</li>
-                        <li><strong>@font-face</strong> — load font then map to token.</li>
-                    </ul>
+                <section className="space-y-4">
+                    <h2 className="text-xl font-semibold text-foreground flex items-center gap-2">
+                        <span>⚙️</span> Override Methods
+                    </h2>
+                    <div className="bg-card border border-border rounded-lg p-6">
+                        <ul className="text-sm list-disc pl-5 space-y-2 text-foreground">
+                            <li><strong className="text-foreground">Global CSS</strong> — change tokens in <code className="px-1 py-0.5 bg-muted rounded font-mono text-foreground text-xs">:root</code>.</li>
+                            <li><strong className="text-foreground">Theme Scope</strong> — override inside <code className="px-1 py-0.5 bg-muted rounded font-mono text-foreground text-xs">[data-theme="dark"]</code>.</li>
+                            <li><strong className="text-foreground">Tailwind Config</strong> — extend <code className="px-1 py-0.5 bg-muted rounded font-mono text-foreground text-xs">fontFamily</code> with token references.</li>
+                            <li><strong className="text-foreground">Arbitrary Utility</strong> — e.g. <code className="px-1 py-0.5 bg-muted rounded font-mono text-foreground text-xs">font-[Lora,serif]</code> for trials.</li>
+                            <li><strong className="text-foreground">Runtime JS</strong> — set via <code className="px-1 py-0.5 bg-muted rounded font-mono text-foreground text-xs">document.documentElement.style.setProperty</code>.</li>
+                            <li><strong className="text-foreground">@font-face</strong> — load font then map to token.</li>
+                        </ul>
+                    </div>
                 </section>
 
-                <section className="space-y-3">
-                    <h3 className="text-xs uppercase tracking-wider text-muted-foreground font-semibold">@font-face Example</h3>
+                <section className="space-y-4">
+                    <h2 className="text-xl font-semibold text-foreground flex items-center gap-2">
+                        <span>📝</span> @font-face Example
+                    </h2>
                     <CodeBlock code={`@font-face {\n  font-family: "Acme";\n  src: url(/fonts/Acme.woff2) format("woff2");\n  font-display: swap;\n}\n:root { --font-sans: "Acme", system-ui, sans-serif; }`} />
                 </section>
 
-                <section className="space-y-3">
-                    <h3 className="text-xs uppercase tracking-wider text-muted-foreground font-semibold">Runtime Override</h3>
+                <section className="space-y-4">
+                    <h2 className="text-xl font-semibold text-foreground flex items-center gap-2">
+                        <span>⚡</span> Runtime Override
+                    </h2>
                     <CodeBlock code={`document.documentElement.style.setProperty('--font-sans', '"Readable Sans", system-ui, sans-serif');`} />
                 </section>
 
-                <section className="space-y-3">
-                    <h3 className="text-xs uppercase tracking-wider text-muted-foreground font-semibold">Performance & Accessibility</h3>
-                    <ul className="text-sm list-disc pl-5 space-y-1">
-                        <li>Use <code>font-display: swap</code> to prevent invisible text.</li>
-                        <li>Subset fonts for smaller payloads.</li>
-                        <li>Validate glyph clarity: <code>1 l I 0 O</code>.</li>
-                        <li>Keep adequate contrast & size for body text.</li>
-                        <li>Prefer system fonts where branding not required.</li>
-                    </ul>
+                <section className="space-y-4">
+                    <h2 className="text-xl font-semibold text-foreground flex items-center gap-2">
+                        <span>♿</span> Performance & Accessibility
+                    </h2>
+                    <div className="bg-card border border-border rounded-lg p-6">
+                        <ul className="text-sm list-disc pl-5 space-y-2 text-foreground">
+                            <li>Use <code className="px-1 py-0.5 bg-muted rounded font-mono text-foreground text-xs">font-display: swap</code> to prevent invisible text.</li>
+                            <li>Subset fonts for smaller payloads.</li>
+                            <li>Validate glyph clarity: <code className="px-1 py-0.5 bg-muted rounded font-mono text-foreground text-xs">1 l I 0 O</code>.</li>
+                            <li>Keep adequate contrast & size for body text.</li>
+                            <li>Prefer system fonts where branding not required.</li>
+                        </ul>
+                    </div>
                 </section>
 
-                <section className="space-y-3">
-                    <h3 className="text-xs uppercase tracking-wider text-muted-foreground font-semibold">Verification Checklist</h3>
-                    <ol className="text-sm list-decimal pl-5 space-y-1">
-                        <li>Inspect computed <code>font-family</code> in DevTools.</li>
-                        <li>Throttle network to observe fallback behavior.</li>
-                        <li>Check responsive breakpoints for overflow.</li>
-                        <li>Review performance (Lighthouse / WebPageTest).</li>
-                        <li>Confirm theme variants inherit properly.</li>
-                    </ol>
+                <section className="space-y-4">
+                    <h2 className="text-xl font-semibold text-foreground flex items-center gap-2">
+                        <span>✅</span> Verification Checklist
+                    </h2>
+                    <div className="bg-card border border-border rounded-lg p-6">
+                        <ol className="text-sm list-decimal pl-5 space-y-2 text-foreground">
+                            <li>Inspect computed <code className="px-1 py-0.5 bg-muted rounded font-mono text-foreground text-xs">font-family</code> in DevTools.</li>
+                            <li>Throttle network to observe fallback behavior.</li>
+                            <li>Check responsive breakpoints for overflow.</li>
+                            <li>Review performance (Lighthouse / WebPageTest).</li>
+                            <li>Confirm theme variants inherit properly.</li>
+                        </ol>
+                    </div>
                 </section>
 
-                <section className="space-y-3">
-                    <h3 className="text-xs uppercase tracking-wider text-muted-foreground font-semibold">Practical Tips</h3>
-                    <ul className="text-sm list-disc pl-5 space-y-1">
-                        <li>Use variables for quick brand swaps.</li>
-                        <li>Prefer semantic utilities + tokens over hard-coded stacks.</li>
-                        <li>Keep line length ~70–90 chars for readability.</li>
-                        <li>Test dark/high-contrast themes for legibility.</li>
-                    </ul>
+                <section className="space-y-4">
+                    <h2 className="text-xl font-semibold text-foreground flex items-center gap-2">
+                        <span>💡</span> Practical Tips
+                    </h2>
+                    <div className="bg-card border border-border rounded-lg p-6">
+                        <ul className="text-sm list-disc pl-5 space-y-2 text-foreground">
+                            <li>Use variables for quick brand swaps.</li>
+                            <li>Prefer semantic utilities + tokens over hard-coded stacks.</li>
+                            <li>Keep line length ~70–90 chars for readability.</li>
+                            <li>Test dark/high-contrast themes for legibility.</li>
+                        </ul>
+                    </div>
                 </section>
             </div>
         );
