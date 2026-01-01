@@ -177,10 +177,9 @@ export const MultiStepItem = React.forwardRef<HTMLDivElement, MultiStepItemProps
                 isDisabled && "opacity-50 cursor-not-allowed"
               )}
               onClick={handleClick}
-              role="tab"
-              aria-selected={isActive}
+              aria-label={label}
+              aria-current={isActive ? "step" : undefined}
               aria-disabled={isDisabled}
-              tabIndex={isDisabled ? -1 : 0}
             >
               {renderIcon()}
             </div>
