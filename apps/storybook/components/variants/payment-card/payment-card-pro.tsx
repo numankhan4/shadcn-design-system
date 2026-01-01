@@ -1,8 +1,7 @@
 ﻿"use client"
 
 import * as React from "react"
-import { Card } from '@c4/reactui/components/ui/card'
-import { Badge } from '@c4/reactui/components/ui/badge'
+import { Card, Badge } from '@c4/reactui'
 import {
   getCardType,
   formatCardNumber,
@@ -182,9 +181,9 @@ const logoSizeClasses = {
 
 const statusColors: Record<PaymentCardProStatus, string> = {
   success: "bg-success text-white",
-  warning: "bg-amber-500 text-white",
-  error: "bg-red-500 text-white",
-  info: "bg-blue-500 text-white",
+  warning: "bg-warning text-white",
+  error: "bg-destructive text-white",
+  info: "bg-primary-alt text-white",
   default: "bg-gray-400 text-white",
 }
 

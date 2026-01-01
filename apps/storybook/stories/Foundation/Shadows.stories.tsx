@@ -387,66 +387,74 @@ type Story = StoryObj;
 
 const TokenCard: React.FC<{ token: ShadowTokenInfo }> = ({ token }) => (
     <div
-        className="rounded-lg p-3 flex flex-col gap-2 text-xs border"
+        className="rounded-lg p-3 flex flex-col gap-2 text-xs border border-border bg-card text-foreground"
         style={{
             boxShadow: token.name.startsWith("--shadow-") ? `var(${token.name})` : undefined,
-            background: 'var(--card)',
-            borderColor: 'var(--custom-border-alt)',
-            color: 'var(--popover-foreground)'
         }}
     >
-        <div className="font-medium">{token.name}</div>
-        <div className="font-mono text-[10px] break-all" style={{ opacity: 0.85 }}>{token.value}</div>
-        <div style={{ opacity: 0.9 }}>{token.usage}</div>
-        {token.category && <span className="inline-block text-[10px] px-1 py-0.5 rounded w-max font-mono" style={{
-            background: 'var(--primary)',
-            color: 'var(--primary-foreground)',
-            border: '1px solid var(--primary-alt)'
-        }}>{token.category}</span>}
+        <div className="font-medium text-foreground">{token.name}</div>
+        <div className="font-mono text-[10px] break-all text-muted-foreground">{token.value}</div>
+        <div className="text-muted-foreground">{token.usage}</div>
+        {token.category && <span className="inline-block text-[10px] px-2 py-0.5 rounded w-max font-mono bg-primary text-primary-foreground">{token.category}</span>}
     </div>
 );
 
 const CompositeCard: React.FC<{ group: { id: string; label: string; layers: string[]; usage: string } }> = ({ group }) => (
     <div
-        className="rounded-lg p-4 flex flex-col gap-2 text-xs border"
+        className="rounded-lg p-4 flex flex-col gap-2 text-xs border border-border bg-card text-foreground"
         style={{
             boxShadow: group.layers.join(", "),
-            background: 'var(--card)',
-            borderColor: 'var(--custom-border-alt)',
-            color: 'var(--popover-foreground)'
         }}
     >
-        <div className="font-medium">{group.label}</div>
-        <div className="font-mono text-[10px] break-all" style={{ opacity: 0.85 }}>{group.layers.join(", ")}</div>
-        <div style={{ opacity: 0.9 }}>{group.usage}</div>
-        <div className="text-[10px]" style={{ opacity: 0.7 }}>Elevation layers: {group.layers.length}</div>
+        <div className="font-medium text-foreground">{group.label}</div>
+        <div className="font-mono text-[10px] break-all text-muted-foreground">{group.layers.join(", ")}</div>
+        <div className="text-muted-foreground">{group.usage}</div>
+        <div className="text-[10px] text-muted-foreground">Elevation layers: {group.layers.length}</div>
     </div>
 );
 
 export const ShadowShowcase: Story = {
     name: "Shadow Tokens",
     render: () => (
-        <div className="space-y-16 p-4">
+        <div className="sb-unstyled space-y-12 p-6 max-w-6xl mx-auto">
+            {/* Header */}
+            <div className="text-center space-y-4 pb-6 border-b border-border">
+                <h1 className="text-3xl font-bold text-foreground">🌑 Shadow & Elevation System</h1>
+                <p className="text-muted-foreground">
+                    Comprehensive shadow token system with 28 variables organized by category.
+                </p>
+            </div>
+
             {/* Composite elevation examples */}
-            <section className="space-y-4 mb-4" aria-labelledby="composite-heading">
-                <h3 id="composite-heading" className="text-base font-semibold">Composite Elevations</h3>
+            <section className="space-y-4" aria-labelledby="composite-heading">
+                <h2 id="composite-heading" className="text-xl font-semibold text-foreground flex items-center gap-2">
+                    <span>🔗</span> Composite Elevations
+                </h2>
+                <p className="text-sm text-muted-foreground">Multi-layer shadows for richer depth perception.</p>
                 <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
                     {compositeGroups.map(c => <CompositeCard key={c.id} group={c} />)}
                 </div>
             </section>
+
             {/* Base elevation tokens */}
-            <section className="space-y-4 mb-4" aria-labelledby="base-heading">
-                <h3 id="base-heading" className="text-base font-semibold">Base Elevation Tokens</h3>
-                <p className="text-xs" style={{ color: 'var(--muted-foreground)' }}>Foundation shadow layers using primary color for consistent elevation.</p>
+            <section className="space-y-4" aria-labelledby="base-heading">
+                <h2 id="base-heading" className="text-xl font-semibold text-foreground flex items-center gap-2">
+                    <span>📦</span> Base Elevation Tokens
+                </h2>
+                <p className="text-sm text-muted-foreground">Foundation shadow layers using primary color for consistent elevation.</p>
                 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
                     {baseTokens.map(t => <TokenCard key={t.name} token={t} />)}
                 </div>
             </section>
+
             {/* Semantic shadow tokens by category */}
             {Object.entries(semanticTokens).map(([category, tokens]) => (
-                <section key={category} className="space-y-4 mb-4" aria-labelledby={`${category}-heading`}>
-                    <h3 id={`${category}-heading`} className="text-base font-semibold capitalize">{category} Shadows</h3>
-                    <p className="text-xs" style={{ color: 'var(--muted-foreground)' }}>
+                <section key={category} className="space-y-4" aria-labelledby={`${category}-heading`}>
+                    <h2 id={`${category}-heading`} className="text-xl font-semibold text-foreground capitalize flex items-center gap-2">
+                        <span>{category === 'custom' ? '🛠️' : category === 'default' ? '⚙️' : category === 'primary' ? '🎯' : '📋'}</span>
+                        {category} Shadows
+                    </h2>
+                    <p className="text-sm text-muted-foreground">
                         {category === 'custom' && 'Custom utility shadows for specialized use cases.'}
                         {category === 'default' && 'Default elevation shadows using primary brand color.'}
                         {category === 'primary' && 'Primary branded shadows for key UI elements and CTAs.'}
@@ -462,45 +470,45 @@ export const ShadowShowcase: Story = {
                     </div>
                 </section>
             ))}
+
             {/* Visual comparison strip */}
-            <section className="space-y-4 mb-4" aria-labelledby="comparison-heading">
-                <h3 id="comparison-heading" className="text-base font-semibold">Relative Elevation Strip</h3>
-                    <p className="text-xs" style={{ color: 'var(--foreground)' }}>Each elevation tile flexes equally to occupy the full row. On very small screens tiles will wrap while still distributing space evenly.</p>
-                    <div className="flex flex-wrap gap-4">
-                        {[
-                            { label: "2xs", value: "var(--shadow-2xs)" },
-                            { label: "xs", value: "var(--shadow-xs)" },
-                            { label: "sm", value: "var(--shadow-sm-1), var(--shadow-sm-2)" },
-                            { label: "md", value: "var(--shadow-md-1), var(--shadow-md-2)" },
-                            { label: "lg", value: "var(--shadow-lg-1), var(--shadow-lg-2)" },
-                            { label: "xl", value: "var(--shadow-xl-1), var(--shadow-xl-2)" },
-                            { label: "2xl", value: "var(--shadow-2xl)" }
-                        ].map(item => (
-                            <div
-                                key={item.label}
-                                className="flex-1 min-w-[120px] h-24 rounded-md border flex flex-col items-center justify-center text-xs"
-                                style={{
-                                    boxShadow: item.value,
-                                    background: 'var(--card)',
-                                    borderColor: 'var(--custom-border-alt)',
-                                    color: 'var(--popover-foreground)'
-                                }}
-                            >
-                                <span className="font-medium">{item.label}</span>
-                                <span className="text-[10px] font-mono" style={{ opacity: 0.7 }}>{item.value.replace(/var\(|\)/g, "")}</span>
-                            </div>
-                        ))}
-                    </div>
+            <section className="space-y-4" aria-labelledby="comparison-heading">
+                <h2 id="comparison-heading" className="text-xl font-semibold text-foreground flex items-center gap-2">
+                    <span>📊</span> Relative Elevation Strip
+                </h2>
+                <p className="text-sm text-muted-foreground">Each elevation tile flexes equally to occupy the full row. On very small screens tiles will wrap while still distributing space evenly.</p>
+                <div className="flex flex-wrap gap-4">
+                    {[
+                        { label: "2xs", value: "var(--shadow-2xs)" },
+                        { label: "xs", value: "var(--shadow-xs)" },
+                        { label: "sm", value: "var(--shadow-sm-1), var(--shadow-sm-2)" },
+                        { label: "md", value: "var(--shadow-md-1), var(--shadow-md-2)" },
+                        { label: "lg", value: "var(--shadow-lg-1), var(--shadow-lg-2)" },
+                        { label: "xl", value: "var(--shadow-xl-1), var(--shadow-xl-2)" },
+                        { label: "2xl", value: "var(--shadow-2xl)" }
+                    ].map(item => (
+                        <div
+                            key={item.label}
+                            className="flex-1 min-w-[120px] h-24 rounded-md border border-border bg-card flex flex-col items-center justify-center text-xs"
+                            style={{
+                                boxShadow: item.value,
+                            }}
+                        >
+                            <span className="font-medium text-foreground">{item.label}</span>
+                            <span className="text-[10px] font-mono text-muted-foreground">{item.value.replace(/var\(|\)/g, "")}</span>
+                        </div>
+                    ))}
+                </div>
             </section>
+
             {/* Implementation guidance code samples */}
-            <section className="space-y-3" aria-labelledby="code-heading">
-                <h3 id="code-heading" className="text-base font-semibold">Implementation Examples</h3>
-                <pre className="p-4 rounded-md text-[12px] overflow-auto font-mono" style={{
-                    background: 'var(--card)',
-                    color: 'var(--foreground)',
-                    border: '1px solid var(--custom-border-alt)',
-                    boxShadow: 'var(--shadow-sm-1), var(--shadow-sm-2)'
-                }}><code>{`/* Composite medium elevation */
+            <section className="space-y-4" aria-labelledby="code-heading">
+                <h2 id="code-heading" className="text-xl font-semibold text-foreground flex items-center gap-2">
+                    <span>💻</span> Implementation Examples
+                </h2>
+                <pre className="p-4 rounded-lg text-[12px] overflow-auto font-mono bg-muted text-foreground border border-border"
+                    style={{ boxShadow: 'var(--shadow-sm-1), var(--shadow-sm-2)' }}
+                ><code>{`/* Composite medium elevation */
 .card-medium {
     box-shadow: var(--shadow-md-1), var(--shadow-md-2);
 }
