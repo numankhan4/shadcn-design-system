@@ -171,6 +171,7 @@ export const Playground: Story = {
         label: 'Premium Option',
         description: 'The premium choice with additional features',
       },
+      
     ];
 
     if (args.variant === 'card') {
@@ -564,7 +565,7 @@ export const CardStyleSelection: Story = {
         price: '$9',
         period: '/month',
         description: 'Perfect for individuals getting started',
-        features: ['5 projects', '10GB storage', 'Email support'],
+        features: ['5 projects', '10GB storage', 'Email support', 'Basic analytics'],
       },
       {
         value: 'pro',

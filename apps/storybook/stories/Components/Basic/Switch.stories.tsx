@@ -795,7 +795,7 @@ export const Interactive: Story = {
             </div>
             <button
               onClick={handleToggleAll}
-              className="text-sm text-primary hover:underline"
+              className="text-sm text-primary-alt hover:underline"
             >
               {enabledCount === totalCount ? "Disable All" : "Enable All"}
             </button>
@@ -908,7 +908,7 @@ export default function InteractiveSwitchDemo() {
           </div>
           <button
             onClick={handleToggleAll}
-            className="text-sm text-primary hover:underline"
+            className="text-sm text-primary-alt hover:underline"
           >
             {enabledCount === totalCount ? "Disable All" : "Enable All"}
           </button>

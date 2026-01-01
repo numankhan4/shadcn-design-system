@@ -627,7 +627,7 @@ export const UnicodeFlags: Story = {
               To enable Unicode emoji flags, use{" "}
                 <code>{value}</code>
             </p>
-            <p>âš ï¸ Note: Windows 10 may show 2-letter codes instead of emojis.</p>
+            <p>⚠️ Note: Windows 10 may show 2-letter codes instead of emojis.</p>
           </span>
                 </FieldDescription>
             </Field>
