@@ -96,7 +96,6 @@ export const MultiStepContent = React.forwardRef<HTMLDivElement, MultiStepConten
     return (
       <div
         ref={ref}
-        role="region"
         aria-hidden={!isActive}
         className={cn(
           "pl-12 pb-4 pr-4",
