@@ -1,0 +1,29 @@
+import React, { forwardRef } from 'react';
+import { LucideProps } from 'lucide-react';
+
+export const CakeSliceIcon = forwardRef<SVGSVGElement, LucideProps>(({
+  size = 24,
+  color = 'currentColor',
+  strokeWidth = 1.5,
+  absoluteStrokeWidth = false,
+  ...rest
+}, ref) => {
+  return (
+    <svg
+      ref={ref}
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke={color}
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      {...rest}
+    >
+      <path d="M7.2 7.9L3 11V20C3 20.6 3.4 21 4 21H20C20.6 21 21 20.6 21 20V11C21 9 18 5 14 3L10.4 5.6M16 13H3M16 17H3M11 7C11 8.10457 10.1046 9 9 9C7.89543 9 7 8.10457 7 7C7 5.89543 7.89543 5 9 5C10.1046 5 11 5.89543 11 7Z"  stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" vectorEffect={absoluteStrokeWidth ? 'non-scaling-stroke' : undefined} />
+    </svg>
+  );
+});
+
+CakeSliceIcon.displayName = "CakeSliceIcon";
