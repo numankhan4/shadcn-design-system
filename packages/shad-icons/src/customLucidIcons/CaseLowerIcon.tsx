@@ -1,0 +1,29 @@
+import React, { forwardRef } from 'react';
+import { LucideProps } from 'lucide-react';
+
+export const CaseLowerIcon = forwardRef<SVGSVGElement, LucideProps>(({
+  size = 24,
+  color = 'currentColor',
+  strokeWidth = 1.5,
+  absoluteStrokeWidth = false,
+  ...rest
+}, ref) => {
+  return (
+    <svg
+      ref={ref}
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke={color}
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      {...rest}
+    >
+      <path d="M10 9V15M14 7V15M10 12C10 13.6569 8.65685 15 7 15C5.34315 15 4 13.6569 4 12C4 10.3431 5.34315 9 7 9C8.65685 9 10 10.3431 10 12ZM20 12C20 13.6569 18.6569 15 17 15C15.3431 15 14 13.6569 14 12C14 10.3431 15.3431 9 17 9C18.6569 9 20 10.3431 20 12Z"  stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" vectorEffect={absoluteStrokeWidth ? 'non-scaling-stroke' : undefined} />
+    </svg>
+  );
+});
+
+CaseLowerIcon.displayName = "CaseLowerIcon";

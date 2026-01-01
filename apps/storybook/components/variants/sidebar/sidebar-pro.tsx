@@ -1,11 +1,8 @@
 ﻿'use client';
 import { useState, useRef, useEffect, createContext, useContext, ReactNode } from "react";
-import { ChevronRightIcon, Home, User, Search, SearchIcon, ChevronLeft, PinOffIcon, PinIcon } from "@c4/shad-icons";
-import { Tooltip, TooltipContent, TooltipTrigger } from '@c4/reactui/components/ui/tooltip'
-
-import { Input } from '@c4/reactui/components/ui/Input';
-import {
-  Sidebar,
+import { ChevronRightIcon, Home, User, SearchIcon, PinOffIcon, PinIcon } from "@c4/shad-icons";
+import { Tooltip, TooltipContent, TooltipTrigger, Input,
+   Sidebar,
   SidebarContent,
   SidebarGroup,
   SidebarGroupContent,
@@ -16,12 +13,11 @@ import {
   SidebarHeader,
   SidebarFooter,
   useSidebar,
-} from '@c4/reactui/components/ui/sidebar';
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@c4/reactui/components/ui/collapsible';
-import { Button } from '@c4/reactui/components/ui/Button'
-// import { useIsMobile } from "@/hooks/use-mobile";
-
-// import { useIsMobile } from "@/hooks/use-mobile";
+  Collapsible, 
+  CollapsibleContent, 
+  CollapsibleTrigger,
+  Button
+ } from '@c4/reactui'
 
 const MOBILE_BREAKPOINT = 768;
 
@@ -111,6 +107,7 @@ const sizes = {
   'md': "h-9 text-md",
   'lg': "h-10 text-lg",
 }
+
 // Main SidebarPro Component
 export interface SidebarProProps {
   children: ReactNode;
@@ -713,7 +710,7 @@ export const SidebarProGroupLabel = ({
   }
 
   return (
-    <SidebarGroupLabel className={cn("px-2 text-xs font-medium text-muted-foreground/70  tracking-wider", className)}>
+    <SidebarGroupLabel className={cn("px-2 text-xs font-medium text-muted-foreground tracking-wider", className)}>
       {children}
     </SidebarGroupLabel>
   );
@@ -828,6 +825,7 @@ export const SidebarProMenuItem = ({
     const menuButton = (
       <SidebarMenuButton
         isActive={active}
+        aria-label={label}
         className={cn(
           "gap-2 h-7 px-2 py-2",
           hovered && !active && "bg-sidebar-accent/50",
@@ -860,13 +858,13 @@ export const SidebarProMenuItem = ({
     );
 
     return (
-      <Collapsible open={expanded} onOpenChange={() => handleItemClick(itemData)}>
-        <SidebarMenuItem className={className}>
+      <SidebarMenuItem className={className}>
+        <Collapsible open={expanded} onOpenChange={() => handleItemClick(itemData)}>
           <CollapsibleTrigger asChild>
             {effectiveLayout === "compact" && !isShowLabel ? (
               <Tooltip>
                 <TooltipTrigger
-                  onClick={(e) => {
+                  onClick={(e: React.MouseEvent) => {
                     e.stopPropagation();
                     handleItemClick(itemData);
                   }}
@@ -882,15 +880,15 @@ export const SidebarProMenuItem = ({
               menuButton
             )}
           </CollapsibleTrigger>
-        </SidebarMenuItem>
-        <CollapsibleContent>
-          <div className={cn("ml-3.5 border-l border-border pl-2 mt-2", indicatorClassname)}>
-            <SidebarMenu>
-              {children}
-            </SidebarMenu>
-          </div>
-        </CollapsibleContent>
-      </Collapsible>
+          <CollapsibleContent>
+            <div className={cn("ml-3.5 border-l border-border pl-2 mt-2", indicatorClassname)}>
+              <SidebarMenu>
+                {children}
+              </SidebarMenu>
+            </div>
+          </CollapsibleContent>
+        </Collapsible>
+      </SidebarMenuItem>
     );
   }
 
@@ -902,6 +900,7 @@ export const SidebarProMenuItem = ({
             <TooltipTrigger asChild>
               <SidebarMenuButton
                 isActive={active}
+                aria-label={label}
                 className={cn(
                   "gap-2 h-7 px-2 py-2",
                   hovered && !active && "bg-sidebar-accent/50",
@@ -909,7 +908,7 @@ export const SidebarProMenuItem = ({
                   active && "bg-sidebar-accent "
                 )}
                 onMouseEnter={() => handleMouseEnter(id, level, !!children)}
-                onClick={(e) => {
+                onClick={(e: React.MouseEvent) => {
                   e.stopPropagation();
                   handleItemClick(itemData);
                 }}
@@ -929,6 +928,7 @@ export const SidebarProMenuItem = ({
         ) : (
           <SidebarMenuButton
             isActive={active}
+            aria-label={label}
             className={cn(
               "gap-2 h-7 px-2 py-1",
               hovered && !active && "bg-sidebar-accent/50",
@@ -938,7 +938,7 @@ export const SidebarProMenuItem = ({
               isShowLabel && !temporarilyExpanded && "px-0"
             )}
             onMouseEnter={() => handleMouseEnter(id, level, !!children)}
-            onClick={(e) => {
+            onClick={(e: React.MouseEvent) => {
               e.stopPropagation();
               handleItemClick(itemData);
             }}
@@ -1002,7 +1002,7 @@ export const DefaultSidebarProHeader = () => {
               type="search"
               placeholder="Search here"
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={(e: React.ChangeEvent<HTMLInputElement>) => setSearchQuery(e.target.value)}
               className="h-9 pl-9 text-sm w-full"
             />
           </div>
@@ -1220,7 +1220,9 @@ export const DefaultSidebarProFooter = ({
       )}
       {effectiveLayout === "compact" && (
         <div className="flex flex-col items-center">
-          <button className="w-8 h-8 rounded-full bg-sidebar-accent flex items-center justify-center cursor-pointer hover:bg-sidebar-accent/80 transition-colors">
+          <button 
+            aria-label="User profile"
+            className="w-8 h-8 rounded-full bg-sidebar-accent flex items-center justify-center cursor-pointer hover:bg-sidebar-accent/80 transition-colors">
             <User className="w-4 h-4 text-sidebar-accent-foreground" />
           </button>
         </div>
@@ -1247,6 +1249,7 @@ export const SidebarProPinButton = ({
       }}
       variant={'ghost'}
       className={className}
+      aria-label={isPinned ? "Unpin sidebar" : "Pin sidebar"}
     >
       {isPinned ? (
         <>
