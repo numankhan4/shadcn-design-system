@@ -131,7 +131,22 @@ allVersions.sort((a, b) => {
   return 0;
 });
 
+// Optimize data: truncate long entries and limit items per section for smaller bundle
+const optimizedVersions = allVersions.map(v => ({
+  ...v,
+  sections: Object.fromEntries(
+    Object.entries(v.sections).map(([key, items]) => [
+      key,
+      items.slice(0, 10).map(item => item.length > 120 ? item.substring(0, 117) + '...' : item)
+    ])
+  )
+}));
+
+// Get unique packages for filter
+const uniquePackages = [...new Set(allVersions.map(v => v.packageName))];
+
 console.log(`✅ Discovered ${allVersions.length} total versions\n`);
+console.log(`📦 Packages: ${uniquePackages.join(', ')}\n`);
 
 // Ensure output directory exists
 if (!fs.existsSync(storiesDir)) {
@@ -142,8 +157,9 @@ if (!fs.existsSync(storiesDir)) {
 // Uses design system tokens from @c4/design-tokens for theme support (light/dark/high-contrast)
 const componentCode = `'use client';
 
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { Badge } from '@c4/reactui/components/ui/badge';
+import { Button } from '@c4/reactui/components/ui/Button';
 
 interface ChangelogItem {
   version: string;
@@ -152,98 +168,200 @@ interface ChangelogItem {
   icon: string;
 }
 
-const changelogData: ChangelogItem[] = ${JSON.stringify(allVersions)};
+const changelogData: ChangelogItem[] = ${JSON.stringify(optimizedVersions)};
+const packages = ${JSON.stringify(uniquePackages)};
+const packageIcons: Record<string, string> = ${JSON.stringify(packageIcons)};
 
 export const ChangelogViewer = () => {
-  // State to track expanded sections: { versionIndex-sectionTitle: boolean }
+  const [selectedPackage, setSelectedPackage] = useState<string>('all');
+  const [expandedCards, setExpandedCards] = useState<Record<number, boolean>>({});
   const [expandedSections, setExpandedSections] = useState<Record<string, boolean>>({});
+  const [showAllVersions, setShowAllVersions] = useState(false);
 
-  const toggleSection = (key: string) => {
-    setExpandedSections((prev) => ({
-      ...prev,
-      [key]: !prev[key],
-    }));
+  // Filter and limit versions
+  const filteredData = useMemo(() => {
+    let data = selectedPackage === 'all' 
+      ? changelogData 
+      : changelogData.filter(item => item.packageName === selectedPackage);
+    
+    // Show only first 5 versions unless expanded
+    return showAllVersions ? data : data.slice(0, 5);
+  }, [selectedPackage, showAllVersions]);
+
+  const totalVersions = selectedPackage === 'all' 
+    ? changelogData.length 
+    : changelogData.filter(item => item.packageName === selectedPackage).length;
+
+  const toggleCard = (idx: number) => {
+    setExpandedCards(prev => ({ ...prev, [idx]: !prev[idx] }));
   };
 
-  // Using design system semantic tokens for theme support
+  const toggleSection = (key: string) => {
+    setExpandedSections(prev => ({ ...prev, [key]: !prev[key] }));
+  };
+
   const getSectionColors = (title: string): string => {
     const colorMap: Record<string, string> = {
-      'Major Changes': 'bg-[var(--opacity-destructive-10)] text-destructive',
-      'Minor Changes': 'bg-[var(--opacity-info-10)] text-info',
-      'Patch Changes': 'bg-muted text-muted-foreground',
-      'Features': 'bg-[var(--opacity-success-10)] text-success',
-      'Fixed': 'bg-[var(--opacity-warning-10)] text-warning',
-      'Changed': 'bg-[var(--opacity-neutral-10)] text-primary',
+      'Major': 'bg-[var(--opacity-destructive-10)] text-destructive border-destructive/30',
+      'Minor': 'bg-[var(--opacity-info-10)] text-info border-info/30',
+      'Patch': 'bg-muted text-muted-foreground border-muted-foreground/30',
+      'Features': 'bg-[var(--opacity-success-10)] text-success border-success/30',
+      'Fixed': 'bg-[var(--opacity-warning-10)] text-warning border-warning/30',
     };
     for (const [key, color] of Object.entries(colorMap)) {
       if (title.includes(key)) return color;
     }
-    return 'bg-[var(--opacity-info-10)] text-info';
+    return 'bg-accent text-accent-foreground border-border';
+  };
+
+  const getVersionBadgeColor = (version: string): "default" | "secondary" | "destructive" | "outline" => {
+    if (version.startsWith('1.') || version.startsWith('2.')) return 'default';
+    if (version.startsWith('0.')) return 'secondary';
+    return 'outline';
   };
 
   return (
-    <div className="sb-unstyled min-h-screen bg-background py-12 px-4">
-      <div className="sb-unstyled max-w-6xl mx-auto space-y-8">
-        <div className="sb-unstyled space-y-4 mb-8">
-          <h1 className="sb-unstyled text-4xl font-bold text-foreground">C4 Design System Changelog</h1>
-          <p className="sb-unstyled text-lg text-muted-foreground">Track all updates across packages</p>
+    <div className="sb-unstyled min-h-screen bg-background py-8 px-4">
+      <div className="sb-unstyled max-w-4xl mx-auto">
+        {/* Header */}
+        <div className="sb-unstyled mb-8">
+          <h1 className="sb-unstyled text-3xl font-bold text-foreground mb-2">Changelog</h1>
+          <p className="sb-unstyled text-muted-foreground">Track updates across C4 Design System packages</p>
         </div>
 
-        {changelogData.map((item, idx) => (
-          <div key={idx} className="sb-unstyled bg-card border border-border rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all">
-            <div className="sb-unstyled bg-primary px-6 py-4 flex items-center justify-between">
-              <div className="sb-unstyled flex items-center gap-3">
-                <h2 className="sb-unstyled text-2xl font-bold text-primary-foreground">{item.icon} {item.packageName}</h2>
-                <span className="sb-unstyled text-primary-foreground text-xl font-semibold">v{item.version}</span>
-              </div>
-              {idx === 0 && <Badge variant="secondary" className="sb-unstyled">Latest</Badge>}
-            </div>
+        {/* Package Filter */}
+        <div className="sb-unstyled flex flex-wrap gap-2 mb-6 p-3 bg-muted/30 rounded-lg border border-border">
+          <Button
+            variant={selectedPackage === 'all' ? 'default' : 'ghost'}
+            size="sm"
+            onClick={() => { setSelectedPackage('all'); setShowAllVersions(false); }}
+            className="sb-unstyled text-xs"
+          >
+            All Packages
+          </Button>
+          {packages.map(pkg => (
+            <Button
+              key={pkg}
+              variant={selectedPackage === pkg ? 'default' : 'ghost'}
+              size="sm"
+              onClick={() => { setSelectedPackage(pkg); setShowAllVersions(false); }}
+              className="sb-unstyled text-xs"
+            >
+              {packageIcons[pkg] || '📦'} {pkg}
+            </Button>
+          ))}
+        </div>
 
-            <div className="sb-unstyled px-6 py-6 space-y-6">
-              <div className="sb-unstyled grid grid-cols-1 lg:grid-cols-2 gap-6">
-                {Object.entries(item.sections).map(([sectionTitle, items]) => {
-                  const colorClass = getSectionColors(sectionTitle);
-                  const sectionKey = \`\${idx}-\${sectionTitle}\`;
-                  const isExpanded = expandedSections[sectionKey];
-                  const displayItems = isExpanded ? items : items.slice(0, 5);
-                  const remaining = items.length - 5;
-                  const hasMore = remaining > 0;
-                  return (
-                    <div key={sectionTitle} className={'sb-unstyled rounded-lg p-4 border-2 border-border ' + colorClass}>
-                      <h3 className="sb-unstyled text-sm font-bold mb-3">{sectionTitle}</h3>
-                      <ul className="sb-unstyled space-y-2">
-                        {displayItems.map((changeItem, i) => (
-                          <li key={i} className="sb-unstyled text-xs flex gap-2">
-                            <span className="sb-unstyled font-bold">•</span>
-                            <span className="sb-unstyled line-clamp-2">{changeItem.substring(0, 70)}</span>
-                          </li>
-                        ))}
-                      </ul>
-                      {hasMore && (
-                        <button
-                          onClick={() => toggleSection(sectionKey)}
-                          className="sb-unstyled text-xs font-semibold text-muted-foreground hover:text-foreground mt-3 flex items-center gap-1 cursor-pointer underline"
-                        >
-                          {isExpanded ? (
-                            <>
-                              <span>▲</span>
-                              <span>Show less</span>
-                            </>
-                          ) : (
-                            <>
-                              <span>▼</span>
-                              <span>Show {remaining} more items</span>
-                            </>
-                          )}
-                        </button>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
+        {/* Timeline */}
+        <div className="sb-unstyled relative">
+          {/* Timeline line */}
+          <div className="sb-unstyled absolute left-4 top-0 bottom-0 w-0.5 bg-border" />
+
+          {/* Version cards */}
+          <div className="sb-unstyled space-y-4">
+            {filteredData.map((item, idx) => {
+              const isExpanded = expandedCards[idx] ?? idx < 2; // Auto-expand first 2
+              const sectionEntries = Object.entries(item.sections);
+              
+              return (
+                <div key={idx} className="sb-unstyled relative pl-10">
+                  {/* Timeline dot */}
+                  <div className="sb-unstyled absolute left-2.5 top-4 w-3 h-3 rounded-full bg-primary border-2 border-background" />
+                  
+                  {/* Card */}
+                  <div className="sb-unstyled bg-card border border-border rounded-lg overflow-hidden shadow-sm">
+                    {/* Card header - always visible */}
+                    <button
+                      onClick={() => toggleCard(idx)}
+                      className="sb-unstyled w-full px-4 py-3 flex items-center justify-between hover:bg-accent/50 transition-colors cursor-pointer"
+                    >
+                      <div className="sb-unstyled flex items-center gap-3">
+                        <span className="sb-unstyled text-lg">{item.icon}</span>
+                        <span className="sb-unstyled font-semibold text-foreground">{item.packageName}</span>
+                        <Badge variant={getVersionBadgeColor(item.version)} className="sb-unstyled text-xs">
+                          v{item.version}
+                        </Badge>
+                        {idx === 0 && selectedPackage === 'all' && (
+                          <Badge variant="outline" className="sb-unstyled text-xs bg-success/10 text-success border-success/30">
+                            Latest
+                          </Badge>
+                        )}
+                      </div>
+                      <span className="sb-unstyled text-muted-foreground text-sm">
+                        {isExpanded ? '▼' : '▶'} {sectionEntries.length} section{sectionEntries.length !== 1 ? 's' : ''}
+                      </span>
+                    </button>
+
+                    {/* Card content - collapsible */}
+                    {isExpanded && (
+                      <div className="sb-unstyled px-4 pb-4 space-y-3 border-t border-border pt-3">
+                        {sectionEntries.map(([sectionTitle, items]) => {
+                          const colorClass = getSectionColors(sectionTitle);
+                          const sectionKey = \`\${idx}-\${sectionTitle}\`;
+                          const isSecExpanded = expandedSections[sectionKey];
+                          const displayItems = isSecExpanded ? items : items.slice(0, 3);
+                          const remaining = items.length - 3;
+                          
+                          return (
+                            <div key={sectionTitle} className={'sb-unstyled rounded-md p-3 border ' + colorClass}>
+                              <div className="sb-unstyled flex items-center justify-between mb-2">
+                                <span className="sb-unstyled text-xs font-bold uppercase tracking-wide">{sectionTitle}</span>
+                                <span className="sb-unstyled text-xs opacity-70">{items.length} item{items.length !== 1 ? 's' : ''}</span>
+                              </div>
+                              <ul className="sb-unstyled space-y-1.5">
+                                {displayItems.map((changeItem, i) => (
+                                  <li key={i} className="sb-unstyled text-xs flex gap-2 leading-relaxed">
+                                    <span className="sb-unstyled opacity-50">•</span>
+                                    <span className="sb-unstyled">{changeItem}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                              {remaining > 0 && (
+                                <button
+                                  onClick={(e) => { e.stopPropagation(); toggleSection(sectionKey); }}
+                                  className="sb-unstyled text-xs font-medium mt-2 opacity-70 hover:opacity-100 cursor-pointer underline"
+                                >
+                                  {isSecExpanded ? '▲ Show less' : \`▼ Show \${remaining} more\`}
+                                </button>
+                              )}
+                            </div>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
           </div>
-        ))}
+
+          {/* Load more button */}
+          {!showAllVersions && totalVersions > 5 && (
+            <div className="sb-unstyled mt-6 text-center pl-10">
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => setShowAllVersions(true)}
+                className="sb-unstyled"
+              >
+                Show {totalVersions - 5} more versions
+              </Button>
+            </div>
+          )}
+          
+          {showAllVersions && totalVersions > 5 && (
+            <div className="sb-unstyled mt-6 text-center pl-10">
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => setShowAllVersions(false)}
+                className="sb-unstyled"
+              >
+                ▲ Collapse
+              </Button>
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );
