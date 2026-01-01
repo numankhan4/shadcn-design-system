@@ -1,2 +1,5 @@
 @import "tailwindcss";
 @import "./customizer/shepherd.css";
+
+@source "../node_modules/@c4/reactui";
+@import "@c4/design-tokens/tokens.theme.css";

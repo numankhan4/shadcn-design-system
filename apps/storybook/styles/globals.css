@@ -2,6 +2,7 @@
 
 @import "@c4/design-tokens/tokens.theme.css";
 @source "../node_modules/@c4/reactui";
+@source "../node_modules/@c4/internal";
 /* Scan stories, components, and reactui for Tailwind classes */
 @source "../stories/**/*.{js,jsx,ts,tsx,mdx}";
 @source "../components/**/*.{js,jsx,ts,tsx}";

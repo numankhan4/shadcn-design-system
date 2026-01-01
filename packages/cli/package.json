@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "description": "CLI tool for installing C4 component variants",
   "type": "module",
+  "sideEffects": false,
   "bin": {
     "c4": "./dist/index.js"
   },

@@ -494,12 +494,82 @@ function processAsCVAComponent(content, originalContent, filePath, componentName
 }
 
 /**
+ * Apply accessibility enhancements (code-level changes, not just CSS)
+ */
+function applyAccessibilityEnhancements(content, componentName, baseConfig) {
+  let modifiedContent = content;
+  
+  // Handle slider-specific accessibility enhancements
+  if (componentName === 'slider' && baseConfig._method === 'ACCESSIBILITY_ENHANCEMENT') {
+    // Check if aria-label extraction already exists
+    if (content.includes("const ariaLabel = (props as any)['aria-label']")) {
+      return { modified: content, applied: false, reason: 'Already applied' };
+    }
+
+    // Add aria-label extraction after _values memo
+    const valuesPattern = /(\s+const _values = React\.useMemo\([^)]+\).*?\n\s+\))/s;
+    const valuesMatch = content.match(valuesPattern);
+    
+    if (valuesMatch) {
+      const ariaLabelCode = `\n\n  // Get aria-label from props for generating thumb labels\n  const ariaLabel = (props as any)['aria-label'] || 'Slider';`;
+      modifiedContent = content.replace(valuesPattern, valuesMatch[1] + ariaLabelCode);
+      
+      // Add aria-label to thumbs
+      const thumbPattern = /(<SliderPrimitive\.Thumb\s+data-slot="slider-thumb"\s+key=\{index\}\s+)(className=)/s;
+      const thumbReplacement = '$1aria-label={_values.length > 1 ? `${ariaLabel} ${index === 0 ? \'minimum\' : \'maximum\'}` : ariaLabel}\n          $2';
+      modifiedContent = modifiedContent.replace(thumbPattern, thumbReplacement);
+      
+      return { modified: modifiedContent, applied: true, reason: 'Accessibility enhancement applied' };
+    }
+  }
+  
+  return { modified: content, applied: false, reason: 'No enhancements needed' };
+}
+
+/**
  * Process non-CVA components with direct class replacements
  */
 function processAsNonCVAComponent(content, originalContent, filePath, componentName, componentMappings) {
   let modifiedContent = content;
   let changesApplied = 0;
   const details = [];
+
+  // Check for accessibility enhancements first
+  for (const [targetFunction, baseConfig] of Object.entries(componentMappings.base || {})) {
+    if (targetFunction.startsWith('_')) continue;
+    
+    if (baseConfig._method === 'ACCESSIBILITY_ENHANCEMENT') {
+      const result = applyAccessibilityEnhancements(modifiedContent, componentName, baseConfig);
+      
+      if (result.applied) {
+        modifiedContent = result.modified;
+        changesApplied++;
+        
+        details.push({
+          component: componentName,
+          location: targetFunction,
+          method: 'ACCESSIBILITY_ENHANCEMENT',
+          changes: baseConfig._changes || [],
+          status: `✅ ${result.reason}`
+        });
+        
+        console.log(`   ✅ ${targetFunction} - ${result.reason}`);
+        if (baseConfig._changes) {
+          baseConfig._changes.forEach(change => {
+            console.log(`      • ${change}`);
+          });
+        }
+      } else {
+        details.push({
+          component: componentName,
+          location: targetFunction,
+          status: `ℹ️  ${result.reason}`
+        });
+        console.log(`   ℹ️  ${targetFunction} - ${result.reason}`);
+      }
+      continue; // Skip normal class replacement processing
+    }
+  }
 
   // Process base class replacements
   for (const [targetFunction, baseConfig] of Object.entries(componentMappings.base || {})) {

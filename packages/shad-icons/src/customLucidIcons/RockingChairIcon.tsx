@@ -1,0 +1,29 @@
+import React, { forwardRef } from 'react';
+import { LucideProps } from 'lucide-react';
+
+export const RockingChairIcon = forwardRef<SVGSVGElement, LucideProps>(({
+  size = 24,
+  color = 'currentColor',
+  strokeWidth = 1.5,
+  absoluteStrokeWidth = false,
+  ...rest
+}, ref) => {
+  return (
+    <svg
+      ref={ref}
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke={color}
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      {...rest}
+    >
+      <path d="M3.5 2L6.5 12.5H18M9.5 12.5L5.5 20M15 12.5L18.5 20M2.75 18C3.95921 19.2245 5.39952 20.1968 6.98738 20.8603C8.57525 21.5239 10.2791 21.8656 12 21.8656C13.7209 21.8656 15.4248 21.5239 17.0126 20.8603C18.6005 20.1968 20.0408 19.2245 21.25 18"  stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" vectorEffect={absoluteStrokeWidth ? 'non-scaling-stroke' : undefined} />
+    </svg>
+  );
+});
+
+RockingChairIcon.displayName = "RockingChairIcon";

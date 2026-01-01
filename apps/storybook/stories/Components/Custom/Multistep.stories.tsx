@@ -11,8 +11,8 @@ import {
     MultiStepFooter,
     MobileStepper,
     useMultiStepContext,
-} from "@c4/reactui/components/custom/index";
-import {Button} from '@c4/reactui/components/ui/Button';
+    Button
+} from "@c4/reactui";
 import {User, CreditCard, CheckCircle, Settings, Mail, Lock} from "@c4/shad-icons";
 
 const meta: Meta<typeof MultiStepRoot> = {
