@@ -113,7 +113,7 @@ async function createComponent() {
     });
 
     // Create story in reactui package
-    const storyDir = path.join(__dirname, '..', '..', 'reactui', 'src', 'stories', 'Components', 'Variants', kebabComponentName);
+    const storyDir = path.join(__dirname, '..', '..', '..', 'apps', 'storybook', 'stories', 'Components', 'Variants', kebabComponentName);
     if (!fs.existsSync(storyDir)) {
       fs.mkdirSync(storyDir, { recursive: true });
     }

@@ -221,40 +221,40 @@ async function copyRecursive(src, dest, componentMap) {
       let content = fs.readFileSync(dest, 'utf-8');
       
       // Replace @c4/reactui imports with specific UI component imports
-      content = content.replace(/import\s*\{\s*([^}]+)\s*\}\s*from\s*'@c4\/reactui';?/g, (match, imports) => {
-        // Parse the imported components
-        const importList = imports.split(',').map(imp => imp.trim());
-        const groupedImports = {};
-        const unmappedComponents = [];
+      // content = content.replace(/import\s*\{\s*([^}]+)\s*\}\s*from\s*'@c4\/reactui';?/g, (match, imports) => {
+      //   // Parse the imported components
+      //   const importList = imports.split(',').map(imp => imp.trim());
+      //   const groupedImports = {};
+      //   const unmappedComponents = [];
         
-        // Group imports by their target path
-        importList.forEach(importName => {
-          const targetPath = componentMap[importName];
-          if (targetPath) {
-            if (!groupedImports[targetPath]) {
-              groupedImports[targetPath] = [];
-            }
-            groupedImports[targetPath].push(importName);
-          } else {
-            unmappedComponents.push(importName);
-          }
-        });
+      //   // Group imports by their target path
+      //   importList.forEach(importName => {
+      //     const targetPath = componentMap[importName];
+      //     if (targetPath) {
+      //       if (!groupedImports[targetPath]) {
+      //         groupedImports[targetPath] = [];
+      //       }
+      //       groupedImports[targetPath].push(importName);
+      //     } else {
+      //       unmappedComponents.push(importName);
+      //     }
+      //   });
         
-        // Generate separate import statements for each path
-        let result = Object.entries(groupedImports)
-          .map(([targetPath, components]) => `import { ${components.join(', ')} } from '${targetPath}';`)
-          .join('\n');
+      //   // Generate separate import statements for each path
+      //   let result = Object.entries(groupedImports)
+      //     .map(([targetPath, components]) => `import { ${components.join(', ')} } from '${targetPath}';`)
+      //     .join('\n');
         
-        // Handle unmapped components by keeping the original @c4/reactui import
-        if (unmappedComponents.length > 0) {
-          console.log(`⚠️  Warning: Components not found in UI directory: ${unmappedComponents.join(', ')}`);
-          console.log(`   Keeping original @c4/reactui import for these components`);
-          if (result) result += '\n';
-          result += `import { ${unmappedComponents.join(', ')} } from '@c4/reactui';`;
-        }
+      //   // Handle unmapped components by keeping the original @c4/reactui import
+      //   if (unmappedComponents.length > 0) {
+      //     console.log(`⚠️  Warning: Components not found in UI directory: ${unmappedComponents.join(', ')}`);
+      //     console.log(`   Keeping original @c4/reactui import for these components`);
+      //     if (result) result += '\n';
+      //     result += `import { ${unmappedComponents.join(', ')} } from '@c4/reactui';`;
+      //   }
         
-        return result;
-      });
+      //   return result;
+      // });
       
       fs.writeFileSync(dest, content);
     }
