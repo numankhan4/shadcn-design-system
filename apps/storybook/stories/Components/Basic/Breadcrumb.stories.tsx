@@ -114,7 +114,7 @@ export const Playground: Story = {
             </svg>
           );
         case 'dot':
-          return <span className="text-muted-foreground">ΓÇó</span>;
+          return <span className="text-muted-foreground">•</span>;
         case 'arrow':
           return (
             <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
@@ -277,7 +277,7 @@ export default function BreadcrumbPlayground({
           </svg>
         );
       case 'dot':
-        return <span className="text-muted-foreground">ΓÇó</span>;
+        return <span className="text-muted-foreground">•</span>;
       case 'arrow':
         return (
           <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
@@ -475,13 +475,13 @@ export const CustomSeparator: Story = {
               <BreadcrumbLink href="/" className="text-muted-foreground hover:text-primary-alt">Home</BreadcrumbLink>
             </BreadcrumbItem>
             <BreadcrumbSeparator>
-              <span className="text-muted-foreground">ΓÇó</span>
+              <span className="text-muted-foreground">•</span>
             </BreadcrumbSeparator>
             <BreadcrumbItem>
               <BreadcrumbLink href="/components" className="text-muted-foreground hover:text-primary-alt">Components</BreadcrumbLink>
             </BreadcrumbItem>
             <BreadcrumbSeparator>
-              <span className="text-muted-foreground">ΓÇó</span>
+              <span className="text-muted-foreground">•</span>
             </BreadcrumbSeparator>
             <BreadcrumbItem>
               <BreadcrumbPage className="text-primary-alt">Breadcrumb</BreadcrumbPage>
@@ -571,13 +571,13 @@ export default function CustomSeparatorBreadcrumb() {
               <BreadcrumbLink href="/">Home</BreadcrumbLink>
             </BreadcrumbItem>
             <BreadcrumbSeparator>
-              <span className="text-muted-foreground">ΓÇó</span>
+              <span className="text-muted-foreground">•</span>
             </BreadcrumbSeparator>
             <BreadcrumbItem>
               <BreadcrumbLink href="/components">Components</BreadcrumbLink>
             </BreadcrumbItem>
             <BreadcrumbSeparator>
-              <span className="text-muted-foreground">ΓÇó</span>
+              <span className="text-muted-foreground">•</span>
             </BreadcrumbSeparator>
             <BreadcrumbItem>
               <BreadcrumbPage>Breadcrumb</BreadcrumbPage>
