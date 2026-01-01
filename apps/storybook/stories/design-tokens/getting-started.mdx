@@ -237,11 +237,20 @@ import { Meta } from '@storybook/blocks';
     <div className="p-4">
 
 ```typescript
-import { tokens } from '@c4/design-tokens';
+// Import theme style objects
+import { 
+  defaultLightThemeStyles, 
+  defaultDarkThemeStyles,
+  COMMON_STYLES 
+} from '@c4/design-tokens/theme';
 
-// Access tokens programmatically
-const primaryColor = tokens.colors.primary;
-const spacing = tokens.space[4];
+// Access theme colors with full type safety
+const primaryColor = defaultLightThemeStyles.primary;
+// => 'oklch(42.992% 0.23059 265.610)'
+
+// Import JSON data
+import themeVariables from '@c4/design-tokens/theme-variables.json';
+import primitives from '@c4/design-tokens/primitives.json';
 ```
     </div>
   </div>
