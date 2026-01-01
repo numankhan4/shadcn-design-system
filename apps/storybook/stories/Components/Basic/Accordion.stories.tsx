@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@c4/reactui/components/ui/accordion';
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@c4/reactui/components/ui/collapsible';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@c4/reactui';
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@c4/reactui';
 import { SettingsIcon, UsersIcon, ChevronRightIcon } from "@c4/shad-icons";
 import { useState } from 'react';
 
