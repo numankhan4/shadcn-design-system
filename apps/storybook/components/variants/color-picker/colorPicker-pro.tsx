@@ -233,7 +233,7 @@ export const ColorPicker = ({
                 aria-label="Copy color value"
                 disabled={disabled}
               >
-                {copied ? 'âœ“' : 'ðŸ“‹'}
+                {copied ? '✓' : '📋'}
               </Button>
             )}
           </div>

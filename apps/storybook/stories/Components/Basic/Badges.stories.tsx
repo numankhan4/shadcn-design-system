@@ -398,7 +398,7 @@ export const ShapesAndSizes: Story = {
                             9
                         </Badge>
                         <Badge className="w-5 h-5 p-0 rounded-full flex items-center justify-center text-xs">
-                            ΓÇó
+                            •
                         </Badge>
                         <div className="w-3 h-3 bg-red-500 rounded-full"></div>
                     </div>
@@ -455,7 +455,7 @@ export default function BadgeSizes() {
             <div className="flex flex-wrap items-center gap-3">
                 <Badge variant="outline" className="size-5 p-0 rounded-full">1</Badge>
                 <Badge variant="destructive" className="size-5 p-0 rounded-full">9</Badge>
-                <Badge className="size-6 p-0 rounded-full">ΓÇó</Badge>
+                <Badge className="size-6 p-0 rounded-full">•</Badge>
                 <div className="size-3 bg-destructive rounded-full" role="status" aria-label="Active"></div>
             </div>
         </div>
@@ -841,7 +841,7 @@ export const BadgeGroupSizes: Story = {
                     </div>
 
                     <p className="text-xs text-muted-foreground text-center">
-                        Badge: 12px text ΓÇó Container: 28px height ΓÇó Icon: 16├ù16px (external) & 20├ù20px (internal)
+                        Badge: 12px text • Container: 28px height • Icon: 16├ù16px (external) & 20├ù20px (internal)
                     </p>
                 </div>
 
@@ -872,7 +872,7 @@ export const BadgeGroupSizes: Story = {
                     </div>
 
                     <p className="text-xs text-muted-foreground text-center">
-                        Badge: 12px text ΓÇó Container: 30px height ΓÇó Icon: 16├ù16px (external) & 20├ù20px (internal)
+                        Badge: 12px text • Container: 30px height • Icon: 16├ù16px (external) & 20├ù20px (internal)
                     </p>
                 </div>
             </div>
