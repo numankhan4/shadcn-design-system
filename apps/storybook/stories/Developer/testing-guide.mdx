@@ -2,453 +2,334 @@ import { Meta } from '@storybook/blocks';
 
 <Meta title="Developer/Testing Guide" />
 
-<div className="mdx-wrapper">
+<div className="sb-unstyled bg-background text-foreground p-6 rounded-xl max-w-5xl mx-auto space-y-10">
 
-# Testing Guide for Developers & Reviewers
+{/* Header */}
+<div className="text-center space-y-4 pb-6 border-b border-border">
+  <h1 className="text-3xl font-bold text-foreground">🧪 Testing Guide</h1>
+  <p className="text-muted-foreground">Complete testing documentation for Developers & Reviewers: Accessibility and Visual Regression Testing.</p>
+</div>
 
-This guide covers all testing aspects of our design system: **Accessibility Testing** and **Visual Regression Testing**.
+{/* Overview */}
+<section className="space-y-4">
+  <h2 className="text-xl font-semibold text-foreground flex items-center gap-2"><span>🎯</span> Overview</h2>
+  <p className="text-foreground">Every component in our design system undergoes <strong>two types of automated testing</strong>:</p>
+  <div className="overflow-x-auto">
+    <table className="w-full text-sm border-collapse">
+      <thead>
+        <tr className="bg-muted text-muted-foreground">
+          <th className="text-left p-3 font-medium border-b border-border">Test Type</th>
+          <th className="text-left p-3 font-medium border-b border-border">What It Checks</th>
+          <th className="text-left p-3 font-medium border-b border-border">When It Runs</th>
+          <th className="text-left p-3 font-medium border-b border-border">Tool</th>
+        </tr>
+      </thead>
+      <tbody className="bg-card">
+        <tr className="border-b border-border"><td className="p-3 font-medium text-foreground">Accessibility</td><td className="p-3 text-foreground">WCAG 2.1 AA compliance</td><td className="p-3 text-foreground">Automatically in Storybook</td><td className="p-3 font-mono text-sm text-muted-foreground">@storybook/addon-a11y</td></tr>
+        <tr><td className="p-3 font-medium text-foreground">Visual Regression</td><td className="p-3 text-foreground">UI appearance changes</td><td className="p-3 text-foreground">On demand via CLI</td><td className="p-3 font-mono text-sm text-muted-foreground">@storybook/test-runner</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
 
----
+{/* Accessibility Testing */}
+<section className="space-y-6">
+  <h2 className="text-xl font-semibold text-foreground flex items-center gap-2"><span>🔍</span> Accessibility Testing</h2>
+  
+  <div className="bg-card border border-border rounded-lg p-6 space-y-4">
+    <h3 className="font-semibold text-foreground">How It Works</h3>
+    <p className="text-foreground">The accessibility addon <strong>automatically checks every story</strong> against WCAG 2.1 Level A and AA standards when you view it in Storybook.</p>
+    <div className="bg-info/10 border border-info/20 rounded-lg p-4">
+      <p className="text-foreground text-sm"><strong>Viewing Results:</strong> Open any story → Look at bottom panel → Click "Accessibility" tab</p>
+    </div>
+  </div>
 
-## 🎯 Overview
+  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+    <div className="bg-success/10 border border-success/20 rounded-lg p-4">
+      <h4 className="font-semibold text-foreground flex items-center gap-2"><span className="text-success">✅</span> Passes</h4>
+      <p className="text-sm text-foreground mt-2">Accessibility checks that passed successfully.</p>
+      <pre className="bg-muted rounded p-2 text-xs font-mono text-foreground mt-2 overflow-auto">Color contrast ✓ 4.52:1 ratio</pre>
+    </div>
+    <div className="bg-destructive/10 border border-destructive/20 rounded-lg p-4">
+      <h4 className="font-semibold text-foreground flex items-center gap-2"><span className="text-destructive">❌</span> Violations</h4>
+      <p className="text-sm text-foreground mt-2">Issues that <strong>must be fixed</strong> before merging.</p>
+      <pre className="bg-muted rounded p-2 text-xs font-mono text-foreground mt-2 overflow-auto">Button name ✗ Critical</pre>
+    </div>
+    <div className="bg-warning/10 border border-warning/20 rounded-lg p-4">
+      <h4 className="font-semibold text-foreground flex items-center gap-2"><span className="text-warning">⚠️</span> Incomplete</h4>
+      <p className="text-sm text-foreground mt-2">Checks that need <strong>manual review</strong>.</p>
+      <pre className="bg-muted rounded p-2 text-xs font-mono text-foreground mt-2 overflow-auto">Image alt ⚠ Needs Review</pre>
+    </div>
+  </div>
+</section>
 
-Every component in our design system undergoes **two types of automated testing**:
-
-| Test Type | What It Checks | When It Runs | Tool |
-|-----------|----------------|--------------|------|
-| **Accessibility** | WCAG 2.1 AA compliance | Automatically in Storybook | `@storybook/addon-a11y` |
-| **Visual Regression** | UI appearance changes | On demand via CLI | `@storybook/test-runner` |
-
----
-
-## 🔍 Accessibility Testing
-
-### How It Works
-
-The accessibility addon **automatically checks every story** against WCAG 2.1 Level A and AA standards when you view it in Storybook.
-
-### Viewing Results
-
-1. Open any story in Storybook
-2. Look at the **bottom panel**
-3. Click the **"Accessibility"** tab
-
-You'll see three categories:
-
-#### ✅ Passes
-Accessibility checks that passed successfully.
-
-```
-Color contrast (color-contrast)
-✓ Elements must have sufficient color contrast
-  All elements: 4.52:1 ratio (WCAG AA requires 4.5:1)
-```
-
-#### ❌ Violations
-Issues that **must be fixed** before merging.
-
-```
-Button name (button-name) - Critical
-✗ Buttons must have discernible text
-  Element: <button><Icon /></button>
-  Fix: Add aria-label="Close" or text content
-```
-
-#### ⚠️ Incomplete
-Checks that need **manual review**.
-
-```
-Image alt (image-alt) - Needs Review
-⚠ Images must have alternative text
-  Alt text is present but may need improvement
-  Manual review required
-```
-
-### Common Violations & Fixes
-
-#### 1. Missing Button Labels
-```tsx
-// ❌ Violation
+{/* Common Violations & Fixes */}
+<section className="space-y-4">
+  <h3 className="text-lg font-semibold text-foreground">Common Violations & Fixes</h3>
+  
+  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div className="bg-card border border-border rounded-lg p-4 space-y-3">
+      <h4 className="font-medium text-foreground">1. Missing Button Labels</h4>
+      <pre className="bg-muted rounded p-3 text-xs font-mono text-foreground overflow-auto">
+{`// ❌ Violation
 <Button><ChevronDown /></Button>
 
 // ✅ Fixed
 <Button aria-label="Expand menu">
   <ChevronDown />
-</Button>
-```
-
-#### 2. Insufficient Color Contrast
-```tsx
-// ❌ Violation (2.1:1 ratio)
-<p className="text-gray-400">Low contrast text</p>
+</Button>`}
+      </pre>
+    </div>
+    <div className="bg-card border border-border rounded-lg p-4 space-y-3">
+      <h4 className="font-medium text-foreground">2. Insufficient Color Contrast</h4>
+      <pre className="bg-muted rounded p-3 text-xs font-mono text-foreground overflow-auto">
+{`// ❌ Violation (2.1:1 ratio)
+<p className="text-gray-400">...</p>
 
 // ✅ Fixed (4.5:1 ratio)
-<p className="text-gray-700">Better contrast text</p>
-```
-
-#### 3. Missing Form Labels
-```tsx
-// ❌ Violation
+<p className="text-gray-700">...</p>`}
+      </pre>
+    </div>
+    <div className="bg-card border border-border rounded-lg p-4 space-y-3">
+      <h4 className="font-medium text-foreground">3. Missing Form Labels</h4>
+      <pre className="bg-muted rounded p-3 text-xs font-mono text-foreground overflow-auto">
+{`// ❌ Violation
 <input type="email" placeholder="Email" />
 
 // ✅ Fixed
 <label htmlFor="email">Email</label>
-<input id="email" type="email" placeholder="Email" />
-```
-
-#### 4. Invalid ARIA Attributes
-```tsx
-// ❌ Violation
-<div role="button" aria-expanded="yes">Menu</div>
+<input id="email" type="email" />`}
+      </pre>
+    </div>
+    <div className="bg-card border border-border rounded-lg p-4 space-y-3">
+      <h4 className="font-medium text-foreground">4. Invalid ARIA Attributes</h4>
+      <pre className="bg-muted rounded p-3 text-xs font-mono text-foreground overflow-auto">
+{`// ❌ Violation
+<div role="button" aria-expanded="yes">
 
 // ✅ Fixed
-<div role="button" aria-expanded="true">Menu</div>
-```
+<div role="button" aria-expanded="true">`}
+      </pre>
+    </div>
+  </div>
 
-### Configuration
+  <div className="bg-info/10 border border-info/20 rounded-lg p-4">
+    <h4 className="font-semibold text-foreground">Configuration</h4>
+    <p className="text-sm text-foreground mt-2">Our accessibility testing checks: <strong>18 WCAG 2.1 Level A rules</strong>, <strong>4 Level AA rules</strong>, <strong>14 ARIA rules</strong>, and <strong>9 Structure rules</strong>.</p>
+    <p className="text-sm text-muted-foreground mt-1">See: <code className="text-xs bg-muted px-1 rounded">packages/reactui/docs/ACCESSIBILITY_ADDON_GUIDE.md</code> for details.</p>
+  </div>
+</section>
 
-Our accessibility testing is configured to check:
-
-- ✅ **18 WCAG 2.1 Level A rules** (non-text content, captions, labels)
-- ✅ **4 WCAG 2.1 Level AA rules** (color contrast, link distinction, autocomplete, text spacing)
-- ✅ **14 ARIA rules** (proper accessibility markup)
-- ✅ **9 Structure rules** (heading order, duplicate IDs, tables)
-
-**See:** `docs/ACCESSIBILITY_ADDON_GUIDE.md` for complete configuration details.
-
----
-
-## 📸 Visual Regression Testing
-
-### What It Does
-
-Visual testing captures screenshots of components and compares them against baseline images to detect unintended visual changes.
-
-### When to Run
-
-```bash
-# Run before committing
+{/* Visual Regression Testing */}
+<section className="space-y-6">
+  <h2 className="text-xl font-semibold text-foreground flex items-center gap-2"><span>📸</span> Visual Regression Testing</h2>
+  
+  <div className="bg-card border border-border rounded-lg p-6 space-y-4">
+    <h3 className="font-semibold text-foreground">What It Does</h3>
+    <p className="text-foreground">Visual testing captures screenshots of components and compares them against baseline images to detect unintended visual changes.</p>
+    <div className="bg-muted rounded-lg p-4">
+      <h4 className="font-medium text-foreground">When to Run</h4>
+      <pre className="text-sm font-mono text-foreground mt-2">
+{`# Run before committing
 pnpm test:visual
 
 # Update baselines after intentional changes
-pnpm test:visual:update
-```
+pnpm test:visual:update`}
+      </pre>
+    </div>
+  </div>
 
-### First-Time Setup (Adding New Story)
-
-#### Step 1: Create Your Story
-
-```tsx
-// src/stories/Components/MyComponent.stories.tsx
-import type { Meta, StoryObj } from '@storybook/react';
-import { MyComponent } from '../../components/ui/MyComponent';
-
+  <div className="bg-card border border-border rounded-lg p-6 space-y-4">
+    <h3 className="font-semibold text-foreground">First-Time Setup (Adding New Story)</h3>
+    <div className="space-y-4">
+      <div className="bg-muted/50 rounded-lg p-4">
+        <h4 className="font-medium text-foreground">Step 1: Create Your Story</h4>
+        <pre className="bg-muted rounded p-3 text-xs font-mono text-foreground mt-2 overflow-auto">
+{`// MyComponent.stories.tsx
 const meta: Meta<typeof MyComponent> = {
   title: 'Components/MyComponent',
   component: MyComponent,
   parameters: {
     visualTest: {
-      disable: false,           // Enable visual testing
-      viewport: {
-        width: 1280,
-        height: 720,
-      },
-      threshold: 0.01,          // 1% difference allowed
+      disable: false,
+      viewport: { width: 1280, height: 720 },
+      threshold: 0.01,  // 1% difference allowed
     },
   },
-};
+};`}
+        </pre>
+      </div>
+      <div className="bg-muted/50 rounded-lg p-4">
+        <h4 className="font-medium text-foreground">Step 2: Start Storybook</h4>
+        <pre className="bg-muted rounded p-3 text-xs font-mono text-foreground mt-2">pnpm storybook</pre>
+        <p className="text-sm text-muted-foreground mt-1">Wait for: http://localhost:6006</p>
+      </div>
+      <div className="bg-muted/50 rounded-lg p-4">
+        <h4 className="font-medium text-foreground">Step 3: Create Baseline Snapshots</h4>
+        <pre className="bg-muted rounded p-3 text-xs font-mono text-foreground mt-2">pnpm test:visual</pre>
+        <p className="text-sm text-muted-foreground mt-1">Creates: __snapshots__/components-mycomponent--default.png</p>
+      </div>
+      <div className="bg-muted/50 rounded-lg p-4">
+        <h4 className="font-medium text-foreground">Step 4: Commit Baselines</h4>
+        <pre className="bg-muted rounded p-3 text-xs font-mono text-foreground mt-2">
+{`git add __snapshots__/components-mycomponent--*.png
+git commit -m "feat(mycomponent): add visual test baselines"`}
+        </pre>
+      </div>
+    </div>
+  </div>
+</section>
 
-export default meta;
-type Story = StoryObj<typeof MyComponent>;
-
-export const Default: Story = {
-  args: {
-    label: 'My Component',
-  },
-};
-```
-
-#### Step 2: Start Storybook
-
-```bash
-pnpm storybook
-```
-
-Wait for: `http://localhost:6006`
-
-#### Step 3: Create Baseline Snapshots
-
-In a **new terminal**:
-
-```bash
-pnpm test:visual
-```
-
-**First run output:**
-```
-✓ Components/MyComponent › Default (523 ms)
-
-Snapshots: 1 written
-```
-
-This creates: `__snapshots__/components-mycomponent--default.png`
-
-#### Step 4: Commit Baselines
-
-```bash
-git add __snapshots__/components-mycomponent--*.png
-git commit -m "feat(mycomponent): add visual test baselines"
-```
-
-### Ongoing Development
-
-When you **modify a component**:
-
-```bash
-# 1. Make changes to your component
-# 2. Refresh Storybook to verify
-# 3. Run visual tests
-pnpm test:visual
-```
-
-#### ✅ Tests Pass (No Visual Changes)
-
-```
-✓ Components/MyComponent › Default (412 ms)
-
-Tests: 1 passed
-```
-
-**Action:** Nothing needed! Proceed with your work.
-
-#### ❌ Tests Fail (Visual Changes Detected)
-
-```
-✗ Components/MyComponent › Default (612 ms)
-
-  Expected image to match snapshot.
-  Mismatch: 2.34% (exceeds 1% threshold)
+{/* Understanding Visual Diffs */}
+<section className="space-y-4">
+  <h3 className="text-lg font-semibold text-foreground">Understanding Visual Diffs</h3>
   
-  See diff: __snapshots__/__diff_output__/mycomponent-diff.png
-```
-
-**Action:** Review the changes!
-
-### Understanding Visual Diffs
-
-When tests fail, you get **3 images**:
-
-```
-__snapshots__/
-├── mycomponent--default.png              # Baseline (what it should look like)
+  <div className="bg-card border border-border rounded-lg p-6 space-y-4">
+    <p className="text-foreground">When tests fail, you get <strong>3 images</strong>:</p>
+    <pre className="bg-muted rounded p-3 text-xs font-mono text-foreground overflow-auto">
+{`__snapshots__/
+├── mycomponent--default.png              # Baseline
 └── __diff_output__/
-    ├── mycomponent--default-diff.png     # Highlighted differences
-    └── mycomponent--default-new.png      # Current render
-```
+    ├── mycomponent--default-diff.png     # Differences
+    └── mycomponent--default-new.png      # Current render`}
+    </pre>
+    <div className="grid grid-cols-3 gap-3 mt-4">
+      <div className="bg-warning/10 border border-warning/20 rounded p-3 text-center">
+        <span className="text-lg">🟡</span>
+        <p className="text-xs text-foreground mt-1"><strong>Yellow</strong> = Added pixels</p>
+      </div>
+      <div className="bg-destructive/10 border border-destructive/20 rounded p-3 text-center">
+        <span className="text-lg">🔴</span>
+        <p className="text-xs text-foreground mt-1"><strong>Red</strong> = Removed pixels</p>
+      </div>
+      <div className="bg-muted border border-border rounded p-3 text-center">
+        <span className="text-lg">😶‍🌫️</span>
+        <p className="text-xs text-foreground mt-1"><strong>Blurred</strong> = Unchanged</p>
+      </div>
+    </div>
+  </div>
 
-#### Diff Image Colors
-
-- 🟡 **Yellow** = Added pixels / Increased size / New content
-- 🔴 **Red** = Removed pixels / Decreased size / Old content
-- 😶‍🌫️ **Blurred** = Unchanged areas (de-emphasized)
-
-**Example:**
-- Yellow box around button = Padding increased
-- Red text overlay = Text changed
-- Yellow border = Border width increased
-
-### Analyzing Differences
-
-#### Method 1: Side-by-Side Comparison (Recommended)
-
-Open both images in separate windows:
-
-```bash
-# Baseline (expected)
-start __snapshots__/mycomponent--default.png
-
-# Current (actual)
-start __snapshots__/__diff_output__/mycomponent--default-new.png
-```
-
-Toggle between them to see exact changes.
-
-#### Method 2: VS Code Image Diff Extension
-
-```bash
-# Install extension
-code --install-extension vivaxy.vscode-image-diff
-
-# Then:
-# 1. Right-click baseline image
-# 2. Select "Compare with..."
-# 3. Choose the new image
-```
-
-#### Method 3: Online Diff Tool
-
-1. Go to: https://www.diffchecker.com/image-diff/
-2. Upload baseline (left)
-3. Upload new image (right)
-4. Use slider for comparison
-
-### Decision: Fix or Update?
-
-After reviewing the diff, decide:
-
-#### Option A: Change is a Bug 🐛
-
-```bash
-# Fix your component
+  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div className="bg-success/10 border border-success/20 rounded-lg p-5">
+      <h4 className="font-semibold text-foreground">Option A: Change is a Bug 🐛</h4>
+      <pre className="bg-muted rounded p-3 text-xs font-mono text-foreground mt-2 overflow-auto">
+{`# Fix your component
 # Edit src/components/ui/MyComponent.tsx
 
 # Test again
 pnpm test:visual
-
-# Should pass now ✅
-```
-
-#### Option B: Change is Intentional ✅
-
-```bash
-# Update the baseline
+# Should pass now ✅`}
+      </pre>
+    </div>
+    <div className="bg-info/10 border border-info/20 rounded-lg p-5">
+      <h4 className="font-semibold text-foreground">Option B: Change is Intentional ✅</h4>
+      <pre className="bg-muted rounded p-3 text-xs font-mono text-foreground mt-2 overflow-auto">
+{`# Update the baseline
 pnpm test:visual:update
 
 # Commit new baseline
-git add __snapshots__/mycomponent--default.png
-git commit -m "feat(mycomponent): increase padding by 4px"
-```
-
-### Visual Testing Best Practices
-
-#### ✅ DO Test Static States
-
-```tsx
-export const Default: Story = { args: { label: 'Button' } };
-export const Disabled: Story = { args: { label: 'Button', disabled: true } };
-export const Loading: Story = { args: { label: 'Button', isLoading: true } };
-```
-
-#### ❌ DON'T Test Animations
-
-```tsx
-export const Animated: Story = {
+git add __snapshots__/*.png
+git commit -m "feat: update styling"`}
+      </pre>
+    </div>
+  </div>
+</section>
+{/* Visual Testing Best Practices */}
+<section className="space-y-4">
+  <h3 className="text-lg font-semibold text-foreground">Visual Testing Best Practices</h3>
+  
+  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div className="bg-success/10 border border-success/20 rounded-lg p-5 space-y-3">
+      <h4 className="font-semibold text-foreground flex items-center gap-2"><span className="text-success">✅</span> DO Test Static States</h4>
+      <pre className="bg-muted rounded p-3 text-xs font-mono text-foreground overflow-auto">
+{`export const Default: Story = { 
+  args: { label: 'Button' } 
+};
+export const Disabled: Story = { 
+  args: { disabled: true } 
+};
+export const Loading: Story = { 
+  args: { isLoading: true } 
+};`}
+      </pre>
+    </div>
+    <div className="bg-destructive/10 border border-destructive/20 rounded-lg p-5 space-y-3">
+      <h4 className="font-semibold text-foreground flex items-center gap-2"><span className="text-destructive">❌</span> DON'T Test Animations</h4>
+      <pre className="bg-muted rounded p-3 text-xs font-mono text-foreground overflow-auto">
+{`export const Animated: Story = {
   args: { animated: true },
   parameters: {
     visualTest: {
-      disable: true,  // Animations are too flaky
+      disable: true  // Too flaky
     },
   },
+};`}
+      </pre>
+    </div>
+    <div className="bg-success/10 border border-success/20 rounded-lg p-5 space-y-3">
+      <h4 className="font-semibold text-foreground flex items-center gap-2"><span className="text-success">✅</span> DO Use Consistent Data</h4>
+      <pre className="bg-muted rounded p-3 text-xs font-mono text-foreground overflow-auto">
+{`const mockData = {
+  user: { name: 'Alice' },
+  timestamp: new Date('2024-01-01'),
 };
-```
-
-#### ✅ DO Use Consistent Data
-
-```tsx
-const mockData = {
-  user: { id: 1, name: 'Alice Johnson', role: 'Admin' },
-  timestamp: new Date('2024-01-01T00:00:00Z'),
-};
-
 export const UserCard: Story = {
   args: mockData,
-};
-```
-
-#### ❌ DON'T Use Random Data
-
-```tsx
-// ❌ Bad - Random data changes every render
+};`}
+      </pre>
+    </div>
+    <div className="bg-destructive/10 border border-destructive/20 rounded-lg p-5 space-y-3">
+      <h4 className="font-semibold text-foreground flex items-center gap-2"><span className="text-destructive">❌</span> DON'T Use Random Data</h4>
+      <pre className="bg-muted rounded p-3 text-xs font-mono text-foreground overflow-auto">
+{`// ❌ Bad - changes every render!
 export const UserCard: Story = {
   args: {
-    user: {
-      id: Math.random(),
-      name: faker.person.fullName(),  // Different every time!
-    },
+    id: Math.random(),
+    name: faker.person.fullName(),
   },
-};
-```
+};`}
+      </pre>
+    </div>
+  </div>
+</section>
 
-#### ✅ DO Test Multiple Viewports
+{/* Code Review Checklist */}
+<section className="space-y-4">
+  <h2 className="text-xl font-semibold text-foreground flex items-center gap-2"><span>👥</span> Code Review Checklist</h2>
+  
+  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div className="bg-card border border-border rounded-lg p-6 space-y-4">
+      <h3 className="font-semibold text-foreground">For Authors (PR Creator)</h3>
+      <p className="text-sm text-muted-foreground">Before submitting a PR:</p>
+      <ul className="space-y-2 text-sm text-foreground">
+        <li className="flex items-center gap-2"><input type="checkbox" className="rounded" disabled /> All stories render correctly</li>
+        <li className="flex items-center gap-2"><input type="checkbox" className="rounded" disabled /> Accessibility tab shows <strong>0 violations</strong></li>
+        <li className="flex items-center gap-2"><input type="checkbox" className="rounded" disabled /> Visual tests pass (or baselines updated)</li>
+        <li className="flex items-center gap-2"><input type="checkbox" className="rounded" disabled /> New baselines committed</li>
+        <li className="flex items-center gap-2"><input type="checkbox" className="rounded" disabled /> Commit explains visual changes</li>
+      </ul>
+    </div>
+    <div className="bg-card border border-border rounded-lg p-6 space-y-4">
+      <h3 className="font-semibold text-foreground">For Reviewers</h3>
+      <p className="text-sm text-muted-foreground">When reviewing a PR:</p>
+      <ul className="space-y-2 text-sm text-foreground">
+        <li className="flex items-center gap-2"><span className="text-primary">1.</span> Pull branch, run <code className="text-xs bg-muted px-1 rounded">pnpm storybook</code></li>
+        <li className="flex items-center gap-2"><span className="text-primary">2.</span> Check Accessibility tab for violations</li>
+        <li className="flex items-center gap-2"><span className="text-primary">3.</span> Look for __snapshots__/*.png in git diff</li>
+        <li className="flex items-center gap-2"><span className="text-primary">4.</span> Compare before/after images</li>
+        <li className="flex items-center gap-2"><span className="text-destructive">❌</span> Block merge if violations exist</li>
+      </ul>
+    </div>
+  </div>
+</section>
 
-```tsx
-export const Desktop: Story = {
-  args: { /* ... */ },
-  // Default viewport: 1280x720
-};
-
-export const Tablet: Story = {
-  args: { /* ... */ },
-  parameters: {
-    visualTest: {
-      viewport: { width: 768, height: 1024 },
-    },
-  },
-};
-
-export const Mobile: Story = {
-  args: { /* ... */ },
-  parameters: {
-    visualTest: {
-      viewport: { width: 375, height: 667 },
-    },
-  },
-};
-```
-
----
-
-## 👥 Code Review Checklist
-
-### For Authors (PR Creator)
-
-Before submitting a PR:
-
-- [ ] All stories render correctly in Storybook
-- [ ] Accessibility tab shows **0 violations**
-- [ ] Visual tests pass (or baselines updated intentionally)
-- [ ] New baseline snapshots committed (if adding new stories)
-- [ ] Commit message explains visual changes (if any)
-
-### For Reviewers
-
-When reviewing a PR:
-
-#### Check Accessibility
-
-1. Pull the branch
-2. Run `pnpm storybook`
-3. Open affected stories
-4. Check Accessibility tab for violations
-5. ❌ **Block merge** if violations exist
-
-#### Check Visual Changes
-
-1. Look for `__snapshots__/*.png` in git diff
-2. Download before/after images
-3. Compare side-by-side
-4. Verify changes are intentional
-5. ❌ **Request changes** if unexpected visual changes
-
-#### Git Diff Shows Snapshot Changes
-
-```diff
- __snapshots__/
- ├── button-default.png      Bin 12345 → 12789 bytes
- ├── button-primary.png      Bin 11234 → 11567 bytes
-```
-
-**Questions to ask:**
-- Does the PR description mention visual changes?
-- Are the changes intentional?
-- Do screenshots/videos in PR match the snapshots?
-
----
-
-## 🚀 Quick Command Reference
-
-```bash
-# Storybook
+{/* Quick Command Reference */}
+<section className="space-y-4">
+  <h2 className="text-xl font-semibold text-foreground flex items-center gap-2"><span>🚀</span> Quick Command Reference</h2>
+  
+  <div className="bg-card border border-border rounded-lg p-6">
+    <pre className="bg-muted rounded-lg p-4 text-sm font-mono overflow-auto text-foreground border border-border">
+{`# Storybook
 pnpm storybook                          # Start dev server
 
 # Visual Testing
@@ -460,150 +341,141 @@ pnpm test:visual -- --testNamePattern="Button"  # Test specific component
 pnpm test:visual:ci                     # Auto-start Storybook + test
 
 # Debugging
-pnpm test:visual --debug                # Debug mode
-```
+pnpm test:visual --debug                # Debug mode`}
+    </pre>
+  </div>
+</section>
 
----
-
-## 📁 File Structure
-
-```
-packages/reactui/
-├── src/
-│   └── stories/
-│       └── Components/
-│           └── MyComponent.stories.tsx  # Your stories
+{/* File Structure */}
+<section className="space-y-4">
+  <h2 className="text-xl font-semibold text-foreground flex items-center gap-2"><span>📁</span> File Structure</h2>
+  
+  <div className="bg-card border border-border rounded-lg p-6">
+    <pre className="bg-muted rounded-lg p-4 text-xs font-mono overflow-auto text-foreground border border-border">
+{`packages/reactui/
+├── src/stories/Components/           # Your stories
 ├── __snapshots__/
-│   ├── *.png                           # ✅ COMMIT (baselines)
-│   └── __diff_output__/                # ❌ IGNORE (temp diffs)
+│   ├── *.png                         # ✅ COMMIT (baselines)
+│   └── __diff_output__/              # ❌ IGNORE (temp diffs)
 ├── .storybook/
-│   ├── main.ts                         # Addon config
-│   ├── preview.ts                      # Global a11y config (WCAG 2.1 AA)
-│   └── test-runner.ts                  # Visual test config
-└── docs/
-    ├── ACCESSIBILITY_ADDON_GUIDE.md    # Complete a11y guide
-    ├── VISUAL_TESTING_GUIDE.md         # Complete visual guide
-    ├── VISUAL_TESTING_QUICKSTART.md    # Quick reference
-    └── UNDERSTANDING_VISUAL_DIFFS.md   # Diff interpretation
-```
+│   ├── main.ts                       # Addon config
+│   ├── preview.ts                    # Global a11y config
+│   └── test-runner.ts                # Visual test config
+└── docs/                             # Testing guides`}
+    </pre>
+  </div>
+</section>
 
----
+{/* Testing Workflow Summary */}
+<section className="space-y-4">
+  <h2 className="text-xl font-semibold text-foreground flex items-center gap-2"><span>🎯</span> Testing Workflow Summary</h2>
+  
+  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div className="bg-card border border-border rounded-lg p-6 space-y-3">
+      <h3 className="font-semibold text-foreground">Adding New Component</h3>
+      <div className="flex flex-col gap-2 text-sm text-foreground">
+        <div className="flex items-center gap-2"><span className="bg-primary text-primary-foreground w-6 h-6 rounded-full flex items-center justify-center text-xs">1</span> Create component</div>
+        <div className="flex items-center gap-2"><span className="bg-primary text-primary-foreground w-6 h-6 rounded-full flex items-center justify-center text-xs">2</span> Create stories with visualTest config</div>
+        <div className="flex items-center gap-2"><span className="bg-primary text-primary-foreground w-6 h-6 rounded-full flex items-center justify-center text-xs">3</span> View in Storybook → Check Accessibility</div>
+        <div className="flex items-center gap-2"><span className="bg-primary text-primary-foreground w-6 h-6 rounded-full flex items-center justify-center text-xs">4</span> Fix any violations</div>
+        <div className="flex items-center gap-2"><span className="bg-primary text-primary-foreground w-6 h-6 rounded-full flex items-center justify-center text-xs">5</span> Run pnpm test:visual (creates baselines)</div>
+        <div className="flex items-center gap-2"><span className="bg-primary text-primary-foreground w-6 h-6 rounded-full flex items-center justify-center text-xs">6</span> Commit baselines + story file</div>
+      </div>
+    </div>
+    <div className="bg-card border border-border rounded-lg p-6 space-y-3">
+      <h3 className="font-semibold text-foreground">Modifying Existing Component</h3>
+      <div className="flex flex-col gap-2 text-sm text-foreground">
+        <div className="flex items-center gap-2"><span className="bg-secondary text-secondary-foreground w-6 h-6 rounded-full flex items-center justify-center text-xs">1</span> Make changes</div>
+        <div className="flex items-center gap-2"><span className="bg-secondary text-secondary-foreground w-6 h-6 rounded-full flex items-center justify-center text-xs">2</span> Refresh Storybook → Check Accessibility</div>
+        <div className="flex items-center gap-2"><span className="bg-secondary text-secondary-foreground w-6 h-6 rounded-full flex items-center justify-center text-xs">3</span> Fix any new violations</div>
+        <div className="flex items-center gap-2"><span className="bg-secondary text-secondary-foreground w-6 h-6 rounded-full flex items-center justify-center text-xs">4</span> Run pnpm test:visual</div>
+        <div className="flex items-center gap-2"><span className="bg-secondary text-secondary-foreground w-6 h-6 rounded-full flex items-center justify-center text-xs">5</span> Pass → Commit | Fail → Review diffs</div>
+        <div className="flex items-center gap-2"><span className="bg-secondary text-secondary-foreground w-6 h-6 rounded-full flex items-center justify-center text-xs">6</span> Fix bug OR update baselines</div>
+      </div>
+    </div>
+  </div>
+</section>
 
-## 🎯 Testing Workflow Summary
+{/* Troubleshooting */}
+<section className="space-y-4">
+  <h2 className="text-xl font-semibold text-foreground flex items-center gap-2"><span>🐛</span> Troubleshooting</h2>
+  
+  <div className="space-y-4">
+    <div className="bg-warning/10 border border-warning/20 rounded-lg p-5 space-y-2">
+      <h4 className="font-semibold text-foreground">Visual Tests Are Flaky</h4>
+      <p className="text-sm text-foreground"><strong>Symptoms:</strong> Tests pass/fail randomly</p>
+      <p className="text-sm text-foreground"><strong>Solutions:</strong> Increase wait times, disable for animations, use consistent mock data</p>
+    </div>
+    <div className="bg-warning/10 border border-warning/20 rounded-lg p-5 space-y-2">
+      <h4 className="font-semibold text-foreground">Accessibility Violations Won't Clear</h4>
+      <p className="text-sm text-foreground"><strong>Symptoms:</strong> Fixed component but violation still shows</p>
+      <p className="text-sm text-foreground"><strong>Solutions:</strong> Hard refresh (Ctrl+Shift+R), clear cache, restart Storybook</p>
+    </div>
+    <div className="bg-warning/10 border border-warning/20 rounded-lg p-5 space-y-2">
+      <h4 className="font-semibold text-foreground">Snapshots Too Large</h4>
+      <p className="text-sm text-foreground"><strong>Symptoms:</strong> Git repo growing quickly</p>
+      <p className="text-sm text-foreground"><strong>Solutions:</strong> Smaller viewports, Chromatic cloud, compress with optipng</p>
+    </div>
+  </div>
+</section>
 
-### Adding New Component
+{/* FAQ */}
+<section className="space-y-4">
+  <h2 className="text-xl font-semibold text-foreground flex items-center gap-2"><span>❓</span> FAQ</h2>
+  
+  <div className="space-y-3">
+    <div className="bg-card border border-border rounded-lg p-4">
+      <h4 className="font-medium text-foreground">Q: Do I need to run tests before every commit?</h4>
+      <p className="text-sm text-muted-foreground mt-1">A: Run accessibility checks (via Storybook) always. Run visual tests when you change UI.</p>
+    </div>
+    <div className="bg-card border border-border rounded-lg p-4">
+      <h4 className="font-medium text-foreground">Q: How do I skip visual testing for a story?</h4>
+      <p className="text-sm text-muted-foreground mt-1">A: Add <code className="text-xs bg-muted px-1 rounded">visualTest: {`{ disable: true }`}</code> to story parameters.</p>
+    </div>
+    <div className="bg-card border border-border rounded-lg p-4">
+      <h4 className="font-medium text-foreground">Q: What if baseline snapshots don't exist yet?</h4>
+      <p className="text-sm text-muted-foreground mt-1">A: Run <code className="text-xs bg-muted px-1 rounded">pnpm test:visual</code> - first run creates baselines automatically.</p>
+    </div>
+    <div className="bg-card border border-border rounded-lg p-4">
+      <h4 className="font-medium text-foreground">Q: Can I test only one component?</h4>
+      <p className="text-sm text-muted-foreground mt-1">A: Yes! <code className="text-xs bg-muted px-1 rounded">pnpm test:visual -- --testNamePattern="ComponentName"</code></p>
+    </div>
+    <div className="bg-card border border-border rounded-lg p-4">
+      <h4 className="font-medium text-foreground">Q: Should I commit __diff_output__ folder?</h4>
+      <p className="text-sm text-muted-foreground mt-1">A: No! It's already in .gitignore. Only commit baseline images.</p>
+    </div>
+  </div>
+</section>
 
-```
-1. Create component
-   ↓
-2. Create stories with visualTest config
-   ↓
-3. View in Storybook → Check Accessibility tab
-   ↓
-4. Fix any violations
-   ↓
-5. Run pnpm test:visual (creates baselines)
-   ↓
-6. Commit baselines + story file
-```
+{/* Resources */}
+<section className="space-y-4">
+  <h2 className="text-xl font-semibold text-foreground flex items-center gap-2"><span>📚</span> Additional Resources</h2>
+  
+  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div className="bg-card border border-border rounded-lg p-5 space-y-3">
+      <h4 className="font-semibold text-foreground">Documentation</h4>
+      <ul className="space-y-1 text-sm text-foreground">
+        <li className="flex items-start gap-2"><span className="text-primary">•</span>packages/reactui/docs/ACCESSIBILITY_ADDON_GUIDE.md</li>
+        <li className="flex items-start gap-2"><span className="text-primary">•</span>packages/reactui/docs/VISUAL_TESTING_GUIDE.md</li>
+        <li className="flex items-start gap-2"><span className="text-primary">•</span>packages/reactui/docs/VISUAL_TESTING_QUICKSTART.md</li>
+        <li className="flex items-start gap-2"><span className="text-primary">•</span>packages/reactui/docs/UNDERSTANDING_VISUAL_DIFFS.md</li>
+      </ul>
+    </div>
+    <div className="bg-card border border-border rounded-lg p-5 space-y-3">
+      <h4 className="font-semibold text-foreground">External Links</h4>
+      <ul className="space-y-1 text-sm text-foreground">
+        <li className="flex items-start gap-2"><span className="text-primary">•</span><a href="https://www.w3.org/WAI/WCAG21/quickref/" target="_blank" className="text-primary hover:underline">WCAG 2.1 Guidelines</a></li>
+        <li className="flex items-start gap-2"><span className="text-primary">•</span><a href="https://storybook.js.org/addons/@storybook/addon-a11y" target="_blank" className="text-primary hover:underline">Storybook Accessibility Addon</a></li>
+        <li className="flex items-start gap-2"><span className="text-primary">•</span><a href="https://storybook.js.org/docs/writing-tests/test-runner" target="_blank" className="text-primary hover:underline">Storybook Test Runner</a></li>
+        <li className="flex items-start gap-2"><span className="text-primary">•</span><a href="https://playwright.dev/" target="_blank" className="text-primary hover:underline">Playwright Documentation</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
 
-### Modifying Existing Component
+{/* Footer */}
+<div className="bg-muted rounded-lg p-4 text-center border border-border">
+  <p className="text-foreground"><strong>Need Help?</strong> Check the full documentation guides or ask the team! 🚀</p>
+</div>
 
-```
-1. Make changes
-   ↓
-2. Refresh Storybook → Check Accessibility tab
-   ↓
-3. Fix any new violations
-   ↓
-4. Run pnpm test:visual
-   ↓
-5a. Tests pass → Commit changes
-5b. Tests fail → Review diffs
-   ↓
-6. Fix bug OR update baselines
-   ↓
-7. Commit changes + updated baselines (if any)
-```
-
----
-
-## 🐛 Troubleshooting
-
-### Visual Tests Are Flaky
-
-**Symptoms:** Tests pass/fail randomly
-
-**Solutions:**
-1. Increase wait times in `.storybook/test-runner.ts`
-2. Disable visual testing for animated components
-3. Use consistent mock data (no random values)
-
-### Accessibility Violations Won't Clear
-
-**Symptoms:** Fixed component but violation still shows
-
-**Solutions:**
-1. Hard refresh Storybook (Ctrl+Shift+R)
-2. Clear browser cache
-3. Restart Storybook dev server
-
-### Snapshots Too Large
-
-**Symptoms:** Git repo growing quickly
-
-**Solutions:**
-1. Use smaller viewports where appropriate
-2. Consider Chromatic cloud service (no git storage)
-3. Compress images: `optipng -o5 __snapshots__/*.png`
-
----
-
-## 📚 Additional Resources
-
-### Documentation
-
-- **Accessibility Guide:** `docs/ACCESSIBILITY_ADDON_GUIDE.md`
-- **Visual Testing Guide:** `docs/VISUAL_TESTING_GUIDE.md`
-- **Quick Start:** `docs/VISUAL_TESTING_QUICKSTART.md`
-- **Diff Analysis:** `docs/UNDERSTANDING_VISUAL_DIFFS.md`
-
-### External Links
-
-- [WCAG 2.1 Guidelines](https://www.w3.org/WAI/WCAG21/quickref/)
-- [Storybook Accessibility Addon](https://storybook.js.org/addons/@storybook/addon-a11y)
-- [Storybook Test Runner](https://storybook.js.org/docs/writing-tests/test-runner)
-- [Playwright Documentation](https://playwright.dev/)
-
----
-
-## ❓ FAQ
-
-### Q: Do I need to run tests before every commit?
-
-**A:** Run accessibility checks (via Storybook) always. Run visual tests when you change UI.
-
-### Q: How do I skip visual testing for a story?
-
-**A:** Add `visualTest: { disable: true }` to story parameters.
-
-### Q: What if baseline snapshots don't exist yet?
-
-**A:** Run `pnpm test:visual` - first run creates baselines automatically.
-
-### Q: Can I test only one component?
-
-**A:** Yes! `pnpm test:visual -- --testNamePattern="ComponentName"`
-
-### Q: Why are my baseline images blurry in git diff?
-
-**A:** Git shows binary file changes. Download images to view them properly.
-
-### Q: Should I commit __diff_output__ folder?
-
-**A:** No! It's already in `.gitignore`. Only commit baseline images.
-
----
-
-**Need Help?** Check the full documentation guides or ask the team! 🚀
 </div>

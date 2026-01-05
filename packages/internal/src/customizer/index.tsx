@@ -132,7 +132,7 @@ function ThemeCustomizer() {
           <Palette className='h-4 w-4' />
         </Button>
       </SheetTrigger>
-      <SheetContent className='h-full [&>button]:hidden overflow-y-scroll'>
+      <SheetContent className='h-full [&>button]:hidden '>
         <SheetHeader className='min-h-(--header-height) flex-row items-center justify-between border-b border-dashed px-6'>
           <SheetTitle>Theme Customizer</SheetTitle>
           <SheetClose

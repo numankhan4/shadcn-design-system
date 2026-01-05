@@ -9,147 +9,24 @@ import {
   SidebarProMenu,
   SidebarProMenuItem,
   SidebarProHeader,
-  SidebarProHeaderTitle,
   SidebarProHeaderSearch,
-  DefaultSidebarProHeader,
-  DefaultSidebarProFooter,
   SidebarProMenuItemData,
   SidebarProPinButton,
   SidebarProFooter,
   useSidebarPro
 } from '../../../../components/variants/sidebar/sidebar-pro';
 import { Logo } from './Logo';
-import { SidebarProvider, SidebarTrigger, SidebarMenuItem, SidebarMenuButton, useSidebar, SidebarInset } from '@c4/reactui/components/ui/sidebar';
-import { Avatar, AvatarFallback, AvatarImage } from '@c4/reactui/components/ui/avatar';
-
+import { SidebarProvider, SidebarTrigger, SidebarMenuItem, SidebarMenuButton, useSidebar,  Avatar, AvatarFallback, AvatarImage, 
+  DropdownMenu, DropdownMenuContent, DropdownMenuTrigger, DropdownMenuItem, DropdownMenuLabel, DropdownMenuGroup, DropdownMenuSeparator,useIsMobile  } from '@c4/reactui';
 import {
-  Home, FileText, Settings, Users, BarChart, FolderOpen, File, Cog, Database, Settings2, ChevronsUpDownIcon, Check, LifeBuoy,
+  Home, FileText, Settings, Users, BarChart, FolderOpen, File, Cog, Database, ChevronsUpDownIcon, Check,
   Sparkles, LogOut, Bell, CreditCard, BadgeCheck, Search,
   CodeIcon,
   FrameIcon,
   ChartPieIcon
 } from "@c4/shad-icons";
-
-// import { Card, CardContent, CardDescription, CardHeader, CardTitle, Label, RadioGroup, RadioGroupItem, Switch } from "@c4/reactui';
-import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger, DropdownMenuItem, DropdownMenuLabel, DropdownMenuGroup, DropdownMenuSeparator } from '@c4/reactui/components/ui/dropdown-menu';
 import { cn } from '@c4/reactui/lib/utils';
-import { useIsMobile } from '@c4/reactui/hooks/use-mobile';
-
-
-// interface ConfigurationPanelProps {
-//   layout: "compact" | "expanded";
-//   interactionMode: "hover" | "click";
-//   nestedMode: "columns" | "collapsible";
-//   position: "fixed" | "absolute" | "static";
-//   onLayoutChange: (layout: "compact" | "expanded") => void;
-//   onInteractionModeChange: (mode: "hover" | "click") => void;
-//   onNestedModeChange: (mode: "columns" | "collapsible") => void;
-//   onPositionChange: (position: "fixed" | "absolute" | "static") => void;
-//   toggleSidebar: () => void;
-// }
-
-// const ConfigurationPanel = ({
-//   layout,
-//   interactionMode,
-//   nestedMode,
-//   position,
-//   onLayoutChange,
-//   onInteractionModeChange,
-//   onNestedModeChange,
-//   onPositionChange,
-//   toggleSidebar
-// }: ConfigurationPanelProps) => {
-//   return (
-//     <Card className="mb-8">
-//       <CardHeader>
-//         <CardTitle>Sidebar Configuration</CardTitle>
-//         <CardDescription>Customize the hierarchical sidebar behavior and appearance</CardDescription>
-//       </CardHeader>
-//       <CardContent className="space-y-6">
-//         {/* Layout Mode */}
-//         <div className="space-y-3">
-//           <Label className="text-base font-semibold">Layout Mode</Label>
-//           <div className="flex items-center justify-between">
-//             <Label htmlFor="compact-mode" className="text-sm font-normal">
-//               Compact View (64px)
-//             </Label>
-//             <Switch
-//               id="compact-mode"
-//               checked={layout === "compact"}
-//               onCheckedChange={(checked) => {
-//                 onLayoutChange(checked ? "compact" : "expanded");
-//                 toggleSidebar();
-//               }}
-//             />
-//           </div>
-//         </div>
-
-//         {/* Interaction Mode */}
-//         <div className="space-y-3">
-//           <Label className="text-base font-semibold">Interaction Mode</Label>
-//           <RadioGroup value={interactionMode} onValueChange={onInteractionModeChange}>
-//             <div className="flex items-center space-x-2">
-//               <RadioGroupItem value="click" id="click" />
-//               <Label htmlFor="click" className="font-normal cursor-pointer">
-//                 Click to open submenus
-//               </Label>
-//             </div>
-//             <div className="flex items-center space-x-2">
-//               <RadioGroupItem value="hover" id="hover" />
-//               <Label htmlFor="hover" className="font-normal cursor-pointer">
-//                 Hover to open submenus
-//               </Label>
-//             </div>
-//           </RadioGroup>
-//         </div>
-
-//         {/* Nested Mode */}
-//         <div className="space-y-3">
-//           <Label className="text-base font-semibold">Default Nested Mode</Label>
-//           <RadioGroup value={nestedMode} onValueChange={onNestedModeChange}>
-//             <div className="flex items-center space-x-2">
-//               <RadioGroupItem value="columns" id="columns" />
-//               <Label htmlFor="columns" className="font-normal cursor-pointer">
-//                 Columns (multi-level hierarchy)
-//               </Label>
-//             </div>
-//             <div className="flex items-center space-x-2">
-//               <RadioGroupItem value="collapsible" id="collapsible" />
-//               <Label htmlFor="collapsible" className="font-normal cursor-pointer">
-//                 Collapsible (accordion style)
-//               </Label>
-//             </div>
-//           </RadioGroup>
-//         </div>
-
-//         {/* Position Mode */}
-//         <div className="space-y-3">
-//           <Label className="text-base font-semibold">Position Mode</Label>
-//           <RadioGroup value={position} onValueChange={onPositionChange}>
-//             <div className="flex items-center space-x-2">
-//               <RadioGroupItem value="static" id="static" />
-//               <Label htmlFor="static" className="font-normal cursor-pointer">
-//                 Static (relative positioning)
-//               </Label>
-//             </div>
-//             <div className="flex items-center space-x-2">
-//               <RadioGroupItem value="fixed" id="fixed" />
-//               <Label htmlFor="fixed" className="font-normal cursor-pointer">
-//                 Fixed (viewport positioning)
-//               </Label>
-//             </div>
-//             <div className="flex items-center space-x-2">
-//               <RadioGroupItem value="absolute" id="absolute" />
-//               <Label htmlFor="absolute" className="font-normal cursor-pointer'>
-//                 Absolute (container positioning)
-//               </Label>
-//             </div>
-//           </RadioGroup>
-//         </div>
-//       </CardContent>
-//     </Card>
-//   );
-// };
+import {  } from '@c4/reactui';
 
 const meta: Meta<typeof SidebarPro> = {
   title: 'Components/Variants/SidebarPro',
@@ -212,10 +89,6 @@ const meta: Meta<typeof SidebarPro> = {
 
 export default meta;
 type Story = StoryObj<typeof SidebarPro>;
-
-
-
-
 
 const data = {
   versions: ["1.0.1", "1.1.0-alpha", "2.0.0-beta1"],
@@ -347,6 +220,7 @@ function VersionSwitcher1({
                   <SidebarMenuButton
                     size="sm"
                     className="hover:bg-transparent focus-visible:ring-0"
+                    aria-label="Switch version"
                   >
                     <ChevronsUpDownIcon strokeWidth={2.5} className="mx-auto w-4 h-4" />
                   </SidebarMenuButton>
@@ -450,6 +324,7 @@ function VersionSwitcher({
                   <SidebarMenuButton
                     size="sm"
                     className="hover:bg-transparent focus-visible:ring-0"
+                    aria-label="Switch version"
                   >
                     <ChevronsUpDownIcon strokeWidth={2.5} className="mx-auto w-4 h-4" />
                   </SidebarMenuButton>
@@ -510,6 +385,7 @@ const dataSidebar07 = {
     avatar: "https://github.com/shadcn.png",
   },
 }
+
 function NavUser07({
   user,
   layout = "compact",
@@ -618,615 +494,6 @@ function NavUser07({
     </SidebarProMenu>
   );
 }
-
-// export const Default: Story = {
-//   render: () => {
-//     const [selectedItem, setSelectedItem] = useState<SidebarProMenuItemData | null>(null);
-//     const [layout, setLayout] = useState<"compact" | "expanded">("expanded");
-//     const [interactionMode, setInteractionMode] = useState<"hover" | "click">("click");
-//     const [nestedMode, setNestedMode] = useState<"columns" | "collapsible">("columns");
-//     const [position, setPosition] = useState<"fixed" | "absolute" | "static">("static");
-//     const { toggleSidebar } = useSidebar()
-//     const handleItemClick = (item: SidebarProMenuItemData) => {
-//       setSelectedItem(item);
-//     };
-//     return (
-//       <div className="flex h-screen w-full overflow-hidden">
-//         <SidebarPro
-//           layout={layout}
-//           interactionMode={interactionMode}
-//           nestedMode={nestedMode}
-//           position={position}
-//           onItemClick={handleItemClick}
-//           logoIcon={<Home className="w-5 h-5 text-primary" />}
-//           logoTitle="Company"
-//           logoSubtitle="Enterprise"
-//         >
-//           <SidebarInset>
-//             <SidebarProColumn level={0}>
-//               {/* <DefaultSidebarProHeader /> */}
-//               <SidebarProHeader>
-//                 {layout === "expanded" ? (
-//                   <div className="p-3 space-y-3">
-//                     {/* Logo with Label and Description */}
-//                     <div className="flex items-center gap-2">
-//                       {/* {logoIcon && ( */}
-//                       <div className="w-10 h-10 rounded-lg flex items-center justify-center shrink-0">
-//                         <Logo />
-//                       </div>
-//                       {/* )} */}
-//                       <div className="flex-1 min-w-0">
-//                         <h2 className="text-sm font-semibold text-foreground truncate">i2c Inc</h2>
-//                         <p className="text-xs text-muted-foreground truncate">Enterprise</p>
-//                       </div>
-//                     </div>
-
-//                     <SidebarProHeaderSearch />
-//                   </div>
-//                 ) : (
-//                   <div className="p-2 space-y-2">
-//                     {/* Logo Icon only */}
-//                     <div className="flex items-center justify-center">
-//                       {true ? (
-//                         <div className="w-10 h-10 flex items-center justify-center">
-//                           <Logo />
-//                         </div>
-//                       ) : (
-//                         <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
-//                           <Home className="w-4 h-4 text-primary" />
-//                         </div>
-//                       )}
-//                     </div>
-//                   </div>
-//                 )}
-
-//               </SidebarProHeader>
-//               <SidebarProContent>
-//                 <SidebarProGroup>
-//                   <SidebarProGroupLabel>Platform</SidebarProGroupLabel>
-//                   <SidebarProMenu>
-//                     {/* Home */}
-//                     <SidebarProMenuItem
-//                       id="home"
-//                       label="Home"
-//                       icon={<Home className="w-4 h-4" />}
-//                       path={["home"]}
-//                       isShowLabel
-//                     />
-
-//                     {/* Documents with nested items */}
-//                     <SidebarProMenuItem
-//                       id="documents"
-//                       label="Documents"
-//                       icon={<FileText className="w-4 h-4" />}
-//                       path={["documents"]}
-//                       isShowLabel
-//                     >
-//                       <SidebarProMenuItem
-//                         id="projects"
-//                         label="Projects"
-//                         icon={<FolderOpen className="w-4 h-4" />}
-//                         path={["documents", "projects"]}
-//                       >
-//                         <SidebarProMenuItem
-//                           id="project-1"
-//                           label="Project Alpha"
-//                           icon={<File className="w-4 h-4" />}
-//                           path={["documents", "projects", "project-1"]}
-//                         />
-//                         <SidebarProMenuItem
-//                           id="project-2"
-//                           label="Project Beta"
-//                           icon={<File className="w-4 h-4" />}
-//                           path={["documents", "projects", "project-2"]}
-//                         />
-//                       </SidebarProMenuItem>
-
-//                       <SidebarProMenuItem
-//                         id="templates"
-//                         label="Templates"
-//                         icon={<File className="w-4 h-4" />}
-//                         path={["documents", "templates"]}
-//                         nestedMode="collapsible"
-//                       >
-//                         <SidebarProMenuItem
-//                           id="template-1"
-//                           label="Report Template"
-//                           icon={<File className="w-4 h-4" />}
-//                           path={["documents", "templates", "template-1"]}
-//                         />
-//                         <SidebarProMenuItem
-//                           id="template-2"
-//                           label="Invoice Template"
-//                           icon={<File className="w-4 h-4" />}
-//                           path={["documents", "templates", "template-2"]}
-//                         />
-//                         <SidebarProMenuItem
-//                           id="template-3"
-//                           label="Proposal Template"
-//                           icon={<File className="w-4 h-4" />}
-//                           path={["documents", "templates", "template-3"]}
-//                         />
-//                       </SidebarProMenuItem>
-
-//                       <SidebarProMenuItem
-//                         id="archive"
-//                         label="Archive"
-//                         icon={<Database className="w-4 h-4" />}
-//                         path={["documents", "archive"]}
-//                       />
-//                     </SidebarProMenuItem>
-
-//                     {/* Users with collapsible mode */}
-//                     <SidebarProMenuItem
-//                       id="users"
-//                       label="Users"
-//                       icon={<Users className="w-4 h-4" />}
-//                       path={["users"]}
-//                       nestedMode="collapsible"
-//                       isShowLabel
-//                     >
-//                       <SidebarProMenuItem
-//                         id="all-users"
-//                         label="All Users"
-//                         icon={<Users className="w-4 h-4" />}
-//                         path={["users", "all-users"]}
-//                       />
-//                       <SidebarProMenuItem
-//                         id="roles"
-//                         label="Roles"
-//                         icon={<Cog className="w-4 h-4" />}
-//                         path={["users", "roles"]}
-//                       />
-//                     </SidebarProMenuItem>
-
-//                     {/* Analytics */}
-//                     <SidebarProMenuItem
-//                       id="analytics"
-//                       label="Analytics"
-//                       icon={<BarChart className="w-4 h-4" />}
-//                       path={["analytics"]}
-//                       isShowLabel
-//                     />
-
-//                     {/* Settings with collapsible mode */}
-//                     <SidebarProMenuItem
-//                       id="settings"
-//                       label="Settings"
-//                       icon={<Settings className="w-4 h-4" />}
-//                       path={["settings"]}
-//                       nestedMode="collapsible"
-//                       isShowLabel
-//                     >
-//                       <SidebarProMenuItem
-//                         id="general"
-//                         label="General"
-//                         icon={<Cog className="w-4 h-4" />}
-//                         path={["settings", "general"]}
-//                       />
-//                       <SidebarProMenuItem
-//                         id="security"
-//                         label="Security"
-//                         icon={<Cog className="w-4 h-4" />}
-//                         path={["settings", "security"]}
-//                       />
-//                     </SidebarProMenuItem>
-//                   </SidebarProMenu>
-//                 </SidebarProGroup>
-//               </SidebarProContent>
-
-//               <DefaultSidebarProFooter />
-//             </SidebarProColumn>
-//           </SidebarInset>
-//         </SidebarPro>
-
-//         <main className="flex-1 p-7 bg-background overflow-auto">
-//           <SidebarTrigger />
-//           <div className="max-w-4xl mx-auto">
-//             <div className="flex items-center gap-4 mb-8">
-//               <div>
-//                 <h1 className="text-4xl font-bold text-foreground mb-2">SidebarPro Navigation</h1>
-//                 <p className="text-lg text-muted-foreground">Fully composable sidebar with nested menu items</p>
-//               </div>
-//             </div>
-
-//             <ConfigurationPanel
-//               layout={layout}
-//               interactionMode={interactionMode}
-//               nestedMode={nestedMode}
-//               position={position}
-//               onLayoutChange={setLayout}
-//               onInteractionModeChange={setInteractionMode}
-//               onNestedModeChange={setNestedMode}
-//               onPositionChange={setPosition}
-//               toggleSidebar={toggleSidebar}
-//             />
-
-//             {selectedItem ? (
-//               <div className="bg-card border border-border rounded-lg p-6 shadow-sm animate-fade-in">
-//                 <h2 className="text-2xl font-semibold mb-4 text-foreground">Selected Item</h2>
-//                 <div className="space-y-3">
-//                   <div>
-//                     <span className="text-sm font-medium text-muted-foreground">Item:</span>
-//                     <p className="text-lg mt-1 flex items-center gap-2">
-//                       {selectedItem.icon}
-//                       <span>{selectedItem.label}</span>
-//                     </p>
-//                   </div>
-//                   <div>
-//                     <span className="text-sm font-medium text-muted-foreground">Path:</span>
-//                     <p className="text-lg mt-1 font-mono text-primary">{selectedItem.path.join(" → ")}</p>
-//                   </div>
-//                   <div>
-//                     <span className="text-sm font-medium text-muted-foreground">ID:</span>
-//                     <p className="text-lg mt-1 font-mono">{selectedItem.id}</p>
-//                   </div>
-//                 </div>
-//               </div>
-//             ) : (
-//               <div className="bg-card border border-border rounded-lg p-12 text-center shadow-sm">
-//                 <div className="text-6xl mb-4">👆</div>
-//                 <p className="text-lg text-muted-foreground">Select an item from the sidebar to see details here</p>
-//               </div>
-//             )}
-
-//             <div className="mt-12 space-y-6">
-//               <section className="bg-card border border-border rounded-lg p-6 shadow-sm">
-//                 <h3 className="text-xl font-semibold mb-3 text-foreground">Composition Pattern</h3>
-//                 <ul className="space-y-2 text-muted-foreground">
-//                   <li className="flex items-start">
-//                     <span className="mr-2">✓</span>
-//                     <span>Build menu structure with JSX components</span>
-//                   </li>
-//                   <li className="flex items-start">
-//                     <span className="mr-2">✓</span>
-//                     <span>Nest SidebarProMenuItem for sub-items</span>
-//                   </li>
-//                   <li className="flex items-start">
-//                     <span className="mr-2">✓</span>
-//                     <span>Customize header and footer with your own components</span>
-//                   </li>
-//                   <li className="flex items-start">
-//                     <span className="mr-2">✓</span>
-//                     <span>Use Lucide icons or any React component as icons</span>
-//                   </li>
-//                   <li className="flex items-start">
-//                     <span className="mr-2">✓</span>
-//                     <span>Full control over layout and structure</span>
-//                   </li>
-//                 </ul>
-//               </section>
-
-//               <section className="bg-card border border-border rounded-lg p-6 shadow-sm">
-//                 <h3 className="text-xl font-semibold mb-3 text-foreground">Features</h3>
-//                 <ul className="space-y-2 text-muted-foreground">
-//                   <li className="flex items-start">
-//                     <span className="mr-2">✓</span>
-//                     <span>Multi-level nested navigation with unlimited depth</span>
-//                   </li>
-//                   <li className="flex items-start">
-//                     <span className="mr-2">✓</span>
-//                     <span>Horizontal scrolling columns with smooth animations</span>
-//                   </li>
-//                   <li className="flex items-start">
-//                     <span className="mr-2">✓</span>
-//                     <span>Click-based navigation with optional hover mode</span>
-//                   </li>
-//                   <li className="flex items-start">
-//                     <span className="mr-2">✓</span>
-//                     <span>Expanded and compact layout options</span>
-//                   </li>
-//                   <li className="flex items-start">
-//                     <span className="mr-2">✓</span>
-//                     <span>Responsive mobile layout with toggle</span>
-//                   </li>
-//                 </ul>
-//               </section>
-//             </div>
-//           </div>
-//         </main>
-//       </div>
-//     )
-//   }
-// }
-
-
-// export const ExpandedWithColumnsMode: Story = {
-//   render: () => {
-//     const [selectedVersion, setSelectedVersion] = useState(data.versions[0])
-//     const { toggleSidebar } = useSidebar()
-//     const [selectedItem, setSelectedItem] = useState<SidebarProMenuItemData | null>(null);
-//     const [layout, setLayout] = useState<"compact" | "expanded">("expanded");
-//     const [interactionMode, setInteractionMode] = useState<"hover" | "click">("click");
-//     const [nestedMode, setNestedMode] = useState<"columns" | "collapsible">("columns");
-//     const [position, setPosition] = useState<"fixed" | "absolute" | "static">("static");
-
-//     const handleItemClick = (item: SidebarProMenuItemData) => {
-//       setSelectedItem(item);
-//     };
-//     return (
-//       <div className="flex h-screen w-full overflow-hidden">
-//         <SidebarPro
-//           layout={layout}
-//           interactionMode={interactionMode}
-//           nestedMode={nestedMode}
-//           position={position}
-//           onItemClick={handleItemClick}
-//           logoIcon={<Home className="w-5 h-5 text-primary" />}
-//           logoTitle="Company"
-//           logoSubtitle="Enterprise"
-//         >
-//           <SidebarProColumn level={0}>
-//             <SidebarProHeader className="p-2 gap-0">
-//               <VersionSwitcher1 layout={layout} versions={data.versions} defaultVersion={selectedVersion} />
-//               <SidebarProHeaderSearch isShowSearchText className="mt-2" placeholder="Search here" />
-//             </SidebarProHeader>
-//             <SidebarProContent className="border-t-0">
-//               <SidebarProGroup className="px-2 py-0">
-//                 <SidebarProGroupLabel >Platform</SidebarProGroupLabel>
-//                 <SidebarProMenu>
-//                   {/* Home */}
-//                   <SidebarProMenuItem
-//                     id="home"
-//                     label="Home"
-//                     icon={<Home className="w-4 h-4" />}
-//                     path={["home"]}
-//                     isShowLabel
-//                     labelClassname="text-md text-sidebar-foreground"
-//                   />
-
-//                   {/* Documents with nested items */}
-//                   <SidebarProMenuItem
-//                     id="documents"
-//                     label="Documents"
-//                     icon={<FileText className="w-4 h-4" />}
-//                     path={["documents"]}
-//                     isShowLabel
-//                     isHeading
-//                   >
-//                     <SidebarProMenuItem
-//                       id="projects"
-//                       label="Projects"
-//                       icon={<FolderOpen className="w-4 h-4" />}
-//                       path={["documents", "projects"]}
-
-//                     >
-//                       <SidebarProMenuItem
-//                         id="project-1"
-//                         label="Project Alpha"
-//                         icon={<File className="w-4 h-4" />}
-//                         path={["documents", "projects", "project-1"]}
-//                         isHeading
-//                       />
-//                       <SidebarProMenuItem
-//                         id="project-2"
-//                         label="Project Beta"
-//                         icon={<File className="w-4 h-4" />}
-//                         path={["documents", "projects", "project-2"]}
-//                         isHeading
-//                       />
-//                     </SidebarProMenuItem>
-
-//                     <SidebarProMenuItem
-//                       id="templates"
-//                       label="Templates"
-//                       icon={<File className="w-4 h-4" />}
-//                       path={["documents", "templates"]}
-//                       nestedMode="collapsible"
-//                     >
-//                       <SidebarProMenuItem
-//                         id="template-1"
-//                         label="Report Template"
-//                         icon={<File className="w-4 h-4" />}
-//                         path={["documents", "templates", "template-1"]}
-//                       />
-//                       <SidebarProMenuItem
-//                         id="template-2"
-//                         label="Invoice Template"
-//                         icon={<File className="w-4 h-4" />}
-//                         path={["documents", "templates", "template-2"]}
-//                       />
-//                       <SidebarProMenuItem
-//                         id="template-3"
-//                         label="Proposal Template"
-//                         icon={<File className="w-4 h-4" />}
-//                         path={["documents", "templates", "template-3"]}
-//                       />
-//                     </SidebarProMenuItem>
-
-//                     <SidebarProMenuItem
-//                       id="archive"
-//                       label="Archive"
-//                       icon={<Database className="w-4 h-4" />}
-//                       path={["documents", "archive"]}
-//                     />
-//                   </SidebarProMenuItem>
-
-//                   {/* Users with collapsible mode */}
-//                   <SidebarProMenuItem
-//                     id="users"
-//                     label="Users"
-//                     icon={<Users className="w-4 h-4" />}
-//                     path={["users"]}
-//                     nestedMode="collapsible"
-//                     isShowLabel
-//                   >
-//                     <SidebarProMenuItem
-//                       id="all-users"
-//                       label="All Users"
-//                       icon={<Users className="w-4 h-4" />}
-//                       path={["users", "all-users"]}
-//                     />
-//                     <SidebarProMenuItem
-//                       id="roles"
-//                       label="Roles"
-//                       icon={<Cog className="w-4 h-4" />}
-//                       path={["users", "roles"]}
-//                       nestedMode="collapsible"
-//                     >
-//                       <SidebarProMenuItem
-//                         id="admin-perms"
-//                         label="Admin"
-//                         icon={<Cog className="w-4 h-4" />}
-//                         path={["users", "roles", "admin-perms"]}
-//                       />
-//                     </SidebarProMenuItem>
-//                   </SidebarProMenuItem>
-
-//                   {/* Analytics */}
-//                   <SidebarProMenuItem
-//                     id="analytics"
-//                     label="Analytics"
-//                     icon={<BarChart className="w-4 h-4" />}
-//                     path={["analytics"]}
-//                     isShowLabel
-//                   />
-
-//                   {/* Settings with collapsible mode */}
-//                   <SidebarProMenuItem
-//                     id="settings"
-//                     label="Settings"
-//                     icon={<Settings className="w-4 h-4" />}
-//                     path={["settings"]}
-//                     nestedMode="collapsible"
-//                     isShowLabel
-//                   >
-//                     <SidebarProMenuItem
-//                       id="general"
-//                       label="General"
-//                       icon={<Cog className="w-4 h-4" />}
-//                       path={["settings", "general"]}
-//                     />
-//                     <SidebarProMenuItem
-//                       id="security"
-//                       label="Security"
-//                       icon={<Cog className="w-4 h-4" />}
-//                       path={["settings", "security"]}
-//                     />
-//                   </SidebarProMenuItem>
-//                 </SidebarProMenu>
-//               </SidebarProGroup>
-//             </SidebarProContent>
-//             <SidebarProFooter>
-//               <NavBottom07 />
-//               <NavUser07 layout={layout} user={dataSidebar07.user} />
-//             </SidebarProFooter>
-//           </SidebarProColumn>
-
-//         </SidebarPro>
-
-//         <main className="flex-1 p-7 bg-background overflow-auto">
-//           <SidebarTrigger onClick={(e) => {
-//             setLayout(layout === "compact" ? "expanded" : "compact")
-//           }} />
-//           <div className="max-w-4xl mx-auto">
-//             <div className="flex items-center gap-4 mb-8">
-//               <div>
-//                 <h1 className="text-4xl font-bold text-foreground mb-2">SidebarPro Navigation</h1>
-//                 <p className="text-lg text-muted-foreground">Fully composable sidebar with nested menu items</p>
-//               </div>
-//             </div>
-
-//             <ConfigurationPanel
-//               toggleSidebar={toggleSidebar}
-//               layout={layout}
-//               interactionMode={interactionMode}
-//               nestedMode={nestedMode}
-//               position={position}
-//               onLayoutChange={setLayout}
-//               onInteractionModeChange={setInteractionMode}
-//               onNestedModeChange={setNestedMode}
-//               onPositionChange={setPosition}
-//             />
-
-//             {selectedItem ? (
-//               <div className="bg-card border border-border rounded-lg p-6 shadow-sm animate-fade-in">
-//                 <h2 className="text-2xl font-semibold mb-4 text-foreground">Selected Item</h2>
-//                 <div className="space-y-3">
-//                   <div>
-//                     <span className="text-sm font-medium text-muted-foreground">Item:</span>
-//                     <p className="text-lg mt-1 flex items-center gap-2">
-//                       {selectedItem.icon}
-//                       <span>{selectedItem.label}</span>
-//                     </p>
-//                   </div>
-//                   <div>
-//                     <span className="text-sm font-medium text-muted-foreground">Path:</span>
-//                     <p className="text-lg mt-1 font-mono text-primary">{selectedItem.path.join(" → ")}</p>
-//                   </div>
-//                   <div>
-//                     <span className="text-sm font-medium text-muted-foreground">ID:</span>
-//                     <p className="text-lg mt-1 font-mono">{selectedItem.id}</p>
-//                   </div>
-//                 </div>
-//               </div>
-//             ) : (
-//               <div className="bg-card border border-border rounded-lg p-12 text-center shadow-sm">
-//                 <div className="text-6xl mb-4">👆</div>
-//                 <p className="text-lg text-muted-foreground">Select an item from the sidebar to see details here</p>
-//               </div>
-//             )}
-
-//             <div className="mt-12 space-y-6">
-//               <section className="bg-card border border-border rounded-lg p-6 shadow-sm">
-//                 <h3 className="text-xl font-semibold mb-3 text-foreground">Composition Pattern</h3>
-//                 <ul className="space-y-2 text-muted-foreground">
-//                   <li className="flex items-start">
-//                     <span className="mr-2">✓</span>
-//                     <span>Build menu structure with JSX components</span>
-//                   </li>
-//                   <li className="flex items-start">
-//                     <span className="mr-2">✓</span>
-//                     <span>Nest SidebarProMenuItem for sub-items</span>
-//                   </li>
-//                   <li className="flex items-start">
-//                     <span className="mr-2">✓</span>
-//                     <span>Customize header and footer with your own components</span>
-//                   </li>
-//                   <li className="flex items-start">
-//                     <span className="mr-2">✓</span>
-//                     <span>Use Lucide icons or any React component as icons</span>
-//                   </li>
-//                   <li className="flex items-start">
-//                     <span className="mr-2">✓</span>
-//                     <span>Full control over layout and structure</span>
-//                   </li>
-//                 </ul>
-//               </section>
-
-//               <section className="bg-card border border-border rounded-lg p-6 shadow-sm">
-//                 <h3 className="text-xl font-semibold mb-3 text-foreground">Features</h3>
-//                 <ul className="space-y-2 text-muted-foreground">
-//                   <li className="flex items-start">
-//                     <span className="mr-2">✓</span>
-//                     <span>Multi-level nested navigation with unlimited depth</span>
-//                   </li>
-//                   <li className="flex items-start">
-//                     <span className="mr-2">✓</span>
-//                     <span>Horizontal scrolling columns with smooth animations</span>
-//                   </li>
-//                   <li className="flex items-start">
-//                     <span className="mr-2">✓</span>
-//                     <span>Click-based navigation with optional hover mode</span>
-//                   </li>
-//                   <li className="flex items-start">
-//                     <span className="mr-2">✓</span>
-//                     <span>Expanded and compact layout options</span>
-//                   </li>
-//                   <li className="flex items-start">
-//                     <span className="mr-2">✓</span>
-//                     <span>Responsive mobile layout with toggle</span>
-//                   </li>
-//                 </ul>
-//               </section>
-//             </div>
-//           </div>
-//         </main>
-//       </div>
-//     )
-//   }
-// }
-
 
 export const PinnedExpandedSidebar: Story = {
   parameters: {
@@ -1498,6 +765,7 @@ export const PinnedExpandedSidebar: Story = {
     )
   }
 }
+
 export const PinnedExpandedWithHeadings: Story = {
   parameters: {
     docs: {
@@ -2097,7 +1365,6 @@ export const WithoutLabel2Groups: Story = {
   }
 }
 
-
 export const CompactWithLabelsAndHover: Story = {
   parameters: {
     docs: {
@@ -2357,8 +1624,6 @@ export const CompactWithLabelsAndHover: Story = {
   }
 }
 
-
-
 export const CompactWithClickMode: Story = {
   parameters: {
     docs: {
@@ -2567,7 +1832,6 @@ export const CompactWithClickMode: Story = {
     )
   }
 }
-
 
 export const CompactWithLabelsAndClick: Story = {
   parameters: {
@@ -2830,7 +2094,6 @@ export const CompactWithLabelsAndClick: Story = {
     )
   }
 }
-
 
 export const CompactWithHoverMode: Story = {
   parameters: {

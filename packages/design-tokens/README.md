@@ -26,7 +26,7 @@ This package serves as the **single source of truth** for all design decisions i
 ## 📦 Installation
 
 ```bash
-# In a monorepo workspace
+# In a monorepo workspace (recommended)
 pnpm add @c4/design-tokens
 
 # Or with npm
@@ -37,7 +37,7 @@ npm install @c4/design-tokens
 
 ### CSS Custom Properties
 ```css
-@import '@c4/design-tokens/css';
+@import '@c4/design-tokens/tokens.css';
 
 .my-component {
   background-color: hsl(var(--primary));
@@ -73,25 +73,11 @@ function ThemeProvider({ children }) {
 
 See [THEME_TYPESCRIPT.md](./THEME_TYPESCRIPT.md) for complete TypeScript theme usage examples.
 
-### JavaScript/TypeScript
+### JSON Data Access
 ```typescript
-import { themes, applyTheme } from '@c4/design-tokens';
-
-// Apply a theme programmatically
-applyTheme('dark');
-
-// Access theme data
-const lightTheme = themes.light;
-```
-
-### SASS Variables
-```scss
-@import '@c4/design-tokens/sass';
-
-.my-component {
-  background-color: hsl($primary);
-  color: hsl($primary-foreground);
-}
+// Import design token data as JSON
+import themeVariables from '@c4/design-tokens/theme-variables.json';
+import primitives from '@c4/design-tokens/primitives.json';
 ```
 
 ## 🎨 Available Themes

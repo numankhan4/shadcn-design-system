@@ -12,6 +12,7 @@
     "verify": "node scripts/verify-setup.js",
     "sync-tokens": "node scripts/sync-tokens-to-storybook.js",
     "generate:component-stats": "node scripts/generate-component-stats.js",
+    "generate:changelog": "node scripts/convert-changelog-to-mdx-multi.js",
     "test:visual": "test-storybook",
     "test:visual:update": "test-storybook --updateSnapshot",
     "test:visual:ci": "concurrently -k -s first -n \"SB,TEST\" -c \"magenta,blue\" \"pnpm storybook --ci --quiet\" \"wait-on tcp:127.0.0.1:6006 && pnpm test:visual\"",

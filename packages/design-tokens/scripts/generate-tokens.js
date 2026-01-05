@@ -1,9 +1,13 @@
 // Token Generator Script for Automated Design Token Pipeline
 // Usage: node scripts/generate-tokens.js
 
-const fs = require('fs');
-const path = require('path');
-const { oklch, parse } = require('culori');
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+import { oklch, parse } from 'culori';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 // Utility: Normalize any string to valid CSS variable name
 function normalizeCssVarName(name) {
