@@ -1989,7 +1989,7 @@ const ComprehensiveDataTableDemo = () => {
         const status = row.getValue("status") as string;
         const statusColors: Record<string, string> = {
           Active: "text-success-alt bg-green-50",
-          Inactive: "text-destructive bg-destructive-alt",
+          Inactive: "text-destructive bg-opacity-destructive-10",
           "On Leave": "text-warning bg-yellow-50",
         };
         return (

@@ -11,8 +11,8 @@ import {
     MultiStepFooter,
     MobileStepper,
     useMultiStepContext,
-} from "@c4/reactui/components/custom/index";
-import {Button} from '@c4/reactui/components/ui/Button';
+    Button
+} from "@c4/reactui";
 import {User, CreditCard, CheckCircle, Settings, Mail, Lock} from "@c4/shad-icons";
 
 const meta: Meta<typeof MultiStepRoot> = {
@@ -1283,7 +1283,7 @@ export const RouterIntegration: Story = {
         return (
             <div className="w-full max-w-3xl">
                 <div className="mb-6 p-4 bg-purple-50 rounded-lg dark:bg-transparent">
-                    <h3 className="font-semibold mb-2">≡ƒÜÇ Next.js Router Integration</h3>
+                    <h3 className="font-semibold mb-2">🚀 Next.js Router Integration</h3>
                     <p className="text-sm text-muted-foreground mb-3">
                         Each step corresponds to a different route. Navigation updates the URL.
                     </p>

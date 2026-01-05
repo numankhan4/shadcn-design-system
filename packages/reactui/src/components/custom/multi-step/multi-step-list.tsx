@@ -11,6 +11,10 @@ export const MultiStepList = React.forwardRef<HTMLDivElement, MultiStepListProps
   ({ className, children, ...props }, ref) => {
     const { orientation, variant } = useMultiStepContext()
 
+    // For vertical steppers, don't use tablist role since content is nested
+    // For horizontal steppers, use tablist for proper keyboard navigation
+    const ariaRole = orientation === "vertical" ? undefined : "tablist"
+
     return (
       <div
         ref={ref}
@@ -29,8 +33,8 @@ export const MultiStepList = React.forwardRef<HTMLDivElement, MultiStepListProps
             : "flex-col gap-0",
           className
         )}
-        role="tablist"
-        aria-orientation={orientation}
+        role={ariaRole}
+        aria-orientation={ariaRole ? orientation : undefined}
         {...props}
       >
         {children}

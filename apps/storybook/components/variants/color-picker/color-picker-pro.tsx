@@ -1,4 +1,4 @@
-﻿/**
+/**
  * @file color-picker.tsx
  * @description Interactive color selection component for React applications
  * Built with shadcn/ui principles, Tailwind CSS, and accessibility support
@@ -850,6 +850,7 @@ export const ColorPickerForSmall = React.forwardRef<HTMLDivElement, ColorPickerP
               readOnly
               className="font-mono text-sm border   bg-background"
               onClick={(e) => e.currentTarget.select()} 
+              aria-label="Current color value"
             />
           </div>
 
@@ -889,6 +890,7 @@ export const ColorPickerForSmall = React.forwardRef<HTMLDivElement, ColorPickerP
                   }}
                   className="font-mono border   bg-background"
                   placeholder="#3B82F6"
+                  aria-label="HEX color value"
                 />
               </div>
             </TabsContent>
@@ -900,7 +902,6 @@ export const ColorPickerForSmall = React.forwardRef<HTMLDivElement, ColorPickerP
                     {channel}
                   </Label>
                   <Input
-                    aria-label={`RGB ${channel} input`}
                     id={`rgb-${channel}`}
                     type="number"
                     min={0}
@@ -912,6 +913,7 @@ export const ColorPickerForSmall = React.forwardRef<HTMLDivElement, ColorPickerP
                       setHexValue(rgbToHex(newRgb));
                     }}
                     className="font-mono border   bg-background"
+                    aria-label={`RGB ${channel.toUpperCase()} channel value`}
                   />
                 </div>
               ))}
@@ -934,6 +936,7 @@ export const ColorPickerForSmall = React.forwardRef<HTMLDivElement, ColorPickerP
                     setHexValue(rgbToHex(newRgb));
                   }}
                   className="font-mono border   bg-background"
+                  aria-label="HSL hue value"
                 />
               </div>
               <div>
@@ -952,6 +955,7 @@ export const ColorPickerForSmall = React.forwardRef<HTMLDivElement, ColorPickerP
                     setHexValue(rgbToHex(newRgb));
                   }}
                   className="font-mono border   bg-background"
+                  aria-label="HSL saturation value"
                 />
               </div>
               <div>
@@ -970,6 +974,7 @@ export const ColorPickerForSmall = React.forwardRef<HTMLDivElement, ColorPickerP
                     setHexValue(rgbToHex(newRgb));
                   }}
                   className="font-mono border   bg-background"
+                  aria-label="HSL lightness value"
                 />
               </div>
             </TabsContent>
@@ -1116,6 +1121,7 @@ export const ColorPickerBeta = React.forwardRef<HTMLDivElement, ColorPickerProps
               readOnly
               className="font-mono text-sm"
               onClick={(e) => e.currentTarget.select()}
+              aria-label="Current color value"
             />
           </div>
 
@@ -1155,6 +1161,7 @@ export const ColorPickerBeta = React.forwardRef<HTMLDivElement, ColorPickerProps
               readOnly
               className="font-mono text-sm"
               onClick={(e) => e.currentTarget.select()}
+              aria-label="Current color value"
             />
           </div>
 
@@ -1193,6 +1200,7 @@ export const ColorPickerBeta = React.forwardRef<HTMLDivElement, ColorPickerProps
                   }}
                   className="font-mono"
                   placeholder="#3B82F6"
+                  aria-label="HEX color value"
                 />
               </div>
             </TabsContent>
@@ -1215,6 +1223,7 @@ export const ColorPickerBeta = React.forwardRef<HTMLDivElement, ColorPickerProps
                       setHexValue(rgbToHex(newRgb));
                     }}
                     className="font-mono"
+                    aria-label={`RGB ${channel.toUpperCase()} channel value`}
                   />
                 </div>
               ))}
@@ -1237,6 +1246,7 @@ export const ColorPickerBeta = React.forwardRef<HTMLDivElement, ColorPickerProps
                     setHexValue(rgbToHex(newRgb));
                   }}
                   className="font-mono"
+                  aria-label="HSL hue value"
                 />
               </div>
               <div>
@@ -1255,6 +1265,7 @@ export const ColorPickerBeta = React.forwardRef<HTMLDivElement, ColorPickerProps
                     setHexValue(rgbToHex(newRgb));
                   }}
                   className="font-mono"
+                  aria-label="HSL saturation value"
                 />
               </div>
               <div>
@@ -1273,6 +1284,7 @@ export const ColorPickerBeta = React.forwardRef<HTMLDivElement, ColorPickerProps
                     setHexValue(rgbToHex(newRgb));
                   }}
                   className="font-mono"
+                  aria-label="HSL lightness value"
                 />
               </div>
             </TabsContent>
@@ -1408,5 +1420,3 @@ export { ColorArea, ColorSlider };
 
 // Alias for backward compatibility
 export { ColorPickerBeta as ColorPicker };
-
-

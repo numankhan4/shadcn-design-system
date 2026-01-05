@@ -1,8 +1,7 @@
 ﻿"use client"
 
 import * as React from "react"
-import { Card } from '@c4/reactui/components/ui/card'
-import { Badge } from '@c4/reactui/components/ui/badge'
+import { Card, Badge } from '@c4/reactui'
 import {
   getCardType,
   formatCardNumber,
@@ -182,9 +181,9 @@ const logoSizeClasses = {
 
 const statusColors: Record<PaymentCardProStatus, string> = {
   success: "bg-success text-white",
-  warning: "bg-amber-500 text-white",
-  error: "bg-red-500 text-white",
-  info: "bg-blue-500 text-white",
+  warning: "bg-warning text-white",
+  error: "bg-destructive text-white",
+  info: "bg-primary-alt text-white",
   default: "bg-gray-400 text-white",
 }
 
@@ -300,7 +299,7 @@ export const PaymentCardProNumber = React.forwardRef<HTMLDivElement, PaymentCard
       // Calculate how to split middle dots (2 + 4 for 6 dots, adjust for other counts)
       let middleDotsFormatted = ""
       if (middleMaskCount > 0) {
-        const dots = Array(middleMaskCount).fill("â€¢").join("")
+        const dots = Array(middleMaskCount).fill("•").join("")
         // Split as 2 + remaining (typically 2 + 4 for 16-digit cards)
         const firstGroup = dots.substring(0, 2)
         const secondGroup = dots.substring(2)
@@ -326,14 +325,14 @@ export const PaymentCardProNumber = React.forwardRef<HTMLDivElement, PaymentCard
     
     switch (effectiveMaskType) {
       case "full":
-        displayNumber = cardNumber.replace(/./g, "â€¢")
+        displayNumber = cardNumber.replace(/./g, "•")
         break
       case "last-four":
         // Mask all but last 4 digits
         if (cardNumber.length > 4) {
           const last4 = cardNumber.substring(cardNumber.length - 4)
           const maskLength = cardNumber.length - 4
-          displayNumber = "â€¢".repeat(maskLength) + last4
+          displayNumber = "•".repeat(maskLength) + last4
         }
         break
       case "custom":
@@ -343,7 +342,7 @@ export const PaymentCardProNumber = React.forwardRef<HTMLDivElement, PaymentCard
           if (!isNaN(start) && !isNaN(end)) {
             displayNumber =
               cardNumber.substring(0, start) +
-              "â€¢".repeat(end - start) +
+              "•".repeat(end - start) +
               cardNumber.substring(end)
           }
         }
@@ -393,7 +392,7 @@ export const PaymentCardProValidity = React.forwardRef<HTMLDivElement, PaymentCa
   ({ validity, validityLabel = "VALID THRU", className }, ref) => {
     const { size, maskValidity, variant } = usePaymentCardProContext()
 
-    const displayValidity = maskValidity ? "â€¢â€¢/â€¢â€¢" : validity
+    const displayValidity = maskValidity ? "••/••" : validity
 
     const labelSizeClasses = {
       sm: "text-xs",
@@ -427,7 +426,7 @@ export const PaymentCardProCVV = React.forwardRef<HTMLDivElement, PaymentCardPro
   ({ cvv, cvvLabel = "CVV", className }, ref) => {
     const { size, maskCVV, variant } = usePaymentCardProContext()
 
-    const displayCVV = maskCVV ? "â€¢â€¢â€¢" : cvv
+    const displayCVV = maskCVV ? "•••" : cvv
 
     const labelSizeClasses = {
       sm: "text-xs",

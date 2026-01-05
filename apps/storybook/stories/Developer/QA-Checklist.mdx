@@ -1,58 +1,96 @@
 import { Meta } from '@storybook/addon-docs';
 
 <Meta title="Developer/QA Checklist" />
-<div className="mdx-wrapper">
 
-# 📝 Design System QA Checklist
+<div className="sb-unstyled bg-background text-foreground p-6 rounded-xl max-w-4xl mx-auto space-y-8">
 
-## 1. Component Architecture & Principles
-- [ ] Follows shadcn composition-over-configuration pattern (atomic, composable)
-- [ ] Uses Tailwind CSS utility classes for styling and responsive design
-- [ ] No unnecessary props or configuration; layout handled at application level
-- [ ] Component API is clear, minimal, and well-typed (TypeScript)
+<div className="text-center space-y-4 pb-6 border-b border-border">
+  <h1 className="text-3xl font-bold text-foreground">📝 Design System QA Checklist</h1>
+  <p className="text-muted-foreground">Quality assurance checklist for component reviews and releases</p>
+</div>
 
-## 2. Design Consistency
-- [ ] Matches Figma/design tokens for colors, spacing, typography, and states
-- [ ] Consistent use of border radius, shadows, and other visual primitives
-- [ ] All variants (size, color, state) match design system guidelines
-- [ ] Custom components (not in shadcn) follow C4 and shadcn visual language
+<div className="bg-card border border-border rounded-lg p-6 space-y-4">
+  <h2 className="text-xl font-semibold text-foreground flex items-center gap-2"><span>🏗️</span> 1. Component Architecture & Principles</h2>
+  <ul className="space-y-2 text-foreground">
+    <li className="flex items-start gap-2"><input type="checkbox" className="mt-1" /> <span>Follows shadcn composition-over-configuration pattern (atomic, composable)</span></li>
+    <li className="flex items-start gap-2"><input type="checkbox" className="mt-1" /> <span>Uses Tailwind CSS utility classes for styling and responsive design</span></li>
+    <li className="flex items-start gap-2"><input type="checkbox" className="mt-1" /> <span>No unnecessary props or configuration; layout handled at application level</span></li>
+    <li className="flex items-start gap-2"><input type="checkbox" className="mt-1" /> <span>Component API is clear, minimal, and well-typed (TypeScript)</span></li>
+  </ul>
+</div>
 
-## 3. Accessibility (a11y)
-- [ ] Keyboard navigation works for all interactive elements
-- [ ] ARIA attributes are present and correct (roles, labels, states)
-- [ ] Screen reader text and focus management are verified
-- [ ] Sufficient color contrast for text, icons, and controls
-- [ ] All form fields have associated labels and descriptions
+<div className="bg-card border border-border rounded-lg p-6 space-y-4">
+  <h2 className="text-xl font-semibold text-foreground flex items-center gap-2"><span>🎨</span> 2. Design Consistency</h2>
+  <ul className="space-y-2 text-foreground">
+    <li className="flex items-start gap-2"><input type="checkbox" className="mt-1" /> <span>Matches Figma/design tokens for colors, spacing, typography, and states</span></li>
+    <li className="flex items-start gap-2"><input type="checkbox" className="mt-1" /> <span>Consistent use of border radius, shadows, and other visual primitives</span></li>
+    <li className="flex items-start gap-2"><input type="checkbox" className="mt-1" /> <span>All variants (size, color, state) match design system guidelines</span></li>
+    <li className="flex items-start gap-2"><input type="checkbox" className="mt-1" /> <span>Custom components (not in shadcn) follow C4 and shadcn visual language</span></li>
+  </ul>
+</div>
 
-## 4. Storybook & Demo App Testing
-- [ ] All components have comprehensive Storybook stories (basic, edge cases, error states, variants)
-- [ ] Visual regression tests pass (if set up)
-- [ ] Edge cases: empty states, long text, overflow, disabled, loading, error, etc.
-- [ ] Interactivity: toggles, modals, dropdowns, etc. work as expected
-- [ ] Demo app integration: component works in real-world usage
+<div className="bg-card border border-border rounded-lg p-6 space-y-4">
+  <h2 className="text-xl font-semibold text-foreground flex items-center gap-2"><span>♿</span> 3. Accessibility (a11y)</h2>
+  <ul className="space-y-2 text-foreground">
+    <li className="flex items-start gap-2"><input type="checkbox" className="mt-1" /> <span>Keyboard navigation works for all interactive elements</span></li>
+    <li className="flex items-start gap-2"><input type="checkbox" className="mt-1" /> <span>ARIA attributes are present and correct (roles, labels, states)</span></li>
+    <li className="flex items-start gap-2"><input type="checkbox" className="mt-1" /> <span>Screen reader text and focus management are verified</span></li>
+    <li className="flex items-start gap-2"><input type="checkbox" className="mt-1" /> <span>Sufficient color contrast for text, icons, and controls</span></li>
+    <li className="flex items-start gap-2"><input type="checkbox" className="mt-1" /> <span>All form fields have associated labels and descriptions</span></li>
+  </ul>
+</div>
 
-## 5. Responsiveness
-- [ ] Layout adapts correctly at all breakpoints (mobile, tablet, desktop)
-- [ ] No horizontal scroll or overflow at any size
-- [ ] Touch targets are large enough on mobile
-- [ ] Responsive classes are used (not custom media queries unless necessary)
+<div className="bg-card border border-border rounded-lg p-6 space-y-4">
+  <h2 className="text-xl font-semibold text-foreground flex items-center gap-2"><span>📖</span> 4. Storybook & Demo App Testing</h2>
+  <ul className="space-y-2 text-foreground">
+    <li className="flex items-start gap-2"><input type="checkbox" className="mt-1" /> <span>All components have comprehensive Storybook stories (basic, edge cases, error states, variants)</span></li>
+    <li className="flex items-start gap-2"><input type="checkbox" className="mt-1" /> <span>Visual regression tests pass (if set up)</span></li>
+    <li className="flex items-start gap-2"><input type="checkbox" className="mt-1" /> <span>Edge cases: empty states, long text, overflow, disabled, loading, error, etc.</span></li>
+    <li className="flex items-start gap-2"><input type="checkbox" className="mt-1" /> <span>Interactivity: toggles, modals, dropdowns, etc. work as expected</span></li>
+    <li className="flex items-start gap-2"><input type="checkbox" className="mt-1" /> <span>Demo app integration: component works in real-world usage</span></li>
+  </ul>
+</div>
 
-## 6. Performance & Bundle Size
-- [ ] No unnecessary dependencies or imports
-- [ ] Tree-shakable and modular (only required components are bundled)
-- [ ] No console errors or warnings in browser/dev tools
+<div className="bg-card border border-border rounded-lg p-6 space-y-4">
+  <h2 className="text-xl font-semibold text-foreground flex items-center gap-2"><span>📱</span> 5. Responsiveness</h2>
+  <ul className="space-y-2 text-foreground">
+    <li className="flex items-start gap-2"><input type="checkbox" className="mt-1" /> <span>Layout adapts correctly at all breakpoints (mobile, tablet, desktop)</span></li>
+    <li className="flex items-start gap-2"><input type="checkbox" className="mt-1" /> <span>No horizontal scroll or overflow at any size</span></li>
+    <li className="flex items-start gap-2"><input type="checkbox" className="mt-1" /> <span>Touch targets are large enough on mobile</span></li>
+    <li className="flex items-start gap-2"><input type="checkbox" className="mt-1" /> <span>Responsive classes are used (not custom media queries unless necessary)</span></li>
+  </ul>
+</div>
 
-## 7. Documentation
-- [ ] Component API documented in Storybook and/or MDX
-- [ ] Usage examples for both convenience and composite patterns
-- [ ] Migration notes for breaking changes
+<div className="bg-card border border-border rounded-lg p-6 space-y-4">
+  <h2 className="text-xl font-semibold text-foreground flex items-center gap-2"><span>⚡</span> 6. Performance & Bundle Size</h2>
+  <ul className="space-y-2 text-foreground">
+    <li className="flex items-start gap-2"><input type="checkbox" className="mt-1" /> <span>No unnecessary dependencies or imports</span></li>
+    <li className="flex items-start gap-2"><input type="checkbox" className="mt-1" /> <span>Tree-shakable and modular (only required components are bundled)</span></li>
+    <li className="flex items-start gap-2"><input type="checkbox" className="mt-1" /> <span>No console errors or warnings in browser/dev tools</span></li>
+  </ul>
+</div>
 
-## 8. Code Quality
-- [ ] Passes linting and formatting checks
-- [ ] Unit and integration tests (if present) pass
-- [ ] No TypeScript errors
+<div className="bg-card border border-border rounded-lg p-6 space-y-4">
+  <h2 className="text-xl font-semibold text-foreground flex items-center gap-2"><span>📄</span> 7. Documentation</h2>
+  <ul className="space-y-2 text-foreground">
+    <li className="flex items-start gap-2"><input type="checkbox" className="mt-1" /> <span>Component API documented in Storybook and/or MDX</span></li>
+    <li className="flex items-start gap-2"><input type="checkbox" className="mt-1" /> <span>Usage examples for both convenience and composite patterns</span></li>
+    <li className="flex items-start gap-2"><input type="checkbox" className="mt-1" /> <span>Migration notes for breaking changes</span></li>
+  </ul>
+</div>
 
----
+<div className="bg-card border border-border rounded-lg p-6 space-y-4">
+  <h2 className="text-xl font-semibold text-foreground flex items-center gap-2"><span>🔧</span> 8. Code Quality</h2>
+  <ul className="space-y-2 text-foreground">
+    <li className="flex items-start gap-2"><input type="checkbox" className="mt-1" /> <span>Passes linting and formatting checks</span></li>
+    <li className="flex items-start gap-2"><input type="checkbox" className="mt-1" /> <span>Unit and integration tests (if present) pass</span></li>
+    <li className="flex items-start gap-2"><input type="checkbox" className="mt-1" /> <span>No TypeScript errors</span></li>
+  </ul>
+</div>
 
-**Tip:** Use this checklist for every new component, when updating existing ones, and for system-wide QA before releases. Review in Storybook, demo app, and production-like environments for best results.
+<div className="bg-info/10 border border-info/20 rounded-lg p-4 flex items-start gap-3">
+  <span className="text-info text-xl">💡</span>
+  <p className="text-sm text-foreground"><strong>Tip:</strong> Use this checklist for every new component, when updating existing ones, and for system-wide QA before releases. Review in Storybook, demo app, and production-like environments for best results.</p>
+</div>
+
 </div>

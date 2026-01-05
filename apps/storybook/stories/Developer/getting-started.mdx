@@ -2,160 +2,193 @@ import { Meta } from '@storybook/blocks';
 
 <Meta title="Developer/Getting Started" />
 
-<div className="mdx-wrapper">
+<div className="sb-unstyled bg-background text-foreground p-6 rounded-xl max-w-5xl mx-auto space-y-10">
 
-# 🚀 Developer Guide: Getting Started
-
-Complete guide for developers working with the Component4 Design System.
-
-## 🎯 Overview
-
-The Component4 Design System is a **monorepo** built with modern tools and best practices. This guide will help you understand the architecture, development workflow, and contribution guidelines.
-
-<div class="sb-card">
-
-**Prerequisites:**
-- Node.js 18+ and npm 9+
-- Git knowledge and GitHub access
-- Basic TypeScript and React experience
-- Familiarity with Tailwind CSS
-
+{/* Header */}
+<div className="text-center space-y-4 pb-6 border-b border-border">
+  <h1 className="text-3xl font-bold text-foreground">🚀 Developer Guide: Getting Started</h1>
+  <p className="text-muted-foreground">Complete guide for developers working with the Component4 Design System</p>
 </div>
 
-## 🏗️ Repository Structure
+{/* Overview Section */}
+<section className="space-y-4">
+  <h2 className="text-xl font-semibold text-foreground flex items-center gap-2"><span>🎯</span> Overview</h2>
+  <p className="text-foreground">The Component4 Design System is a <strong>monorepo</strong> built with modern tools and best practices. This guide will help you understand the architecture, development workflow, and contribution guidelines.</p>
+  
+  <div className="bg-card border border-border rounded-lg p-6">
+    <h3 className="font-semibold text-foreground mb-3">Prerequisites:</h3>
+    <ul className="space-y-2 text-foreground">
+      <li className="flex items-center gap-2"><span className="text-primary">•</span> Node.js 18+ and pnpm 8+</li>
+      <li className="flex items-center gap-2"><span className="text-primary">•</span> Git knowledge and GitHub access</li>
+      <li className="flex items-center gap-2"><span className="text-primary">•</span> Basic TypeScript and React experience</li>
+      <li className="flex items-center gap-2"><span className="text-primary">•</span> Familiarity with Tailwind CSS</li>
+    </ul>
+  </div>
+</section>
 
-```text
-i2c-dsm-monorepo/
+{/* Repository Structure */}
+<section className="space-y-4">
+  <h2 className="text-xl font-semibold text-foreground flex items-center gap-2"><span>🏗️</span> Repository Structure</h2>
+  <pre className="bg-muted rounded-lg p-4 text-sm font-mono overflow-auto text-foreground border border-border">
+{`i2c-dsm-monorepo/
+├── apps/
+│   ├── demo/                   # 🚀 Next.js demo application
+│   └── storybook/              # 📚 Storybook documentation site
+│
 ├── packages/
 │   ├── design-tokens/          # 🎨 Design token definitions
-│   │   ├── src/tokens/         # Token source files (JSON/YAML)
-│   │   ├── build/              # Generated token outputs  
-│   │   └── dist/               # Published token package
+│   │   ├── src/                # Token source files
+│   │   └── dist/               # Generated CSS, JS, and Tailwind outputs
 │   │
-│   └── reactui/                # 🧩 React component library
-│       ├── src/
-│       │   ├── components/     # Component source code
-│       │   ├── stories/        # Storybook documentation
-│       │   └── tokens-generated/ # Auto-generated from design-tokens
-│       └── dist/               # Built component library
+│   ├── reactui/                # 🧩 React component library
+│   │   ├── src/components/     # Component source code
+│   │   └── dist/               # Built component library
+│   │
+│   ├── icons/                  # 🎯 Icon library (@c4/icons)
+│   ├── shad-icons/             # 🎯 Shadcn-style icons (@c4/shad-icons)
+│   ├── component-variants/     # 📦 Component variant definitions
+│   └── cli/                    # 🔧 CLI tools
 │
 ├── .github/                    # GitHub workflows and templates
 ├── docs/                       # Additional documentation
-└── tools/                      # Build scripts and utilities
-```
+└── scripts/                    # Build and deployment scripts`}
+  </pre>
+</section>
 
-## 🛠️ Development Setup
-
-### 1. Clone and Install
-
-```bash
-# Clone the repository
+{/* Development Setup */}
+<section className="space-y-4">
+  <h2 className="text-xl font-semibold text-foreground flex items-center gap-2"><span>🛠️</span> Development Setup</h2>
+  
+  <div className="bg-card border border-border rounded-lg p-6 space-y-4">
+    <h3 className="font-semibold text-foreground">1. Clone and Install</h3>
+    <pre className="bg-muted rounded-lg p-4 text-sm font-mono overflow-auto text-foreground border border-border">
+{`# Clone the repository
 git clone <repository-url>
 cd i2c-dsm-monorepo
 
-# Install dependencies (uses workspaces)
-npm install
-```
+# Install dependencies (uses pnpm workspaces)
+pnpm install`}
+    </pre>
+  </div>
 
-### 2. Build Design Tokens
+  <div className="bg-card border border-border rounded-lg p-6 space-y-4">
+    <h3 className="font-semibold text-foreground">2. Build Design Tokens</h3>
+    <pre className="bg-muted rounded-lg p-4 text-sm font-mono overflow-auto text-foreground border border-border">
+{`# Build tokens first (required for components)
+pnpm --filter @c4/design-tokens build
 
-```bash
-# Build tokens first (required for components)
-cd packages/design-tokens
-npm run build
+# Or build all packages at once
+pnpm build`}
+    </pre>
+  </div>
 
-# This generates CSS, TypeScript, and Tailwind config
-```
+  <div className="bg-card border border-border rounded-lg p-6 space-y-4">
+    <h3 className="font-semibold text-foreground">3. Start Development Environment</h3>
+    <pre className="bg-muted rounded-lg p-4 text-sm font-mono overflow-auto text-foreground border border-border">
+{`# Start Storybook for component development (from root)
+pnpm dev:storybook
 
-### 3. Start Development Environment
-
-```bash
-# Start Storybook for component development
-cd packages/reactui
-npm run storybook
+# Or run everything in watch mode
+pnpm dev:watch
 
 # Or build the component library
-npm run build
-```
+pnpm --filter @c4/reactui build`}
+    </pre>
+  </div>
+</section>
 
-## 🔄 Development Workflow
+{/* Development Workflow */}
+<section className="space-y-4">
+  <h2 className="text-xl font-semibold text-foreground flex items-center gap-2"><span>🔄</span> Development Workflow</h2>
+  
+  <div className="bg-card border border-border rounded-lg p-6 space-y-4">
+    <h3 className="font-semibold text-foreground">Token-First Approach</h3>
+    <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="bg-muted rounded-lg p-3 text-center">
+        <span className="text-2xl">1️⃣</span>
+        <p className="text-sm text-foreground mt-1"><strong>Define Tokens</strong></p>
+        <p className="text-xs text-muted-foreground">Update design-tokens package</p>
+      </div>
+      <div className="bg-muted rounded-lg p-3 text-center">
+        <span className="text-2xl">2️⃣</span>
+        <p className="text-sm text-foreground mt-1"><strong>Build & Generate</strong></p>
+        <p className="text-xs text-muted-foreground">Run token build process</p>
+      </div>
+      <div className="bg-muted rounded-lg p-3 text-center">
+        <span className="text-2xl">3️⃣</span>
+        <p className="text-sm text-foreground mt-1"><strong>Develop Components</strong></p>
+        <p className="text-xs text-muted-foreground">Use tokens in React components</p>
+      </div>
+      <div className="bg-muted rounded-lg p-3 text-center">
+        <span className="text-2xl">4️⃣</span>
+        <p className="text-sm text-foreground mt-1"><strong>Document & Test</strong></p>
+        <p className="text-xs text-muted-foreground">Create Storybook stories</p>
+      </div>
+    </div>
+  </div>
 
-### Token-First Approach
+  <div className="bg-card border border-border rounded-lg p-6 space-y-4">
+    <h3 className="font-semibold text-foreground">File Watching & Hot Reload</h3>
+    <pre className="bg-muted rounded-lg p-4 text-sm font-mono overflow-auto text-foreground border border-border">
+{`# Watch all packages concurrently (recommended)
+pnpm dev:watch
 
-1. **Define Tokens** → Update design-tokens package
-2. **Build & Generate** → Run token build process  
-3. **Develop Components** → Use generated tokens in React components
-4. **Document & Test** → Create Storybook stories and examples
+# Or watch design tokens only
+pnpm --filter @c4/design-tokens watch:enhanced
 
-### File Watching & Hot Reload
+# Run Storybook separately
+pnpm dev:storybook`}
+    </pre>
+    <p className="text-sm text-muted-foreground">Changes to design tokens will automatically:</p>
+    <ul className="text-sm text-foreground space-y-1 ml-4">
+      <li>• Regenerate CSS variables</li>
+      <li>• Update TypeScript definitions</li>
+      <li>• Refresh Storybook stories</li>
+      <li>• Validate token consistency</li>
+    </ul>
+  </div>
+</section>
 
-The build system supports file watching for efficient development:
-
-```bash
-# Watch token changes and auto-rebuild
-cd packages/design-tokens
-npm run build:watch
-
-# In another terminal, run Storybook
-cd packages/reactui  
-npm run storybook
-```
-
-Changes to design tokens will automatically:
-- Regenerate CSS variables
-- Update TypeScript definitions
-- Refresh Storybook stories
-- Validate token consistency
-
-## 📦 Package Management
-
-### Workspace Dependencies
-
-The monorepo uses **npm workspaces** for dependency management:
-
-```json
-{
-  "workspaces": [
-    "packages/*"
-  ]
-}
-```
-
-### Adding Dependencies
-
-```bash
-# Add dependency to specific package
-npm install --workspace=@c4/reactui <package-name>
+{/* Package Management */}
+<section className="space-y-4">
+  <h2 className="text-xl font-semibold text-foreground flex items-center gap-2"><span>📦</span> Package Management</h2>
+  
+  <div className="grid gap-4 md:grid-cols-2">
+    <div className="bg-card border border-border rounded-lg p-6 space-y-4">
+      <h3 className="font-semibold text-foreground">Adding Dependencies</h3>
+      <pre className="bg-muted rounded-lg p-4 text-xs font-mono overflow-auto text-foreground border border-border">
+{`# Add to specific package
+pnpm --filter @c4/reactui add <pkg>
 
 # Add dev dependency to root
-npm install --save-dev <package-name>
+pnpm add -D <pkg> -w`}
+      </pre>
+    </div>
 
-# Link packages internally (automatic with workspaces)
-```
+    <div className="bg-card border border-border rounded-lg p-6 space-y-4">
+      <h3 className="font-semibold text-foreground">Version Management</h3>
+      <pre className="bg-muted rounded-lg p-4 text-xs font-mono overflow-auto text-foreground border border-border">
+{`# Create a changeset
+pnpm changeset
 
-### Version Management
-
-We use **Changesets** for semantic versioning:
-
-```bash
-# Create a changeset for your changes
-npx changeset
-
-# Version packages based on changesets
-npx changeset version
+# Version packages
+pnpm changeset:version
 
 # Publish packages
-npx changeset publish
-```
+pnpm changeset:publish`}
+      </pre>
+    </div>
+  </div>
+</section>
 
-## 🎨 Working with Design Tokens
-
-### Token Structure
-
-Tokens are organized in semantic categories:
-
-```yaml
-# tokens/colors.yaml
+{/* Working with Design Tokens */}
+<section className="space-y-4">
+  <h2 className="text-xl font-semibold text-foreground flex items-center gap-2"><span>🎨</span> Working with Design Tokens</h2>
+  
+  <div className="bg-card border border-border rounded-lg p-6 space-y-4">
+    <h3 className="font-semibold text-foreground">Token Structure</h3>
+    <pre className="bg-muted rounded-lg p-4 text-sm font-mono overflow-auto text-foreground border border-border">
+{`# tokens/colors.yaml
 colors:
   primary:
     value: "224 100% 58%"
@@ -164,45 +197,38 @@ colors:
   semantic:
     background:
       light: "{colors.neutral.50}"
-      dark: "{colors.neutral.950}"
-```
+      dark: "{colors.neutral.950}"`}
+    </pre>
+  </div>
 
-### Token Generation Process
+  <div className="bg-card border border-border rounded-lg p-6 space-y-4">
+    <h3 className="font-semibold text-foreground">Token Generation Process</h3>
+    <div className="flex flex-wrap gap-2 items-center text-sm">
+      <span className="bg-primary text-primary-foreground px-3 py-1 rounded-full">1. Source Files</span>
+      <span className="text-muted-foreground">→</span>
+      <span className="bg-primary text-primary-foreground px-3 py-1 rounded-full">2. Build Process</span>
+      <span className="text-muted-foreground">→</span>
+      <span className="bg-primary text-primary-foreground px-3 py-1 rounded-full">3. Outputs</span>
+      <span className="text-muted-foreground">→</span>
+      <span className="bg-primary text-primary-foreground px-3 py-1 rounded-full">4. Integration</span>
+    </div>
+  </div>
+</section>
 
-1. **Source Files** → YAML/JSON token definitions
-2. **Build Process** → Style Dictionary transforms
-3. **Outputs** → CSS, TypeScript, Tailwind config
-4. **Integration** → Auto-imported into React components
-
-### Adding New Tokens
-
-```yaml
-# 1. Define in appropriate token file
-colors:
-  brand:
-    primary: "210 100% 56%"
-    secondary: "220 90% 60%"
-
-# 2. Build tokens
-npm run build
-
-# 3. Use in components
-class="bg-brand-primary text-brand-primary-foreground"
-```
-
-## 🧩 Component Development
-
-### Component Structure
-
-```tsx
-// src/components/ui/MyComponent.tsx
+{/* Component Development */}
+<section className="space-y-4">
+  <h2 className="text-xl font-semibold text-foreground flex items-center gap-2"><span>🧩</span> Component Development</h2>
+  
+  <div className="bg-card border border-border rounded-lg p-6 space-y-4">
+    <h3 className="font-semibold text-foreground">Component Structure</h3>
+    <pre className="bg-muted rounded-lg p-4 text-xs font-mono overflow-auto text-foreground border border-border">
+{`// src/components/ui/MyComponent.tsx
 import React from 'react';
 import { cn } from '@/lib/utils';
 import { cva, type VariantProps } from 'class-variance-authority';
 
 const myComponentVariants = cva(
-  // Base styles using design tokens
-  "inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
+  "inline-flex items-center justify-center rounded-md text-sm font-medium...",
   {
     variants: {
       variant: {
@@ -210,122 +236,80 @@ const myComponentVariants = cva(
         secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80",
       },
       size: {
-  default: "size-10 px-4 py-2",
+        default: "size-10 px-4 py-2",
         sm: "h-9 rounded-md px-3",
         lg: "h-11 rounded-md px-8",
       },
     },
-    defaultVariants: {
-      variant: "default",
-      size: "default",
-    },
+    defaultVariants: { variant: "default", size: "default" },
   }
-);
+);`}
+    </pre>
+  </div>
+</section>
 
-export interface MyComponentProps 
-  extends React.ButtonHTMLAttributes<HTMLButtonElement>,
-    VariantProps<typeof myComponentVariants> {
-  // Custom props here
-}
-
-const MyComponent = React.forwardRef<HTMLButtonElement, MyComponentProps>(
-  ({ className, variant, size, ...props }, ref) => {
-    return (
-      <button
-        className={cn(myComponentVariants({ variant, size, className }))}
-        ref={ref}
-        {...props}
-      />
-    );
-  }
-);
-
-MyComponent.displayName = "MyComponent";
-
-export { MyComponent, myComponentVariants };
-```
-
-### Creating Stories
-
-```tsx
-// src/stories/Components/Basic/MyComponent.stories.tsx
-import type { Meta, StoryObj } from '@storybook/react';
-import { MyComponent } from '../../../components/ui/MyComponent';
-
-const meta: Meta<typeof MyComponent> = {
-  title: 'Components/Basic/MyComponent',
-  component: MyComponent,
-  parameters: {
-    layout: 'centered',
-    docs: {
-      description: {
-        component: 'Description of your component and its purpose.'
-      }
-    }
-  },
-  tags: ['autodocs'],
-  argTypes: {
-    variant: {
-      control: { type: 'select' },
-      options: ['default', 'secondary']
-    },
-  },
-};
-
-export default meta;
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {
-  args: {
-    children: 'My Component'
-  }
-};
-```
-
-## 🧪 Testing & Quality
-
-### Build Validation
-
-```bash
-# Type checking
-npm run type-check
+{/* Testing & Quality */}
+<section className="space-y-4">
+  <h2 className="text-xl font-semibold text-foreground flex items-center gap-2"><span>🧪</span> Testing & Quality</h2>
+  
+  <div className="grid gap-4 md:grid-cols-2">
+    <div className="bg-card border border-border rounded-lg p-6 space-y-4">
+      <h3 className="font-semibold text-foreground">Build Validation</h3>
+      <pre className="bg-muted rounded-lg p-4 text-xs font-mono overflow-auto text-foreground border border-border">
+{`# Type checking
+pnpm typecheck
 
 # Linting
-npm run lint
+pnpm lint
 
 # Build verification  
-npm run build
-```
+pnpm build`}
+      </pre>
+    </div>
 
-### Token Validation
+    <div className="bg-card border border-border rounded-lg p-6 space-y-4">
+      <h3 className="font-semibold text-foreground">Token Validation</h3>
+      <ul className="text-sm text-foreground space-y-1">
+        <li className="flex items-center gap-2"><span className="text-success">✓</span> Token reference integrity</li>
+        <li className="flex items-center gap-2"><span className="text-success">✓</span> Color contrast ratios</li>
+        <li className="flex items-center gap-2"><span className="text-success">✓</span> Semantic naming consistency</li>
+        <li className="flex items-center gap-2"><span className="text-success">✓</span> CSS variable generation</li>
+      </ul>
+    </div>
+  </div>
+</section>
 
-The build system automatically validates:
-- Token reference integrity
-- Color contrast ratios
-- Semantic naming consistency
-- CSS variable generation
+{/* Next Steps */}
+<section className="space-y-4">
+  <h2 className="text-xl font-semibold text-foreground flex items-center gap-2"><span>📚</span> Next Steps</h2>
+  
+  <div className="grid gap-3 sm:grid-cols-2">
+    <a href="/?path=/docs/developer-development-checklist--docs" className="bg-card border border-border rounded-lg p-4 hover:border-primary transition-colors no-underline">
+      <span className="text-lg">✅</span>
+      <h3 className="font-semibold text-foreground mt-1">Development Checklist</h3>
+      <p className="text-sm text-muted-foreground">Step-by-step component checklist</p>
+    </a>
+    <a href="/?path=/docs/developer-testing-guide--docs" className="bg-card border border-border rounded-lg p-4 hover:border-primary transition-colors no-underline">
+      <span className="text-lg">🧪</span>
+      <h3 className="font-semibold text-foreground mt-1">Testing Guide</h3>
+      <p className="text-sm text-muted-foreground">Accessibility and visual testing</p>
+    </a>
+    <a href="/?path=/docs/developer-theming--docs" className="bg-card border border-border rounded-lg p-4 hover:border-primary transition-colors no-underline">
+      <span className="text-lg">🎨</span>
+      <h3 className="font-semibold text-foreground mt-1">Theming</h3>
+      <p className="text-sm text-muted-foreground">Custom theme creation</p>
+    </a>
+    <a href="/?path=/docs/developer-maintenance--docs" className="bg-card border border-border rounded-lg p-4 hover:border-primary transition-colors no-underline">
+      <span className="text-lg">🔧</span>
+      <h3 className="font-semibold text-foreground mt-1">Maintenance</h3>
+      <p className="text-sm text-muted-foreground">Deployment and maintenance guides</p>
+    </a>
+  </div>
+</section>
 
-### Component Testing
-
-```bash
-# Run component tests
-npm run test
-
-# Visual regression testing via Storybook
-npm run test-storybook
-```
-
-## 📚 Next Steps
-
-- **[🏗️ Architecture](/?path=/docs/developer-architecture--docs)** - Deep dive into system design
-- **[🧩 Component Development](/?path=/docs/developer-component-development--docs)** - Detailed component guidelines  
-- **[🎨 Theming](/?path=/docs/developer-theming--docs)** - Custom theme creation
-- **[🔧 Maintenance](/?path=/docs/developer-maintenance--docs)** - Deployment and maintenance guides
-
----
-
-<div class="sb-bg-muted">
-  **Ready to contribute?** Follow our development workflow and create your first component or token update.
+{/* Call to Action */}
+<div className="bg-primary/10 border border-primary/20 rounded-lg p-6 text-center">
+  <p className="text-foreground"><strong>Ready to contribute?</strong> Follow our development workflow and create your first component or token update.</p>
 </div>
 
 </div>
