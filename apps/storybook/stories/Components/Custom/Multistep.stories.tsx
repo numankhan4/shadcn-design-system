@@ -717,18 +717,18 @@ export const WithErrorStates: Story = {
                     <MultiStepPanels>
                         <MultiStepPanel step={0}>
                             <div className="p-6 bg-green-50 rounded-lg dark:bg-transparent">
-                                <h3 className="text-lg font-semibold text-green-900">Γ£ô Completed</h3>
-                                <p className="text-green-700 mt-2">This step has been completed successfully.</p>
+                                <h3 className="text-lg font-semibold text-success-alt">Completed</h3>
+                                <p className="text-success-alt mt-2">This step has been completed successfully.</p>
                             </div>
                         </MultiStepPanel>
 
                         <MultiStepPanel step={1}>
                             <div className="p-6 bg-red-50 rounded-lg dark:bg-transparent">
-                                <h3 className="text-lg font-semibold text-red-900 mb-2">Payment Error</h3>
-                                <p className="text-red-700 mb-4">
+                                <h3 className="text-lg font-semibold text-destructive-alt mb-2">Payment Error</h3>
+                                <p className="text-destructive-alt mb-4">
                                     Please fix the following errors:
                                 </p>
-                                <ul className="list-disc list-inside text-sm text-red-700 space-y-1">
+                                <ul className="list-disc list-inside text-sm text-destructive-alt space-y-1">
                                     <li>Invalid card number</li>
                                     <li>Expiration date has passed</li>
                                 </ul>
@@ -1289,7 +1289,7 @@ export const RouterIntegration: Story = {
                     </p>
                     <div className="flex items-center gap-2 text-xs font-mono bg-white p-2 rounded border dark:bg-transparent">
                         <span className="text-muted-foreground">Current Route:</span>
-                        <span className="font-bold text-primary">{currentRoute}</span>
+                        <span className="font-bold text-primary-alt">{currentRoute}</span>
                     </div>
                 </div>
 
@@ -1403,7 +1403,7 @@ export default function OnboardingLayout() {
             </pre>
                     </div>
 
-                    <div className="p-4 bg-gray-100 rounded-lg bg-background">
+                    <div className="p-4 rounded-lg bg-background">
                         <h4 className="text-sm font-semibold mb-2">Quick Test:</h4>
                         <div className="flex flex-wrap gap-2">
                             {routes.map((route, index) => (

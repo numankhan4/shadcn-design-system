@@ -73,11 +73,11 @@ export const WithError: Story = {
       <Textarea 
         {...args}
         id="feedback" 
-        className="min-h-[60px] border-destructive focus-visible:ring-destructive" 
+        className="min-h-[60px] border-destructive-alt focus-visible:ring-destructive-alt" 
         aria-describedby="feedback-error"
         aria-invalid="true"
       />
-      <p id="feedback-error" className="text-sm text-destructive">This field is required.</p>
+      <p id="feedback-error" className="text-sm text-destructive-alt">This field is required.</p>
     </div>
   ),
 };
@@ -100,7 +100,7 @@ export const WithCharacterCount: Story = {
           placeholder="Type something..."
           className="min-h-[60px]"
         />
-        <p className={`text-sm ${value.length === maxChars ? "text-red-500" : "text-slate-500"}`}>
+        <p className={`text-sm ${value.length === maxChars ? "text-red-500" : "text-muted-foreground"}`}>
           {value.length}/{maxChars} characters
         </p>
       </div>
@@ -141,7 +141,7 @@ export const WithLabel: Story = {
         aria-describedby="message-desc"
         className="min-h-[60px]"
       />
-      <p id="message-desc" className="text-sm text-slate-500">
+      <p id="message-desc" className="text-sm text-muted-foreground">
         Please keep your message concise and relevant.
       </p>
     </div>

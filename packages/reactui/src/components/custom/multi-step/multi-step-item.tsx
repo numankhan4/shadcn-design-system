@@ -83,7 +83,7 @@ export const MultiStepItem = React.forwardRef<HTMLDivElement, MultiStepItemProps
     // Color classes - using standard Tailwind colors
     const getColorClasses = () => {
       if (hasError) {
-        return "border-destructive bg-destructive text-destructive-foreground"
+        return "border-destructive bg-destructive text-destructive-alt"
       }
       if (isCompleted) {
         const colorMap = {
@@ -194,8 +194,8 @@ export const MultiStepItem = React.forwardRef<HTMLDivElement, MultiStepItemProps
             >
               <h3 className={cn(
                 "text-sm sm:text-base font-medium mb-1",
-                isActive && "text-primary",
-                hasError && "text-destructive",
+                isActive && "text-primary-alt",
+                hasError && "text-destructive-alt",
                 isDisabled && "text-muted-foreground"
               )}>
                 {label}

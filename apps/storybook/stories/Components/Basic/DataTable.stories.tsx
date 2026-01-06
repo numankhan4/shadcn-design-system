@@ -1962,11 +1962,11 @@ const ComprehensiveDataTableDemo = () => {
         if (row.original.isSeparator) return null;
         const dept = row.getValue("department") as string;
         const colors: Record<string, string> = {
-          Engineering: "bg-blue-100 text-blue-700",
-          Product: "bg-purple-100 text-purple-700",
-          Design: "bg-pink-100 text-pink-700",
-          Marketing: "bg-orange-100 text-orange-700",
-          Sales: "bg-green-100 text-green-700",
+          Engineering: "bg-accent text-primary-alt",
+          Product: "bg-opacity-info-10 text-info-alt",
+          Design: "bg-opacity-destructive-10 text-destructive-alt",
+          Marketing: "bg-opacity-warning-10 text-warning-alt",
+          Sales: "bg-opacity-secondary-10 text-forground",
           Analytics: "bg-cyan-100 text-cyan-700",
           "Human Resources": "bg-yellow-100 text-yellow-700",
         };
@@ -1988,9 +1988,9 @@ const ComprehensiveDataTableDemo = () => {
         if (row.original.isSeparator) return null;
         const status = row.getValue("status") as string;
         const statusColors: Record<string, string> = {
-          Active: "text-success-alt bg-green-50",
-          Inactive: "text-destructive bg-opacity-destructive-10",
-          "On Leave": "text-warning bg-yellow-50",
+          Active: "text-success-alt bg-opacity-success-10",
+          Inactive: "text-destructive-alt bg-opacity-destructive-10",
+          "On Leave": "text-warning-alt bg-opacity-warning-10",
         };
         return (
           <span
@@ -2391,11 +2391,11 @@ const ComprehensiveDataTableDemo = () => {
                     return (
                       <TableRow
                         key={row.id}
-                        className="bg-blue-50/50 hover:bg-blue-50/50"
+                        className="bg-accent hover:bg-accent"
                       >
                         <TableCell
                           colSpan={comprehensiveColumns.length}
-                          className="font-semibold text-sm py-3 text-gray-700"
+                          className="font-semibold text-sm py-3 text-primary-alt"
                         >
                           {row.original.separatorLabel}
                         </TableCell>
@@ -4439,16 +4439,16 @@ const columnFilterColumns: ColumnDef<ColumnFilterItem>[] = [
       const availability = row.getValue("availability") as string;
       const styles = {
         "In Stock":
-          "bg-success-alt text-white focus-visible:ring-green-600/20 dark:bg-green-400/10 dark:text-green-400 dark:focus-visible:ring-green-400/40 [a&]:hover:bg-green-600/5 dark:[a&]:hover:bg-green-400/5",
+          "bg-opacity-success-10 text-success-alt",
         "Out of Stock":
-          "bg-destructive/10 text-white [a&]:hover:bg-destructive/5 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 text-destructive",
+          "bg-opacity-destructive-10 text-destructive-alt",
         Limited:
-          "bg-warning text-white focus-visible:ring-amber-600/20 dark:bg-amber-400/10 dark:text-amber-400 dark:focus-visible:ring-amber-400/40 [a&]:hover:bg-amber-600/5 dark:[a&]:hover:bg-amber-400/5",
+          "bg-opacity-warning-10 text-warning-alt",
       }[availability];
       return (
         <Badge
           className={cn(
-            "rounded-full border-none focus-visible:outline-none",
+            "rounded-full",
             styles
           )}
         >
@@ -11692,9 +11692,9 @@ const richCellColumns: ColumnDef<DeviceInfo>[] = [
         {
           Active: "text-success-alt",
           Inactive: "text-muted-foreground",
-          Deactivated: "text-destructive",
-          Suspended: "text-purple-600",
-          "Discarded/Deleted": "text-destructive",
+          Deactivated: "text-destructive-alt",
+          Suspended: "text-info-alt",
+          "Discarded/Deleted": "text-destructive-alt",
         }[status] || "text-muted-foreground";
 
       return <span className={statusStyles}>{status}</span>;

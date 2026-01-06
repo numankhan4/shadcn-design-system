@@ -7,7 +7,7 @@ import {
   FABMenu,
   FABItem,
   FABLabel,
-} from '@c4/reactui/components/custom/index';
+} from '@c4/reactui/components/custom/fab/index';
 import { cn } from '@c4/reactui/lib/utils';
 
 const meta: Meta<typeof FABRoot> = {
@@ -138,12 +138,12 @@ export const Playground: Story = {
       <div className="min-h-[500px]  p-8">
         <div className="max-w-4xl mx-auto">
           <h1 className="text-3xl font-bold mb-4">FAB Playground</h1>
-          <p className="text-gray-600 mb-4">
+          <p className="text-muted-foreground mb-4">
             The FAB is positioned using the controls below. Try different positions, sizes, variants, and menu positioning options.
           </p>
-          <div className="bg-blue-50 dark:bg-transparent border border-blue-200 rounded-lg p-4 mb-4">
-            <h3 className="font-semibold text-sm text-blue-900 mb-2">Interactive Controls - Try These!</h3>
-            <ul className="text-xs text-blue-800 space-y-1">
+          <div className="bg-blue-50 dark:bg-transparent border border-border rounded-lg p-4 mb-4">
+            <h3 className="font-semibold text-sm text-primary-alt mb-2">Interactive Controls - Try These!</h3>
+            <ul className="text-xs text-primary-alt space-y-1">
               <li><strong>Smart Positioning:</strong> Menu uses Popover for automatic collision detection - it adapts to available space!</li>
               <li><strong>Side Offset:</strong> Adjust distance between trigger button and menu (try 0-20px)</li>
               <li><strong>Collision Padding:</strong> Space from viewport edges (increase to see menu reposition near edges)</li>
@@ -228,7 +228,7 @@ export const BadgeAndPosition: Story = {
             <div className="space-y-4">
               <div>
                 <FABRoot position="top-left">
-                  <p className="text-xs text-gray-600 mb-2">Badge variant="destructive" and <br /> position="top-left"</p>
+                  <p className="text-xs text-muted-foreground mb-2">Badge variant="destructive" and <br /> position="top-left"</p>
                   <FABTrigger icon="Bell" size="lg">
                     <FABBadge count={5} variant="destructive" />
                   </FABTrigger>
@@ -238,7 +238,7 @@ export const BadgeAndPosition: Story = {
 
               <div>
                 <FABRoot position="top-center">
-                   <p className="text-xs text-gray-600 mb-2">Badge variant="default" and <br /> position="top-center"</p>
+                   <p className="text-xs text-muted-foreground mb-2">Badge variant="default" and <br /> position="top-center"</p>
                   <FABTrigger icon="Bell" size="lg" variant="secondary">
                     <FABBadge count={3} variant="default" />
                   </FABTrigger>
@@ -248,7 +248,7 @@ export const BadgeAndPosition: Story = {
 
               <div>
                 <FABRoot position="top-right">
-                  <p className="text-xs text-gray-600 mb-2">Badge variant="secondary" and <br /> position="top-right"</p>
+                  <p className="text-xs text-muted-foreground mb-2">Badge variant="secondary" and <br /> position="top-right"</p>
                   <FABTrigger icon="Bell" size="lg" variant="success">
                     <FABBadge count={12} variant="secondary" />
                   </FABTrigger>
@@ -261,7 +261,7 @@ export const BadgeAndPosition: Story = {
             <div className="space-y-4">              
               <div>
                 <FABRoot position="bottom-left">
-                  <p className="text-xs text-gray-600 mb-2">Custom color + pulse animation and <br /> position="bottom-left"</p>
+                  <p className="text-xs text-muted-foreground mb-2">Custom color + pulse animation and <br /> position="bottom-left"</p>
                   <FABTrigger icon="Mail" size="lg">
                     <FABBadge 
                       dot
@@ -289,7 +289,7 @@ export const BadgeAndPosition: Story = {
 
               <div>
                 <FABRoot position="bottom-right">
-                  <p className="text-xs text-gray-600 mb-2">Dot badge + ping animation and <br /> position="bottom-right"</p>
+                  <p className="text-xs text-muted-foreground mb-2">Dot badge + ping animation and <br /> position="bottom-right"</p>
                   <FABTrigger icon="Heart" size="lg" variant="destructive">
                     <FABBadge 
                       dot 
@@ -302,7 +302,7 @@ export const BadgeAndPosition: Story = {
 
               <div>
                 <FABRoot position="bottom-center">
-                   <p className="text-xs text-gray-600 mb-2">Custom offset position of badge and <br /> position bottom-center</p>
+                   <p className="text-xs text-muted-foreground mb-2">Custom offset position of badge and <br /> position bottom-center</p>
                   <FABTrigger icon="ShoppingCart" size="lg" variant="warning">
                     <FABBadge 
                       count={25}
@@ -391,7 +391,7 @@ export const WithBackdrop: Story = {
       <div className="min-h-[500px]  relative p-8">
         <div className="max-w-2xl mx-auto">
           <h2 className="text-2xl font-bold mb-4">Page Content</h2>
-          <p className="text-gray-600 mb-4">
+          <p className="text-muted-foreground mb-4">
             Click the FAB to open the menu. Notice the backdrop overlay that appears.
           </p>
           <div className="prose">

@@ -742,7 +742,7 @@ export const FormIntegration: Story = {
                   onCheckedChange={(checked) => handleCheckboxChange('terms', checked)}
                 />
                 <Label htmlFor="terms">
-                  I accept the <a href="#" className="text-primary underline">terms and conditions</a> *
+                  I accept the <a href="#" className="text-primary-alt underline">terms and conditions</a> *
                 </Label>
               </div>
             </div>
@@ -757,7 +757,7 @@ export const FormIntegration: Story = {
                   onCheckedChange={(checked) => handleCheckboxChange('privacy', checked)}
                 />
                 <Label htmlFor="privacy">
-                  I accept the <a href="#" className="text-primary underline">privacy policy</a> *
+                  I accept the <a href="#" className="text-primary-alt underline">privacy policy</a> *
                 </Label>
               </div>
             </div>
