@@ -120,7 +120,7 @@ export const UserProfilePreview: Story = {
           href="#" 
           target="_blank" 
           rel="noopener noreferrer"
-          className="font-medium text-blue-600 hover:underline"
+          className="font-medium text-primary-alt hover:underline"
         >
          John Doe
         </a>
@@ -197,7 +197,7 @@ export const GlossaryDefinition: Story = {
       The quick <span className="underline decoration-dashed decoration-gray-400 cursor-help">
         <HoverCard>
           <HoverCardTrigger asChild>
-            <span className="font-semibold text-gray-800">brown fox</span>
+            <span className="font-semibold text-foreground">brown fox</span>
           </HoverCardTrigger>
           <HoverCardContent className="w-48 text-sm p-3">
             <p className="font-medium">

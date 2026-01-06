@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { useState } from 'react';
 import { Avatar, AvatarFallback, AvatarImage } from '@c4/reactui/components/ui/avatar';
+import { Button } from '@c4/reactui/components/ui/Button';
 
 interface AvatarPlaygroundProps {
   src: string;
@@ -646,14 +647,14 @@ export const CustomFallback: Story = {
       </Avatar>
       <Avatar>
         <AvatarImage src="broken-link" alt="User" />
-        <AvatarFallback className="bg-primary-alt text-white font-bold">
+        <AvatarFallback className="bg-muted text-foreground font-bold">
           JS
         </AvatarFallback>
       </Avatar>
       <Avatar>
         <AvatarImage src="broken-link" alt="User" />
         <AvatarFallback className="bg-green-100 text-green-800">
-          <span className="text-lg">≡ƒÉ╗</span>
+          <span className="text-lg">🐻</span>
         </AvatarFallback>
       </Avatar>
     </div>
@@ -683,9 +684,9 @@ export default function CustomFallbackAvatar() {
           ?
         </AvatarFallback>
       </Avatar>
-      <Avatar>
+     <Avatar>
         <AvatarImage src="broken-link" alt="User" />
-        <AvatarFallback className="bg-primary-alt text-white font-bold">
+        <AvatarFallback className="bg-muted text-foreground font-bold">
           JS
         </AvatarFallback>
       </Avatar>
@@ -709,12 +710,12 @@ const FallbackDelayComponent = () => {
 
   return (
     <div className="space-y-4">
-      <button
+      <Button
         onClick={() => setShowBroken(!showBroken)}
-        className="px-3 py-2 text-sm bg-primary-alt text-white rounded hover:bg-blue-600"
+        className="px-3 py-2 text-sm rounded-md"
       >
         {showBroken ? 'Show Working Image' : 'Break Image'}
-      </button>
+      </Button>
 
       <div className="flex items-center gap-4">
         <div className="text-center">
@@ -845,8 +846,11 @@ export const Showcase: Story = {
             <AvatarFallback>VC</AvatarFallback>
           </Avatar>
           <Avatar>
-            <AvatarFallback className="bg-primary-alt text-white">JD</AvatarFallback>
-          </Avatar>
+        <AvatarImage src="broken-link" alt="User" />
+        <AvatarFallback className="bg-muted text-foreground font-bold">
+          JS
+        </AvatarFallback>
+      </Avatar>
         </div>
       </div>
 

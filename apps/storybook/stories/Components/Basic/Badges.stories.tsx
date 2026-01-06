@@ -822,28 +822,24 @@ export const BadgeGroupSizes: Story = {
                     <h3 className="text-sm font-semibold text-muted-foreground">Small (sm) - 32px height</h3>
 
                     {/* External Arrow - sm */}
-                    <div className="flex items-center justify-center gap-4">
-
-                        {/* Small (sm) - 28px height variants */}
-                        <div className="flex items-center justify-center gap-6">
-                            {/* Small variant - Primary */}
-                            <div className="inline-flex items-center gap-2 rounded-sm bg-muted/60 p-1">
-                                <Badge className="bg-muted/60 text-primary border-0 text-xs font-semibold px-1.5 py-0.5 rounded-sm">
-                                    Badge
-                                </Badge>
-                                <span className="font-medium text-xs text-theme-foreground text-primary">New feature</span>
-                                <Badge className="bg-muted/60 text-primary border-0 text-xs font-semibold px-1.5 py-0.5 rounded-sm">
-                                    Badge
-                                </Badge>
-                            </div>
+                    <div className="flex items-center justify-center gap-6">
+                        {/* Small variant - Primary */}
+                        <div className="inline-flex items-center gap-2 rounded-sm bg-opacity-accent-30 p-1">
+                            <Badge className="bg-primary text-primary-foreground border-0 text-xs px-1.5 py-0.5 rounded-sm">
+                                Badge
+                            </Badge>
+                            <span className="font-medium text-xs text-theme-foreground text-primary-alt">New feature</span>
+                            <Badge className="bg-primary text-primary-foreground border-0 text-xs px-1.5 py-0.5 rounded-sm">
+                                Badge
+                            </Badge>
                         </div>
-
                     </div>
 
                     <p className="text-xs text-muted-foreground text-center">
                         Badge: 12px text • Container: 28px height • Icon: 16├ù16px (external) & 20├ù20px (internal)
                     </p>
                 </div>
+
 
                 {/* Separator */}
                 <div className="w-full border-t border-border"></div>
@@ -859,11 +855,11 @@ export const BadgeGroupSizes: Story = {
                         <div className="flex items-center justify-center gap-6">
                             {/* Medium variant - Primary */}
                             <div className="inline-flex items-center gap-2 rounded-sm bg-muted/60 p-1">
-                                <Badge className="bg-muted/60 text-primary border-0 text-xs font-semibold px-3 py-1 rounded-sm">
+                                <Badge className="bg-primary text-primary-foreground border-0 text-xs font-semibold px-3 py-1 rounded-sm">
                                     Badge
                                 </Badge>
-                                <span className="font-medium text-sm text-theme-foreground text-primary">New feature</span>
-                                <Badge className="bg-muted/60 text-primary border-0 text-xs font-semibold px-3 py-1 rounded-sm">
+                                <span className="font-medium text-sm text-theme-foreground text-primary-alt">New feature</span>
+                                <Badge className="bg-primary text-primary-foreground border-0 text-xs font-semibold px-3 py-1 rounded-sm">
                                     Badge
                                 </Badge>
                             </div>
