@@ -33,7 +33,8 @@ const config: StorybookConfig = {
     // Disable coverage for production Storybook builds (prevents OOM)
     !isProdBuild && '@storybook/addon-coverage',
 
-    '@storybook/addon-storysource',
+    // Disable storysource in dev mode (heavy performance impact)
+    isProdBuild && '@storybook/addon-storysource',
     {
       name: '@storybook/addon-essentials',
       options: {
@@ -58,7 +59,7 @@ const config: StorybookConfig = {
     name: '@storybook/react-vite',
     options: {
       builder: {
-        viteConfigPath: undefined,
+        viteConfigPath: './.storybook/vite.config.ts',
       },
     },
   },
@@ -112,7 +113,46 @@ const config: StorybookConfig = {
         'react-resizable-panels',
         'shepherd.js',
       ],
+      // Force dependencies to be pre-bundled
+      force: !isProdBuild,
     };
+
+    // Optimize build chunking for better caching and lazy loading
+    if (config.build) {
+      config.build.rollupOptions = {
+        ...config.build.rollupOptions,
+        output: {
+          ...config.build.rollupOptions?.output,
+          manualChunks: (id) => {
+            // Separate vendor chunks for better caching
+            if (id.includes('node_modules')) {
+              // Radix UI components in separate chunk
+              if (id.includes('@radix-ui')) {
+                return 'vendor-radix';
+              }
+              // Chart libraries in separate chunk
+              if (id.includes('recharts') || id.includes('d3-')) {
+                return 'vendor-charts';
+              }
+              // Date libraries in separate chunk
+              if (id.includes('date-fns') || id.includes('react-day-picker')) {
+                return 'vendor-date';
+              }
+              // Form libraries in separate chunk
+              if (id.includes('react-hook-form') || id.includes('zod')) {
+                return 'vendor-forms';
+              }
+              // Other vendor code
+              return 'vendor';
+            }
+          },
+        },
+      };
+
+      // Enable better caching
+      config.build.chunkSizeWarningLimit = 1000;
+      config.build.minify = isProdBuild ? 'esbuild' : false;
+    }
 
     // Allow custom hostnames for development and remote environments
     // Local development: localhost only

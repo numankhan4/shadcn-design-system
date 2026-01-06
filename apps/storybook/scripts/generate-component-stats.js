@@ -1,18 +1,14 @@
 /**
  * Generate component statistics for Storybook documentation
- * Updated for apps/storybook architecture:
- * - UI folder: shadcn default components from @c4/reactui (each .tsx file is one component)
- * - Variants folder: Extended variants stored in apps/storybook/components/variants (each subfolder is one component)
- * - Custom folder: Custom components from @c4/reactui (each subfolder is one component)
- * - Hooks: Each .ts file (excluding index.ts) is one hook from @c4/reactui
- * 
- * Output:
- * - Summary with counts and totals
- * - Detailed table listing all components with serial numbers
+ * Optimized for fast build execution
  */
 
 const fs = require('fs');
 const path = require('path');
+
+// Build mode: minimal output
+const VERBOSE = process.env.VERBOSE === 'true';
+const BUILD_MODE = !VERBOSE;
 
 // Updated paths - read from reactui package and local variants
 const reactuiSrcDir = path.join(__dirname, '../../../packages/reactui/src');
@@ -20,110 +16,114 @@ const localComponentsDir = path.join(__dirname, '../components');
 
 /**
  * Get UI components (shadcn default) from @c4/reactui
- * Each .tsx file is one component
- * Returns array of component names
+ * Optimized with single-pass filtering
  */
 function getUIComponents(dirPath) {
   if (!fs.existsSync(dirPath)) {
+    if (!BUILD_MODE) console.warn(`UI directory not found: ${dirPath}`);
     return [];
   }
 
   try {
-    const files = fs.readdirSync(dirPath);
+    const files = fs.readdirSync(dirPath, { withFileTypes: true });
     return files
-      .filter(file => {
-        const ext = path.extname(file);
-        const fullPath = path.join(dirPath, file);
-        const isDirectory = fs.statSync(fullPath).isDirectory();
-        return !isDirectory && ext === '.tsx' && !file.includes('.test') && !file.includes('.stories');
-      })
-      .map(file => file.replace('.tsx', ''))
+      .filter(file => 
+        file.isFile() && 
+        file.name.endsWith('.tsx') && 
+        !file.name.includes('.test') && 
+        !file.name.includes('.stories')
+      )
+      .map(file => file.name.slice(0, -4)) // Remove .tsx extension
       .sort();
   } catch (error) {
-    console.error(`Error reading UI directory ${dirPath}:`, error);
-    return [];
+    console.error(`Error reading UI directory ${dirPath}:`, error.message);
+    throw error; // Fail fast in build mode
   }
 }
 
 /**
  * Get variant components from local apps/storybook/components/variants
- * Each subfolder contains variant component files (e.g., avatar/avatar-pro.tsx)
- * Returns array of component names extracted from .tsx files
+ * Optimized with withFileTypes to reduce I/O operations
  */
 function getVariantComponents(dirPath) {
   if (!fs.existsSync(dirPath)) {
+    if (!BUILD_MODE) console.warn(`Variants directory not found: ${dirPath}`);
     return [];
   }
 
   try {
     const variants = [];
-    const folders = fs.readdirSync(dirPath);
+    const folders = fs.readdirSync(dirPath, { withFileTypes: true });
     
-    folders.forEach(folder => {
-      const folderPath = path.join(dirPath, folder);
-      if (fs.statSync(folderPath).isDirectory()) {
-        const files = fs.readdirSync(folderPath);
-        files.forEach(file => {
-          if (file.endsWith('.tsx') && !file.includes('.test') && !file.includes('.stories')) {
-            const componentName = file.replace('.tsx', '');
-            variants.push(componentName);
+    for (const folder of folders) {
+      if (folder.isDirectory()) {
+        const folderPath = path.join(dirPath, folder.name);
+        const files = fs.readdirSync(folderPath, { withFileTypes: true });
+        
+        for (const file of files) {
+          if (file.isFile() && 
+              file.name.endsWith('.tsx') && 
+              !file.name.includes('.test') && 
+              !file.name.includes('.stories')) {
+            variants.push(file.name.slice(0, -4));
           }
-        });
+        }
       }
-    });
+    }
     
     return variants.sort();
   } catch (error) {
-    console.error(`Error reading variants directory ${dirPath}:`, error);
-    return [];
+    console.error(`Error reading variants directory ${dirPath}:`, error.message);
+    throw error;
   }
 }
 
 /**
  * Get custom components from @c4/reactui
- * Each subfolder is one component (e.g., multi-step/, phone-input/, color-picker/)
- * Returns array of component names
+ * Optimized directory filtering
  */
 function getCustomComponents(dirPath) {
   if (!fs.existsSync(dirPath)) {
+    if (!BUILD_MODE) console.warn(`Custom directory not found: ${dirPath}`);
     return [];
   }
 
   try {
-    const files = fs.readdirSync(dirPath);
+    const files = fs.readdirSync(dirPath, { withFileTypes: true });
     return files
-      .filter(file => {
-        const fullPath = path.join(dirPath, file);
-        return fs.statSync(fullPath).isDirectory();
-      })
+      .filter(file => file.isDirectory())
+      .map(file => file.name)
       .sort();
   } catch (error) {
-    console.error(`Error reading custom directory ${dirPath}:`, error);
-    return [];
+    console.error(`Error reading custom directory ${dirPath}:`, error.message);
+    throw error;
   }
 }
 
 /**
  * Get hooks from @c4/reactui
- * Each .ts file (excluding index.ts) is one hook
- * Returns array of hook names
+ * Optimized file filtering
  */
 function getHooks(dirPath) {
   if (!fs.existsSync(dirPath)) {
+    if (!BUILD_MODE) console.warn(`Hooks directory not found: ${dirPath}`);
     return [];
   }
 
   try {
-    const files = fs.readdirSync(dirPath);
+    const files = fs.readdirSync(dirPath, { withFileTypes: true });
     return files
-      .filter(file => {
-        return file.endsWith('.ts') && !file.includes('.test') && file !== 'index.ts';
-      })
-      .map(file => file.replace('.ts', ''))
+      .filter(file => 
+        file.isFile() && 
+        file.name.endsWith('.ts') && 
+        !file.name.includes('.test') && 
+        file.name !== 'index.ts'
+      )
+      .map(file => file.name.slice(0, -3)) // Remove .ts extension
       .sort();
   } catch (error) {
-    console.error(`Error reading hooks directory ${dirPath}:`, error);
-    return [];
+    console.error(`Error reading hooks directory ${dirPath}:`, error.message);
+    throw error;
   }
 }
 
@@ -171,69 +171,74 @@ function formatHooksTable(hooks) {
 
 /**
  * Create comprehensive statistics report
+ * Optimized for build performance
  */
 function generateStats() {
-  // Get component lists - from reactui and local variants
-  const uiComponents = getUIComponents(path.join(reactuiSrcDir, 'components/ui'));
-  const variantComponents = getVariantComponents(path.join(localComponentsDir, 'variants'));
-  const customComponents = getCustomComponents(path.join(reactuiSrcDir, 'components/custom'));
-  const hooks = getHooks(path.join(reactuiSrcDir, 'hooks'));
+  try {
+    // Get component lists - from reactui and local variants
+    const uiComponents = getUIComponents(path.join(reactuiSrcDir, 'components/ui'));
+    const variantComponents = getVariantComponents(path.join(localComponentsDir, 'variants'));
+    const customComponents = getCustomComponents(path.join(reactuiSrcDir, 'components/custom'));
+    const hooks = getHooks(path.join(reactuiSrcDir, 'hooks'));
 
-  // Calculate counts
-  const uiCount = uiComponents.length;
-  const variantsCount = variantComponents.length;
-  const customCount = customComponents.length;
-  const hooksCount = hooks.length;
-  const totalComponents = uiCount + variantsCount + customCount;
+    // Calculate counts
+    const uiCount = uiComponents.length;
+    const variantsCount = variantComponents.length;
+    const customCount = customComponents.length;
+    const hooksCount = hooks.length;
+    const totalComponents = uiCount + variantsCount + customCount;
 
-  // Create summary
-  const stats = {
-    summary: {
-      ui: uiCount,
-      variants: variantsCount,
-      custom: customCount,
-      totalComponents,
-      hooks: hooksCount,
-    },
-    components: {
-      ui: uiComponents,
-      variants: variantComponents,
-      custom: customComponents,
-    },
-    hooks,
-    generatedAt: new Date().toISOString(),
-  };
+    // Create summary
+    const stats = {
+      summary: {
+        ui: uiCount,
+        variants: variantsCount,
+        custom: customCount,
+        totalComponents,
+        hooks: hooksCount,
+      },
+      components: {
+        ui: uiComponents,
+        variants: variantComponents,
+        custom: customComponents,
+      },
+      hooks,
+      generatedAt: new Date().toISOString(),
+    };
 
-  // Console output - Summary
-  console.log('\n' + '='.repeat(80));
-  console.log('📊 COMPONENT STATISTICS REPORT'.padStart(55));
-  console.log('='.repeat(80));
+    // Write to JSON file (primary output for build)
+    const outputPath = path.join(__dirname, '../stories/component-stats.json');
+    fs.writeFileSync(outputPath, JSON.stringify(stats, null, 2));
 
-  console.log('\n📈 SUMMARY:\n');
-  console.log(`  UI Components (shadcn default)        : ${uiCount.toString().padStart(3)}`);
-  console.log(`  Variant Components (extended)         : ${variantsCount.toString().padStart(3)}`);
-  console.log(`  Custom Components (from scratch)      : ${customCount.toString().padStart(3)}`);
-  console.log('  ' + '─'.repeat(50));
-  console.log(`  TOTAL COMPONENTS                      : ${totalComponents.toString().padStart(3)}`);
-  console.log(`\n  Hooks                                 : ${hooksCount.toString().padStart(3)}`);
-  console.log('\n' + '='.repeat(80));
+    // Minimal build output
+    if (BUILD_MODE) {
+      console.log(`✓ Component stats: ${totalComponents} components, ${hooksCount} hooks`);
+    } else {
+      // Verbose mode: detailed output
+      console.log('\n' + '='.repeat(80));
+      console.log('📊 COMPONENT STATISTICS REPORT'.padStart(55));
+      console.log('='.repeat(80));
+      console.log('\n📈 SUMMARY:\n');
+      console.log(`  UI Components (shadcn default)        : ${uiCount.toString().padStart(3)}`);
+      console.log(`  Variant Components (extended)         : ${variantsCount.toString().padStart(3)}`);
+      console.log(`  Custom Components (from scratch)      : ${customCount.toString().padStart(3)}`);
+      console.log('  ' + '─'.repeat(50));
+      console.log(`  TOTAL COMPONENTS                      : ${totalComponents.toString().padStart(3)}`);
+      console.log(`\n  Hooks                                 : ${hooksCount.toString().padStart(3)}`);
+      console.log('\n' + '='.repeat(80));
+      console.log(formatComponentTable(uiComponents, 'UI Components (shadcn default)'));
+      console.log(formatComponentTable(variantComponents, 'Variant Components (extended)'));
+      console.log(formatComponentTable(customComponents, 'Custom Components (from scratch)'));
+      console.log(formatHooksTable(hooks));
+      console.log('\n' + '='.repeat(80) + '\n');
+      console.log(JSON.stringify(stats, null, 2));
+    }
 
-  // Console output - Detailed tables
-  console.log(formatComponentTable(uiComponents, 'UI Components (shadcn default)'));
-  console.log(formatComponentTable(variantComponents, 'Variant Components (extended)'));
-  console.log(formatComponentTable(customComponents, 'Custom Components (from scratch)'));
-  console.log(formatHooksTable(hooks));
-  console.log('\n' + '='.repeat(80) + '\n');
-
-  // Output as JSON
-  console.log(JSON.stringify(stats, null, 2));
-
-  // Also write to a JSON file for import
-  const outputPath = path.join(__dirname, '../stories/component-stats.json');
-  fs.writeFileSync(outputPath, JSON.stringify(stats, null, 2));
-  console.error(`\n✅ Component stats written to ${outputPath}`);
-
-  return stats;
+    return stats;
+  } catch (error) {
+    console.error('❌ Failed to generate component stats:', error.message);
+    process.exit(1);
+  }
 }
 
 // Generate and display stats

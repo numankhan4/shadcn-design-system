@@ -1,0 +1,19 @@
+[
+  {
+    "timestamp": "2026-01-06T06:50:23.365Z",
+    "buildDuration": 9.23,
+    "buildSuccess": false
+  },
+  {
+    "timestamp": "2026-01-06T06:52:06.619Z",
+    "buildDuration": 84.7,
+    "buildSuccess": true,
+    "bundleSize": "29.88",
+    "largestFileSize": "16116.43"
+  },
+  {
+    "timestamp": "2026-01-06T07:17:47.282Z",
+    "buildDuration": 40.08,
+    "buildSuccess": false
+  }
+]
