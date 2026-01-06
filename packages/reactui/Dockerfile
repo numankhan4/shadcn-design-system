@@ -25,11 +25,11 @@ RUN npm install -g pnpm typescript
 WORKDIR /app
 
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json ./
-COPY --from=design-tokens /app/packages/design-tokens ./packages/design-tokens
+# COPY --from=design-tokens /app/packages/design-tokens ./packages/design-tokens
 COPY packages/shad-icons ./packages/shad-icons
 
 RUN pnpm install --filter @c4/shad-icons --no-frozen-lockfile
-RUN pnpm --filter @c4/shad-icons run generate:lucide-data
+# RUN pnpm --filter @c4/shad-icons run generate:lucide-data
 RUN pnpm --filter @c4/shad-icons run build
 
 # ============================

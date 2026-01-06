@@ -2,7 +2,7 @@
 import { useMemo, useCallback, useState } from 'react'
 
 // Third-party Imports
-import { Dices, FileCode } from '@c4/shad-icons'
+import { DicesIcon, FileCodeIcon } from '@c4/shad-icons'
 
 // Type Imports
 import type { ThemePreset, ThemeStyleProps } from '@c4/design-tokens/theme'
@@ -135,12 +135,12 @@ const ThemePresetSelect = ({ presets, currentPreset, onPresetChange }: ThemePres
         <h3 className='text-lg font-medium'>Themes</h3>
         <div className='flex items-center gap-2'>
           <Button variant='outline' onClick={() => setCssImportOpen(true)} className='cursor-pointer'>
-            <FileCode className='size-4' />
+            <FileCodeIcon className='size-4' />
             Import
           </Button>
           <CssImportDialog open={cssImportOpen} onOpenChange={setCssImportOpen} onImport={handleCssImport} />
           <Button variant='outline' onClick={randomize} className='cursor-pointer'>
-            <Dices className='size-4' />
+            <DicesIcon className='size-4' />
             Random
           </Button>
         </div>

@@ -57,7 +57,20 @@ RUN pnpm --filter @c4/reactui run build
 
 
 # ============================
-# 5️⃣ Demo Builder (Next.js)
+# 5️⃣ Internal Package Builder
+# ============================
+FROM base AS internal
+COPY --from=design-tokens /u/c4-design-system/packages/design-tokens ./packages/design-tokens
+COPY --from=shad-icons /u/c4-design-system/packages/shad-icons ./packages/shad-icons
+COPY --from=reactui /u/c4-design-system/packages/reactui ./packages/reactui
+COPY ../../packages/internal ./packages/internal
+
+RUN pnpm install --filter @c4/internal --no-frozen-lockfile
+RUN pnpm --filter @c4/internal run build
+
+
+# ============================
+# 6️⃣ Demo Builder (Next.js)
 # ============================
 FROM node:20-alpine AS demo-builder
 
@@ -79,6 +92,7 @@ COPY ../../package.json ../../pnpm-lock.yaml ../../pnpm-workspace.yaml ../../tur
 # Copy all workspace packages (built)
 COPY --from=design-tokens /u/c4-design-system/packages/design-tokens ./packages/design-tokens
 COPY --from=shad-icons /u/c4-design-system/packages/shad-icons ./packages/shad-icons
+COPY --from=internal /u/c4-design-system/packages/internal ./packages/internal
 COPY --from=reactui /u/c4-design-system/packages/reactui ./packages/reactui
 COPY --from=reactui /u/c4-design-system/node_modules ./node_modules
 COPY ../../apps/demo ./apps/demo
@@ -111,6 +125,7 @@ RUN npm install -g pnpm
 # Copy only necessary build artifacts
 COPY --from=demo-builder /u/c4-design-system/apps/demo ./apps/demo
 COPY --from=reactui /u/c4-design-system/packages/reactui ./packages/reactui
+COPY --from=internal /u/c4-design-system/packages/internal ./packages/internal
 COPY --from=shad-icons /u/c4-design-system/packages/shad-icons ./packages/shad-icons
 COPY --from=design-tokens /u/c4-design-system/packages/design-tokens ./packages/design-tokens
 

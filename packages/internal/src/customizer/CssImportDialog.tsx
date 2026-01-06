@@ -2,7 +2,7 @@
 import { useState } from 'react'
 
 // Third-party Imports
-import { AlertCircle } from '@c4/shad-icons'
+import { CircleAlertIcon } from '@c4/shad-icons'
 
 // Component Imports
 import {
@@ -74,7 +74,7 @@ const CssImportDialog = ({ open, onOpenChange, onImport }: CssImportDialogProps)
 
         {error && (
           <Alert variant='destructive' className='mb-4'>
-            <AlertCircle className='mr-2 h-4 w-4' />
+            <CircleAlertIcon className='mr-2 h-4 w-4' />
             <AlertDescription>{error}</AlertDescription>
           </Alert>
         )}

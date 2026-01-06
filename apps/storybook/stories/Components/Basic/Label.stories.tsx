@@ -3,7 +3,7 @@ import { Label } from "@c4/reactui/components/ui/label";
 import { Input } from "@c4/reactui/components/ui/Input";
 import { Checkbox } from "@c4/reactui/components/ui/checkbox";
 import { Textarea } from "@c4/reactui/components/ui/textarea";
-import { InfoIcon } from "lucide-react";
+import { InfoIcon } from "@c4/shad-icons";
 
 const meta: Meta<typeof Label> = {
 	title: "Components/Basic/Label",

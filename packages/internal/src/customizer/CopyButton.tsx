@@ -1,7 +1,7 @@
 'use client'
 
 // Third-party Imports
-import { Check, Copy } from '@c4/shad-icons'
+import { CheckIcon, CopyIcon } from '@c4/shad-icons'
 
 // Component Imports
 import { Button, Tooltip, TooltipContent, TooltipTrigger } from '@c4/reactui'
@@ -27,10 +27,10 @@ const CopyButton = ({ source, className, toast }: { source: string | null; class
             disabled={copied}
           >
             <div className={cn('transition-all', copied ? 'scale-100 opacity-100' : 'scale-0 opacity-0')}>
-              <Check aria-hidden={true} className='size-4 text-green-500' />
+              <CheckIcon aria-hidden={true} className='size-4 text-green-500' />
             </div>
             <div className={cn('absolute transition-all', copied ? 'scale-0 opacity-0' : 'scale-100 opacity-100')}>
-              <Copy aria-hidden={true} className='size-4' />
+              <CopyIcon aria-hidden={true} className='size-4' />
             </div>
           </Button>
         </TooltipTrigger>

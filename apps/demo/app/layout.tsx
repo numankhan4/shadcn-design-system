@@ -1,7 +1,7 @@
 import './globals.css';
 import { MainNavigation } from './ui';
 import { ThemeProviderClient } from './ui/ThemeProviderClient';
-import { SettingsProvider } from '@c4/reactui';
+import { SettingsProvider } from '@c4/internal';
 
 export const metadata = {
   title: 'C4 Design System Demo',

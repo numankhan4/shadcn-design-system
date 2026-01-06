@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import * as React from "react";
-import { Minus, Plus } from "lucide-react";
+import { Minus, Plus } from "@c4/shad-icons";
 import { Bar, BarChart, ResponsiveContainer } from "recharts";
 
 import {

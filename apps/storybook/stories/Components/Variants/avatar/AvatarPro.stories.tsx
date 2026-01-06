@@ -32,7 +32,7 @@ import {Tooltip, TooltipContent, TooltipTrigger} from '@c4/reactui/components/ui
 import {Badge} from '@c4/reactui/components/ui/badge';
 import {Button} from '@c4/reactui/components/ui/Button';
 import {DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger} from '@c4/reactui/components/ui/dropdown-menu';
-import {HomeIcon, CheckIcon, PlusCircleIcon, BadgeCheckIcon, PlusIcon, Clock, Send} from 'lucide-react';
+import {HomeIcon, CheckIcon, PlusCircleIcon, BadgeCheckIcon, PlusIcon, Clock, Send} from '@c4/shad-icons';
 
 interface AvatarProStoryProps {
     src?: string;

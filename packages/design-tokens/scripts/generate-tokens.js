@@ -338,12 +338,18 @@ function generateOutputs({ defaultLight, defaultDark, hcLight, hcDark }) {
   // JS/TS Object (Default theme only)
   fs.writeFileSync(
     path.join(__dirname, '../dist/tokens.js'),
-    `module.exports = {
-      light: ${JSON.stringify(safeDefaultLight, null, 2)},
-      dark: ${JSON.stringify(safeDefaultDark, null, 2)},
-      highContrast: ${JSON.stringify(safeHCLight, null, 2)},
-      highContrastDark: ${JSON.stringify(safeHCDark, null, 2)}
-    };`
+    `const tokens = {
+  light: ${JSON.stringify(safeDefaultLight, null, 2)},
+  dark: ${JSON.stringify(safeDefaultDark, null, 2)},
+  highContrast: ${JSON.stringify(safeHCLight, null, 2)},
+  highContrastDark: ${JSON.stringify(safeHCDark, null, 2)}
+};
+
+export default tokens;
+export const light = tokens.light;
+export const dark = tokens.dark;
+export const highContrast = tokens.highContrast;
+export const highContrastDark = tokens.highContrastDark;`
   );
 
   const dtsPath = path.join(__dirname, "../dist/tokens.d.ts");

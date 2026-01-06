@@ -5,7 +5,7 @@ import { Fragment, useEffect, useState } from 'react'
 import type { JSX } from 'react'
 
 // Third-party Imports
-import { Loader2Icon } from '@c4/shad-icons'
+import { LoaderIcon } from '@c4/shad-icons'
 import { toJsxRuntime } from 'hast-util-to-jsx-runtime'
 import { jsx, jsxs } from 'react/jsx-runtime'
 import { codeToHast } from 'shiki/bundle/web'
@@ -61,7 +61,7 @@ const CodeBlock = ({ code, lang }: { code: string | null; lang: BundledLanguage 
 
   return isLoading ? (
     <div className='flex min-h-40 flex-1 items-center justify-center p-4'>
-      <Loader2Icon className='text-muted-foreground size-5 animate-spin' />
+      <LoaderIcon className='text-muted-foreground size-5 animate-spin' />
     </div>
   ) : isHighlighterReady && highlightedCode ? (
     <div

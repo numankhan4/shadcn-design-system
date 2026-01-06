@@ -2,7 +2,7 @@
 
 import { useRef, useState, useEffect } from "react";
 import { Button } from "../components";
-import {ChevronsLeftRight, ChevronsUpDown} from "lucide-react";
+import {ChevronsLeftRight, ChevronsUpDown} from "@c4/shad-icons";
 
 interface ImageSplitterProps {
     left: string;

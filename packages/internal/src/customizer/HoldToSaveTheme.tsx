@@ -3,7 +3,7 @@ import { useState } from 'react'
 import type { MouseEvent } from 'react'
 
 // Third-party Imports
-import { Hand, Trash2 } from '@c4/shad-icons'
+import { HandIcon, Trash2Icon } from '@c4/shad-icons'
 
 // Type Imports
 import type { ThemePreset, ThemeStyleProps } from '@c4/design-tokens/theme'
@@ -238,7 +238,7 @@ const HoldToSaveTheme = () => {
         onTouchStart={handleHoldStart}
         onTouchEnd={handleHoldEnd}
       >
-        <Hand className='h-4 w-4' />
+        <HandIcon className='h-4 w-4' />
         Hold to save theme
         {isHolding && (
           <div
@@ -290,7 +290,7 @@ const HoldToSaveTheme = () => {
                   className='text-muted-foreground/60 hover:text-destructive h-8 w-8'
                   onClick={e => handleDeleteTheme(e, theme.name)}
                 >
-                  <Trash2 className='h-4 w-4' />
+                  <Trash2Icon className='h-4 w-4' />
                 </Button>
               </div>
             ))}

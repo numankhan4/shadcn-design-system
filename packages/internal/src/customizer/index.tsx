@@ -4,7 +4,7 @@
 import { useState, useEffect } from 'react'
 
 // Third-party Imports
-import { Palette, X } from '@c4/shad-icons'
+import { PaletteIcon, XIcon } from '@c4/shad-icons'
 import Shepherd from 'shepherd.js'
 import { offset } from '@floating-ui/dom'
 import 'shepherd.js/dist/css/shepherd.css'
@@ -129,17 +129,17 @@ function ThemeCustomizer() {
     <Sheet open={open} modal={false}>
       <SheetTrigger asChild onClick={() => setOpen(true)}>
         <Button className='cursor-pointer' aria-label='Theme customizer' data-tour='theme-customizer'>
-          <Palette className='h-4 w-4' />
+          <PaletteIcon className='h-4 w-4' />
         </Button>
       </SheetTrigger>
       <SheetContent className='h-full [&>button]:hidden '>
         <SheetHeader className='min-h-(--header-height) flex-row items-center justify-between border-b border-dashed px-6'>
-          <SheetTitle>Theme Customizer</SheetTitle>
+          <SheetTitle className='text-left text-xl'>Theme Customizer</SheetTitle>
           <SheetClose
             className='hover:bg-muted flex size-7 cursor-pointer items-center justify-center rounded transition-colors'
             onClick={() => { setOpen(false) }}
           >
-            <X className='size-4' />
+            <XIcon className='size-4' />
           </SheetClose>
         </SheetHeader>
         <ThemeControlPanel />
