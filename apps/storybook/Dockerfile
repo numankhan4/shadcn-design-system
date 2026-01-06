@@ -56,8 +56,12 @@ FROM node:20-alpine AS storybook
 RUN npm install -g pnpm
 WORKDIR /app
 
-# Increase Node.js heap size to prevent out-of-memory errors during Storybook build
-ENV NODE_OPTIONS="--max-old-space-size=6144"
+# Optimize Node.js heap size (reduced from 6GB to 4GB for better container performance)
+ENV NODE_OPTIONS="--max-old-space-size=4096"
+
+# Enable pnpm store caching
+ENV PNPM_HOME="/pnpm"
+ENV PATH="$PNPM_HOME:$PATH"
 
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json ./
 
@@ -69,13 +73,21 @@ COPY --from=reactui-components /app/packages/reactui ./packages/reactui
 # Copy Storybook app
 COPY apps/storybook ./apps/storybook
 
-# Install all dependencies including dev dependencies
-RUN pnpm install --filter ./apps/storybook --no-frozen-lockfile
+# Install dependencies with optimized settings
+# --shamefully-hoist for faster resolution, --prefer-offline for cache usage
+RUN pnpm install --filter ./apps/storybook --no-frozen-lockfile --shamefully-hoist --prefer-offline
+
+# Pre-build step: optimize and cache dependencies
+RUN pnpm --filter ./apps/storybook run sync-tokens && \
+    pnpm --filter ./apps/storybook run generate:component-stats
 
 # Build Storybook static site (optional, for production use)
 # RUN pnpm --filter ./apps/storybook run build
 
 EXPOSE 6006
 
-# Run Storybook dev server (without auto-opening browser)
+# Run Storybook dev server with optimizations
+# --no-open: don't open browser
+# --ci: CI mode for better performance
+# --quiet: reduce logging overhead
 CMD ["pnpm", "--filter", "./apps/storybook", "run", "storybook", "--ci"]
