@@ -199,7 +199,9 @@ describe('Button Component', () => {
 ### Test Type 2: Accessibility Tests (A11y)
 Tests keyboard navigation, ARIA attributes, and screen reader support.
 
-**File:** `packages/reactui/__tests__/components/ui/dialog.a11y.test.tsx`
+**Note:** A11y tests are included in the main test file (e.g., `button.test.tsx`) under a dedicated `ComponentName - Accessibility` describe block, rather than separate `.a11y.test.tsx` files. This keeps related tests together and simplifies maintenance.
+
+**Location:** `packages/reactui/__tests__/components/ui/dialog.test.tsx` (Accessibility section)
 
 ```typescript
 import { render, screen, waitFor } from '@testing-library/react'
@@ -338,45 +340,76 @@ describe('Form Submission Integration', () => {
 })
 ```
 
-### Test Type 4: Visual Regression Tests (Snapshots)
-Tests component styling and visual consistency.
+### Test Type 4: Visual Regression Tests (Storybook)
+Tests component styling and visual consistency using **pixel-by-pixel screenshot comparison** in Storybook.
 
-**File:** `packages/reactui/__tests__/components/ui/avatar.visual.test.tsx`
+**Location:** Visual tests run against Storybook stories via `@storybook/test-runner`
+
+**How it works:**
+1. Each component story in Storybook serves as a visual test case
+2. Storybook Test Runner captures screenshots of each story
+3. Screenshots are compared against baseline images
+4. Any pixel differences are flagged as failures
+
+**Configuration:** `apps/storybook/.storybook/test-runner.ts`
 
 ```typescript
-import { render } from '@testing-library/react'
-import { Avatar, AvatarImage, AvatarFallback } from '@c4/reactui'
-
-describe('Avatar Visual Regression', () => {
-  it('matches snapshot for default state', () => {
-    const { container } = render(
-      <Avatar>
-        <AvatarImage src="https://github.com/shadcn.png" alt="User" />
-        <AvatarFallback>CN</AvatarFallback>
-      </Avatar>
-    )
-    expect(container).toMatchSnapshot()
-  })
-
-  it('matches snapshot for fallback state', () => {
-    const { container } = render(
-      <Avatar>
-        <AvatarFallback>AB</AvatarFallback>
-      </Avatar>
-    )
-    expect(container).toMatchSnapshot()
-  })
-
-  it('applies custom className', () => {
-    const { container } = render(
-      <Avatar className="h-12 w-12">
-        <AvatarFallback>CD</AvatarFallback>
-      </Avatar>
-    )
-    expect(container).toMatchSnapshot()
-  })
-})
+// Visual test configuration in Storybook
+const config: TestRunnerConfig = {
+  async postVisit(page, context) {
+    // Take screenshot for visual regression
+    const screenshot = await page.screenshot({
+      fullPage: false,
+      animations: 'disabled', // Disable CSS animations for consistency
+    });
+    
+    // Compare with baseline snapshot
+    expect(screenshot).toMatchImageSnapshot({
+      customSnapshotsDir: `${process.cwd()}/__snapshots__`,
+      customSnapshotIdentifier: context.id,
+      failureThreshold: 0.01, // 1% pixel difference allowed
+      failureThresholdType: 'percent',
+    });
+  },
+};
 ```
+
+**Running Visual Tests:**
+```bash
+# Run visual tests locally
+pnpm --filter @c4/storybook test:visual
+
+# Update baseline snapshots
+pnpm --filter @c4/storybook test:visual:update
+
+# Run in CI mode (starts Storybook + runs tests)
+pnpm --filter @c4/storybook test:visual:ci
+
+# Run Chromatic (cloud-based visual testing)
+pnpm --filter @c4/storybook chromatic
+```
+
+**Story Parameters for Visual Tests:**
+```typescript
+// In component.stories.tsx
+export const Default: Story = {
+  parameters: {
+    visualTest: {
+      disable: false,        // Enable/disable visual test
+      threshold: 0.01,       // Custom threshold (default 1%)
+      fullPage: false,       // Capture full page vs component
+      viewport: { width: 1280, height: 720 }, // Custom viewport
+    },
+  },
+};
+```
+
+**Benefits of Storybook Visual Testing:**
+- ✅ True pixel-by-pixel comparison (not just HTML structure)
+- ✅ Tests actual rendered appearance (colors, fonts, spacing)
+- ✅ Stories already exist = no duplicate test files
+- ✅ Cloud option with Chromatic for PR reviews
+- ✅ Visual diff viewer shows exact changes
 
 ---
 
@@ -754,20 +787,24 @@ TOTAL TIME: ~8 minutes (all parallel)
 ### Test File Naming Convention
 ```
 ✅ Correct:
-- button.test.tsx
-- button.a11y.test.tsx
-- button.integration.test.tsx
-- button.visual.test.tsx
+- button.test.tsx              # Unit tests + A11y tests (combined)
+- button.integration.test.tsx  # Integration tests (if needed)
+- Button.stories.tsx           # Visual tests (via Storybook)
 
 ❌ Incorrect:
 - button_test.tsx
 - test_button.tsx
 - buttonTest.tsx
+- button.visual.test.tsx       # No longer used - use Storybook instead
 ```
+
+**Notes:**
+- A11y tests are included within the main `.test.tsx` file under a dedicated describe block (e.g., `Button - Accessibility`)
+- Visual regression tests are handled by Storybook Test Runner, not Jest snapshots
 
 ### Required Coverage by Component Type
 
-| Component Type | Unit | Integration | A11y | Visual | Min Coverage |
+| Component Type | Unit | Integration | A11y | Visual (Storybook) | Min Coverage |
 |---|---|---|---|---|---|
 | Form Input | ✅ | ✅ | ✅ | ✅ | 85% |
 | Container/Modal | ✅ | ✅ | ✅ | ✅ | 85% |
@@ -777,20 +814,56 @@ TOTAL TIME: ~8 minutes (all parallel)
 
 ### NPM Scripts for Testing
 
+**Monorepo Root (Automation Commands):**
+```bash
+# Unit Tests
+pnpm test                  # Run all unit tests
+pnpm test:watch            # Watch mode for development
+pnpm test:coverage         # Generate coverage report
+
+# Visual Tests (Storybook)
+pnpm test:visual           # Run visual tests (requires Storybook running)
+pnpm test:visual:update    # Update baseline screenshots
+pnpm test:visual:ci        # Auto-start Storybook + run tests
+
+# Combined
+pnpm test:all              # Run unit + visual tests
+pnpm test:dev              # Watch mode + Storybook (development)
+```
+
+**ReactUI Package:**
 ```json
 {
   "test": "jest",
   "test:watch": "jest --watch",
   "test:coverage": "jest --coverage",
-  "test:unit": "jest --testPathPattern=\\.test\\.",
-  "test:integration": "jest --testPathPattern=\\.integration\\.",
-  "test:a11y": "jest --testPathPattern=\\.a11y\\.",
-  "test:visual": "jest --testPathPattern=\\.visual\\.",
-  "test:e2e": "playwright test",
-  "test:debug": "node --inspect-brk node_modules/.bin/jest --runInBand",
-  "test:ci": "jest --coverage --watchAll=false --ci"
+  "test:ci": "jest --ci --coverage --reporters=default --reporters=jest-junit"
 }
 ```
+
+**Storybook Package:**
+```json
+{
+  "test:visual": "test-storybook",
+  "test:visual:update": "test-storybook --updateSnapshot",
+  "test:visual:ci": "concurrently ... \"pnpm test:visual\"",
+  "chromatic": "chromatic --exit-zero-on-changes"
+}
+```
+
+### VS Code Tasks
+
+Access via `Ctrl+Shift+P` → "Tasks: Run Task":
+
+| Task | Command |
+|------|---------|
+| 🧪 Run Unit Tests | `pnpm test` |
+| 🧪 Unit Tests (Watch) | `pnpm test:watch` |
+| 🧪 Unit Tests (Coverage) | `pnpm test:coverage` |
+| 🎨 Visual Tests (Storybook) | `pnpm test:visual:ci` |
+| 🎨 Visual Tests (Update Baselines) | Update snapshots |
+| 🧪🎨 Run All Tests | `pnpm test:all` |
+| 🔄 Test Dev Mode | Watch + Storybook |
 
 ### Common Testing Patterns
 

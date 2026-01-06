@@ -213,6 +213,102 @@
 			"isBackground": false,
 			"problemMatcher": [],
 			"group": "build"
+		},
+		{
+			"label": "🧪 Run Unit Tests",
+			"type": "shell",
+			"command": "pnpm test",
+			"group": {
+				"kind": "test",
+				"isDefault": true
+			},
+			"presentation": {
+				"echo": true,
+				"reveal": "always",
+				"focus": false,
+				"panel": "shared"
+			},
+			"problemMatcher": []
+		},
+		{
+			"label": "🧪 Unit Tests (Watch)",
+			"type": "shell",
+			"command": "pnpm test:watch",
+			"group": "test",
+			"presentation": {
+				"echo": true,
+				"reveal": "always",
+				"focus": false,
+				"panel": "new"
+			},
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "🧪 Unit Tests (Coverage)",
+			"type": "shell",
+			"command": "pnpm test:coverage",
+			"group": "test",
+			"presentation": {
+				"echo": true,
+				"reveal": "always",
+				"focus": false,
+				"panel": "shared"
+			},
+			"problemMatcher": []
+		},
+		{
+			"label": "🎨 Visual Tests (Storybook)",
+			"type": "shell",
+			"command": "pnpm test:visual:ci",
+			"group": "test",
+			"presentation": {
+				"echo": true,
+				"reveal": "always",
+				"focus": false,
+				"panel": "shared"
+			},
+			"problemMatcher": []
+		},
+		{
+			"label": "🎨 Visual Tests (Update Baselines)",
+			"type": "shell",
+			"command": "pnpm --filter @c4/storybook test:visual:update",
+			"group": "test",
+			"presentation": {
+				"echo": true,
+				"reveal": "always",
+				"focus": false,
+				"panel": "shared"
+			},
+			"problemMatcher": []
+		},
+		{
+			"label": "🧪🎨 Run All Tests",
+			"type": "shell",
+			"command": "pnpm test:all",
+			"group": "test",
+			"presentation": {
+				"echo": true,
+				"reveal": "always",
+				"focus": false,
+				"panel": "shared"
+			},
+			"problemMatcher": []
+		},
+		{
+			"label": "🔄 Test Dev Mode (Unit Watch + Storybook)",
+			"type": "shell",
+			"command": "pnpm test:dev",
+			"group": "test",
+			"presentation": {
+				"echo": true,
+				"reveal": "always",
+				"focus": false,
+				"panel": "new"
+			},
+			"isBackground": true,
+			"problemMatcher": []
 		}
 	]
 }

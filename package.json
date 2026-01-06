@@ -56,7 +56,15 @@
     "changeset:publish": "changeset publish",
     "changeset:status": "changeset status",
     "version:check": "changeset status --verbose",
-    "version:release": "pnpm changeset:version && pnpm build && pnpm publish:before && pnpm changeset:publish && pnpm publish:after"
+    "version:release": "pnpm changeset:version && pnpm build && pnpm publish:before && pnpm changeset:publish && pnpm publish:after",
+    "test": "pnpm --filter @c4/reactui test",
+    "test:watch": "pnpm --filter @c4/reactui test:watch",
+    "test:coverage": "pnpm --filter @c4/reactui test:coverage",
+    "test:visual": "pnpm --filter @c4/storybook test:visual",
+    "test:visual:update": "pnpm --filter @c4/storybook test:visual:update",
+    "test:visual:ci": "pnpm --filter @c4/storybook test:visual:ci",
+    "test:all": "pnpm test && pnpm test:visual:ci",
+    "test:dev": "concurrently -k -n \"UNIT,VISUAL\" -c \"green,blue\" \"pnpm test:watch\" \"pnpm --filter @c4/storybook storybook\""
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",
