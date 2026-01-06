@@ -1,5 +1,5 @@
 import * as React from "react";
-import { ChevronsUpDown, ChevronDown, Folder } from "lucide-react";
+import { ChevronsUpDown, ChevronDown, Folder } from "@c4/shad-icons";
 
 import {
   Collapsible,

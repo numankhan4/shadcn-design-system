@@ -33,7 +33,7 @@ import {
   ResponsiveContainer,
   Label,
 } from "recharts"
-import { TrendingUp } from "lucide-react"
+import { TrendingUp } from "@c4/shad-icons"
 import {
   Card,
   CardContent,

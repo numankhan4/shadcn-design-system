@@ -5,7 +5,7 @@ FROM node:20-alpine AS builder
 RUN npm install -g pnpm typescript
 
 # Use consistent path like your host
-WORKDIR /u/c4-design-system
+WORKDIR /app
 
 # Copy monorepo root files
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json ./
@@ -22,10 +22,10 @@ RUN pnpm --filter @c4/design-tokens build
 # ============================
 FROM node:20-alpine AS runner
 
-WORKDIR /u/c4-design-system/packages/design-tokens
+WORKDIR /app/packages/design-tokens
 
 # Copy built package from builder
-COPY --from=builder /u/c4-design-system/packages/design-tokens ./
+COPY --from=builder /app/packages/design-tokens ./
 
 # Install production deps (optional safety)
 RUN npm install --omit=dev || true

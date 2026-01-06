@@ -40,7 +40,7 @@ touch components/button/button-with-icon.tsx
 import React from 'react';
 import { Button } from '@c4/reactui';
 import { cn } from '@c4/reactui/lib/utils';
-import { LucideIcon } from 'lucide-react';
+import { LucideIcon } from '@c4/shad-icons';
 
 export interface ButtonWithIconProps {
   icon?: LucideIcon;

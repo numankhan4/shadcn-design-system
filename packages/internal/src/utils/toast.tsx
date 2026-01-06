@@ -1,13 +1,13 @@
 // Third-party Imports
 import { toast as sonnerToast } from 'sonner'
 import type { ToastT } from 'sonner'
-import { X } from '@c4/shad-icons'
+import { XIcon } from '@c4/shad-icons'
 
 export const toast = (type: ToastT['type'], message: string, options?: Partial<ToastT>) => {
   // @ts-ignore
   sonnerToast[type](message, {
     cancel: {
-      label: <X className='size-4' />,
+      label: <XIcon className='size-4' />,
       onClick: () => {}
     },
     cancelButtonStyle: {

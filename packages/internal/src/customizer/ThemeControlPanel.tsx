@@ -3,7 +3,7 @@ import { useCallback, useEffect } from 'react'
 
 // Third-party Imports
 import { useTheme } from 'next-themes'
-import { Copy, RotateCcw, Sun, Moon } from '@c4/shad-icons'
+import { CopyIcon, RotateCcwIcon, SunIcon, MoonIcon } from '@c4/shad-icons'
 
 // Type Imports
 import type { ThemeStyleProps } from '@c4/design-tokens/theme'
@@ -203,14 +203,14 @@ const ThemeControlPanel = () => {
             darkTheme={settings.theme.styles?.dark}
             trigger={
               <Button variant='outline' className='flex-1 cursor-pointer gap-2' size='lg'>
-                <Copy className='h-4 w-4' />
+                <CopyIcon className='h-4 w-4' />
                 Copy
               </Button>
             }
             activeTheme={settings.theme.preset ?? ''}
           />
           <Button variant='outline' className='flex-1 cursor-pointer gap-2' size='lg' onClick={resetToDefault}>
-            <RotateCcw className='h-4 w-4' />
+            <RotateCcwIcon className='h-4 w-4' />
             Reset
           </Button>
         </div>
@@ -224,7 +224,7 @@ const ThemeControlPanel = () => {
               aria-label='Toggle light'
               className='hover:text-foreground cursor-pointer rounded-md border px-4 py-2'
             >
-              <Sun className='size-4' />
+              <SunIcon className='size-4' />
               <span>Light</span>
             </ToggleGroupItem>
             <ToggleGroupItem
@@ -232,7 +232,7 @@ const ThemeControlPanel = () => {
               aria-label='Toggle dark'
               className='hover:text-foreground cursor-pointer rounded-md border px-4 py-2'
             >
-              <Moon className='size-4' />
+              <MoonIcon className='size-4' />
               <span>Dark</span>
             </ToggleGroupItem>
           </ToggleGroup>

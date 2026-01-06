@@ -15,7 +15,7 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { Button } from '@c4/reactui/components/ui/Button';
 import { useId, useEffect, useState } from 'react';
 import { Label } from '@c4/reactui/components/ui/label'
-import { DotIcon } from 'lucide-react'
+import { DotIcon } from '@c4/shad-icons'
 
 import {
   Form,
