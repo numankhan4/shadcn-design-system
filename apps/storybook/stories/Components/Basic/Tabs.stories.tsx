@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@c4/reactui/components/ui/tabs";
 import { Badge } from "@c4/reactui/components/ui/badge";

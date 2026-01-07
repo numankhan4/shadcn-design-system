@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ArrowRightIcon, MoreHorizontalIcon } from "@c4/shad-icons";
 
 import {
@@ -6,7 +6,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@c4/reactui/components/ui/popover";
-import { expect, userEvent, within } from "@storybook/test";
+import { expect, userEvent, within } from "storybook/test";
 import { Button} from '@c4/reactui/components/ui/Button';
 import { Label } from '@c4/reactui/components/ui/label';
 import {Input } from '@c4/reactui/components/ui/Input';

@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from "react";
 import { Button } from "@c4/reactui/components/ui/Button";
 import { Label } from "@c4/reactui/components/ui/label";

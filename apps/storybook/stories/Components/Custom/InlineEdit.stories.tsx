@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 import * as React from "react";
 import { InlineEdit } from "@c4/reactui/components/custom/index";
 import { Input } from '@c4/reactui/components/ui/Input';

@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 import * as React from "react";
 import { format } from "date-fns";
 import { Calendar as CalendarIcon, ChevronDown, Clock } from "@c4/shad-icons";

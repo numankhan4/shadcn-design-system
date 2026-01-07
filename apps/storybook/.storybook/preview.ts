@@ -1,5 +1,5 @@
-import type { Preview } from '@storybook/react';
-// import { themes } from '@storybook/theming';
+import type { Preview } from '@storybook/react-vite';
+// import { themes } from 'storybook/theming';
 import '../styles/globals.css';
 import './mdx-styles.css';
 
@@ -99,34 +99,24 @@ const preview: Preview = {
 
   parameters: {
     // Disable default backgrounds (using theme instead)
-    backgrounds: { 
-           default: 'light',
-
-      values: [
-
-        { name: 'light', value: '#FFFFFF' },
-
-        { name: 'gray-50', value: '#F9FAFB' },
-
-        { name: 'gray-100', value: '#F3F4F6' },
-
-        { name: 'gray-200', value: '#E5E7EB' },
-
-        { name: 'dark', value: '#1F2937' },
-
-        { name: 'black', value: '#000000' },
-
-        { name: 'blue-50', value: '#EFF6FF' },
-
-        { name: 'blue-100', value: '#DBEAFE' },
-
-      ],
+    backgrounds: {
       grid: {
         disable: false,
         cellSize: 8,
         cellAmount: 5,
         opacity: 0.3,
       },
+
+      options: {
+        light: { name: 'light', value: '#FFFFFF' },
+        "gray-50": { name: 'gray-50', value: '#F9FAFB' },
+        "gray-100": { name: 'gray-100', value: '#F3F4F6' },
+        "gray-200": { name: 'gray-200', value: '#E5E7EB' },
+        dark: { name: 'dark', value: '#1F2937' },
+        black: { name: 'black', value: '#000000' },
+        "blue-50": { name: 'blue-50', value: '#EFF6FF' },
+        "blue-100": { name: 'blue-100', value: '#DBEAFE' }
+      }
     },
 
     // Story organization
@@ -188,7 +178,7 @@ const preview: Preview = {
 
     // Viewport configuration
     viewport: {
-      viewports: {
+      options: {
         mobile: {
           name: 'Mobile',
           styles: { width: '375px', height: '667px' },
@@ -224,8 +214,7 @@ const preview: Preview = {
           styles: { width: '1920px', height: '1080px' },
           type: 'desktop',
         },
-      },
-      defaultViewport: 'desktop',
+      }
     },
 
     // Measure tool
@@ -240,7 +229,7 @@ const preview: Preview = {
 
     // Accessibility - WCAG 2.1 AA Compliance
     a11y: {
-      element: '#storybook-root',
+      context: '#storybook-root',
       config: {
         rules: [
           // WCAG 2.1 Level A rules
@@ -310,6 +299,17 @@ const preview: Preview = {
       manual: false,
     },
   },
+
+  initialGlobals: {
+    viewport: {
+      value: 'desktop',
+      isRotated: false
+    },
+
+    backgrounds: {
+      value: 'light'
+    }
+  }
 };
 
 export default preview;
