@@ -58,8 +58,6 @@ export default defineConfig({
   
   // Optimize dependency pre-bundling
   optimizeDeps: {
-    // Disable discovery in dev mode for faster startup
-    disabled: false,
     // Force re-optimize when config changes
     force: false,
   },
