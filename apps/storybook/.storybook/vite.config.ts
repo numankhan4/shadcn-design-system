@@ -13,6 +13,9 @@ export default defineConfig({
   // Optimize dependency resolution
   resolve: {
     dedupe: ['react', 'react-dom'],
+    alias: {
+      'storybook/internal/theming': 'storybook/theming',
+    },
   },
 
   // Server optimization
