@@ -1,5 +1,5 @@
 import * as React from "react";
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 import {
   type ColumnDef,
   type Row,
@@ -48,7 +48,7 @@ import {
   DropdownMenuTrigger,
   DropdownMenuContent,
 } from "@c4/reactui/components/ui/dropdown-menu";
-import { PaginationProWithInput } from '../../../components/variants/pagination/pagination-pro';
+import { PaginationProWithInput } from '../../../../components/variants/pagination/pagination-pro';
 import { Button } from "@c4/reactui/components/ui/Button";
 import { Input } from "@c4/reactui/components/ui/Input";
 
@@ -60,8 +60,8 @@ import paymentsData from './data/payments.json';
 const data: Payment[] = paymentsData;
 
 const meta: Meta = {
-  title: "Components/Basic/DataTable/Basic",
-  tags: ["autodocs"],
+  title: "Components/Basic/DataTable",
+  // tags: ["autodocs"],
   parameters: {
     layout: "padded",
     docs: {
@@ -450,7 +450,7 @@ function DataTableDemo({
   );
 }
 
-export const Default: Story = {
+export const BasicFeatures: Story = {
   render: (args) => <DataTableDemo {...args} />,
   args: {
     enableSorting: true,

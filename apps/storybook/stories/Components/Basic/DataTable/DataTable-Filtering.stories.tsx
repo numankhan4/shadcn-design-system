@@ -1,7 +1,7 @@
 'use client'
 
 import * as React from 'react'
-import { Meta, StoryObj } from '@storybook/react'
+import { Meta, StoryObj } from '@storybook/react-vite'
 import {
   ColumnDef,
   Column,
@@ -43,7 +43,7 @@ import paymentData from './data/payments.json'
 import productData from './data/products.json'
 
 const meta: Meta = {
-  title: 'Components/Basic/DataTable/Filtering',
+  title: 'Components/Basic/DataTable',
   parameters: {
     layout: 'padded',
   },
