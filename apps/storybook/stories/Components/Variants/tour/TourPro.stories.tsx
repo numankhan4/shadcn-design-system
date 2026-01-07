@@ -1,10 +1,10 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import * as React from 'react';
 import { TourPro, TourStep, SimpleTour, SimpleTourStep, DefaultIllustration } from '../../../../components/variants/tour/tour-pro';
 import { Button } from '@c4/reactui';
-import Illustrate from "./Illustration";
-import TourSvg from "./Tour";
-import Illustration2 from './Illustration2';
+import illustrationSvg from "./illustration.svg";
+import tourSvg from "./tour.svg";
+import dashboard from './dashboard.svg';
 
 
 const meta: Meta<typeof TourPro> = {
@@ -21,7 +21,7 @@ An advanced, flexible tour component system for creating interactive product tou
 
 ## Features
 
-### 🎯 TourPro (Directive Tour)
+### ðŸŽ¯ TourPro (Directive Tour)
 - **Element-based guidance**: Attach tour steps to specific DOM elements
 - **Spotlight effect**: Highlight target elements with customizable overlay
 - **Smart positioning**: Automatic positioning with collision detection (top, bottom, left, right)
@@ -31,7 +31,7 @@ An advanced, flexible tour component system for creating interactive product tou
 - **Controlled/Uncontrolled modes**: Full control over tour state or let the component manage it
 - **Custom illustrations**: Add visual elements to enhance each step
 
-### 📢 SimpleTour (Non-Directive Tour)
+### ðŸ“¢ SimpleTour (Non-Directive Tour)
 - **Centered modal presentation**: Perfect for announcements and feature releases
 - **Content flexibility**: Support for badges, titles, descriptions, illustrations, and custom content
 - **Multiple layouts**: With/without illustrations, progress bars, or pagination dots
@@ -204,11 +204,11 @@ export const CompleteTour: Story = {
     const tourSteps: TourStep[] = [
       {
         target: '#welcome-section',
-        title: 'Welcome to Our App! 👋',
+        title: 'Welcome to Our App! ðŸ‘‹',
         description: 'This is the main dashboard where you can see all your important information at a glance.',
         position: 'bottom',
         spotlightPadding: 16,
-        illustration: <TourSvg width={"100%"} />
+        illustration: <img src={tourSvg} alt="Tour illustration" style={{width: "100%"}} />
       },
       {
         target: '#navigation-menu',
@@ -216,21 +216,21 @@ export const CompleteTour: Story = {
         description: 'Use this menu to navigate between different sections of the application.',
         position: 'right',
         spotlightPadding: 12,
-        illustration: <TourSvg width={"100%"} />
+        illustration: <img src={tourSvg} alt="Tour illustration" style={{width: "100%"}} />
       },
       {
         target: '#search-bar',
         title: 'Search Functionality',
         description: 'Quickly find what you need using our powerful search feature.',
         position: 'left',
-        illustration: <TourSvg width={"100%"} />
+        illustration: <img src={tourSvg} alt="Tour illustration" style={{width: "100%"}} />
       },
       {
         target: '#user-profile',
         title: 'Your Profile',
         description: 'Access your account settings and preferences here.',
         position: 'left',
-        illustration: <TourSvg width={"100%"} />,
+        illustration: <img src={tourSvg} alt="Tour illustration" style={{width: "100%"}} />,
         actions: {
           skip: true,
           back: true,
@@ -392,14 +392,14 @@ export const BasicTour: Story = {
         title: 'Welcome!',
         description: 'Click this button to perform an action',
         position: 'bottom',
-        illustration: <TourSvg />
+        illustration: <img src={tourSvg} alt="Tour illustration" />
       },
       {
         target: '#demo-input',
         title: 'Input Field',
         description: 'Enter your information here',
         position: 'top',
-        illustration: <TourSvg />
+        illustration: <img src={tourSvg} alt="Tour illustration" />
       },
     ];
 
@@ -494,14 +494,14 @@ export const WithoutSpotlight: Story = {
         title: 'First Step',
         description: 'This tour has no spotlight effect',
         position: 'bottom',
-        illustration: <TourSvg />
+        illustration: <img src={tourSvg} alt="Tour illustration" />
       },
       {
         target: '#element-2',
         title: 'Second Step',
         description: 'Users can interact normally with the page',
         position: 'bottom',
-        illustration: <TourSvg />
+        illustration: <img src={tourSvg} alt="Tour illustration" />
       },
     ];
 
@@ -597,7 +597,7 @@ export const SizeVariants: Story = {
         title: `${size.toUpperCase()} Size Tour`,
         description: `This tour uses the ${size} size variant for its content.`,
         position: 'bottom',
-        illustration: <TourSvg />
+        illustration: <img src={tourSvg} alt="Tour illustration" />
       },
     ];
 
@@ -728,21 +728,21 @@ export const ControlledTour: Story = {
         title: 'Controlled Step 1',
         description: 'This tour is fully controlled by external state',
         position: 'bottom',
-        illustration: <TourSvg />
+        illustration: <img src={tourSvg} alt="Tour illustration" />
       },
       {
         target: '#ctrl-2',
         title: 'Controlled Step 2',
         description: 'You can control the current step programmatically',
         position: 'bottom',
-        illustration: <TourSvg />
+        illustration: <img src={tourSvg} alt="Tour illustration" />
       },
       {
         target: '#ctrl-3',
         title: 'Controlled Step 3',
         description: 'Great for complex tour logic',
         position: 'bottom',
-        illustration: <TourSvg />
+        illustration: <img src={tourSvg} alt="Tour illustration" />
       },
     ];
 
@@ -990,7 +990,7 @@ export const SimpleTourAnnouncement: Story = {
  */
 const Illustration = () => (
   <div className='p-3'>
-    <Illustration2 className='object-contain w-full h-fit' />
+    <img src={dashboard} alt="Illustration" className="object-contain w-full h-fit" />
   </div>
 )
 export const SimpleTourSearchTemplate: Story = {
@@ -1429,7 +1429,7 @@ export const SimpleTourAnnouncementWithActions: Story = {
  * - Visual progress gives sense of completion
  * 
  * **Visual Design:**
- * - Illustrations: 334px × 490px (portrait)
+ * - Illustrations: 334px Ã— 490px (portrait)
  * - Zero gap for seamless layout
  * - Progress bar provides horizontal line
  * - Clean, modern appearance
@@ -1465,7 +1465,7 @@ export const SimpleTourAnnouncementWithActions: Story = {
  */
 const IllustrationTwo = () => (
   <div >
-    <Illustrate className="object-contain w-full h-fit " />
+    <img src={illustrationSvg} alt="Illustration" className="object-contain w-full h-fit" />
   </div>
 )
 export const SimpleTourWithProgressBar: Story = {
@@ -1529,3 +1529,4 @@ export const SimpleTourWithProgressBar: Story = {
     );
   },
 };
+

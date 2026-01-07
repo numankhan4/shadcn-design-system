@@ -3,7 +3,7 @@
  * @description Self-contained confetti button component stories
  */
 
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import * as React from 'react';
 import { ConfettiPro, FallingFromTopButton } from '../../../../components/variants/confetti/confetti-pro';
 import { Button } from '@c4/reactui/components/ui/Button';

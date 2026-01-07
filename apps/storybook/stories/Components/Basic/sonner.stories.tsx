@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Button } from "@c4/reactui/components/ui/Button";
 import { toast, Toaster } from "sonner";
 import { ContrastIcon } from "@c4/shad-icons";

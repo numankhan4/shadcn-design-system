@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { PaginationPro,PaginationProWithInput,  PaginationProPageSize, PaginationProInfo } from './../../../../components/variants/pagination/pagination-pro';
 import { useState } from 'react';
 
