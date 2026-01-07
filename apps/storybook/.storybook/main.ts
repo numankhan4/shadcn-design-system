@@ -1,3 +1,5 @@
+import { fileURLToPath } from "node:url";
+import { dirname } from "node:path";
 import type { StorybookConfig } from '@storybook/react-vite';
 import tailwindcss from '@tailwindcss/vite';
 
@@ -36,7 +38,7 @@ const config: StorybookConfig = {
   ].filter(Boolean),
 
   framework: {
-    name: '@storybook/react-vite',
+    name: getAbsolutePath("@storybook/react-vite"),
     options: {
       builder: {
         viteConfigPath: './.storybook/vite.config.ts',
@@ -45,10 +47,6 @@ const config: StorybookConfig = {
   },
 
   staticDirs: ['./static'],
-
-  docs: {
-    autodocs: 'tag',
-  },
 
   // TypeScript configuration
   typescript: {
@@ -158,7 +156,11 @@ const config: StorybookConfig = {
     };
 
     return config;
-  },
+  }
 };
 
 export default config;
+
+function getAbsolutePath(value: string): any {
+  return dirname(fileURLToPath(import.meta.resolve(`${value}/package.json`)));
+}
