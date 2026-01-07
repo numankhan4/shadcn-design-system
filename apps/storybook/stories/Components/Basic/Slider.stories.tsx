@@ -1,5 +1,5 @@
 import * as React from 'react';
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Slider, Card, CardContent, CardDescription, CardHeader, CardTitle, Label, Button, Badge } from "@c4/reactui";
 
 interface SliderPlaygroundProps {

@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 import * as React from "react";
 import { MoonIcon, SunIcon, DatabaseIcon, } from "@c4/shad-icons";
 

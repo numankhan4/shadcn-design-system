@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { BoldIcon, ItalicIcon, UnderlineIcon, Star, Heart, Bookmark } from "@c4/shad-icons";
 
 import { ToggleGroup, ToggleGroupItem } from '@c4/reactui/components/ui/toggle-group';

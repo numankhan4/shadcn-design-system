@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { CopyButtonPro, useCopyToClipboard } from '../../../../components/variants/copy-button/copy-button-pro';
 import { useState } from 'react';
 import { Button } from '@c4/reactui';

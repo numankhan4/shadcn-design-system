@@ -26,7 +26,7 @@
  * - buttonVariant: button style variants
  */
 
-import type {Meta, StoryObj} from '@storybook/react';
+import type {Meta, StoryObj} from '@storybook/react-vite';
 import React, {useState, useRef, useEffect} from 'react';
 import {Calendar} from '@c4/reactui/components/ui/calendar';
 

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { PasswordPro, PasswordProInput, PasswordProStrength, PasswordProRequirements } from './../../../../components/variants/input/password-pro';
 import { Field, FieldLabel, FieldDescription, FieldError } from '@c4/reactui/components/ui/field';
 import { Button } from '@c4/reactui/components/ui/Button';

@@ -1,5 +1,5 @@
 import * as React from "react";
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { MailIcon, MoreHorizontalIcon, PlusIcon, PlusCircleIcon, SearchIcon, UserPlusIcon } from "@c4/shad-icons";
 
 import {
