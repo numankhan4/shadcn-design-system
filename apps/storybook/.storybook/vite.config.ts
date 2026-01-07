@@ -1,6 +1,5 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
-import { visualizer } from 'rollup-plugin-visualizer';
 
 /**
  * Vite configuration for Storybook performance optimization
@@ -9,15 +8,7 @@ import { visualizer } from 'rollup-plugin-visualizer';
 export default defineConfig({
   plugins: [
     react(),
-    // Bundle analyzer - generates stats.html after build
-    process.env.ANALYZE && visualizer({
-      open: false, // Don't auto-open to avoid EPERM errors
-      filename: './bundle-analysis/stats.html',
-      gzipSize: true,
-      brotliSize: true,
-      template: 'treemap', // Interactive treemap view
-    }),
-  ].filter(Boolean),
+  ],
   
   // Optimize dependency resolution
   resolve: {
