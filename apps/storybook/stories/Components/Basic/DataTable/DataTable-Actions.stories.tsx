@@ -55,7 +55,7 @@ import Papa from 'papaparse'
 import * as XLSX from 'xlsx'
 
 const meta: Meta = {
-  title: 'Components/Basic/DataTable/Actions',
+  title: 'Components/Basic/DataTable',
   parameters: {
     layout: 'padded',
   },
