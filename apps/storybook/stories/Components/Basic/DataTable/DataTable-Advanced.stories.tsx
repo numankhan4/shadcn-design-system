@@ -1,7 +1,7 @@
 'use client'
 
 import * as React from 'react'
-import { Meta, StoryObj } from '@storybook/react'
+import { Meta, StoryObj } from '@storybook/react-vite'
 import {
   ColumnDef,
   ExpandedState,
@@ -26,7 +26,7 @@ import { Badge } from '@c4/reactui/components/ui/badge'
 import { cn } from './datatable-shared'
 
 const meta: Meta = {
-  title: 'Components/Basic/DataTable/Advanced',
+  title: 'Components/Basic/DataTable',
   parameters: {
     layout: 'padded',
   },
