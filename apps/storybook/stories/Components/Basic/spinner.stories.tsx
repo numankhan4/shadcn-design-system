@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 import { ArrowUpIcon } from "@c4/shad-icons";
 import { cn } from '@c4/reactui/lib/utils';
 

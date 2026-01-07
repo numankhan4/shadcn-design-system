@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import themeVariables from '@c4/design-tokens/theme-variables.json';
 import primitives from '@c4/design-tokens/primitives.json';
 import { Button } from '@c4/reactui/components/ui/Button';

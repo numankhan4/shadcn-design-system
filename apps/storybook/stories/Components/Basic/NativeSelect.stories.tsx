@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { NativeSelect, NativeSelectOption, NativeSelectOptGroup } from '@c4/reactui/components/ui/native-select';
 
 /**

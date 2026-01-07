@@ -1,4 +1,4 @@
-import type {Meta, StoryObj} from '@storybook/react';
+import type {Meta, StoryObj} from '@storybook/react-vite';
 import * as React from 'react';
 import { CheckIcon, ChevronsUpDownIcon, MoreHorizontalIcon } from "@c4/shad-icons";
 import {Button} from '@c4/reactui/components/ui/Button';

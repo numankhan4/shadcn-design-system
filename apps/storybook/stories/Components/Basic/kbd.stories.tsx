@@ -4,7 +4,7 @@
  */
 
 import * as React from "react";
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Kbd, KbdGroup } from '@c4/reactui/components/ui/kbd';
 import { Button } from '@c4/reactui/components/ui/Button';
 import {

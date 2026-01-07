@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { BadgeCheckIcon, ChevronDownIcon, ChevronRightIcon, PlusIcon, ShieldAlertIcon } from "@c4/shad-icons";
 import * as React from "react";
 

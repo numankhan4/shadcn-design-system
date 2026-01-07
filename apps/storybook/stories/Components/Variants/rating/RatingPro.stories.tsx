@@ -1,5 +1,5 @@
 import React, { useEffect } from "react";
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 import { RatingPro, RatingItemPro } from "../../../../components/variants/rating/rating-pro";
 import { Star, Annoyed, Frown, Heart, Laugh, Meh, Smile, Flame, Shell } from "@c4/shad-icons";
 import { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider } from '@c4/reactui/components/ui/tooltip';

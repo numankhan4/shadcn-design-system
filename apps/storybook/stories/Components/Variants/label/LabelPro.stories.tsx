@@ -20,7 +20,7 @@
  * - error: string
  */
 
-import type {Meta, StoryObj} from '@storybook/react';
+import type {Meta, StoryObj} from '@storybook/react-vite';
 import {LabelPro} from '../../../../components/variants/label/label-pro';
 import {Input} from '@c4/reactui/components/ui/Input';
 
