@@ -1,7 +1,7 @@
 'use client'
 
 import * as React from 'react'
-import { Meta, StoryObj } from '@storybook/react'
+import { Meta, StoryObj } from '@storybook/react-vite'
 import {
   ColumnDef,
   ExpandedState,
@@ -23,7 +23,7 @@ import { Button } from '@c4/reactui/components/ui/Button'
 import { Avatar, AvatarFallback, AvatarImage } from '@c4/reactui/components/ui/avatar'
 
 const meta: Meta = {
-  title: 'Components/Basic/DataTable/Nested',
+  title: 'Components/Basic/DataTable',
   parameters: {
     layout: 'padded',
   },
