@@ -1,6 +1,6 @@
 // upload.stories.tsx
 
-import type {Meta, StoryObj} from '@storybook/react';
+import type {Meta, StoryObj} from '@storybook/react-vite';
 import {
     AlertCircleIcon,
     CheckCircle2Icon,

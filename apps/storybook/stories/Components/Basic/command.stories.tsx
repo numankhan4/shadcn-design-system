@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 
 import {
@@ -20,7 +20,7 @@ import {
   SettingsIcon,
   XIcon,
 } from "@c4/shad-icons";
-import { expect, userEvent, within } from "@storybook/test";
+import { expect, userEvent, within } from "storybook/test";
 
 /**
  * Fast, composable, unstyled command menu for React.

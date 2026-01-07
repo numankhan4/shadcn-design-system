@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 import * as React from "react";
 import { Minus, Plus } from "lucide-react";
 import { Bar, BarChart, ResponsiveContainer } from "recharts";
@@ -26,7 +26,7 @@ import { Input } from '@c4/reactui/components/ui/Input';
 import { Label } from '@c4/reactui/components/ui/label';
 import { useMediaQuery } from '@c4/reactui/hooks/use-media-query';
 import { cn } from '@c4/reactui/lib/utils';
-import { expect, fn, userEvent, within } from "@storybook/test";
+import { expect, fn, userEvent, within } from "storybook/test";
 
 const goalData = [
   { goal: 400 },

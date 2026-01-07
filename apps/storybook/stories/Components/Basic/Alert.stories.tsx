@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Alert, AlertTitle, AlertDescription } from '@c4/reactui/components/ui/alert';
 import { AlertCircleIcon, CheckCircle2Icon, PopcornIcon } from "@c4/shad-icons"
 

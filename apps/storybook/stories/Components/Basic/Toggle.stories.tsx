@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { BoldIcon, ItalicIcon } from "@c4/shad-icons";
 
 import { Toggle } from '@c4/reactui/components/ui/toggle';

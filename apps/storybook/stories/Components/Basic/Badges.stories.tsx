@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Badge } from '@c4/reactui/components/ui/badge';
 import { Button } from '@c4/reactui/components/ui/Button';
 import { BadgeCheckIcon, CircleAlertIcon, InfoIcon, ArrowRightIcon } from "@c4/shad-icons"

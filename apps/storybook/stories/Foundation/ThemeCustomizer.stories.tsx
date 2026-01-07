@@ -1,5 +1,5 @@
 import * as React from "react";
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import ThemeCustomizer from '@c4/internal/customizer';
 import { SettingsProvider } from '@c4/internal';
 import { Input } from '@c4/reactui/components/ui/Input';

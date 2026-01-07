@@ -1,5 +1,5 @@
 import * as React from 'react';
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ScrollArea, ScrollBar } from "@c4/reactui/components/ui/scroll-area";
 import { Separator } from "@c4/reactui/components/ui/separator";
 

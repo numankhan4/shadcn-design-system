@@ -1,5 +1,5 @@
-import { expect, userEvent, waitFor, within } from "@storybook/test";
-import type { Meta, StoryObj } from '@storybook/react';
+import { expect, userEvent, waitFor, within } from "storybook/test";
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { CalendarIcon } from "@c4/shad-icons"; 
 import { Button } from '@c4/reactui/components/ui/Button'; 
 import { Avatar, AvatarFallback, AvatarImage } from '@c4/reactui/components/ui/avatar'; 
