@@ -1,5 +1,5 @@
 import * as React from 'react';
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ComboboxPro, type ComboboxProOption, type ComboboxProGroup } from '../../../../components/variants/combobox/combobox-pro';
 import { User, Mail, Phone, MapPin, Building2, Code, Database, Cloud } from '@c4/shad-icons';
 

@@ -29,30 +29,10 @@ const config: StorybookConfig = {
   addons: [
     '@storybook/addon-links',
     '@storybook/addon-a11y',
+    '@storybook/addon-docs',
 
     // Disable coverage for production Storybook builds (prevents OOM)
     !isProdBuild && '@storybook/addon-coverage',
-
-    // Disable storysource in dev mode (heavy performance impact)
-    isProdBuild && '@storybook/addon-storysource',
-    {
-      name: '@storybook/addon-essentials',
-      options: {
-        mdxPluginOptions: {
-          mdxCompileOptions: {
-            providerImportSource: '@mdx-js/react',
-          },
-        },
-        actions: true,
-        backgrounds: true,
-        controls: true,
-        docs: true,
-        viewport: true,
-        toolbars: true,
-        measure: true,
-        outline: true,
-      },
-    },
   ].filter(Boolean),
 
   framework: {

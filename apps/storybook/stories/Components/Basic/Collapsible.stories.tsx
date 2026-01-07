@@ -8,8 +8,8 @@ import {
 } from "@c4/reactui/components/ui/collapsible";
 import { Checkbox } from "@c4/reactui/components/ui/checkbox";
 
-import { expect, userEvent } from "@storybook/test";
-import type { Meta, StoryObj } from "@storybook/react";
+import { expect, userEvent } from "storybook/test";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 
 /**
  * An interactive component which expands/collapses a panel.

@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import componentStats from './component-stats.json';
 
 const meta = {
@@ -87,11 +87,9 @@ const formatComponentName = (name: string) => {
 
 export const Overview: Story = {
   parameters: {
-    layout: 'fullscreen',
-    viewport: {
-      defaultViewport: 'responsive',
-    },
+    layout: 'fullscreen'
   },
+
   render: () => {
     const stats = componentStats as ComponentStats;
     
@@ -369,4 +367,11 @@ import { useTheme, useMobile, useFileUpload } from '@c4/reactui';`}</pre>
       </div>
     );
   },
+
+  globals: {
+    viewport: {
+      value: 'responsive',
+      isRotated: false
+    }
+  }
 };

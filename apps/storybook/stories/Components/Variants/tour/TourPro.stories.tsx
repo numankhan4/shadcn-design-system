@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import * as React from 'react';
 import { TourPro, TourStep, SimpleTour, SimpleTourStep, DefaultIllustration } from '../../../../components/variants/tour/tour-pro';
 import { Button } from '@c4/reactui';

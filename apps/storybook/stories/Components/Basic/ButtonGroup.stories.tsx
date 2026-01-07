@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { AlertTriangleIcon, ArrowLeftIcon, ArrowRightIcon, AudioLinesIcon, BotIcon, BoxIcon, CheckIcon, ChevronDownIcon, CopyIcon, CropIcon, DownloadIcon, Edit2Icon, EllipsisIcon, ExternalLinkIcon, FilesIcon, HeartIcon, LassoIcon, MoreHorizontalIcon, MousePointerClickIcon, NotebookTextIcon, PlusIcon, SearchIcon, SettingsIcon, ShareIcon, SquareIcon, TrashIcon, UserRoundXIcon, VolumeOffIcon, ZoomInIcon, ZoomOutIcon } from "@c4/shad-icons";
 import * as React from "react";
 
