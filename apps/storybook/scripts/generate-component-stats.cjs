@@ -10,8 +10,8 @@ const path = require('path');
 const VERBOSE = process.env.VERBOSE === 'true';
 const BUILD_MODE = !VERBOSE;
 
-// Updated paths - read from reactui package and local variants
-const reactuiSrcDir = path.join(__dirname, '../../../packages/reactui/src');
+// Updated paths - read from node_modules for standalone deployment
+const reactuiSrcDir = path.join(__dirname, '../node_modules/@c4/reactui/src');
 const localComponentsDir = path.join(__dirname, '../components');
 
 /**

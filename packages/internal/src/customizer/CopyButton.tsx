@@ -4,8 +4,7 @@
 import { CheckIcon, CopyIcon } from '@c4/shad-icons'
 
 // Component Imports
-import { Button, Tooltip, TooltipContent, TooltipTrigger } from '@c4/reactui'
-import { cn } from '@c4/reactui/lib/utils'
+import { Button, Tooltip, TooltipContent, TooltipTrigger, cn } from '@c4/reactui'
 
 // Hook Imports
 import { useCopy } from '../hooks'

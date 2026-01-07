@@ -1,7 +1,6 @@
 {
   "name": "@c4/internal",
-  "version": "1.0.0",
-  "private": true,
+  "version": "1.0.0-beta.14",
   "description": "Internal development tools for C4 Design System - NOT FOR PUBLIC USE",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -69,5 +68,9 @@
     "react-use": "^17.4.0",
     "tailwindcss": "^4.0.0",
     "typescript": "^5.4.0"
+  },
+  "publishConfig": {
+    "registry": "https://artifacts-local.i2cinc.com/repository/dd-npm-private/",
+    "access": "restricted"
   }
 }

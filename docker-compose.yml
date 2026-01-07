@@ -27,12 +27,10 @@ services:
     environment:
       - PORT=5502
     restart: unless-stopped
-    depends_on:
-      - design-tokens
 
-  reactui:
-    container_name: c4-reactui
-    image: eng-web-docker.i2cinc.com/reactui:__IMAGE_TAG__
+  storybook:
+    container_name: c4-storybook
+    image: eng-web-docker.i2cinc.com/storybook:__IMAGE_TAG__
     networks:
       - design-net
     ports:
@@ -40,8 +38,6 @@ services:
     environment:
       - PORT=6006
     restart: unless-stopped
-    depends_on:
-      - shad-icons
 
   app-demo:
     container_name: c4-app-demo
@@ -53,5 +49,3 @@ services:
     environment:
       - PORT=3500
     restart: unless-stopped
-    depends_on:
-      - reactui
