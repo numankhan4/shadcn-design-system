@@ -12,8 +12,8 @@
 const fs = require('fs');
 const path = require('path');
 
-// Paths - updated for apps/storybook location
-const TOKENS_SOURCE = path.resolve(__dirname, '../../../packages/design-tokens/dist/tokens.theme.css');
+// Paths - resolve from node_modules for standalone deployment
+const TOKENS_SOURCE = path.resolve(__dirname, '../node_modules/@c4/design-tokens/dist/tokens.theme.css');
 const MANAGER_TOKENS_DEST = path.resolve(__dirname, '../.storybook/static/manager-tokens.css');
 const BACKUP_DEST = path.resolve(__dirname, '../.storybook/manager-tokens.css');
 
