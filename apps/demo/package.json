@@ -15,10 +15,10 @@
     "lint": "next lint"
   },
   "dependencies": {
-    "@c4/design-tokens": "workspace:*",
-    "@c4/internal": "workspace:*",
-    "@c4/reactui": "workspace:*",
-    "@c4/shad-icons": "workspace:*",
+    "@c4/design-tokens": "^1.1.0",
+    "@c4/internal": "^1.0.0-beta.14",
+    "@c4/reactui": "^1.1.0",
+    "@c4/shad-icons": "^1.2.0",
     "@tanstack/react-table": "^8.21.3",
     "canvas-confetti": "^1.9.4",
     "cheerio": "^1.1.2",
