@@ -25,5 +25,15 @@
     "types": ["react", "react-dom", "node"]
   },
   "include": ["src/**/*", "src/types/react.d.ts"],
-  "exclude": ["node_modules", "dist", "src/stories/**", "src/**/*.stories.*", "src/**/*.mdx"]
+  "exclude": [
+    "node_modules",
+    "dist",
+    "src/stories/**",
+    "src/**/*.stories.*",
+    "src/**/*.mdx",
+    "src/**/*.test.ts",
+    "src/**/*.test.tsx",
+    "src/**/*.spec.ts",
+    "src/**/*.spec.tsx"
+  ]
 }

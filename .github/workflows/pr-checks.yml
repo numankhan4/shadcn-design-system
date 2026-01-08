@@ -255,9 +255,109 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
       - name: Run component tests
-        run: pnpm --filter @c4/reactui run test
+        run: pnpm test:ci
         env:
           CI: true
+      - name: Upload coverage reports
+        uses: codecov/codecov-action@v3
+        if: always()
+        with:
+          files: ./packages/reactui/coverage/lcov.info,./apps/storybook/coverage/lcov.info
+          flags: unittests
+          name: codecov-umbrella
+      - name: Upload coverage artifacts
+        uses: actions/upload-artifact@v3
+        if: always()
+        with:
+          name: coverage-reports
+          path: |
+            packages/reactui/coverage/
+            apps/storybook/coverage/
+          retention-days: 7
+
+  test-visual:
+    name: 👁️ Visual Regression Tests
+    runs-on: ubuntu-latest
+    needs: [build-storybook, changes]
+    if: needs.changes.outputs.reactui == 'true'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v2
+        with:
+          version: 8
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'pnpm'
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium
+      - name: Restore dependencies cache
+        uses: actions/cache@v3
+        with:
+          path: |
+            node_modules
+            packages/*/node_modules
+            apps/*/node_modules
+          key: ${{ runner.os }}-pnpm-${{ hashFiles('pnpm-lock.yaml') }}
+      - name: Restore build cache
+        uses: actions/cache@v3
+        with:
+          path: |
+            packages/reactui/dist
+            packages/design-tokens/dist
+          key: ${{ runner.os }}-build-${{ github.sha }}
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Run visual tests
+        run: pnpm --filter storybook test:visual:ci
+        env:
+          CI: true
+      - name: Upload visual diff artifacts
+        uses: actions/upload-artifact@v3
+        if: failure()
+        with:
+          name: visual-test-diffs
+          path: apps/storybook/__snapshots__/__diff_output__/
+          retention-days: 7
+
+  test-accessibility:
+    name: ♿ Accessibility Tests
+    runs-on: ubuntu-latest
+    needs: [build-storybook, changes]
+    if: needs.changes.outputs.reactui == 'true'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v2
+        with:
+          version: 8
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'pnpm'
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium
+      - name: Restore dependencies cache
+        uses: actions/cache@v3
+        with:
+          path: |
+            node_modules
+            packages/*/node_modules
+            apps/*/node_modules
+          key: ${{ runner.os }}-pnpm-${{ hashFiles('pnpm-lock.yaml') }}
+      - name: Restore build cache
+        uses: actions/cache@v3
+        with:
+          path: |
+            packages/reactui/dist
+            packages/design-tokens/dist
+          key: ${{ runner.os }}-build-${{ github.sha }}
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Run accessibility tests
+        run: pnpm --filter storybook test:visual --grep="a11y"
+        env:
+          CI: true
+        continue-on-error: true
 
   size-check:
     name: 📊 Bundle Size Check
@@ -318,7 +418,7 @@ jobs:
   pr-summary:
     name: 📋 PR Summary
     runs-on: ubuntu-latest
-    needs: [lint, typecheck, build-storybook, build-demo, test-components]
+    needs: [lint, typecheck, build-storybook, build-demo, test-components, test-visual, test-accessibility]
     if: always()
     steps:
       - name: Generate PR Summary
@@ -331,9 +431,12 @@ jobs:
           echo "| 🔧 TypeScript | ${{ needs.typecheck.result == 'success' && '✅ Passed' || needs.typecheck.result == 'skipped' && '⏭️ Skipped' || '❌ Failed' }} |" >> $GITHUB_STEP_SUMMARY
           echo "| 📚 Storybook Build | ${{ needs.build-storybook.result == 'success' && '✅ Passed' || needs.build-storybook.result == 'skipped' && '⏭️ Skipped' || '❌ Failed' }} |" >> $GITHUB_STEP_SUMMARY
           echo "| 🖥️ Demo Build | ${{ needs.build-demo.result == 'success' && '✅ Passed' || needs.build-demo.result == 'skipped' && '⏭️ Skipped' || '❌ Failed' }} |" >> $GITHUB_STEP_SUMMARY
-          echo "| 🧪 Tests | ${{ needs.test-components.result == 'success' && '✅ Passed' || needs.test-components.result == 'skipped' && '⏭️ Skipped' || '❌ Failed' }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| 🧪 Unit Tests | ${{ needs.test-components.result == 'success' && '✅ Passed' || needs.test-components.result == 'skipped' && '⏭️ Skipped' || '❌ Failed' }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| 👁️ Visual Tests | ${{ needs.test-visual.result == 'success' && '✅ Passed' || needs.test-visual.result == 'skipped' && '⏭️ Skipped' || '❌ Failed' }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| ♿ Accessibility | ${{ needs.test-accessibility.result == 'success' && '✅ Passed' || needs.test-accessibility.result == 'skipped' && '⏭️ Skipped' || '⚠️ Warnings' }} |" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
           echo "### 🎯 Next Steps" >> $GITHUB_STEP_SUMMARY
           echo "- Review the changes in Storybook preview" >> $GITHUB_STEP_SUMMARY
           echo "- Test components in the demo app" >> $GITHUB_STEP_SUMMARY
           echo "- Verify accessibility and responsive behavior" >> $GITHUB_STEP_SUMMARY
+          echo "- Check coverage reports for untested code" >> $GITHUB_STEP_SUMMARY
