@@ -158,6 +158,7 @@ const preview: Preview = {
     // Docs configuration
     docs: {
       // theme: themes.light,
+      codePanel: true, // Enable Code panel in bottom addons panel
       toc: {
         contentsSelector: '.sbdocs-content',
         headingSelector: 'h1, h2, h3',
