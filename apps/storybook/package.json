@@ -25,10 +25,10 @@
     "perf:docker": "node scripts/docker-performance.cjs"
   },
   "dependencies": {
-    "@c4/design-tokens": "workspace:*",
-    "@c4/internal": "workspace:*",
-    "@c4/reactui": "workspace:*",
-    "@c4/shad-icons": "workspace:*"
+    "@c4/design-tokens": "^1.1.0",
+    "@c4/internal": "^1.0.0-beta.14",
+    "@c4/reactui": "^1.1.0",
+    "@c4/shad-icons": "^1.2.0"
   },
   "devDependencies": {
     "@storybook/addon-a11y": "10.1.11",
