@@ -35,6 +35,9 @@ const config: StorybookConfig = {
 
     // Disable coverage for production Storybook builds (prevents OOM)
     !isProdBuild && '@storybook/addon-coverage',
+    
+    // Vitest addon for component testing (optional - requires stories with test functions)
+    // !isProdBuild && '@storybook/addon-vitest',
   ].filter(Boolean),
 
   framework: {

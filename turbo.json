@@ -26,6 +26,15 @@
     "lint": {
       "dependsOn": ["^build"]
     },
+    "test": {
+      "outputs": ["coverage/**"]
+    },
+    "test:run": {
+      "outputs": ["coverage/**"]
+    },
+    "test:coverage": {
+      "outputs": ["coverage/**"]
+    },
     "clean": {
       "cache": false
     },
