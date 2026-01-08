@@ -1,6 +1,6 @@
 {
   "name": "@c4/storybook",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "module",
   "private": true,
   "description": "Component documentation and visual testing for C4 design system",
@@ -26,10 +26,10 @@
     "perf:docker": "node scripts/docker-performance.cjs"
   },
   "dependencies": {
-    "@c4/design-tokens": "^1.1.0",
-    "@c4/internal": "^1.0.0-beta.14",
-    "@c4/reactui": "^1.1.0",
-    "@c4/shad-icons": "^1.2.0"
+    "@c4/design-tokens": "^1.2.0",
+    "@c4/internal": "^1.0.0",
+    "@c4/reactui": "^1.2.0",
+    "@c4/shad-icons": "^2.0.0"
   },
   "devDependencies": {
     "@hookform/resolvers": "^5.2.1",
