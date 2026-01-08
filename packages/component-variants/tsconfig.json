@@ -25,6 +25,14 @@
   ],
   "exclude": [
     "node_modules",
-    "dist"
+    "dist",
+    "src/**/*.test.ts",
+    "src/**/*.test.tsx",
+    "src/**/*.spec.ts",
+    "src/**/*.spec.tsx",
+    "components/**/*.test.ts",
+    "components/**/*.test.tsx",
+    "components/**/*.spec.ts",
+    "components/**/*.spec.tsx"
   ]
 }
