@@ -75,6 +75,7 @@ export const MobileStepper = React.forwardRef<HTMLDivElement, MobileStepperProps
               <Progress 
                 value={((activeStep + 1) / steps) * 100} 
                 className="h-1"
+                aria-label={`Step ${activeStep + 1} of ${steps}`}
               />
             </div>
           )

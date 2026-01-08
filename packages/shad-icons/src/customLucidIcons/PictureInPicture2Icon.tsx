@@ -1,0 +1,29 @@
+import React, { forwardRef } from 'react';
+import { LucideProps } from 'lucide-react';
+
+export const PictureInPicture2Icon = forwardRef<SVGSVGElement, LucideProps>(({
+  size = 24,
+  color = 'currentColor',
+  strokeWidth = 1.5,
+  absoluteStrokeWidth = false,
+  ...rest
+}, ref) => {
+  return (
+    <svg
+      ref={ref}
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke={color}
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      {...rest}
+    >
+      <path d="M21 9V6C21 5.46957 20.7893 4.96086 20.4142 4.58579C20.0391 4.21071 19.5304 4 19 4H4C3.46957 4 2.96086 4.21071 2.58579 4.58579C2.21071 4.96086 2 5.46957 2 6V16C2 17.1 2.9 18 4 18H8M14 13H20C21.1046 13 22 13.8954 22 15V18C22 19.1046 21.1046 20 20 20H14C12.8954 20 12 19.1046 12 18V15C12 13.8954 12.8954 13 14 13Z"  stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" vectorEffect={absoluteStrokeWidth ? 'non-scaling-stroke' : undefined} />
+    </svg>
+  );
+});
+
+PictureInPicture2Icon.displayName = "PictureInPicture2Icon";

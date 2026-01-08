@@ -1,0 +1,7 @@
+[
+  { "employeeId": 1, "firstName": "John", "lastName": "Doe", "jobTitle": "Software Engineer", "department": "Engineering", "dob": "1990-01-01", "hireDate": "2020-01-15", "salary": 80000 },
+  { "employeeId": 2, "firstName": "Jane", "lastName": "Smith", "jobTitle": "Product Manager", "department": "Product", "dob": "1985-05-20", "hireDate": "2019-03-10", "salary": 95000 },
+  { "employeeId": 3, "firstName": "Bob", "lastName": "Johnson", "jobTitle": "Senior Developer", "department": "Engineering", "dob": "1988-09-15", "hireDate": "2018-07-22", "salary": 90000 },
+  { "employeeId": 4, "firstName": "Alice", "lastName": "Williams", "jobTitle": "Designer", "department": "Design", "dob": "1992-03-30", "hireDate": "2021-02-01", "salary": 70000 },
+  { "employeeId": 5, "firstName": "Charlie", "lastName": "Brown", "jobTitle": "QA Engineer", "department": "Quality Assurance", "dob": "1995-11-12", "hireDate": "2022-05-18", "salary": 65000 }
+]

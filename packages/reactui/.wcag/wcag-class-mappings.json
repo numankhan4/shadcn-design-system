@@ -1,7 +1,63 @@
 {
   "_comment": "WCAG Class Override Mappings - Flexible Mode",
   "_description": "Structure: component > variant > variantKey > override config",
-  "_lastUpdated": "2025-12-06",
+  "_lastUpdated": "2026-01-01",
+  "_methods": {
+    "FULL_REPLACEMENT": "Replace entire CSS class string in CVA variants",
+    "PARTIAL_REPLACEMENT": "Replace specific CSS classes within CVA variants",
+    "DIRECT_CLASS_REPLACEMENT": "Replace classes using data-slot targeting",
+    "ACCESSIBILITY_ENHANCEMENT": "Apply code-level accessibility improvements (dynamic & reusable)"
+  },
+  "_enhancement_types": {
+    "INSERT_CODE": {
+      "description": "Insert code after a matching pattern",
+      "required": ["insertAfter", "code"],
+      "optional": ["checkExists", "description"]
+    },
+    "ADD_ATTRIBUTE": {
+      "description": "Add an attribute to an element before another attribute",
+      "required": ["addAttribute.element", "addAttribute.attribute", "addAttribute.value", "addAttribute.beforeAttribute"],
+      "optional": ["description"]
+    },
+    "REPLACE_PATTERN": {
+      "description": "Find and replace using regex pattern",
+      "required": ["pattern", "replacement"],
+      "optional": ["description"]
+    }
+  },
+  "slider": {
+    "base": {
+      "Slider": {
+        "_method": "ACCESSIBILITY_ENHANCEMENT",
+        "_description": "Slider component - enhanced aria-label support for screen readers",
+        "_changes": [
+          "Added dynamic aria-label extraction from props",
+          "Applied contextual aria-labels to thumbs (minimum/maximum for range sliders)",
+          "Improved screen reader experience for both single and range sliders"
+        ],
+        "_reason": "WCAG 2.1 Success Criterion 4.1.2 (Name, Role, Value) - Level A compliance",
+        "_enhancements": [
+          {
+            "type": "INSERT_CODE",
+            "description": "Add aria-label extraction from props",
+            "checkExists": "const ariaLabel = (props as any)['aria-label']",
+            "insertAfter": "(\\s+const _values = React\\.useMemo\\([^)]+\\).*?\\n\\s+\\))",
+            "code": "\n\n  // Get aria-label from props for generating thumb labels\n  const ariaLabel = (props as any)['aria-label'] || 'Slider';"
+          },
+          {
+            "type": "ADD_ATTRIBUTE",
+            "description": "Add dynamic aria-label to slider thumbs",
+            "addAttribute": {
+              "element": "SliderPrimitive.Thumb",
+              "attribute": "aria-label",
+              "value": "{_values.length > 1 ? `${ariaLabel} ${index === 0 ? 'minimum' : 'maximum'}` : ariaLabel}",
+              "beforeAttribute": "className"
+            }
+          }
+        ]
+      }
+    }
+  },
   "button": {
     "variant": {
       "outline": {

@@ -1,0 +1,863 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Design Tokens/Themes Usage" />
+
+<div className="sb-unstyled space-y-8 max-w-4xl mx-auto p-6">
+
+{/* Hero Section */}
+<div className="text-center space-y-4 pb-8 border-b border-border">
+  <h1 className="text-4xl font-bold text-foreground">🎨 Enhanced Theme System</h1>
+  <p className="text-lg text-muted-foreground">
+    Comprehensive theme management with system theme detection and multiple theme options.
+  </p>
+</div>
+
+{/* Features Grid */}
+<div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+  <div className="p-3 bg-card border border-border rounded-lg text-center">
+    <span className="text-success text-lg">✓</span>
+    <p className="text-sm font-medium text-foreground mt-1">System Detection</p>
+    <p className="text-xs text-muted-foreground">Auto-detect OS preference</p>
+  </div>
+  <div className="p-3 bg-card border border-border rounded-lg text-center">
+    <span className="text-success text-lg">✓</span>
+    <p className="text-sm font-medium text-foreground mt-1">Multiple Themes</p>
+    <p className="text-xs text-muted-foreground">Light, Dark, High Contrast</p>
+  </div>
+  <div className="p-3 bg-card border border-border rounded-lg text-center">
+    <span className="text-success text-lg">✓</span>
+    <p className="text-sm font-medium text-foreground mt-1">Persistence</p>
+    <p className="text-xs text-muted-foreground">localStorage support</p>
+  </div>
+  <div className="p-3 bg-card border border-border rounded-lg text-center">
+    <span className="text-success text-lg">✓</span>
+    <p className="text-sm font-medium text-foreground mt-1">SSR Safe</p>
+    <p className="text-xs text-muted-foreground">No hydration issues</p>
+  </div>
+  <div className="p-3 bg-card border border-border rounded-lg text-center">
+    <span className="text-success text-lg">✓</span>
+    <p className="text-sm font-medium text-foreground mt-1">TypeScript</p>
+    <p className="text-xs text-muted-foreground">Full type safety</p>
+  </div>
+  <div className="p-3 bg-card border border-border rounded-lg text-center">
+    <span className="text-success text-lg">✓</span>
+    <p className="text-sm font-medium text-foreground mt-1">Utility Hooks</p>
+    <p className="text-xs text-muted-foreground">Multiple use cases</p>
+  </div>
+</div>
+
+{/* Basic Setup */}
+<div className="space-y-4">
+  <div className="flex items-center gap-3">
+    <span className="flex items-center justify-center w-10 h-10 rounded-full bg-primary text-primary-foreground font-bold">1</span>
+    <h2 className="text-2xl font-bold text-foreground">Basic Setup</h2>
+  </div>
+  
+  <p className="text-muted-foreground ml-14">Wrap your app with ThemeProvider:</p>
+
+  <div className="bg-card border border-border rounded-xl overflow-hidden">
+    <div className="bg-muted/30 px-4 py-3 border-b border-border">
+      <h3 className="font-semibold text-foreground">ThemeProvider Setup</h3>
+    </div>
+    <div className="p-4">
+
+```tsx
+import { ThemeProvider, ThemeSwitcher } from '@c4/reactui';
+
+function App() {
+  // If defaultTheme prop is skipped then system theme will be applied as a default theme
+  // default theme light | dark | highContrast | highContrastDark
+  /** themeDisplayNames = {
+    "light": "Light",
+    "dark": "Dark",
+    "highContrast": "High Contrast",
+    "highContrastDark": "High Contrast Dark",
+    "system": "System",
+  }*/
+  // allowAllThemes
+  // storageKey  
+  return (
+    <ThemeProvider defaultTheme="light">
+      <ThemeSwitcher />
+      <YourAppContent />
+    </ThemeProvider>
+  );
+}
+```
+    </div>
+  </div>
+</div>
+
+{/* Available Hooks */}
+<div className="space-y-6">
+  <h2 className="text-2xl font-bold text-foreground flex items-center gap-2">
+    <span>🪝</span> Available Hooks
+  </h2>
+
+  {/* Main Theme Hook */}
+  <div className="bg-card border border-border rounded-xl overflow-hidden">
+    <div className="bg-primary/10 px-4 py-3 border-b border-border">
+      <h3 className="font-semibold text-foreground font-mono">useTheme()</h3>
+      <p className="text-sm text-muted-foreground">Main theme hook with full control</p>
+    </div>
+    <div className="p-4">
+
+```tsx
+import { useTheme } from '@c4/reactui';
+
+function Component() {
+  const { 
+    theme,            // "light" | "dark" | "highContrast" | "highContrastDark" | "system" | "systemContrast"
+    resolvedTheme,    // Actual theme being applied: "light" | "dark" | "highContrast" | "highContrastDark"
+    systemTheme,      // OS preference: "light" | "dark"
+    setTheme,         // Function to change theme
+    toggleTheme,      // Quick light/dark toggle
+    toggleContrastTheme, // Toggle between high contrast themes
+    cycleTheme,       // Cycle through all available themes
+    lightCycleTheme,  // Cycle through light themes only (light, dark, system)
+    contrastCycleTheme, // Cycle through contrast themes only (highContrast, highContrastDark, systemContrast)
+    mounted           // Ready state for SSR
+  } = useTheme();
+  
+  return <div>Current theme: {resolvedTheme}</div>;
+}
+```
+    </div>
+  </div>
+
+  {/* Utility Hooks */}
+  <div className="bg-card border border-border rounded-xl overflow-hidden">
+    <div className="bg-muted/30 px-4 py-3 border-b border-border">
+      <h3 className="font-semibold text-foreground">Utility Hooks</h3>
+      <p className="text-sm text-muted-foreground">Specialized hooks for specific checks</p>
+    </div>
+    <div className="p-4">
+
+```tsx
+import { 
+  useIsDarkMode,
+  useIsLightMode, 
+  useIsHighContrast,
+  useSystemTheme,
+  useThemeClass,
+  useThemeMounted
+} from '@c4/reactui';
+
+function Component() {
+  const isDark = useIsDarkMode();           // boolean
+  const isLight = useIsLightMode();         // boolean  
+  const isHighContrast = useIsHighContrast(); // boolean
+  const systemTheme = useSystemTheme();     // "light" | "dark"
+  const themeClass = useThemeClass();       // CSS class name
+  
+  return (
+    <div className={`theme-${themeClass}`}>
+      {isDark ? '🌙' : '☀️'} Theme: {themeClass}
+    </div>
+  );
+}
+```
+    </div>
+  </div>
+
+  {/* Standalone Usage */}
+  <div className="bg-card border border-border rounded-xl overflow-hidden">
+    <div className="bg-muted/30 px-4 py-3 border-b border-border">
+      <h3 className="font-semibold text-foreground font-mono">useStandaloneTheme()</h3>
+      <p className="text-sm text-muted-foreground">Works without ThemeProvider wrapper</p>
+    </div>
+    <div className="p-4">
+
+```tsx
+import { useStandaloneTheme, useSystemTheme } from '@c4/reactui';
+
+function Component() {
+  // Works without ThemeProvider wrapper
+  const { 
+    theme, 
+    resolvedTheme,
+    setTheme, 
+    toggleTheme,
+    toggleContrastTheme,
+    cycleTheme,
+    lightCycleTheme,
+    contrastCycleTheme,
+    mounted 
+  } = useStandaloneTheme();
+  const systemTheme = useSystemTheme();
+  
+  return (
+    <div>
+      <button onClick={toggleTheme}>
+        Toggle Theme (current: {theme})
+      </button>
+      <button onClick={toggleContrastTheme}>
+        Toggle Contrast Theme
+      </button>
+      <button onClick={cycleTheme}>
+        Cycle All Themes
+      </button>
+      <button onClick={lightCycleTheme}>
+        Cycle Light Themes
+      </button>
+      <button onClick={contrastCycleTheme}>
+        Cycle Contrast Themes
+      </button>
+    </div>
+  );
+}
+```
+    </div>
+  </div>
+</div>
+
+{/* Theme Provider Props */}
+<div className="space-y-4">
+  <h2 className="text-2xl font-bold text-foreground flex items-center gap-2">
+    <span>⚙️</span> Theme Provider Props
+  </h2>
+
+  <div className="bg-card border border-border rounded-xl overflow-hidden">
+    <div className="p-4">
+
+```tsx
+interface ThemeProviderProps {
+  children: React.ReactNode;
+  defaultTheme?: "light" | "dark" | "highContrast" | "highContrastDark" | "system" | "systemContrast";
+  storageKey?: string;                    // localStorage key (default: "theme")
+  switcherVariant?: 'select' | 'button';  // Default UI for ThemeSwitcher
+  themeDisplayNames?: Record<string, string>; // Custom display names for themes
+  allowAllThemes?: boolean;               // Show all themes or contextual subset
+}
+```
+    </div>
+  </div>
+</div>
+
+{/* Available Themes */}
+<div className="space-y-4">
+  <h2 className="text-2xl font-bold text-foreground flex items-center gap-2">
+    <span>🎭</span> Available Themes
+  </h2>
+  
+  <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+    <div className="p-4 bg-background border border-border rounded-lg text-center">
+      <span className="text-2xl">☀️</span>
+      <p className="font-medium text-foreground mt-2">light</p>
+      <p className="text-xs text-muted-foreground">Standard light theme</p>
+    </div>
+    <div className="p-4 bg-[#1b1b1b] border border-border rounded-lg text-center">
+      <span className="text-2xl">🌙</span>
+      <p className="font-medium mt-2 text-[#ffffff]">dark</p>
+      <p className="text-xs text-[#a1a1aa]">Standard dark theme</p>
+    </div>
+    <div className="p-4 bg-background border-2 border-foreground rounded-lg text-center">
+      <span className="text-2xl">◐</span>
+      <p className="font-bold text-foreground mt-2">highContrast</p>
+      <p className="text-xs text-muted-foreground">High contrast light</p>
+    </div>
+    <div className="p-4 bg-[#1b1b1b] border-2 border-[#ffffff] rounded-lg text-center">
+      <span className="text-2xl">◑</span>
+      <p className="font-bold mt-2 text-[#ffffff]">highContrastDark</p>
+      <p className="text-xs text-[#a1a1aa]">High contrast dark</p>
+    </div>
+    <div className="p-4 bg-gradient-to-r from-background to-[#1b1b1b] border border-border rounded-lg text-center">
+      <span className="text-2xl">💻</span>
+      <p className="font-medium text-foreground mt-2">system</p>
+      <p className="text-xs text-muted-foreground">Follow OS preference</p>
+    </div>
+    <div className="p-4 bg-gradient-to-r from-background to-[#1b1b1b] border-2 border-foreground rounded-lg text-center">
+      <span className="text-2xl">🖥️</span>
+      <p className="font-medium text-foreground mt-2">systemContrast</p>
+      <p className="text-xs text-muted-foreground">High contrast + OS</p>
+    </div>
+  </div>
+</div>
+
+{/* CSS Classes Applied */}
+<div className="space-y-4">
+  <h2 className="text-2xl font-bold text-foreground flex items-center gap-2">
+    <span>🏷️</span> CSS Classes Applied
+  </h2>
+  <p className="text-muted-foreground">
+    The theme system automatically applies CSS classes to <code className="px-2 py-1 bg-muted rounded font-mono text-sm text-foreground">document.documentElement</code>:
+  </p>
+
+  <div className="bg-card border border-border rounded-xl overflow-hidden">
+    <div className="p-4">
+
+```html
+<!-- Light theme -->
+<html data-theme="light" class="light">
+
+<!-- Dark theme -->  
+<html data-theme="dark" class="dark">
+
+<!-- High contrast -->
+<html data-theme="highContrast" class="highContrast">
+
+<!-- System theme (resolves to actual theme) -->
+<html data-theme="light" class="light"> <!-- if system prefers light -->
+```
+    </div>
+  </div>
+</div>
+
+{/* TypeScript Types */}
+<div className="space-y-4">
+  <h2 className="text-2xl font-bold text-foreground flex items-center gap-2">
+    <span>📘</span> TypeScript Types
+  </h2>
+
+  <div className="bg-card border border-border rounded-xl overflow-hidden">
+    <div className="p-4">
+
+```tsx
+type Theme = "light" | "dark" | "highContrast" | "highContrastDark" | "system" | "systemContrast";
+type ResolvedTheme = "light" | "dark" | "highContrast" | "highContrastDark";
+```
+    </div>
+  </div>
+</div>
+
+{/* Theme Functions */}
+<div className="space-y-4">
+  <h2 className="text-2xl font-bold text-foreground flex items-center gap-2">
+    <span>🔧</span> Theme Functions
+  </h2>
+  
+  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div className="bg-card border border-border rounded-xl p-5">
+      <h3 className="font-semibold text-foreground mb-3">Theme Toggling</h3>
+      <ul className="space-y-2 text-sm">
+        <li className="flex items-start gap-2">
+          <span className="text-primary">•</span>
+          <span><code className="font-mono bg-muted px-1 rounded text-foreground">toggleTheme()</code> <span className="text-muted-foreground">— Toggles light/dark</span></span>
+        </li>
+        <li className="flex items-start gap-2">
+          <span className="text-primary">•</span>
+          <span><code className="font-mono bg-muted px-1 rounded text-foreground">toggleContrastTheme()</code> <span className="text-muted-foreground">— Toggles high contrast</span></span>
+        </li>
+      </ul>
+    </div>
+    
+    <div className="bg-card border border-border rounded-xl p-5">
+      <h3 className="font-semibold text-foreground mb-3">Theme Cycling</h3>
+      <ul className="space-y-2 text-sm">
+        <li className="flex items-start gap-2">
+          <span className="text-primary">•</span>
+          <span><code className="font-mono bg-muted px-1 rounded text-foreground">cycleTheme()</code> <span className="text-muted-foreground">— All themes</span></span>
+        </li>
+        <li className="flex items-start gap-2">
+          <span className="text-primary">•</span>
+          <span><code className="font-mono bg-muted px-1 rounded text-foreground">lightCycleTheme()</code> <span className="text-muted-foreground">— light → dark → system</span></span>
+        </li>
+        <li className="flex items-start gap-2">
+          <span className="text-primary">•</span>
+          <span><code className="font-mono bg-muted px-1 rounded text-foreground">contrastCycleTheme()</code> <span className="text-muted-foreground">— Contrast variants</span></span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div className="bg-[var(--opacity-info-10)] border border-info/20 rounded-lg p-4">
+    <h4 className="font-medium text-foreground mb-2">Theme Resolution</h4>
+    <ul className="space-y-1 text-sm text-muted-foreground">
+      <li>• <code className="text-foreground font-mono">system</code> resolves to user's OS preference (light or dark)</li>
+      <li>• <code className="text-foreground font-mono">systemContrast</code> resolves to high contrast variant based on OS preference</li>
+    </ul>
+  </div>
+</div>
+
+{/* Best Practices */}
+<div className="bg-[var(--opacity-warning-10)] border border-warning/20 rounded-xl p-6">
+  <h2 className="font-bold text-foreground mb-4 flex items-center gap-2">
+    <span>💡</span> Best Practices
+  </h2>
+  <ul className="space-y-3 text-sm">
+    <li className="flex items-start gap-3">
+      <span className="flex items-center justify-center w-6 h-6 rounded-full bg-warning/20 text-warning text-xs font-bold shrink-0">1</span>
+      <span className="text-foreground"><strong>Always use ThemeProvider</strong> at the root of your app for consistency</span>
+    </li>
+    <li className="flex items-start gap-3">
+      <span className="flex items-center justify-center w-6 h-6 rounded-full bg-warning/20 text-warning text-xs font-bold shrink-0">2</span>
+      <span className="text-foreground"><strong>Check <code className="font-mono bg-warning/10 px-1 rounded">mounted</code> state</strong> for SSR safety when needed</span>
+    </li>
+    <li className="flex items-start gap-3">
+      <span className="flex items-center justify-center w-6 h-6 rounded-full bg-warning/20 text-warning text-xs font-bold shrink-0">3</span>
+      <span className="text-foreground"><strong>Use utility hooks</strong> for specific theme checks (useIsDarkMode, useIsHighContrast, etc.)</span>
+    </li>
+    <li className="flex items-start gap-3">
+      <span className="flex items-center justify-center w-6 h-6 rounded-full bg-warning/20 text-warning text-xs font-bold shrink-0">4</span>
+      <span className="text-foreground"><strong>Use <code className="font-mono bg-warning/10 px-1 rounded">defaultTheme="system"</code></strong> for best user experience</span>
+    </li>
+    <li className="flex items-start gap-3">
+      <span className="flex items-center justify-center w-6 h-6 rounded-full bg-warning/20 text-warning text-xs font-bold shrink-0">5</span>
+      <span className="text-foreground"><strong>Use specific cycling functions</strong> for targeted theme switching</span>
+    </li>
+    <li className="flex items-start gap-3">
+      <span className="flex items-center justify-center w-6 h-6 rounded-full bg-warning/20 text-warning text-xs font-bold shrink-0">6</span>
+      <span className="text-foreground"><strong>Leverage <code className="font-mono bg-warning/10 px-1 rounded">systemContrast</code></strong> for automatic high contrast based on OS preferences</span>
+    </li>
+  </ul>
+</div>
+
+{/* Divider */}
+<div className="border-t border-border my-8"></div>
+
+{/* When to Use Section */}
+<div className="space-y-6">
+  <h2 className="text-2xl font-bold text-foreground flex items-center gap-2">
+    <span>🤔</span> When to Use: useTheme vs ThemeProvider
+  </h2>
+
+  {/* Use ThemeProvider */}
+  <div className="space-y-4">
+    <h3 className="text-xl font-semibold text-foreground">Use <code className="font-mono bg-primary/10 px-2 py-1 rounded">ThemeProvider</code> Component When:</h3>
+    
+    <div className="bg-card border border-border rounded-xl overflow-hidden">
+      <div className="bg-[var(--opacity-success-10)] px-4 py-3 border-b border-border">
+        <h4 className="font-semibold text-foreground flex items-center gap-2">
+          <span className="text-success">✅</span> Building a Complete Application
+        </h4>
+      </div>
+      <div className="p-4">
+
+```tsx
+// App.tsx - Root level setup
+import { ThemeProvider, ThemeSwitcher } from '@c4/reactui';
+
+function App() {
+  return (
+    <ThemeProvider defaultTheme="system" allowAllThemes>
+      <Header />
+      <MainContent />
+      <Footer />
+    </ThemeProvider>
+  );
+}
+```
+      </div>
+    </div>
+
+    <div className="bg-card border border-border rounded-xl p-5">
+      <h4 className="font-semibold text-foreground mb-3 flex items-center gap-2">
+        <span className="text-success">✅</span> You Need Centralized Theme Management
+      </h4>
+      <ul className="space-y-2 text-sm text-muted-foreground">
+        <li className="flex items-start gap-2"><span className="text-primary">•</span> Multiple components need access to theme state</li>
+        <li className="flex items-start gap-2"><span className="text-primary">•</span> You want consistent theme behavior across your entire app</li>
+        <li className="flex items-start gap-2"><span className="text-primary">•</span> You need theme persistence across page reloads</li>
+        <li className="flex items-start gap-2"><span className="text-primary">•</span> You're building a design system or component library</li>
+      </ul>
+    </div>
+
+    <div className="bg-card border border-border rounded-xl overflow-hidden">
+      <div className="bg-[var(--opacity-success-10)] px-4 py-3 border-b border-border">
+        <h4 className="font-semibold text-foreground flex items-center gap-2">
+          <span className="text-success">✅</span> You Want Built-in Theme Components
+        </h4>
+      </div>
+      <div className="p-4">
+
+```tsx
+function Layout() {
+  return (
+    <ThemeProvider switcherVariant="select">
+      <nav>
+        <ThemeSwitcher /> {/* Pre-built theme selector */}
+      </nav>
+      <main>{children}</main>
+    </ThemeProvider>
+  );
+}
+```
+      </div>
+    </div>
+
+    <div className="bg-card border border-border rounded-xl overflow-hidden">
+      <div className="bg-[var(--opacity-success-10)] px-4 py-3 border-b border-border">
+        <h4 className="font-semibold text-foreground flex items-center gap-2">
+          <span className="text-success">✅</span> You Need Advanced Theme Configuration
+        </h4>
+      </div>
+      <div className="p-4">
+
+```tsx
+<ThemeProvider
+  defaultTheme="highContrast"
+  storageKey="myapp-theme"
+  themeDisplayNames={{
+    light: "Day Mode",
+    dark: "Night Mode",
+    highContrast: "Accessibility Mode"
+  }}
+  allowAllThemes={false} // Only show contextual themes
+>
+  <App />
+</ThemeProvider>
+```
+      </div>
+    </div>
+  </div>
+
+  {/* Use useTheme Hook */}
+  <div className="space-y-4">
+    <h3 className="text-xl font-semibold text-foreground">Use <code className="font-mono bg-primary/10 px-2 py-1 rounded">useTheme</code> Hook When:</h3>
+
+    <div className="bg-card border border-border rounded-xl overflow-hidden">
+      <div className="bg-[var(--opacity-success-10)] px-4 py-3 border-b border-border">
+        <h4 className="font-semibold text-foreground flex items-center gap-2">
+          <span className="text-success">✅</span> Building Individual Components
+        </h4>
+      </div>
+      <div className="p-4">
+
+```tsx
+import { useTheme } from '@c4/reactui';
+
+function CustomButton() {
+  const { resolvedTheme, toggleTheme } = useTheme();
+  
+  return (
+    <button 
+      onClick={toggleTheme}
+      className={`btn ${resolvedTheme === 'dark' ? 'btn-dark' : 'btn-light'}`}
+    >
+      Switch Theme
+    </button>
+  );
+}
+```
+      </div>
+    </div>
+
+    <div className="bg-card border border-border rounded-xl overflow-hidden">
+      <div className="bg-[var(--opacity-success-10)] px-4 py-3 border-b border-border">
+        <h4 className="font-semibold text-foreground flex items-center gap-2">
+          <span className="text-success">✅</span> You Need Theme-Aware Logic
+        </h4>
+      </div>
+      <div className="p-4">
+
+```tsx
+function ConditionalContent() {
+  const { useIsDarkMode, useIsHighContrast } = useTheme();
+  const isDark = useIsDarkMode();
+  const isHighContrast = useIsHighContrast();
+  
+  if (isHighContrast) {
+    return <HighContrastChart />;
+  }
+  
+  return isDark ? <DarkChart /> : <LightChart />;
+}
+```
+      </div>
+    </div>
+
+    <div className="bg-card border border-border rounded-xl overflow-hidden">
+      <div className="bg-[var(--opacity-success-10)] px-4 py-3 border-b border-border">
+        <h4 className="font-semibold text-foreground flex items-center gap-2">
+          <span className="text-success">✅</span> Creating Custom Theme Controls
+        </h4>
+      </div>
+      <div className="p-4">
+
+```tsx
+function CustomThemeSelector() {
+  const { theme, setTheme, availableThemes } = useTheme();
+  
+  return (
+    <div className="custom-theme-selector">
+      {availableThemes.map(themeOption => (
+        <button
+          key={themeOption}
+          onClick={() => setTheme(themeOption)}
+          className={theme === themeOption ? 'active' : ''}
+        >
+          {themeOption}
+        </button>
+      ))}
+    </div>
+  );
+}
+```
+      </div>
+    </div>
+
+    <div className="bg-card border border-border rounded-xl overflow-hidden">
+      <div className="bg-[var(--opacity-success-10)] px-4 py-3 border-b border-border">
+        <h4 className="font-semibold text-foreground flex items-center gap-2">
+          <span className="text-success">✅</span> Implementing Theme-Based Animations
+        </h4>
+      </div>
+      <div className="p-4">
+
+```tsx
+function AnimatedIcon() {
+  const { resolvedTheme } = useTheme();
+  
+  return (
+    <motion.div
+      animate={{
+        rotate: resolvedTheme === 'dark' ? 180 : 0,
+        scale: resolvedTheme.includes('Contrast') ? 1.2 : 1
+      }}
+    >
+      <ThemeIcon />
+    </motion.div>
+  );
+}
+```
+      </div>
+    </div>
+  </div>
+
+  {/* Use useStandaloneTheme */}
+  <div className="space-y-4">
+    <h3 className="text-xl font-semibold text-foreground">Use <code className="font-mono bg-primary/10 px-2 py-1 rounded">useStandaloneTheme</code> Hook When:</h3>
+
+    <div className="bg-card border border-border rounded-xl overflow-hidden">
+      <div className="bg-[var(--opacity-success-10)] px-4 py-3 border-b border-border">
+        <h4 className="font-semibold text-foreground flex items-center gap-2">
+          <span className="text-success">✅</span> Building Standalone Components
+        </h4>
+      </div>
+      <div className="p-4">
+
+```tsx
+// Component that works without ThemeProvider
+function StandaloneWidget() {
+  const { theme, toggleTheme, mounted } = useStandaloneTheme();
+  
+  if (!mounted) return <div>Loading...</div>;
+  
+  return (
+    <div className={`widget ${theme}`}>
+      <button onClick={toggleTheme}>Toggle Theme</button>
+      <WidgetContent />
+    </div>
+  );
+}
+```
+      </div>
+    </div>
+
+    <div className="bg-card border border-border rounded-xl p-5">
+      <h4 className="font-semibold text-foreground mb-3 flex items-center gap-2">
+        <span className="text-success">✅</span> Creating Embeddable Components
+      </h4>
+      <ul className="space-y-2 text-sm text-muted-foreground">
+        <li className="flex items-start gap-2"><span className="text-primary">•</span> Components that might be used in apps without ThemeProvider</li>
+        <li className="flex items-start gap-2"><span className="text-primary">•</span> Widgets that need to work independently</li>
+        <li className="flex items-start gap-2"><span className="text-primary">•</span> Library components that should be self-contained</li>
+      </ul>
+    </div>
+
+    <div className="bg-card border border-border rounded-xl overflow-hidden">
+      <div className="bg-[var(--opacity-success-10)] px-4 py-3 border-b border-border">
+        <h4 className="font-semibold text-foreground flex items-center gap-2">
+          <span className="text-success">✅</span> Quick Prototyping
+        </h4>
+      </div>
+      <div className="p-4">
+
+```tsx
+// Quick prototype without app-level setup
+function Prototype() {
+  const { cycleTheme, resolvedTheme } = useStandaloneTheme();
+  
+  return (
+    <div onClick={cycleTheme}>
+      Current theme: {resolvedTheme}
+    </div>
+  );
+}
+```
+      </div>
+    </div>
+  </div>
+
+  {/* Use Utility Hooks */}
+  <div className="space-y-4">
+    <h3 className="text-xl font-semibold text-foreground">Use Utility Hooks When:</h3>
+
+    <div className="bg-card border border-border rounded-xl overflow-hidden">
+      <div className="bg-[var(--opacity-success-10)] px-4 py-3 border-b border-border">
+        <h4 className="font-semibold text-foreground flex items-center gap-2">
+          <span className="text-success">✅</span> You Only Need Specific Theme Information
+        </h4>
+      </div>
+      <div className="p-4">
+
+```tsx
+import { useIsDarkMode, useIsHighContrast, useThemeClass } from '@c4/reactui';
+
+function OptimizedComponent() {
+  // Only subscribes to dark mode changes, not all theme changes
+  const isDark = useIsDarkMode();
+  
+  return (
+    <div className={isDark ? 'dark-styles' : 'light-styles'}>
+      Content
+    </div>
+  );
+}
+
+function AccessibilityAwareComponent() {
+  // Only cares about contrast level
+  const isHighContrast = useIsHighContrast();
+  
+  return (
+    <Chart 
+      showLabels={isHighContrast} 
+      highContrastMode={isHighContrast}
+    />
+  );
+}
+```
+      </div>
+    </div>
+  </div>
+</div>
+
+{/* Architecture Patterns */}
+<div className="space-y-6">
+  <h2 className="text-2xl font-bold text-foreground flex items-center gap-2">
+    <span>🏗️</span> Architecture Patterns
+  </h2>
+
+  <div className="bg-card border border-border rounded-xl overflow-hidden">
+    <div className="bg-[var(--opacity-success-10)] px-4 py-3 border-b border-border">
+      <h3 className="font-semibold text-foreground flex items-center gap-2">
+        <span className="text-success">✅</span> Recommended App Structure
+      </h3>
+    </div>
+    <div className="p-4">
+
+```tsx
+// App.tsx (Root)
+<ThemeProvider defaultTheme="system">
+  <Router>
+    <Layout />
+  </Router>
+</ThemeProvider>
+
+// Layout.tsx (Shell)
+function Layout() {
+  return (
+    <div>
+      <Header />
+      <Sidebar />
+      <Main />
+    </div>
+  );
+}
+
+// Header.tsx (Navigation)
+function Header() {
+  return (
+    <header>
+      <Logo />
+      <Nav />
+      <ThemeSwitcher /> {/* Uses theme context */}
+    </header>
+  );
+}
+
+// CustomComponent.tsx (Feature)
+function CustomComponent() {
+  const { resolvedTheme } = useTheme(); // Accesses theme context
+  
+  return <div className={`component ${resolvedTheme}`}>...</div>;
+}
+```
+    </div>
+  </div>
+
+  <div className="bg-card border border-border rounded-xl overflow-hidden">
+    <div className="bg-[var(--opacity-destructive-10)] px-4 py-3 border-b border-border">
+      <h3 className="font-semibold text-foreground flex items-center gap-2">
+        <span className="text-destructive">❌</span> Anti-Patterns to Avoid
+      </h3>
+    </div>
+    <div className="p-4">
+
+```tsx
+// ❌ Don't use multiple ThemeProviders
+<ThemeProvider>
+  <ThemeProvider> {/* Nested providers cause conflicts */}
+    <App />
+  </ThemeProvider>
+</ThemeProvider>
+
+// ❌ Don't mix approaches randomly
+function Component() {
+  const providerTheme = useTheme();
+  const standaloneTheme = useStandaloneTheme(); // Confusing!
+  // ...
+}
+
+// ❌ Don't access useTheme outside provider
+function Component() {
+  const { theme } = useTheme(); // Will throw error without ThemeProvider
+  // ...
+}
+```
+    </div>
+  </div>
+</div>
+
+{/* Summary Table */}
+<div className="space-y-4">
+  <h2 className="text-2xl font-bold text-foreground flex items-center gap-2">
+    <span>📋</span> Summary
+  </h2>
+
+  <div className="overflow-x-auto">
+    <table className="w-full text-sm border border-border rounded-lg overflow-hidden">
+      <thead className="bg-muted/50">
+        <tr>
+          <th className="text-left p-3 font-semibold text-foreground border-b border-border">Use Case</th>
+          <th className="text-left p-3 font-semibold text-foreground border-b border-border">Recommended Approach</th>
+          <th className="text-left p-3 font-semibold text-foreground border-b border-border">Reason</th>
+        </tr>
+      </thead>
+      <tbody className="bg-card">
+        <tr className="border-b border-border">
+          <td className="p-3 text-foreground">App-level theme management</td>
+          <td className="p-3"><code className="font-mono bg-muted px-1 rounded text-foreground text-xs">ThemeProvider</code></td>
+          <td className="p-3 text-muted-foreground">Centralized state, persistence, built-in components</td>
+        </tr>
+        <tr className="border-b border-border">
+          <td className="p-3 text-foreground">Component-level theme access</td>
+          <td className="p-3"><code className="font-mono bg-muted px-1 rounded text-foreground text-xs">useTheme</code></td>
+          <td className="p-3 text-muted-foreground">Access to provider context and theme state</td>
+        </tr>
+        <tr className="border-b border-border">
+          <td className="p-3 text-foreground">Standalone/embeddable components</td>
+          <td className="p-3"><code className="font-mono bg-muted px-1 rounded text-foreground text-xs">useStandaloneTheme</code></td>
+          <td className="p-3 text-muted-foreground">Works without provider, self-contained</td>
+        </tr>
+        <tr className="border-b border-border">
+          <td className="p-3 text-foreground">Specific theme checks</td>
+          <td className="p-3"><code className="font-mono bg-muted px-1 rounded text-foreground text-xs">useIsDarkMode</code>, etc.</td>
+          <td className="p-3 text-muted-foreground">Performance optimized, minimal re-renders</td>
+        </tr>
+        <tr className="border-b border-border">
+          <td className="p-3 text-foreground">Custom theme controls</td>
+          <td className="p-3"><code className="font-mono bg-muted px-1 rounded text-foreground text-xs">useTheme</code></td>
+          <td className="p-3 text-muted-foreground">Full access to theme functions and state</td>
+        </tr>
+        <tr>
+          <td className="p-3 text-foreground">Quick prototypes</td>
+          <td className="p-3"><code className="font-mono bg-muted px-1 rounded text-foreground text-xs">useStandaloneTheme</code></td>
+          <td className="p-3 text-muted-foreground">No setup required</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+</div>

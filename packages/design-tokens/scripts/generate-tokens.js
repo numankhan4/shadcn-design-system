@@ -1,9 +1,13 @@
 // Token Generator Script for Automated Design Token Pipeline
 // Usage: node scripts/generate-tokens.js
 
-const fs = require('fs');
-const path = require('path');
-const { oklch, parse } = require('culori');
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+import { oklch, parse } from 'culori';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 // Utility: Normalize any string to valid CSS variable name
 function normalizeCssVarName(name) {
@@ -334,12 +338,18 @@ function generateOutputs({ defaultLight, defaultDark, hcLight, hcDark }) {
   // JS/TS Object (Default theme only)
   fs.writeFileSync(
     path.join(__dirname, '../dist/tokens.js'),
-    `module.exports = {
-      light: ${JSON.stringify(safeDefaultLight, null, 2)},
-      dark: ${JSON.stringify(safeDefaultDark, null, 2)},
-      highContrast: ${JSON.stringify(safeHCLight, null, 2)},
-      highContrastDark: ${JSON.stringify(safeHCDark, null, 2)}
-    };`
+    `const tokens = {
+  light: ${JSON.stringify(safeDefaultLight, null, 2)},
+  dark: ${JSON.stringify(safeDefaultDark, null, 2)},
+  highContrast: ${JSON.stringify(safeHCLight, null, 2)},
+  highContrastDark: ${JSON.stringify(safeHCDark, null, 2)}
+};
+
+export default tokens;
+export const light = tokens.light;
+export const dark = tokens.dark;
+export const highContrast = tokens.highContrast;
+export const highContrastDark = tokens.highContrastDark;`
   );
 
   const dtsPath = path.join(__dirname, "../dist/tokens.d.ts");

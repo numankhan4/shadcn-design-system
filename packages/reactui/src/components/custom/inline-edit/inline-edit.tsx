@@ -1,11 +1,10 @@
 "use client"
 
-import * as React from "react"
-import { cn } from "../../../utils/cn"
-import { cva, type VariantProps } from "class-variance-authority"
-import { Button } from "../../ui/Button"
-import { Input } from "../../ui/Input"
-import { PenLineIcon, X, Check } from "@c4/shad-icons"
+import * as React from "react";
+import { cn } from "../../../utils/cn";
+import { cva, type VariantProps } from "class-variance-authority";
+import { Input } from "../../ui/Input";
+import { PenLineIcon, X, Check } from "@c4/shad-icons";
 
 const inlineEditVariants = cva(
   "inline-flex items-center transition-all outline-none",
