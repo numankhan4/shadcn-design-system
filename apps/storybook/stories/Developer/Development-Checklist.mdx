@@ -1,0 +1,72 @@
+
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Developer/Development Checklist" />
+
+<div className="sb-unstyled bg-background text-foreground p-6 rounded-xl max-w-4xl mx-auto space-y-8">
+
+<div className="text-center space-y-4 pb-6 border-b border-border">
+  <h1 className="text-3xl font-bold text-foreground">🛠️ Design System Development Checklist</h1>
+  <p className="text-muted-foreground">Use this checklist for every new component, major update, or system-wide change</p>
+</div>
+
+<div className="bg-card border border-border rounded-lg p-6 space-y-4">
+  <h2 className="text-xl font-semibold text-foreground flex items-center gap-2"><span>📋</span> 1. Planning & Design</h2>
+  <ul className="space-y-2 text-foreground">
+    <li className="flex items-start gap-2"><input type="checkbox" className="mt-1" /> <span>Review Figma/design tokens and requirements for new component</span></li>
+    <li className="flex items-start gap-2"><input type="checkbox" className="mt-1" /> <span>Confirm component fits shadcn atomic/composite principles</span></li>
+    <li className="flex items-start gap-2"><input type="checkbox" className="mt-1" /> <span>Identify variants, states, and accessibility needs</span></li>
+    <li className="flex items-start gap-2"><input type="checkbox" className="mt-1" /> <span>Plan Storybook stories for all use cases and edge cases</span></li>
+  </ul>
+</div>
+
+<div className="bg-card border border-border rounded-lg p-6 space-y-4">
+  <h2 className="text-xl font-semibold text-foreground flex items-center gap-2"><span>⚙️</span> 2. Implementation</h2>
+  <ul className="space-y-2 text-foreground">
+    <li className="flex items-start gap-2"><input type="checkbox" className="mt-1" /> <span>Scaffold component using shadcn CLI or C4 template</span></li>
+    <li className="flex items-start gap-2"><input type="checkbox" className="mt-1" /> <span>Use Tailwind CSS for all styling (no custom CSS unless necessary)</span></li>
+    <li className="flex items-start gap-2"><input type="checkbox" className="mt-1" /> <span>Compose atomic components (Group, Input, Toggle, etc.)</span></li>
+    <li className="flex items-start gap-2"><input type="checkbox" className="mt-1" /> <span>Integrate React Context for shared state if needed</span></li>
+    <li className="flex items-start gap-2"><input type="checkbox" className="mt-1" /> <span>Add ARIA attributes and keyboard navigation</span></li>
+    <li className="flex items-start gap-2"><input type="checkbox" className="mt-1" /> <span>Write TypeScript interfaces for all props</span></li>
+    <li className="flex items-start gap-2"><input type="checkbox" className="mt-1" /> <span>Avoid prop drilling; use context or composition</span></li>
+  </ul>
+</div>
+
+<div className="bg-card border border-border rounded-lg p-6 space-y-4">
+  <h2 className="text-xl font-semibold text-foreground flex items-center gap-2"><span>📚</span> 3. Documentation & Stories</h2>
+  <ul className="space-y-2 text-foreground">
+    <li className="flex items-start gap-2"><input type="checkbox" className="mt-1" /> <span>Write MDX/Storybook docs for API, usage, and migration</span></li>
+    <li className="flex items-start gap-2"><input type="checkbox" className="mt-1" /> <span>Add stories for basic, error, loading, disabled, and edge cases</span></li>
+    <li className="flex items-start gap-2"><input type="checkbox" className="mt-1" /> <span>Document accessibility features and responsive behavior</span></li>
+    <li className="flex items-start gap-2"><input type="checkbox" className="mt-1" /> <span>Include migration notes for breaking changes</span></li>
+  </ul>
+</div>
+
+<div className="bg-card border border-border rounded-lg p-6 space-y-4">
+  <h2 className="text-xl font-semibold text-foreground flex items-center gap-2"><span>🧪</span> 4. Testing</h2>
+  <ul className="space-y-2 text-foreground">
+    <li className="flex items-start gap-2"><input type="checkbox" className="mt-1" /> <span>Test in Storybook (all variants, edge cases, a11y)</span></li>
+    <li className="flex items-start gap-2"><input type="checkbox" className="mt-1" /> <span>Test in demo app (real-world usage)</span></li>
+    <li className="flex items-start gap-2"><input type="checkbox" className="mt-1" /> <span>Run visual regression tests (if set up)</span></li>
+    <li className="flex items-start gap-2"><input type="checkbox" className="mt-1" /> <span>Check for console errors/warnings</span></li>
+    <li className="flex items-start gap-2"><input type="checkbox" className="mt-1" /> <span>Verify performance and bundle size impact</span></li>
+  </ul>
+</div>
+
+<div className="bg-card border border-border rounded-lg p-6 space-y-4">
+  <h2 className="text-xl font-semibold text-foreground flex items-center gap-2"><span>✅</span> 5. Review & QA</h2>
+  <ul className="space-y-2 text-foreground">
+    <li className="flex items-start gap-2"><input type="checkbox" className="mt-1" /> <span>Peer review code for shadcn/C4 principles</span></li>
+    <li className="flex items-start gap-2"><input type="checkbox" className="mt-1" /> <span>Run QA checklist before merging</span></li>
+    <li className="flex items-start gap-2"><input type="checkbox" className="mt-1" /> <span>Confirm documentation is up to date</span></li>
+    <li className="flex items-start gap-2"><input type="checkbox" className="mt-1" /> <span>Ensure changelog/changeset is created for release</span></li>
+  </ul>
+</div>
+
+<div className="bg-info/10 border border-info/20 rounded-lg p-4 flex items-start gap-3">
+  <span className="text-info text-xl">💡</span>
+  <p className="text-sm text-foreground"><strong>Tip:</strong> Use this checklist for every new component, major update, or system-wide change to ensure quality and consistency.</p>
+</div>
+
+</div>

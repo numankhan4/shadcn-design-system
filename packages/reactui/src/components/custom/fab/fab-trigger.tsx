@@ -18,7 +18,7 @@ const fabTriggerVariants = cva(
         secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80",
         success: "bg-green-600 text-white hover:bg-green-700",
         warning: "bg-amber-600 text-white hover:bg-amber-700",
-        destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90",
+        destructive: "bg-destructive text-primary-foreground hover:bg-destructive/90",
         outline: "border-2 border-primary text-primary bg-background hover:bg-primary/10",
         ghost: "bg-gray-800/50 text-white hover:bg-gray-800/70 backdrop-blur-sm",
       },

@@ -59,7 +59,7 @@ packages/icons/src/icons/
 packages/icons/src/lucide-icon/customLucidIcons/
 packages/shad-icons/src/lucide-icons-data.json
 packages/shad-icons/src/lucide-icons/generated-lucide-icons.tsx
-packages/shad-icons/src/customLucidIcons/
+# packages/shad-icons/src/customLucidIcons/
 packages/shad-icons/.tsbuildinfo
 packages/shad-icons/icons
 

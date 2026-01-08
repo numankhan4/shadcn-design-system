@@ -1,0 +1,601 @@
+[
+  {
+    "id": "sep-1",
+    "employee": "",
+    "position": "",
+    "department": "Engineering Department",
+    "email": "",
+    "phone": "",
+    "salary": 0,
+    "status": "Active",
+    "startDate": "",
+    "performance": 0,
+    "location": "",
+    "team": "",
+    "manager": "",
+    "isSeparator": true,
+    "separatorLabel": "Engineering Department"
+  },
+  {
+    "id": "1",
+    "employee": "Sarah Johnson",
+    "position": "Senior Software Engineer",
+    "department": "Engineering",
+    "email": "sarah.johnson@company.com",
+    "phone": "+1 (555) 123-4567",
+    "salary": 125000,
+    "status": "Active",
+    "startDate": "Jan 15, 2020",
+    "performance": 95,
+    "location": "San Francisco, CA",
+    "team": "Backend Team",
+    "manager": "John Doe",
+    "projects": [
+      {
+        "name": "Cloud Migration",
+        "role": "Tech Lead",
+        "status": "Active",
+        "budget": "$500,000"
+      },
+      {
+        "name": "API Gateway",
+        "role": "Developer",
+        "status": "Active",
+        "budget": "$250,000"
+      }
+    ],
+    "subRows": [
+      {
+        "id": "1-1",
+        "employee": "Junior Dev 1",
+        "position": "Junior Developer",
+        "department": "Engineering",
+        "email": "junior1@company.com",
+        "phone": "+1 (555) 111-1111",
+        "salary": 75000,
+        "status": "Active",
+        "startDate": "Jun 10, 2023",
+        "performance": 82,
+        "location": "San Francisco, CA",
+        "team": "Backend Team",
+        "manager": "Sarah Johnson"
+      }
+    ]
+  },
+  {
+    "id": "2",
+    "employee": "Michael Chen",
+    "position": "DevOps Engineer",
+    "department": "Engineering",
+    "email": "michael.chen@company.com",
+    "phone": "+1 (555) 234-5678",
+    "salary": 115000,
+    "status": "Active",
+    "startDate": "Mar 22, 2019",
+    "performance": 88,
+    "location": "Austin, TX",
+    "team": "Infrastructure",
+    "manager": "John Doe",
+    "projects": [
+      {
+        "name": "CI/CD Pipeline",
+        "role": "Lead Engineer",
+        "status": "Active",
+        "budget": "$300,000"
+      }
+    ]
+  },
+  {
+    "id": "3",
+    "employee": "Kevin Martinez",
+    "position": "Full Stack Developer",
+    "department": "Engineering",
+    "email": "kevin.martinez@company.com",
+    "phone": "+1 (555) 234-1111",
+    "salary": 110000,
+    "status": "Active",
+    "startDate": "Aug 05, 2021",
+    "performance": 91,
+    "location": "Denver, CO",
+    "team": "Backend Team",
+    "manager": "John Doe",
+    "projects": [
+      {
+        "name": "Customer Portal",
+        "role": "Developer",
+        "status": "Active",
+        "budget": "$200,000"
+      }
+    ]
+  },
+  {
+    "id": "4",
+    "employee": "Rachel Thompson",
+    "position": "Frontend Engineer",
+    "department": "Engineering",
+    "email": "rachel.thompson@company.com",
+    "phone": "+1 (555) 234-2222",
+    "salary": 105000,
+    "status": "Active",
+    "startDate": "May 12, 2022",
+    "performance": 89,
+    "location": "Portland, OR",
+    "team": "Frontend Team",
+    "manager": "John Doe",
+    "projects": [
+      {
+        "name": "Mobile App",
+        "role": "Lead Developer",
+        "status": "Active",
+        "budget": "$350,000"
+      }
+    ]
+  },
+  {
+    "id": "5",
+    "employee": "Daniel Lee",
+    "position": "QA Engineer",
+    "department": "Engineering",
+    "email": "daniel.lee@company.com",
+    "phone": "+1 (555) 234-3333",
+    "salary": 95000,
+    "status": "Active",
+    "startDate": "Feb 18, 2021",
+    "performance": 86,
+    "location": "Seattle, WA",
+    "team": "QA Team",
+    "manager": "John Doe",
+    "projects": []
+  },
+  {
+    "id": "6",
+    "employee": "Jessica Brown",
+    "position": "Backend Engineer",
+    "department": "Engineering",
+    "email": "jessica.brown@company.com",
+    "phone": "+1 (555) 234-4444",
+    "salary": 112000,
+    "status": "Inactive",
+    "startDate": "Oct 22, 2020",
+    "performance": 75,
+    "location": "Austin, TX",
+    "team": "Backend Team",
+    "manager": "John Doe",
+    "projects": []
+  },
+  {
+    "id": "sep-2",
+    "employee": "",
+    "position": "",
+    "department": "Product & Design",
+    "email": "",
+    "phone": "",
+    "salary": 0,
+    "status": "Active",
+    "startDate": "",
+    "performance": 0,
+    "location": "",
+    "team": "",
+    "manager": "",
+    "isSeparator": true,
+    "separatorLabel": "Product & Design"
+  },
+  {
+    "id": "7",
+    "employee": "Emily Rodriguez",
+    "position": "UX Designer",
+    "department": "Design",
+    "email": "emily.rodriguez@company.com",
+    "phone": "+1 (555) 345-6789",
+    "salary": 95000,
+    "status": "Active",
+    "startDate": "Jul 08, 2021",
+    "performance": 92,
+    "location": "New York, NY",
+    "team": "Design Team",
+    "manager": "Lisa Chen",
+    "projects": [
+      {
+        "name": "Design System v2",
+        "role": "Lead Designer",
+        "status": "Active",
+        "budget": "$180,000"
+      },
+      {
+        "name": "User Research",
+        "role": "Researcher",
+        "status": "Inactive",
+        "budget": "$50,000"
+      }
+    ]
+  },
+  {
+    "id": "8",
+    "employee": "James Wilson",
+    "position": "Product Manager",
+    "department": "Product",
+    "email": "james.wilson@company.com",
+    "phone": "+1 (555) 456-7890",
+    "salary": 135000,
+    "status": "On Leave",
+    "startDate": "Nov 12, 2020",
+    "performance": 85,
+    "location": "Seattle, WA",
+    "team": "Product Team",
+    "manager": "Lisa Chen",
+    "projects": []
+  },
+  {
+    "id": "9",
+    "employee": "Sophie Anderson",
+    "position": "UI Designer",
+    "department": "Design",
+    "email": "sophie.anderson@company.com",
+    "phone": "+1 (555) 345-1111",
+    "salary": 88000,
+    "status": "Active",
+    "startDate": "Jan 20, 2022",
+    "performance": 90,
+    "location": "Los Angeles, CA",
+    "team": "Design Team",
+    "manager": "Lisa Chen",
+    "projects": [
+      {
+        "name": "Brand Refresh",
+        "role": "Designer",
+        "status": "Active",
+        "budget": "$100,000"
+      }
+    ]
+  },
+  {
+    "id": "10",
+    "employee": "Nathan Carter",
+    "position": "Product Owner",
+    "department": "Product",
+    "email": "nathan.carter@company.com",
+    "phone": "+1 (555) 456-1111",
+    "salary": 128000,
+    "status": "Active",
+    "startDate": "Mar 10, 2019",
+    "performance": 88,
+    "location": "Boston, MA",
+    "team": "Product Team",
+    "manager": "Lisa Chen",
+    "projects": [
+      {
+        "name": "Feature Roadmap",
+        "role": "Owner",
+        "status": "Active",
+        "budget": "$80,000"
+      }
+    ]
+  },
+  {
+    "id": "11",
+    "employee": "Olivia Harris",
+    "position": "UX Researcher",
+    "department": "Design",
+    "email": "olivia.harris@company.com",
+    "phone": "+1 (555) 345-2222",
+    "salary": 92000,
+    "status": "Active",
+    "startDate": "Jun 15, 2021",
+    "performance": 93,
+    "location": "Chicago, IL",
+    "team": "Design Team",
+    "manager": "Lisa Chen",
+    "projects": [
+      {
+        "name": "User Testing",
+        "role": "Lead Researcher",
+        "status": "Active",
+        "budget": "$60,000"
+      }
+    ]
+  },
+  {
+    "id": "sep-3",
+    "employee": "",
+    "position": "",
+    "department": "Business Operations",
+    "email": "",
+    "phone": "",
+    "salary": 0,
+    "status": "Active",
+    "startDate": "",
+    "performance": 0,
+    "location": "",
+    "team": "",
+    "manager": "",
+    "isSeparator": true,
+    "separatorLabel": "Business Operations"
+  },
+  {
+    "id": "12",
+    "employee": "Lisa Anderson",
+    "position": "Marketing Director",
+    "department": "Marketing",
+    "email": "lisa.anderson@company.com",
+    "phone": "+1 (555) 567-8901",
+    "salary": 145000,
+    "status": "Active",
+    "startDate": "Feb 03, 2018",
+    "performance": 90,
+    "location": "Los Angeles, CA",
+    "team": "Marketing",
+    "manager": "CEO",
+    "projects": [
+      {
+        "name": "Q4 Campaign",
+        "role": "Director",
+        "status": "Active",
+        "budget": "$1,200,000"
+      }
+    ]
+  },
+  {
+    "id": "13",
+    "employee": "David Kim",
+    "position": "Data Analyst",
+    "department": "Analytics",
+    "email": "david.kim@company.com",
+    "phone": "+1 (555) 678-9012",
+    "salary": 85000,
+    "status": "Active",
+    "startDate": "Sep 18, 2022",
+    "performance": 87,
+    "location": "Chicago, IL",
+    "team": "Analytics",
+    "manager": "Lisa Anderson",
+    "projects": [
+      {
+        "name": "Analytics Dashboard",
+        "role": "Analyst",
+        "status": "Active",
+        "budget": "$120,000"
+      }
+    ]
+  },
+  {
+    "id": "14",
+    "employee": "Amanda Foster",
+    "position": "HR Manager",
+    "department": "Human Resources",
+    "email": "amanda.foster@company.com",
+    "phone": "+1 (555) 789-0123",
+    "salary": 105000,
+    "status": "Inactive",
+    "startDate": "Apr 25, 2019",
+    "performance": 78,
+    "location": "Boston, MA",
+    "team": "HR",
+    "manager": "CEO",
+    "projects": []
+  },
+  {
+    "id": "15",
+    "employee": "Robert Taylor",
+    "position": "Sales Executive",
+    "department": "Sales",
+    "email": "robert.taylor@company.com",
+    "phone": "+1 (555) 890-1234",
+    "salary": 98000,
+    "status": "Active",
+    "startDate": "Jun 30, 2021",
+    "performance": 94,
+    "location": "Miami, FL",
+    "team": "Sales",
+    "manager": "CEO",
+    "projects": [
+      {
+        "name": "Enterprise Sales",
+        "role": "Account Exec",
+        "status": "Active",
+        "budget": "$2,000,000"
+      }
+    ]
+  },
+  {
+    "id": "16",
+    "employee": "Thomas Garcia",
+    "position": "Marketing Manager",
+    "department": "Marketing",
+    "email": "thomas.garcia@company.com",
+    "phone": "+1 (555) 567-1111",
+    "salary": 98000,
+    "status": "Active",
+    "startDate": "Dec 01, 2020",
+    "performance": 85,
+    "location": "San Diego, CA",
+    "team": "Marketing",
+    "manager": "Lisa Anderson",
+    "projects": [
+      {
+        "name": "Social Media",
+        "role": "Manager",
+        "status": "Active",
+        "budget": "$150,000"
+      }
+    ]
+  },
+  {
+    "id": "17",
+    "employee": "Isabella Rodriguez",
+    "position": "Content Strategist",
+    "department": "Marketing",
+    "email": "isabella.rodriguez@company.com",
+    "phone": "+1 (555) 567-2222",
+    "salary": 82000,
+    "status": "Active",
+    "startDate": "Jul 14, 2022",
+    "performance": 89,
+    "location": "Austin, TX",
+    "team": "Marketing",
+    "manager": "Lisa Anderson",
+    "projects": []
+  },
+  {
+    "id": "18",
+    "employee": "Christopher White",
+    "position": "Sales Manager",
+    "department": "Sales",
+    "email": "christopher.white@company.com",
+    "phone": "+1 (555) 890-2222",
+    "salary": 115000,
+    "status": "Active",
+    "startDate": "Jan 08, 2019",
+    "performance": 92,
+    "location": "New York, NY",
+    "team": "Sales",
+    "manager": "CEO",
+    "projects": [
+      {
+        "name": "Sales Training",
+        "role": "Lead",
+        "status": "Active",
+        "budget": "$75,000"
+      }
+    ]
+  },
+  {
+    "id": "19",
+    "employee": "Sophia Martinez",
+    "position": "Business Analyst",
+    "department": "Analytics",
+    "email": "sophia.martinez@company.com",
+    "phone": "+1 (555) 678-2222",
+    "salary": 90000,
+    "status": "Active",
+    "startDate": "May 22, 2021",
+    "performance": 88,
+    "location": "Denver, CO",
+    "team": "Analytics",
+    "manager": "Lisa Anderson",
+    "projects": [
+      {
+        "name": "Market Research",
+        "role": "Analyst",
+        "status": "Active",
+        "budget": "$90,000"
+      }
+    ]
+  },
+  {
+    "id": "20",
+    "employee": "Matthew Johnson",
+    "position": "HR Coordinator",
+    "department": "Human Resources",
+    "email": "matthew.johnson@company.com",
+    "phone": "+1 (555) 789-2222",
+    "salary": 68000,
+    "status": "Active",
+    "startDate": "Sep 30, 2022",
+    "performance": 84,
+    "location": "Phoenix, AZ",
+    "team": "HR",
+    "manager": "Amanda Foster",
+    "projects": []
+  },
+  {
+    "id": "21",
+    "employee": "Ava Thompson",
+    "position": "Senior Sales Rep",
+    "department": "Sales",
+    "email": "ava.thompson@company.com",
+    "phone": "+1 (555) 890-3333",
+    "salary": 105000,
+    "status": "On Leave",
+    "startDate": "Feb 14, 2020",
+    "performance": 80,
+    "location": "Dallas, TX",
+    "team": "Sales",
+    "manager": "Christopher White",
+    "projects": []
+  },
+  {
+    "id": "22",
+    "employee": "Ethan Davis",
+    "position": "Financial Analyst",
+    "department": "Analytics",
+    "email": "ethan.davis@company.com",
+    "phone": "+1 (555) 678-3333",
+    "salary": 92000,
+    "status": "Active",
+    "startDate": "Apr 11, 2021",
+    "performance": 91,
+    "location": "Charlotte, NC",
+    "team": "Analytics",
+    "manager": "Lisa Anderson",
+    "projects": [
+      {
+        "name": "Budget Planning",
+        "role": "Analyst",
+        "status": "Active",
+        "budget": "$50,000"
+      }
+    ]
+  },
+  {
+    "id": "23",
+    "employee": "Mia Wilson",
+    "position": "Recruitment Specialist",
+    "department": "Human Resources",
+    "email": "mia.wilson@company.com",
+    "phone": "+1 (555) 789-3333",
+    "salary": 72000,
+    "status": "Active",
+    "startDate": "Nov 05, 2021",
+    "performance": 87,
+    "location": "Atlanta, GA",
+    "team": "HR",
+    "manager": "Amanda Foster",
+    "projects": []
+  },
+  {
+    "id": "24",
+    "employee": "William Brown",
+    "position": "SEO Specialist",
+    "department": "Marketing",
+    "email": "william.brown@company.com",
+    "phone": "+1 (555) 567-3333",
+    "salary": 79000,
+    "status": "Active",
+    "startDate": "Aug 19, 2022",
+    "performance": 86,
+    "location": "Tampa, FL",
+    "team": "Marketing",
+    "manager": "Thomas Garcia",
+    "projects": [
+      {
+        "name": "SEO Optimization",
+        "role": "Specialist",
+        "status": "Active",
+        "budget": "$65,000"
+      }
+    ]
+  },
+  {
+    "id": "25",
+    "employee": "Charlotte Garcia",
+    "position": "Customer Success Manager",
+    "department": "Sales",
+    "email": "charlotte.garcia@company.com",
+    "phone": "+1 (555) 890-4444",
+    "salary": 95000,
+    "status": "Active",
+    "startDate": "Mar 28, 2020",
+    "performance": 93,
+    "location": "San Francisco, CA",
+    "team": "Sales",
+    "manager": "Christopher White",
+    "projects": [
+      {
+        "name": "Client Retention",
+        "role": "Manager",
+        "status": "Active",
+        "budget": "$110,000"
+      }
+    ]
+  }
+]

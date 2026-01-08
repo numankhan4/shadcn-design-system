@@ -4,6 +4,11 @@
   "description": "Extended component variations for C4 design system - installable via CLI",
   "type": "module",
   "main": "registry.json",
+  "sideEffects": false,
+  "exports": {
+    "./registry.json": "./registry.json",
+    "./components/*": "./components/*"
+  },
   "files": [
     "registry.json",
     "components/**/*",
@@ -15,13 +20,12 @@
     "validate": "node scripts/validate-components.js",
     "create": "node scripts/create-variant.js",
     "create-component": "node scripts/create-component.js",
-    "copy-component-to-reactui": "node scripts/copy-to-reactui-variants",
+    "copy-to-storybook": "node scripts/copy-to-reactui-variants",
     "sync:storybook": "node scripts/sync-to-storybook.js",
     "test": "node scripts/test-variants.js"
   },
   "dependencies": {
     "color": "^5.0.2",
-    "lucide-react": "^0.400.0",
     "radix-ui": "^1.4.3",
     "@radix-ui/react-slider": "^1.3.6",
     "class-variance-authority": "^0.7.1",
@@ -30,6 +34,7 @@
   "peerDependencies": {
     "@c4/reactui": ">=0.1.0",
     "@c4/shad-icons": ">=0.1.0",
+    "lucide-react": ">=0.400.0",
     "react": ">=18.0.0",
     "react-dom": ">=18.0.0",
     "clsx": ">=2.0.0",

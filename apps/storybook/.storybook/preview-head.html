@@ -1,0 +1,244 @@
+<!--
+  Storybook Preview Customization
+  This file contains styles and scripts for the Storybook preview iframe
+  (where stories are rendered)
+-->
+
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+  /* Apply Inter to all elements */
+  *,
+  *::before,
+  *::after {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  }
+
+  /* Target all headings and text elements */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  p,
+  span,
+  div,
+  a,
+  button,
+  input,
+  textarea,
+  select,
+  label,
+  li,
+  td,
+  th {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  }
+
+  /* Target Storybook docs elements */
+  .sbdocs,
+  .sbdocs-wrapper,
+  .sbdocs-content,
+  [class*="sbdocs"],
+  [class*="css-"] {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  }
+
+  /* ============================================
+     DARK MODE FIXES - Preview Iframe (Story Content Area)
+     ============================================ */
+
+  /* Base background and text colors for preview iframe */
+  #storybook-root,
+  #storybook-docs,
+  body.sb-show-main {
+    background-color: var(--background) !important;
+    color: var(--foreground) !important;
+  }
+
+  [data-testid="tooltip"] {
+    background-color: var(--background) !important;
+    box-shadow: var(--shadow-default-sm) !important;
+  }
+
+  .sb-bar[data-test-id="sb-preview-toolbar"] {
+    background-color: var(--background) !important;
+  }
+
+  [data-testid="tooltip"] button span {
+    color: var(--foreground) !important;
+  }
+
+  [data-testid="tooltip"] a span {
+    color: var(--foreground) !important;
+  }
+
+  [data-testid="tooltip"] button span code {
+    background-color: var(--background) !important;
+  }
+
+  /* Docs wrapper and content - FIX */
+  .sbdocs-wrapper,
+  .sbdocs-content,
+  .sbdocs-content .docblock-argstable,
+  .sbdocs-content .docblock-argstable thead,
+  .sbdocs-content .docblock-argstable tbody td,
+  .docs-story,
+  .docs-story>div,
+  .sbdocs-preview,
+  /* .sbdocs-preview>div, */
+  #storybook-preview-wrapper .sb-show-main {
+    background-color: var(--background) !important;
+    color: var(--foreground) !important;
+  }
+
+  /* pre,
+  code {
+    color: var(--foreground);
+    border: 1px solid;
+    border-color: var(--border);
+  } */
+  /* pre span[class=""] {
+    color: var(--foreground) !important;
+  }
+
+  pre span[class=""],
+  pre span:not([class*=" "]) {
+    color: var(--foreground) !important;
+  } */
+
+  /* pre .token.imports,
+  pre .token.plain-text,
+   pre .token.function,
+  pre .token.punctuation {
+     color: var(--foreground) !important;
+  } */
+
+  pre .docblock-source {
+    border: 1px solid var(--border) !important;
+  }
+
+  [data-theme="dark"] pre .docblock-source pre {
+    background-color: #101010 !important;
+    color: var(--foreground) !important;
+    border: 1px solid var(--border) !important;
+  }
+
+  [data-theme="dark"] pre .docblock-source pre .token.imports,
+  [data-theme="dark"] pre .docblock-source pre .token.plain-text,
+  [data-theme="dark"] pre .docblock-source pre .token.function,
+  [data-theme="dark"] pre .docblock-source pre .token.punctuation {
+    color: var(--foreground) !important;
+  }
+
+
+
+  /* Table of Contents - FIX */
+  .toc-wrapper,
+  .toc-wrapper h3,
+  .toc-wrapper a,
+  .toc-wrapper li {
+    color: var(--muted-foreground) !important;
+    background-color: transparent !important;
+  }
+
+  .toc-wrapper a:hover {
+    color: var(--foreground) !important;
+  }
+</style>
+
+
+
+
+
+<script>
+  if (typeof window !== 'undefined' && !window.require) {
+    window.require = function (m) { console.warn('require:', m); return {}; };
+  }
+</script>
+<script>
+  if (typeof window !== 'undefined' && !window.global) window.global = window;
+</script>
+
+<script>
+  window.pvTheme = function (t, s) {
+    document.documentElement.setAttribute('data-theme', t);
+    if (s) document.documentElement.style.fontSize = s + 'px';
+  };
+</script>
+<script>
+  window.pvTheme.toggle = function (t) {
+    var isDark = t === 'dark' || t === 'highContrastDark';
+    document.documentElement.classList.toggle('dark', isDark);
+  };
+</script>
+<script>
+  window.pvTheme.notify = function (t, s) {
+    try { window.parent.postMessage({ type: 'STORYBOOK_THEME_CHANGE', theme: t, textSize: s || '16' }, '*'); }
+    catch (e) { }
+  };
+</script>
+<script>
+  var origPvTheme = window.pvTheme;
+  window.pvTheme = function (t, s) { origPvTheme(t, s); window.pvTheme.toggle(t); window.pvTheme.notify(t, s); };
+</script>
+<script>
+  (function () {
+    var c = window.__STORYBOOK_ADDONS_CHANNEL__; if (!c) return;
+    c.on('globalsUpdated', function (d) { if (d.globals && d.globals.theme) window.pvTheme(d.globals.theme, d.globals.textSize); });
+  })();
+</script>
+<script>
+  (function () {
+    var c = window.__STORYBOOK_ADDONS_CHANNEL__; if (c) c.emit('getGlobals');
+  })();
+</script>
+<script>
+  window.addEventListener('message', function (e) {
+    if (e.data && e.data.type === 'STORYBOOK_THEME_APPLY') window.pvTheme(e.data.theme, e.data.textSize);
+  });
+</script>
+<script>
+  // Hide TOC on Welcome page
+  function hideTocOnWelcomePage() {
+    const currentPath = window.location.href;
+    const isWelcomePage = currentPath.toLowerCase().includes('introduction-welcome');
+
+    // Target the exact TOC containers by class
+    const selectors = [
+      '.css-1wizkyk',
+      '.css-q7khkg',
+      '.toc-wrapper',
+      'p.css-ghy3je'
+    ];
+
+    selectors.forEach(selector => {
+      document.querySelectorAll(selector).forEach(el => {
+        if (isWelcomePage) {
+          el.style.setProperty('display', 'none', 'important');
+        } else {
+          el.style.removeProperty('display');
+        }
+      });
+    });
+  }
+
+  // Run when DOM is ready
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', hideTocOnWelcomePage);
+  } else {
+    hideTocOnWelcomePage();
+  }
+
+  // Watch for dynamic content changes
+  const tocObserver = new MutationObserver(() => {
+    setTimeout(hideTocOnWelcomePage, 50);
+  });
+
+  tocObserver.observe(document.documentElement, { childList: true, subtree: true });
+
+  // Periodic fallback check
+  setInterval(hideTocOnWelcomePage, 300);
+</script>

@@ -1,0 +1,551 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Developer/Theming" />
+
+<div className="sb-unstyled bg-background text-foreground p-6 rounded-xl max-w-5xl mx-auto space-y-10">
+
+{/* Header */}
+<div className="text-center space-y-4 pb-6 border-b border-border">
+  <h1 className="text-3xl font-bold text-foreground">🎨 Theming Guide</h1>
+  <p className="text-muted-foreground">Complete guide to customizing and extending the Component4 Design System theming capabilities.</p>
+</div>
+
+<div className="bg-primary/10 border border-primary/20 rounded-lg p-6 text-center">
+  <h2 className="text-xl font-semibold text-foreground">🚀 Enterprise-Grade Theming</h2>
+  <p className="text-muted-foreground mt-2">Built on design tokens with automatic CSS generation and seamless integration</p>
+</div>
+
+{/* Architecture Overview */}
+<section className="space-y-4">
+  <h2 className="text-xl font-semibold text-foreground flex items-center gap-2"><span>🏗️</span> Architecture Overview</h2>
+  <p className="text-foreground">The Component4 Design System provides a powerful theming solution built on design tokens:</p>
+  <pre className="bg-muted rounded-lg p-4 text-sm font-mono overflow-auto text-foreground border border-border">
+{`@c4/design-tokens     # Source of truth for all design decisions
+├── Core Tokens              # Semantic color definitions
+├── Theme Variants           # Light, dark, contrast themes  
+├── Platform Exports         # CSS, JS, SASS, Tailwind outputs
+└── Enhanced Build System    # Hot-reload & validation
+
+@c4/reactui  # Design token consumers
+├── Auto-generated Tokens    # Synced from design-tokens
+├── Tailwind Integration     # Shade variants & CSS custom properties
+└── Theme-aware Components   # Button, ThemeProvider, etc.`}
+  </pre>
+</section>
+
+{/* Available Themes */}
+<section className="space-y-4">
+  <h2 className="text-xl font-semibold text-foreground flex items-center gap-2"><span>🎯</span> Available Themes</h2>
+  <div className="overflow-x-auto">
+    <table className="w-full text-sm border-collapse">
+      <thead>
+        <tr className="bg-muted text-muted-foreground">
+          <th className="text-left p-3 font-medium border-b border-border">Theme</th>
+          <th className="text-left p-3 font-medium border-b border-border">Description</th>
+          <th className="text-left p-3 font-medium border-b border-border">Usage</th>
+        </tr>
+      </thead>
+      <tbody className="bg-card">
+        <tr className="border-b border-border"><td className="p-3 font-mono text-foreground">light</td><td className="p-3 text-foreground">Default light theme with brand colors</td><td className="p-3 text-muted-foreground">Professional, clean look</td></tr>
+        <tr className="border-b border-border"><td className="p-3 font-mono text-foreground">dark</td><td className="p-3 text-foreground">Dark mode variant</td><td className="p-3 text-muted-foreground">Optimized for low-light environments</td></tr>
+        <tr><td className="p-3 font-mono text-foreground">contrast</td><td className="p-3 text-foreground">High contrast theme</td><td className="p-3 text-muted-foreground">Accessibility compliance (WCAG AA)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+{/* Quick Setup */}
+<section className="space-y-4">
+  <h2 className="text-xl font-semibold text-foreground flex items-center gap-2"><span>⚡</span> Quick Setup</h2>
+  
+  <div className="bg-card border border-border rounded-lg p-6 space-y-4">
+    <h3 className="font-semibold text-foreground">1. Installation</h3>
+    <pre className="bg-muted rounded-lg p-4 text-sm font-mono overflow-auto text-foreground border border-border">
+{`# Install the design system packages
+npm install @c4/design-tokens @c4/reactui
+
+# For Tailwind CSS integration
+npm install tailwindcss class-variance-authority clsx tailwind-merge`}
+    </pre>
+  </div>
+
+  <div className="bg-card border border-border rounded-lg p-6 space-y-4">
+    <h3 className="font-semibold text-foreground">2. CSS Integration</h3>
+    <pre className="bg-muted rounded-lg p-4 text-sm font-mono overflow-auto text-foreground border border-border">
+{`/* In your main CSS file */
+@import '@c4/design-tokens/tokens.css';
+
+/* Or import from reactui (includes tokens) */
+@import '@c4/reactui/index.css';`}
+    </pre>
+  </div>
+
+  <div className="bg-card border border-border rounded-lg p-6 space-y-4">
+    <h3 className="font-semibold text-foreground">3. Tailwind CSS 4 Integration</h3>
+    <pre className="bg-muted rounded-lg p-4 text-sm font-mono overflow-auto text-foreground border border-border">
+{`/* app.css - Tailwind CSS v4 */
+@import 'tailwindcss';
+@import '@c4/design-tokens/tokens.css';
+
+/* The design tokens provide CSS custom properties */
+/* that work with Tailwind's color utilities */`}
+    </pre>
+  </div>
+</section>
+
+{/* ThemeProvider Setup */}
+<section className="space-y-4">
+  <h2 className="text-xl font-semibold text-foreground flex items-center gap-2"><span>🔌</span> ThemeProvider Setup</h2>
+  <div className="bg-card border border-border rounded-lg p-6 space-y-4">
+    <pre className="bg-muted rounded-lg p-4 text-sm font-mono overflow-auto text-foreground border border-border">
+{`// App.tsx
+import '@c4/reactui/index.css';
+import { ThemeProvider } from '@c4/reactui';
+
+function App() {
+  return (
+    <ThemeProvider defaultTheme="light">
+      {/* Your app content */}
+    </ThemeProvider>
+  );
+}`}
+    </pre>
+  </div>
+</section>
+
+{/* Common Usage Patterns */}
+<section className="space-y-6">
+  <h2 className="text-xl font-semibold text-foreground flex items-center gap-2"><span>📋</span> Common Usage Patterns</h2>
+  
+  <div className="bg-card border border-border rounded-lg p-6 space-y-4">
+    <h3 className="font-semibold text-foreground">Pattern 1: Zero Configuration (Simplest)</h3>
+    <pre className="bg-muted rounded-lg p-4 text-sm font-mono overflow-auto text-foreground border border-border">
+{`// Just import and use - defaults work out of the box!
+import { Button } from '@c4/reactui';
+
+function App() {
+  return <Button>Click Me</Button>;
+}`}
+    </pre>
+  </div>
+
+  <div className="bg-card border border-border rounded-lg p-6 space-y-4">
+    <h3 className="font-semibold text-foreground">Pattern 2: Simple CSS Override</h3>
+    <pre className="bg-muted rounded-lg p-4 text-sm font-mono overflow-auto text-foreground border border-border">
+{`/* your-app/globals.css */
+@import '@c4/reactui/dist/index.css';
+
+/* Override just your brand colors */
+:root {
+  --primary: 280 100% 70%;        /* Purple instead of blue */
+  --brand-primary: 280 100% 70%;  /* Match your brand */
+  --accent: 320 80% 60%;          /* Pink accent */
+}`}
+    </pre>
+  </div>
+
+  <div className="bg-card border border-border rounded-lg p-6 space-y-4">
+    <h3 className="font-semibold text-foreground">Pattern 3: Full Theme Provider (Recommended)</h3>
+    <pre className="bg-muted rounded-lg p-4 text-sm font-mono overflow-auto text-foreground border border-border">
+{`// app.tsx
+import { ThemeProvider, ThemeSelect } from '@c4/reactui';
+
+function App() {
+  return (
+    <ThemeProvider defaultTheme="light">
+      <header>
+        <ThemeSelect /> {/* Theme dropdown selector */}
+      </header>
+      {/* Your app content */}
+    </ThemeProvider>
+  );
+}`}
+    </pre>
+  </div>
+
+  <div className="bg-card border border-border rounded-lg p-6 space-y-4">
+    <h3 className="font-semibold text-foreground">Theme Switcher Components</h3>
+    <pre className="bg-muted rounded-lg p-4 text-sm font-mono overflow-auto text-foreground border border-border">
+{`import { ThemeProvider, ThemeSwitcher } from '@c4/reactui';
+import { Sun, Moon } from '@c4/shad-icons'; // or your icon library
+
+// Default dropdown select
+<ThemeSwitcher />
+
+// With custom icons
+<ThemeSwitcher 
+  lightIcon={<Sun className="h-4 w-4" />}
+  darkIcon={<Moon className="h-4 w-4" />}
+/>
+
+// Button variant with icons
+<ThemeProvider switcherVariant="button">
+  <ThemeSwitcher 
+    lightIcon={<Sun />}
+    darkIcon={<Moon />}
+  />
+</ThemeProvider>`}
+    </pre>
+  </div>
+
+  <div className="overflow-x-auto">
+    <table className="w-full text-sm border-collapse">
+      <thead>
+        <tr className="bg-muted text-muted-foreground">
+          <th className="text-left p-3 font-medium border-b border-border">Prop</th>
+          <th className="text-left p-3 font-medium border-b border-border">Type</th>
+          <th className="text-left p-3 font-medium border-b border-border">Default</th>
+          <th className="text-left p-3 font-medium border-b border-border">Description</th>
+        </tr>
+      </thead>
+      <tbody className="bg-card">
+        <tr className="border-b border-border"><td className="p-3 font-mono text-foreground">lightIcon</td><td className="p-3 text-foreground">ReactNode</td><td className="p-3 text-muted-foreground">undefined</td><td className="p-3 text-foreground">Custom icon for light theme</td></tr>
+        <tr className="border-b border-border"><td className="p-3 font-mono text-foreground">darkIcon</td><td className="p-3 text-foreground">ReactNode</td><td className="p-3 text-muted-foreground">undefined</td><td className="p-3 text-foreground">Custom icon for dark theme</td></tr>
+        <tr className="border-b border-border"><td className="p-3 font-mono text-foreground">className</td><td className="p-3 text-foreground">string</td><td className="p-3 text-muted-foreground">undefined</td><td className="p-3 text-foreground">Additional CSS classes</td></tr>
+        <tr><td className="p-3 font-mono text-foreground">variant</td><td className="p-3 text-foreground">'default' | 'button'</td><td className="p-3 text-muted-foreground">'default'</td><td className="p-3 text-foreground">Switcher UI variant</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+{/* Industry-Specific Themes */}
+<section className="space-y-4">
+  <h2 className="text-xl font-semibold text-foreground flex items-center gap-2"><span>🏢</span> Industry-Specific Themes</h2>
+  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+    <div className="bg-card border border-border rounded-lg p-4 space-y-3">
+      <h4 className="font-medium text-foreground">Corporate Blue</h4>
+      <pre className="bg-muted rounded p-2 text-xs font-mono text-foreground overflow-auto">
+{`:root {
+  --brand-primary: 220 90% 56%;
+  --brand-accent: 220 70% 70%;
+  --secondary: 210 40% 96%;
+}`}
+      </pre>
+    </div>
+    <div className="bg-card border border-border rounded-lg p-4 space-y-3">
+      <h4 className="font-medium text-foreground">Healthcare Green</h4>
+      <pre className="bg-muted rounded p-2 text-xs font-mono text-foreground overflow-auto">
+{`:root {
+  --primary: 142 76% 36%;
+  --brand-primary: 142 76% 36%;
+  --success: 142 76% 36%;
+}`}
+      </pre>
+    </div>
+    <div className="bg-card border border-border rounded-lg p-4 space-y-3">
+      <h4 className="font-medium text-foreground">E-commerce Orange</h4>
+      <pre className="bg-muted rounded p-2 text-xs font-mono text-foreground overflow-auto">
+{`:root {
+  --primary: 25 95% 53%;
+  --brand-primary: 25 95% 53%;
+  --brand-accent: 45 100% 60%;
+}`}
+      </pre>
+    </div>
+  </div>
+</section>
+
+{/* Theme Application */}
+<section className="space-y-4">
+  <h2 className="text-xl font-semibold text-foreground flex items-center gap-2"><span>🎛️</span> Theme Application</h2>
+  
+  <div className="bg-card border border-border rounded-lg p-6 space-y-4">
+    <h3 className="font-semibold text-foreground">Programmatic Theme Switching</h3>
+    <pre className="bg-muted rounded-lg p-4 text-sm font-mono overflow-auto text-foreground border border-border">
+{`import { useTheme, ThemeSwitcher } from '@c4/reactui';
+
+function MyComponent() {
+  const { theme, setTheme } = useTheme();
+  
+  // Get current theme
+  console.log(theme); // 'light' | 'dark' | 'system'
+  
+  // Switch theme programmatically
+  setTheme('dark');
+  
+  // Or use the built-in switcher component
+  return <ThemeSwitcher />;
+}`}
+    </pre>
+  </div>
+
+  <div className="bg-card border border-border rounded-lg p-6 space-y-4">
+    <h3 className="font-semibold text-foreground">Manual Theme Classes</h3>
+    <pre className="bg-muted rounded-lg p-4 text-sm font-mono overflow-auto text-foreground border border-border">
+{`<!-- Default (light) theme -->
+<div class="bg-background text-foreground">Content</div>
+
+<!-- Dark theme -->
+<div class="dark">
+  <div class="bg-background text-foreground">Dark content</div>
+</div>
+
+<!-- High contrast theme -->
+<div class="theme-contrast">
+  <div class="bg-background text-foreground">High contrast content</div>
+</div>`}
+    </pre>
+  </div>
+</section>
+
+{/* Creating Custom Themes */}
+<section className="space-y-4">
+  <h2 className="text-xl font-semibold text-foreground flex items-center gap-2"><span>🎨</span> Creating Custom Themes</h2>
+  
+  <div className="bg-card border border-border rounded-lg p-6 space-y-4">
+    <h3 className="font-semibold text-foreground">Define Your Theme</h3>
+    <pre className="bg-muted rounded-lg p-4 text-sm font-mono overflow-auto text-foreground border border-border">
+{`// custom-theme.ts
+import type { Theme } from '@c4/design-tokens';
+
+export const myBrandTheme: Theme = {
+  name: "My Brand Theme",
+  cssVars: {
+    "--primary": "220 100% 50%",
+    "--primary-foreground": "0 0% 100%",
+    "--secondary": "210 40% 98%",
+    "--secondary-foreground": "222 84% 5%",
+    "--background": "0 0% 100%",
+    "--foreground": "222 84% 5%",
+    "--muted": "210 40% 96%",
+    "--muted-foreground": "215 16% 47%",
+    "--border": "214 32% 91%",
+    "--card": "0 0% 100%",
+    "--card-foreground": "222 84% 5%",
+  }
+};`}
+    </pre>
+  </div>
+
+  <div className="bg-card border border-border rounded-lg p-6 space-y-4">
+    <h3 className="font-semibold text-foreground">Register Your Theme</h3>
+    <pre className="bg-muted rounded-lg p-4 text-sm font-mono overflow-auto text-foreground border border-border">
+{`// theme-registry.ts
+export const customThemes = {
+  light: lightTheme,
+  dark: darkTheme,
+  contrast: contrastTheme,
+  brand: myBrandTheme,
+} as const;
+
+export function applyCustomTheme(themeName: keyof typeof customThemes) {
+  const theme = customThemes[themeName];
+  applyTheme(theme);
+}`}
+    </pre>
+  </div>
+
+  <div className="bg-card border border-border rounded-lg p-6 space-y-4">
+    <h3 className="font-semibold text-foreground">Use Custom Theme</h3>
+    <pre className="bg-muted rounded-lg p-4 text-sm font-mono overflow-auto text-foreground border border-border">
+{`import { applyCustomTheme, customThemes } from './theme-registry';
+
+function CustomThemeSwitcher() {
+  return (
+    <select onChange={(e) => applyCustomTheme(e.target.value)}>
+      {Object.keys(customThemes).map(theme => (
+        <option key={theme} value={theme}>
+          {theme.charAt(0).toUpperCase() + theme.slice(1)}
+        </option>
+      ))}
+    </select>
+  );
+}`}
+    </pre>
+  </div>
+</section>
+
+{/* Advanced Configuration */}
+<section className="space-y-4">
+  <h2 className="text-xl font-semibold text-foreground flex items-center gap-2"><span>🔧</span> Advanced Configuration</h2>
+
+  <div className="bg-card border border-border rounded-lg p-6 space-y-4">
+    <h3 className="font-semibold text-foreground">Color Shade Generation</h3>
+    <p className="text-foreground text-sm">The system automatically generates shade variants (50-950) for all color tokens:</p>
+    <pre className="bg-muted rounded-lg p-4 text-sm font-mono overflow-auto text-foreground border border-border">
+{`// Your primary color automatically generates:
+'--primary-50': '...',   // Lightest
+'--primary-100': '...',
+// ... through to
+'--primary-900': '...',
+'--primary-950': '...',  // Darkest
+
+// Use in Tailwind:
+<div class="bg-primary-100 text-primary-900">
+  Light background with dark text
+</div>`}
+    </pre>
+  </div>
+
+  <div className="bg-card border border-border rounded-lg p-6 space-y-4">
+    <h3 className="font-semibold text-foreground">CSS Custom Properties</h3>
+    <pre className="bg-muted rounded-lg p-4 text-sm font-mono overflow-auto text-foreground border border-border">
+{`/* Access theme variables in CSS */
+.my-component {
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+  border: 1px solid hsl(var(--border));
+}
+
+/* Dark mode overrides automatically */
+.dark .my-component {
+  background: hsl(var(--primary));
+}`}
+    </pre>
+  </div>
+</section>
+
+{/* CSS Variable Reference */}
+<section className="space-y-4">
+  <h2 className="text-xl font-semibold text-foreground flex items-center gap-2"><span>📋</span> CSS Variable Reference</h2>
+
+  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div className="bg-card border border-border rounded-lg p-5 space-y-3">
+      <h4 className="font-semibold text-foreground">Core Theme Colors</h4>
+      <pre className="bg-muted rounded p-3 text-xs font-mono text-foreground overflow-auto">
+{`--primary, --primary-foreground
+--secondary, --secondary-foreground
+--background, --foreground
+--muted, --muted-foreground
+--accent, --accent-foreground`}
+      </pre>
+    </div>
+    <div className="bg-card border border-border rounded-lg p-5 space-y-3">
+      <h4 className="font-semibold text-foreground">Semantic Colors</h4>
+      <pre className="bg-muted rounded p-3 text-xs font-mono text-foreground overflow-auto">
+{`--success, --warning
+--destructive, --info
+--border, --input
+--ring, --card, --popover`}
+      </pre>
+    </div>
+  </div>
+</section>
+
+{/* Troubleshooting */}
+<section className="space-y-4">
+  <h2 className="text-xl font-semibold text-foreground flex items-center gap-2"><span>🔍</span> Troubleshooting</h2>
+
+  <div className="bg-warning/10 border border-warning/20 rounded-lg p-6 space-y-4">
+    <h3 className="font-semibold text-foreground">"Cannot resolve @c4/design-tokens"</h3>
+    <pre className="bg-muted rounded-lg p-4 text-sm font-mono overflow-auto text-foreground border border-border">
+{`# Ensure packages are built (from root)
+pnpm build
+
+# Or build individually
+pnpm --filter @c4/design-tokens build
+pnpm --filter @c4/reactui build`}
+    </pre>
+  </div>
+
+  <div className="bg-warning/10 border border-warning/20 rounded-lg p-6 space-y-4">
+    <h3 className="font-semibold text-foreground">Tailwind Classes Not Working</h3>
+    <pre className="bg-muted rounded-lg p-4 text-sm font-mono overflow-auto text-foreground border border-border">
+{`/* Ensure CSS imports are correct */
+@import 'tailwindcss';
+@import '@c4/design-tokens/tokens.css';
+
+/* Tokens provide CSS variables used by Tailwind utilities */`}
+    </pre>
+  </div>
+
+  <div className="bg-warning/10 border border-warning/20 rounded-lg p-6 space-y-4">
+    <h3 className="font-semibold text-foreground">Themes Not Switching</h3>
+    <pre className="bg-muted rounded-lg p-4 text-sm font-mono overflow-auto text-foreground border border-border">
+{`// Ensure ThemeProvider wraps your app
+import { ThemeProvider } from '@c4/reactui';
+
+function App() {
+  return (
+    <ThemeProvider defaultTheme="light">
+      {/* Your app */}
+    </ThemeProvider>
+  );
+}`}
+    </pre>
+  </div>
+</section>
+
+{/* API Reference */}
+<section className="space-y-4">
+  <h2 className="text-xl font-semibold text-foreground flex items-center gap-2"><span>📚</span> API Reference</h2>
+
+  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div className="bg-card border border-border rounded-lg p-5 space-y-3">
+      <h4 className="font-semibold text-foreground">Design Tokens Exports</h4>
+      <ul className="space-y-1 text-sm text-foreground">
+        <li className="flex items-start gap-2"><span className="text-primary">•</span><code className="text-xs bg-muted px-1 rounded">tokens.css</code> - CSS custom properties</li>
+        <li className="flex items-start gap-2"><span className="text-primary">•</span><code className="text-xs bg-muted px-1 rounded">tokens.theme.css</code> - Theme variants</li>
+        <li className="flex items-start gap-2"><span className="text-primary">•</span><code className="text-xs bg-muted px-1 rounded">theme</code> - Tailwind theme config</li>
+        <li className="flex items-start gap-2"><span className="text-primary">•</span><code className="text-xs bg-muted px-1 rounded">primitives.json</code> - Raw token data</li>
+      </ul>
+    </div>
+    <div className="bg-card border border-border rounded-lg p-5 space-y-3">
+      <h4 className="font-semibold text-foreground">React Components & Hooks</h4>
+      <ul className="space-y-1 text-sm text-foreground">
+        <li className="flex items-start gap-2"><span className="text-primary">•</span><code className="text-xs bg-muted px-1 rounded">&lt;ThemeProvider&gt;</code></li>
+        <li className="flex items-start gap-2"><span className="text-primary">•</span><code className="text-xs bg-muted px-1 rounded">&lt;ThemeSwitcher&gt;</code></li>
+        <li className="flex items-start gap-2"><span className="text-primary">•</span><code className="text-xs bg-muted px-1 rounded">&lt;ThemeSelect&gt;</code></li>
+        <li className="flex items-start gap-2"><span className="text-primary">•</span><code className="text-xs bg-muted px-1 rounded">&lt;ThemeToggleButton&gt;</code></li>
+        <li className="flex items-start gap-2"><span className="text-primary">•</span><code className="text-xs bg-muted px-1 rounded">useTheme()</code></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+{/* Best Practices */}
+<section className="space-y-4">
+  <h2 className="text-xl font-semibold text-foreground flex items-center gap-2"><span>🎯</span> Best Practices</h2>
+
+  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div className="bg-success/10 border border-success/20 rounded-lg p-5 space-y-3">
+      <h4 className="font-semibold text-foreground flex items-center gap-2"><span className="text-success">✅</span> Do's</h4>
+      <ul className="space-y-2 text-sm text-foreground">
+        <li>• Use semantic color tokens</li>
+        <li>• Leverage automatic shade generation</li>
+        <li>• Test in light and dark modes</li>
+        <li>• Use CSS custom properties</li>
+        <li>• Implement proper contrast ratios</li>
+      </ul>
+    </div>
+    <div className="bg-destructive/10 border border-destructive/20 rounded-lg p-5 space-y-3">
+      <h4 className="font-semibold text-foreground flex items-center gap-2"><span className="text-destructive">❌</span> Don'ts</h4>
+      <ul className="space-y-2 text-sm text-foreground">
+        <li>• Hardcode color values</li>
+        <li>• Override with !important</li>
+        <li>• Skip accessibility testing</li>
+        <li>• Mix color systems (HSL/RGB/HEX)</li>
+        <li>• Skip shade variants for complex UIs</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+{/* Next Steps */}
+<section className="space-y-4">
+  <h2 className="text-xl font-semibold text-foreground flex items-center gap-2"><span>🚀</span> Next Steps</h2>
+  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+    <a href="/?path=/docs/developer-development-checklist--docs" className="block bg-card border border-border rounded-lg p-4 hover:border-primary transition-colors">
+      <span className="text-2xl">✅</span>
+      <h4 className="font-medium text-foreground mt-2">Development Checklist</h4>
+      <p className="text-sm text-muted-foreground">Step-by-step component checklist</p>
+    </a>
+    <a href="/?path=/docs/developer-testing-guide--docs" className="block bg-card border border-border rounded-lg p-4 hover:border-primary transition-colors">
+      <span className="text-2xl">🧪</span>
+      <h4 className="font-medium text-foreground mt-2">Testing Guide</h4>
+      <p className="text-sm text-muted-foreground">Accessibility and visual testing</p>
+    </a>
+    <a href="/?path=/docs/developer-maintenance--docs" className="block bg-card border border-border rounded-lg p-4 hover:border-primary transition-colors">
+      <span className="text-2xl">🔧</span>
+      <h4 className="font-medium text-foreground mt-2">Maintenance</h4>
+      <p className="text-sm text-muted-foreground">Deployment and releases</p>
+    </a>
+  </div>
+</section>
+
+{/* Footer */}
+<div className="bg-muted rounded-lg p-4 text-center border border-border">
+  <p className="text-foreground"><strong>Need more examples?</strong> Check out the interactive theme demos in the Components section.</p>
+</div>
+
+</div>

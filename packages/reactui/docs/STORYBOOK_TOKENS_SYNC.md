@@ -24,7 +24,7 @@ We've implemented an **automatic token sync system** that:
           ↓
     [sync script]
           ↓
-@c4/reactui/.storybook
+apps/storybook/.storybook
 ├── static/manager-tokens.css (served by Storybook)
 ├── manager-tokens.css (backup reference)
 └── manager-head.html (loads via <link>)
@@ -32,23 +32,15 @@ We've implemented an **automatic token sync system** that:
 
 ## Files Created
 
-### 1. `scripts/sync-tokens-to-storybook.js`
+### 1. `apps/storybook/scripts/sync-tokens-to-storybook.js`
 Copies design tokens from the design-tokens package to Storybook's static directory.
 
 **Usage:**
 ```bash
-npm run storybook:sync-tokens
+pnpm --filter @c4/storybook run sync-tokens
 ```
 
-### 2. `scripts/watch-tokens-to-storybook.js`
-Watches the design tokens file and automatically syncs changes during development.
-
-**Usage:**
-```bash
-npm run storybook:watch-tokens
-```
-
-### 3. `.storybook/static/manager-tokens.css`
+### 2. `.storybook/static/manager-tokens.css`
 Auto-generated file containing all design tokens. **DO NOT EDIT MANUALLY**.
 **DO NOT COMMIT TO GIT** - Added to .gitignore, regenerated on every build.
 
@@ -63,13 +55,7 @@ Backup copy for reference. **DO NOT EDIT MANUALLY**.
 The sync happens automatically when you start Storybook:
 
 ```bash
-npm run storybook
-```
-
-For live token updates during development, run the watch script in a separate terminal:
-
-```bash
-npm run storybook:watch-tokens
+pnpm --filter @c4/storybook run storybook
 ```
 
 ### Build
@@ -77,7 +63,7 @@ npm run storybook:watch-tokens
 The sync happens automatically during build:
 
 ```bash
-npm run storybook:build
+pnpm --filter @c4/storybook run build
 ```
 
 ### Manual Sync
@@ -85,7 +71,7 @@ npm run storybook:build
 If you need to manually sync tokens:
 
 ```bash
-npm run storybook:sync-tokens
+pnpm --filter @c4/storybook run sync-tokens
 ```
 
 ## Manager-Specific Variables
@@ -132,7 +118,6 @@ import '../src/index.css'; // Contains token imports
 ✅ **Single Source of Truth** - Tokens always come from `@c4/design-tokens`
 ✅ **Automatic Updates** - No manual copying of CSS variables
 ✅ **Type Safety** - Token changes automatically propagate
-✅ **Development Workflow** - Watch mode for real-time updates
 ✅ **Build Integration** - Automatic sync on every build
 ✅ **Zero Maintenance** - Works seamlessly with token updates
 
@@ -147,13 +132,10 @@ When design tokens are updated:
 
 2. **Sync to Storybook:**
    ```bash
-   cd packages/reactui
-   npm run storybook:sync-tokens
+   pnpm --filter @c4/storybook run sync-tokens
    ```
 
 3. **Restart Storybook** (if running)
-
-Or use the watch mode during development for automatic syncing.
 
 ## Troubleshooting
 
@@ -166,7 +148,7 @@ Or use the watch mode during development for automatic syncing.
 
 2. Run the sync script:
    ```bash
-   npm run storybook:sync-tokens
+   pnpm --filter @c4/storybook run sync-tokens
    ```
 
 3. Check that `manager-tokens.css` exists in `.storybook/static/`
@@ -179,7 +161,7 @@ Or use the watch mode during development for automatic syncing.
 
 ### Tokens not updating
 
-1. Run the sync script manually: `npm run storybook:sync-tokens`
+1. Run the sync script manually: `pnpm --filter @c4/storybook run sync-tokens`
 2. Hard refresh Storybook (Ctrl+Shift+R / Cmd+Shift+R)
 3. Clear browser cache
 
@@ -210,14 +192,6 @@ Or use the watch mode during development for automatic syncing.
 - `0` - Success
 - `1` - Source file not found or sync error
 
-### watch-tokens-to-storybook.js
-
-**Features:**
-- Watches `design-tokens/dist/tokens.css` for changes
-- Debounces rapid changes (300ms)
-- Runs initial sync on start
-- Provides real-time feedback
-
 ## Future Enhancements
 
 Potential improvements:
@@ -240,7 +214,7 @@ Like `dist/` or `node_modules/`, it's generated from source and shouldn't be com
 # Production build process:
 1. Clone git repo (no manager-tokens.css)
 2. Build design-tokens: pnpm --filter @c4/design-tokens run build
-3. Build Storybook: pnpm --filter @c4/reactui run storybook:build
+3. Build Storybook: pnpm --filter @c4/storybook run build
    └─ Sync script auto-generates manager-tokens.css ✅
 4. Deploy storybook-static/ (includes manager-tokens.css) ✅
 ```

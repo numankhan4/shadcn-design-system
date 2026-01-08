@@ -494,12 +494,154 @@ function processAsCVAComponent(content, originalContent, filePath, componentName
 }
 
 /**
+ * Apply accessibility enhancements (code-level changes, not just CSS)
+ * Configuration-driven approach for dynamic and reusable enhancements
+ */
+function applyAccessibilityEnhancements(content, componentName, baseConfig) {
+  let modifiedContent = content;
+  let appliedChanges = 0;
+  const appliedSteps = [];
+  
+  if (baseConfig._method !== 'ACCESSIBILITY_ENHANCEMENT') {
+    return { modified: content, applied: false, reason: 'Not an accessibility enhancement' };
+  }
+
+  // Get enhancement steps from config
+  const enhancements = baseConfig._enhancements || [];
+  
+  if (enhancements.length === 0) {
+    return { modified: content, applied: false, reason: 'No enhancements defined in config' };
+  }
+
+  // Process each enhancement step
+  for (const enhancement of enhancements) {
+    const { type, checkExists, pattern, replacement, insertAfter, code, addAttribute } = enhancement;
+
+    // Step 1: Check if already applied (skip if exists)
+    if (checkExists && modifiedContent.includes(checkExists)) {
+      console.log(`      ⏭️  Skipped: ${enhancement.description || 'Enhancement'} (already exists)`);
+      continue;
+    }
+
+    // Step 2: Insert code after a pattern
+    if (type === 'INSERT_CODE' && insertAfter && code) {
+      try {
+        const insertPattern = new RegExp(insertAfter, 's');
+        const match = modifiedContent.match(insertPattern);
+        
+        if (match) {
+          modifiedContent = modifiedContent.replace(insertPattern, match[0] + code);
+          appliedChanges++;
+          appliedSteps.push(enhancement.description || 'Code inserted');
+        } else {
+          console.log(`      ⚠️  Pattern not found: ${insertAfter.substring(0, 50)}...`);
+        }
+      } catch (error) {
+        console.log(`      ❌ Error with INSERT_CODE: ${error.message}`);
+      }
+    }
+
+    // Step 3: Add attribute to an element
+    if (type === 'ADD_ATTRIBUTE' && addAttribute) {
+      try {
+        const { element, attribute, value, beforeAttribute } = addAttribute;
+        
+        // Find element and add attribute before specified attribute (e.g., before className)
+        const elementPattern = new RegExp(
+          `(<${escapeRegex(element)}\\s+[^>]*?)(${escapeRegex(beforeAttribute)}=)`,
+          'gs'
+        );
+        
+        const attributeCode = `${attribute}=${value}\n          `;
+        const replaced = modifiedContent.replace(elementPattern, `$1${attributeCode}$2`);
+        
+        if (replaced !== modifiedContent) {
+          modifiedContent = replaced;
+          appliedChanges++;
+          appliedSteps.push(enhancement.description || `Added ${attribute} to ${element}`);
+        } else {
+          console.log(`      ⚠️  Element not found: ${element}`);
+        }
+      } catch (error) {
+        console.log(`      ❌ Error with ADD_ATTRIBUTE: ${error.message}`);
+      }
+    }
+
+    // Step 4: Pattern-based replacement (find and replace)
+    if (type === 'REPLACE_PATTERN' && pattern && replacement) {
+      try {
+        const replacePattern = new RegExp(pattern, 'gs');
+        const replaced = modifiedContent.replace(replacePattern, replacement);
+        
+        if (replaced !== modifiedContent) {
+          modifiedContent = replaced;
+          appliedChanges++;
+          appliedSteps.push(enhancement.description || 'Pattern replaced');
+        } else {
+          console.log(`      ⚠️  Pattern not found: ${pattern.substring(0, 50)}...`);
+        }
+      } catch (error) {
+        console.log(`      ❌ Error with REPLACE_PATTERN: ${error.message}`);
+      }
+    }
+  }
+
+  if (appliedChanges > 0) {
+    return { 
+      modified: modifiedContent, 
+      applied: true, 
+      reason: `Applied ${appliedChanges} enhancement(s)`,
+      steps: appliedSteps
+    };
+  }
+  
+  return { modified: content, applied: false, reason: 'No enhancements could be applied' };
+}
+
+/**
  * Process non-CVA components with direct class replacements
  */
 function processAsNonCVAComponent(content, originalContent, filePath, componentName, componentMappings) {
   let modifiedContent = content;
   let changesApplied = 0;
   const details = [];
+
+  // Check for accessibility enhancements first
+  for (const [targetFunction, baseConfig] of Object.entries(componentMappings.base || {})) {
+    if (targetFunction.startsWith('_')) continue;
+    
+    if (baseConfig._method === 'ACCESSIBILITY_ENHANCEMENT') {
+      const result = applyAccessibilityEnhancements(modifiedContent, componentName, baseConfig);
+      
+      if (result.applied) {
+        modifiedContent = result.modified;
+        changesApplied++;
+        
+        details.push({
+          component: componentName,
+          location: targetFunction,
+          method: 'ACCESSIBILITY_ENHANCEMENT',
+          changes: baseConfig._changes || [],
+          status: `✅ ${result.reason}`
+        });
+        
+        console.log(`   ✅ ${targetFunction} - ${result.reason}`);
+        if (baseConfig._changes) {
+          baseConfig._changes.forEach(change => {
+            console.log(`      • ${change}`);
+          });
+        }
+      } else {
+        details.push({
+          component: componentName,
+          location: targetFunction,
+          status: `ℹ️  ${result.reason}`
+        });
+        console.log(`   ℹ️  ${targetFunction} - ${result.reason}`);
+      }
+      continue; // Skip normal class replacement processing
+    }
+  }
 
   // Process base class replacements
   for (const [targetFunction, baseConfig] of Object.entries(componentMappings.base || {})) {

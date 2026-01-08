@@ -370,7 +370,7 @@ const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(
                     <label htmlFor={id}
                            className={cn("text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70")}
                     >
-                        {label}{required ? <span className="text-destructive">*</span> : null}
+                        {label}{required ? <span className="text-destructive-alt">*</span> : null}
                     </label>
                 ) : null}
 
@@ -404,13 +404,13 @@ const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(
 
                     {showError && (
                         <div className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2">
-                            <CircleAlertIcon className="h-4 w-4 text-destructive"/>
+                            <CircleAlertIcon className="h-4 w-4 text-destructive-alt"/>
                         </div>
                     )}
                 </div>
 
                 {showError && errorMessage && (
-                    <p className="text-sm text-destructive" role="alert">
+                    <p className="text-sm text-destructive-alt" role="alert">
                         {errorMessage}
                     </p>
                 )}

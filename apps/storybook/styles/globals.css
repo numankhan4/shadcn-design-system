@@ -1,0 +1,54 @@
+@import "https://rsms.me/inter/inter.css";
+
+@import "@c4/design-tokens/tokens.theme.css";
+@source "../node_modules/@c4/reactui";
+@source "../node_modules/@c4/internal";
+/* Scan stories, components, and reactui for Tailwind classes */
+@source "../stories/**/*.{js,jsx,ts,tsx,mdx}";
+@source "../components/**/*.{js,jsx,ts,tsx}";
+@source "../../packages/reactui/src/**/*.{js,jsx,ts,tsx}";
+@source "@c4/design-tokens/dist/**/*.{js,jsx,ts,tsx}";
+@source "@c4/shad-icons/dist/**/*.{js,jsx,ts,tsx}";
+
+:root {
+    font-family: Inter, sans-serif;
+    font-feature-settings: 'liga' 1, 'calt' 1; /* fix for Chrome */
+}
+
+@supports (font-variation-settings: normal) {
+    :root {
+        font-family: InterVariable, sans-serif;
+    }
+}
+
+/* MAIN RESET — normal state */
+.reset-all *:not(.ImageSplitter):not(.ImageSplitter *):not(.dot-bg),
+.css-qa4clq > .reset-all:where(div:not(.sb-anchor, .sb-unstyled, .sb-unstyled div)):not(.dot-bg) {
+    all: revert-layer !important;
+}
+
+/* HOVER STATE — safe reset */
+.reset-all *:hover:not(.ImageSplitter):not(.ImageSplitter *):not(.dot-bg) {
+    all: revert-layer !important;
+}
+
+/* FOCUS STATE — safe reset */
+.reset-all *:focus:not(.ImageSplitter):not(.ImageSplitter *):not(.dot-bg),
+.reset-all *:focus-visible:not(.ImageSplitter):not(.ImageSplitter *):not(.dot-bg) {
+    all: revert-layer !important;
+}
+
+/* SVG Removal — also exclude dot-bg */
+.reset-all *:not(.ImageSplitter):not(.ImageSplitter *):not(.dot-bg) a > svg {
+    display: none !important;
+}
+
+@layer base {
+    *,
+    ::after,
+    ::before,
+    ::backdrop,
+    ::file-selector-button {
+        border-color: var(--color-border, currentColor);
+    }
+}

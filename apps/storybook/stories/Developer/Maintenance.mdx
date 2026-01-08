@@ -1,0 +1,363 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Developer/Maintenance" />
+
+<div className="sb-unstyled bg-background text-foreground p-6 rounded-xl max-w-5xl mx-auto space-y-10">
+
+{/* Header */}
+<div className="text-center space-y-4 pb-6 border-b border-border">
+  <h1 className="text-3xl font-bold text-foreground">🔧 Maintenance & Operations Guide</h1>
+  <p className="text-muted-foreground">Complete guide for maintaining, deploying, and managing the Component4 Design System in production environments.</p>
+</div>
+
+<div className="bg-primary/10 border border-primary/20 rounded-lg p-4 flex items-start gap-3">
+  <span className="text-primary text-xl">🚀</span>
+  <div>
+    <p className="font-semibold text-foreground">Production-Ready Workflows</p>
+    <p className="text-sm text-muted-foreground">Professional version management, deployment, and team collaboration</p>
+  </div>
+</div>
+
+{/* Version Management */}
+<section className="space-y-4">
+  <h2 className="text-xl font-semibold text-foreground flex items-center gap-2"><span>📋</span> Version Management with Changesets</h2>
+  <p className="text-foreground">The design system uses <strong>Changesets</strong> for professional version management, providing automated versioning, changelog generation, and coordinated releases.</p>
+
+  <div className="bg-card border border-border rounded-lg p-6 space-y-4">
+    <h3 className="font-semibold text-foreground">🔄 Workflow Overview</h3>
+    <pre className="bg-muted rounded-lg p-4 text-xs font-mono overflow-auto text-foreground border border-border">
+{`Developer makes changes → Create changeset → Commit & Push to DEV
+     ↓                                                    ↓
+Create PR to master ← ← ← ← ← ← ← ← ← ← ← ← ← ← ← ← ← ← ← ↓
+     ↓                                                    
+PR merged to master → GitHub Actions triggered → Version bumped
+     ↓                                                    
+Packages published to private registry ← ← ← ← ← ← ← ← ← ← ↓
+     ↓                                                    
+GitHub Release created → Changelog updated → Complete!`}
+    </pre>
+  </div>
+
+  <div className="bg-card border border-border rounded-lg p-6 space-y-4">
+    <h3 className="font-semibold text-foreground">🚀 Daily Developer Workflow</h3>
+    <h4 className="font-medium text-foreground">1. Making Changes with Version Impact</h4>
+    <pre className="bg-muted rounded-lg p-4 text-xs font-mono overflow-auto text-foreground border border-border">
+{`# Make your code changes
+git checkout -b feature/add-new-button
+
+# After making changes, create a changeset
+pnpm changeset
+
+# Follow the interactive prompts:
+# 1. Select which packages changed (@c4/design-tokens, @c4/reactui)
+# 2. Choose the type of change (major, minor, patch)
+# 3. Write a summary of the changes
+
+# Commit everything including the changeset
+git add .
+git commit -m "feat: add new button component"
+git push origin feature/add-new-button`}
+    </pre>
+
+    <h4 className="font-medium text-foreground mt-4">2. Changeset Types</h4>
+    <div className="overflow-x-auto">
+      <table className="w-full text-sm border-collapse">
+        <thead>
+          <tr className="bg-muted text-muted-foreground">
+            <th className="text-left p-3 font-medium border-b border-border">Type</th>
+            <th className="text-left p-3 font-medium border-b border-border">When to Use</th>
+            <th className="text-left p-3 font-medium border-b border-border">Example</th>
+          </tr>
+        </thead>
+        <tbody className="bg-card">
+          <tr className="border-b border-border"><td className="p-3 text-foreground font-semibold">patch</td><td className="p-3 text-foreground">Bug fixes, documentation</td><td className="p-3 font-mono text-muted-foreground">0.1.0 → 0.1.1</td></tr>
+          <tr className="border-b border-border"><td className="p-3 text-foreground font-semibold">minor</td><td className="p-3 text-foreground">New features, new components</td><td className="p-3 font-mono text-muted-foreground">0.1.1 → 0.2.0</td></tr>
+          <tr><td className="p-3 text-foreground font-semibold">major</td><td className="p-3 text-foreground">Breaking changes, API changes</td><td className="p-3 font-mono text-muted-foreground">0.2.0 → 1.0.0</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div className="bg-card border border-border rounded-lg p-6 space-y-4">
+    <h3 className="font-semibold text-foreground">📦 Package Management</h3>
+    <pre className="bg-muted rounded-lg p-4 text-xs font-mono overflow-auto text-foreground border border-border">
+{`# Check current versions and changeset status
+pnpm changeset:status
+
+# Preview what versions will be released
+pnpm version:check
+
+# Manual release (for testing)
+pnpm changeset:version
+pnpm changeset:publish
+
+# Full release workflow
+pnpm version:release`}
+    </pre>
+  </div>
+</section>
+
+{/* Git Workflow Strategy */}
+<section className="space-y-4">
+  <h2 className="text-xl font-semibold text-foreground flex items-center gap-2"><span>🌳</span> Git Workflow Strategy</h2>
+  
+  <div className="bg-card border border-border rounded-lg p-6 space-y-4">
+    <h3 className="font-semibold text-foreground">Branch Structure</h3>
+    <pre className="bg-muted rounded-lg p-4 text-xs font-mono overflow-auto text-foreground border border-border">
+{`master (production)
+├── STG (staging)
+├── QA (quality assurance) 
+├── DEV (development integration)
+├── feature/component-button-variants
+├── feature/demo-theme-showcase
+├── feature/tokens-dark-mode
+├── hotfix/critical-button-styles
+└── docs/component-guidelines`}
+    </pre>
+  </div>
+
+  <div className="bg-card border border-border rounded-lg p-6 space-y-4">
+    <h3 className="font-semibold text-foreground">📋 Branch Naming Conventions</h3>
+    <pre className="bg-muted rounded-lg p-4 text-xs font-mono overflow-auto text-foreground border border-border">
+{`# Component Development
+feature/component-{name}-{description}
+# Examples: feature/component-button-variants, feature/component-modal-accessibility
+
+# Design Tokens
+feature/tokens-{description}
+# Examples: feature/tokens-dark-mode, feature/tokens-spacing-system
+
+# Documentation
+docs/{type}-{description}
+# Examples: docs/component-guidelines, docs/theming-guide
+
+# Release & Maintenance
+release/v{major}.{minor}.{patch}    # Release preparation
+hotfix/critical-{description}       # Critical production fixes
+chore/{description}                 # Build, CI/CD, dependencies`}
+    </pre>
+  </div>
+
+  <div className="bg-card border border-border rounded-lg p-6 space-y-4">
+    <h3 className="font-semibold text-foreground">🔄 Daily Development Flow</h3>
+    <pre className="bg-muted rounded-lg p-4 text-xs font-mono overflow-auto text-foreground border border-border">
+{`# 1. Start new feature from DEV
+git checkout DEV
+git pull origin DEV
+git checkout -b feature/component-card-redesign
+
+# 2. Work on your feature
+# - Create components in packages/reactui/src/components/
+# - Add stories in packages/reactui/src/stories/
+# - Update demo in apps/demo/
+# - Write tests
+
+# 3. Regular commits with conventional format
+git add .
+git commit -m "feat(card): add hover animations and accessibility"
+
+# 4. Keep feature branch updated
+git fetch origin
+git rebase origin/DEV
+
+# 5. Push and create PR to DEV
+git push origin feature/component-card-redesign`}
+    </pre>
+  </div>
+
+  <div className="bg-card border border-border rounded-lg p-6 space-y-4">
+    <h3 className="font-semibold text-foreground">📝 Commit Message Convention</h3>
+    <pre className="bg-muted rounded-lg p-4 text-xs font-mono overflow-auto text-foreground border border-border">
+{`# Format: type(scope): description
+
+# Component Changes
+feat(button): add loading state with spinner animation
+fix(modal): resolve focus trap issue on mobile
+style(card): update border radius to match design tokens
+refactor(input): simplify validation logic
+
+# Design Tokens
+feat(tokens): add dark mode color palette
+fix(tokens): correct spacing values for mobile
+
+# Infrastructure
+chore(build): update storybook to v8.6
+ci(deploy): add automated deployment
+test(card): add unit tests for all variants`}
+    </pre>
+  </div>
+</section>
+
+{/* PR & Review Process */}
+<section className="space-y-4">
+  <h2 className="text-xl font-semibold text-foreground flex items-center gap-2"><span>🔄</span> PR & Review Process</h2>
+  
+  <div className="bg-card border border-border rounded-lg p-6 space-y-4">
+    <h3 className="font-semibold text-foreground">Pull Request Template</h3>
+    <pre className="bg-muted rounded-lg p-4 text-xs font-mono overflow-auto text-foreground border border-border">
+{`## 🎯 What does this PR do?
+Brief description of changes
+
+## 📦 Type of Change
+- [ ] New component
+- [ ] Component enhancement
+- [ ] Design token update
+- [ ] Storybook story
+- [ ] Bug fix
+- [ ] Documentation
+
+## 🧪 Testing Checklist
+- [ ] Components build successfully
+- [ ] Storybook loads without errors
+- [ ] Demo app works as expected
+- [ ] All existing tests pass
+
+## 📋 Changeset Created
+- [ ] Changeset created with \`pnpm changeset\`
+- [ ] Appropriate version bump selected
+- [ ] Clear change description provided`}
+    </pre>
+  </div>
+</section>
+
+{/* Private Registry Deployment */}
+<section className="space-y-4">
+  <h2 className="text-xl font-semibold text-foreground flex items-center gap-2"><span>🏗️</span> Private Registry Deployment</h2>
+  
+  <div className="grid gap-4 md:grid-cols-2">
+    <div className="bg-card border border-border rounded-lg p-6 space-y-4">
+      <h3 className="font-semibold text-foreground">Registry Configuration</h3>
+      <pre className="bg-muted rounded-lg p-4 text-xs font-mono overflow-auto text-foreground border border-border">
+{`# Configure npm for private registry
+npm config set registry http://your-registry.com
+npm config set //your-registry.com/:_authToken <token>
+
+# Or use .npmrc file
+echo "registry=http://your-registry.com" > .npmrc`}
+      </pre>
+    </div>
+
+    <div className="bg-card border border-border rounded-lg p-6 space-y-4">
+      <h3 className="font-semibold text-foreground">Consumer Installation</h3>
+      <pre className="bg-muted rounded-lg p-4 text-xs font-mono overflow-auto text-foreground border border-border">
+{`# Installing from private registry
+npm config set registry http://your-registry.com
+npm install @c4/design-tokens @c4/reactui
+
+# Or with specific registry
+npm install @c4/reactui --registry http://your-registry.com`}
+      </pre>
+    </div>
+  </div>
+</section>
+
+{/* Maintenance Tasks */}
+<section className="space-y-4">
+  <h2 className="text-xl font-semibold text-foreground flex items-center gap-2"><span>🛠️</span> Maintenance Tasks</h2>
+  
+  <div className="grid gap-4 md:grid-cols-3">
+    <div className="bg-card border border-border rounded-lg p-6 space-y-3">
+      <h3 className="font-semibold text-foreground">📅 Weekly</h3>
+      <ul className="text-sm text-foreground space-y-1">
+        <li>• Review and merge approved PRs</li>
+        <li>• Update dependencies with security patches</li>
+        <li>• Check automated build status</li>
+        <li>• Review Storybook for broken stories</li>
+      </ul>
+    </div>
+    <div className="bg-card border border-border rounded-lg p-6 space-y-3">
+      <h3 className="font-semibold text-foreground">📅 Monthly</h3>
+      <ul className="text-sm text-foreground space-y-1">
+        <li>• Update major dependencies</li>
+        <li>• Review and update documentation</li>
+        <li>• Audit bundle sizes and performance</li>
+        <li>• Clean up old feature branches</li>
+      </ul>
+    </div>
+    <div className="bg-card border border-border rounded-lg p-6 space-y-3">
+      <h3 className="font-semibold text-foreground">📅 Quarterly</h3>
+      <ul className="text-sm text-foreground space-y-1">
+        <li>• Major version planning</li>
+        <li>• Architecture review</li>
+        <li>• Team workflow assessment</li>
+        <li>• Tool and framework updates</li>
+      </ul>
+    </div>
+  </div>
+
+  <div className="bg-card border border-border rounded-lg p-6 space-y-4">
+    <h3 className="font-semibold text-foreground">Troubleshooting Common Issues</h3>
+    <pre className="bg-muted rounded-lg p-4 text-xs font-mono overflow-auto text-foreground border border-border">
+{`# Build failures
+pnpm clean
+pnpm install
+pnpm build
+
+# Changeset issues
+rm -rf .changeset/*.md
+pnpm changeset
+
+# Token sync issues
+pnpm --filter @c4/design-tokens build
+pnpm --filter @c4/reactui build`}
+    </pre>
+  </div>
+</section>
+
+{/* Security & Compliance */}
+<section className="space-y-4">
+  <h2 className="text-xl font-semibold text-foreground flex items-center gap-2"><span>🔒</span> Security & Compliance</h2>
+  
+  <div className="grid gap-4 md:grid-cols-2">
+    <div className="bg-card border border-border rounded-lg p-6 space-y-4">
+      <h3 className="font-semibold text-foreground">Security Practices</h3>
+      <pre className="bg-muted rounded-lg p-4 text-xs font-mono overflow-auto text-foreground border border-border">
+{`# Regular security audits
+pnpm audit
+pnpm audit --fix
+
+# Check for outdated dependencies
+pnpm outdated`}
+      </pre>
+    </div>
+    <div className="bg-card border border-border rounded-lg p-6 space-y-3">
+      <h3 className="font-semibold text-foreground">Compliance Requirements</h3>
+      <ul className="text-sm text-foreground space-y-1">
+        <li className="flex items-center gap-2"><span className="text-success">✓</span> WCAG 2.1 AA compliance for all components</li>
+        <li className="flex items-center gap-2"><span className="text-success">✓</span> Bundle size limits and performance budgets</li>
+        <li className="flex items-center gap-2"><span className="text-success">✓</span> Modern browsers (Chrome, Firefox, Safari, Edge)</li>
+        <li className="flex items-center gap-2"><span className="text-success">✓</span> Complete API documentation and examples</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+{/* Additional Resources */}
+<section className="space-y-4">
+  <h2 className="text-xl font-semibold text-foreground flex items-center gap-2"><span>📚</span> Additional Resources</h2>
+  
+  <div className="grid gap-3 sm:grid-cols-3">
+    <a href="/?path=/docs/developer-theming--docs" className="bg-card border border-border rounded-lg p-4 hover:border-primary transition-colors no-underline">
+      <span className="text-lg">🎨</span>
+      <h3 className="font-semibold text-foreground mt-1">Theming Guide</h3>
+      <p className="text-sm text-muted-foreground">Custom theme creation</p>
+    </a>
+    <a href="/?path=/docs/developer-development-checklist--docs" className="bg-card border border-border rounded-lg p-4 hover:border-primary transition-colors no-underline">
+      <span className="text-lg">✅</span>
+      <h3 className="font-semibold text-foreground mt-1">Development Checklist</h3>
+      <p className="text-sm text-muted-foreground">Component checklist</p>
+    </a>
+    <a href="/?path=/docs/developer-testing-guide--docs" className="bg-card border border-border rounded-lg p-4 hover:border-primary transition-colors no-underline">
+      <span className="text-lg">🧪</span>
+      <h3 className="font-semibold text-foreground mt-1">Testing Guide</h3>
+      <p className="text-sm text-muted-foreground">Quality assurance</p>
+    </a>
+  </div>
+</section>
+
+{/* Call to Action */}
+<div className="bg-info/10 border border-info/20 rounded-lg p-6 text-center">
+  <p className="text-foreground"><strong>Questions about deployment or maintenance?</strong> Contact the DevOps team or check the team wiki.</p>
+</div>
+
+</div>
