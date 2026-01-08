@@ -8,7 +8,9 @@ services:
 
   design-tokens:
     container_name: c4-design-tokens
-    image: eng-web-docker.i2cinc.com/design-tokens:__IMAGE_TAG__
+    build:
+      context: .
+      dockerfile: packages/design-tokens/Dockerfile
     networks:
       - design-net
     ports:
@@ -19,7 +21,9 @@ services:
 
   shad-icons:
     container_name: c4-shad-icons
-    image: eng-web-docker.i2cinc.com/shad-icons:__IMAGE_TAG__
+    build:
+      context: .
+      dockerfile: packages/shad-icons/Dockerfile
     networks:
       - design-net
     ports:
@@ -30,7 +34,9 @@ services:
 
   storybook:
     container_name: c4-storybook
-    image: eng-web-docker.i2cinc.com/storybook:__IMAGE_TAG__
+    build:
+      context: .
+      dockerfile: apps/storybook/Dockerfile
     networks:
       - design-net
     ports:
@@ -41,7 +47,9 @@ services:
 
   app-demo:
     container_name: c4-app-demo
-    image: eng-web-docker.i2cinc.com/app-demo:__IMAGE_TAG__
+    build:
+      context: .
+      dockerfile: apps/demo/Dockerfile
     networks:
       - design-net
     ports:
