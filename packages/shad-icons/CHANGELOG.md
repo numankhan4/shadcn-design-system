@@ -1,5 +1,55 @@
 # @c4/shad-icons
 
+## 2.0.0
+
+### Major Changes
+
+- 5d7974b: Improve tree-shaking and bundle optimization across packages
+
+  ### @c4/design-tokens
+  - Added ESM support with `"type": "module"` for better bundler compatibility
+  - Added `"sideEffects": false` to enable proper tree-shaking
+  - Migrated build scripts from CommonJS to ESM
+
+  ### @c4/shad-icons
+  - Fixed missing package.json configuration
+  - Improved icon bundling optimization
+
+  ### @c4/component-variants (BREAKING)
+  - Added `"sideEffects": false` for tree-shaking support
+  - Added proper `exports` field
+  - **BREAKING**: `lucide-react` moved from dependencies to peerDependencies - you must install it in your project
+
+  ### @c4/shad-icons (BREAKING)
+  - **BREAKING**: `lucide-react` moved from dependencies to peerDependencies - you must install it in your project
+
+  ### @c4/reactui
+  - Added `"module"` field for ESM bundlers
+  - Added `types` conditions to exports for better TypeScript support
+
+  ### @c4/cli
+  - Added `"sideEffects": false` for tree-shaking support
+
+  ## Migration Guide
+
+  If you use `@c4/component-variants` or `@c4/shad-icons`, add `lucide-react` to your project dependencies:
+
+  ```bash
+  npm install lucide-react
+  # or
+  pnpm add lucide-react
+  ```
+
+### Patch Changes
+
+- 13ab38e: Fix module resolution error by removing invalid lucide-react/dynamic import
+  - Removed non-existent `lucide-react/dynamic` import that caused "Module not found" errors in published package
+  - Implemented proper dynamic icon loading using React.lazy() and standard lucide-react imports
+  - Added kebab-case to PascalCase conversion for icon names (e.g., "arrow-right" → "ArrowRight")
+  - Added fallback to CircleHelp icon when requested icon is not found
+  - Fixed ref forwarding in DynamicLazyIcon component
+  - Improved error handling with helpful console warnings for debugging
+
 ## 1.2.0
 
 ### Minor Changes

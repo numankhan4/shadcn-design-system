@@ -1,6 +1,6 @@
 {
   "name": "@c4/design-tokens",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Design tokens for C4 design system (beta release)",
   "type": "module",
   "main": "dist/index.js",
