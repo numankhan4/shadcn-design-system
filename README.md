@@ -108,8 +108,35 @@ pnpm run dev:demo         # Demo app only
 
 # Building
 pnpm run build            # Build all packages
-pnpm run test             # Run all tests
+pnpm run typecheck        # TypeScript type checking
+
+# Testing
+pnpm test                 # Run all tests (watch mode)
+pnpm test:ui              # Interactive test UI
+pnpm test:run             # Run tests once (CI mode)
+pnpm test:coverage        # Run with coverage reports
+
+# Linting
 pnpm run lint             # Lint all packages
+```
+
+### 🧪 Testing
+
+The project uses a comprehensive testing strategy:
+- **Unit Tests**: Vitest + React Testing Library
+- **Visual Tests**: Storybook Test Runner + Playwright
+- **Accessibility**: Storybook a11y addon
+
+📖 **Testing Documentation**:
+- [Full Testing Guide](./docs/TESTING_GUIDE.md) - Comprehensive testing documentation
+- [Quick Reference](./docs/TESTING_QUICK_REFERENCE.md) - Common commands and patterns
+- [Implementation Summary](./docs/TESTING_IMPLEMENTATION_SUMMARY.md) - What's configured
+
+```bash
+# Quick start
+pnpm test                           # Run all tests
+pnpm test:coverage                  # With coverage
+pnpm --filter storybook test:visual # Visual regression tests
 ```
 
 ## 🚀 Deployment

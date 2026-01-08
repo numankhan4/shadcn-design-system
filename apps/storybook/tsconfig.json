@@ -25,5 +25,12 @@
     "types": ["react", "react-dom", "node"]
   },
   "include": ["stories/**/*", "components/**/*", ".storybook/**/*", "scripts/**/*"],
-  "exclude": ["node_modules", "storybook-static"]
+  "exclude": [
+    "node_modules",
+    "storybook-static",
+    "**/*.test.ts",
+    "**/*.test.tsx",
+    "**/*.spec.ts",
+    "**/*.spec.tsx"
+  ]
 }
