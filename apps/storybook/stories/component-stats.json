@@ -1,70 +1,13 @@
 {
   "summary": {
-    "ui": 56,
+    "ui": 0,
     "variants": 20,
-    "custom": 5,
-    "totalComponents": 81,
-    "hooks": 3
+    "custom": 0,
+    "totalComponents": 20,
+    "hooks": 0
   },
   "components": {
-    "ui": [
-      "Button",
-      "Dialog",
-      "Input",
-      "accordion",
-      "alert",
-      "alert-dialog",
-      "aspect-ratio",
-      "avatar",
-      "badge",
-      "breadcrumb",
-      "button-group",
-      "calendar",
-      "card",
-      "carousel",
-      "chart",
-      "checkbox",
-      "collapsible",
-      "command",
-      "context-menu",
-      "drawer",
-      "dropdown-menu",
-      "empty",
-      "field",
-      "form",
-      "hover-card",
-      "input-group",
-      "input-otp",
-      "item",
-      "kbd",
-      "label",
-      "menubar",
-      "native-select",
-      "navigation-menu",
-      "pagination",
-      "popover",
-      "progress",
-      "radio-group",
-      "resizable",
-      "scroll-area",
-      "select",
-      "separator",
-      "sheet",
-      "sidebar",
-      "skeleton",
-      "slider",
-      "sonner",
-      "sortable",
-      "spinner",
-      "switch",
-      "table",
-      "tabs",
-      "textarea",
-      "toggle",
-      "toggle-group",
-      "tooltip",
-      "tour"
-    ],
+    "ui": [],
     "variants": [
       "avatar-pro",
       "calendar-pro",
@@ -87,18 +30,8 @@
       "signature-upload-pro",
       "tour-pro"
     ],
-    "custom": [
-      "fab",
-      "file-tree",
-      "inline-edit",
-      "multi-step",
-      "phone-input"
-    ]
+    "custom": []
   },
-  "hooks": [
-    "use-file-upload",
-    "use-media-query",
-    "use-mobile"
-  ],
-  "generatedAt": "2026-01-08T11:54:09.658Z"
+  "hooks": [],
+  "generatedAt": "2026-01-09T12:11:48.228Z"
 }
