@@ -1,5 +1,97 @@
 # @c4/reactui
 
+## 1.2.0
+
+### Minor Changes
+
+- 642d1ab: ## Storybook Decoupled from ReactUI Package
+
+  Storybook has been moved to a standalone application at `apps/storybook/`. This change reduces the `@c4/reactui` package size and improves build times.
+
+  ### Breaking Changes
+
+  **ThemeCustomizer Component Moved**
+
+  The `ThemeCustomizer` component is no longer exported from `@c4/reactui`. It has been moved to the internal `@c4/internal` package for demo/storybook use only.
+
+  **Before:**
+
+  ```tsx
+  import { ThemeCustomizer } from "@c4/reactui";
+  ```
+
+  **After:**
+
+  ```tsx
+  // ThemeCustomizer is only available in internal apps (demo, storybook)
+  import { ThemeCustomizer } from "@c4/internal/customizer";
+  ```
+
+  > **Note:** If you were using `ThemeCustomizer` in your application, please contact the design system team for migration guidance.
+
+  ### What's Changed
+  - Storybook stories moved from `packages/reactui/src/stories/` to `apps/storybook/stories/`
+  - Component variants moved to `apps/storybook/components/variants/`
+  - Theme customizer utilities extracted to `@c4/internal` package
+  - Reduced bundle size for `@c4/reactui` package
+
+  ### Migration Steps
+  1. Update your dependencies:
+     ```bash
+     pnpm update @c4/reactui
+     ```
+  2. If you were importing stories or storybook utilities directly (not recommended), update your imports accordingly.
+  3. No changes required for standard component usage - all components remain exported from `@c4/reactui`.
+
+### Patch Changes
+
+- ef5ec16: Build improvements: Exclude test files from package distribution
+  - Test files (_.test.ts, _.test.tsx, _.spec.ts, _.spec.tsx) are now excluded from the compiled output
+  - Reduces package size by removing development-only files
+  - No breaking changes or API modifications
+  - Consumers no longer receive unnecessary test files in node_modules
+
+- 5d7974b: Improve tree-shaking and bundle optimization across packages
+
+  ### @c4/design-tokens
+  - Added ESM support with `"type": "module"` for better bundler compatibility
+  - Added `"sideEffects": false` to enable proper tree-shaking
+  - Migrated build scripts from CommonJS to ESM
+
+  ### @c4/shad-icons
+  - Fixed missing package.json configuration
+  - Improved icon bundling optimization
+
+  ### @c4/component-variants (BREAKING)
+  - Added `"sideEffects": false` for tree-shaking support
+  - Added proper `exports` field
+  - **BREAKING**: `lucide-react` moved from dependencies to peerDependencies - you must install it in your project
+
+  ### @c4/shad-icons (BREAKING)
+  - **BREAKING**: `lucide-react` moved from dependencies to peerDependencies - you must install it in your project
+
+  ### @c4/reactui
+  - Added `"module"` field for ESM bundlers
+  - Added `types` conditions to exports for better TypeScript support
+
+  ### @c4/cli
+  - Added `"sideEffects": false` for tree-shaking support
+
+  ## Migration Guide
+
+  If you use `@c4/component-variants` or `@c4/shad-icons`, add `lucide-react` to your project dependencies:
+
+  ```bash
+  npm install lucide-react
+  # or
+  pnpm add lucide-react
+  ```
+
+- Updated dependencies [13ab38e]
+- Updated dependencies [5d7974b]
+  - @c4/shad-icons@2.0.0
+  - @c4/design-tokens@1.2.0
+
 ## 1.1.0
 
 ### Minor Changes
