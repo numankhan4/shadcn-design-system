@@ -31,7 +31,20 @@ const config: StorybookConfig = {
   addons: [
     '@storybook/addon-links',
     '@storybook/addon-a11y',
-    '@storybook/addon-docs',
+    {
+      name: '@storybook/addon-docs',
+      options: {
+        csfPluginOptions: {
+          defaultCompiler: 'swc',
+        },
+        jsxOptions: {},
+        mdxPluginOptions: {
+          mdxCompileOptions: {
+            providerImportSource: '@mdx-js/react',
+          },
+        },
+      },
+    },
 
     // Disable coverage for production Storybook builds (prevents OOM)
     !isProdBuild && '@storybook/addon-coverage',
