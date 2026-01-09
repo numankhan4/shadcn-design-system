@@ -13,20 +13,5 @@
   { "id": "12", "name": "Jennifer Lopez", "amount": 995, "status": "processing", "email": "jlopez@hotmail.com" },
   { "id": "13", "name": "James Rodriguez", "amount": 2100, "status": "success", "email": "jrodriguez@gmail.com" },
   { "id": "14", "name": "Patricia Lee", "amount": 478, "status": "pending", "email": "plee88@yahoo.com" },
-  { "id": "15", "name": "Christopher White", "amount": 1340, "status": "success", "email": "cwhite@gmail.com" },
-  { "id": "16", "name": "Linda Harris", "amount": 620, "status": "failed", "email": "lharris@hotmail.com" },
-  { "id": "17", "name": "Daniel Clark", "amount": 880, "status": "processing", "email": "dclark@yahoo.com" },
-  { "id": "18", "name": "Barbara Lewis", "amount": 1150, "status": "success", "email": "blewis@gmail.com" },
-  { "id": "19", "name": "Matthew Walker", "amount": 395, "status": "pending", "email": "mwalker@hotmail.com" },
-  { "id": "20", "name": "Elizabeth Hall", "amount": 1890, "status": "success", "email": "ehall@yahoo.com" },
-  { "id": "21", "name": "Anthony Allen", "amount": 740, "status": "processing", "email": "aallen@gmail.com" },
-  { "id": "22", "name": "Jessica Young", "amount": 560, "status": "failed", "email": "jyoung@hotmail.com" },
-  { "id": "23", "name": "Mark King", "amount": 1420, "status": "success", "email": "mking@yahoo.com" },
-  { "id": "24", "name": "Nancy Wright", "amount": 925, "status": "pending", "email": "nwright@gmail.com" },
-  { "id": "25", "name": "Steven Scott", "amount": 1780, "status": "success", "email": "sscott@hotmail.com" },
-  { "id": "26", "name": "Karen Green", "amount": 485, "status": "processing", "email": "kgreen@yahoo.com" },
-  { "id": "27", "name": "Brian Baker", "amount": 1095, "status": "success", "email": "bbaker@gmail.com" },
-  { "id": "28", "name": "Lisa Adams", "amount": 670, "status": "failed", "email": "ladams@hotmail.com" },
-  { "id": "29", "name": "Thomas Nelson", "amount": 1540, "status": "success", "email": "tnelson@yahoo.com" },
-  { "id": "30", "name": "Sandra Carter", "amount": 820, "status": "pending", "email": "scarter@gmail.com" }
+  { "id": "15", "name": "Christopher White", "amount": 1340, "status": "success", "email": "cwhite@gmail.com" }
 ]
