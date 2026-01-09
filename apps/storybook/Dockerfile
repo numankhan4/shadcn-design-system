@@ -28,13 +28,13 @@ RUN pnpm install --no-frozen-lockfile
 RUN pnpm --filter ./apps/storybook run sync-tokens && \
     pnpm --filter ./apps/storybook run generate:component-stats
 
-# Build Storybook static site (optional, for production use)
-# RUN pnpm run build
+# Build Storybook static site for production
+RUN pnpm run build
+
+# Install serve for static hosting
+RUN npm install -g serve
 
 EXPOSE 6006
 
-# Run Storybook dev server with optimizations
-# --no-open: don't open browser
-# --ci: CI mode for better performance
-# --quiet: reduce logging overhead
-CMD ["pnpm", "run", "storybook", "--ci"]
+# Serve the static Storybook build
+CMD ["serve", "-s", "storybook-static", "-l", "6006"]
