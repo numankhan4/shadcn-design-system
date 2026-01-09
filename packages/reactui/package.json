@@ -156,6 +156,7 @@
   },
   "devDependencies": {
     "@size-limit/preset-small-lib": "^11.2.0",
+    "@storybook/addon-essentials": "9.0.0-alpha.12",
     "@tailwindcss/vite": "^4.1.14",
     "@tanstack/react-table": "^8.21.3",
     "@testing-library/jest-dom": "^6.0.0",
