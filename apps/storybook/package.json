@@ -38,7 +38,6 @@
     "@storybook/addon-docs": "10.1.11",
     "@storybook/addon-links": "10.1.11",
     "@storybook/addon-vitest": "^10.1.11",
-    "@storybook/experimental-addon-test": "^8.6.14",
     "@storybook/react-vite": "10.1.11",
     "@storybook/test-runner": "^0.24.2",
     "@tailwindcss/postcss": "^4.1.14",

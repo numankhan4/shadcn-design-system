@@ -1,0 +1,136 @@
+import { Meta, Primary, Controls, Stories, Story } from '@storybook/addon-docs/blocks';
+import * as DefaultStories from './DataTable-Default.stories';
+import * as ComprehensiveStories from './DataTable-Comprehensive.stories';
+import * as DensityStories from './DataTable-Density.stories';
+import * as ColumnVisibilityStories from './DataTable-ColumnVisibility.stories';
+import * as ColumnFilteringStories from './DataTable-ColumnFiltering.stories';
+import * as SortableStories from './DataTable-SortableColumns.stories';
+import * as ResizableStories from './DataTable-ResizeableColumns.stories';
+import * as PinnableStories from './DataTable-PinnedColumn.stories';
+import * as DraggableStories from './DataTable-DragableColumns.stories';
+import * as ExpandingStories from './DataTable-ExpandingRow.stories';
+import * as NestedStories from './DataTable-NestedRows.stories';
+import * as NestedExpandedStories from './DataTable-NestedRowsExpanded.stories';
+import * as PaginatedStories from './DataTable-Paginated.stories';
+import * as UsePaginationStories from './DataTable-UsePagination.stories';
+import * as ExportStories from './DataTable-with-Export.stories';
+import * as EditableStories from './DataTable-Editable.stories';
+import * as RowSeparatorsStories from './DataTable-with-RowSeparator.stories';
+import * as RichCellsStories from './DataTable-with-RichCells.stories';
+import * as DualHeadersStories from './DataTable-with-DualHeaders.stories';
+import * as NestedTableStories from './DataTable-with-NestedTable.stories';
+
+<Meta title="Components/Basic/DataTable" />
+
+# DataTable
+
+DataTable components built with TanStack Table v8 and shadcn/ui. Explore various features including sorting, filtering, pagination, column visibility, row selection, column resizing, drag-and-drop, and more.
+
+## Installation
+
+```bash
+npm install @tanstack/react-table
+```
+
+## Basic Example
+
+<Story of={DefaultStories.Default} />
+
+## Comprehensive Example
+
+<Story of={ComprehensiveStories.ComprehensiveDataTable} />
+
+## Basic Features
+
+### Density Control
+<Story of={DensityStories.Density} />
+
+### Column Visibility
+<Story of={ColumnVisibilityStories.ColumnVisibility} />
+
+
+## Filtering & Sorting
+
+### Column Filtering
+<Story of={ColumnFilteringStories.ColumnFilter} />
+
+### Sortable Columns
+<Story of={SortableStories.SortableColumns} />
+
+## Column Manipulation
+
+### Resizable Columns
+<Story of={ResizableStories.ResizableColumns} />
+
+### Pinnable Columns
+<Story of={PinnableStories.PinnableColumns} />
+
+### Draggable Columns
+<Story of={DraggableStories.DraggableColumns} />
+
+## Pagination
+
+### Paginated Data Table
+<Story of={PaginatedStories.PaginatedDataTable} />
+
+### Data Table With Pagination
+<Story of={UsePaginationStories.DataTableUsePagination} />
+
+## Nested & Expandable Rows
+
+### Expanding Sub Rows
+<Story of={ExpandingStories.ExpandingSubRows} />
+
+### Nested Rows
+<Story of={NestedStories.NestedRows} />
+
+### Nested Rows Expanded
+<Story of={NestedExpandedStories.NestedRowsExpanded} />
+
+## Actions & Interactions
+
+### Data Table With Export
+<Story of={ExportStories.DataTableWithExport} />
+
+### Editable Data Table
+<Story of={EditableStories.EditableDataTable} />
+
+## Advanced Features
+
+### Data Table With Row Separators
+<Story of={RowSeparatorsStories.DataTableWithRowSeparators} />
+
+### Data Table With Rich Cells
+<Story of={RichCellsStories.DataTableWithRichCells} />
+
+### Data Table With Dual Headers
+<Story of={DualHeadersStories.DataTableWithDualHeaders} />
+
+### Data Table With Nested Table
+<Story of={NestedTableStories.DataTableWithNestedTable} />
+
+## Dependencies
+
+- `@tanstack/react-table` - Headless table library
+- `@c4/reactui` - UI components (Table, Button, Input, etc.)
+- `@dnd-kit/core` & `@dnd-kit/sortable` - Drag and drop (for DraggableColumns)
+- `papaparse` & `xlsx` - Export functionality (for DataTableWithExport)
+
+## Features
+
+- ✅ Sorting (single and multi-column)
+- ✅ Filtering (column filters with faceted values)
+- ✅ Pagination (basic and advanced with page size control)
+- ✅ Column visibility toggle
+- ✅ Row selection with checkboxes
+- ✅ Column resizing
+- ✅ Column pinning (left/right)
+- ✅ Drag-and-drop column reordering
+- ✅ Expandable/nested rows
+- ✅ Inline editing
+- ✅ Export to CSV/Excel/JSON
+- ✅ Density control (compact/normal/comfortable)
+- ✅ Rich cell rendering
+- ✅ Custom row separators
+- ✅ Dual header rows
+- ✅ Nested tables within rows
