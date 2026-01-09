@@ -47,6 +47,8 @@ packages/reactui/src/tokens-generated/
 # Auto-generated Storybook files
 packages/reactui/.storybook/manager-tokens.css
 packages/reactui/.storybook/static/manager-tokens.css
+apps/storybook/.storybook/manager-tokens.css
+apps/storybook/.storybook/static/manager-tokens.css
 
 # Bundle Analysis (keep reports, ignore temp builds)
 packages/reactui/dist-analysis/
