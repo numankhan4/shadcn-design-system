@@ -12,7 +12,7 @@ services:
     networks:
       - design-net
     ports:
-      - "3002:3002"
+      - "3002:3002" 
     environment:
       - PORT=3002
     restart: unless-stopped
@@ -27,6 +27,8 @@ services:
     environment:
       - PORT=5502
     restart: unless-stopped
+    depends_on:
+      - design-tokens
 
   storybook:
     container_name: c4-storybook
@@ -38,6 +40,8 @@ services:
     environment:
       - PORT=6006
     restart: unless-stopped
+    depends_on:
+      - shad-icons
 
   app-demo:
     container_name: c4-app-demo
@@ -49,3 +53,5 @@ services:
     environment:
       - PORT=3500
     restart: unless-stopped
+    depends_on:
+      - storybook
