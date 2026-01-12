@@ -99,10 +99,8 @@ export interface InlineEditProps
       onBlur?: (e: React.FocusEvent<any>) => void
       onKeyDown: (e: React.KeyboardEvent<any>) => void
       disabled: boolean
-      isInvalid?: boolean
       placeholder?: string
       autoFocus?: boolean
-      errorMessage?: string | null
       size?: "xs" | "sm" | "base" | "lg" | "xl"
     },
     ref: React.Ref<any>
@@ -365,8 +363,6 @@ export const InlineEdit = React.forwardRef<HTMLDivElement, InlineEditProps>(
       disabled: disabled || loading,
       placeholder,
       autoFocus: true,
-      isInvalid: !!error,
-      errorMessage: error || undefined,
       size: size || undefined,
     }
 
