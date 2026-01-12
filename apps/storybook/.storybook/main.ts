@@ -171,6 +171,8 @@ const config: StorybookConfig = {
       allowedHosts,
       // Disable HMR and WebSocket in production builds
       hmr: isProdBuild ? false : config.server?.hmr,
+      // Disable WebSocket transport for production
+      ws: isProdBuild ? false : config.server?.ws,
     };
 
     return config;
