@@ -28,8 +28,12 @@ RUN pnpm install --no-frozen-lockfile
 RUN pnpm --filter ./apps/storybook run sync-tokens && \
     pnpm --filter ./apps/storybook run generate:component-stats
 
+# Build static Storybook
+RUN pnpm run build
 
+# Install serve for static file hosting
+RUN pnpm add -g serve
 EXPOSE 6006
 
 # Serve the static Storybook build
-CMD ["pnpm", "run", "storybook", "--ci"]
+CMD ["npx", "serve", "storybook-static", "-l", "6006"]

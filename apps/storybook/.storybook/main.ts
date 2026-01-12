@@ -93,6 +93,17 @@ const config: StorybookConfig = {
       }),
     ];
 
+    // Ensure React is properly resolved and deduplicated
+    config.resolve = {
+      ...config.resolve,
+      dedupe: ['react', 'react-dom', 'react/jsx-runtime'],
+      alias: {
+        ...config.resolve?.alias,
+        react: 'react',
+        'react-dom': 'react-dom',
+      },
+    };
+
     // Add global define for CommonJS compatibility
     config.define = {
       ...config.define,
@@ -118,26 +129,29 @@ const config: StorybookConfig = {
         output: {
           ...config.build.rollupOptions?.output,
           manualChunks: (id) => {
-            // Separate vendor chunks for better caching
+            // CRITICAL: All React and React-dependent packages MUST be in the same chunk
+            // to prevent "Cannot read properties of undefined (reading 'createContext')" errors
             if (id.includes('node_modules')) {
-              // Radix UI components in separate chunk
-              if (id.includes('@radix-ui')) {
-                return 'vendor-radix';
+              // Single vendor chunk for React ecosystem - DO NOT SPLIT
+              if (id.includes('react') || 
+                  id.includes('react-dom') || 
+                  id.includes('react-day-picker') ||
+                  id.includes('react-hook-form') ||
+                  id.includes('react-resizable-panels') ||
+                  id.includes('react-phone-number-input') ||
+                  id.includes('react-svg-credit-card-payment-icons') ||
+                  id.includes('@radix-ui') ||
+                  id.includes('scheduler') ||
+                  id.includes('@tanstack/react-table') ||
+                  id.includes('sonner') ||
+                  id.includes('canvas-confetti') ||
+                  id.includes('@hookform')) {
+                return 'vendor-react';
               }
-              // Chart libraries in separate chunk
-              if (id.includes('recharts') || id.includes('d3-')) {
-                return 'vendor-charts';
+              // Only split truly independent libraries
+              if (id.includes('zod') || id.includes('date-fns') || id.includes('chrono-node')) {
+                return 'vendor-utils';
               }
-              // Date libraries in separate chunk
-              if (id.includes('date-fns') || id.includes('react-day-picker')) {
-                return 'vendor-date';
-              }
-              // Form libraries in separate chunk
-              if (id.includes('react-hook-form') || id.includes('zod')) {
-                return 'vendor-forms';
-              }
-              // Other vendor code
-              return 'vendor';
             }
           },
         },
