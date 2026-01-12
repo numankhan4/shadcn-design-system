@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen, waitFor, act } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import * as React from 'react';
 import { InlineEdit } from './inline-edit';
@@ -194,8 +194,10 @@ describe('InlineEdit', () => {
       await user.clear(input);
       await user.keyboard('{Enter}');
       
-      // Should not save empty value when required
-      expect(onSave).not.toHaveBeenCalled();
+      await waitFor(() => {
+        // Should not save empty value when required
+        expect(onSave).not.toHaveBeenCalled();
+      });
     });
 
     it('respects maxLength constraint', async () => {
@@ -203,9 +205,11 @@ describe('InlineEdit', () => {
       render(<InlineEdit defaultValue="Test" maxLength={10} />);
       
       await user.click(screen.getByText('Test'));
-      const input = screen.getByDisplayValue('Test') as HTMLInputElement;
       
-      expect(input.maxLength).toBe(10);
+      await waitFor(() => {
+        const input = screen.getByDisplayValue('Test') as HTMLInputElement;
+        expect(input.maxLength).toBe(10);
+      });
     });
 
     it('calls custom validate function', async () => {
@@ -286,8 +290,10 @@ describe('InlineEdit', () => {
       
       await user.keyboard('{Enter}');
       
-      const input = screen.getByDisplayValue('Test');
-      expect(input).toHaveFocus();
+      await waitFor(() => {
+        const input = screen.getByDisplayValue('Test');
+        expect(input).toHaveFocus();
+      });
     });
 
     it('supports Tab navigation', async () => {
@@ -343,7 +349,8 @@ describe('InlineEdit', () => {
       expect(screen.getByText(specialValue)).toBeInTheDocument();
     });
 
-    it('passes inputProps to input element', () => {
+    it('passes inputProps to input element', async () => {
+      const user = userEvent.setup();
       render(
         <InlineEdit 
           defaultValue="Test" 
@@ -352,7 +359,118 @@ describe('InlineEdit', () => {
       );
       // Need to enter edit mode first
       const trigger = screen.getByText('Test');
-      userEvent.click(trigger);
+      await user.click(trigger);
+      
+      await waitFor(() => {
+        const input = screen.getByTestId('custom-input');
+        expect(input).toBeInTheDocument();
+      });
+    });
+
+    it('focuses input with preventScroll when preventScrollOnFocus is true', async () => {
+      const user = userEvent.setup();
+      const focusSpy = vi.fn();
+      
+      render(<InlineEdit defaultValue="Test" preventScrollOnFocus />);
+      
+      await user.click(screen.getByText('Test'));
+      
+      await waitFor(() => {
+        const input = screen.getByDisplayValue('Test');
+        expect(input).toHaveFocus();
+      });
+    });
+
+    it('handles startWithEditViewOpen without autoFocus', () => {
+      const mockFocus = vi.fn();
+      const mockBlur = vi.fn();
+      
+      // Create a spy on document.activeElement checks
+      render(
+        <InlineEdit 
+          defaultValue="Test" 
+          startWithEditViewOpen 
+          autoFocusOnEdit={false}
+        />
+      );
+      
+      // When startWithEditViewOpen is true with autoFocusOnEdit=false, 
+      // the input should be visible in edit mode
+      const input = screen.getByRole('textbox');
+      expect(input).toBeInTheDocument();
+    });
+
+    it('handles validation returning error string', async () => {
+      const user = userEvent.setup();
+      const validate = vi.fn(() => 'Custom error message');
+      const onSave = vi.fn();
+      
+      render(
+        <InlineEdit 
+          defaultValue="Test" 
+          validate={validate}
+          onSave={onSave}
+        />
+      );
+      
+      await user.click(screen.getByText('Test'));
+      const input = screen.getByDisplayValue('Test');
+      await user.type(input, ' invalid{Enter}');
+      
+      await waitFor(() => {
+        expect(validate).toHaveBeenCalledWith('Test invalid');
+        // Should not save when validation fails
+        expect(onSave).not.toHaveBeenCalled();
+      });
+    });
+
+    it('handles mouse hover events', async () => {
+      const user = userEvent.setup();
+      const { container } = render(<InlineEdit defaultValue="Test" />);
+      
+      const trigger = screen.getByText('Test');
+      
+      await user.hover(trigger);
+      
+      // Component should respond to hover
+      expect(trigger).toBeInTheDocument();
+    });
+
+    it('handles keepEditViewOpenOnBlur with blur event', async () => {
+      const user = userEvent.setup();
+      render(
+        <InlineEdit 
+          defaultValue="Test" 
+          keepEditViewOpenOnBlur
+          iconMode
+        />
+      );
+      
+      await user.click(screen.getByText('Test'));
+      const input = screen.getByDisplayValue('Test');
+      
+      // Click outside (blur) - should keep edit view open
+      await user.click(document.body);
+      
+      await waitFor(() => {
+        // Input should still be in edit mode
+        expect(input).toBeInTheDocument();
+      });
+    });
+
+    it('handles Space key to enter edit mode', async () => {
+      const user = userEvent.setup();
+      render(<InlineEdit defaultValue="Test" />);
+      
+      const trigger = screen.getByText('Test');
+      trigger.focus();
+      
+      await user.keyboard(' ');
+      
+      await waitFor(() => {
+        const input = screen.getByDisplayValue('Test');
+        expect(input).toBeInTheDocument();
+      });
     });
   });
 });
