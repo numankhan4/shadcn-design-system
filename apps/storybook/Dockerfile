@@ -6,6 +6,9 @@ FROM node:20-alpine AS storybook
 RUN npm install -g pnpm
 WORKDIR /app
 
+# Set production environment
+ENV NODE_ENV=production
+
 # Optimize Node.js heap size (reduced from 6GB to 4GB for better container performance)
 ENV NODE_OPTIONS="--max-old-space-size=4096"
 
