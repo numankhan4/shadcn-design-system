@@ -11,12 +11,19 @@ const VERBOSE = process.env.VERBOSE === 'true';
 const BUILD_MODE = !VERBOSE;
 
 // Updated paths - read from node_modules for standalone deployment
-const reactuiSrcDir = path.join(__dirname, '../node_modules/@c4/reactui/src');
+// Check if we're in development mode (source available) or using built package
+const reactuiSourceDir = path.join(__dirname, '../../../packages/reactui/src');
+const reactuiDistDir = path.join(__dirname, '../node_modules/@c4/reactui/dist/src');
+
+// Use source if available (monorepo dev), otherwise use dist (standalone)
+const reactuiSrcDir = fs.existsSync(reactuiSourceDir) ? reactuiSourceDir : reactuiDistDir;
+const isUsingSource = fs.existsSync(reactuiSourceDir);
 const localComponentsDir = path.join(__dirname, '../components');
 
 /**
  * Get UI components (shadcn default) from @c4/reactui
  * Optimized with single-pass filtering
+ * Supports both source (.tsx) and built (.js) files
  */
 function getUIComponents(dirPath) {
   if (!fs.existsSync(dirPath)) {
@@ -26,14 +33,18 @@ function getUIComponents(dirPath) {
 
   try {
     const files = fs.readdirSync(dirPath, { withFileTypes: true });
+    const extension = isUsingSource ? '.tsx' : '.js';
+    const extensionLength = extension.length;
+    
     return files
       .filter(file => 
         file.isFile() && 
-        file.name.endsWith('.tsx') && 
+        file.name.endsWith(extension) && 
         !file.name.includes('.test') && 
-        !file.name.includes('.stories')
+        !file.name.includes('.stories') &&
+        !file.name.endsWith('.d.ts') // Exclude TypeScript declaration files
       )
-      .map(file => file.name.slice(0, -4)) // Remove .tsx extension
+      .map(file => file.name.slice(0, -extensionLength)) // Remove extension
       .sort();
   } catch (error) {
     console.error(`Error reading UI directory ${dirPath}:`, error.message);
@@ -103,6 +114,7 @@ function getCustomComponents(dirPath) {
 /**
  * Get hooks from @c4/reactui
  * Optimized file filtering
+ * Supports both source (.ts) and built (.js) files
  */
 function getHooks(dirPath) {
   if (!fs.existsSync(dirPath)) {
@@ -112,14 +124,19 @@ function getHooks(dirPath) {
 
   try {
     const files = fs.readdirSync(dirPath, { withFileTypes: true });
+    const extension = isUsingSource ? '.ts' : '.js';
+    const extensionLength = extension.length;
+    
     return files
       .filter(file => 
         file.isFile() && 
-        file.name.endsWith('.ts') && 
+        file.name.endsWith(extension) && 
         !file.name.includes('.test') && 
-        file.name !== 'index.ts'
+        !file.name.endsWith('.d.ts') && // Exclude TypeScript declaration files
+        file.name !== 'index.ts' &&
+        file.name !== 'index.js'
       )
-      .map(file => file.name.slice(0, -3)) // Remove .ts extension
+      .map(file => file.name.slice(0, -extensionLength)) // Remove extension
       .sort();
   } catch (error) {
     console.error(`Error reading hooks directory ${dirPath}:`, error.message);
