@@ -301,21 +301,36 @@
   nav #storybook-explorer-menu #storybook-explorer-tree [data-selected="true"].sidebar-item a {
     color: var(--primary-foreground) !important;
   }
+  nav #storybook-explorer-menu #storybook-explorer-tree .sidebar-item:hover button {
+    background-color: var(--primary) !important;
+    box-shadow: none !important;
+  }
+  nav #storybook-explorer-menu #storybook-explorer-tree .sidebar-item:hover button svg {
+    color: var(--primary-foreground) !important;
+  }
+  nav #storybook-explorer-menu #storybook-explorer-tree [data-selected="true"].sidebar-item button {
+    color: var(--primary-foreground) !important;
+    background-color: var(--primary) !important;
+    box-shadow: none !important;
+  }
+  nav #storybook-explorer-menu #storybook-explorer-tree [data-selected="true"].sidebar-item button svg {
+    color: var(--primary-foreground) !important;
+  }
 
   nav #storybook-explorer-menu #storybook-explorer-tree [data-selected="true"].sidebar-item a>div:first-child::after {
     filter: brightness(0) invert(1);
   }
 
-  nav .search-field+div button {
+  nav .search-field+button {
     background-color: var(--custom-background-input-30) !important;
     box-shadow: var(--input) 0px 0px 0px 1px inset !important;
   }
 
-  nav .search-field+div button:hover {
+  nav .search-field+button:hover {
     background-color: var(--accent-alt) !important;
   }
 
-  nav .search-field+div button svg {
+  nav .search-field+button svg {
     color: var(--card-foreground) !important;
   }
 
