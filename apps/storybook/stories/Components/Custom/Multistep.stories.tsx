@@ -20,7 +20,7 @@ const meta: Meta<typeof MultiStepRoot> = {
     component: MultiStepRoot,
     tags: ["autodocs"],
     parameters: {
-        layout: "padded",
+        layout: "centered",
         docs: {
             description: {
                 component: "A comprehensive multi-step component system supporting horizontal, vertical, and mobile layouts with linear/non-linear navigation patterns.",
@@ -227,7 +227,7 @@ export const HorizontalLinear: Story = {
 }
 
 /**
- * Non-linear stepper allows clicking any step for navigation
+ * Non-linear stepper allows clicking any step for navigation and make any step optional which can be skipped
  */
 export const HorizontalNonLinear: Story = {
     render: () => {
@@ -578,10 +578,10 @@ export const MobileStepperText: Story = {
                         Welcome to our platform! Let's get you set up.
                     </p>
                     <div className="space-y-4">
-                        {activeStep === 0 && <p>≡ƒæï Welcome! Let's start your journey.</p>}
-                        {activeStep === 1 && <p>≡ƒôº Please verify your email address.</p>}
-                        {activeStep === 2 && <p>≡ƒæñ Tell us a bit about yourself.</p>}
-                        {activeStep === 3 && <p>Γ£à You're all set! Let's go.</p>}
+                        {activeStep === 0 && <p>👋 Welcome! Let's start your journey.</p>}
+                        {activeStep === 1 && <p>📧 Please verify your email address.</p>}
+                        {activeStep === 2 && <p>👤 Tell us a bit about yourself.</p>}
+                        {activeStep === 3 && <p>✅ You're all set! Let's go.</p>}
                     </div>
                 </div>
 
@@ -631,51 +631,6 @@ export const MobileStepperProgress: Story = {
                     onNext={() => setActiveStep(prev => Math.min(steps - 1, prev + 1))}
                     aria-label={`Survey progress: question ${activeStep + 1} of ${steps}`}
                 />
-            </div>
-        )
-    },
-}
-
-/**
- * Stepper with optional steps that can be skipped
- */
-export const WithOptionalSteps: Story = {
-    render: () => {
-        const [activeStep, setActiveStep] = React.useState(0)
-
-        return (
-            <div className="w-full max-w-3xl">
-                <MultiStepRoot
-                    totalSteps={4}
-                    activeStep={activeStep}
-                    onStepChange={setActiveStep}
-                >
-                    <MultiStepList>
-                        <MultiStepItem step={0} label="Required Step 1"/>
-                        <MultiStepItem step={1} label="Optional Step" optional/>
-                        <MultiStepItem step={2} label="Required Step 2"/>
-                        <MultiStepItem step={3} label="Final Step"/>
-                    </MultiStepList>
-
-                    <MultiStepPanels>
-                        {[0, 1, 2, 3].map((step) => (
-                            <MultiStepPanel key={step} step={step}>
-                                <div className="p-6 bg-gray-50 dark:bg-transparent rounded-lg">
-                                    <h3 className="text-lg font-semibold mb-2">
-                                        {step === 1 ? "Optional" : "Required"} Step {step + 1}
-                                    </h3>
-                                    <p className="text-muted-foreground">
-                                        {step === 1
-                                            ? "This step can be skipped using the Skip button below."
-                                            : "This is a required step in the flow."}
-                                    </p>
-                                </div>
-                            </MultiStepPanel>
-                        ))}
-                    </MultiStepPanels>
-
-                    <MultiStepFooter showSkip/>
-                </MultiStepRoot>
             </div>
         )
     },
@@ -948,78 +903,6 @@ export const FormWizard: Story = {
 }
 
 /**
- * Using the context hook for custom controls
- */
-export const WithContextHook: Story = {
-    render: () => {
-        const CustomControls = () => {
-            const {
-                activeStep,
-                totalSteps,
-                goToNext,
-                goToPrevious,
-                completeStep,
-                completedSteps
-            } = useMultiStepContext()
-
-            return (
-                <div className="p-6 bg-blue-50 rounded-lg dark:bg-transparent">
-                    <h3 className="font-semibold mb-4">Custom Controls Using Context</h3>
-                    <div className="space-y-2 text-sm mb-4">
-                        <p>Active Step: {activeStep + 1} of {totalSteps}</p>
-                        <p>Completed: {completedSteps.size} steps</p>
-                    </div>
-                    <div className="flex gap-2">
-                        <Button
-                            size="sm"
-                            variant="outline"
-                            onClick={goToPrevious}
-                            disabled={activeStep === 0}
-                        >
-                            Previous
-                        </Button>
-                        <Button
-                            size="sm"
-                            onClick={() => {
-                                completeStep(activeStep)
-                                goToNext()
-                            }}
-                            disabled={activeStep === totalSteps - 1}
-                        >
-                            Complete & Next
-                        </Button>
-                    </div>
-                </div>
-            )
-        }
-
-        return (
-            <div className="w-full max-w-3xl">
-                <MultiStepRoot totalSteps={3}>
-                    <MultiStepList>
-                        <MultiStepItem step={0} label="Step 1"/>
-                        <MultiStepItem step={1} label="Step 2"/>
-                        <MultiStepItem step={2} label="Step 3"/>
-                    </MultiStepList>
-
-                    <MultiStepPanels>
-                        <MultiStepPanel step={0}>
-                            <CustomControls/>
-                        </MultiStepPanel>
-                        <MultiStepPanel step={1}>
-                            <CustomControls/>
-                        </MultiStepPanel>
-                        <MultiStepPanel step={2}>
-                            <CustomControls/>
-                        </MultiStepPanel>
-                    </MultiStepPanels>
-                </MultiStepRoot>
-            </div>
-        )
-    },
-}
-
-/**
  * E-commerce checkout flow example
  */
 export const CheckoutFlow: Story = {
@@ -1161,115 +1044,6 @@ export const CheckoutFlow: Story = {
     },
 }
 
-/**
- * Test backward navigation - active state should reset when going back to completed steps
- */
-export const BackwardNavigation: Story = {
-    render: () => {
-        const [activeStep, setActiveStep] = React.useState(0)
-
-        return (
-            <div className="w-full max-w-3xl">
-                <div className="mb-6 p-4 bg-blue-50 rounded-lg dark:bg-transparent">
-                    <h3 className="font-semibold mb-2">≡ƒöº Bug Fix Test: Backward Navigation</h3>
-                    <p className="text-sm text-muted-foreground">
-                        1. Click "Next" to complete steps and move forward<br/>
-                        2. Click "Back" to return to completed steps<br/>
-                        3. Γ£à The step should show as ACTIVE (not completed) when you go back to it
-                    </p>
-                </div>
-
-                <MultiStepRoot
-                    totalSteps={4}
-                    activeStep={activeStep}
-                    onStepChange={setActiveStep}
-                >
-                    <MultiStepList>
-                        <MultiStepItem step={0} label="Account Setup"/>
-                        <MultiStepItem step={1} label="Personal Info"/>
-                        <MultiStepItem step={2} label="Verification"/>
-                        <MultiStepItem step={3} label="Complete"/>
-                    </MultiStepList>
-
-                    <MultiStepPanels>
-                        <MultiStepPanel step={0}>
-                            <div className="p-6 bg-gray-50 dark:bg-transparent rounded-lg">
-                                <h3 className="text-xl font-semibold mb-4">Step 1: Account Setup</h3>
-                                <p className="text-muted-foreground mb-4">
-                                    Current Step: {activeStep + 1}
-                                </p>
-                                <div className="space-y-3">
-                                    <input
-                                        type="email"
-                                        placeholder="Email address"
-                                        className="w-full px-4 py-2 border rounded-md bg-white dark:bg-gray-800 dark:border-gray-700 dark:text-white dark:placeholder-gray-400"
-                                    />
-                                    <input
-                                        type="password"
-                                        placeholder="Password"
-                                        className="w-full px-4 py-2 border rounded-md bg-white dark:bg-gray-800 dark:border-gray-700 dark:text-white dark:placeholder-gray-400"
-                                    />
-                                </div>
-                            </div>
-                        </MultiStepPanel>
-
-                        <MultiStepPanel step={1}>
-                            <div className="p-6 bg-gray-50 rounded-lg dark:bg-transparent">
-                                <h3 className="text-xl font-semibold mb-4">Step 2: Personal Information</h3>
-                                <p className="text-muted-foreground mb-4">
-                                    Current Step: {activeStep + 1}
-                                </p>
-                                <div className="space-y-3">
-                                    <input
-                                        type="text"
-                                        placeholder="Full Name"
-                                        className="w-full px-4 py-2 border rounded-md bg-white dark:bg-gray-800 dark:border-gray-700 dark:text-white dark:placeholder-gray-400"
-                                    />
-                                    <input
-                                        type="tel"
-                                        placeholder="Phone Number"
-                                        className="w-full px-4 py-2 border rounded-md bg-white dark:bg-gray-800 dark:border-gray-700 dark:text-white dark:placeholder-gray-400"
-                                    />
-                                </div>
-                            </div>
-                        </MultiStepPanel>
-
-                        <MultiStepPanel step={2}>
-                            <div className="p-6 bg-gray-50 rounded-lg dark:bg-transparent">
-                                <h3 className="text-xl font-semibold mb-4">Step 3: Verify Your Email</h3>
-                                <p className="text-muted-foreground mb-4">
-                                    Current Step: {activeStep + 1}
-                                </p>
-                                <p className="text-muted-foreground">
-                                    We've sent a verification code to your email address.
-                                </p>
-                            </div>
-                        </MultiStepPanel>
-
-                        <MultiStepPanel step={3}>
-                            <div className="p-6 bg-green-50  rounded-lg text-center dark:bg-transparent">
-                                <CheckCircle className="w-16 h-16 mx-auto text-green-600 dark:text-green-400 mb-4"/>
-                                <h3 className="text-xl font-semibold mb-2">All Done!</h3>
-                                <p className="text-muted-foreground">
-                                    Your account has been created successfully.
-                                </p>
-                            </div>
-                        </MultiStepPanel>
-                    </MultiStepPanels>
-
-                    <MultiStepFooter/>
-                </MultiStepRoot>
-
-                <div className="mt-6 p-4 bg-gray-100 rounded-lg dark:bg-transparent">
-                    <h4 className="text-sm font-semibold mb-2">Debug Info:</h4>
-                    <p className="text-xs text-muted-foreground">
-                        Active Step: {activeStep + 1} / 4
-                    </p>
-                </div>
-            </div>
-        )
-    },
-}
 
 /**
  * Router integration example - simulates Next.js route-based navigation
