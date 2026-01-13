@@ -12,9 +12,12 @@ export default defineConfig({
   
   // Optimize dependency resolution
   resolve: {
-    dedupe: ['react', 'react-dom'],
+    dedupe: ['react', 'react-dom', 'react/jsx-runtime', 'react/jsx-dev-runtime', 'scheduler'],
     alias: {
       'storybook/internal/theming': 'storybook/theming',
+      // Ensure all React imports resolve to the same instance
+      'react': 'react',
+      'react-dom': 'react-dom',
     },
   },
 
@@ -44,6 +47,8 @@ export default defineConfig({
         // Better chunk splitting for caching
         experimentalMinChunkSize: 10000,
       },
+      // Ensure external React is not duplicated
+      external: [],
     },
   },
 
