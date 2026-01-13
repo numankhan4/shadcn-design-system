@@ -1,6 +1,6 @@
 {
   "name": "@c4/reactui",
-  "version": "1.2.0-alpha1",
+  "version": "1.2.0",
   "description": "React UI Components for C4 design system (beta release)",
   "main": "dist/index.js",
   "module": "dist/src/index.js",
