@@ -22,7 +22,11 @@
     "create-component": "node scripts/create-component.js",
     "copy-to-storybook": "node scripts/copy-to-reactui-variants",
     "sync:storybook": "node scripts/sync-to-storybook.js",
-    "test": "node scripts/test-variants.js"
+    "test": "vitest run --passWithNoTests",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage --passWithNoTests",
+    "test:ui": "vitest --ui",
+    "test:registry": "node scripts/test-variants.js"
   },
   "dependencies": {
     "color": "^5.0.2",

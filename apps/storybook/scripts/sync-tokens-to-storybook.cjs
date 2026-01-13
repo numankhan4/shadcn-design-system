@@ -46,7 +46,15 @@ function syncTokens() {
 
   try {
     // Read the tokens CSS
-    const tokensContent = fs.readFileSync(TOKENS_SOURCE, 'utf-8');
+    let tokensContent = fs.readFileSync(TOKENS_SOURCE, 'utf-8');
+    
+    // Remove Tailwind imports for manager UI (not needed, causes esbuild issues)
+    // Manager only needs the CSS custom properties, not Tailwind utilities
+    tokensContent = tokensContent
+      .replace(/@import\s+"tailwindcss[^"]*";\s*/g, '')
+      .replace(/@import\s+'tailwindcss[^']*';\s*/g, '')
+      .replace(/@import\s+"tw-animate-css[^"]*";\s*/g, '')
+      .replace(/@import\s+'tw-animate-css[^']*';\s*/g, '');
     
     // Create the new manager tokens file with header
     const managerTokensContent = HEADER + tokensContent;

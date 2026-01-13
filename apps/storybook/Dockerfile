@@ -6,6 +6,8 @@ FROM node:20-alpine AS storybook
 RUN npm install -g pnpm
 WORKDIR /app
 
+
+
 # Optimize Node.js heap size (reduced from 6GB to 4GB for better container performance)
 ENV NODE_OPTIONS="--max-old-space-size=4096"
 
@@ -28,13 +30,12 @@ RUN pnpm install --no-frozen-lockfile
 RUN pnpm --filter ./apps/storybook run sync-tokens && \
     pnpm --filter ./apps/storybook run generate:component-stats
 
-# Build Storybook static site (optional, for production use)
-# RUN pnpm run build
+# Build static Storybook
+RUN pnpm run build
 
+# Install serve for static file hosting
+RUN pnpm add -g serve
 EXPOSE 6006
 
-# Run Storybook dev server with optimizations
-# --no-open: don't open browser
-# --ci: CI mode for better performance
-# --quiet: reduce logging overhead
-CMD ["pnpm", "run", "storybook", "--ci"]
+# Serve the static Storybook build
+CMD ["npx", "serve", "storybook-static", "-l", "6006"]
