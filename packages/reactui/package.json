@@ -1,6 +1,6 @@
 {
   "name": "@c4/reactui",
-  "version": "1.2.0",
+  "version": "1.2.0-alpha1",
   "description": "React UI Components for C4 design system (beta release)",
   "main": "dist/index.js",
   "module": "dist/src/index.js",
@@ -23,26 +23,10 @@
       "import": "./dist/src/lib/helpers.js",
       "require": "./dist/src/lib/helpers.js"
     },
-    "./components/*": {
-      "types": "./dist/src/components/*.d.ts",
-      "import": "./dist/src/components/*.js",
-      "require": "./dist/src/components/*.js"
-    },
-    "./hooks/*": {
-      "types": "./dist/src/hooks/*.d.ts",
-      "import": "./dist/src/hooks/*.js",
-      "require": "./dist/src/hooks/*.js"
-    },
-    "./utils/*": {
-      "types": "./dist/src/utils/*.d.ts",
-      "import": "./dist/src/utils/*.js",
-      "require": "./dist/src/utils/*.js"
-    },
-    "./config/*": {
-      "types": "./dist/src/config/*.d.ts",
-      "import": "./dist/src/config/*.js",
-      "require": "./dist/src/config/*.js"
-    }
+    "./components/*": "./dist/src/components/*",
+    "./hooks/*": "./dist/src/hooks/*",
+    "./utils/*": "./dist/src/utils/*",
+    "./config/*": "./dist/src/config/*"
   },
   "files": [
     "dist"
