@@ -372,7 +372,7 @@ const componentPath = path.join(storiesDir, 'Changelog.tsx');
 fs.writeFileSync(componentPath, componentCode);
 
 // Create an MDX wrapper file (minimal, just imports the component)
-const mdxCode = `import { Meta } from '@storybook/blocks';
+const mdxCode = `import { Meta } from '@storybook/addon-docs/blocks';
 import { ChangelogViewer } from './Changelog';
 
 <Meta title="Introduction/Changelog" />
