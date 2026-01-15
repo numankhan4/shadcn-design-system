@@ -16,13 +16,12 @@
       "import": "./dist/customLucidIcons/index.js",
       "require": "./dist/customLucidIcons/index.js"
     },
-    "./lucide-icons-data": "./dist/src/lucide-icons-data.json",
-    "./explorer": "./dist/explorer/lucide-explorer.html"
+    "./lucide-icons-data": "./dist/lucide-icons-data.json",
+    "./explorer": "./explorer/lucide-explorer.html"
   },
   "files": [
     "dist",
-    "explorer/lucide-explorer.html",
-    "src/lucide-icons-data.json",
+    "explorer",
     "icon-generation.config.json"
   ],
   "scripts": {
