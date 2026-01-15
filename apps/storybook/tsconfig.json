@@ -19,7 +19,8 @@
     "jsx": "react-jsx",
     "baseUrl": ".",
     "paths": {
-      "@/*": ["./*"]
+      "@/*": ["./*"],
+      "@c4/reactui/components/*": ["./node_modules/@c4/reactui/dist/src/components/*"]
     },
     "typeRoots": ["./node_modules/@types", "../../node_modules/@types"],
     "types": ["react", "react-dom", "node"]

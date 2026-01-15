@@ -3,7 +3,7 @@ const path = require('path');
 
 const assets = [
   { from: 'explorer/lucide-explorer.html', to: 'dist/explorer/lucide-explorer.html' },
-  { from: 'src/lucide-icons-data.json', to: 'dist/src/lucide-icons-data.json' }
+  { from: 'src/lucide-icons-data.json', to: 'dist/lucide-icons-data.json' }
 ];
 
 assets.forEach(({ from, to }) => {
