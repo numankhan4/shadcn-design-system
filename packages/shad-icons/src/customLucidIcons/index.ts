@@ -1,5 +1,5 @@
 // Auto-generated index file for custom Lucide icons
-// Generated at: 2026-01-01T10:40:32.282Z
+// Generated at: 2026-01-15T06:09:32.531Z
 
 export { AArrowDownIcon } from './AArrowDownIcon';
 export { AArrowUpIcon } from './AArrowUpIcon';
@@ -878,6 +878,7 @@ export { MehIcon } from './MehIcon';
 export { MemoryStickIcon } from './MemoryStickIcon';
 export { MenuIcon } from './MenuIcon';
 export { MergeIcon } from './MergeIcon';
+export { Message2Icon } from './Message2Icon';
 export { MessageCircleIcon } from './MessageCircleIcon';
 export { MessageCircleCodeIcon } from './MessageCircleCodeIcon';
 export { MessageCircleDashedIcon } from './MessageCircleDashedIcon';
@@ -2391,6 +2392,7 @@ import { MehIcon } from './MehIcon';
 import { MemoryStickIcon } from './MemoryStickIcon';
 import { MenuIcon } from './MenuIcon';
 import { MergeIcon } from './MergeIcon';
+import { Message2Icon } from './Message2Icon';
 import { MessageCircleIcon } from './MessageCircleIcon';
 import { MessageCircleCodeIcon } from './MessageCircleCodeIcon';
 import { MessageCircleDashedIcon } from './MessageCircleDashedIcon';
@@ -3904,6 +3906,7 @@ export const allCustomLucideIcons = {
   MemoryStickIcon,
   MenuIcon,
   MergeIcon,
+  Message2Icon,
   MessageCircleIcon,
   MessageCircleCodeIcon,
   MessageCircleDashedIcon,
