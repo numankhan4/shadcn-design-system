@@ -16,13 +16,12 @@
       "import": "./dist/customLucidIcons/index.js",
       "require": "./dist/customLucidIcons/index.js"
     },
-    "./lucide-icons-data": "./dist/src/lucide-icons-data.json",
-    "./explorer": "./dist/explorer/lucide-explorer.html"
+    "./lucide-icons-data": "./dist/lucide-icons-data.json",
+    "./explorer": "./explorer/lucide-explorer.html"
   },
   "files": [
     "dist",
-    "explorer/lucide-explorer.html",
-    "src/lucide-icons-data.json",
+    "explorer",
     "icon-generation.config.json"
   ],
   "scripts": {
@@ -41,7 +40,6 @@
     "lucide-react": ">=0.400.0"
   },
   "devDependencies": {
-    "cheerio": "^1.0.0",
     "@types/node": "^24.9.1",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
@@ -49,9 +47,6 @@
     "typescript": "^5.9.3"
   },
   "dependencies": {
-    "clsx": "^2.1.1",
-    "tailwind-merge": "^3.3.1",
-    "cheerio": "^1.0.0",
-    "fs-extra": "^11.2.0"
+    "cheerio": "^1.0.0"
   }
 }

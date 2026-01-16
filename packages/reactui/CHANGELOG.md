@@ -1,5 +1,27 @@
 # @c4/reactui
 
+## 1.3.0
+
+### Minor Changes
+
+- ## Improvements and Fixes
+
+  ### Dependencies
+  - **Moved dev dependencies to peer dependencies**: Several development dependencies have been converted to peer dependencies to improve bundle size and prevent duplicate installations in consuming applications.
+  - **Added missing dependency**: Added `@dnd-kit/modifiers` dependency that was previously missing, ensuring drag-and-drop functionality works correctly.
+
+  ### Architecture
+  - **Test cases restructuring**: Updated test architecture for better organization and maintainability. Test cases are now better categorized and follow improved patterns for easier navigation and debugging.
+
+  ### Performance
+  - **Story files optimization**: Large story files have been broken down into smaller, focused files to improve build performance and Storybook startup time. Stories are now organized by component functionality, enabling better code splitting and faster initial loads.
+
+  ### Benefits
+  - Reduced bundle size through optimized peer dependency structure
+  - Faster Storybook development and build times
+  - Improved test organization and maintainability
+  - Enhanced drag-and-drop component reliability
+
 ## 1.2.0
 
 ### Minor Changes

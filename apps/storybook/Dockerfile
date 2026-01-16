@@ -3,6 +3,9 @@
 # ============================
 FROM node:20-alpine AS storybook
 
+RUN apk add --no-cache ca-certificates
+RUN corepack enable
+
 RUN npm install -g pnpm
 WORKDIR /app
 
@@ -27,8 +30,8 @@ WORKDIR /app/apps/storybook
 # Install dependencies directly (standalone mode, no workspace)
 RUN pnpm install --no-frozen-lockfile
 
-RUN pnpm --filter ./apps/storybook run sync-tokens && \
-    pnpm --filter ./apps/storybook run generate:component-stats
+RUN pnpm run sync-tokens && \
+    pnpm run generate:component-stats
 
 # Build static Storybook
 RUN pnpm run build
@@ -38,4 +41,4 @@ RUN pnpm add -g serve
 EXPOSE 6006
 
 # Serve the static Storybook build
-CMD ["npx", "serve", "storybook-static", "-l", "6006"]
+CMD ["serve", "storybook-static", "-l", "6006"]

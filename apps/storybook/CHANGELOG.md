@@ -1,5 +1,36 @@
 # @c4/storybook
 
+## 1.1.0
+
+### Minor Changes
+
+- ## Storybook Upgrade and Fixes
+
+  ### Major Version Upgrade
+  - **Upgraded from Storybook 8 to 10**: Moved to the latest major version of Storybook, bringing new features, performance improvements, and security patches.
+
+  ### Storybook Fixes
+  - Fixed deprecated API usage and updated components to work with Storybook 10 patterns
+  - Resolved compatibility issues with the newer Storybook architecture
+  - Updated addons and plugins to compatible versions
+  - Fixed UI and interaction issues that arose from the version upgrade
+
+  ### Performance & Organization
+  - Stories restructured and optimized for Storybook 10's improved file handling
+  - Reduced Storybook startup and build times through better asset management
+  - Improved component story organization for better discoverability
+
+  ### Benefits
+  - Access to latest Storybook features and improvements
+  - Enhanced performance and reliability
+  - Better long-term maintainability with current tooling
+  - Improved developer experience with modern Storybook patterns
+
+### Patch Changes
+
+- Updated dependencies
+  - @c4/reactui@1.3.0
+
 ## 1.0.1
 
 ### Patch Changes
