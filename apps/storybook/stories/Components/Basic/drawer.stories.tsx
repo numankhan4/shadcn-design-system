@@ -473,7 +473,9 @@ export const ShouldOpenCloseWithSubmit: Story = {
           <DrawerDescription>This action cannot be undone.</DrawerDescription>
         </DrawerHeader>
         <DrawerFooter>
-          <Button>Submit</Button>
+          <DrawerClose asChild>
+            <Button onClick={() => args.onClose?.()}>Submit</Button>
+          </DrawerClose>
           <DrawerClose asChild>
             <Button variant="outline">Cancel</Button>
           </DrawerClose>

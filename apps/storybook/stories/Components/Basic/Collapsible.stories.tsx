@@ -320,6 +320,33 @@ export const BorderedWithCheckbox: Story = {
 export const ShouldOpenClose: Story = {
   name: "when collapsable trigger is clicked, should show content",
   tags: ["!dev", "!autodocs"],
+  render: () => {
+    const [isOpen, setIsOpen] = React.useState(false);
+    return (
+      <Collapsible open={isOpen} onOpenChange={setIsOpen} className="w-[350px] space-y-2">
+        <div className="flex items-center justify-between space-x-4 px-4">
+          <h4 className="text-sm font-semibold">Can I use this in my project?</h4>
+          <CollapsibleTrigger asChild>
+            <button className="w-9 h-9 p-0 rounded-md hover:bg-accent">
+              <ChevronsUpDown className="h-4 w-4" />
+              <span className="sr-only">Toggle</span>
+            </button>
+          </CollapsibleTrigger>
+        </div>
+        <div className="rounded-md border px-4 py-3 font-mono text-sm">
+          Yes. Free to use for personal and commercial projects.
+        </div>
+        <CollapsibleContent className="space-y-2">
+          <div className="rounded-md border px-4 py-3 font-mono text-sm">
+            No need to credit, but it would be appreciated.
+          </div>
+          <div className="rounded-md border px-4 py-3 font-mono text-sm">
+            Check out the documentation for more details.
+          </div>
+        </CollapsibleContent>
+      </Collapsible>
+    );
+  },
   play: async ({ canvas, step }) => {
     const trigger = await canvas.findByRole("button");
 

@@ -498,6 +498,25 @@ export const Events: Story = {
 export const ShouldNavigate: Story = {
   name: "when clicking next/previous buttons, should navigate through slides",
   tags: ["!dev", "!autodocs"],
+  render: () => (
+    <Carousel className="w-full max-w-xs">
+      <CarouselContent>
+        {Array.from({ length: 5 }).map((_, index) => (
+          <CarouselItem key={index}>
+            <div className="p-1">
+              <Card>
+                <CardContent className="flex aspect-square items-center justify-center p-6">
+                  <span className="text-4xl font-semibold">{index + 1}</span>
+                </CardContent>
+              </Card>
+            </div>
+          </CarouselItem>
+        ))}
+      </CarouselContent>
+      <CarouselPrevious />
+      <CarouselNext />
+    </Carousel>
+  ),
   play: async ({ canvas, step }) => {
     const slides = await canvas.findAllByRole("group");
     expect(slides).toHaveLength(5);
