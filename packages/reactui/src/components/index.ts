@@ -1,11 +1,13 @@
 // Core UI Components
-export { Button, type ButtonProps } from './ui/Button';
+export * from './ui/calendar';
+export * from './ui/Button';
 export * from './ui/Dialog';
-export { Input } from './ui/Input';
+export * from './ui/Input';
 export * from './ui/label';
 export * from './ui/select';
-export { Switch } from './ui/switch';
+export * from './ui/switch';
 export * from './ui/textarea';
+export * from './ui/input-otp';
 
 // Layout & Display
 export * from './ui/accordion';
@@ -17,6 +19,7 @@ export * from './ui/separator';
 export * from './ui/skeleton';
 export * from './ui/table';
 export * from './ui/tabs';
+export * from './ui/field';
 
 // Feedback & Status
 export * from './ui/alert';
@@ -26,6 +29,7 @@ export * from './ui/badge';
 export * from './ui/hover-card';
 export * from './ui/progress';
 export * from './ui/tooltip';
+export * from './ui/spinner';
 
 // Form Components
 export * from './ui/checkbox';
@@ -35,15 +39,36 @@ export * from './ui/slider';
 export * from './ui/toggle';
 export * from './ui/toggle-group';
 
+
 // Navigation & Interaction
 export * from './ui/breadcrumb';
+export * from './ui/command';
 export * from './ui/context-menu';
 export * from './ui/dropdown-menu';
 export * from './ui/menubar';
 export * from './ui/popover';
+export * from './ui/pagination';
+export * from './ui/sidebar';
 
-// Extended Components
-export * from './extended';
+// Additional UI Components
+export * from './ui/button-group';
+export * from './ui/carousel';
+export * from './ui/chart';
+export * from './ui/drawer';
+export * from './ui/empty';
+export * from './ui/input-group';
+export * from './ui/item';
+export * from './ui/kbd';
+export * from './ui/navigation-menu';
+export * from './ui/resizable';
+export * from './ui/sheet';
+export * from './ui/sortable';
+export * from './ui/sonner';
+
 
 // Theme Components
-// (legacy ThemeSwitcher removed - now provided by lib/theme-provider)
+// export * from './theme/ThemeSwitcher';
+
+// Custom Components
+export * from './custom';
+

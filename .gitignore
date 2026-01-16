@@ -8,11 +8,6 @@ build/
 out/
 storybook-static/
 
-# Environment variables
-.env
-.env.local
-.env.production
-
 # IDE
 .vscode/settings.json
 .idea/
@@ -49,7 +44,33 @@ temp/
 packages/reactui/src/tokens-generated/
 **/tokens-generated/
 
+# Auto-generated Storybook files
+packages/reactui/.storybook/manager-tokens.css
+packages/reactui/.storybook/static/manager-tokens.css
+apps/storybook/.storybook/manager-tokens.css
+apps/storybook/.storybook/static/manager-tokens.css
+
+# Bundle Analysis (keep reports, ignore temp builds)
+packages/reactui/dist-analysis/
+packages/reactui/bundle-stats/bundle-stats.json
+packages/reactui/bundle-reports/bundle-report-*.md
+packages/reactui/bundle-reports/bundle-report-*.json
+
 # Generated icon files (built from source SVGs)
 packages/icons/src/icons/
+packages/icons/src/lucide-icon/customLucidIcons/
+packages/shad-icons/src/lucide-icons-data.json
+packages/shad-icons/src/lucide-icons/generated-lucide-icons.tsx
+# packages/shad-icons/src/customLucidIcons/
+packages/shad-icons/.tsbuildinfo
+packages/shad-icons/icons
+
 packages/icons/src/metadata.json
 packages/icons/src/categories.json
+packages/reactui/vite.config.mjs.timestamp-*.mjs
+
+packages/icons-lib
+packages/reactui/src/stories/component-stats.json
+apps/demo/tsconfig.tsbuildinfo
+
+i2c-dsm-monorepo-withshad.code-workspace

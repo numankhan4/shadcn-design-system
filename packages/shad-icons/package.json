@@ -1,0 +1,52 @@
+{
+  "name": "@c4/shad-icons",
+  "version": "2.0.0",
+  "main": "dist/index.js",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.js"
+    },
+    "./customLucidIcons": {
+      "types": "./dist/customLucidIcons/index.d.ts",
+      "import": "./dist/customLucidIcons/index.js",
+      "require": "./dist/customLucidIcons/index.js"
+    },
+    "./lucide-icons-data": "./dist/lucide-icons-data.json",
+    "./explorer": "./explorer/lucide-explorer.html"
+  },
+  "files": [
+    "dist",
+    "explorer",
+    "icon-generation.config.json"
+  ],
+  "scripts": {
+    "build": "node scripts/conditional-generate.cjs && tsc --incremental && pnpm run copy:assets",
+    "copy:assets": "node scripts/copy-assets.cjs",
+    "generate:lucide-data": "node ./scripts/generate-lucide-icons.cjs",
+    "generate:lucide-icons": "pnpm run generate:lucide-data && node ./scripts/generateLucidIcon.cjs && node ./scripts/generateCustomLucidIconExport.cjs",
+    "typecheck": "tsc --noEmit",
+    "explorer:lucide": "npx http-server -p 5502 -o /explorer/lucide-explorer.html",
+    "explorer:icons": "node explorer/server.js",
+    "generate:icons": "node ./scripts/generate-twotone-icons.js"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18",
+    "lucide-react": ">=0.400.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.9.1",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "cheerio": "^1.0.0"
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "name": "@c4/internal",
+  "version": "1.0.0",
+  "description": "Internal development tools for C4 Design System - NOT FOR PUBLIC USE",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "require": "./dist/index.js"
+    },
+    "./index.css": "./dist/index.css",
+    "./customizer": {
+      "import": "./dist/customizer/index.js",
+      "require": "./dist/customizer/index.js"
+    },
+    "./customizer/*": "./dist/customizer/*",
+    "./hooks": {
+      "import": "./dist/hooks/index.js",
+      "require": "./dist/hooks/index.js"
+    },
+    "./utils": {
+      "import": "./dist/utils/index.js",
+      "require": "./dist/utils/index.js"
+    },
+    "./config": {
+      "import": "./dist/config/index.js",
+      "require": "./dist/config/index.js"
+    },
+    "./context": {
+      "import": "./dist/context/index.js",
+      "require": "./dist/context/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc && npx postcss ./src/index.css -o ./dist/index.css --env production && node -e \"require('fs').copyFileSync('./src/customizer/shepherd.css', './dist/customizer/shepherd.css')\"",
+    "dev": "tsc --watch",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@floating-ui/dom": "^1.6.5",
+    "chroma-js": "^3.1.2",
+    "hast-util-to-jsx-runtime": "^2.3.0",
+    "shepherd.js": "^14.3.0",
+    "shiki": "^3.2.1",
+    "sonner": "^2.0.0"
+  },
+  "peerDependencies": {
+    "react": "^18.0.0 || ^19.0.0",
+    "react-dom": "^18.0.0 || ^19.0.0",
+    "@c4/reactui": ">=0.1.0",
+    "@c4/shad-icons": ">=1.0.0",
+    "@c4/design-tokens": ">=0.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.0.0",
+    "@types/chroma-js": "^3.1.0",
+    "@types/node": "^20.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "next-themes": "^0.2.1",
+    "postcss": "^8.4.38",
+    "postcss-cli": "^11.0.0",
+    "react-use": "^17.4.0",
+    "tailwindcss": "^4.0.0",
+    "typescript": "^5.4.0"
+  },
+  "publishConfig": {
+    "registry": "https://artifacts-local.i2cinc.com/repository/dd-npm-private/",
+    "access": "restricted"
+  }
+}

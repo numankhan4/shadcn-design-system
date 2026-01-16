@@ -1,25 +1,14 @@
-// Import Tailwind theme directly from the design-tokens package (no duplication!)
-const { getTailwindTheme } = require('@c4/design-tokens/tailwind');
+// const { getTailwindTheme } = require('@c4/design-tokens/tailwind');
+const tokens = require('@c4/design-tokens/dist/tailwind.tokens.js');
 
 module.exports = {
   content: [
     './src/**/*.{js,ts,jsx,tsx}',
-    '!./node_modules',
-    '../../apps/demo/app/**/*.{js,ts,jsx,tsx}',
-    '../../apps/demo/pages/**/*.{js,ts,jsx,tsx}'
+    './src/**/*.stories.{js,ts,jsx,tsx}',
+    '!./node_modules'
   ],
-  darkMode: ["class", 'class'],
+  darkMode: 'class',
   theme: {
-    container: {
-      center: true,
-      padding: '2rem',
-      screens: {
-        '2xl': '1400px'
-      }
-    },
-    extend: {
-      ...getTailwindTheme(),
-    }
+    extend: {},
   },
-  plugins: [require("tailwindcss-animate")],
 };

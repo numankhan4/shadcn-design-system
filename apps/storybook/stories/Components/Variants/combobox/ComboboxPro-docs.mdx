@@ -1,0 +1,744 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as ComboboxProStories from './ComboboxPro.stories';
+
+<Meta of={ComboboxProStories} />
+
+<div className="mdx-wrapper">
+
+# ComboboxPro
+
+An advanced multi-select combobox component with rich features including animations, responsive design, avatars, grouping, and comprehensive accessibility support.
+
+## Overview
+
+The ComboboxPro component is a powerful multi-select component that provides an exceptional user experience with visual feedback, animations, and responsive behavior.
+
+### Key Features
+
+- ✅ **Multi-Select**: Badge-based display with configurable max count
+- ✅ **Avatar & Icon Support**: Display images and icons with options
+- ✅ **Advanced Animations**: Badge, popover, and hover animations
+- ✅ **Responsive Design**: Mobile-optimized with device-specific configs
+- ✅ **Search & Filter**: Built-in search with screen reader support
+- ✅ **Grouping**: Organize options into categories
+- ✅ **Accessibility**: Full keyboard navigation and ARIA support
+- ✅ **Customization**: Variants, custom colors, gradients
+- ✅ **Imperative API**: Ref methods for programmatic control
+- ✅ **TypeScript**: Complete type safety
+
+---
+
+## Installation
+
+This component is part of the component-variants package and can be installed via CLI:
+
+```bash
+npx @c4/cli add combobox-pro
+```
+
+Or manually copy from the registry:
+
+```bash
+npx shadcn-ui@latest add "https://your-registry/combobox-pro.json"
+```
+
+---
+
+## Usage
+
+### Basic Multi-Select
+
+<Canvas of={ComboboxProStories.Default} />
+
+```tsx
+import { ComboboxPro } from '@c4/reactui';
+
+const options = [
+  { value: 'javascript', label: 'JavaScript' },
+  { value: 'typescript', label: 'TypeScript' },
+  { value: 'python', label: 'Python' },
+];
+
+export default function Example() {
+  const [selected, setSelected] = React.useState<string[]>([]);
+
+  return (
+    <ComboboxPro
+      options={options}
+      onValueChange={setSelected}
+      placeholder="Select languages..."
+    />
+  );
+}
+```
+
+---
+
+## With Avatars and Icons
+
+Display avatar images or icon components alongside option labels:
+
+<Canvas of={ComboboxProStories.WithAvatars} />
+
+```tsx
+const frameworks = [
+  { 
+    value: 'next', 
+    label: 'Next.js', 
+    avatar: 'https://ui.shadcn.com/avatars/01.png' 
+  },
+  { 
+    value: 'react', 
+    label: 'React', 
+    icon: ReactIcon  // Or use icon component
+  },
+];
+
+<ComboboxPro
+  options={frameworks}
+  placeholder="Select framework..."
+  onValueChange={(values) => console.log(values)}
+/>
+```
+
+---
+
+## With Animations
+
+Add engaging animations to badges and popover:
+
+<Canvas of={ComboboxProStories.WithAnimations} />
+
+```tsx
+<ComboboxPro
+  options={frameworks}
+  animation={0.5}
+  animationConfig={{
+    badgeAnimation: 'bounce',
+    popoverAnimation: 'scale',
+    optionHoverAnimation: 'highlight',
+    duration: 0.3,
+    delay: 0.1
+  }}
+  placeholder="Select with animations..."
+  onValueChange={(values) => console.log(values)}
+/>
+```
+
+**Animation Types:**
+- Badge: bounce, pulse, wiggle, fade, slide, none
+- Popover: scale, slide, fade, flip, none
+- Hover: highlight, scale, glow, none
+
+---
+
+## Max Count Display
+
+Control how many selected badges are displayed:
+
+<Canvas of={ComboboxProStories.MaxCount} />
+
+```tsx
+const [selected, setSelected] = React.useState<string[]>([]);
+
+<ComboboxPro
+  options={languages}
+  onValueChange={setSelected}
+  maxCount={3}  // Shows first 3, then "+N more"
+  placeholder="Select languages..."
+/>
+```
+
+---
+
+## Responsive Configuration
+
+Customize behavior for different screen sizes:
+
+<Canvas of={ComboboxProStories.ResponsiveMode} />
+
+```tsx
+<ComboboxPro
+  options={frameworks}
+  responsive={{
+    mobile: { maxCount: 2, compactMode: true, hideIcons: false },
+    tablet: { maxCount: 4, compactMode: false },
+    desktop: { maxCount: 6, hideIcons: false }
+  }}
+  placeholder="Responsive select..."
+  onValueChange={(values) => console.log(values)}
+/>
+```
+
+**Screen Size Breakpoints:**
+- Mobile: < 640px
+- Tablet: 640px - 1024px
+- Desktop: > 1024px
+
+---
+
+## Grouped Options
+
+Organize options into categories:
+
+<Canvas of={ComboboxProStories.WithGroups} />
+
+```tsx
+const options = [
+  {
+    heading: 'Frontend',
+    options: [
+      { value: 'react', label: 'React' },
+      { value: 'vue', label: 'Vue.js' },
+    ]
+  },
+  {
+    heading: 'Backend',
+    options: [
+      { value: 'node', label: 'Node.js' },
+      { value: 'python', label: 'Python' },
+    ]
+  }
+];
+
+<ComboboxPro options={options} placeholder="Select language..." />
+```
+
+---
+
+## Style Variants
+
+Available style variants: default, secondary, destructive, inverted
+
+<Canvas of={ComboboxProStories.Variants} />
+
+```tsx
+<ComboboxPro options={items} variant="default" />
+<ComboboxPro options={items} variant="secondary" />
+<ComboboxPro options={items} variant="destructive" />
+<ComboboxPro options={items} variant="inverted" />
+```
+
+---
+
+## Disabled State
+
+<Canvas of={ComboboxProStories.Disabled} />
+
+```tsx
+<ComboboxPro 
+  options={items} 
+  disabled 
+  placeholder="Disabled combobox" 
+  onValueChange={() => {}}
+/>
+```
+
+---
+
+## Custom Badge Styles
+
+Customize colors and gradients for individual options:
+
+<Canvas of={ComboboxProStories.CustomStyling} />
+
+```tsx
+const options = [
+  { 
+    value: 'react', 
+    label: 'React',
+    style: {
+      badgeColor: '#61dafb',
+      iconColor: '#61dafb'
+    }
+  },
+  { 
+    value: 'vue', 
+    label: 'Vue',
+    style: {
+      gradient: 'linear-gradient(135deg, #42b883 0%, #35495e 100%)'
+    }
+  },
+];
+
+<ComboboxPro options={options} />
+```
+
+---
+
+## Imperative API
+
+Control the component programmatically via ref:
+
+```tsx
+const comboboxRef = useRef<ComboboxProRef>(null);
+
+function handleReset() {
+  comboboxRef.current?.reset();
+}
+
+function handleClear() {
+  comboboxRef.current?.clear();
+}
+
+function handleSetValues() {
+  comboboxRef.current?.setSelectedValues(['react', 'vue']);
+}
+
+function handleFocus() {
+  comboboxRef.current?.focus();
+}
+
+<ComboboxPro
+  ref={comboboxRef}
+  options={items}
+  onValueChange={(values) => console.log(values)}
+/>
+```
+
+---
+
+## Props Reference
+
+<table className="comboboxpro-props-table">
+  <thead>
+    <tr>
+      <th>Prop</th>
+      <th>Type</th>
+      <th>Default</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>options</code></td>
+      <td><code>ComboboxProOption[] | ComboboxProGroup[]</code></td>
+      <td><code>[]</code></td>
+      <td>Array of options or groups to display</td>
+    </tr>
+    <tr>
+      <td><code>onValueChange</code></td>
+      <td><code>(values: string[]) => void</code></td>
+      <td>Required</td>
+      <td>Callback when selection changes</td>
+    </tr>
+    <tr>
+      <td><code>defaultValue</code></td>
+      <td><code>string[]</code></td>
+      <td><code>[]</code></td>
+      <td>Initial selected values</td>
+    </tr>
+    <tr>
+      <td><code>placeholder</code></td>
+      <td><code>string</code></td>
+      <td><code>'Select options'</code></td>
+      <td>Trigger placeholder text</td>
+    </tr>
+    <tr>
+      <td><code>variant</code></td>
+      <td><code>'default' | 'secondary' | 'destructive' | 'inverted'</code></td>
+      <td><code>'default'</code></td>
+      <td>Style variant</td>
+    </tr>
+    <tr>
+      <td><code>animation</code></td>
+      <td><code>number</code></td>
+      <td><code>0</code></td>
+      <td>Animation duration in seconds</td>
+    </tr>
+    <tr>
+      <td><code>animationConfig</code></td>
+      <td><code>AnimationConfig</code></td>
+      <td><code>undefined</code></td>
+      <td>Advanced animation settings</td>
+    </tr>
+    <tr>
+      <td><code>maxCount</code></td>
+      <td><code>number</code></td>
+      <td><code>3</code></td>
+      <td>Max badges to display</td>
+    </tr>
+    <tr>
+      <td><code>searchable</code></td>
+      <td><code>boolean</code></td>
+      <td><code>true</code></td>
+      <td>Enable search functionality</td>
+    </tr>
+    <tr>
+      <td><code>hideSelectAll</code></td>
+      <td><code>boolean</code></td>
+      <td><code>false</code></td>
+      <td>Hide "Select All" option</td>
+    </tr>
+    <tr>
+      <td><code>emptyIndicator</code></td>
+      <td><code>React.ReactNode</code></td>
+      <td><code>'No results found.'</code></td>
+      <td>Empty state content</td>
+    </tr>
+    <tr>
+      <td><code>autoSize</code></td>
+      <td><code>boolean</code></td>
+      <td><code>false</code></td>
+      <td>Auto-grow/shrink with content</td>
+    </tr>
+    <tr>
+      <td><code>singleLine</code></td>
+      <td><code>boolean</code></td>
+      <td><code>false</code></td>
+      <td>Badges in single line with scroll</td>
+    </tr>
+    <tr>
+      <td><code>disabled</code></td>
+      <td><code>boolean</code></td>
+      <td><code>false</code></td>
+      <td>Disable component</td>
+    </tr>
+    <tr>
+      <td><code>modalPopover</code></td>
+      <td><code>boolean</code></td>
+      <td><code>false</code></td>
+      <td>Modal popover behavior</td>
+    </tr>
+    <tr>
+      <td><code>responsive</code></td>
+      <td><code>boolean | ResponsiveConfig</code></td>
+      <td><code>undefined</code></td>
+      <td>Responsive configuration</td>
+    </tr>
+    <tr>
+      <td><code>minWidth</code></td>
+      <td><code>string</code></td>
+      <td><code>auto</code></td>
+      <td>Minimum component width</td>
+    </tr>
+    <tr>
+      <td><code>maxWidth</code></td>
+      <td><code>string</code></td>
+      <td><code>'100%'</code></td>
+      <td>Maximum component width</td>
+    </tr>
+    <tr>
+      <td><code>deduplicateOptions</code></td>
+      <td><code>boolean</code></td>
+      <td><code>false</code></td>
+      <td>Auto-remove duplicate values</td>
+    </tr>
+    <tr>
+      <td><code>resetOnDefaultValueChange</code></td>
+      <td><code>boolean</code></td>
+      <td><code>true</code></td>
+      <td>Reset when defaultValue changes</td>
+    </tr>
+    <tr>
+      <td><code>closeOnSelect</code></td>
+      <td><code>boolean</code></td>
+      <td><code>false</code></td>
+      <td>Close popover after selection</td>
+    </tr>
+    <tr>
+      <td><code>popoverClassName</code></td>
+      <td><code>string</code></td>
+      <td><code>undefined</code></td>
+      <td>Custom popover CSS class</td>
+    </tr>
+  </tbody>
+</table>
+
+### ComboboxProOption Interface
+
+```typescript
+interface ComboboxProOption {
+  value: string;
+  label: string;
+  icon?: React.ComponentType<{ className?: string }>;
+  avatar?: string;
+  disabled?: boolean;
+  style?: {
+    badgeColor?: string;
+    iconColor?: string;
+    gradient?: string;
+  };
+}
+```
+
+### ComboboxProGroup Interface
+
+```typescript
+interface ComboboxProGroup {
+  heading: string;
+  options: ComboboxProOption[];
+}
+```
+
+### AnimationConfig Interface
+
+```typescript
+interface AnimationConfig {
+  badgeAnimation?: 'bounce' | 'pulse' | 'wiggle' | 'fade' | 'slide' | 'none';
+  popoverAnimation?: 'scale' | 'slide' | 'fade' | 'flip' | 'none';
+  optionHoverAnimation?: 'highlight' | 'scale' | 'glow' | 'none';
+  duration?: number;
+  delay?: number;
+}
+```
+
+### ComboboxProRef Interface
+
+```typescript
+interface ComboboxProRef {
+  reset: () => void;
+  getSelectedValues: () => string[];
+  setSelectedValues: (values: string[]) => void;
+  clear: () => void;
+  focus: () => void;
+}
+```
+
+---
+
+## Advanced Usage
+
+### With Form Integration (React Hook Form)
+
+```tsx
+import { useForm, Controller } from 'react-hook-form';
+
+function MyForm() {
+  const { control, handleSubmit, reset } = useForm({
+    defaultValues: {
+      frameworks: []
+    }
+  });
+
+  return (
+    <form onSubmit={handleSubmit(onSubmit)}>
+      <Controller
+        name="frameworks"
+        control={control}
+        render={({ field }) => (
+          <ComboboxPro
+            options={frameworkOptions}
+            defaultValue={field.value}
+            onValueChange={field.onChange}
+            resetOnDefaultValueChange={true}
+            placeholder="Select frameworks..."
+          />
+        )}
+      />
+    </form>
+  );
+}
+```
+
+### Mobile-Optimized Popover
+
+The component automatically optimizes for mobile devices:
+- Full-width popover (95vw with margins)
+- Increased height (80vh max)
+- Better touch scrolling with `-webkit-overflow-scrolling: touch`
+- Collision detection to prevent viewport cutoff
+- Larger tap targets
+
+```tsx
+<ComboboxPro
+  options={items}
+  responsive={true}  // Uses default mobile config
+  onValueChange={(values) => console.log(values)}
+/>
+```
+
+### Custom Empty State
+
+```tsx
+<ComboboxPro
+  options={items}
+  emptyIndicator={
+    <div className="text-center py-4">
+      <p className="text-muted-foreground">No frameworks found</p>
+      <Button variant="link" onClick={loadMore}>
+        Load more
+      </Button>
+    </div>
+  }
+/>
+```
+
+---
+
+## Accessibility
+
+ComboboxPro provides comprehensive accessibility features:
+
+### Keyboard Navigation
+
+| Key | Action |
+|-----|--------|
+| <kbd>↓</kbd> / <kbd>↑</kbd> | Navigate through options |
+| <kbd>Enter</kbd> | Toggle selection |
+| <kbd>Space</kbd> | Toggle selection |
+| <kbd>Esc</kbd> | Close popover |
+| <kbd>Tab</kbd> | Navigate to next focusable element |
+
+### ARIA Support
+
+- **role="combobox"**: Main trigger button
+- **role="listbox"**: Options list
+- **role="option"**: Individual options
+- **aria-expanded**: Popover open state
+- **aria-selected**: Selected options
+- **aria-multiselectable**: Multi-select mode
+- **aria-label**: Descriptive labels
+- **aria-describedby**: Additional context
+
+### Screen Reader Features
+
+- Live region announcements for selection changes
+- Polite announcements for search results
+- Assertive announcements for errors
+- Selection count updates
+- Focus management with visual indicators
+
+```tsx
+// Fully accessible by default
+<ComboboxPro
+  options={options}
+  onValueChange={setSelected}
+  placeholder="Select frameworks..."
+  // All ARIA attributes handled automatically
+/>
+```
+
+---
+
+## Best Practices
+
+### 1. Always Provide onValueChange
+The component is controlled via the `onValueChange` callback. Always handle this prop:
+
+```tsx
+const [selected, setSelected] = useState<string[]>([]);
+<ComboboxPro options={items} onValueChange={setSelected} />
+```
+
+### 2. Use Appropriate maxCount
+For mobile users, keep maxCount lower (2-3). Use responsive config:
+
+```tsx
+<ComboboxPro
+  options={items}
+  responsive={{
+    mobile: { maxCount: 2 },
+    desktop: { maxCount: 5 }
+  }}
+/>
+```
+
+### 3. Provide Clear Labels
+Use descriptive labels and placeholders for better UX:
+
+```tsx
+<ComboboxPro
+  options={items}
+  placeholder="Select your preferred frameworks..."
+/>
+```
+
+### 4. Handle Empty States
+Provide helpful empty state messages:
+
+```tsx
+<ComboboxPro
+  options={items}
+  emptyIndicator="No frameworks match your search. Try different keywords."
+/>
+```
+
+### 5. Use Groups for Large Lists
+Organize many options into logical groups:
+
+```tsx
+const groupedOptions = [
+  { heading: 'Popular', options: [...] },
+  { heading: 'Others', options: [...] }
+];
+```
+
+### 6. Leverage Animations Wisely
+Use subtle animations for better UX, avoid overwhelming users:
+
+```tsx
+<ComboboxPro
+  animation={0.3}
+  animationConfig={{ badgeAnimation: 'fade' }}  // Subtle
+/>
+```
+
+### 7. Mobile Optimization
+The component auto-optimizes for mobile, but test thoroughly on real devices.
+
+### 8. Form Integration
+Use `resetOnDefaultValueChange` for form reset functionality:
+
+```tsx
+<ComboboxPro
+  defaultValue={formValues.frameworks}
+  resetOnDefaultValueChange={true}
+/>
+```
+
+---
+
+## Component Architecture
+
+Built with robust, accessible primitives:
+
+**Core Dependencies:**
+- `@radix-ui/react-popover` - Accessible popover positioning with collision detection
+- `cmdk` - Command palette primitives for search and keyboard navigation
+- `class-variance-authority` - Type-safe variant management
+
+**UI Components:**
+- Badge - Selected item display
+- Avatar - User/item avatars
+- Button - Trigger and actions
+- Command - Search and option list
+- Popover - Dropdown container
+- Separator - Visual dividers
+
+**Utilities:**
+- Self-contained `cn()` utility for className merging
+- Built-in responsive detection (mobile/tablet/desktop)
+- Touch-optimized scrolling for mobile devices
+
+---
+
+## Mobile Optimization Details
+
+The component includes extensive mobile optimizations:
+
+### Popover Adjustments
+- Width: `calc(100vw - 2rem)` for proper margins
+- Max height: `80vh` for comfortable viewing
+- Collision detection prevents viewport cutoff
+- Centered alignment for better UX
+
+### Touch Scrolling
+- `touch-action: pan-y` for vertical scroll
+- `-webkit-overflow-scrolling: touch` for iOS momentum
+- `overscroll-behavior-y: contain` prevents pull-to-refresh
+
+### Input Optimization
+- `text-base` font size prevents iOS auto-zoom (must be ≥16px)
+- Larger tap targets on mobile
+- Compact mode option for dense mobile layouts
+
+---
+
+## Related Components
+
+- [Select](/docs/components-basic-select--docs) - Simple single-select dropdown
+- [Combobox](/docs/components-basic-combobox--docs) - Base combobox with search
+- [Avatar](/docs/components-basic-avatar--docs) - Avatar component used internally
+- [Badge](/docs/components-basic-badge--docs) - Badge component for selected items
+</div>

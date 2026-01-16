@@ -1,6 +1,7 @@
 "use client";
 
-import { applyTheme, ThemeName, themes } from '@c4/design-tokens';
+// Import tokens using require (CommonJS)
+const tokens = require("@c4/design-tokens/tokens.js");
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { Button } from '../components/ui/Button';
 import {
@@ -10,13 +11,16 @@ import {
   SelectValue,
   SelectItem
 } from '../components/ui/select';
-import { Sun, Moon, Monitor } from '@c4/icons/react/components';
+import { SunIcon, MoonIcon, Monitor } from '@c4/shad-icons';
 
+
+type ThemeName = "light" | "dark" | "highContrast" | "highContrastDark" | "system";
 interface ThemeContextType {
   currentTheme: ThemeName;
   setTheme: (theme: ThemeName) => void;
   availableThemes: ThemeName[];
   switcherVariant: 'select' | 'button';
+  themeDisplayNames: Record<ThemeName, string>;
 }
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
@@ -27,6 +31,8 @@ interface ThemeProviderProps {
   storageKey?: string;
   /** Choose switcher type for ThemeSwitcher component */
   switcherVariant?: 'select' | 'button';
+  themeDisplayNames?: Partial<Record<ThemeName, string>>;
+  allowAllThemes?: boolean;
 }
 
 /**
@@ -38,60 +44,117 @@ interface ThemeProviderProps {
  *   <App />
  * </ThemeProvider>
  */
-export function ThemeProvider({ 
-  children, 
-  defaultTheme = 'light',
-  storageKey = 'i2c-dsm-theme',
-  switcherVariant = 'select'
-}: ThemeProviderProps) {
-  const [currentTheme, setCurrentTheme] = useState<ThemeName>(defaultTheme);
+const defaultThemeDisplayNames: Record<ThemeName, string> = {
+  "light": "Light",
+  "dark": "Dark",
+  "highContrast": "High Contrast",
+  "highContrastDark": "High Contrast Dark",
+  "system": "System",
+}
 
-  // Load theme from localStorage on mount
+export function ThemeProvider({
+  children,
+  defaultTheme,
+  storageKey = 'theme',
+  switcherVariant = 'select',
+  themeDisplayNames,
+  allowAllThemes = false
+}: ThemeProviderProps) {
+
+  const initializeTheme = (): "light" | "dark" | "highContrast" | "highContrastDark" | "system" => {
+    if (typeof window === 'undefined') {
+      // Server-side: return defaultTheme or fallback
+      return defaultTheme || "light";
+    }
+    
+    if (defaultTheme) {
+      try {
+        return localStorage.getItem(storageKey) as ThemeName || defaultTheme;
+      } catch {
+        return defaultTheme;
+      }
+    } else {
+      return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    }
+  }
+  const [currentTheme, setCurrentTheme] = useState<ThemeName>(initializeTheme);
+  const [hydrated, setHydrated] = useState(false);
+  const getSystemTheme = (): "light" | "dark" | "highContrast" | "highContrastDark" => {
+    if (typeof window === 'undefined') {
+      return "light"; // Default fallback for SSR
+    }
+    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  };
+
   useEffect(() => {
+    setHydrated(true);
     try {
       const savedTheme = localStorage.getItem(storageKey) as ThemeName;
-      if (savedTheme && themes[savedTheme]) {
+      if (savedTheme && tokens[savedTheme]) {
         setCurrentTheme(savedTheme);
       }
     } catch (error) {
-      // localStorage not available, use default
       console.warn('Theme persistence not available:', error);
     }
   }, [storageKey]);
 
-  // Apply theme when it changes
   useEffect(() => {
-    applyTheme(currentTheme);
-    // Update data-theme attribute and Tailwind mode class
+    if (!hydrated) return;
     if (typeof document !== 'undefined') {
       const root = document.documentElement;
-      // Set data-theme for design-tokens
-      root.setAttribute('data-theme', currentTheme);
-      // Toggles Tailwind dark/contrast classes
-      Object.keys(themes).forEach((theme) => {
+      root.setAttribute("data-theme", currentTheme);
+
+      // Remove all theme classes
+      Object.keys(tokens).forEach((theme) => {
         root.classList.remove(theme);
       });
+
+      // Add class for the current theme
       root.classList.add(currentTheme);
+
+      // Special handling for dark and highContrastDark themes
+      if (currentTheme === "dark" || currentTheme === "highContrastDark") {
+        root.classList.add("dark");
+      } else {
+        root.classList.remove("dark");
+      }
     }
-    
-    // Save to localStorage
     try {
       localStorage.setItem(storageKey, currentTheme);
     } catch (error) {
       // localStorage not available, continue without persistence
     }
-  }, [currentTheme, storageKey]);
+  }, [currentTheme, storageKey, hydrated]);
 
   const setTheme = (theme: ThemeName) => {
-    setCurrentTheme(theme);
+    if (theme === "system") {
+      let systemTheme = getSystemTheme();
+      if (defaultTheme?.includes("Contrast")) {
+        systemTheme = systemTheme === "dark" ? "highContrastDark" : "highContrast";
+      }
+      setCurrentTheme(systemTheme);
+    } else {
+      setCurrentTheme(theme);
+    }
+  };
+
+  let availableThemes: ThemeName[] = defaultTheme?.includes("Contrast") ? ['highContrast', 'highContrastDark', 'system'] : ['light', 'dark', 'system']
+  
+  // Merge default theme display names with user-provided overrides
+  const mergedThemeDisplayNames = {
+    ...defaultThemeDisplayNames,
+    ...themeDisplayNames
   };
 
   const value: ThemeContextType = {
     currentTheme,
     setTheme,
-    availableThemes: Object.keys(themes) as ThemeName[],
+    availableThemes: allowAllThemes ? ['light', 'dark', 'highContrast', 'highContrastDark', 'system'] : availableThemes,
     switcherVariant,
+    themeDisplayNames: mergedThemeDisplayNames,
   };
+
+  if (!hydrated) return null;
 
   return (
     <ThemeContext.Provider value={value}>
@@ -108,11 +171,11 @@ export function ThemeProvider({
  */
 export function useTheme() {
   const context = useContext(ThemeContext);
-  
+
   if (context === undefined) {
     throw new Error('useTheme must be used within a ThemeProvider');
   }
-  
+
   return context;
 }
 
@@ -132,20 +195,54 @@ export function useTheme() {
  * Shows a dropdown of available themes. Requires ThemeProvider.
  */
 export function ThemeSelect({ className = "" }: { className?: string }) {
-  const { currentTheme, setTheme, availableThemes } = useTheme();
+  const { currentTheme, setTheme, availableThemes, themeDisplayNames } = useTheme();
+  const initialState = ()=>{
+    if(typeof window !== 'undefined' && localStorage.getItem('isSystem') === 'true'){
+      return "system";
+    }
+    return currentTheme;
+  }
+  const [activeTheme, setActiveTheme] = useState<ThemeName>(initialState);
+
+  const handleSelectChange = (value: string) => {
+    setTheme(value as ThemeName);
+    setActiveTheme(value as ThemeName);
+    // Update localStorage immediately when user selects
+    if (typeof window !== 'undefined') {
+      if (value === "system") {
+        localStorage.setItem('isSystem', 'true');
+      } else {
+        localStorage.setItem('isSystem', 'false');
+      }
+    }
+  };
+
+  // Sync activeTheme with currentTheme only when currentTheme changes
+  React.useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const isSystemMode = localStorage.getItem('isSystem') === 'true';
+      if (isSystemMode) {
+        setActiveTheme('system');
+      } else {
+        setActiveTheme(currentTheme);
+      }
+    } else {
+      setActiveTheme(currentTheme);
+    }
+  }, [currentTheme]);
 
   return (
     <Select
-      value={currentTheme}
-      onValueChange={(value) => setTheme(value as ThemeName)}
+      value={activeTheme}
+      onValueChange={handleSelectChange}
     >
-  <SelectTrigger className={`px-3 py-2 border rounded-md bg-background text-foreground ${className}`}>
+      <SelectTrigger className={`px-3 py-2 border rounded-md bg-background text-foreground ${className}`}>
         <SelectValue />
       </SelectTrigger>
       <SelectContent>
         {availableThemes.map((theme) => (
           <SelectItem key={theme} value={theme}>
-            {themes[theme].name}
+            {themeDisplayNames[theme] || theme.charAt(0).toUpperCase() + theme.slice(1)}
           </SelectItem>
         ))}
       </SelectContent>
@@ -164,40 +261,62 @@ export function ThemeSelect({ className = "" }: { className?: string }) {
  * Theme Toggle Button (Standalone)
  * Cycles through themes with one button. No provider needed.
  */
- /**
- * Theme Toggle Button (Standalone)
- * Cycles through themes with an icon-only button.
- */
-export function ThemeToggleButton({ className = "" }: { className?: string }) {
-  const [currentTheme, setCurrentTheme] = useState<ThemeName>('light');
-  const availableThemes = Object.keys(themes) as ThemeName[];
+/**
+* Theme Toggle Button (Standalone)
+* Cycles through themes with an icon-only button.
+*/
+export function ThemeToggleButton({ 
+  className = "",
+  lightIcon,
+  darkIcon,
+  highContrastIcon,
+  highContrastDarkIcon,
+  systemIcon
+}: { 
+  className?: string;
+  lightIcon?: React.ReactElement;
+  darkIcon?: React.ReactElement;
+  highContrastIcon?: React.ReactElement;
+  highContrastDarkIcon?: React.ReactElement;
+  systemIcon?: React.ReactElement;
+}) {
+  const { currentTheme, setTheme, availableThemes } = useTheme();
+  const [activeTheme, setActiveTheme] = useState<ThemeName>(currentTheme);
 
-  // Apply default theme on mount
-  React.useEffect(() => {
-    applyTheme(currentTheme);
-  }, []);
-
-  // Cycle theme and apply
-  const cycleTheme = () => {
-    const idx = availableThemes.indexOf(currentTheme);
-    const next = availableThemes[(idx + 1) % availableThemes.length];
-    applyTheme(next);
-    setCurrentTheme(next);
-  };
+  const handleThemeChange = React.useCallback(
+    () => {
+      const toggleThemes = availableThemes.filter(theme => theme !== 'system');
+      const currentActiveTheme = activeTheme === 'system' ? toggleThemes[0] : activeTheme;
+      const idx = toggleThemes.indexOf(currentActiveTheme);
+      const next = toggleThemes[(idx + 1) % toggleThemes.length];
+      setTheme(next);
+      setActiveTheme(next);
+    }, [activeTheme, availableThemes])
 
   // Choose icon based on current theme
-  const Icon =
-    currentTheme === 'light' ? Moon :
-    currentTheme === 'dark' ? Monitor : Sun;
+  const getThemeIcon = () => {
+    switch (activeTheme) {
+      case 'light':
+        return lightIcon || <MoonIcon strokeWidth={2.5} className="w-5 h-5" />;
+      case 'dark':
+        return darkIcon || <SunIcon strokeWidth={2.5} className="w-5 h-5" />;
+      case 'highContrast':
+        return highContrastIcon || <MoonIcon strokeWidth={2.5} className="w-5 h-5" />;
+      case 'highContrastDark':
+        return highContrastDarkIcon || <SunIcon strokeWidth={2.5} className="w-5 h-5" />;
+      default:
+        return systemIcon || <Monitor strokeWidth={2.5} className="w-5 h-5" />;
+    }
+  };
 
   return (
     <Button
-      variant="ghost"
-      onClick={cycleTheme}
+      variant="outline"
+      onClick={handleThemeChange}
       className={className}
       aria-label="Toggle theme"
     >
-      <Icon className="w-5 h-5" />
+      {getThemeIcon()}
     </Button>
   );
 }
@@ -209,10 +328,31 @@ export function ThemeToggleButton({ className = "" }: { className?: string }) {
  *   <ThemeSwitcher />
  * </ThemeProvider>
  */
-export function ThemeSwitcher({ className = "" }: { className?: string }) {
+export function ThemeSwitcher({ 
+  className = "",
+  lightIcon,
+  darkIcon,
+  highContrastIcon,
+  highContrastDarkIcon,
+  systemIcon
+}: { 
+  className?: string;
+  lightIcon?: React.ReactElement;
+  darkIcon?: React.ReactElement;
+  highContrastIcon?: React.ReactElement;
+  highContrastDarkIcon?: React.ReactElement;
+  systemIcon?: React.ReactElement;
+}) {
   const { switcherVariant } = useTheme();
   return switcherVariant === 'button' ? (
-    <ThemeToggleButton className={className} />
+    <ThemeToggleButton 
+      className={className}
+      lightIcon={lightIcon}
+      darkIcon={darkIcon}
+      highContrastIcon={highContrastIcon}
+      highContrastDarkIcon={highContrastDarkIcon}
+      systemIcon={systemIcon}
+    />
   ) : (
     <ThemeSelect className={className} />
   );

@@ -1,0 +1,100 @@
+{
+  "timestamp": "2026-01-01T11:57:51.988Z",
+  "summary": {
+    "totalComponents": 9,
+    "totalChanges": 1,
+    "successfulComponents": 1,
+    "skippedComponents": 8
+  },
+  "details": [
+    {
+      "component": "slider",
+      "location": "Slider",
+      "method": "ACCESSIBILITY_ENHANCEMENT",
+      "changes": [
+        "Added dynamic aria-label extraction from props",
+        "Applied contextual aria-labels to thumbs (minimum/maximum for range sliders)",
+        "Improved screen reader experience for both single and range sliders"
+      ],
+      "status": "✅ Applied 2 enhancement(s)"
+    },
+    {
+      "component": "button",
+      "variant": "variant/outline",
+      "method": "FULL",
+      "original": "border bg-background shadow-xs hover:bg-accent hover:text-ac",
+      "updated": "border bg-background shadow-xs hover:bg-accent hover:text-ac",
+      "fullReplacements": 1,
+      "status": "✅ Applied"
+    },
+    {
+      "component": "button",
+      "variant": "variant/ghost",
+      "method": "FULL",
+      "original": "hover:bg-accent text-foreground hover:text-accent-foreground",
+      "updated": "hover:bg-accent text-foreground hover:text-accent-foreground",
+      "fullReplacements": 1,
+      "status": "✅ Applied"
+    },
+    {
+      "component": "alert",
+      "variant": "variant/destructive",
+      "status": "⚠️ No matching classes found to replace"
+    },
+    {
+      "component": "empty",
+      "variant": "variant/icon",
+      "status": "⚠️ No matching classes found to replace"
+    },
+    {
+      "component": "toggle",
+      "variant": "variant/outline",
+      "status": "⚠️ No matching classes found to replace"
+    },
+    {
+      "component": "progress",
+      "location": "Progress",
+      "status": "⚠️ No matching classes found"
+    },
+    {
+      "component": "table",
+      "location": "TableRow",
+      "status": "⚠️ No matching classes found"
+    },
+    {
+      "component": "dropdown-menu",
+      "location": "DropdownMenuSubTrigger",
+      "status": "⚠️ No matching classes found"
+    },
+    {
+      "component": "dropdown-menu",
+      "location": "DropdownMenuRadioItem",
+      "status": "⚠️ No matching classes found"
+    },
+    {
+      "component": "dropdown-menu",
+      "location": "DropdownMenuCheckboxItem",
+      "status": "⚠️ No matching classes found"
+    },
+    {
+      "component": "context-menu",
+      "location": "ContextMenuSubTrigger",
+      "status": "⚠️ No matching classes found"
+    },
+    {
+      "component": "context-menu",
+      "location": "ContextMenuItem",
+      "status": "⚠️ No matching classes found"
+    },
+    {
+      "component": "context-menu",
+      "location": "ContextMenuCheckboxItem",
+      "status": "⚠️ No matching classes found"
+    },
+    {
+      "component": "context-menu",
+      "location": "ContextMenuRadioItem",
+      "status": "⚠️ No matching classes found"
+    }
+  ]
+}
