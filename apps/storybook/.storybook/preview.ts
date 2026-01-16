@@ -82,17 +82,6 @@ const preview: Preview = {
         // Silently fail if parent access is restricted
       }
 
-      // Add title attributes to TOC links for tooltip support
-      setTimeout(() => {
-        const tocLinks = document.querySelectorAll('.toc-wrapper .toc-link');
-        tocLinks.forEach((link) => {
-          const linkElement = link as HTMLElement;
-          if (!linkElement.hasAttribute('title') && linkElement.textContent) {
-            linkElement.setAttribute('title', linkElement.textContent.trim());
-          }
-        });
-      }, 100);
-
       return Story();
     },
   ],
