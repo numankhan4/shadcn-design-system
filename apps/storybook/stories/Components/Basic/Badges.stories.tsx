@@ -837,7 +837,7 @@ export const BadgeGroupSizes: Story = {
                     </div>
 
                     <p className="text-xs text-muted-foreground text-center">
-                        Badge: 12px text • Container: 28px height • Icon: 16├ù16px (external) & 20├ù20px (internal)
+                        Badge: 12px text • Container: 28px height • Icon: 16×16px (external) & 20×20px (internal)
                     </p>
                 </div>
 
@@ -869,7 +869,7 @@ export const BadgeGroupSizes: Story = {
                     </div>
 
                     <p className="text-xs text-muted-foreground text-center">
-                        Badge: 12px text • Container: 30px height • Icon: 16├ù16px (external) & 20├ù20px (internal)
+                        Badge: 12px text • Container: 30px height • Icon: 16×16px (external) & 20×20px (internal)
                     </p>
                 </div>
             </div>
@@ -884,13 +884,13 @@ export const BadgeGroupSizes: Story = {
 **Small (sm) - 28px height:**
 - Badge text: 12px
 - Container: 28px height (py-1)
-- Icon: 16├ù16px (external) & 20├ù20px (internal)
+- Icon: 16×16px (external) & 20×20px (internal)
 - Spacing: gap-2, px-2
 
 **Medium (md) - 30px height:**
 - Badge text: 12px
 - Container: 30px height (py-2)
-- Icon: 16├ù16px (external) & 20├ù20px (internal)
+- Icon: 16×16px (external) & 20×20px (internal)
 - Spacing: gap-2, px-2
 
 Each size includes variants with external arrow and arrow inside the badge.`
