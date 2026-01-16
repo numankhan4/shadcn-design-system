@@ -82,17 +82,6 @@ const preview: Preview = {
         // Silently fail if parent access is restricted
       }
 
-      // Add title attributes to TOC links for tooltip support
-      setTimeout(() => {
-        const tocLinks = document.querySelectorAll('.toc-wrapper .toc-link');
-        tocLinks.forEach((link) => {
-          const linkElement = link as HTMLElement;
-          if (!linkElement.hasAttribute('title') && linkElement.textContent) {
-            linkElement.setAttribute('title', linkElement.textContent.trim());
-          }
-        });
-      }, 100);
-
       return Story();
     },
   ],
@@ -228,7 +217,7 @@ const preview: Preview = {
       enable: true,
     },
 
-    // Accessibility - WCAG 2.1 AA Compliance
+    // Accessibility - WCAG 2.2 AA Compliance (color-contrast at WCAG 2.1 AA: 4.5:1)
     a11y: {
       context: '#storybook-root',
       config: {
@@ -258,6 +247,10 @@ const preview: Preview = {
           { id: 'link-in-text-block', enabled: true },
           { id: 'autocomplete-valid', enabled: true },
           { id: 'avoid-inline-spacing', enabled: true },
+          
+          // WCAG 2.2 Level AA rules (new)
+          { id: 'target-size', enabled: true }, // 2.5.8 - Minimum 24x24px touch targets
+          { id: 'focus-order-semantics', enabled: true }, // 2.4.11 - Focus not obscured
           
           // ARIA rules
           { id: 'aria-allowed-attr', enabled: true },
@@ -294,7 +287,7 @@ const preview: Preview = {
       options: {
         runOnly: {
           type: 'tag',
-          values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'],
+          values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22a', 'wcag22aa'],
         },
       },
       manual: false,

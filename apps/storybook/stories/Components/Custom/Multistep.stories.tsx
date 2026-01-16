@@ -13,7 +13,7 @@ import {
     useMultiStepContext,
     Button
 } from "@c4/reactui";
-import {User, CreditCard, CheckCircle, Settings, Mail, Lock} from "@c4/shad-icons";
+import {User, CreditCard, CheckCircle, Settings, Mail, Lock, Minus} from "@c4/shad-icons";
 
 const meta: Meta<typeof MultiStepRoot> = {
     title: "Components/Custom/MultiStep",
@@ -82,6 +82,20 @@ const meta: Meta<typeof MultiStepRoot> = {
                 defaultValue: {summary: "filled"},
             },
         },
+        iconOnly: {
+            control: "boolean",
+            description: "Show only icons without circular borders or backgrounds",
+            table: {
+                defaultValue: {summary: "false"},
+            },
+        },
+        hideConnector: {
+            control: "boolean",
+            description: "Hide the connector lines/progress bars between steps",
+            table: {
+                defaultValue: {summary: "false"},
+            },
+        },
     },
     args: {
         totalSteps: 3,
@@ -91,6 +105,8 @@ const meta: Meta<typeof MultiStepRoot> = {
         color: "primary",
         size: "md",
         activeStyle: "filled",
+        iconOnly: false,
+        hideConnector: false,
     },
 }
 
@@ -295,33 +311,143 @@ export const AlternativeLabel: Story = {
         const [activeStep, setActiveStep] = React.useState(0)
 
         return (
+               <MultiStepRoot
+                    totalSteps={3}
+                    activeStep={activeStep}
+                    onStepChange={setActiveStep}
+                    variant="alternative-label"
+                    linear={false}
+                >
+                    <MultiStepList>
+                        <MultiStepItem
+                            step={0}
+                            label="Shipping Address"
+                        />
+                        <MultiStepItem
+                            step={1}
+                            label="Payment Details"
+                        />
+                        <MultiStepItem
+                            step={2}
+                            label="Order Review"
+                        />
+                    </MultiStepList>
+
+                    <MultiStepPanels>
+                        <MultiStepPanel step={0}>
+                            <div className="p-6 space-y-4">
+                                <h3 className="text-xl font-semibold">Shipping Information</h3>
+                                <input
+                                    type="text"
+                                    placeholder="Street Address"
+                                    className="w-full px-4 py-2 border rounded-md"
+                                />
+                                <div className="grid grid-cols-2 gap-4">
+                                    <input
+                                        type="text"
+                                        placeholder="City"
+                                        className="px-4 py-2 border rounded-md"
+                                    />
+                                    <input
+                                        type="text"
+                                        placeholder="ZIP Code"
+                                        className="px-4 py-2 border rounded-md"
+                                    />
+                                </div>
+                            </div>
+                        </MultiStepPanel>
+
+                        <MultiStepPanel step={1}>
+                            <div className="p-6 space-y-4">
+                                <h3 className="text-xl font-semibold">Payment Details</h3>
+                                <input
+                                    type="text"
+                                    placeholder="Card Number"
+                                    className="w-full px-4 py-2 border rounded-md"
+                                />
+                                <div className="grid grid-cols-2 gap-4">
+                                    <input
+                                        type="text"
+                                        placeholder="Expiration Date"
+                                        className="px-4 py-2 border rounded-md"
+                                    />
+                                    <input
+                                        type="text"
+                                        placeholder="CVV"
+                                        className="px-4 py-2 border rounded-md"
+                                    />
+                                </div>
+                            </div>
+                        </MultiStepPanel>
+
+                        <MultiStepPanel step={2}>
+                            <div className="p-6 space-y-4">
+                                <h3 className="text-xl font-semibold">Order Review</h3>
+                                <input
+                                    type="text"
+                                    placeholder="Promo Code"
+                                    className="w-full px-4 py-2 border rounded-md"
+                                />
+                                <div className="grid grid-cols-2 gap-4">
+                                    <ul className="list-disc list-inside">
+                                        <li>Item 1 - $10.00</li>
+                                        <li>Item 2 - $15.00</li>
+                                        <li>Item 3 - $20.00</li>
+                                    </ul>
+                                    <ul className="list-disc list-inside">
+                                        <li>Item 1 - $10.00</li>
+                                        <li>Item 2 - $15.00</li>
+                                        <li>Item 3 - $20.00</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </MultiStepPanel>
+                    </MultiStepPanels>
+
+                    <MultiStepFooter/>
+                </MultiStepRoot>
+        )
+    },
+}
+/**
+ * Icon only stepper - minimalistic design focusing on icons without borders/backgrounds
+ */
+export const IconOnly: Story = {
+    render: () => {
+        const [activeStep, setActiveStep] = React.useState(0)
+
+        return (
             <div className="w-full max-w-3xl">
                 <MultiStepRoot
                     totalSteps={3}
                     activeStep={activeStep}
                     onStepChange={setActiveStep}
                     variant="alternative-label"
-                    size="lg"
+                    linear={false}
+                    iconOnly
+                    size="sm"
+                    orientation="vertical"
+                    hideConnector={true}
                 >
                     <MultiStepList>
                         <MultiStepItem
                             step={0}
                             label="Shipping Address"
-                            icon={<User className="w-5 h-5"/>}
+                            icon={<Minus className="w-5 h-5"/>}
                         />
                         <MultiStepItem
                             step={1}
                             label="Payment Details"
-                            icon={<CreditCard className="w-5 h-5"/>}
+                            icon={<Minus className="w-5 h-5"/>}
                         />
                         <MultiStepItem
                             step={2}
                             label="Order Review"
-                            icon={<CheckCircle className="w-5 h-5"/>}
+                            icon={<Minus className="w-5 h-5"/>}
                         />
                     </MultiStepList>
 
-                    <MultiStepPanels>
+                    {/* <MultiStepPanels>
                         <MultiStepPanel step={0}>
                             <div className="p-6 space-y-4">
                                 <h3 className="text-xl font-semibold">Shipping Information</h3>
@@ -373,9 +499,7 @@ export const AlternativeLabel: Story = {
                                 </div>
                             </div>
                         </MultiStepPanel>
-                    </MultiStepPanels>
-
-                    <MultiStepFooter/>
+                    </MultiStepPanels> */}
                 </MultiStepRoot>
             </div>
         )

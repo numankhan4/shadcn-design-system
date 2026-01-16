@@ -1,5 +1,5 @@
 // Auto-generated export file for custom Lucide icons
-// Total icons: 1511
+// Total icons: 1512
 export * from "lucide-react";
 export { AArrowDownIcon } from "../customLucidIcons/AArrowDownIcon";
 export { AArrowUpIcon } from "../customLucidIcons/AArrowUpIcon";
@@ -878,6 +878,7 @@ export { MehIcon } from "../customLucidIcons/MehIcon";
 export { MemoryStickIcon } from "../customLucidIcons/MemoryStickIcon";
 export { MenuIcon } from "../customLucidIcons/MenuIcon";
 export { MergeIcon } from "../customLucidIcons/MergeIcon";
+export { Message2Icon } from "../customLucidIcons/Message2Icon";
 export { MessageCircleCodeIcon } from "../customLucidIcons/MessageCircleCodeIcon";
 export { MessageCircleDashedIcon } from "../customLucidIcons/MessageCircleDashedIcon";
 export { MessageCircleHeartIcon } from "../customLucidIcons/MessageCircleHeartIcon";

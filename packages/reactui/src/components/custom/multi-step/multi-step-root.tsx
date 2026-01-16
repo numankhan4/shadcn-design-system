@@ -16,6 +16,8 @@ export interface MultiStepRootProps
   color?: "default" | "primary" | "secondary" | "success" | "destructive"
   size?: "sm" | "md" | "lg"
   activeStyle?: "outlined" | "filled"
+  iconOnly?: boolean
+  hideConnector?: boolean
 }
 
 export const MultiStepRoot = React.forwardRef<HTMLDivElement, MultiStepRootProps>(
@@ -31,6 +33,8 @@ export const MultiStepRoot = React.forwardRef<HTMLDivElement, MultiStepRootProps
       color = "primary",
       size = "md",
       activeStyle = "filled",
+      iconOnly = false,
+      hideConnector = false,
       className,
       children,
       ...props
@@ -144,6 +148,8 @@ export const MultiStepRoot = React.forwardRef<HTMLDivElement, MultiStepRootProps
         color,
         size,
         activeStyle,
+        iconOnly,
+        hideConnector,
         steps,
         setStepConfig,
         getStepState,
@@ -164,6 +170,8 @@ export const MultiStepRoot = React.forwardRef<HTMLDivElement, MultiStepRootProps
         color,
         size,
         activeStyle,
+        iconOnly,
+        hideConnector,
         steps,
         setStepConfig,
         getStepState,
