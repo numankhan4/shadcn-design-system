@@ -40,11 +40,18 @@ html {
   max-width: var(--docs-max-width) !important;
   font-family: 'Inter', sans-serif !important;
 }
-.sbdocs-wrapper .sbdocs-content + div{
+.sbdocs-wrapper .sbdocs-toc--custom{
   width: 20rem;
 }
-.sbdocs-wrapper .sbdocs-content + div div{
-  width: 100%;
+@media screen and (min-width: 1301px) {
+  .sbdocs-wrapper .sbdocs-toc--custom nav {
+    width: 100%;
+  }
+}
+@media screen and (max-width: 1300px) {
+  .sbdocs-wrapper .sbdocs-toc--custom nav {
+    width: 13rem;
+  }
 }
 
 .sbdocs-wrapper .sbdocs-content .sbdocs-title,
@@ -69,13 +76,13 @@ html {
   border: none !important;
   box-shadow: none !important;
 }
-.sbdocs-preview .sb-bar{
+.sbdocs-preview [role="toolbar"]{
   background-color: var(--background);
   box-shadow: none !important;
   border-bottom: 1px solid var(--border) !important;
 }
-.sbdocs-preview .sb-bar button{
-
+.sbdocs-preview [role="toolbar"] button,
+.sbdocs-preview [role="toolbar"] a{
   color: var(--foreground) !important;
 }
 .innerZoomElementWrapper .sb-story{
@@ -198,10 +205,23 @@ code:not([class*="language-"]) {
 .docblock-argstable-body tr td input,
 .docblock-argstable-body tr td textarea,
 .docblock-argstable-body tr td label{
-    background-color: var(--custom-background-input-30) !important;
     color: var(--foreground) !important;
     border-color: var(--input) !important;
 }
+
+[data-theme="dark"] .docblock-argstable-body tr td select,
+[data-theme="dark"] .docblock-argstable-body tr td input,
+[data-theme="dark"] .docblock-argstable-body tr td textarea,
+[data-theme="dark"] .docblock-argstable-body tr td label{
+    background-color: var(--custom-background-input-30) !important;
+}
+[data-theme="highContrastDark"] .docblock-argstable-body tr td select,
+[data-theme="highContrastDark"] .docblock-argstable-body tr td input,
+[data-theme="highContrastDark"] .docblock-argstable-body tr td textarea,
+[data-theme="highContrastDark"] .docblock-argstable-body tr td label{
+    background-color: var(--custom-background-input-30) !important;
+}
+
 .docblock-argstable-body tr td label span,
 .docblock-argstable-body tr td label input:not(:checked) ~ span:last-of-type{
    color: var(--foreground); 
