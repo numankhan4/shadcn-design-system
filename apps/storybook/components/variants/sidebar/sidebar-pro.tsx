@@ -57,6 +57,7 @@ interface SidebarProContextType {
   hoveredPath: string[];
   isHovering: boolean;
   interactionMode: "click" | "hover";
+  nestedInteractionMode: "click" | "hover";
   effectiveLayout: "compact" | "expanded";
   nestedMode: "columns" | "collapsible";
   searchQuery: string;
@@ -113,6 +114,7 @@ export interface SidebarProProps {
   children: ReactNode;
   layout?: "compact" | "expanded";
   interactionMode?: "click" | "hover";
+  nestedInteractionMode?: "click" | "hover";
   nestedMode?: "columns" | "collapsible";
   position?: "fixed" | "absolute" | "static";
   onItemClick?: (item: SidebarProMenuItemData) => void;
@@ -128,6 +130,7 @@ export const SidebarPro = ({
   children,
   layout = "expanded",
   interactionMode = "click",
+  nestedInteractionMode,
   nestedMode = "columns",
   position = "static",
   onItemClick,
@@ -135,9 +138,11 @@ export const SidebarPro = ({
   logoIcon,
   logoTitle = "Company",
   logoSubtitle = "Enterprise",
-  compactSidebarWidth = 64,
+  compactSidebarWidth = 52,
   tooltipClassName = ""
 }: SidebarProProps) => {
+  // Default nestedInteractionMode to "click" to prevent auto-hover on nested items
+  const effectiveNestedInteractionMode = nestedInteractionMode || "click";
   const isMobile = useIsMobile();
   const { state } = useSidebar();
   const [temporarilyExpanded, setTemporarilyExpanded] = useState(false);
@@ -192,26 +197,24 @@ export const SidebarPro = ({
   }, []);
 
   const handleMouseEnter = (itemId: string, level: number, hasChildren: boolean = false) => {
-    if (interactionMode === "hover") {
+    // Use nestedInteractionMode for nested items, interactionMode for sidebar expansion
+    const shouldExpandNested = effectiveNestedInteractionMode === "hover";
+    
+    if (shouldExpandNested) {
       if (hoverTimeoutRef.current) {
         clearTimeout(hoverTimeoutRef.current);
       }
       const newPath = [...hoveredPath.slice(0, level), itemId];
       setHoveredPath(newPath);
       setIsHovering(true);
-
-      // Temporarily expand if in compact mode, hover mode, collapsible nested mode, and item has children
-      if (baseLayout === "compact" && nestedMode === "collapsible" && hasChildren) {
-        setTemporarilyExpanded(true);
-      }
     }
 
-    // Also temporarily expand in click mode when in compact + collapsible mode
-    if (interactionMode === "click" && baseLayout === "compact" && nestedMode === "collapsible" && hasChildren) {
+    // Temporarily expand sidebar if in compact mode, hover mode, collapsible nested mode, and item has children
+    if (interactionMode === "hover" && baseLayout === "compact" && nestedMode === "collapsible" && hasChildren) {
       if (hoverTimeoutRef.current) {
         clearTimeout(hoverTimeoutRef.current);
       }
-      // setTemporarilyExpanded(true);
+      setTemporarilyExpanded(true);
     }
   };
 
@@ -221,6 +224,11 @@ export const SidebarPro = ({
         clearTimeout(hoverTimeoutRef.current);
       }
       setIsHovering(true);
+      
+      // Temporarily expand sidebar on hover if in compact mode and collapsible nested mode
+      if (baseLayout === "compact" && nestedMode === "collapsible") {
+        setTemporarilyExpanded(true);
+      }
     }
 
     // Also clear timeout in click mode to prevent premature collapse
@@ -261,7 +269,6 @@ export const SidebarPro = ({
   };
 
   const handleItemClick = (item: SidebarProMenuItemData) => {
-    console.log("Clicked item:", item);
     setActivePath(item.path);
     onItemClick?.(item);
 
@@ -270,7 +277,8 @@ export const SidebarPro = ({
       setTemporarilyExpanded(true);
     }
 
-    if (interactionMode === "click") {
+    // Use nestedInteractionMode for nested items expansion logic
+    if (effectiveNestedInteractionMode === "click") {
       const itemKey = item.path.join("/");
       const hasChildren = item.hasChildren;
 
@@ -313,8 +321,8 @@ export const SidebarPro = ({
   const isExpanded = (path: string[]) => {
     const itemKey = path.join("/");
 
-    // In hover mode, check if item is in the hovered path
-    if (interactionMode === "hover" && isHovering) {
+    // In hover mode for nested items, check if item is in the hovered path
+    if (effectiveNestedInteractionMode === "hover" && isHovering) {
       // Check if this path matches the hoveredPath up to its length
       for (let i = 0; i < path.length; i++) {
         if (path[i] !== hoveredPath[i]) {
@@ -446,6 +454,7 @@ export const SidebarPro = ({
     hoveredPath,
     isHovering,
     interactionMode,
+    nestedInteractionMode: effectiveNestedInteractionMode,
     effectiveLayout,
     nestedMode,
     searchQuery,
@@ -488,7 +497,7 @@ export const SidebarPro = ({
     <SidebarProContext.Provider value={contextValue}>
       <div
         ref={sidebarRef}
-        className={cn(positionClasses[position], "z-40 flex transition-all duration-300 ease-in-out", className)}
+        className={cn(positionClasses[position], "z-40 flex", className)}
         onMouseEnter={handleSidebarMouseEnter}
         onMouseLeave={handleSidebarMouseLeave}
         onClick={handleSidebarClick}
@@ -551,14 +560,14 @@ export const SidebarProColumn = ({
   className,
 }: SidebarProColumnProps) => {
   const { effectiveLayout, compactSidebarWidth } = useSidebarPro();
-  const columnWidth = effectiveLayout === "compact" ? compactSidebarWidth : 256;
+  const columnWidth = effectiveLayout === "compact" ? compactSidebarWidth : 266;
 
   if (level === 0) {
-    // Root level uses Sidebar component - relative positioned
+    // Root level uses Sidebar component - relative positioned 
     return (
       <Sidebar
         collapsible="none"
-        className={cn("border-r border-sidebar-border relative shrink-0 transition-all duration-400 ease-in-out", className)}
+        className={cn("border-r border-sidebar-border relative shrink-0 transition-[width,min-width] duration-500 ease-in-out overflow-hidden", className)}
         style={{
           width: `${columnWidth}px`,
           minWidth: `${columnWidth}px`,
@@ -574,7 +583,7 @@ export const SidebarProColumn = ({
   return (
     <div
       className={cn(
-        "flex flex-col h-full bg-sidebar shrink-0 transition-all duration-400 ease-in-out",
+        "flex flex-col h-full bg-sidebar shrink-0",
         "shadow-[2px_0_8px_rgba(0,0,0,0.08)] dark:shadow-[2px_0_8px_rgba(0,0,0,0.3)]",
         className
       )}
@@ -618,7 +627,7 @@ export const SidebarProHeader = ({
 
   return (
     <SidebarHeader
-      className={cn("px-4 py-0 gap-0", effectiveLayout === "compact" && "p-2", showDivider && "border-b", className)}
+      className={cn("pl-1.5 py-2 pr-2.5 gap-0", effectiveLayout === "compact" && "py-3.5 px-1.5", showDivider && "border-b", className)}
       onClick={handleHeaderClick}
       onMouseEnter={handleHeaderMouseEnter}
     >
@@ -638,7 +647,7 @@ export const SidebarProContent = ({
   className,
 }: SidebarProContentProps) => {
   const { effectiveLayout } = useSidebarPro();
-  return <SidebarContent className={cn("mt-2.5", effectiveLayout === "compact" && "mt-1", className)}>{children}</SidebarContent>;
+  return <SidebarContent className={cn("px-2.5", effectiveLayout === "compact" && "", className)}>{children}</SidebarContent>;
 };
 
 // SidebarProFooter
@@ -743,6 +752,7 @@ interface SidebarProMenuItemProps {
   indicatorClassname?: string;
   labelClassname?: string;
   isHeading?: boolean;
+  buttonClassName?: string;
 }
 
 export const SidebarProMenuItem = ({
@@ -758,6 +768,7 @@ export const SidebarProMenuItem = ({
   indicatorClassname,
   labelClassname,
   isHeading = false,
+  buttonClassName,
 }: SidebarProMenuItemProps) => {
   const {
     handleItemClick,
@@ -827,11 +838,13 @@ export const SidebarProMenuItem = ({
         isActive={active}
         aria-label={label}
         className={cn(
-          "gap-2 h-7 px-2 py-2",
-          hovered && !active && "bg-sidebar-accent/50",
-          effectiveLayout === "compact" && "flex-col justify-center items-center h-auto px-0 py-2",
-          active && "bg-sidebar-accent ",
-          isShowLabel && !temporarilyExpanded && "px-0"
+          "gap-2 px-2 py-2",
+          level > 0 && "h-7",
+          hovered && !active && "bg-accent-alt",
+          effectiveLayout === "compact" && "px-2 py-2",
+          active && "bg-accent-alt",
+          isShowLabel && !temporarilyExpanded && "px-0",
+          buttonClassName
         )}
         onMouseEnter={() => handleMouseEnter(id, level, !!children)}
       >
@@ -841,7 +854,7 @@ export const SidebarProMenuItem = ({
           </span>
         )}
         {effectiveLayout === "expanded" && (
-          <span className={cn("flex-1 text-sm truncate text-left text-sidebar-foreground", labelClassname)}>{label}</span>
+          <span className={cn("flex-1 text-sm truncate text-left text-sidebar-foreground ", labelClassname)}>{label}</span>
         )}
         {effectiveLayout === "compact" && isShowLabel && (
           <span className={cn("text-xs px-2 font-medium truncate text-center w-full leading-tight mt-0.5", labelClassname)}>{label}</span>
@@ -902,10 +915,12 @@ export const SidebarProMenuItem = ({
                 isActive={active}
                 aria-label={label}
                 className={cn(
-                  "gap-2 h-7 px-2 py-2",
-                  hovered && !active && "bg-sidebar-accent/50",
-                  "flex-col justify-center items-center h-auto px-0 py-2",
-                  active && "bg-sidebar-accent "
+                  "gap-2 px-2 py-2",
+                  level > 0 && "h-7",
+                  hovered && !active && "bg-accent-alt",
+                  "px-2 py-2",
+                  active && "bg-accent-alt",
+                  buttonClassName
                 )}
                 onMouseEnter={() => handleMouseEnter(id, level, !!children)}
                 onClick={(e: React.MouseEvent) => {
@@ -930,12 +945,14 @@ export const SidebarProMenuItem = ({
             isActive={active}
             aria-label={label}
             className={cn(
-              "gap-2 h-7 px-2 py-1",
-              hovered && !active && "bg-sidebar-accent/50",
-              effectiveLayout === "compact" && "flex-col justify-center items-center h-auto px-0 py-2",
-              active && "bg-sidebar-accent ",
+              "gap-2 px-2 py-2",
+              level > 0 && "h-7",
+              hovered && !active && "bg-accent-alt",
+              effectiveLayout === "compact" && "px-2 py-2",
+              active && "bg-accent-alt",
               childrenMatch && searchQuery && !itemMatches && "bg-primary/10 border-l-2 border-primary",
-              isShowLabel && !temporarilyExpanded && "px-0"
+              isShowLabel && !temporarilyExpanded && "px-0",
+              buttonClassName
             )}
             onMouseEnter={() => handleMouseEnter(id, level, !!children)}
             onClick={(e: React.MouseEvent) => {
@@ -1121,23 +1138,36 @@ export const SidebarProHeaderSearch = ({
       setTemporarilyExpanded(true);
     }
   };
+
+  const searchIcon = (
+    <SearchIcon 
+      strokeWidth={2} 
+      className={cn(
+        "w-4 h-4",
+        effectiveLayout === "compact" ? "text-card-foreground" : "absolute text-card-foreground left-2 top-1/2 -translate-y-1/2 pointer-events-none"
+      )} 
+    />
+  );
+
+  const compactButton = (
+    <button
+      onClick={handleSearchIconClick}
+      onMouseEnter={handleSearchIconMouseEnter}
+      className={cn("p-2")}
+      aria-label="Search"
+    >
+      {searchIcon}
+    </button>
+  );
+
   if (effectiveLayout === "compact") {
     return (
       <>
-        <div className={cn("hover:bg-sidebar-accent rounded-md px-0 py-2 ", effectiveLayout === "compact" && "mt-5 py-2 mb-1", className)}>
+        <div className={cn(className)}>
           {!isShowSearchText ? (
-            <Tooltip >
+            <Tooltip>
               <TooltipTrigger asChild>
-                <button
-                  onClick={handleSearchIconClick}
-                  onMouseEnter={handleSearchIconMouseEnter}
-                  className={cn(
-                    "w-full mt-0 flex items-center justify-center transition-colors"
-                  )}
-                  aria-label="Search"
-                >
-                  <SearchIcon strokeWidth={2.5} className="w-4 h-4" />
-                </button>
+                {compactButton}
               </TooltipTrigger>
               <TooltipContent
                 className={cn("rounded-full bg-primary text-primary-foreground", tooltipClassName)}
@@ -1148,21 +1178,11 @@ export const SidebarProHeaderSearch = ({
               </TooltipContent>
             </Tooltip>
           ) : (
-            <button
-              onClick={handleSearchIconClick}
-              onMouseEnter={handleSearchIconMouseEnter}
-              className={cn(
-                "w-full mt-0 flex items-center justify-center transition-colors"
-              )}
-              aria-label="Search"
-            >
-              <SearchIcon strokeWidth={2} className="w-5 h-5" />
-            </button>
+            <div className="w-full flex flex-col items-center">
+              {compactButton}
+              <p className={cn("text-xs font-medium truncate text-center w-full leading-tight mt-2", searchTextClassName)}>Search</p>
+            </div>
           )}
-          {
-            isShowSearchText &&
-            <p className={cn("text-xs font-medium truncate text-center w-full leading-tight mt-2", searchTextClassName)}>Search</p>
-          }
         </div>
         {isShowSearchText &&
           <div className={cn("w-8 mx-auto mt-4 border-t border-sidebar-border", separatorClassName)} />
@@ -1172,15 +1192,15 @@ export const SidebarProHeaderSearch = ({
   }
 
   return (
-    <div className={cn("relative mt-1.5", className)}>
-      <SearchIcon strokeWidth={2} className="absolute text-card-foreground left-3 top-1/2 -translate-y-1/2 w-4 h-4 pointer-events-none" />
+    <div className={cn("relative", className)}>
+      {searchIcon}
       <Input
         type="search"
         placeholder={placeholder}
         value={searchQuery}
         onChange={handleSearchChange}
         onBlur={handleSearchBlur}
-        className={cn("h-8 pl-9 text-sm w-full", sizes[size], inputClassName)}
+        className={cn("h-8 pl-8 w-full transition-all duration-300 ease-in-out", sizes[size], inputClassName)}
       />
     </div>
   );
@@ -1206,7 +1226,7 @@ export const DefaultSidebarProFooter = ({
       {effectiveLayout === "expanded" && (
         <>
           <div className="pt-2 border-sidebar-border">
-            <div className="flex items-center gap-2 px-2 py-2 cursor-pointer hover:bg-sidebar-accent rounded-md transition-colors">
+            <div className="flex items-center gap-2 px-2 py-2 cursor-pointer hover:bg-sidebar-accent rounded-md ">
               <div className="w-8 h-8 rounded-full bg-sidebar-accent flex items-center justify-center">
                 <User className="w-4 h-4 text-sidebar-accent-foreground" />
               </div>
@@ -1222,7 +1242,7 @@ export const DefaultSidebarProFooter = ({
         <div className="flex flex-col items-center">
           <button 
             aria-label="User profile"
-            className="w-8 h-8 rounded-full bg-sidebar-accent flex items-center justify-center cursor-pointer hover:bg-sidebar-accent/80 transition-colors">
+            className="w-8 h-8 rounded-full bg-sidebar-accent flex items-center justify-center cursor-pointer hover:bg-sidebar-accent/80">
             <User className="w-4 h-4 text-sidebar-accent-foreground" />
           </button>
         </div>
