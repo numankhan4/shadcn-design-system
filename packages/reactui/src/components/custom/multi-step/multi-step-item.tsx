@@ -48,6 +48,8 @@ export const MultiStepItem = React.forwardRef<HTMLDivElement, MultiStepItemProps
       orientation,
       linear,
       activeStyle,
+      iconOnly,
+      hideConnector,
       canNavigateToStep,
       setStepConfig,
       getStepState,
@@ -74,7 +76,11 @@ export const MultiStepItem = React.forwardRef<HTMLDivElement, MultiStepItemProps
     }
 
     // Size classes - responsive sizing
-    const iconSizeClasses = {
+    const iconSizeClasses = iconOnly ? {
+      sm: "w-5 h-5 sm:w-6 sm:h-6",
+      md: "w-6 h-6 sm:w-7 sm:h-7",
+      lg: "w-7 h-7 sm:w-8 sm:h-8"
+    } : {
       sm: "w-7 h-7 sm:w-8 sm:h-8 text-xs",
       md: "w-9 h-9 sm:w-10 sm:h-10 text-sm sm:text-base",
       lg: "w-10 h-10 sm:w-12 sm:h-12 text-base sm:text-lg"
@@ -82,6 +88,35 @@ export const MultiStepItem = React.forwardRef<HTMLDivElement, MultiStepItemProps
 
     // Color classes - using standard Tailwind colors
     const getColorClasses = () => {
+      if (iconOnly) {
+        // Icon-only mode: no borders or backgrounds, just colored icons
+        if (hasError) {
+          return "text-destructive"
+        }
+        if (isCompleted) {
+          const colorMap = {
+            default: "text-muted-foreground",
+            primary: "text-primary",
+            secondary: "text-secondary",
+            success: "text-green-600",
+            destructive: "text-destructive"
+          }
+          return colorMap[color]
+        }
+        if (isActive) {
+          const colorMap = {
+            default: "text-muted-foreground",
+            primary: "text-primary",
+            secondary: "text-secondary",
+            success: "text-green-600",
+            destructive: "text-destructive"
+          }
+          return colorMap[color]
+        }
+        return "text-muted-foreground"
+      }
+      
+      // Standard mode with borders and backgrounds
       if (hasError) {
         return "border-destructive bg-destructive text-destructive-alt"
       }
@@ -135,10 +170,10 @@ export const MultiStepItem = React.forwardRef<HTMLDivElement, MultiStepItemProps
 
 
     const renderIcon = () => {
-      if (hasError) return <AlertCircle className="w-4 h-4" />
-      if (isCompleted) return <Check className="w-4 h-4" />
-      if (icon) return icon
-      return step + 1
+      if (hasError) return <AlertCircle className={iconOnly ? "w-full h-full" : "w-4 h-4"} />
+      if (isCompleted) return <Check className={iconOnly ? "w-full h-full" : "w-4 h-4"} />
+      if (icon) return iconOnly ? <div className="w-full h-full flex items-center justify-center">{icon}</div> : icon
+      return iconOnly ? null : step + 1
     }
 
     const renderConnector = () => {
@@ -170,7 +205,8 @@ export const MultiStepItem = React.forwardRef<HTMLDivElement, MultiStepItemProps
           <div className="flex flex-col items-center mr-3 sm:mr-4">
             <div
               className={cn(
-                "flex items-center justify-center border-2 rounded-full transition-all duration-200 shrink-0",
+                "flex items-center justify-center transition-all duration-200 shrink-0",
+                !iconOnly && "border-2 rounded-full",
                 iconSizeClasses[size],
                 getColorClasses(),
                 isClickable && "cursor-pointer hover:opacity-80",
@@ -183,7 +219,7 @@ export const MultiStepItem = React.forwardRef<HTMLDivElement, MultiStepItemProps
             >
               {renderIcon()}
             </div>
-            {!isLast && renderConnector()}
+            {!isLast && !hideConnector && renderConnector()}
           </div>
 
           {/* Right side: Label and content */}
@@ -231,7 +267,7 @@ export const MultiStepItem = React.forwardRef<HTMLDivElement, MultiStepItemProps
           <>
             <div className="relative w-full flex items-center justify-center min-w-[60px] sm:min-w-[80px]">
               {/* Connector line - left side */}
-              {step > 0 && (
+              {!hideConnector && step > 0 && (
                 <div
                   className={cn(
                     "absolute right-1/2 left-0 h-1 top-1/2 -translate-y-1/2",
@@ -243,7 +279,8 @@ export const MultiStepItem = React.forwardRef<HTMLDivElement, MultiStepItemProps
               {/* Step Icon */}
               <div
                 className={cn(
-                  "flex items-center justify-center border-2 rounded-full transition-all duration-200 shrink-0 bg-background relative z-10",
+                  "flex items-center justify-center transition-all duration-200 shrink-0 relative z-10",
+                  !iconOnly && "border-2 rounded-full bg-background",
                   iconSizeClasses[size],
                   getColorClasses(),
                   isClickable && "cursor-pointer hover:opacity-80",
@@ -259,7 +296,7 @@ export const MultiStepItem = React.forwardRef<HTMLDivElement, MultiStepItemProps
               </div>
 
               {/* Connector line - right side */}
-              {!isLast && (
+              {!hideConnector && !isLast && (
                 <div
                   className={cn(
                     "absolute left-1/2 right-0 h-1 top-1/2 -translate-y-1/2",
@@ -309,7 +346,8 @@ export const MultiStepItem = React.forwardRef<HTMLDivElement, MultiStepItemProps
               {/* Step Icon */}
               <div
                 className={cn(
-                  "flex items-center justify-center border-2 rounded-full transition-all duration-200 shrink-0",
+                  "flex items-center justify-center transition-all duration-200 shrink-0",
+                  !iconOnly && "border-2 rounded-full",
                   iconSizeClasses[size],
                   getColorClasses(),
                   isClickable && "cursor-pointer hover:opacity-80",
@@ -347,7 +385,7 @@ export const MultiStepItem = React.forwardRef<HTMLDivElement, MultiStepItemProps
             </div>
 
             {/* Connector */}
-            {renderConnector()}
+            {!hideConnector && renderConnector()}
           </>
         )}
       </div>
