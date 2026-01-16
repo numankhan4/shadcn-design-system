@@ -6,7 +6,7 @@ FROM node:20-alpine AS storybook
 RUN apk add --no-cache ca-certificates
 RUN corepack enable
 
-RUN npm install -g pnpm
+#RUN npm install -g pnpm
 WORKDIR /app
 
 
