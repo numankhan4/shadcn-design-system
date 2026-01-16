@@ -38,4 +38,4 @@ RUN pnpm add -g serve
 EXPOSE 6006
 
 # Serve the static Storybook build
-CMD ["npx", "serve", "storybook-static", "-l", "6006"]
+CMD ["serve", "storybook-static", "-l", "6006"]

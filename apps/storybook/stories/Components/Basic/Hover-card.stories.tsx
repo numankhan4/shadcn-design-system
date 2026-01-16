@@ -217,7 +217,8 @@ export const ShouldShowOnHover: Story = {
     const canvasBody = within(canvasElement.ownerDocument.body);
 
     await step("Hover over the trigger element", async () => {
-      await userEvent.hover(await canvasBody.findByText(/hover/i));
+      const trigger = canvasElement.querySelector('[data-slot="hover-card-trigger"]');
+      if (trigger) await userEvent.hover(trigger);
       await waitFor(() =>
         expect(
           canvasElement.ownerDocument.body.querySelector(
@@ -227,7 +228,8 @@ export const ShouldShowOnHover: Story = {
       );
     });
     await step("Unhover the trigger element", async () => {
-      await userEvent.unhover(await canvasBody.findByText(/hover/i));
+      const trigger = canvasElement.querySelector('[data-slot="hover-card-trigger"]');
+      if (trigger) await userEvent.unhover(trigger);
       await waitFor(() =>
         expect(
           canvasElement.ownerDocument.body.querySelector(
