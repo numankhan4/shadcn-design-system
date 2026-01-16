@@ -1,0 +1,67 @@
+body {
+  letter-spacing: var(--letter-spacing);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  pre {
+    &::-webkit-scrollbar {
+      width: 5px;
+    }
+    &::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    &::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 5px;
+    }
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+  }
+}
+@layer utilities {
+  button:not(:disabled),
+  [role="button"]:not(:disabled),
+  a[href],
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled),
+  input[type="range"]:not(:disabled),
+  select:not(:disabled),
+  option,
+  summary,
+  [role="tab"]:not([aria-disabled="true"]),
+  [role="switch"]:not([aria-disabled="true"]),
+  [role="combobox"]:not([aria-disabled="true"]),
+  [role="listbox"]:not([aria-disabled="true"]),
+  [role="option"]:not([aria-disabled="true"]),
+  [role="menuitem"]:not([aria-disabled="true"]),
+  [role="menuitemradio"]:not([aria-disabled="true"]),
+  [role="menuitemcheckbox"]:not([aria-disabled="true"]),
+  [data-state][data-disabled="false"][data-accordion-trigger],
+  [role="accordion-trigger"]:not([aria-disabled="true"]),
+  [aria-haspopup="true"]:not([aria-disabled="true"]),
+  [data-clickable="true"],
+  [onclick],
+  [cmdk-item] {
+    cursor: pointer !important;
+  }
+}
+
+/* Sidebar component Style */
+[data-slot='sidebar-container'] {
+  border-color: var(--sidebar-border);
+}
+[data-slot='sidebar-menu-sub'] {
+  border-color: var(--border);
+}
+[data-slot='sidebar-container'] [data-slot="dropdown-menu-item"]{
+  background-color: var( --sidebar-accent);
+}
+/* End of Sidebar component Style */
+
+

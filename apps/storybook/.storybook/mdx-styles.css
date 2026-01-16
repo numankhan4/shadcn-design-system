@@ -1,0 +1,541 @@
+/* Import Inter font - all @import must be at the top */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* ============================================
+   MDX Documentation Styles
+   ============================================ */
+
+:root {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+  font-feature-settings: 'liga' 1, 'calt' 1; /* Enable ligatures and contextual alternates */
+}
+
+@supports (font-variation-settings: normal) {
+  :root {
+    font-family: 'Inter var', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+  }
+}
+
+
+/* Docs-specific variables */
+:root {
+  --docs-max-width: 1280px;
+  --docs-padding: 3rem;
+  --docs-radius: 12px;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* ============================================
+   Docs Wrapper & Layout
+   ============================================ */
+
+
+
+.sbdocs-wrapper .sbdocs-content{
+  padding: var(--docs-padding) !important;
+  max-width: var(--docs-max-width) !important;
+  font-family: 'Inter', sans-serif !important;
+}
+.sbdocs-wrapper .sbdocs-toc--custom{
+  width: 20rem;
+}
+@media screen and (min-width: 1301px) {
+  .sbdocs-wrapper .sbdocs-toc--custom nav {
+    width: 100%;
+  }
+}
+@media screen and (max-width: 1300px) {
+  .sbdocs-wrapper .sbdocs-toc--custom nav {
+    width: 13rem;
+  }
+}
+
+.sbdocs-wrapper .sbdocs-content .sbdocs-title,
+.sbdocs-wrapper .sbdocs-content .sbdocs-title+p{
+  color: var(--foreground) !important;
+}
+.sbdocs-wrapper .sbdocs-content .sbdocs-title + div h1,
+.sbdocs-wrapper .sbdocs-content .sbdocs-title + div h2,
+.sbdocs-wrapper .sbdocs-content .sbdocs-title + div h3,
+.sbdocs-wrapper .sbdocs-content .sbdocs-title + div,
+.sbdocs-wrapper .sbdocs-content .sbdocs-title + div ul,
+.sbdocs-wrapper .sbdocs-content .sbdocs-title + div p,
+.sbdocs-wrapper .sbdocs-content .sbdocs-title + div li{
+  color: var(--foreground) !important;
+}
+
+.sb-preparing-docs{
+  background-color: var(--background) !important;
+  color: var(--foreground) !important;
+}
+.sbdocs-preview{
+  border: none !important;
+  box-shadow: none !important;
+}
+.sbdocs-preview [role="toolbar"]{
+  background-color: var(--background);
+  box-shadow: none !important;
+  border-bottom: 1px solid var(--border) !important;
+}
+.sbdocs-preview [role="toolbar"] button,
+.sbdocs-preview [role="toolbar"] a{
+  color: var(--foreground) !important;
+}
+.innerZoomElementWrapper .sb-story{
+  padding: 0 !important;
+}
+
+#storybook-panel-root .sb-bar{
+  background-color: var(--background) !important;
+} 
+
+.sidebar-container,
+.sidebar-container div{
+  box-shadow: none !important;
+}
+
+/* Target component variant headings and descriptions */
+/* Stories heading (h2) */
+[id^="anchor--components-"] ~ h2:not(.sb-story h2):not(.docs-story h2) {
+  color: var(--foreground) !important;
+}
+
+/* Variant headings (h3) and descriptions (p) - they're nested in divs after the anchor */
+[id^="anchor--components-"] ~ div > h3:not([class*="sb-"]):not([class*="docs-"]),
+[id^="anchor--components-"] ~ div > p:not([class*="sb-"]):not([class*="docs-"]):not([class*="css-"]), 
+[id^="anchor--components-"] ~ div > div:not([class*="sb-"]):not([class*="docs-"]):not([class*="css-"]) p,
+[id^="anchor--components-"] ~ div > div:not([class*="sb-"]):not([class*="docs-"]):not([class*="css-"]) li {
+  color: var(--foreground) !important;
+}
+
+/* More specific: target h3 with specific Storybook classes like css-wzniqs */
+[id^="anchor--components-"] ~ div h3[class*="css-"],
+[id^="anchor--components-"] ~ div > p:first-of-type {
+  color: var(--foreground) !important;
+}
+
+/* Exclude elements inside story preview containers */
+.sb-story h3,
+.sb-story,
+.docs-story h3,
+.docs-story,
+.sbdocs-preview h3,
+.sbdocs-preview {
+  color: inherit !important;
+}
+
+
+
+/* ============================================
+   Story Blocks & Canvas
+   ============================================ */
+.docs-story {
+  border-radius: var(--docs-radius) !important;
+  border: 1px solid var(--border) !important;
+  overflow: hidden !important;
+  margin: 2.5rem 0 !important;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1) !important;
+  background: var(--background) !important;
+}
+
+.sbdocs.sbdocs-content [id^="anchor--components-"] .sbdocs.sbdocs-preview.sb-unstyled .docs-story {
+  background: var(--background) !important;
+}
+
+/* Canvas toolbar */
+[data-canvas-toolbar] {
+  border-radius: var(--docs-radius) !important;
+  margin-bottom: 1rem !important;
+  border: 1px solid var(--border) !important;
+  background: var(--muted) !important;
+}
+
+/* Story wrapper */
+.sb-story {
+  padding: 2rem !important;
+}
+
+/* ============================================
+   Code Blocks
+   ============================================ */
+
+
+/* Inline code */
+code:not([class*="language-"]) {
+  background: var(--accent-alt) !important;
+  border: 0 !important;
+  color: var(--color-primary-alt) !important;
+  padding: 0.2em 0.4em !important;
+  font-size: 0.875em !important;
+  font-weight: 500 !important;
+}
+
+/* ============================================
+   Props Table (ArgTypes)
+   ============================================ */
+
+.docblock-argstable {
+  border-radius: var(--docs-radius) !important;
+  overflow: hidden !important;
+  border: 1px solid var(--border) !important;
+  margin: 2rem 0 !important;
+}
+
+.docblock-argstable-head {
+  background: color-mix(in oklab, var(--muted) 50%, transparent) !important;
+  font-weight: 600 !important;
+}
+
+.docblock-argstable-head th {
+  padding: 1rem !important;
+  font-size: 0.875rem !important;
+  color: var(--foreground) !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+}
+
+.docblock-argstable tbody tr {
+  border-bottom: 1px solid var(--border) !important;
+}
+.docblock-argstable-body tr td select,
+.docblock-argstable-body tr td input,
+.docblock-argstable-body tr td textarea,
+.docblock-argstable-body tr td label{
+    color: var(--foreground) !important;
+    border-color: var(--input) !important;
+}
+
+[data-theme="dark"] .docblock-argstable-body tr td select,
+[data-theme="dark"] .docblock-argstable-body tr td input,
+[data-theme="dark"] .docblock-argstable-body tr td textarea,
+[data-theme="dark"] .docblock-argstable-body tr td label{
+    background-color: var(--custom-background-input-30) !important;
+}
+[data-theme="highContrastDark"] .docblock-argstable-body tr td select,
+[data-theme="highContrastDark"] .docblock-argstable-body tr td input,
+[data-theme="highContrastDark"] .docblock-argstable-body tr td textarea,
+[data-theme="highContrastDark"] .docblock-argstable-body tr td label{
+    background-color: var(--custom-background-input-30) !important;
+}
+
+.docblock-argstable-body tr td label span,
+.docblock-argstable-body tr td label input:not(:checked) ~ span:last-of-type{
+   color: var(--foreground); 
+}
+.docblock-argstable-body tr td label input:not(:checked) ~ span:first-of-type{
+    
+     color: #041145;
+}
+
+.docblock-argstable-body tr td button{
+    background-color: #FFFFFF !important;
+    color: #041145 !important;
+    box-shadow: none;
+    border: 1px solid var(--border) !important;
+}
+
+[data-theme="dark"] .docblock-argstable-body tr td button,
+[data-theme="dark"] .docblock-code-toggle{
+    background-color: #101010 !important;
+    color: #FAFAFA !important;
+    border-color: var(--border);
+}
+[data-theme="highContrastDark"] .docblock-argstable-body tr td button,
+[data-theme="highContrastDark"] .docblock-code-toggle{
+    background-color: #101010 !important;
+    color: #FAFAFA !important;
+    border-color: var(--border);
+}
+.docblock-argstable tbody tr:last-child {
+  border-bottom: none !important;
+}
+
+.docblock-argstable tbody td {
+  padding: 1rem !important;
+  font-size: 0.875rem !important;
+  color: var(--card-foreground) !important;
+}
+
+/* Required indicator */
+.docblock-argstable-required {
+  color: hsl(var(--destructive)) !important;
+  font-weight: 600 !important;
+}
+
+/* ============================================
+   Callouts & Badges
+   ============================================ */
+
+.sbdocs-badge {
+  display: inline-block !important;
+  padding: 0.25rem 0.75rem !important;
+  border-radius: 9999px !important;
+  font-size: 0.75rem !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+}
+
+.sbdocs-badge--primary {
+  background: hsl(var(--primary) / 0.1) !important;
+  color: hsl(var(--primary)) !important;
+}
+
+.sbdocs-badge--success {
+  background: hsl(142.1 76.2% 36.3% / 0.1) !important;
+  color: hsl(142.1 76.2% 36.3%) !important;
+}
+
+.sbdocs-badge--warning {
+  background: hsl(47.9 95.8% 53.1% / 0.1) !important;
+  color: hsl(47.9 95.8% 53.1%) !important;
+}
+
+/* Grid layouts */
+.docs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin: 2rem 0;
+} */
+
+/* ============================================
+   TOC Container Width Override (Dynamic Classes)
+   ============================================ */
+
+/* Target dynamic Storybook TOC wrapper classes - Increased width */
+[class*="css-"][class*="wizkyk"],
+[class^="css-1wizkyk"],
+div[class*="css-"][class*="khkg"] {
+  width: 18rem !important; /* Increased from 10rem to 18rem */
+  min-width: 18rem !important;
+}
+
+/* TOC links - truncate with ellipsis and show tooltip on hover */
+.toc-wrapper .toc-link {
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  padding-right: 0.5rem !important;
+  padding-left: 0.75rem !important;
+  display: block !important;
+  position: relative !important;
+  transition: all 0.2s ease !important;
+}
+
+/* Tooltip on hover for truncated text */
+.toc-wrapper .toc-link[title]:hover::after {
+  content: attr(title) !important;
+  position: absolute !important;
+  left: 100% !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  background: hsl(var(--popover)) !important;
+  color: hsl(var(--popover-foreground)) !important;
+  padding: 0.5rem 0.75rem !important;
+  border-radius: 6px !important;
+  font-size: 0.875rem !important;
+  white-space: nowrap !important;
+  z-index: 1000 !important;
+  margin-left: 0.5rem !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06) !important;
+  pointer-events: none !important;
+  border: 1px solid hsl(var(--border)) !important;
+}
+
+.toc-wrapper .toc-list{
+   border-left: 0 !important;
+}
+
+/* Style TOC list items */
+.toc-list-item {
+  margin: 0.25rem 0 !important;
+  position: relative !important;
+}
+
+/* TOC tracking lines (vertical lines) */
+.toc-list-item::before {
+  content: '' !important;
+  position: absolute !important;
+  left: 0 !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  width: 2px !important;
+  background-color: hsl(var(--muted)) !important;
+  transition: background-color 0.2s ease !important;
+  border-color: hsl(var(--muted)) !important;
+}
+
+/* Active TOC item tracking line */
+.toc-list-item.is-active-li::before {
+  background-color: hsl(var(--primary)) !important;
+  border-color: hsl(var(--primary)) !important;
+}
+
+/* Active TOC link styling */
+.toc-link.is-active-link {
+  color: hsl(var(--primary)) !important;
+  font-weight: 600 !important;
+}
+
+.toc-wrapper .toc-link:hover {
+  color: hsl(var(--primary)) !important;
+  background-color: hsl(var(--primary) / 0.05) !important;
+}
+
+/* Nested TOC lists indentation */
+.toc-list .toc-list {
+  padding-left: 1rem !important;
+  margin-left: 0.5rem !important;
+}
+
+/* Adjust nested list items with border */
+.toc-list .toc-list .toc-list-item::before {
+  left: -0.5rem !important;
+}
+
+/* TOC title styling */
+.toc-wrapper + p,
+[class*="css-ghy3je"] {
+  font-size: 0.875rem !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  color: var(--docs-muted-color) !important;
+  margin-bottom: 0.75rem !important;
+  padding-left: 0.75rem !important;
+}
+
+/* ============================================
+   Responsive Design
+   ============================================ */
+
+@media (max-width: 768px) {
+  .sbdocs-wrapper {
+    padding: 2rem 1.5rem !important;
+  }
+
+  .docs-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================
+   Animations
+   ============================================ */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.sbdocs-wrapper > * {
+  animation: fadeIn 0.4s ease-out;
+}
+
+
+/* Tables */
+.docblock-argstable,
+.docblock-argstable thead,
+.docblock-argstable tbody,
+.docblock-argstable tr,
+.docblock-argstable th,
+.docblock-argstable td {
+  border-color: var(--border) !important;
+  color: var(--card-foreground) !important;
+}
+
+.docblock-argstable-head th {
+  color: var(--foreground) !important;
+  background: var(--muted) !important;
+}
+
+/* Code blocks */
+.sbdocs-pre {
+  background: var(--card) !important;
+  border-color: var(--border) !important;
+}
+
+/* Story blocks */
+.docs-story {
+  border-color: var(--border) !important;
+  background: transparent !important;
+}
+
+.sbdocs-wrapper::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+
+.sbdocs-wrapper::-webkit-scrollbar-thumb:hover {
+  background: var(--muted-foreground);
+}
+
+/* mdx files style */
+
+.mdx-wrapper h1,
+.mdx-wrapper h2,
+.mdx-wrapper h3,
+.mdx-wrapper h4,
+.mdx-wrapper p,
+.mdx-wrapper li {
+  color: var(--foreground) !important;
+}
+
+[data-theme="dark"] .mdx-wrapper .docblock-source button {
+     background-color: #101010 !important;
+    color: #FAFAFA !important;
+    border-color: var(--border);
+    border-radius: 0;
+}
+[data-theme="highContrastDark"] .mdx-wrapper .docblock-source button {
+      background-color: #101010 !important;
+    color: #FAFAFA !important;
+    border-color: var(--border);
+    border-radius: 0;
+}
+
+.comboboxpro-props-table {
+    background: var(--background);
+    color: var(--foreground);
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 1rem;
+    margin-bottom: 2rem;
+  }
+  .comboboxpro-props-table thead tr th{
+    color: var(--foreground);
+  }
+  .comboboxpro-props-table th, .comboboxpro-props-table td {
+    border: 1px solid var(--border);
+    padding: 0.5rem 0.75rem;
+    text-align: left;
+  }
+  .comboboxpro-props-table tbody td {
+    color: var(--card-foreground) !important;
+  }
+  .comboboxpro-props-table th {
+    background: var(--muted);
+    color: var(--foreground);
+    font-weight: 600;
+  }
+  .comboboxpro-props-table tr:nth-child(even) td {
+    background: var(--muted-background, var(--background));
+  }
+  .comboboxpro-props-table code {
+    background: var(--code-bg, var(--muted));
+    color: var(--code-fg, var(--foreground));
+    border-radius: 4px;
+    padding: 0.1em 0.3em;
+    font-size: 0.95em;
+  }

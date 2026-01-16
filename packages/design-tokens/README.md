@@ -8,9 +8,10 @@ Enterprise-grade design tokens for the Component4 Design System. Provides a sing
 ## Features
 
 - 🎨 **Multi-Theme Support** - Light, dark, and high-contrast themes
-- 🔄 **Hot-Reload Development** - File watching with automatic regeneration  
+- � **TypeScript Theme Generation** - Auto-generated type-safe theme objects from CSS
+- �🔄 **Hot-Reload Development** - File watching with automatic regeneration  
 - ✅ **Token Validation** - HSL format checking and theme completeness
-- 🚀 **Platform Exports** - CSS, JavaScript, SASS, and Tailwind outputs
+- 🚀 **Platform Exports** - CSS, JavaScript, TypeScript, SASS, and Tailwind outputs
 - 🎯 **Type Safety** - Full TypeScript support with generated types
 - 📦 **Enhanced Build System** - Automated distribution to consuming packages
 
@@ -25,7 +26,7 @@ This package serves as the **single source of truth** for all design decisions i
 ## 📦 Installation
 
 ```bash
-# In a monorepo workspace
+# In a monorepo workspace (recommended)
 pnpm add @c4/design-tokens
 
 # Or with npm
@@ -36,7 +37,7 @@ npm install @c4/design-tokens
 
 ### CSS Custom Properties
 ```css
-@import '@c4/design-tokens/css';
+@import '@c4/design-tokens/tokens.css';
 
 .my-component {
   background-color: hsl(var(--primary));
@@ -44,25 +45,39 @@ npm install @c4/design-tokens
 }
 ```
 
-### JavaScript/TypeScript
+### TypeScript Theme Objects (New! ✨)
 ```typescript
-import { themes, applyTheme } from '@c4/design-tokens';
+import { 
+  defaultLightThemeStyles, 
+  defaultDarkThemeStyles,
+  defaultThemeState 
+} from '@c4/design-tokens/theme';
+import type { ThemeStyles } from '@c4/design-tokens/theme';
 
-// Apply a theme programmatically
-applyTheme('dark');
+// Access theme colors with full type safety
+const primaryColor = defaultLightThemeStyles.primary;
+// => 'oklch(42.992% 0.23059 265.610)'
 
-// Access theme data
-const lightTheme = themes.light;
+// Use in React components
+function ThemeProvider({ children }) {
+  const [theme, setTheme] = useState<ThemeStyles>(defaultThemeState);
+  const [mode, setMode] = useState<'light' | 'dark'>('light');
+  
+  return (
+    <ThemeContext.Provider value={{ theme: theme[mode], mode }}>
+      {children}
+    </ThemeContext.Provider>
+  );
+}
 ```
 
-### SASS Variables
-```scss
-@import '@c4/design-tokens/sass';
+See [THEME_TYPESCRIPT.md](./THEME_TYPESCRIPT.md) for complete TypeScript theme usage examples.
 
-.my-component {
-  background-color: hsl($primary);
-  color: hsl($primary-foreground);
-}
+### JSON Data Access
+```typescript
+// Import design token data as JSON
+import themeVariables from '@c4/design-tokens/theme-variables.json';
+import primitives from '@c4/design-tokens/primitives.json';
 ```
 
 ## 🎨 Available Themes
@@ -84,6 +99,7 @@ const lightTheme = themes.light;
 │   └── index.ts               # Main API
 ├── scripts/
 │   └── build-tokens.js        # Platform generation
+│   
 └── dist/
     ├── platforms/
     │   ├── css/tokens.css     # CSS custom properties

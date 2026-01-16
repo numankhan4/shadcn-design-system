@@ -1,0 +1,633 @@
+<!--
+  Storybook Manager UI Customization
+  
+  This file contains styles and scripts for the Storybook manager frame
+  (sidebar, toolbar, and navigation)
+  
+  @package @c4/reactui
+  @version 1.0.0
+-->
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+  *,
+  *::before,
+  *::after,
+  body,
+  html,
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  p,
+  span,
+  div,
+  [class*="css-"],
+  .sbdocs,
+  .sbdocs *,
+  .sb-show-main,
+  .sb-show-main * {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+      "Helvetica Neue", Arial, sans-serif !important;
+  }
+
+  /* Brand logo - swap in dark mode */
+  [data-theme="light"] img[src*="c4-logo"],
+  [data-theme="light"] img[alt*="C4 Design"] {
+    content: url('./c4-logo.svg') !important;
+  }
+
+  [data-theme="dark"] img[src*="c4-logo"],
+  [data-theme="dark"] img[alt*="C4 Design"] {
+    content: url('./c4-logo-dark.svg') !important;
+    filter: brightness(1.2) !important;
+  }
+
+  [data-theme="highContrastDark"] img[src*="c4-logo"],
+  [data-theme="highContrastDark"] img[alt*="C4 Design"] {
+    content: url('./c4-logo-dark.svg') !important;
+    filter: brightness(1.5) contrast(1.2) !important;
+  }
+
+  /* Target specific Storybook UI elements */
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    /* font-size: 16px !important; */
+  }
+
+  /* Hide default component icons */
+  [data-nodetype="component"] svg[type="component"],
+  [data-nodetype="group"] svg[type="group"],
+  [data-nodetype="document"] svg[type="document"],
+  [data-nodetype="story"] svg[type="story"] {
+    display: none !important;
+  }
+
+  /* Add generic code icon for all components */
+  [data-nodetype="component"] button {
+    display: flex;
+    align-items: center;
+  }
+
+  [data-nodetype="component"] button>div:first-child::after,
+  [data-nodetype="document"] a>div:first-child::after,
+  [data-nodetype="story"] a>div:first-child::after,
+  [data-nodetype="document"] #introduction-welcome--docs>div:first-child::after,
+  [data-nodetype="document"] #design-tokens-getting-started--docs>div:first-child::after {
+    content: '';
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    margin-left: 4px;
+    margin-right: 4px;
+    background-image: url('./code.svg');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+
+  }
+
+  [data-nodetype="component"].sidebar-item,
+  [data-nodetype="document"].sidebar-item,
+  [data-nodetype="story"].sidebar-item {
+    margin-bottom: 4px;
+  }
+
+  /* Dark mode - use filter instead of separate image */
+  [data-theme="dark"] [data-nodetype="component"] button>div:first-child::after,
+  [data-theme="dark"] [data-nodetype="document"] a>div:first-child::after,
+  [data-theme="dark"] [data-nodetype="story"] a>div:first-child::after,
+  [data-theme="dark"] [data-nodetype="document"] #introduction-welcome--docs>div:first-child::after,
+  [data-theme="dark"] [data-nodetype="document"] #design-tokens-getting-started--docs>div:first-child::after {
+    filter: brightness(0) invert(1);
+  }
+
+  [data-theme="highContrastDark"] [data-nodetype="component"] button>div:first-child::after,
+  [data-theme="highContrastDark"] [data-nodetype="document"] a>div:first-child::after,
+  [data-theme="highContrastDark"] [data-nodetype="story"] a>div:first-child::after,
+  [data-theme="highContrastDark"] [data-nodetype="document"] #introduction-welcome--docs>div:first-child::after,
+  [data-theme="highContrastDark"] [data-nodetype="document"] #design-tokens-getting-started--docs>div:first-child::after {
+    filter: brightness(0) invert(1);
+  }
+
+  /* Hover state - change to white */
+  [data-nodetype="component"] button:hover>div:first-child::after,
+  [data-nodetype="document"] a:hover>div:first-child::after,
+  [data-nodetype="story"] a:hover>div:first-child::after {
+    filter: brightness(0) invert(1);
+  }
+
+  [data-nodetype="document"] #introduction-usage-guide--docs>div:first-child::after,
+  [data-nodetype="document"] #design-tokens-themes-usage--docs>div:first-child::after,
+  [data-nodetype="component"] #foundation-themecustomizer>div:first-child::after {
+    content: '';
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    margin-left: 4px;
+    margin-right: 4px;
+    background-image: url('./circle.svg');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    transition: filter 0.2s ease;
+  }
+
+  [data-theme="dark"] [data-nodetype="document"] #introduction-usage-guide--docs>div:first-child::after,
+  [data-theme="dark"] [data-nodetype="document"] #design-tokens-themes-usage--docs>div:first-child::after,
+  [data-theme="dark"] [data-nodetype="component"] #foundation-themecustomizer>div:first-child::after {
+    filter: brightness(0) invert(1);
+  }
+
+  [data-theme="highContrastDark"] [data-nodetype="document"] #introduction-usage-guide--docs>div:first-child::after,
+  [data-theme="highContrastDark"] [data-nodetype="document"] #design-tokens-themes-usage--docs>div:first-child::after,
+  [data-theme="highContrastDark"] [data-nodetype="component"] #foundation-themecustomizer>div:first-child::after {
+    filter: brightness(0) invert(1);
+  }
+
+  [data-nodetype="document"] #introduction-usage-guide--docs:hover>div:first-child::after,
+  [data-nodetype="document"] #design-tokens-themes-usage--docs:hover>div:first-child::after,
+  [data-nodetype="component"] #foundation-themecustomizer:hover>div:first-child::after {
+    filter: brightness(0) invert(1);
+  }
+
+
+  [data-nodetype="document"] #introduction-changelog--docs>div:first-child::after,
+  [data-nodetype="component"] #foundation-shadows>div:first-child::after {
+    content: '';
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    margin-left: 4px;
+    margin-right: 4px;
+    background-image: url('./book.svg');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    transition: filter 0.2s ease;
+  }
+
+  [data-theme="dark"] [data-nodetype="document"] #introduction-changelog--docs>div:first-child::after,
+  [data-theme="dark"] [data-nodetype="component"] #foundation-shadows>div:first-child::after {
+    filter: brightness(0) invert(1);
+  }
+
+  [data-theme="highContrastDark"] [data-nodetype="document"] #introduction-changelog--docs>div:first-child::after,
+  [data-theme="highContrastDark"] [data-nodetype="component"] #foundation-shadows>div:first-child::after {
+    filter: brightness(0) invert(1);
+  }
+
+  [data-nodetype="document"] #introduction-changelog--docs:hover>div:first-child::after,
+  [data-nodetype="component"] #foundation-shadows:hover>div:first-child::after {
+    filter: brightness(0) invert(1);
+  }
+
+
+  /* ============================================
+     DARK MODE FIXES - Manager UI (Sidebar, Toolbar, Navigation)
+     ============================================ */
+
+  /* Base background and text colors */
+  body,
+  .sb-show-main {
+    background-color: var(--background) !important;
+    color: var(--foreground) !important;
+  }
+  .sb-bar[data-test-id="sb-preview-toolbar"] {
+    background-color: var(--background) !important;
+    box-shadow: none !important;
+    border-bottom: 1px solid var(--custom-border-alt) !important;
+  }
+
+  .sb-bar[data-test-id="sb-preview-toolbar"] button {
+    color: var(--muted-foreground) !important;
+  }
+
+
+  [data-testid="tooltip"] {
+    background-color: var(--background) !important;
+    box-shadow: var(--shadow-default-md) !important;
+  }
+
+  [data-testid="tooltip"] button:hover {
+    background-color: var(--accent-alt) !important;
+  }
+
+  [data-testid="tooltip"] button span {
+    color: var(--foreground) !important;
+  }
+
+  [data-testid="tooltip"] a span {
+    color: var(--foreground) !important;
+  }
+
+  [data-testid="tooltip"] button span code {
+    background-color: var(--background) !important;
+  }
+  /* Sidebar navigation background and text */
+  nav {
+    background-color: var(--sidebar) !important;
+    color: var(--foreground) !important;
+  }
+
+  /* Sidebar item text color - FIX for text visibility with more specific selectors */
+  [role="navigation"] button,
+  [role="navigation"] a,
+  [role="navigation"] span,
+  [role="navigation"] div,
+  nav button,
+  nav a,
+  nav span,
+  nav [data-nodetype] button,
+  nav [data-nodetype] a,
+  [data-item-id] button,
+  [data-item-id] a,
+  [data-item-id] span {
+    color: var(--sidebar-foreground) !important;
+    text-transform: capitalize;
+  }
+
+  nav [data-nodetype] svg {
+    color: var(--card-foreground) !important;
+  }
+  /* Sidebar item hover states - FIX for hover visibility */
+  [role="navigation"] button:hover,
+  [role="navigation"] a:hover,
+  nav button:hover,
+  nav #storybook-explorer-menu a:hover,
+  [data-nodetype] button:hover,
+  [data-item-id] button:hover,
+  [data-item-id] a:hover {
+    background-color: var(--primary) !important;
+    --tree-node-background-hover: var(--primary) !important;
+    color: var(--primary-foreground) !important;
+  }
+
+  .css-1wwcvd7,
+  .css-1uc5ojr {
+    border-color: var(--sidebar-border) !important;
+  }
+
+  [data-nodetype="root"] button {
+    font-weight: 500 !important;
+  }
+
+  [data-nodetype="root"] button:hover {
+    background-color: transparent !important;
+    --tree-node-background-hover: transparent !important;
+    color: var(--sidebar-foreground) !important;
+  }
+
+  nav .search-field {
+    box-shadow: none !important;
+    border: 1px solid var(--input) !important;
+    background-color: var(--custom-background-input-30) !important;
+  }
+
+  nav #storybook-explorer-menu #storybook-explorer-tree .sidebar-item {
+    min-height: auto !important;
+  }
+
+  nav #storybook-explorer-menu #storybook-explorer-tree [data-selected="true"].sidebar-item {
+    background-color: var(--primary) !important;
+    font-weight: 500 !important;
+  }
+
+  nav #storybook-explorer-menu #storybook-explorer-tree [data-selected="true"].sidebar-item a {
+    color: var(--primary-foreground) !important;
+  }
+  nav #storybook-explorer-menu #storybook-explorer-tree .sidebar-item:hover button {
+    background-color: var(--primary) !important;
+    box-shadow: none !important;
+  }
+  nav #storybook-explorer-menu #storybook-explorer-tree .sidebar-item:hover button svg {
+    color: var(--primary-foreground) !important;
+  }
+  nav #storybook-explorer-menu #storybook-explorer-tree [data-selected="true"].sidebar-item button {
+    color: var(--primary-foreground) !important;
+    background-color: var(--primary) !important;
+    box-shadow: none !important;
+  }
+  nav #storybook-explorer-menu #storybook-explorer-tree [data-selected="true"].sidebar-item button svg {
+    color: var(--primary-foreground) !important;
+  }
+
+  nav #storybook-explorer-menu #storybook-explorer-tree [data-selected="true"].sidebar-item a>div:first-child::after {
+    filter: brightness(0) invert(1);
+  }
+
+  nav .search-field+button {
+    background-color: var(--custom-background-input-30) !important;
+    box-shadow: var(--input) 0px 0px 0px 1px inset !important;
+  }
+
+  nav .search-field+button:hover {
+    background-color: var(--accent-alt) !important;
+  }
+
+  nav .search-field+button svg {
+    color: var(--card-foreground) !important;
+  }
+
+  nav .search-field svg {
+    color: var(--card-foreground) !important;
+  }
+
+  nav .search-field button:hover svg {
+    color: var(--primary-foreground) !important;
+  }
+
+  nav .search-field code {
+    display: none;
+  }
+
+  nav .search-field input {
+    color: var(--card-foreground) !important;
+  }
+
+  /* Toolbar (Top bar) - FIX for toolbar visibility */
+  [role="toolbar"],
+  header {
+    background-color: var(--card) !important;
+    border-color: var(--border) !important;
+    color: var(--foreground) !important;
+    margin: 0 !important;
+    padding: 0 10px;
+  }
+  /* Toolbar buttons, icons and all text - FIX */
+  [role="toolbar"] button,
+  [role="toolbar"] svg,
+  [role="toolbar"] span,
+  [role="toolbar"] div,
+  [role="toolbar"] a,
+  header button,
+  header svg,
+  header span,
+  header div,
+  header a {
+    color: var(--muted-foreground) !important;
+  }
+
+  [role="toolbar"] button:hover,
+  [role="toolbar"] button:hover *,
+  [role="toolbar"] a:hover,
+  [role="toolbar"] a:hover *,
+  header button:hover,
+  header button:hover *,
+  header a:hover,
+  header a:hover * {
+    color: var(--foreground) !important;
+  }
+  /* Docs page container background - FIX */
+  .sbdocs,
+  .docs-story,
+  .sb-main-padded {
+    background-color: var(--background) !important;
+    color: var(--foreground) !important;
+  }
+
+  /* Table of Contents - FIX */
+  .toc-wrapper,
+  .toc-wrapper a,
+  .toc-wrapper li {
+    color: var(--muted-foreground) !important;
+  }
+
+  .toc-wrapper a:hover {
+    color: var(--foreground) !important;
+  }
+
+  .toc-wrapper h3,
+  .toc-wrapper h4,
+  .toc-wrapper strong {
+    color: var(--foreground) !important;
+  }
+
+  /* On This Page sidebar - FIX */
+  [data-title="On this page"],
+  [data-title="On this page"] *,
+  aside,
+  aside * {
+    color: var(--muted-foreground) !important;
+  }
+
+  aside h3,
+  aside strong {
+    color: var(--foreground) !important;
+  }
+  /* Preview area background - FIX */
+  .sb-show-main,
+  .sb-main-padded,
+  #storybook-preview-wrapper {
+    background-color: var(--background) !important;
+  }
+
+  /* ============================================
+     Bottom Panel Dark Mode (Console, Accessibility, etc.)
+     ============================================ */
+
+  /* Dark mode panel styles */
+  #storybook-panel-root {
+    background-color: var(--background) !important;
+    color: var(--foreground) !important;
+  }
+
+  #storybook-panel-root .sb-bar {
+    background-color: var(--background) !important;
+    color: var(--foreground) !important;
+    box-shadow: var(--sidebar-border) 0px -1px 0px 0px inset !important;
+  }
+
+  #panel-tab-content,
+  #panel-tab-content .css-odaw9p,
+  #panel-tab-content .css-au2lan {
+    background-color: var(--background) !important;
+    box-shadow: var(--sidebar-border) 0px -1px 0px 0px inset !important;
+  }
+
+  #panel-tab-content .css-1f2g054,
+  #panel-tab-content .css-14cm0g6 {
+    border-color: var(--border) !important;
+  }
+
+  #storybook-panel-root button {
+    color: var(--foreground) !important;
+    background-color: transparent !important;
+  }
+
+  #storybook-panel-root button:hover {
+    background-color: var(--muted) !important;
+  }
+
+  #panel-tab-content table,
+  #panel-tab-content thead,
+  #panel-tab-content tbody,
+  #panel-tab-content tr,
+  #panel-tab-content th,
+  #panel-tab-content td {
+    border-color: var(--border) !important;
+    background-color: var(--background) !important;
+    color: var(--foreground) !important;
+  }
+
+  #panel-tab-content td span {
+    color: var(--foreground) !important;
+    background-color: var(--background);
+  }
+
+  #panel-tab-content input,
+  #panel-tab-content input[type="text"],
+  #panel-tab-content input[type="search"],
+  #panel-tab-content textarea,
+  #panel-tab-content select,
+  #panel-tab-content select option {
+    background-color: var(--custom-background-input-30) !important;
+    color: var(--foreground) !important;
+    border-color: var(--input) !important;
+  }
+
+
+  #panel-tab-content pre .token.string {
+    color: rgb(146, 195, 121) !important;
+  }
+
+  #panel-tab-content .language-jsx,
+  #panel-tab-content pre .token.operator,
+  #panel-tab-content pre .token.property,
+  #panel-tab-content pre .token.function,
+  #panel-tab-content pre .token.punctuation {
+    color: var(--foreground) !important;
+  }
+
+  #panel-tab-content #save-from-controls .css-11anjik {
+    background-color: var(--background);
+    border-color: var(--border);
+  }
+
+  #panel-tab-content #save-from-controls [data-short-label="Unsaved changes"] {
+    color: var(--foreground);
+  }
+</style>
+
+<script>
+  window.sbTheme = window.sbTheme || {};
+</script>
+<script>
+  window.sbTheme.applyToManager = function (t, s) {
+    document.documentElement.setAttribute('data-theme', t);
+    if (s) document.documentElement.style.fontSize = s + 'px';
+  };
+</script>
+<script>
+  // Hide TOC on Welcome page
+  function hideTocOnWelcome() {
+    const currentPath = window.location.href;
+    const isWelcomePage = currentPath.toLowerCase().includes('introduction-welcome');
+    
+    // Target the exact TOC container structure: .css-1wizkyk > .css-q7khkg
+    const tocContainers = document.querySelectorAll('.css-1wizkyk, .css-q7khkg, div:has(> .toc-wrapper), div:has(> p.css-ghy3je)');
+    
+    tocContainers.forEach(el => {
+      if (isWelcomePage) {
+        el.style.setProperty('display', 'none', 'important');
+      } else {
+        el.style.removeProperty('display');
+      }
+    });
+  }
+
+  // Run on load and URL change
+  document.addEventListener('DOMContentLoaded', () => {
+    hideTocOnWelcome();
+    
+    // Watch for URL changes (Storybook uses history API)
+    const observer = new MutationObserver(() => {
+      setTimeout(hideTocOnWelcome, 100);
+    });
+    
+    observer.observe(document.body, { childList: true, subtree: true });
+    
+    // Also listen for popstate
+    window.addEventListener('popstate', () => setTimeout(hideTocOnWelcome, 100));
+    
+    // Periodic check for dynamic content
+    setInterval(hideTocOnWelcome, 500);
+  });
+</script>
+<script>
+  // Theme management functions - consolidated to avoid SonarQube inline script length limit
+  (function() {
+    // Toggle manager theme
+    window.sbTheme.toggleManager = function (t) {
+      var isDark = t === 'dark' || t === 'highContrastDark';
+      document.documentElement.classList.toggle('dark', isDark);
+    };
+
+    // Override applyToManager to include toggleManager
+    var origApply = window.sbTheme.applyToManager;
+    window.sbTheme.applyToManager = function (t, s) {
+      origApply(t, s);
+      window.sbTheme.toggleManager(t);
+    };
+
+    // Apply theme to preview iframe
+    window.sbTheme.applyToPreview = function (t, s) {
+      var i = document.querySelector('#storybook-preview-iframe');
+      if (!i || !i.contentDocument) return;
+      try {
+        i.contentDocument.documentElement.setAttribute('data-theme', t);
+      } catch (e) { }
+    };
+
+    // Set preview text size
+    window.sbTheme.setPreviewSize = function (i, s) {
+      if (s) {
+        try {
+          i.contentDocument.documentElement.style.fontSize = s + 'px';
+        } catch (e) { }
+      }
+    };
+
+    // Toggle preview dark class
+    window.sbTheme.togglePreview = function (i, t) {
+      try {
+        var isDark = t === 'dark' || t === 'highContrastDark';
+        i.contentDocument.documentElement.classList.toggle('dark', isDark);
+      } catch (e) { }
+    };
+
+    // Override applyToPreview to include size and toggle
+    var origPreview = window.sbTheme.applyToPreview;
+    window.sbTheme.applyToPreview = function (t, s) {
+      origPreview(t, s);
+      var i = document.querySelector('#storybook-preview-iframe');
+      if (i) {
+        window.sbTheme.setPreviewSize(i, s);
+        window.sbTheme.togglePreview(i, t);
+      }
+    };
+
+    // Listen for theme change messages
+    window.addEventListener('message', function (e) {
+      if (e.data && e.data.type === 'STORYBOOK_THEME_CHANGE') {
+        window.sbTheme.applyToManager(e.data.theme, e.data.textSize);
+        window.sbTheme.applyToPreview(e.data.theme, e.data.textSize);
+      }
+    });
+
+    // Listen for globals updates
+    setInterval(function () {
+      var c = window.__STORYBOOK_ADDONS_CHANNEL__;
+      if (!c) return;
+      c.on('globalsUpdated', function (d) {
+        if (d.globals && d.globals.theme) {
+          var ts = d.globals.textSize || '16';
+          window.sbTheme.applyToManager(d.globals.theme, ts);
+          window.sbTheme.applyToPreview(d.globals.theme, ts);
+        }
+      });
+    }, 100);
+  })();
+</script>

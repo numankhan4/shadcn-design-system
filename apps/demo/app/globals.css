@@ -1,36 +1,7 @@
-@import '@c4/reactui/dist/index.css';
+@import "@c4/design-tokens/tokens.theme.css";
+@source "../node_modules/@c4/reactui";
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
-/* 
- * Demo App Theme Customizations
- * DSM provides defaults, this app overrides specific colors for branding
- */
-:root {
-  /* Override DSM defaults with demo app brand colors */
-  /* --primary: 200 100% 70%;            
-  --brand-primary: 280 100% 70%;       
-  --brand-accent: 45 100% 60%;         
-  --success: 120 60% 50%;                */
-  
-  /* Keep DSM defaults for other colors by not defining them here */
+body {
+    background-color: var(--background);
+    color: var(--foreground);
 }
-
-/* App-level custom overrides */
-:root {
-  /* Custom brand colors that override DSM */
-  --app-brand-primary: #ff6b35;
-  --app-brand-primary-hover: #ff5722;
-  --app-brand-secondary: #4ecdc4;
-  --app-brand-accent: #45b7d1;
-  
-  /* Custom app-specific design tokens */
-  --app-border-radius: 12px;
-  --app-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-  --app-gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  --app-gradient-secondary: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-  --app-gradient-accent: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
-}
-

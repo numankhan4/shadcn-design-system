@@ -1,0 +1,57 @@
+# Dependencies
+node_modules
+**/node_modules
+.pnpm-store
+
+# Build outputs
+dist
+.next
+.turbo
+out
+storybook-static
+
+# Cache directories
+.cache
+.vite
+
+# Logs
+*.log
+logs
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Version control
+.git
+.github
+
+# Misc config (not needed in Docker)
+.editorconfig
+.husky
+.changeset
+.commitlintrc*
+.prettierrc*
+.eslintrc*
+jest.config.*
+
+# Temporary / test files
+coverage
+tmp
+temp
+**/__tests__/
+**/__mocks__/
+*.test.*
+*.spec.*
+
+# Lock files (we’ll copy explicitly)
+package-lock.json
+yarn.lock
+
+# ✅ Keep these for Docker build
+!Dockerfile
+!turbo.json
+!pnpm-lock.yaml
+!package.json

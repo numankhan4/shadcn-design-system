@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C4 Color Explorer</title>
+    <script type="importmap">
+    {
+        "imports": {
+            "color-core": "https://cdn.jsdelivr.net/npm/color-core@1.4.0/+esm"
+        }
+    }
+    </script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+            overflow-x: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1434cb 0%, #0d24a3 100%);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(20, 52, 203, 0.2);
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .controls {
+            background: white;
+            padding: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .controls-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .search-container {
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 0.75rem 1rem 0.75rem 2.5rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+            outline: none;
+            background: #f8fafc;
+        }
+
+        .search-input:focus {
+            border-color: #1434cb;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(20, 52, 203, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #64748b;
+            pointer-events: none;
+        }
+
+        .theme-selector {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .theme-select {
+            padding: 0.75rem 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            background: white;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            outline: none;
+        }
+
+        .theme-select:hover {
+            border-color: #1434cb;
+        }
+
+        .theme-select:focus {
+            border-color: #1434cb;
+            box-shadow: 0 0 0 3px rgba(20, 52, 203, 0.1);
+        }
+
+        .stats {
+            text-align: center;
+            padding: 1rem;
+            background: white;
+            margin: 0;
+            font-size: 1rem;
+            color: #64748b;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 1.5rem;
+            background: white;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .tab {
+            padding: 0.75rem 2rem;
+            border: 2px solid #e2e8f0;
+            background: white;
+            cursor: pointer;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            color: #64748b;
+        }
+
+        .tab:hover {
+            border-color: #1434cb;
+            color: #1434cb;
+        }
+
+        .tab.active {
+            background: #1434cb;
+            color: white;
+            border-color: #1434cb;
+        }
+
+        main {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .colors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .color-card {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+        }
+
+        .color-card:hover {
+            border-color: #1434cb;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(20, 52, 203, 0.15);
+        }
+
+        .color-preview {
+            width: 100%;
+            height: 120px;
+            position: relative;
+        }
+
+        .color-info {
+            padding: 1rem;
+        }
+
+        .color-name {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+            word-break: break-word;
+        }
+
+        .color-value {
+            font-family: 'Courier New', monospace;
+            font-size: 0.75rem;
+            color: #64748b;
+            word-break: break-all;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: #64748b;
+        }
+
+        .no-results h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 2rem;
+            color: #64748b;
+        }
+
+        .load-more-container {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .load-more-btn {
+            padding: 0.75rem 2rem;
+            background: #1434cb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .load-more-btn:hover {
+            background: #0d24a3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(20, 52, 203, 0.3);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: #1434cb;
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(20, 52, 203, 0.3);
+            z-index: 2000;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .copy-indicator {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            background: rgba(20, 52, 203, 0.9);
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease;
+        }
+
+        .color-card:hover .copy-indicator {
+            opacity: 1;
+        }
+
+        .group-separator {
+            grid-column: 1 / -1;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin: 2rem 0 1rem 0;
+            padding-top: 1rem;
+        }
+
+        .group-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: #1e293b;
+            white-space: nowrap;
+        }
+
+        .group-line {
+            flex: 1;
+            height: 2px;
+            background: linear-gradient(to right, #e2e8f0, transparent);
+        }
+
+        .format-selector {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .format-select {
+            padding: 0.5rem 0.75rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            background: white;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            outline: none;
+        }
+
+        .format-select:hover {
+            border-color: #1434cb;
+        }
+
+        .format-select:focus {
+            border-color: #1434cb;
+            box-shadow: 0 0 0 3px rgba(20, 52, 203, 0.1);
+        }
+
+        .single-row-group {
+            display: contents;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <h1>🎨 C4 Color Explorer</h1>
+        <p>Explore and copy design system color variables</p>
+    </header>
+
+    <!-- Tabs Section -->
+    <div class="tabs">
+        <button class="tab active" data-tab="theme">Theme Colors</button>
+        <button class="tab" data-tab="primitive">Primitive Colors</button>
+    </div>
+
+    <!-- Controls Section -->
+    <div class="controls">
+        <div class="controls-container">
+            <!-- Search Bar -->
+            <div class="search-container">
+                <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.35-4.35"></path>
+                </svg>
+                <input type="text" id="searchInput" class="search-input" placeholder="Search colors..." />
+            </div>
+
+            <!-- Theme Selector (only for Theme tab) -->
+            <div class="theme-selector" id="themeSelector" style="display: none;">
+                <label for="themeSelect" style="font-weight: 500; color: #64748b;">Theme:</label>
+                <select id="themeSelect" class="theme-select">
+                    <option value="light">Light</option>
+                    <option value="dark">Dark</option>
+                    <option value="highContrast">High Contrast</option>
+                    <option value="highContrastDark">High Contrast Dark</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Bar -->
+    <div id="stats" class="stats">Loading colors...</div>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Theme Colors Tab -->
+        <div id="themeTab" class="tab-content active">
+            <div id="themeContainer" class="colors-grid"></div>
+            <div id="themeLoadMoreContainer" class="load-more-container hidden">
+                <button id="themeLoadMoreBtn" class="load-more-btn">Load More Colors</button>
+            </div>
+        </div>
+
+        <!-- Primitive Colors Tab -->
+        <div id="primitiveTab" class="tab-content">
+            <div id="primitiveContainer" class="colors-grid"></div>
+            <div id="primitiveLoadMoreContainer" class="load-more-container hidden">
+                <button id="primitiveLoadMoreBtn" class="load-more-btn">Load More Colors</button>
+            </div>
+        </div>
+
+        <!-- No Results -->
+        <div id="noResults" class="no-results hidden">
+            <h3>No colors found</h3>
+            <p>Try adjusting your search terms</p>
+        </div>
+    </main>
+
+    <script type="module">
+        import { Color } from 'color-core';
+
+        // App state
+        let themeColors = {};
+        let primitiveColors = {};
+        let filteredThemeColors = {};
+        let filteredPrimitiveColors = {};
+        let displayedThemeCount = 0;
+        let displayedPrimitiveCount = 0;
+        const itemsPerPage = 50;
+        let currentTheme = 'light';
+        let currentTab = 'theme';
+        let copyFormat = 'var';
+
+        // DOM elements
+        const searchInput = document.getElementById('searchInput');
+        const statsElement = document.getElementById('stats');
+        const themeContainer = document.getElementById('themeContainer');
+        const primitiveContainer = document.getElementById('primitiveContainer');
+        const themeLoadMoreBtn = document.getElementById('themeLoadMoreBtn');
+        const primitiveLoadMoreBtn = document.getElementById('primitiveLoadMoreBtn');
+        const themeLoadMoreContainer = document.getElementById('themeLoadMoreContainer');
+        const primitiveLoadMoreContainer = document.getElementById('primitiveLoadMoreContainer');
+        const noResults = document.getElementById('noResults');
+        const themeSelector = document.getElementById('themeSelector');
+        const themeSelect = document.getElementById('themeSelect');
+        const tabs = document.querySelectorAll('.tab');
+
+        // Manual OKLCH parsing + conversion (avoids library limitation returning #000000)
+        function convertColor(value, format) {
+            if (typeof value !== 'string') return String(value);
+            const trimmed = value.trim();
+            const isOklch = /^oklch\(/i.test(trimmed);
+            let alpha = 1;
+
+            let rgbObj = null;
+            if (isOklch) {
+                try {
+                    // Parse oklch(L% C H / A?)
+                    // Examples: oklch(53.053% 0.26069 266.477) or oklch(100.000% 0.00000 0 / 0.000)
+                    const inner = trimmed.slice(trimmed.indexOf('(')+1, trimmed.lastIndexOf(')')).trim();
+                    // Split keeping possible '/'
+                    const parts = inner.split('/').map(p => p.trim());
+                    const main = parts[0].split(/\s+/); // L% C H
+                    let Lp = main[0];
+                    const C = parseFloat(main[1]);
+                    const H = parseFloat(main[2]);
+                    if (parts[1]) {
+                        alpha = parseFloat(parts[1]);
+                        if (isNaN(alpha)) alpha = 1;
+                    }
+                    // L percent -> fraction 0..1
+                    const L = parseFloat(Lp.replace('%','')) / 100;
+                    // Convert OKLCH -> OKLab a,b
+                    const hRad = (H * Math.PI) / 180;
+                    const a = Math.cos(hRad) * C;
+                    const b = Math.sin(hRad) * C;
+                    // OKLab -> linear sRGB (Björn Ottosson's conversion)
+                    const l_ = L + 0.3963377774 * a + 0.2158037573 * b;
+                    const m_ = L - 0.1055613458 * a - 0.0638541728 * b;
+                    const s_ = L - 0.0894841775 * a - 1.2914855480 * b;
+                    const l = l_ ** 3;
+                    const m = m_ ** 3;
+                    const s = s_ ** 3;
+                    let r = (+4.0767416621 * l) - (3.1448713737 * m) + (0.2686605786 * s);
+                    let g = (-1.2684380046 * l) + (2.6097574011 * m) - (0.3413193965 * s);
+                    let bC = (-0.0041960863 * l) - (0.7034186147 * m) + (1.7076147010 * s);
+                    // Clamp linear
+                    r = Math.min(Math.max(r, 0), 1);
+                    g = Math.min(Math.max(g, 0), 1);
+                    bC = Math.min(Math.max(bC, 0), 1);
+                    // Gamma correction
+                    const gamma = c => c <= 0.0031308 ? 12.92 * c : 1.055 * Math.pow(c, 1/2.4) - 0.055;
+                    const R = Math.round(gamma(r) * 255);
+                    const G = Math.round(gamma(g) * 255);
+                    const B = Math.round(gamma(bC) * 255);
+                    rgbObj = { r: R, g: G, b: B, a: alpha };
+                } catch (e) {
+                    // Silent failure; will fallback below
+                }
+            }
+
+            // Fallback for non-oklch values: use color-core if possible
+            if (!rgbObj && isOklch) {
+                // If parsing failed, return original or #000000? Keep original
+                if (format === 'oklch') return value;
+                return '#000000';
+            }
+            if (!isOklch) {
+                // Try color-core for other formats
+                try {
+                    const c = new Color(trimmed);
+                    if (format === 'hex') return c.toHex();
+                    if (format === 'rgb') {
+                        const r = c.toRgb();
+                        return `rgb(${Math.round(r.r)}, ${Math.round(r.g)}, ${Math.round(r.b)})`;
+                    }
+                    if (format === 'hsl') {
+                        const h = c.toHsl();
+                        return `hsl(${Math.round(h.h)}, ${Math.round(h.s)}%, ${Math.round(h.l)}%)`;
+                    }
+                    return value;
+                } catch (_) {
+                    return value;
+                }
+            }
+
+            // Produce requested format from rgbObj
+            if (!rgbObj) return value;
+            const { r, g, b: bVal, a: aVal } = rgbObj;
+            switch (format) {
+                case 'hex': {
+                    const hex = [r,g,bVal].map(v => v.toString(16).padStart(2,'0')).join('');
+                    if (aVal < 1) {
+                        const aHex = Math.round(aVal * 255).toString(16).padStart(2,'0');
+                        return `#${hex}${aHex}`;
+                    }
+                    return `#${hex}`;
+                }
+                case 'rgb': {
+                    if (aVal < 1) return `rgba(${r}, ${g}, ${bVal}, ${+(aVal.toFixed(3))})`;
+                    return `rgb(${r}, ${g}, ${bVal})`;
+                }
+                case 'hsl': {
+                    // RGB -> HSL
+                    const rp = r/255, gp = g/255, bp = bVal/255;
+                    const max = Math.max(rp,gp,bp), min = Math.min(rp,gp,bp);
+                    let h,s,l = (max+min)/2;
+                    if (max === min) { h = s = 0; }
+                    else {
+                        const d = max - min;
+                        s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+                        switch (max) {
+                            case rp: h = (gp - bp) / d + (gp < bp ? 6 : 0); break;
+                            case gp: h = (bp - rp) / d + 2; break;
+                            case bp: h = (rp - gp) / d + 4; break;
+                        }
+                        h /= 6;
+                    }
+                    const H = Math.round(h * 360);
+                    const S = Math.round(s * 100);
+                    const L = Math.round(l * 100);
+                    if (aVal < 1) return `hsla(${H}, ${S}%, ${L}%, ${+(aVal.toFixed(3))})`;
+                    return `hsl(${H}, ${S}%, ${L}%)`;
+                }
+                case 'oklch':
+                default:
+                    return value;
+            }
+        }
+
+        function getClassName(varName) {
+            // Remove -- prefix and convert to className
+            return varName.replace(/^--/, '');
+        }
+
+        // Improved grouping helpers
+        function groupColors(colorsObj) {
+            const groups = {};
+            const entries = Object.entries(colorsObj);
+
+            entries.forEach(([name, value]) => {
+                let groupKey = extractGroupKey(name);
+                
+                if (!groups[groupKey]) {
+                    groups[groupKey] = [];
+                }
+                groups[groupKey].push([name, value]);
+            });
+
+            // Sort groups: ALL color groups first, then ALL non-color groups
+            const colorGroupsMap = {};
+            const nonColorGroupsMap = {};
+
+            Object.keys(groups).forEach(key => {
+                const isColor = isColorGroup(groups[key]);
+                if (isColor) {
+                    colorGroupsMap[key] = groups[key];
+                } else {
+                    nonColorGroupsMap[key] = groups[key];
+                }
+            });
+
+            // Create final sorted object: all color groups first, then all non-color groups
+            const sortedGroups = {};
+            
+            // Add all color groups first (sorted alphabetically)
+            Object.keys(colorGroupsMap).sort().forEach(key => {
+                sortedGroups[key] = colorGroupsMap[key];
+            });
+
+            // Add all non-color groups after (sorted alphabetically)
+            Object.keys(nonColorGroupsMap).sort().forEach(key => {
+                sortedGroups[key] = nonColorGroupsMap[key];
+            });
+
+            return sortedGroups;
+        }
+
+        function extractGroupKey(varName) {
+            // Remove -- prefix
+            const name = varName.replace(/^--/, '');
+            
+            // Special handling for different patterns
+            
+            // shadow-* patterns (e.g., shadow-2xs-offset-x, shadow-xs-color, etc.)
+            if (name.startsWith('shadow-')) {
+                return 'shadow';
+            }
+            
+            // border-radius-* patterns
+            if (name.startsWith('border-radius-')) {
+                return 'border-radius';
+            }
+            
+            // typography-* patterns
+            if (name.startsWith('typography-')) {
+                return 'typography';
+            }
+            
+            // custom-* patterns
+            if (name.startsWith('custom-')) {
+                return 'custom';
+            }
+            
+            // font-family-* patterns
+            if (name.startsWith('font-family-')) {
+                return 'font-family';
+            }
+
+            // For colors-* patterns, extract the color name (without number suffix)
+            if (name.startsWith('colors-')) {
+                // Handle exception-colors specially
+                if (name.startsWith('colors-exception-colors-')) {
+                    const parts = name.split('-');
+                    // Get the merchant category (e.g., airlines, automotives, etc.)
+                    const category = parts.slice(3).join('-').replace(/-alt$|-light$|-light-alt$/, '');
+                    return `colors-exception-${category}`;
+                }
+                
+                // Handle colors-gray-dark-mode separately
+                if (name.startsWith('colors-gray-dark-mode-')) {
+                    return 'colors-gray-dark-mode';
+                }
+                
+                // Handle base colors
+                if (name.startsWith('colors-base-')) {
+                    return 'colors-base';
+                }
+                
+                // Extract main color name (e.g., colors-neutral, colors-orange, etc.)
+                const match = name.match(/^colors-([a-z]+)/);
+                if (match) {
+                    return `colors-${match[1]}`;
+                }
+            }
+
+            // For theme variables (background, foreground, etc.)
+            // Remove -dark suffix if present
+            const baseName = name.replace(/-dark$/, '');
+            
+            // Group chart colors together
+            if (baseName.startsWith('chart-')) {
+                return 'chart';
+            }
+            
+            // Group sidebar colors together
+            if (baseName.startsWith('sidebar-')) {
+                return 'sidebar';
+            }
+
+            // Default: use the first part before the first dash or number
+            const firstPart = baseName.split('-')[0];
+            return firstPart;
+        }
+
+        function getGroupTitle(groupName) {
+            // Convert group name to title case
+            return groupName
+                .split('-')
+                .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+                .join(' ');
+        }
+
+        function isNumberedGroup(group) {
+            // Check if group contains numbered variations
+            return group.some(([name]) => /\d+$/.test(name) || /-\d+/.test(name));
+        }
+
+        function isColorGroup(group) {
+            // Check if group contains color values (oklch, rgb, hex)
+            return group.some(([_, value]) => 
+                typeof value === 'string' && 
+                (value.startsWith('oklch') || value.startsWith('#') || value.startsWith('rgb'))
+            );
+        }
+
+        function isSpacingGroup(groupName) {
+            // Check if group is related to spacing/sizing
+            const spacingPatterns = [
+                'border-radius',
+                'typography',
+                'shadow',
+                'font-family',
+                'breakpoint'
+            ];
+            return spacingPatterns.some(pattern => groupName.includes(pattern));
+        }
+
+        // Load colors data
+        async function loadColors() {
+            try {
+                // Load theme colors
+                const themeResponse = await fetch('./dist/theme-variables.json');
+                if (!themeResponse.ok) throw new Error('Failed to load theme-variables.json');
+                themeColors = await themeResponse.json();
+
+                // Load primitive colors
+                const primitiveResponse = await fetch('./dist/primitives.json');
+                if (!primitiveResponse.ok) throw new Error('Failed to load primitives.json');
+                primitiveColors = await primitiveResponse.json();
+
+                // Initialize display
+                filterAndRender();
+            } catch (error) {
+                console.error('Error loading colors:', error);
+                statsElement.textContent = 'Error loading colors: ' + error.message;
+            }
+        }
+
+        // Flexible matching helper (handles strings, numbers safely)
+        function matchesQuery(raw, query) {
+            if (!query) return true;
+            if (raw == null) return false;
+            const str = String(raw).toLowerCase();
+            return str.includes(query);
+        }
+
+        // Attempt matching against converted color formats
+        function matchesConvertedFormats(value, query) {
+            if (!query) return false;
+            if (typeof value !== 'string') return false;
+            const lower = value.toLowerCase();
+            if (!(lower.startsWith('oklch') || lower.startsWith('#') || lower.startsWith('rgb'))) return false;
+            try {
+                const hex = convertColor(value, 'hex').toLowerCase();
+                if (hex.includes(query)) return true;
+                const rgb = convertColor(value, 'rgb').toLowerCase();
+                if (rgb.includes(query)) return true;
+                const hsl = convertColor(value, 'hsl').toLowerCase();
+                if (hsl.includes(query)) return true;
+            } catch (_) { /* silent */ }
+            return false;
+        }
+
+        // Filter and render colors based on search and theme
+        function filterAndRender() {
+            const query = searchInput.value.toLowerCase().trim();
+
+            const applyFilter = (entries) => entries.filter(([name, value]) => {
+                if (!query) return true;
+                // Variable name
+                if (matchesQuery(name, query)) return true;
+                // Class name
+                if (matchesQuery(getClassName(name), query)) return true;
+                // Raw value (string or number)
+                if (matchesQuery(value, query)) return true;
+                // Converted color formats
+                if (matchesConvertedFormats(value, query)) return true;
+                return false;
+            });
+
+            if (currentTab === 'theme') {
+                const themeData = themeColors[currentTheme] || {};
+                filteredThemeColors = Object.fromEntries(applyFilter(Object.entries(themeData)));
+                displayedThemeCount = 0;
+                renderThemeColors();
+            } else {
+                filteredPrimitiveColors = Object.fromEntries(applyFilter(Object.entries(primitiveColors)));
+                displayedPrimitiveCount = 0;
+                renderPrimitiveColors();
+            }
+
+            updateStats();
+        }
+
+        // Update stats
+        function updateStats() {
+            if (currentTab === 'theme') {
+                const count = Object.keys(filteredThemeColors).length;
+                statsElement.textContent = `Showing ${count} colors`;
+            } else {
+                const count = Object.keys(filteredPrimitiveColors).length;
+                statsElement.textContent = `Showing ${count} colors`;
+            }
+        }
+
+        // Update all color values based on current format
+        function updateAllColorValues() {
+            const allColorCards = document.querySelectorAll('.color-card');
+            allColorCards.forEach(card => {
+                const colorValueEl = card.querySelector('.color-value');
+                const originalValue = card.dataset.originalValue;
+                const varName = card.dataset.varName;
+                
+                if (!colorValueEl || !originalValue) return;
+                
+                // Update the displayed value based on format
+                let displayValue;
+                switch(copyFormat) {
+                    case 'var':
+                        displayValue = varName;
+                        break;
+                    case 'className':
+                        displayValue = getClassName(varName);
+                        break;
+                    case 'hex':
+                    case 'rgb':
+                    case 'hsl':
+                    case 'oklch':
+                        displayValue = convertColor(originalValue, copyFormat);
+                        break;
+                    default:
+                        displayValue = originalValue;
+                }
+                
+                colorValueEl.textContent = displayValue;
+            });
+        }
+
+        // Create group separator
+        function createGroupSeparator(title, groupName, isSpacing) {
+            const separator = document.createElement('div');
+            separator.className = 'group-separator';
+
+            const titleEl = document.createElement('div');
+            titleEl.className = 'group-title';
+            titleEl.textContent = title;
+
+            const line = document.createElement('div');
+            line.className = 'group-line';
+
+            const formatSelector = document.createElement('div');
+            formatSelector.className = 'format-selector';
+
+            const label = document.createElement('label');
+            label.textContent = 'Copy as:';
+            label.style.fontSize = '0.875rem';
+            label.style.color = '#64748b';
+            label.setAttribute('for', `format-${groupName}`);
+
+            const select = document.createElement('select');
+            select.id = `format-${groupName}`;
+            select.className = 'format-select';
+            
+            // Different options for spacing vs color groups
+            if (isSpacing) {
+                select.innerHTML = `
+                    <option value="var">Variable (--name)</option>
+                    <option value="className">Class Name</option>
+                `;
+            } else {
+                select.innerHTML = `
+                    <option value="var">Variable (--name)</option>
+                    <option value="className">Class Name</option>
+                    <option value="hex">HEX</option>
+                    <option value="rgb">RGB</option>
+                    <option value="hsl">HSL</option>
+                    <option value="oklch">OKLCH</option>
+                `;
+            }
+            
+            select.value = copyFormat;
+            select.addEventListener('change', (e) => {
+                copyFormat = e.target.value;
+                // Update all color values in the current view
+                updateAllColorValues();
+            });
+
+            formatSelector.appendChild(label);
+            formatSelector.appendChild(select);
+
+            separator.appendChild(titleEl);
+            separator.appendChild(line);
+            separator.appendChild(formatSelector);
+
+            return separator;
+        }
+
+        // Render theme colors
+        function renderThemeColors() {
+            themeContainer.innerHTML = '';
+            
+            const groups = groupColors(filteredThemeColors);
+            const groupNames = Object.keys(groups);
+
+            groupNames.forEach(groupName => {
+                const group = groups[groupName];
+                const title = getGroupTitle(groupName);
+                const isSpacing = isSpacingGroup(groupName);
+                
+                // Add separator
+                themeContainer.appendChild(createGroupSeparator(title, groupName, isSpacing));
+
+                // Render all items in the group
+                group.forEach(([name, value]) => {
+                    themeContainer.appendChild(createColorCard(name, value, isSpacing));
+                });
+            });
+
+            // Show/hide no results
+            if (Object.keys(filteredThemeColors).length === 0) {
+                noResults.classList.remove('hidden');
+                themeContainer.classList.add('hidden');
+            } else {
+                noResults.classList.add('hidden');
+                themeContainer.classList.remove('hidden');
+            }
+
+            // Hide load more for now (can be re-enabled with pagination)
+            themeLoadMoreContainer.classList.add('hidden');
+            updateStats();
+        }
+
+        // Render primitive colors
+        function renderPrimitiveColors() {
+            primitiveContainer.innerHTML = '';
+            
+            const groups = groupColors(filteredPrimitiveColors);
+            const groupNames = Object.keys(groups);
+
+            groupNames.forEach(groupName => {
+                const group = groups[groupName];
+                const title = getGroupTitle(groupName);
+                const isSpacing = isSpacingGroup(groupName);
+                
+                // Add separator
+                primitiveContainer.appendChild(createGroupSeparator(title, groupName, isSpacing));
+
+                // Render all items in the group
+                group.forEach(([name, value]) => {
+                    primitiveContainer.appendChild(createColorCard(name, value, isSpacing));
+                });
+            });
+
+            // Show/hide no results
+            if (Object.keys(filteredPrimitiveColors).length === 0) {
+                noResults.classList.remove('hidden');
+                primitiveContainer.classList.add('hidden');
+            } else {
+                noResults.classList.add('hidden');
+                primitiveContainer.classList.remove('hidden');
+            }
+
+            // Hide load more for now (can be re-enabled with pagination)
+            primitiveLoadMoreContainer.classList.add('hidden');
+            updateStats();
+        }
+
+        // Create color card
+        function createColorCard(name, value, isSpacing = false) {
+            const card = document.createElement('div');
+            card.className = 'color-card';
+            // Store original value and variable name as data attributes
+            card.dataset.originalValue = value;
+            card.dataset.varName = name;
+            
+            card.onclick = () => {
+                let textToCopy;
+                switch(copyFormat) {
+                    case 'var':
+                        textToCopy = name;
+                        break;
+                    case 'className':
+                        textToCopy = getClassName(name);
+                        break;
+                    case 'hex':
+                    case 'rgb':
+                    case 'hsl':
+                    case 'oklch':
+                        textToCopy = convertColor(value, copyFormat);
+                        break;
+                    default:
+                        textToCopy = name;
+                }
+                copyToClipboard(textToCopy);
+            };
+
+            const preview = document.createElement('div');
+            preview.className = 'color-preview';
+            
+            // Check if it's a color value
+            if (!isSpacing && typeof value === 'string' && 
+                (value.startsWith('oklch') || value.startsWith('#') || value.startsWith('rgb'))) {
+                preview.style.backgroundColor = value;
+            } else {
+                // Non-color values - show as text
+                preview.style.backgroundColor = '#f8fafc';
+                preview.style.display = 'flex';
+                preview.style.alignItems = 'center';
+                preview.style.justifyContent = 'center';
+                preview.style.fontSize = '1.5rem';
+                preview.style.fontWeight = '600';
+                preview.style.color = '#1434cb';
+                preview.textContent = value;
+            }
+
+            const copyIndicator = document.createElement('div');
+            copyIndicator.className = 'copy-indicator';
+            copyIndicator.textContent = 'Click to copy';
+            preview.appendChild(copyIndicator);
+
+            const info = document.createElement('div');
+            info.className = 'color-info';
+
+            const colorName = document.createElement('div');
+            colorName.className = 'color-name';
+            colorName.textContent = name.replace(/^--/, '');
+
+            const colorValue = document.createElement('div');
+            colorValue.className = 'color-value';
+            
+            // Display value based on current format
+            let displayValue;
+            switch(copyFormat) {
+                case 'var':
+                    displayValue = name;
+                    break;
+                case 'className':
+                    displayValue = getClassName(name);
+                    break;
+                case 'hex':
+                case 'rgb':
+                case 'hsl':
+                case 'oklch':
+                    displayValue = convertColor(value, copyFormat);
+                    break;
+                default:
+                    displayValue = value;
+            }
+            colorValue.textContent = displayValue;
+
+            info.appendChild(colorName);
+            info.appendChild(colorValue);
+
+            card.appendChild(preview);
+            card.appendChild(info);
+
+            return card;
+        }
+
+        // Copy to clipboard helper
+        function copyToClipboard(text, message) {
+            navigator.clipboard.writeText(text).then(() => {
+                showToast(message || `Copied: ${text}`);
+            }).catch(err => {
+                console.error('Failed to copy:', err);
+            });
+        }
+
+        // Show toast notification
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.textContent = message;
+            document.body.appendChild(toast);
+
+            setTimeout(() => {
+                toast.remove();
+            }, 2000);
+        }
+
+        // Tab switching
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const tabName = tab.dataset.tab;
+                currentTab = tabName;
+
+                // Update active tab
+                tabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+
+                // Update tab content
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                if (tabName === 'theme') {
+                    document.getElementById('themeTab').classList.add('active');
+                    themeSelector.style.display = 'flex';
+                } else {
+                    document.getElementById('primitiveTab').classList.add('active');
+                    themeSelector.style.display = 'none';
+                }
+
+                filterAndRender();
+            });
+        });
+
+        // Theme selector change
+        themeSelect.addEventListener('change', (e) => {
+            currentTheme = e.target.value;
+            filterAndRender();
+        });
+
+        // Search functionality
+        if (searchInput) {
+            searchInput.addEventListener('input', debounce(filterAndRender, 300));
+        } else {
+            console.error('Search input element not found');
+        }
+
+        // Load more buttons (disabled for now with grouping)
+        themeLoadMoreBtn.addEventListener('click', () => renderThemeColors(true));
+        primitiveLoadMoreBtn.addEventListener('click', () => renderPrimitiveColors(true));
+
+        // Debounce helper
+        function debounce(func, wait) {
+            let timeout;
+            return function executedFunction(...args) {
+                const later = () => {
+                    clearTimeout(timeout);
+                    func(...args);
+                };
+                clearTimeout(timeout);
+                timeout = setTimeout(later, wait);
+            };
+        }
+
+        // Initialize - show theme selector by default since theme tab is active
+        themeSelector.style.display = 'flex';
+        loadColors();
+    </script>
+</body>
+
+</html>

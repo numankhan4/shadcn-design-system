@@ -19,26 +19,47 @@ This package provides customizable, themeable UI components based on ShadCN UI a
 
 ## Quick Start
 
-1. Install dependencies:
+1. Install core dependencies:
    ```sh
-   pnpm install
+   pnpm add react react-dom @tailwindcss/typography clsx lucide-react tailwind-merge
    ```
-2. Build the DSM package:
+2. Install @c4/reactui:
    ```sh
-   pnpm --filter @i2c/dsm run build
+   pnpm add @c4/reactui
    ```
-3. Run Storybook for DSM:
-   ```sh
-   cd packages/dsm
-   pnpm run storybook
+3. Use components:
+   ```tsx
+   import { Button, Dialog } from '@c4/reactui'
+   
+   export function App() {
+     return <Button>Click me</Button>
+   }
    ```
-   Storybook will be available at http://localhost:6006/
+
+## Optional Features
+
+@c4/reactui uses **optional peer dependencies** to reduce bundle size. Install only what you need:
+
+| Feature | Package | Install | Why Optional |
+|---------|---------|---------|--------------|
+| **Charts** | `recharts` | `pnpm add recharts` | Large charting library |
+| **Syntax Highlighting** | `shiki` | `pnpm add shiki` | Heavyweight highlighter |
+| **Guided Tours** | `shepherd.js` | `pnpm add shepherd.js` | Tour feature only |
+| **Excel Export** | `xlsx` | `pnpm add xlsx` | Spreadsheet export only |
+| **Confetti** | `canvas-confetti` | `pnpm add canvas-confetti` | Animation library |
+
+**See [PEER_DEPENDENCIES.md](./PEER_DEPENDENCIES.md) for complete setup guides and migration from v0.2 → v0.3.**
 
 ## Storybook & Tailwind Setup
 - Storybook is configured to use Vite and Tailwind CSS.
 - All design tokens (CSS variables) are defined in `src/tokens.css` and imported in `src/index.css`.
 - PostCSS is configured via `postcss.config.js` (do not override PostCSS config in `vite.config.js`).
 - If you see PostCSS errors, ensure all dependencies are aligned (see below).
+
+### Storybook Design Tokens Integration
+- Design tokens are **automatically synced** from `@c4/design-tokens` to Storybook's manager UI
+- The sync happens automatically when starting or building Storybook
+- See [STORYBOOK_TOKENS_SYNC.md](./docs/STORYBOOK_TOKENS_SYNC.md) for complete documentation
 
 ## Dependency Alignment (for troubleshooting)
 - `postcss`, `tailwindcss`, and `autoprefixer` must all be compatible (see package.json for working versions).
