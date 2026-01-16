@@ -31,6 +31,8 @@ interface MultiStepContextType {
   color: "default" | "primary" | "secondary" | "success" | "destructive"
   size: "sm" | "md" | "lg"
   activeStyle: "outlined" | "filled"
+  iconOnly: boolean
+  hideConnector: boolean
   
   // Step configuration
   steps: Map<number, StepConfig>
