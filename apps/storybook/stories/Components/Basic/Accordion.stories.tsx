@@ -152,6 +152,7 @@ import { SettingsIcon, UsersIcon } from "@c4/shad-icons";
 
 function AccordionDemo() {
   return (
+  
     <Accordion type="single" collapsible className="w-full">
       <AccordionItem value="item-1">
         <AccordionTrigger className="text-left">
@@ -193,6 +194,7 @@ function AccordionDemo() {
         </AccordionContent>
       </AccordionItem>
     </Accordion>
+
   );
 }`,
       },
