@@ -25,8 +25,10 @@ const config: StorybookConfig = {
   stories: [
     '../stories/**/*.mdx',
     '../stories/**/*.stories.@(js|jsx|ts|tsx)',
-    '../stories/**/*.stories.*',
   ],
+  
+  // Exclude non-story files from being indexed
+  excludeStories: /^(datatable-shared|sidebar-shared|Logo|.*Upload.*|Changelog)$/,
 
   addons: [
     '@storybook/addon-links',
