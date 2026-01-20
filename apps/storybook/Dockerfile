@@ -33,9 +33,9 @@ RUN pnpm --filter ./apps/storybook run sync-tokens && \
 # Build static Storybook
 RUN pnpm run build
 
-# Install serve for static file hosting
-RUN pnpm add -g serve
+# Install http-server for static file hosting
+RUN pnpm add -g http-server
 EXPOSE 6006
 
 # Serve the static Storybook build
-CMD ["serve", "storybook-static", "-l", "6006"]
+CMD ["http-server", "storybook-static", "-p", "6006"]
