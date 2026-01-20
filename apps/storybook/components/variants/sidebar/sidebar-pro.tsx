@@ -129,7 +129,7 @@ export interface SidebarProProps {
 export const SidebarPro = ({
   children,
   layout = "expanded",
-  interactionMode = "click",
+  interactionMode,
   nestedInteractionMode,
   nestedMode = "columns",
   position = "static",
@@ -150,17 +150,16 @@ export const SidebarPro = ({
   const [isPinnedExplicitly, setIsPinnedExplicitly] = useState(false);
   const [baseLayout, setBaseLayout] = useState<"compact" | "expanded">(layout);
 
-
+  // Sync baseLayout with both layout prop and Sidebar state
   useEffect(() => {
-    setBaseLayout(layout);
-  }, [layout])
-
-  // Base layout calculation
-  // const baseLayout = isMobile
-  //   ? "compact"
-  //   : state === "collapsed"
-  //     ? "compact"
-  //     : layout;
+    // When sidebar is collapsed via trigger, switch to compact
+    if (state === "collapsed") {
+      setBaseLayout("compact");
+    } else {
+      // Otherwise use the layout prop
+      setBaseLayout(layout);
+    }
+  }, [layout, state])
 
   // Effective layout includes temporary expansion on hover or when pinned
   const effectiveLayout = (temporarilyExpanded || isPinned) ? "expanded" : baseLayout;
@@ -563,11 +562,11 @@ export const SidebarProColumn = ({
   const columnWidth = effectiveLayout === "compact" ? compactSidebarWidth : 266;
 
   if (level === 0) {
-    // Root level uses Sidebar component - relative positioned 
+    // Root level uses Sidebar component - relative positioned transition-[width,min-width] duration-500 ease-in-out overflow-hidden
     return (
       <Sidebar
         collapsible="none"
-        className={cn("border-r border-sidebar-border relative shrink-0 transition-[width,min-width] duration-500 ease-in-out overflow-hidden", className)}
+        className={cn("border-r border-sidebar-border relative shrink-0", className)}
         style={{
           width: `${columnWidth}px`,
           minWidth: `${columnWidth}px`,
@@ -679,7 +678,7 @@ export const SidebarProFooter = ({
     <SidebarFooter
       onClick={handleFooterClick}
       onMouseEnter={handleFooterMouseEnter}
-      className={cn("border-t border-sidebar-border sticky bottom-0 bg-sidebar z-10", className)}>
+      className={cn("border-t border-sidebar-border sticky bottom-0 z-10", className)}>
       {children}
     </SidebarFooter>
   );
@@ -884,7 +883,7 @@ export const SidebarProMenuItem = ({
                   asChild>
                   {menuButton}
                 </TooltipTrigger>
-                <TooltipContent className={cn("rounded-full bg-primary text-primary-foreground", tooltipClassName)}
+                <TooltipContent className={cn("rounded-md bg-primary text-primary-foreground", tooltipClassName)}
                   arrowClassName="bg-primary fill-primary" side="right">
                   <p>{label}</p>
                 </TooltipContent>
@@ -935,7 +934,7 @@ export const SidebarProMenuItem = ({
                 )}
               </SidebarMenuButton>
             </TooltipTrigger>
-            <TooltipContent className={cn("rounded-full bg-primary text-primary-foreground", tooltipClassName)}
+            <TooltipContent className={cn("rounded-md bg-primary text-primary-foreground", tooltipClassName)}
               arrowClassName="bg-primary fill-primary" side="right">
               <p>{label}</p>
             </TooltipContent>
@@ -1170,7 +1169,7 @@ export const SidebarProHeaderSearch = ({
                 {compactButton}
               </TooltipTrigger>
               <TooltipContent
-                className={cn("rounded-full bg-primary text-primary-foreground", tooltipClassName)}
+                className={cn("rounded-md bg-primary text-primary-foreground", tooltipClassName)}
                 arrowClassName="bg-primary fill-primary"
                 side="right"
               >
