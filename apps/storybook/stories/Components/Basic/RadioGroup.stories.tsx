@@ -353,15 +353,15 @@ export const Default: Story = {
   render: () => (
     <RadioGroup defaultValue="option-one">
       <div className="flex items-center space-x-2">
-        <RadioGroupItem value="option-one" id="option-one" />
+        <RadioGroupItem value="option-one" id="option-one" className="bg-background dark:!bg-background" />
         <Label htmlFor="option-one">Option One</Label>
       </div>
       <div className="flex items-center space-x-2">
-        <RadioGroupItem value="option-two" id="option-two" />
+        <RadioGroupItem value="option-two" id="option-two" className="bg-background dark:!bg-background" />
         <Label htmlFor="option-two">Option Two</Label>
       </div>
       <div className="flex items-center space-x-2">
-        <RadioGroupItem value="option-three" id="option-three" />
+        <RadioGroupItem value="option-three" id="option-three" className="bg-background dark:!bg-background" />
         <Label htmlFor="option-three">Option Three</Label>
       </div>
     </RadioGroup>
