@@ -967,11 +967,11 @@ export const ClosableBadges: Story = {
                 <div className="flex flex-wrap gap-2">
                     {badge1Visible && (
                         <Badge className='rounded-full gap-0.5 px-1.5'>
-                            <HeartIcon className="w-3 h-3" strokeWidth={2} />
+                            <HeartIcon className="w-3 h-3" />
                             Default
-                            <HeartIcon className="w-3 h-3" strokeWidth={2} />
+                            <HeartIcon className="w-3 h-3" />
                             <button
-                                className='focus-visible:border-ring focus-visible:ring-ring/50 text-primary-foreground/60 hover:text-primary-foreground -my-px -ms-px -me-1.5 inline-flex size-4 shrink-0 cursor-pointer items-center justify-center rounded-[inherit] p-0 transition-[color,box-shadow] outline-none focus-visible:ring-[3px]'
+                                className='focus-visible:border-ring focus-visible:ring-ring/50 text-primary-foreground hover:text-primary-foreground/60 -my-px -ms-px -me-1.5 inline-flex size-4 shrink-0 cursor-pointer items-center justify-center rounded-[inherit] p-0 transition-[color,box-shadow] outline-none focus-visible:ring-[3px]'
                                 aria-label='Close'
                                 onClick={() => setBadge1Visible(false)}
                             >
@@ -981,12 +981,12 @@ export const ClosableBadges: Story = {
                     )}
                     
                     {badge2Visible && (
-                        <Badge variant="outline" className="border-red-200 text-destructive-alt bg-opacity-destructive-10 rounded-full gap-0.5 px-1.5">
-                            <HeartIcon className="w-3 h-3" strokeWidth={2} />
+                        <Badge variant="outline" className="text-destructive-alt bg-opacity-destructive-10 rounded-full gap-0.5 px-1.5">
+                            <HeartIcon className="w-3 h-3" />
                             Soft
-                            <HeartIcon className="w-3 h-3" strokeWidth={2} />
+                            <HeartIcon className="w-3 h-3" />
                             <button
-                                className='focus-visible:border-ring focus-visible:ring-ring/50 text-destructive-alt/60 hover:text-destructive-alt -my-px -ms-px -me-1.5 inline-flex size-4 shrink-0 cursor-pointer items-center justify-center rounded-[inherit] p-0 transition-[color,box-shadow] outline-none focus-visible:ring-[3px]'
+                                className='focus-visible:border-ring focus-visible:ring-ring/50 text-destructive-alt hover:text-destructive-alt/60 -my-px -ms-px -me-1.5 inline-flex size-4 shrink-0 cursor-pointer items-center justify-center rounded-[inherit] p-0 transition-[color,box-shadow] outline-none focus-visible:ring-[3px]'
                                 aria-label='Close'
                                 onClick={() => setBadge2Visible(false)}
                             >
@@ -997,11 +997,11 @@ export const ClosableBadges: Story = {
                     
                     {badge3Visible && (
                         <Badge variant="outline" className="rounded-full gap-0.5 px-1.5 text-opacity-neutral-99">
-                            <HeartIcon className="w-3 h-3" strokeWidth={2} />
+                            <HeartIcon className="w-3 h-3" />
                             Outline
-                            <HeartIcon className="w-3 h-3" strokeWidth={2} />
+                            <HeartIcon className="w-3 h-3" />
                             <button
-                                className='focus-visible:border-ring focus-visible:ring-ring/50 text-opacity-neutral-99/60 hover:text-opacity-neutral-99 -my-px -ms-px -me-1.5 inline-flex size-4 shrink-0 cursor-pointer items-center justify-center rounded-[inherit] p-0 transition-[color,box-shadow] outline-none focus-visible:ring-[3px]'
+                                className='focus-visible:border-ring focus-visible:ring-ring/50 text-opacity-neutral-99 hover:text-opacity-neutral-99/60 -my-px -ms-px -me-1.5 inline-flex size-4 shrink-0 cursor-pointer items-center justify-center rounded-[inherit] p-0 transition-[color,box-shadow] outline-none focus-visible:ring-[3px]'
                                 aria-label='Close'
                                 onClick={() => setBadge3Visible(false)}
                             >
@@ -1012,11 +1012,11 @@ export const ClosableBadges: Story = {
                     
                     {badge4Visible && (
                         <Badge variant="outline" className="border-transparent bg-accent text-opacity-neutral-99 rounded-full gap-0.5 px-1.5">
-                            <HeartIcon className="w-3 h-3" strokeWidth={2} />
+                            <HeartIcon className="w-3 h-3" />
                             Primary Soft
-                            <HeartIcon className="w-3 h-3" strokeWidth={2} />
+                            <HeartIcon className="w-3 h-3" />
                             <button
-                                className='focus-visible:border-ring focus-visible:ring-ring/50 text-opacity-neutral-99/60 hover:text-opacity-neutral-99 -my-px -ms-px -me-1.5 inline-flex size-4 shrink-0 cursor-pointer items-center justify-center rounded-[inherit] p-0 transition-[color,box-shadow] outline-none focus-visible:ring-[3px]'
+                                className='focus-visible:border-ring focus-visible:ring-ring/50 text-opacity-neutral-99 hover:text-opacity-neutral-99/60 -my-px -ms-px -me-1.5 inline-flex size-4 shrink-0 cursor-pointer items-center justify-center rounded-[inherit] p-0 transition-[color,box-shadow] outline-none focus-visible:ring-[3px]'
                                 aria-label='Close'
                                 onClick={() => setBadge4Visible(false)}
                             >
@@ -1027,11 +1027,11 @@ export const ClosableBadges: Story = {
                     
                     {badge5Visible && (
                         <Badge variant="outline" className="border-transparent bg-opacity-info-10 text-opacity-info-99 rounded-full gap-0.5 px-1.5">
-                            <HeartIcon className="w-3 h-3" strokeWidth={2} />
+                            <HeartIcon className="w-3 h-3" />
                             Info Soft
-                            <HeartIcon className="w-3 h-3" strokeWidth={2} />
+                            <HeartIcon className="w-3 h-3" />
                             <button
-                                className='focus-visible:border-ring focus-visible:ring-ring/50 text-opacity-info-99/60 hover:text-opacity-info-99 -my-px -ms-px -me-1.5 inline-flex size-4 shrink-0 cursor-pointer items-center justify-center rounded-[inherit] p-0 transition-[color,box-shadow] outline-none focus-visible:ring-[3px]'
+                                className='focus-visible:border-ring focus-visible:ring-ring/50 text-opacity-info-99 hover:text-opacity-info-99/60 -my-px -ms-px -me-1.5 inline-flex size-4 shrink-0 cursor-pointer items-center justify-center rounded-[inherit] p-0 transition-[color,box-shadow] outline-none focus-visible:ring-[3px]'
                                 aria-label='Close'
                                 onClick={() => setBadge5Visible(false)}
                             >
