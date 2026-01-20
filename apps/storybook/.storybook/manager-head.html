@@ -439,6 +439,25 @@
     color: var(--foreground) !important;
     box-shadow: var(--sidebar-border) 0px -1px 0px 0px inset !important;
   }
+  #storybook-panel-root [role="tabpanel"] div {
+    background-color: var(--background) !important;
+    color: var(--foreground) !important;
+    border-color: var(--sidebar-border) !important;
+
+  }
+  #storybook-panel-root table.docblock-argstable thead tr,
+  #storybook-panel-root table.docblock-argstable tbody tr,
+  #storybook-panel-root table.docblock-argstable tbody tr td{
+    background-color: var(--background) !important;
+    color: var(--foreground) !important;
+    border-color: var(--sidebar-border) !important;
+  }
+
+  #storybook-panel-root > :first-child {
+    background-color: var(--background) !important;
+    color: var(--foreground) !important;
+    box-shadow: var(--sidebar-border) 0px -1px 0px 0px inset !important;
+  }
 
   #panel-tab-content,
   #panel-tab-content .css-odaw9p,
@@ -459,6 +478,15 @@
 
   #storybook-panel-root button:hover {
     background-color: var(--muted) !important;
+  }
+  #storybook-panel-root button:hover > div{
+    background-color: var(--muted) !important;
+  }
+  div:has(> nav.container.sidebar-container) {
+    border-color: var(--sidebar-border) !important;
+  }
+  div:has(#storybook-panel-root)  {
+    border-color: var(--sidebar-border) !important;
   }
 
   #panel-tab-content table,
