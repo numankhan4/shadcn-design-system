@@ -1,13 +1,5 @@
 # @c4/component-variants
 
-## 2.0.1
-
-### Patch Changes
-
-- Update peer dependency requirements to React >=19.0.0 for better version flexibility
-- Ensure compatibility with latest React 19.x releases
-- Align with monorepo-wide dependency standardization
-
 ## 2.0.0
 
 ### Major Changes

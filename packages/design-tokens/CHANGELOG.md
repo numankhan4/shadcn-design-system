@@ -1,12 +1,5 @@
 # @c4/design-tokens
 
-## 1.2.1
-
-### Patch Changes
-
-- Update React dependencies from 19.2.0 to 19.2.1 for latest bug fixes and improvements
-- Maintain consistency with monorepo-wide dependency versions
-
 ## 1.2.0
 
 ### Minor Changes
