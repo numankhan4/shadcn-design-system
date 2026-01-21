@@ -54,4 +54,5 @@ EXPOSE 5502
 WORKDIR /app/packages/shad-icons
 
 # ✅ Serve explorer (static UI)
-ENTRYPOINT ["http-server", "explorer", "-p", "5502", "-a", "0.0.0.0", "-c-1", "-o", "/lucide-explorer.html"]
+#ENTRYPOINT ["http-server", "explorer", "-p", "5502", "-a", "0.0.0.0", "-c-1", "-o", "/lucide-explorer.html"]
+CMD ["node", "explorer/server.js"]

@@ -54,8 +54,10 @@ i2c-dsm-monorepo/
     │   └── src/
     │       └── components/
     │           └── ui/
-    │               ├── button.tsx
-    │               └── button.test.tsx  # Unit tests
+    │               ├── test/
+    │               │   ├── button.test.tsx  # Unit tests
+    │               │   └── input.test.tsx   # Unit tests
+    │               └── button.tsx
     ├── cli/                     # Node.js tests
     ├── design-tokens/           # Token generation tests
     └── internal/                # Utility tests
@@ -826,8 +828,8 @@ open packages/reactui/coverage/index.html
 
 ### Examples
 
-- [Button Tests](../packages/reactui/src/components/ui/button.test.tsx)
-- [Input Tests](../packages/reactui/src/components/ui/input.test.tsx)
+- [Button Tests](../packages/reactui/src/components/ui/test/button.test.tsx)
+- [Input Tests](../packages/reactui/src/components/ui/test/input.test.tsx)
 - [Visual Test Configuration](../apps/storybook/.storybook/test-runner.ts)
 
 ---
