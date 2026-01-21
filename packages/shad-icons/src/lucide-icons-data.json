@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "totalIcons": 1512,
+    "totalIcons": 1513,
     "source": "LucideIconsSVG",
     "description": "Lucide Icons SVG path data extracted from SVG files"
   },
@@ -2678,6 +2678,14 @@
       "filename": "chevron-left.svg",
       "paths": [
         "M15 6L9 12L15 18"
+      ],
+      "pathCount": 1
+    },
+    {
+      "name": "chevron-left-sm",
+      "filename": "chevron-left-sm.svg",
+      "paths": [
+        "M14.5 7L9.5 12L14.5 17"
       ],
       "pathCount": 1
     },
