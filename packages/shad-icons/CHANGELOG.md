@@ -1,5 +1,13 @@
 # @c4/shad-icons
 
+## 2.0.1
+
+### Patch Changes
+
+- Update peer dependency requirements from ">=18" to ">=19.0.0" for React and React DOM
+- Clarify minimum supported React version alignment with React 19
+- Improve dependency version specification for better package management
+
 ## 2.0.0
 
 ### Major Changes

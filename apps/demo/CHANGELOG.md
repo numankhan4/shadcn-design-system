@@ -1,5 +1,13 @@
 # demo
 
+## 0.1.7
+
+### Patch Changes
+
+- Update React dependencies to v19.2.1 for improved performance and bug fixes
+- Update Next.js from 15.4.7 to 15.5.9 with latest features and improvements
+- Optimize dependency versions across the monorepo for better compatibility
+
 ## 0.1.6
 
 ### Patch Changes
