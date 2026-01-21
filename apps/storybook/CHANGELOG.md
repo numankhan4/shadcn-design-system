@@ -1,13 +1,5 @@
 # @c4/storybook
 
-## 1.1.1
-
-### Patch Changes
-
-- Standardize React version to 19.2.1 across all packages
-- Downgrade Next.js from 16.1.1 to 15.5.9 for better stability and compatibility with monorepo
-- Align dependency versions for consistent behavior across development environments
-
 ## 1.1.0
 
 ### Minor Changes
