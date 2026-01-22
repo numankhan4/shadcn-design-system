@@ -93,10 +93,6 @@
     "access": "restricted"
   },
   "dependencies": {
-    "@types/react": "^19.2.2",
-    "@types/react-dom": "^19.2.2",
-    "color-core": "^1.4.0",
-    "react": "^19.2.1",
-    "react-dom": "^19.2.1"
+    "color-core": "^1.4.0"
   }
 }
