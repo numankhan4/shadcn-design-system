@@ -75,7 +75,7 @@
               "name": "opacity/neutral/99",
               "type": "color",
               "isAlias": false,
-              "value": "#102BA5FC"
+              "value": "#1434CBFC"
             },
             {
               "name": "opacity/primary/10",
@@ -2390,24 +2390,6 @@
               }
             },
             {
-              "name": "custom/floater-bg",
-              "type": "color",
-              "isAlias": true,
-              "value": {
-                "collection": "🚀 Theme",
-                "name": "custom/floater-bg"
-              }
-            },
-            {
-              "name": "custom/floater-surface",
-              "type": "color",
-              "isAlias": true,
-              "value": {
-                "collection": "🚀 Theme",
-                "name": "custom/floater-surface"
-              }
-            },
-            {
               "name": "typography/h1",
               "type": "number",
               "isAlias": true,
@@ -4539,24 +4521,6 @@
               "value": {
                 "collection": "💨 Tailwind",
                 "name": "colors/base/white"
-              }
-            },
-            {
-              "name": "custom/floater-bg",
-              "type": "color",
-              "isAlias": true,
-              "value": {
-                "collection": "🚀 Theme",
-                "name": "custom/floater-bg-dark"
-              }
-            },
-            {
-              "name": "custom/floater-surface",
-              "type": "color",
-              "isAlias": true,
-              "value": {
-                "collection": "🚀 Theme",
-                "name": "custom/floater-surface-dark"
               }
             },
             {
@@ -8486,12 +8450,6 @@
               "value": "#1434CBE6"
             },
             {
-              "name": "opacity/neutral/99",
-              "type": "color",
-              "isAlias": false,
-              "value": "#102BA5FC"
-            },
-            {
               "name": "opacity/secondary/10",
               "type": "color",
               "isAlias": false,
@@ -9331,11 +9289,8 @@
             {
               "name": "theme/input-dark",
               "type": "color",
-              "isAlias": true,
-              "value": {
-                "collection": "💨 Tailwind",
-                "name": "colors/gray dark mode/750"
-              }
+              "isAlias": false,
+              "value": "#FFFFFF40"
             },
             {
               "name": "theme/ring",
@@ -9450,8 +9405,8 @@
               "type": "color",
               "isAlias": true,
               "value": {
-                "collection": "☀️  Mode",
-                "name": "theme/card"
+                "collection": "💨 Tailwind",
+                "name": "colors/gray/50"
               }
             },
             {
@@ -9522,8 +9477,8 @@
               "type": "color",
               "isAlias": true,
               "value": {
-                "collection": "☀️  Mode",
-                "name": "theme/accent_alt"
+                "collection": "💨 Tailwind",
+                "name": "colors/gray/200"
               }
             },
             {
@@ -10667,42 +10622,6 @@
                 "collection": "💨 Tailwind",
                 "name": "colors/gray/950"
               }
-            },
-            {
-              "name": "custom/floater-bg",
-              "type": "color",
-              "isAlias": true,
-              "value": {
-                "collection": "💨 Tailwind",
-                "name": "colors/gray dark mode/950"
-              }
-            },
-            {
-              "name": "custom/floater-bg-dark",
-              "type": "color",
-              "isAlias": true,
-              "value": {
-                "collection": "💨 Tailwind",
-                "name": "colors/gray dark mode/700"
-              }
-            },
-            {
-              "name": "custom/floater-surface",
-              "type": "color",
-              "isAlias": true,
-              "value": {
-                "collection": "💨 Tailwind",
-                "name": "colors/gray dark mode/800"
-              }
-            },
-            {
-              "name": "custom/floater-surface-dark",
-              "type": "color",
-              "isAlias": true,
-              "value": {
-                "collection": "💨 Tailwind",
-                "name": "colors/gray dark mode/900"
-              }
             }
           ]
         },
@@ -10816,12 +10735,6 @@
               "type": "color",
               "isAlias": false,
               "value": "#1434CBE6"
-            },
-            {
-              "name": "opacity/neutral/99",
-              "type": "color",
-              "isAlias": false,
-              "value": "#102BA5FC"
             },
             {
               "name": "opacity/secondary/10",
@@ -11663,11 +11576,8 @@
             {
               "name": "theme/input-dark",
               "type": "color",
-              "isAlias": true,
-              "value": {
-                "collection": "💨 Tailwind",
-                "name": "colors/gray dark mode/700"
-              }
+              "isAlias": false,
+              "value": "#FFFFFF4D"
             },
             {
               "name": "theme/ring",
@@ -11782,8 +11692,8 @@
               "type": "color",
               "isAlias": true,
               "value": {
-                "collection": "☀️  Mode",
-                "name": "theme/card"
+                "collection": "💨 Tailwind",
+                "name": "colors/gray/50"
               }
             },
             {
@@ -11854,8 +11764,8 @@
               "type": "color",
               "isAlias": true,
               "value": {
-                "collection": "☀️  Mode",
-                "name": "theme/accent_alt"
+                "collection": "💨 Tailwind",
+                "name": "colors/gray/200"
               }
             },
             {
@@ -12992,42 +12902,6 @@
               "value": {
                 "collection": "💨 Tailwind",
                 "name": "colors/gray/1000"
-              }
-            },
-            {
-              "name": "custom/floater-bg",
-              "type": "color",
-              "isAlias": true,
-              "value": {
-                "collection": "💨 Tailwind",
-                "name": "colors/gray dark mode/950"
-              }
-            },
-            {
-              "name": "custom/floater-bg-dark",
-              "type": "color",
-              "isAlias": true,
-              "value": {
-                "collection": "💨 Tailwind",
-                "name": "colors/gray dark mode/750"
-              }
-            },
-            {
-              "name": "custom/floater-surface",
-              "type": "color",
-              "isAlias": true,
-              "value": {
-                "collection": "💨 Tailwind",
-                "name": "colors/gray dark mode/900"
-              }
-            },
-            {
-              "name": "custom/floater-surface-dark",
-              "type": "color",
-              "isAlias": true,
-              "value": {
-                "collection": "💨 Tailwind",
-                "name": "colors/gray dark mode/950"
               }
             }
           ]
@@ -16791,29 +16665,7 @@
               }
             },
             {
-              "name": "Landing Page Grid/1366 - 1439 (xl)(24px)",
-              "type": "grid",
-              "isAlias": false,
-              "value": {
-                "layoutGrids": [
-                  {
-                    "pattern": "COLUMNS",
-                    "color": {
-                      "r": 255,
-                      "g": 0,
-                      "b": 0,
-                      "a": 0.1
-                    },
-                    "alignment": "STRETCH",
-                    "gutterSize": 24,
-                    "offset": 48,
-                    "count": 12
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Landing Page Grid/1366 - 1439 (xl)(32px)",
+              "name": "Landing Page Grid/1366 - 1439 (xl)",
               "type": "grid",
               "isAlias": false,
               "value": {
