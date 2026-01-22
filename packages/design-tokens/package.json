@@ -1,6 +1,6 @@
 {
   "name": "@c4/design-tokens",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Design tokens for C4 design system (beta release)",
   "type": "module",
   "main": "dist/index.js",
@@ -93,10 +93,6 @@
     "access": "restricted"
   },
   "dependencies": {
-    "@types/react": "^19.2.2",
-    "@types/react-dom": "^19.2.2",
-    "color-core": "^1.4.0",
-    "react": "^19.2.1",
-    "react-dom": "^19.2.1"
+    "color-core": "^1.4.0"
   }
 }
