@@ -1,7 +1,7 @@
 import React from 'react';
 import {render, screen} from '@testing-library/react';
 import {describe, it, expect} from 'vitest';
-import {LabelPro} from './label-pro';
+import {LabelPro} from '../label/label-pro';
 
 describe('LabelPro', () => {
     /* -------------------------------------------------------
