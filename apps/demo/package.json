@@ -15,7 +15,7 @@
     "lint": "next lint"
   },
   "dependencies": {
-    "@c4/design-tokens": "^1.2.0",
+    "@c4/design-tokens": "^1.2.1",
     "@c4/internal": "^1.0.0",
     "@c4/reactui": "^1.2.0",
     "@c4/shad-icons": "^2.0.0",
