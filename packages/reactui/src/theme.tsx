@@ -3,7 +3,7 @@
 // Delegate to the ThemeProvider in lib to support switcherVariant
 export {
   ThemeProvider,
-  useTheme,
+  // useTheme,
   ThemeSelect,
   ThemeToggleButton,
   ThemeSwitcher
