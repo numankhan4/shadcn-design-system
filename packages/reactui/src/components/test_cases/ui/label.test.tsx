@@ -326,7 +326,7 @@ describe('Label Component', () => {
         </Label>
       );
       const label = screen.getByTestId('label');
-      expect(label).toHaveStyle({ color: 'red', fontSize: '16px' });
+      expect(label).toHaveStyle({ color: 'rgb(255, 0, 0)', fontSize: '16px' });
     });
 
     it('applies gap between items', () => {
