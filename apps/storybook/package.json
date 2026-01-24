@@ -7,6 +7,7 @@
   "scripts": {
     "storybook": "pnpm run sync-tokens && pnpm run generate:component-stats && storybook dev -p 6006",
     "storybook:build": "pnpm run sync-tokens && pnpm run generate:component-stats && storybook build",
+    "postbuild": "node scripts/copy-404.cjs",
     "dev": "pnpm storybook",
     "build": "pnpm storybook:build",
     "build:analyze": "cross-env ANALYZE=true pnpm run build",
