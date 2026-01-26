@@ -7,7 +7,9 @@ export default defineConfig({
   test: {
     name: 'reactui',
     globals: true,
-    environment: 'happy-dom',
+    // Use jsdom for better Portal/Radix UI support
+    // Use happy-dom for faster non-Portal components
+    environment: 'jsdom',
     setupFiles: ['./vitest.setup.ts'],
     css: true,
     coverage: {
