@@ -1,7 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import * as React from 'react';
 import { Badge } from '@c4/reactui/components/ui/badge';
 import { Button } from '@c4/reactui/components/ui/Button';
-import { BadgeCheckIcon, CircleAlertIcon, InfoIcon, ArrowRightIcon } from "@c4/shad-icons"
+import { BadgeCheckIcon, CircleAlertIcon, InfoIcon, ArrowRightIcon, HeartIcon, XIcon } from "@c4/shad-icons"
 
 const meta: Meta<typeof Badge> = {
     title: 'Components/Basic/Badge',
@@ -836,7 +837,7 @@ export const BadgeGroupSizes: Story = {
                     </div>
 
                     <p className="text-xs text-muted-foreground text-center">
-                        Badge: 12px text • Container: 28px height • Icon: 16├ù16px (external) & 20├ù20px (internal)
+                        Badge: 12px text • Container: 28px height • Icon: 16×16px (external) & 20×20px (internal)
                     </p>
                 </div>
 
@@ -868,7 +869,7 @@ export const BadgeGroupSizes: Story = {
                     </div>
 
                     <p className="text-xs text-muted-foreground text-center">
-                        Badge: 12px text • Container: 30px height • Icon: 16├ù16px (external) & 20├ù20px (internal)
+                        Badge: 12px text • Container: 30px height • Icon: 16×16px (external) & 20×20px (internal)
                     </p>
                 </div>
             </div>
@@ -883,13 +884,13 @@ export const BadgeGroupSizes: Story = {
 **Small (sm) - 28px height:**
 - Badge text: 12px
 - Container: 28px height (py-1)
-- Icon: 16├ù16px (external) & 20├ù20px (internal)
+- Icon: 16×16px (external) & 20×20px (internal)
 - Spacing: gap-2, px-2
 
 **Medium (md) - 30px height:**
 - Badge text: 12px
 - Container: 30px height (py-2)
-- Icon: 16├ù16px (external) & 20├ù20px (internal)
+- Icon: 16×16px (external) & 20×20px (internal)
 - Spacing: gap-2, px-2
 
 Each size includes variants with external arrow and arrow inside the badge.`
@@ -948,6 +949,198 @@ export default function BadgeGroupSizes() {
     );
 }`
             }
+        }
+    }
+};
+
+// Closable badges
+export const ClosableBadges: Story = {
+    render: () => {
+        const [badge1Visible, setBadge1Visible] = React.useState(true);
+        const [badge2Visible, setBadge2Visible] = React.useState(true);
+        const [badge3Visible, setBadge3Visible] = React.useState(true);
+        const [badge4Visible, setBadge4Visible] = React.useState(true);
+        const [badge5Visible, setBadge5Visible] = React.useState(true);
+
+        return (
+            <div className="flex justify-center">
+                <div className="flex flex-wrap gap-2">
+                    {badge1Visible && (
+                        <Badge className='rounded-full gap-0.5 px-1.5'>
+                            <HeartIcon className="w-3 h-3" />
+                            Default
+                            <HeartIcon className="w-3 h-3" />
+                            <button
+                                className='focus-visible:border-ring focus-visible:ring-ring/50 text-primary-foreground hover:text-primary-foreground/60 -my-px -ms-px -me-1.5 inline-flex size-4 shrink-0 cursor-pointer items-center justify-center rounded-[inherit] p-0 transition-[color,box-shadow] outline-none focus-visible:ring-[3px]'
+                                aria-label='Close'
+                                onClick={() => setBadge1Visible(false)}
+                            >
+                                <XIcon className='size-3' aria-hidden='true' />
+                            </button>
+                        </Badge>
+                    )}
+                    
+                    {badge2Visible && (
+                        <Badge variant="outline" className="text-destructive-alt bg-opacity-destructive-10 rounded-full gap-0.5 px-1.5">
+                            <HeartIcon className="w-3 h-3" />
+                            Soft
+                            <HeartIcon className="w-3 h-3" />
+                            <button
+                                className='focus-visible:border-ring focus-visible:ring-ring/50 text-destructive-alt hover:text-destructive-alt/60 -my-px -ms-px -me-1.5 inline-flex size-4 shrink-0 cursor-pointer items-center justify-center rounded-[inherit] p-0 transition-[color,box-shadow] outline-none focus-visible:ring-[3px]'
+                                aria-label='Close'
+                                onClick={() => setBadge2Visible(false)}
+                            >
+                                <XIcon className='size-3' aria-hidden='true' />
+                            </button>
+                        </Badge>
+                    )}
+                    
+                    {badge3Visible && (
+                        <Badge variant="outline" className="rounded-full gap-0.5 px-1.5 text-opacity-neutral-99">
+                            <HeartIcon className="w-3 h-3" />
+                            Outline
+                            <HeartIcon className="w-3 h-3" />
+                            <button
+                                className='focus-visible:border-ring focus-visible:ring-ring/50 text-opacity-neutral-99 hover:text-opacity-neutral-99/60 -my-px -ms-px -me-1.5 inline-flex size-4 shrink-0 cursor-pointer items-center justify-center rounded-[inherit] p-0 transition-[color,box-shadow] outline-none focus-visible:ring-[3px]'
+                                aria-label='Close'
+                                onClick={() => setBadge3Visible(false)}
+                            >
+                                <XIcon className='size-3' aria-hidden='true' />
+                            </button>
+                        </Badge>
+                    )}
+                    
+                    {badge4Visible && (
+                        <Badge variant="outline" className="border-transparent bg-accent text-opacity-neutral-99 rounded-full gap-0.5 px-1.5">
+                            <HeartIcon className="w-3 h-3" />
+                            Primary Soft
+                            <HeartIcon className="w-3 h-3" />
+                            <button
+                                className='focus-visible:border-ring focus-visible:ring-ring/50 text-opacity-neutral-99 hover:text-opacity-neutral-99/60 -my-px -ms-px -me-1.5 inline-flex size-4 shrink-0 cursor-pointer items-center justify-center rounded-[inherit] p-0 transition-[color,box-shadow] outline-none focus-visible:ring-[3px]'
+                                aria-label='Close'
+                                onClick={() => setBadge4Visible(false)}
+                            >
+                                <XIcon className='size-3' aria-hidden='true' />
+                            </button>
+                        </Badge>
+                    )}
+                    
+                    {badge5Visible && (
+                        <Badge variant="outline" className="border-transparent bg-opacity-info-10 text-opacity-info-99 rounded-full gap-0.5 px-1.5">
+                            <HeartIcon className="w-3 h-3" />
+                            Info Soft
+                            <HeartIcon className="w-3 h-3" />
+                            <button
+                                className='focus-visible:border-ring focus-visible:ring-ring/50 text-opacity-info-99 hover:text-opacity-info-99/60 -my-px -ms-px -me-1.5 inline-flex size-4 shrink-0 cursor-pointer items-center justify-center rounded-[inherit] p-0 transition-[color,box-shadow] outline-none focus-visible:ring-[3px]'
+                                aria-label='Close'
+                                onClick={() => setBadge5Visible(false)}
+                            >
+                                <XIcon className='size-3' aria-hidden='true' />
+                            </button>
+                        </Badge>
+                    )}
+                </div>
+            </div>
+        );
+    },
+    tags: ['edge-cases'],
+    parameters: {
+        docs: {
+            description: {
+                story: 'Closable badges with icons and a close button. Click the X button to remove a badge.'
+            },
+            source: {
+                code: `import * as React from 'react';
+import { Badge } from "../../../components/ui/badge";
+import { HeartIcon, XIcon } from "@c4/shad-icons";
+
+export default function ClosableBadges() {
+    const [badge1Visible, setBadge1Visible] = React.useState(true);
+    const [badge2Visible, setBadge2Visible] = React.useState(true);
+    const [badge3Visible, setBadge3Visible] = React.useState(true);
+    const [badge4Visible, setBadge4Visible] = React.useState(true);
+    const [badge5Visible, setBadge5Visible] = React.useState(true);
+
+    return (
+        <div className="flex flex-wrap gap-2">
+            {badge1Visible && (
+                <Badge className='rounded-full gap-0.5 px-1.5'>
+                    <HeartIcon className="w-3 h-3" strokeWidth={2} />
+                    Default
+                    <HeartIcon className="w-3 h-3" strokeWidth={2} />
+                    <button
+                        className='focus-visible:border-ring focus-visible:ring-ring/50 text-primary-foreground/60 hover:text-primary-foreground -my-px -ms-px -me-1.5 inline-flex size-4 shrink-0 cursor-pointer items-center justify-center rounded-[inherit] p-0 transition-[color,box-shadow] outline-none focus-visible:ring-[3px]'
+                        aria-label='Close'
+                        onClick={() => setBadge1Visible(false)}
+                    >
+                        <XIcon className='size-3' aria-hidden='true' />
+                    </button>
+                </Badge>
+            )}
+            
+            {badge2Visible && (
+                <Badge variant="outline" className="border-red-200 text-destructive-alt bg-opacity-destructive-10 rounded-full gap-0.5 px-1.5">
+                    <HeartIcon className="w-3 h-3" strokeWidth={2} />
+                    Soft
+                    <HeartIcon className="w-3 h-3" strokeWidth={2} />
+                    <button
+                        className='focus-visible:border-ring focus-visible:ring-ring/50 text-destructive-alt/60 hover:text-destructive-alt -my-px -ms-px -me-1.5 inline-flex size-4 shrink-0 cursor-pointer items-center justify-center rounded-[inherit] p-0 transition-[color,box-shadow] outline-none focus-visible:ring-[3px]'
+                        aria-label='Close'
+                        onClick={() => setBadge2Visible(false)}
+                    >
+                        <XIcon className='size-3' aria-hidden='true' />
+                    </button>
+                </Badge>
+            )}
+            
+            {badge3Visible && (
+                <Badge variant="outline" className="rounded-full gap-0.5 px-1.5 text-opacity-neutral-99">
+                    <HeartIcon className="w-3 h-3" strokeWidth={2} />
+                    Outline
+                    <HeartIcon className="w-3 h-3" strokeWidth={2} />
+                    <button
+                        className='focus-visible:border-ring focus-visible:ring-ring/50 text-opacity-neutral-99/60 hover:text-opacity-neutral-99 -my-px -ms-px -me-1.5 inline-flex size-4 shrink-0 cursor-pointer items-center justify-center rounded-[inherit] p-0 transition-[color,box-shadow] outline-none focus-visible:ring-[3px]'
+                        aria-label='Close'
+                        onClick={() => setBadge3Visible(false)}
+                    >
+                        <XIcon className='size-3' aria-hidden='true' />
+                    </button>
+                </Badge>
+            )}
+
+            {badge4Visible && (
+                <Badge variant="outline" className="border-transparent bg-accent text-opacity-neutral-99 rounded-full gap-0.5 px-1.5">
+                    <HeartIcon className="w-3 h-3" strokeWidth={2} />
+                    Primary Soft
+                    <HeartIcon className="w-3 h-3" strokeWidth={2} />
+                    <button
+                        className='focus-visible:border-ring focus-visible:ring-ring/50 text-opacity-neutral-99/60 hover:text-opacity-neutral-99 -my-px -ms-px -me-1.5 inline-flex size-4 shrink-0 cursor-pointer items-center justify-center rounded-[inherit] p-0 transition-[color,box-shadow] outline-none focus-visible:ring-[3px]'
+                        aria-label='Close'
+                        onClick={() => setBadge4Visible(false)}
+                    >
+                        <XIcon className='size-3' aria-hidden='true' />
+                    </button>
+                </Badge>
+            )}
+
+            {badge5Visible && (
+                <Badge variant="outline" className="border-transparent bg-opacity-info-10 text-opacity-info-99 rounded-full gap-0.5 px-1.5">
+                    <HeartIcon className="w-3 h-3" strokeWidth={2} />
+                    Info Soft
+                    <HeartIcon className="w-3 h-3" strokeWidth={2} />
+                    <button
+                        className='focus-visible:border-ring focus-visible:ring-ring/50 text-opacity-info-99/60 hover:text-opacity-info-99 -my-px -ms-px -me-1.5 inline-flex size-4 shrink-0 cursor-pointer items-center justify-center rounded-[inherit] p-0 transition-[color,box-shadow] outline-none focus-visible:ring-[3px]'
+                        aria-label='Close'
+                        onClick={() => setBadge5Visible(false)}
+                    >
+                        <XIcon className='size-3' aria-hidden='true' />
+                    </button>
+                </Badge>
+            )}
+        </div>
+    );
+}`,
+            },
         }
     }
 };

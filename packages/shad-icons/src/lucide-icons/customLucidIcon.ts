@@ -1,5 +1,5 @@
 // Auto-generated export file for custom Lucide icons
-// Total icons: 1512
+// Total icons: 1513
 export * from "lucide-react";
 export { AArrowDownIcon } from "../customLucidIcons/AArrowDownIcon";
 export { AArrowUpIcon } from "../customLucidIcons/AArrowUpIcon";
@@ -306,6 +306,7 @@ export { ChevronDownIcon } from "../customLucidIcons/ChevronDownIcon";
 export { ChevronFirstIcon } from "../customLucidIcons/ChevronFirstIcon";
 export { ChevronLastIcon } from "../customLucidIcons/ChevronLastIcon";
 export { ChevronLeftIcon } from "../customLucidIcons/ChevronLeftIcon";
+export { ChevronLeftSmIcon } from "../customLucidIcons/ChevronLeftSmIcon";
 export { ChevronRightIcon } from "../customLucidIcons/ChevronRightIcon";
 export { ChevronUpIcon } from "../customLucidIcons/ChevronUpIcon";
 export { ChevronsDownIcon } from "../customLucidIcons/ChevronsDownIcon";
