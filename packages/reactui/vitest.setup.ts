@@ -2,7 +2,7 @@ import '@testing-library/jest-dom/vitest';
 import { cleanup } from '@testing-library/react';
 import { afterEach, beforeAll, afterAll } from 'vitest';
 
-// Polyfill missing DOM APIs for jsdom
+// Polyfill missing DOM APIs for jsdom (when tests override environment to jsdom)
 beforeAll(() => {
   // Add hasPointerCapture method
   if (!Element.prototype.hasPointerCapture) {
