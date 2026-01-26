@@ -1,12 +1,10 @@
 # ============================
 # 4️⃣ Storybook Builder & Server
 # ============================
-FROM node:20-alpine AS storybook
+FROM node:20-alpine AS builder
 
 RUN npm install -g pnpm
 WORKDIR /app
-
-
 
 # Optimize Node.js heap size (reduced from 6GB to 4GB for better container performance)
 ENV NODE_OPTIONS="--max-old-space-size=4096"
@@ -33,9 +31,18 @@ RUN pnpm --filter ./apps/storybook run sync-tokens && \
 # Build static Storybook
 RUN pnpm run build
 
-# Install http-server for static file hosting
-RUN pnpm add -g http-server
+# ============================
+# Production Stage with Apache
+# ============================
+FROM httpd:2.4-alpine
+
+# Copy built Storybook files
+COPY --from=builder /app/apps/storybook/storybook-static /usr/local/apache2/htdocs/
+
+# Update Apache to listen on port 6006 and set custom 404
+RUN sed -i 's/Listen 80/Listen 6006/' /usr/local/apache2/conf/httpd.conf && \
+    echo 'ErrorDocument 404 /404.html' >> /usr/local/apache2/conf/httpd.conf
+
 EXPOSE 6006
 
-# Serve the static Storybook build
-CMD ["http-server", "storybook-static", "-p", "6006"]
+CMD ["httpd-foreground"]

@@ -7,6 +7,7 @@
   "scripts": {
     "storybook": "pnpm run sync-tokens && pnpm run generate:component-stats && storybook dev -p 6006",
     "storybook:build": "pnpm run sync-tokens && pnpm run generate:component-stats && storybook build",
+    "postbuild": "node scripts/copy-404.cjs",
     "dev": "pnpm storybook",
     "build": "pnpm storybook:build",
     "build:analyze": "cross-env ANALYZE=true pnpm run build",
@@ -26,13 +27,13 @@
     "perf:docker": "node scripts/docker-performance.cjs"
   },
   "dependencies": {
-    "@c4/design-tokens": "^1.2.0",
+    "@c4/design-tokens": "^1.2.2",
     "@c4/internal": "^1.0.0",
     "@c4/reactui": "^1.3.0",
     "@c4/shad-icons": "^2.0.0",
-    "next": "16.1.1",
-    "react": "^19.2.3",
-    "react-dom": "^19.2.3",
+    "next": "^15.5.9",
+    "react": "^19.2.1",
+    "react-dom": "^19.2.1",
     "@dnd-kit/modifiers": "^9.0.0"
   },
   "devDependencies": {
