@@ -4,6 +4,7 @@
 import http from 'http';
 import fs from 'fs';
 import path from 'path';
+import { generate404Page, generate500Page } from './error-pages.js';
 
 const PORT = 3002;
 
@@ -28,10 +29,10 @@ const server = http.createServer((req, res) => {
         if (error) {
             if (error.code === 'ENOENT') {
                 res.writeHead(404, { 'Content-Type': 'text/html' });
-                res.end('<h1>404 - File Not Found</h1>', 'utf-8');
+                res.end(generate404Page(req.url), 'utf-8');
             } else {
-                res.writeHead(500);
-                res.end('Server Error: ' + error.code);
+                res.writeHead(500, { 'Content-Type': 'text/html' });
+                res.end(generate500Page(error.code), 'utf-8');
             }
         } else {
             res.writeHead(200, { 
