@@ -6,17 +6,9 @@ const { generate404Page, generate500Page } = require('./error-pages.js');
 const PORT = 5502;
 const REPORTS_DIR = path.join(__dirname, 'csp-reports');
 
-// CSP Reporting endpoints by environment
-const CSP_ENDPOINTS = {
-    dev: 'https://c4-icons-dev.mycardplace.com/csp-report',
-    qa: 'https://c4-icons-qa.mycardplace.com/csp-report',
-    stg: 'https://c4-icons-stg.mycardplace.com/csp-report',
-    local: `http://localhost:${PORT}/csp-report`
-};
 
 // Use environment variable or default to local
 const ENV = process.env.NODE_ENV || 'local';
-const CSP_REPORT_URL = CSP_ENDPOINTS[ENV] || CSP_ENDPOINTS.local;
 
 // Ensure CSP reports directory exists
 if (!fs.existsSync(REPORTS_DIR)) {
@@ -88,6 +80,5 @@ server.listen(PORT, () => {
     console.log(`\n🎨 C4 Icons Explorer running at:`);
     console.log(`   http://localhost:${PORT}`);
     console.log(`\n   Environment: ${ENV}`);
-    console.log(`   CSP Reports: ${CSP_REPORT_URL}`);
     console.log(`\n   Press Ctrl+C to stop\n`);
 });
