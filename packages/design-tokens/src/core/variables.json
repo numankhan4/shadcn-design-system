@@ -75,7 +75,7 @@
               "name": "opacity/neutral/99",
               "type": "color",
               "isAlias": false,
-              "value": "#1434CBFC"
+              "value": "#102BA5FC"
             },
             {
               "name": "opacity/primary/10",
@@ -2181,8 +2181,8 @@
               "type": "color",
               "isAlias": true,
               "value": {
-                "collection": "☀️  Mode",
-                "name": "theme/background"
+                "collection": "🚀 Theme",
+                "name": "custom/background-input-30"
               }
             },
             {
@@ -2387,6 +2387,24 @@
               "value": {
                 "collection": "🚀 Theme",
                 "name": "custom/logo-color-black"
+              }
+            },
+            {
+              "name": "custom/floater-bg",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "🚀 Theme",
+                "name": "custom/floater-bg"
+              }
+            },
+            {
+              "name": "custom/floater-surface",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "🚀 Theme",
+                "name": "custom/floater-surface"
               }
             },
             {
@@ -4319,8 +4337,11 @@
             {
               "name": "custom/background-input-30",
               "type": "color",
-              "isAlias": false,
-              "value": "#FFFFFF0D"
+              "isAlias": true,
+              "value": {
+                "collection": "🚀 Theme",
+                "name": "custom/background-input-30-dark"
+              }
             },
             {
               "name": "custom/input-white",
@@ -4521,6 +4542,24 @@
               "value": {
                 "collection": "💨 Tailwind",
                 "name": "colors/base/white"
+              }
+            },
+            {
+              "name": "custom/floater-bg",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "🚀 Theme",
+                "name": "custom/floater-bg-dark"
+              }
+            },
+            {
+              "name": "custom/floater-surface",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "🚀 Theme",
+                "name": "custom/floater-surface-dark"
               }
             },
             {
@@ -8450,6 +8489,12 @@
               "value": "#1434CBE6"
             },
             {
+              "name": "opacity/neutral/99",
+              "type": "color",
+              "isAlias": false,
+              "value": "#102BA5FC"
+            },
+            {
               "name": "opacity/secondary/10",
               "type": "color",
               "isAlias": false,
@@ -9289,8 +9334,11 @@
             {
               "name": "theme/input-dark",
               "type": "color",
-              "isAlias": false,
-              "value": "#FFFFFF40"
+              "isAlias": true,
+              "value": {
+                "collection": "💨 Tailwind",
+                "name": "colors/gray dark mode/750"
+              }
             },
             {
               "name": "theme/ring",
@@ -9406,7 +9454,7 @@
               "isAlias": true,
               "value": {
                 "collection": "💨 Tailwind",
-                "name": "colors/gray/50"
+                "name": "colors/base/white"
               }
             },
             {
@@ -9414,8 +9462,8 @@
               "type": "color",
               "isAlias": true,
               "value": {
-                "collection": "☀️  Mode",
-                "name": "theme/card"
+                "collection": "💨 Tailwind",
+                "name": "colors/gray dark mode/900"
               }
             },
             {
@@ -9478,7 +9526,7 @@
               "isAlias": true,
               "value": {
                 "collection": "💨 Tailwind",
-                "name": "colors/gray/200"
+                "name": "colors/neutral/50"
               }
             },
             {
@@ -9615,8 +9663,15 @@
               "type": "color",
               "isAlias": true,
               "value": {
-                "name": "theme/background"
+                "collection": "💨 Tailwind",
+                "name": "colors/base/white"
               }
+            },
+            {
+              "name": "custom/background-input-30-dark",
+              "type": "color",
+              "isAlias": false,
+              "value": "#FFFFFF0D"
             },
             {
               "name": "custom/input-white",
@@ -10622,6 +10677,42 @@
                 "collection": "💨 Tailwind",
                 "name": "colors/gray/950"
               }
+            },
+            {
+              "name": "custom/floater-bg",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "💨 Tailwind",
+                "name": "colors/gray dark mode/950"
+              }
+            },
+            {
+              "name": "custom/floater-bg-dark",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "💨 Tailwind",
+                "name": "colors/gray dark mode/700"
+              }
+            },
+            {
+              "name": "custom/floater-surface",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "💨 Tailwind",
+                "name": "colors/gray dark mode/800"
+              }
+            },
+            {
+              "name": "custom/floater-surface-dark",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "💨 Tailwind",
+                "name": "colors/gray dark mode/900"
+              }
             }
           ]
         },
@@ -10735,6 +10826,12 @@
               "type": "color",
               "isAlias": false,
               "value": "#1434CBE6"
+            },
+            {
+              "name": "opacity/neutral/99",
+              "type": "color",
+              "isAlias": false,
+              "value": "#102BA5FC"
             },
             {
               "name": "opacity/secondary/10",
@@ -11576,8 +11673,11 @@
             {
               "name": "theme/input-dark",
               "type": "color",
-              "isAlias": false,
-              "value": "#FFFFFF4D"
+              "isAlias": true,
+              "value": {
+                "collection": "💨 Tailwind",
+                "name": "colors/gray dark mode/700"
+              }
             },
             {
               "name": "theme/ring",
@@ -11693,7 +11793,7 @@
               "isAlias": true,
               "value": {
                 "collection": "💨 Tailwind",
-                "name": "colors/gray/50"
+                "name": "colors/base/white"
               }
             },
             {
@@ -11701,8 +11801,8 @@
               "type": "color",
               "isAlias": true,
               "value": {
-                "collection": "☀️  Mode",
-                "name": "theme/card"
+                "collection": "💨 Tailwind",
+                "name": "colors/gray dark mode/900"
               }
             },
             {
@@ -11765,7 +11865,7 @@
               "isAlias": true,
               "value": {
                 "collection": "💨 Tailwind",
-                "name": "colors/gray/200"
+                "name": "colors/neutral/100"
               }
             },
             {
@@ -11902,8 +12002,15 @@
               "type": "color",
               "isAlias": true,
               "value": {
-                "name": "theme/background"
+                "collection": "💨 Tailwind",
+                "name": "colors/base/white"
               }
+            },
+            {
+              "name": "custom/background-input-30-dark",
+              "type": "color",
+              "isAlias": false,
+              "value": "#FFFFFF0D"
             },
             {
               "name": "custom/input-white",
@@ -12902,6 +13009,42 @@
               "value": {
                 "collection": "💨 Tailwind",
                 "name": "colors/gray/1000"
+              }
+            },
+            {
+              "name": "custom/floater-bg",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "💨 Tailwind",
+                "name": "colors/gray dark mode/950"
+              }
+            },
+            {
+              "name": "custom/floater-bg-dark",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "💨 Tailwind",
+                "name": "colors/gray dark mode/750"
+              }
+            },
+            {
+              "name": "custom/floater-surface",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "💨 Tailwind",
+                "name": "colors/gray dark mode/900"
+              }
+            },
+            {
+              "name": "custom/floater-surface-dark",
+              "type": "color",
+              "isAlias": true,
+              "value": {
+                "collection": "💨 Tailwind",
+                "name": "colors/gray dark mode/950"
               }
             }
           ]
@@ -16665,7 +16808,29 @@
               }
             },
             {
-              "name": "Landing Page Grid/1366 - 1439 (xl)",
+              "name": "Landing Page Grid/1366 - 1439 (xl)(24px)",
+              "type": "grid",
+              "isAlias": false,
+              "value": {
+                "layoutGrids": [
+                  {
+                    "pattern": "COLUMNS",
+                    "color": {
+                      "r": 255,
+                      "g": 0,
+                      "b": 0,
+                      "a": 0.1
+                    },
+                    "alignment": "STRETCH",
+                    "gutterSize": 24,
+                    "offset": 48,
+                    "count": 12
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Landing Page Grid/1366 - 1439 (xl)(32px)",
               "type": "grid",
               "isAlias": false,
               "value": {
