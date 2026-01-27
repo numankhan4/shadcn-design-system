@@ -31,32 +31,6 @@ const mimeTypes = {
 };
 
 const server = http.createServer((req, res) => {
-    // Handle CSP violation reports
-    if (req.url === '/csp-report' && req.method === 'POST') {
-        let body = '';
-        req.on('data', chunk => {
-            body += chunk.toString();
-        });
-        req.on('end', () => {
-            try {
-                const report = JSON.parse(body);
-                const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
-                const filename = `csp-violation-${timestamp}.json`;
-                const filepath = path.join(REPORTS_DIR, filename);
-                
-                fs.writeFileSync(filepath, JSON.stringify(report, null, 2));
-                console.log(`\n⚠️  CSP Violation reported and saved to: ${filename}`);
-                
-                res.writeHead(204);
-                res.end();
-            } catch (error) {
-                console.error('Error processing CSP report:', error);
-                res.writeHead(400);
-                res.end();
-            }
-        });
-        return;
-    }
 
     let filePath = '.' + req.url;
     
@@ -97,19 +71,13 @@ const server = http.createServer((req, res) => {
                     "style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net",
                     "img-src 'self' data: blob: https://cdn.jsdelivr.net",
                     "font-src 'self' data: https://cdn.jsdelivr.net",
-                    "connect-src 'self' https://cdn.jsdelivr.net " + CSP_REPORT_URL,
+                    "connect-src 'self' https://cdn.jsdelivr.net ",
                     "object-src 'none'",
                     "base-uri 'none'",
                     "frame-ancestors 'self'",
                     "form-action 'self'",
                     "report-to csp-endpoint"
-                ].join('; ') + ';',
-                'Reporting-Endpoints': 'csp-endpoint="' + CSP_REPORT_URL + '"',
-                'Report-To': JSON.stringify({
-                    group: 'csp-endpoint',
-                    max_age: 86400,
-                    endpoints: [{ url: CSP_REPORT_URL }]
-                })
+                ].join('; ') + ';'
             });
             res.end(responseContent, 'utf-8');
         }
