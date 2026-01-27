@@ -43,7 +43,7 @@ COPY --from=builder /app/apps/storybook/storybook-static /usr/local/apache2/htdo
 RUN sed -i 's/Listen 80/Listen 6006/' /usr/local/apache2/conf/httpd.conf && \
     echo 'ErrorDocument 404 /404.html' >> /usr/local/apache2/conf/httpd.conf && \
     sed -i 's/#LoadModule headers_module/LoadModule headers_module/' /usr/local/apache2/conf/httpd.conf && \
-    echo 'Header set Content-Security-Policy "default-src '\''self'\''; script-src '\''self'\'' '\''unsafe-eval'\'' https://cdn.jsdelivr.net/npm/react@18.2.0/dist/react.min.js ; style-src '\''self'\'' '\''unsafe-inline'\'' https:; font-src '\''self'\'' data: https:; img-src '\''self'\'' data: blob: https:; connect-src '\''self'\'' ws: wss: https:; frame-src '\''self'\''; frame-ancestors '\''self'\''; object-src '\''none'\''; base-uri '\''self'\'';"' >> /usr/local/apache2/conf/httpd.conf
+    echo 'Header set Content-Security-Policy "default-src '\''self'\''; script-src '\''self'\'' '\''unsafe-inline'\'' '\''unsafe-eval'\'' https://cdn.jsdelivr.net/npm/react@18.2.0/dist/react.min.js https:; style-src '\''self'\'' '\''unsafe-inline'\'' https:; font-src '\''self'\'' data: https:; img-src '\''self'\'' data: blob: https:; connect-src '\''self'\'' ws: wss: https:; frame-src '\''self'\''; frame-ancestors '\''self'\''; object-src '\''none'\''; base-uri '\''self'\'';"' >> /usr/local/apache2/conf/httpd.conf
 
 EXPOSE 6006
 
