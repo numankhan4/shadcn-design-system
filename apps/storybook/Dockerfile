@@ -43,7 +43,7 @@ COPY --from=builder /app/apps/storybook/storybook-static /usr/local/apache2/htdo
 RUN sed -i 's/Listen 80/Listen 6006/' /usr/local/apache2/conf/httpd.conf && \
     echo 'ErrorDocument 404 /404.html' >> /usr/local/apache2/conf/httpd.conf && \
     sed -i 's/#LoadModule headers_module/LoadModule headers_module/' /usr/local/apache2/conf/httpd.conf && \
-    echo 'Header set Content-Security-Policy "default-src '\''self'\''; script-src '\''self'\'' '\''unsafe-inline'\''; style-src '\''self'\'' '\''unsafe-inline'\'' https://fonts.googleapis.com https://rsms.me; font-src '\''self'\'' https://fonts.gstatic.com https://rsms.me data:; img-src '\''self'\'' data: blob:; connect-src '\''self'\'' ws: wss: https://fonts.googleapis.com https://fonts.gstatic.com https://rsms.me;"' >> /usr/local/apache2/conf/httpd.conf
+    echo 'Header set Content-Security-Policy "default-src '\''self'\''; script-src '\''self'\'' '\''unsafe-inline'\'' '\''unsafe-eval'\''; object-src '\''none'\''; base-uri '\''self'\''; style-src '\''self'\'' '\''unsafe-inline'\'' https:; font-src '\''self'\'' https: data: https://fonts.gstatic.com; img-src '\''self'\'' data: blob: http: https: https://cdn.jsdelivr.net https://images.unsplash.com data:; connect-src '\''self'\'' ws: wss: http: https: https://cdn.jsdelivr.net https://images.unsplash.com; frame-src '\''self'\''; frame-ancestors '\''self'\''; form-action '\''self'\'';"' >> /usr/local/apache2/conf/httpd.conf
 
 EXPOSE 6006
 
