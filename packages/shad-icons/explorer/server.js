@@ -1,6 +1,7 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
+const { generate404Page, generate500Page } = require('./error-pages.js');
 
 const PORT = 5502;
 
@@ -25,15 +26,16 @@ const server = http.createServer((req, res) => {
         if (error) {
             if (error.code === 'ENOENT') {
                 res.writeHead(404, { 'Content-Type': 'text/html' });
-                res.end('<h1>404 - File Not Found</h1>', 'utf-8');
+                res.end(generate404Page(req.url), 'utf-8');
             } else {
-                res.writeHead(500);
-                res.end('Server Error: ' + error.code);
+                res.writeHead(500, { 'Content-Type': 'text/html' });
+                res.end(generate500Page(error.code), 'utf-8');
             }
         } else {
             res.writeHead(200, { 
                 'Content-Type': contentType,
-                'Access-Control-Allow-Origin': '*'
+                'Access-Control-Allow-Origin': '*',
+                'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self';"
             });
             res.end(content, 'utf-8');
         }
