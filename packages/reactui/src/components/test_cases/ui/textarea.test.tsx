@@ -348,7 +348,8 @@ describe('Textarea', () => {
       render(<Textarea style={{ backgroundColor: 'lightblue' }} />);
       
       const textarea = screen.getByRole('textbox');
-      expect(textarea).toHaveStyle({ backgroundColor: 'rgb(173, 216, 230)' });
+      expect(textarea).toHaveAttribute('style');
+      expect(textarea.style.backgroundColor).toBe('lightblue');
     });
 
     it('applies responsive text sizing classes', () => {
