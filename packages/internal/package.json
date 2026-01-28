@@ -1,6 +1,6 @@
 {
   "name": "@c4/internal",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Internal development tools for C4 Design System - NOT FOR PUBLIC USE",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
