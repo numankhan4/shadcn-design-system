@@ -35,9 +35,9 @@
     "generate:icons": "node ./scripts/generate-twotone-icons.js"
   },
   "peerDependencies": {
+    "lucide-react": ">=0.400.0",
     "react": ">=19.0.0",
-    "react-dom": ">=19.0.0",
-    "lucide-react": ">=0.400.0"
+    "react-dom": ">=19.0.0"
   },
   "devDependencies": {
     "@types/node": "^24.9.1",
@@ -47,6 +47,7 @@
     "typescript": "^5.9.3"
   },
   "dependencies": {
-    "cheerio": "^1.0.0"
+    "cheerio": "^1.0.0",
+    "crypto": "^1.0.1"
   }
 }
