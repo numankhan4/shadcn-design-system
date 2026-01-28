@@ -48,6 +48,7 @@
     "lint": "turbo run lint",
     "typecheck": "pnpm --filter @c4/reactui typecheck && pnpm --filter @c4/design-tokens typecheck && pnpm exec tsc --noEmit -p packages/icons/tsconfig.json && pnpm --filter @c4/shad-icons typecheck && pnpm --filter demo typecheck",
     "clean": "turbo run clean && rm -rf node_modules/.cache",
+    "clean:dist": "powershell -Command \"Get-ChildItem -Path packages, apps -Recurse -Directory -Filter dist | ForEach-Object { Remove-Item -Path $_.FullName -Recurse -Force -ErrorAction SilentlyContinue }\"",
     "reset": "pnpm clean && pnpm install",
     "check:ssr": "pnpm --filter @c4/reactui run check:ssr",
     "demo": "pnpm dev:demo",

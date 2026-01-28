@@ -5,6 +5,9 @@
   "fixed": [],
   "linked": [],
   "access": "restricted",
+  "registries": {
+    "@c4": "https://artifacts-local.i2cinc.com/repository/dd-npm-private/"
+  },
   "baseBranch": "main",
   "updateInternalDependencies": "patch",
   "ignore": [],
