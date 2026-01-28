@@ -1,5 +1,50 @@
 # @c4/component-variants
 
+## 2.0.1
+
+### Patch Changes
+
+- b9a47fa: Update React dependencies and standardize versions across monorepo
+
+  ### apps/demo
+
+  - Update React from 19.0.0 to 19.2.1 for improved performance and bug fixes
+  - Update Next.js from 15.4.7 to 15.5.9 with latest features and improvements
+  - Optimize dependency versions across the monorepo for better compatibility
+  - Security and performance fixes
+
+  ### apps/storybook
+
+  - Standardize React version to 19.2.1 across all packages
+  - Downgrade Next.js from 16.1.1 to 15.5.9 for better stability and compatibility with monorepo
+  - Align dependency versions for consistent behavior across development environments
+  - Security and performance fixes
+
+  ### packages/design-tokens
+
+  - Update React dependencies from 19.2.0 to 19.2.1 for latest bug fixes and improvements
+  - Maintain consistency with monorepo-wide dependency versions
+  - Security and performance fixes
+
+  ### packages/component-variants
+
+  - Update peer dependency requirements to React >=19.0.0 for better version flexibility
+  - Ensure compatibility with latest React 19.x releases
+  - Align with monorepo-wide dependency standardization
+
+  ### packages/internal
+
+  - Update peer dependency requirements from "^18.0.0 || ^19.0.0" to ">=19.0.0"
+  - Simplify React version requirements while maintaining compatibility
+  - Standardize dependency management across the monorepo
+
+  ### packages/shad-icons
+
+  - Update peer dependency requirements from ">=18" to ">=19.0.0" for React and React DOM
+  - Clarify minimum supported React version alignment with React 19
+  - Improve dependency version specification for better package management
+  - Security and performance fixes
+
 ## 2.0.0
 
 ### Major Changes
@@ -7,27 +52,33 @@
 - 5d7974b: Improve tree-shaking and bundle optimization across packages
 
   ### @c4/design-tokens
+
   - Added ESM support with `"type": "module"` for better bundler compatibility
   - Added `"sideEffects": false` to enable proper tree-shaking
   - Migrated build scripts from CommonJS to ESM
 
   ### @c4/shad-icons
+
   - Fixed missing package.json configuration
   - Improved icon bundling optimization
 
   ### @c4/component-variants (BREAKING)
+
   - Added `"sideEffects": false` for tree-shaking support
   - Added proper `exports` field
   - **BREAKING**: `lucide-react` moved from dependencies to peerDependencies - you must install it in your project
 
   ### @c4/shad-icons (BREAKING)
+
   - **BREAKING**: `lucide-react` moved from dependencies to peerDependencies - you must install it in your project
 
   ### @c4/reactui
+
   - Added `"module"` field for ESM bundlers
   - Added `types` conditions to exports for better TypeScript support
 
   ### @c4/cli
+
   - Added `"sideEffects": false` for tree-shaking support
 
   ## Migration Guide
@@ -84,10 +135,12 @@
   This release introduces a major architectural change to the C4 Design System, separating extended shadcn components into a new package and streamlining the core React UI package for better performance, modularity, and future-proofing.
 
   ## 🚨 Breaking Changes
+
   - **Monolithic extension removed:** Extended shadcn components are no longer bundled in `@c4/reactui`.
   - **All extended/variant components moved to `@c4/component-variants`.**
 
   ## 🚀 New Features & Improvements
+
   - **New `@c4/component-variants` package:**
     - Contains only extended components not available in shadcn by default (e.g., Password Input with strength meter, Toggle Button).
     - CLI-driven installation: Users can install only the components they need, keeping bundle size minimal.
@@ -97,6 +150,7 @@
     - No extended/variant components bundled by default.
 
   ## 🎯 Impact for End Users
+
   - **Install only what you need:** Use the CLI to add extended components from `@c4/component-variants` to your project, reducing bundle size and improving performance.
   - **Future-proof design system:** The new architecture ensures the design system remains lean, modular, and easy to maintain as it grows.
   - **Clear separation:**
@@ -104,6 +158,7 @@
     - `@c4/component-variants`: Only extended/variant components, installable on demand.
 
   ## 🛠️ Migration Guide
+
   - To use extended components:
     ```sh
     pnpm add @c4/component-variants
@@ -117,6 +172,7 @@
   This update makes the C4 Design System more modular, performant, and maintainable for all users.
 
 - f0caea3: ### Minor Changes
+
   - Added Phase 2 components to @c4/reactui with advanced variants and pro versions
     - **Core Components**: alert-dialog, aspect-ratio, carousel, chart, command, context-menu, drawer, empty, field, item, kbd, menubar, resizable, scroll-area, separator, sidebar, skeleton, slider, sortable, toggle, toggle-group, popover, textarea, sheet
 
@@ -125,6 +181,7 @@
   Variant-based components have been separated into a dedicated package (`components-variants`) and are now consumed at the application level via the CLI.
 
   ### Impact
+
   - Applications include only the variants they actually use.
   - Unused variants remain in the repository and do not affect the core bundle size, resulting in a leaner and more efficient build.
     - **Pro Components**: avatar-pro, calendar-pro, colorPicker-pro, combobox-pro, confetti-pro, copy-button-pro, label-pro, pagination-pro, password-pro, payment-card-pro, rating-pro, sidebar-pro, tour-pro
@@ -149,6 +206,7 @@
   ## Features
 
   ### Multi-Select with Visual Feedback
+
   - Badge-based display of selected items
   - Configurable max count display (remaining items shown as "+N more")
   - Individual badge removal with X button
@@ -156,12 +214,14 @@
   - "Select All" option with visual checkbox
 
   ### Avatar & Icon Support
+
   - Display avatar images with selected items
   - Icon component support
   - Custom avatar/icon per option
   - Automatic fallback handling
 
   ### Advanced Animations
+
   - Badge animations (bounce, pulse, wiggle, fade, slide)
   - Popover animations (scale, slide, fade, flip)
   - Option hover animations (highlight, scale, glow)
@@ -169,6 +229,7 @@
   - Toggle animation on/off with wand icon
 
   ### Search & Filter
+
   - Built-in search functionality
   - Real-time filtering across options
   - Custom empty state message
@@ -176,12 +237,14 @@
   - Screen reader announcements for search results
 
   ### Grouping
+
   - Organize options into categories
   - Visual group headers
   - Maintains groups during search
   - Group-based filtering
 
   ### Responsive Design
+
   - Mobile-optimized popover (95vw width, proper touch scrolling)
   - Tablet and desktop configurations
   - Per-device maxCount, hideIcons, compactMode settings
@@ -189,6 +252,7 @@
   - Collision detection and padding for mobile
 
   ### Customization
+
   - Style variants (default, secondary, destructive, inverted)
   - Custom badge colors and gradients per option
   - Icon color customization
@@ -197,6 +261,7 @@
   - Custom popover className
 
   ### Advanced Features
+
   - Imperative ref methods (reset, getSelectedValues, setSelectedValues, clear, focus)
   - Duplicate option detection and auto-deduplication
   - Reset on defaultValue change (React Hook Form compatible)
@@ -205,6 +270,7 @@
   - Modal popover option
 
   ### Accessibility
+
   - Full keyboard navigation (↑↓ arrows, Enter, Esc, Space)
   - Comprehensive ARIA attributes (role, aria-selected, aria-multiselectable, aria-label)
   - Live region announcements (polite and assertive)
@@ -298,6 +364,7 @@
   ```
 
   ## Component Structure
+
   - Source: `packages/component-variants/components/combobox/combobox-pro.tsx`
   - Synced: `packages/reactui/src/components/variants/combobox/combobox-pro.tsx`
   - Stories: `packages/reactui/src/stories/Components/Variants/combobox/ComboboxPro.stories.tsx`
@@ -306,6 +373,7 @@
   ## Key Props
 
   ### Core Props
+
   - `options`: Array of options or groups to display
   - `onValueChange`: Callback with selected values array
   - `defaultValue`: Initial selected values
@@ -313,16 +381,19 @@
   - `variant`: Style variant (default, secondary, destructive, inverted)
 
   ### Display Props
+
   - `maxCount`: Max badges to display (default: 3, remaining shown as "+N more")
   - `autoSize`: Auto-grow/shrink with content
   - `singleLine`: Badges in single line with horizontal scroll
   - `minWidth` / `maxWidth`: Size constraints
 
   ### Animation Props
+
   - `animation`: Duration in seconds for effects
   - `animationConfig`: Detailed animation settings (badge, popover, hover)
 
   ### Feature Toggles
+
   - `searchable`: Enable/disable search (default: true)
   - `hideSelectAll`: Hide "Select All" option
   - `modalPopover`: Modal behavior for popover
@@ -330,18 +401,21 @@
   - `closeOnSelect`: Auto-close after selection
 
   ### Responsive Props
+
   - `responsive`: Boolean or object with mobile/tablet/desktop configs
     - `maxCount`: Per-device badge limit
     - `hideIcons`: Hide icons on specific devices
     - `compactMode`: Compact styling
 
   ### Advanced Props
+
   - `deduplicateOptions`: Auto-remove duplicate values
   - `resetOnDefaultValueChange`: Reset on defaultValue change (for forms)
   - `emptyIndicator`: Custom empty state content
   - `popoverClassName`: Custom popover styles
 
   ## Use Cases
+
   - Multi-tag/category selection
   - Team member selection with avatars
   - Framework/language/tool selection
@@ -357,6 +431,7 @@
   Added an enhanced copy-to-clipboard button component with the following features:
 
   ### Features
+
   - **One-Click Copy**: Automatic clipboard API integration with visual feedback
   - **State Management**: Smooth transition from "Copy" to "Copied" with icon change (Copy → Check)
   - **Size Variants**: Support for xs, sm, md, lg sizes with proportional icon scaling
@@ -384,6 +459,7 @@
   ```
 
   ### Use Cases
+
   - Code snippet copy buttons
   - Inline text copying (email, API keys, URLs)
   - Documentation copy examples
@@ -391,6 +467,7 @@
   - Configuration data copying
 
   ### Documentation
+
   - Complete Storybook stories with multiple examples
   - MDX documentation with usage guide
   - Real-world implementation examples
@@ -403,6 +480,7 @@
   Added an interactive product tour component with the following features:
 
   ### Features
+
   - **Step-by-Step Guidance**: Sequential walkthrough of product features with automatic positioning
   - **Smart Positioning**: Intelligent placement around target elements with collision detection
   - **Overlay Management**: Configurable backdrop overlay with customizable opacity and blur
@@ -417,6 +495,7 @@
   - **TypeScript**: Complete type safety with detailed prop interfaces
 
   ### Use Cases
+
   - Product onboarding flows
   - Feature announcements and highlights
   - Guided tutorials and walkthroughs
@@ -425,6 +504,7 @@
   - Feature discovery experiences
 
   ### Documentation
+
   - Complete Storybook stories with multiple tour scenarios
   - MDX documentation with usage guide and best practices
   - Real-world implementation examples
