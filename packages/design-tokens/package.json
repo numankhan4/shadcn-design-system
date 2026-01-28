@@ -93,6 +93,7 @@
     "access": "restricted"
   },
   "dependencies": {
-    "color-core": "^1.4.0"
+    "color-core": "^1.4.0",
+    "crypto": "^1.0.1"
   }
 }
