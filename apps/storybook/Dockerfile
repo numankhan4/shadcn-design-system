@@ -39,9 +39,11 @@ FROM httpd:2.4-alpine
 # Copy built Storybook files
 COPY --from=builder /app/apps/storybook/storybook-static /usr/local/apache2/htdocs/
 
-# Update Apache to listen on port 6006 and set custom 404
+# Update Apache to listen on port 6006, set custom 404, and add CSP header
 RUN sed -i 's/Listen 80/Listen 6006/' /usr/local/apache2/conf/httpd.conf && \
-    echo 'ErrorDocument 404 /404.html' >> /usr/local/apache2/conf/httpd.conf
+    echo 'ErrorDocument 404 /404.html' >> /usr/local/apache2/conf/httpd.conf && \
+    sed -i 's/#LoadModule headers_module/LoadModule headers_module/' /usr/local/apache2/conf/httpd.conf && \
+    echo 'Header set Content-Security-Policy "default-src '\''self'\''; script-src '\''self'\'' '\''unsafe-inline'\'' '\''unsafe-eval'\'' https://cdn.jsdelivr.net/npm/react@18.2.0/dist/react.min.js https:; style-src '\''self'\'' '\''unsafe-inline'\'' https:; font-src '\''self'\'' data: https:; img-src '\''self'\'' data: blob: https:; connect-src '\''self'\'' ws: wss: https:; frame-src '\''self'\''; frame-ancestors '\''self'\''; object-src '\''none'\''; base-uri '\''self'\'';"' >> /usr/local/apache2/conf/httpd.conf
 
 EXPOSE 6006
 
