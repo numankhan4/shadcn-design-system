@@ -43,6 +43,109 @@ function extractPathsFromSVG(svgContent) {
       }
     });
     
+    // Extract <rect> elements and convert to path format
+    $('rect').each((index, element) => {
+      const x = parseFloat($(element).attr('x') || '0');
+      const y = parseFloat($(element).attr('y') || '0');
+      const width = parseFloat($(element).attr('width') || '0');
+      const height = parseFloat($(element).attr('height') || '0');
+      const rx = parseFloat($(element).attr('rx') || '0');
+      const ry = parseFloat($(element).attr('ry') || rx || '0');
+      
+      // Skip if width or height is 0, or if it's the background rect (width=24, height=24, fill=white)
+      const fill = $(element).attr('fill');
+      if (width === 0 || height === 0 || (width === 24 && height === 24 && fill === 'white')) {
+        return;
+      }
+      
+      if (rx > 0 || ry > 0) {
+        // Rounded rectangle with arc commands
+        const actualRx = Math.min(rx, width / 2);
+        const actualRy = Math.min(ry, height / 2);
+        paths.push(
+          `M${x + actualRx} ${y}` +
+          `H${x + width - actualRx}` +
+          `A${actualRx} ${actualRy} 0 0 1 ${x + width} ${y + actualRy}` +
+          `V${y + height - actualRy}` +
+          `A${actualRx} ${actualRy} 0 0 1 ${x + width - actualRx} ${y + height}` +
+          `H${x + actualRx}` +
+          `A${actualRx} ${actualRy} 0 0 1 ${x} ${y + height - actualRy}` +
+          `V${y + actualRy}` +
+          `A${actualRx} ${actualRy} 0 0 1 ${x + actualRx} ${y}Z`
+        );
+      } else {
+        // Simple rectangle
+        paths.push(
+          `M${x} ${y}H${x + width}V${y + height}H${x}Z`
+        );
+      }
+    });
+    
+    // Extract <circle> elements and convert to path format
+    $('circle').each((index, element) => {
+      const cx = parseFloat($(element).attr('cx') || '0');
+      const cy = parseFloat($(element).attr('cy') || '0');
+      const r = parseFloat($(element).attr('r') || '0');
+      
+      if (r > 0) {
+        // Circle using two arc commands
+        paths.push(
+          `M${cx - r} ${cy}` +
+          `A${r} ${r} 0 1 0 ${cx + r} ${cy}` +
+          `A${r} ${r} 0 1 0 ${cx - r} ${cy}Z`
+        );
+      }
+    });
+    
+    // Extract <ellipse> elements and convert to path format
+    $('ellipse').each((index, element) => {
+      const cx = parseFloat($(element).attr('cx') || '0');
+      const cy = parseFloat($(element).attr('cy') || '0');
+      const rx = parseFloat($(element).attr('rx') || '0');
+      const ry = parseFloat($(element).attr('ry') || '0');
+      
+      if (rx > 0 && ry > 0) {
+        // Ellipse using two arc commands
+        paths.push(
+          `M${cx - rx} ${cy}` +
+          `A${rx} ${ry} 0 1 0 ${cx + rx} ${cy}` +
+          `A${rx} ${ry} 0 1 0 ${cx - rx} ${cy}Z`
+        );
+      }
+    });
+    
+    // Extract <polygon> elements and convert to path format
+    $('polygon').each((index, element) => {
+      const points = $(element).attr('points');
+      if (points) {
+        const coords = points.trim().split(/[\s,]+/).map(parseFloat);
+        if (coords.length >= 4 && coords.length % 2 === 0) {
+          let pathData = `M${coords[0]} ${coords[1]}`;
+          for (let i = 2; i < coords.length; i += 2) {
+            pathData += `L${coords[i]} ${coords[i + 1]}`;
+          }
+          pathData += 'Z'; // Close the path for polygon
+          paths.push(pathData);
+        }
+      }
+    });
+    
+    // Extract <polyline> elements and convert to path format
+    $('polyline').each((index, element) => {
+      const points = $(element).attr('points');
+      if (points) {
+        const coords = points.trim().split(/[\s,]+/).map(parseFloat);
+        if (coords.length >= 4 && coords.length % 2 === 0) {
+          let pathData = `M${coords[0]} ${coords[1]}`;
+          for (let i = 2; i < coords.length; i += 2) {
+            pathData += `L${coords[i]} ${coords[i + 1]}`;
+          }
+          // Note: polyline is NOT closed (no Z command)
+          paths.push(pathData);
+        }
+      }
+    });
+    
     return paths;
   } catch (error) {
     console.error('Error parsing SVG:', error);
