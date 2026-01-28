@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import { nodePolyfills } from 'vite-plugin-node-polyfills';
 
 /**
  * Vite configuration for Storybook performance optimization
@@ -8,6 +9,15 @@ import react from '@vitejs/plugin-react';
 export default defineConfig({
   plugins: [
     react(),
+    // Add Node.js polyfills for browser compatibility (crypto, stream, etc.)
+    nodePolyfills({
+      include: ['crypto', 'stream', 'buffer', 'util'],
+      globals: {
+        Buffer: true,
+        global: true,
+        process: true,
+      },
+    }),
   ],
   
   // Optimize dependency resolution
