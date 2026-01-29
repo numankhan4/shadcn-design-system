@@ -29,6 +29,12 @@ const mimeTypes = {
     '.css': 'text/css',
     '.js': 'text/javascript',
     '.json': 'application/json',
+    '.webp': 'image/webp',
+    '.png': 'image/png',
+    '.jpg': 'image/jpeg',
+    '.jpeg': 'image/jpeg',
+    '.gif': 'image/gif',
+    '.svg': 'image/svg+xml',
 };
 
 const server = http.createServer((req, res) => {
@@ -37,6 +43,11 @@ const server = http.createServer((req, res) => {
     
     if (filePath === './') {
         filePath = './explorer/colors-explorer.html';
+    }
+    
+    // Handle image requests - look in explorer directory
+    if (filePath.match(/\.(webp|png|jpg|jpeg|gif|svg)$/i)) {
+        filePath = './explorer' + req.url;
     }
 
     const extname = String(path.extname(filePath)).toLowerCase();

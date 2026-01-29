@@ -4,118 +4,102 @@
  * @returns {string} HTML content for 404 page
  */
 export function generate404Page(url) {
-    return `
-        <!DOCTYPE html>
-        <html lang="en">
-            <head>
-                <meta charset="UTF-8">
-                <meta name="viewport" content="width=device-width, initial-scale=1.0">
-                <title>404 - Page Not Found</title>
-                <style>
-                    * {
-                        margin: 0;
-                        padding: 0;
-                        box-sizing: border-box;
-                    }
-                    body {
-                        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-                        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-                        min-height: 100vh;
-                        display: flex;
-                        align-items: center;
-                        justify-content: center;
-                        color: white;
-                        overflow: hidden;
-                        position: relative;
-                    }
-                    .container {
-                        text-align: center;
-                        z-index: 10;
-                        padding: 2rem;
-                    }
-                    .oops {
-                        font-size: 1.5rem;
-                        font-weight: 300;
-                        margin-bottom: 1rem;
-                        opacity: 0.9;
-                    }
-                    .error-code {
-                        font-size: 10rem;
-                        font-weight: 700;
-                        line-height: 1;
-                        margin-bottom: 1rem;
-                        text-shadow: 0 4px 20px rgba(0,0,0,0.2);
-                    }
-                    .message {
-                        font-size: 2rem;
-                        font-weight: 300;
-                        margin-bottom: 2rem;
-                        letter-spacing: 2px;
-                    }
-                    .url-info {
-                        font-size: 0.9rem;
-                        margin-bottom: 2rem;
-                        opacity: 0.8;
-                    }
-                    .url-info code {
-                        background: rgba(255,255,255,0.2);
-                        padding: 0.2rem 0.5rem;
-                        border-radius: 4px;
-                        font-family: 'Courier New', monospace;
-                    }
-                    .btn {
-                        display: inline-block;
-                        padding: 1rem 3rem;
-                        background: rgba(255,255,255,0.2);
-                        color: white;
-                        text-decoration: none;
-                        border-radius: 50px;
-                        font-size: 1rem;
-                        font-weight: 500;
-                        backdrop-filter: blur(10px);
-                        border: 2px solid rgba(255,255,255,0.3);
-                        transition: all 0.3s ease;
-                        cursor: pointer;
-                    }
-                    .btn:hover {
-                        background: rgba(255,255,255,0.3);
-                        transform: translateY(-2px);
-                        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-                    }
-                    .bubble {
-                        position: absolute;
-                        border-radius: 50%;
-                        background: rgba(255,255,255,0.1);
-                        backdrop-filter: blur(5px);
-                    }
-                    .bubble1 { width: 100px; height: 100px; top: 10%; left: 10%; }
-                    .bubble2 { width: 60px; height: 60px; top: 20%; right: 15%; }
-                    .bubble3 { width: 150px; height: 150px; bottom: 15%; left: 8%; }
-                    .bubble4 { width: 80px; height: 80px; bottom: 25%; right: 10%; }
-                    .bubble5 { width: 120px; height: 120px; top: 50%; left: 5%; }
-                    .bubble6 { width: 90px; height: 90px; top: 60%; right: 20%; }
-                </style>
-            </head>
-            <body>
-                <div class="bubble bubble1"></div>
-                <div class="bubble bubble2"></div>
-                <div class="bubble bubble3"></div>
-                <div class="bubble bubble4"></div>
-                <div class="bubble bubble5"></div>
-                <div class="bubble bubble6"></div>
-                
-                <div class="container">
-                    <div class="oops">Oops...</div>
-                    <div class="error-code">404</div>
-                    <div class="message">PAGE NOT FOUND</div>
-                    <div class="url-info">
-                        The requested URL <code>${url}</code> was not found on this server.
-                    </div>
-                    <a href="/" class="btn">GO TO HOME</a>
-                </div>
-            </body>
-        </html>
-    `;
+    return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Page Not Found</title>
+
+  <style>
+    /* Your CSS (layout E support) */
+    .not-found {
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height:90vh;
+    }
+    .not-found__inner--wrap {
+      max-width: 534px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .not-found__img--box {
+      max-width: 534px;
+      margin: 0 auto 20px;
+    }
+    .not-found__img--box img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+    }
+    .not-found__title {
+      font-size: 2rem;
+      margin: 0 0 10px;
+      color: #222;
+    }
+    .not-found__subtitle {
+      font-size: 1.25rem;
+      margin: 0 0 10px;
+      color: #444;
+    }
+    .not-found__description {
+      font-size: 1rem;
+      margin: 0 0 20px;
+      color: #666;
+      width: 85%;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .not-found__button--wrap {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block;
+      padding: 10px 20px;
+      text-decoration: none;
+      color: #fff;
+      background: #007bff;
+      border-radius: 4px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .btn-secondary {
+      background: #6c757d;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="not-found not-found--layoutE">
+    <div class="not-found__inner--wrap">
+      <!-- Error Image -->
+      <div class="not-found__img--box">
+        <img src="/Not-Found-layoutE.webp" alt="Error" />
+      </div>
+
+      <!-- Text Content -->
+      <h1 class="not-found__title">Oops! Page Not Found</h1>
+      <h2 class="not-found__subtitle">We can't find the page you're looking for.</h2>
+      <p class="not-found__description">
+        The page might have been moved, deleted, or you may have typed the wrong URL. Try clicking a button
+        below to go back or return home.
+      </p>
+
+      <!-- Buttons -->
+      <div class="not-found__button--wrap">
+        <a href="javascript:history.back()" class="btn btn-secondary">Go Back</a>
+        <a href="/" class="btn">Take Me Home</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>`;
 }
 
 /**
