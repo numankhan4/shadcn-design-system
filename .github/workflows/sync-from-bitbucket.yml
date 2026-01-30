@@ -12,19 +12,8 @@ jobs:
       contents: write
 
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-
-      - name: Configure Git
+      - name: Sync Repository
         run: |
-          git config --global user.name "github-actions"
-          git config --global user.email "github-actions@github.com"
-
-      - name: Sync from Bitbucket
-        run: |
-          git remote add bitbucket https://bitbucket.i2cinc.com/scm/grap/c4-design-system.git || true
-          git fetch bitbucket '+refs/heads/*:refs/heads/*' '+refs/tags/*:refs/tags/*'
-          git push origin --all --force
-          git push origin --tags --force
+          git clone --mirror https://bitbucket.i2cinc.com/scm/grap/c4-design-system.git c4-mirror.git
+          cd c4-mirror.git
+          git push --mirror https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/numankhan4/shadcn-design-system.git
