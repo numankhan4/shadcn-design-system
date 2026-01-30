@@ -1,4 +1,4 @@
-# Component4 Design System
+# Shadcn Design System
 
 A modern, accessible, and themeable React component library built with **Tailwind CSS**, **Radix UI**, and **TypeScript**.
 
@@ -84,4 +84,4 @@ pnpm run lint             # Lint all packages
 
 ---
 
-Built with ❤️ by the Component4 team
+Built with ❤️ by the Shadcn team
