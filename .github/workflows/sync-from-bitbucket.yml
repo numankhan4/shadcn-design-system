@@ -24,52 +24,48 @@ jobs:
           git config --global user.name "Numan ul Haq"
           git config --global user.email "numankhaan4@gmail.com"
 
-      - name: Add Bitbucket remote
-        run: |
-          git remote add bitbucket https://bitbucket.i2cinc.com/scm/grap/c4-design-system.git || true
-
       - name: Fetch from Bitbucket
         run: |
-          git fetch bitbucket '+refs/heads/*:refs/remotes/bitbucket/*' '+refs/tags/*:refs/tags/*'
+          git remote add bitbucket https://bitbucket.i2cinc.com/scm/grap/c4-design-system.git || git remote set-url bitbucket https://bitbucket.i2cinc.com/scm/grap/c4-design-system.git
+          git fetch bitbucket 'refs/heads/*:refs/remotes/bitbucket/*'
+          git fetch bitbucket 'refs/tags/*:refs/tags/*'
 
-      - name: Re-author commits and sync branches
+      - name: Sync all branches
         run: |
-          # Fetch all Bitbucket refs
-          git fetch bitbucket '+refs/heads/*:refs/remotes/bitbucket/*'
-          
-          # Sync master/main branches
-          for branch in master main develop; do
-            if git rev-parse --verify remotes/bitbucket/$branch > /dev/null 2>&1; then
-              echo "Syncing branch: $branch"
-              git checkout -B $branch remotes/bitbucket/$branch
-              
-              # Re-author commits from nhaq to personal account
-              git filter-branch -f --env-filter '
-                if [ "$GIT_AUTHOR_EMAIL" = "nhaq@i2cinc.com" ] || [ "$GIT_AUTHOR_NAME" = "nhaq" ]; then
-                  export GIT_AUTHOR_NAME="Numan ul Haq"
-                  export GIT_AUTHOR_EMAIL="numankhaan4@gmail.com"
-                fi
-                if [ "$GIT_COMMITTER_EMAIL" = "nhaq@i2cinc.com" ] || [ "$GIT_COMMITTER_NAME" = "nhaq" ]; then
-                  export GIT_COMMITTER_NAME="Numan ul Haq"
-                  export GIT_COMMITTER_EMAIL="numankhaan4@gmail.com"
-                fi
-              ' -- $branch || true
-              
-              # Clean up filter-branch artifacts
-              rm -rf .git/refs/original/ || true
-              git reflog expire --all --expire=now || true
-              git gc --prune=now --aggressive || true
-            fi
+          # Get all branches from Bitbucket
+          for branch in $(git branch -r | grep 'bitbucket/' | sed 's/.*bitbucket\///'); do
+            echo "Processing branch: $branch"
+            git checkout -B "$branch" "remotes/bitbucket/$branch" || true
           done
 
-      - name: Push all branches to GitHub
+      - name: Re-author commits
         run: |
-          git push origin '*:*' --force || true
-          git push origin --tags --force || true
+          export FILTER_BRANCH_SQUELCH_WARNING=1
+          git filter-branch -f --env-filter '
+            if [ "$GIT_AUTHOR_EMAIL" = "nhaq@i2cinc.com" ] || [ "$GIT_AUTHOR_NAME" = "nhaq" ]; then
+              export GIT_AUTHOR_NAME="Numan ul Haq"
+              export GIT_AUTHOR_EMAIL="numankhaan4@gmail.com"
+            fi
+            if [ "$GIT_COMMITTER_EMAIL" = "nhaq@i2cinc.com" ] || [ "$GIT_COMMITTER_NAME" = "nhaq" ]; then
+              export GIT_COMMITTER_NAME="Numan ul Haq"
+              export GIT_COMMITTER_EMAIL="numankhaan4@gmail.com"
+            fi
+          ' -- --all || true
+
+      - name: Clean up
+        run: |
+          rm -rf .git/refs/original/ 2>/dev/null || true
+          git reflog expire --all --expire=now 2>/dev/null || true
+          git gc --prune=now --aggressive 2>/dev/null || true
+
+      - name: Push to GitHub
+        run: |
+          git push origin --all --force
+          git push origin --tags --force
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Verify sync
         run: |
-          echo "Sync completed successfully!"
-          git log --oneline -10
+          echo "✅ Sync completed successfully!"
+          git log --oneline -5
